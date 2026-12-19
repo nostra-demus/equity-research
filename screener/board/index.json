@@ -1,6 +1,56 @@
 {
-  "generated_at": "2026-12-19T16:20:43Z",
+  "generated_at": "2026-12-19T16:35:50Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261219-320",
+      "headline": "IndiGo board clears agreements for purchase of over 1,000 CFM engines, Bengaluru MRO facility",
+      "headline_en": null,
+      "url": "https://www.businesstoday.in/latest/corporate/story/indigo-board-clears-agreements-for-purchase-of-over-1000-cfm-engines-bengaluru-mro-facility-574543-2026-12-19?utm_source=rssfeed",
+      "source_name": "Business Today",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T16:27:50Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "IndiGo announced a major purchase of over 1,000 CFM engines and the establishment of a new MRO facility in Bengaluru.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "IndiGo announced a major purchase of over 1,000 CFM engines and the establishment of a new MRO facility in Bengaluru.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex",
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "IndiGo",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261219-319",
       "headline": "Tesla’s R&D Terafab chip fab cost jumps 167% to $8 billion in under eight months",
@@ -1907,56 +1957,6 @@
         {
           "name": "Adani Ports and Special Economic Zone",
           "ticker": "APSEZ",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-174",
-      "headline": "Dr Reddy's proposed arthritis drug fails to secure USFDA approval",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/business/companies/dr-reddys-share-price-usfda-approval-delay-for-arthritis-drug-abatacept-biosimilar-drl-ab-20057433.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T06:14:52Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "Dr. Reddy's failed to secure USFDA approval for a proposed arthritis drug, impacting its product pipeline and growth expectations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 97,
-      "triage_reason": "Dr. Reddy's failed to secure USFDA approval for a proposed arthritis drug, impacting its product pipeline and growth expectations.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "regulatory",
-        "product"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Dr. Reddy's Laboratories",
-          "ticker": null,
           "listing_country": "IN"
         }
       ],
@@ -308429,76 +308429,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-47ec7c967504",
-      "idea_version": "IDEAV-b9e9704bb7b34c22",
-      "idea_version_started_at": "2026-12-18T05:18:49Z",
-      "ticker": "APLD",
-      "company": "Applied Digital Corporation",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The joint venture with Soluna Holdings to develop a 50MW data center provides Applied Digital with additional infrastructure capacity to scale its high-performance computing and AI hosting operations.",
-      "why_now": "The transaction was completed and announced on 2026-12-18, marking the commencement of the development phase.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-e0e600637e80"
-      ],
-      "primary_source_event_id": "EVT-e0e600637e80",
-      "source_headlines": [
-        "Soluna Holdings, Inc. Completes Joint Venture Transactions with Applied Digital Corporation to Develop 50 Megawatt Data Center"
-      ],
-      "source_headline": "Soluna Holdings, Inc. Completes Joint Venture Transactions with Applied Digital Corporation to Develop 50 Megawatt Data Center",
-      "source_url": "https://www.nasdaq.com/articles/soluna-holdings-inc-completes-joint-venture-transactions-applied-digital-corporation",
-      "source_name": "Nasdaq",
-      "materiality_max": 93,
-      "newest_source_at": "2026-12-18T04:28:31Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-18T05:18:49Z",
-      "updated_at": "2026-12-18T05:18:49Z",
-      "decay_at": "2026-12-19T16:28:31Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-c534f287a00b",
       "idea_version": "IDEAV-a92b1a71895242dd",
       "idea_version_started_at": "2026-12-18T21:04:10Z",
@@ -309988,78 +309918,6 @@
       "surfaced_at": "2026-12-19T06:37:33Z",
       "updated_at": "2026-12-19T06:37:33Z",
       "decay_at": "2026-12-20T18:14:52Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-85a04b986d89",
-      "idea_version": "IDEAV-72a048fa7be4fb40",
-      "idea_version_started_at": "2026-12-18T04:37:56Z",
-      "ticker": "BBX",
-      "company": "Black Box",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company secured a $140 million data center order, which will directly contribute to its revenue and profitability.",
-      "why_now": "The data center order was announced today.",
-      "conviction": 50,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-cec3818f47d0"
-      ],
-      "primary_source_event_id": "EVT-cec3818f47d0",
-      "source_headlines": [
-        "Black Box shares jump 10% after bagging $140 million data center order"
-      ],
-      "source_headline": "Black Box shares jump 10% after bagging $140 million data center order",
-      "source_url": "https://www.cnbctv18.com/market/black-box-share-price-company-bags-data-center-order-what-happens-to-its-full-year-guidance-20056839.htm",
-      "source_name": "CNBC-TV18",
-      "materiality_max": 97,
-      "newest_source_at": "2026-12-18T04:26:07Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-18T04:37:56Z",
-      "updated_at": "2026-12-18T04:37:56Z",
-      "decay_at": "2026-12-19T16:26:07Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -312112,6 +311970,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-47ec7c967504",
+      "idea_version": "IDEAV-b9e9704bb7b34c22",
+      "idea_version_started_at": "2026-12-18T05:18:49Z",
+      "ticker": "APLD",
+      "company": "Applied Digital Corporation",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The joint venture with Soluna Holdings to develop a 50MW data center provides Applied Digital with additional infrastructure capacity to scale its high-performance computing and AI hosting operations.",
+      "why_now": "The transaction was completed and announced on 2026-12-18, marking the commencement of the development phase.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-e0e600637e80"
+      ],
+      "primary_source_event_id": "EVT-e0e600637e80",
+      "source_headlines": [
+        "Soluna Holdings, Inc. Completes Joint Venture Transactions with Applied Digital Corporation to Develop 50 Megawatt Data Center"
+      ],
+      "source_headline": "Soluna Holdings, Inc. Completes Joint Venture Transactions with Applied Digital Corporation to Develop 50 Megawatt Data Center",
+      "source_url": "https://www.nasdaq.com/articles/soluna-holdings-inc-completes-joint-venture-transactions-applied-digital-corporation",
+      "source_name": "Nasdaq",
+      "materiality_max": 93,
+      "newest_source_at": "2026-12-18T04:28:31Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-18T05:18:49Z",
+      "updated_at": "2026-12-18T05:18:49Z",
+      "decay_at": "2026-12-19T16:28:31Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-b1db4cfd6b4d",
       "idea_version": "IDEAV-006d1821b3c0f7d5",
       "idea_version_started_at": "2026-12-17T01:43:01Z",
@@ -314054,6 +313982,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-85a04b986d89",
+      "idea_version": "IDEAV-72a048fa7be4fb40",
+      "idea_version_started_at": "2026-12-18T04:37:56Z",
+      "ticker": "BBX",
+      "company": "Black Box",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company secured a $140 million data center order, which will directly contribute to its revenue and profitability.",
+      "why_now": "The data center order was announced today.",
+      "conviction": 50,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-cec3818f47d0"
+      ],
+      "primary_source_event_id": "EVT-cec3818f47d0",
+      "source_headlines": [
+        "Black Box shares jump 10% after bagging $140 million data center order"
+      ],
+      "source_headline": "Black Box shares jump 10% after bagging $140 million data center order",
+      "source_url": "https://www.cnbctv18.com/market/black-box-share-price-company-bags-data-center-order-what-happens-to-its-full-year-guidance-20056839.htm",
+      "source_name": "CNBC-TV18",
+      "materiality_max": 97,
+      "newest_source_at": "2026-12-18T04:26:07Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-18T04:37:56Z",
+      "updated_at": "2026-12-18T04:37:56Z",
+      "decay_at": "2026-12-19T16:26:07Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-fdd740dd5b51",
       "idea_version": "IDEAV-502de4724248c8f6",
       "idea_version_started_at": "2026-12-18T04:06:58Z",
@@ -315430,14 +315430,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 570,
+    "total_count": 572,
     "shown_count": 499,
-    "hidden_count": 71,
+    "hidden_count": 73,
     "side_counts": {
       "long": {
-        "total_count": 306,
+        "total_count": 308,
         "shown_count": 250,
-        "hidden_count": 56
+        "hidden_count": 58
       },
       "short": {
         "total_count": 265,
@@ -315461,6 +315461,154 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-47ec7c967504",
+        "idea_version": "IDEAV-b9e9704bb7b34c22",
+        "idea_version_started_at": "2026-12-18T05:18:49Z",
+        "ticker": "APLD",
+        "company": "Applied Digital Corporation",
+        "exchange": "NASDAQ",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The joint venture with Soluna Holdings to develop a 50MW data center provides Applied Digital with additional infrastructure capacity to scale its high-performance computing and AI hosting operations.",
+        "why_now": "The transaction was completed and announced on 2026-12-18, marking the commencement of the development phase.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-e0e600637e80"
+        ],
+        "primary_source_event_id": "EVT-e0e600637e80",
+        "source_headlines": [
+          "Soluna Holdings, Inc. Completes Joint Venture Transactions with Applied Digital Corporation to Develop 50 Megawatt Data Center"
+        ],
+        "source_headline": "Soluna Holdings, Inc. Completes Joint Venture Transactions with Applied Digital Corporation to Develop 50 Megawatt Data Center",
+        "source_url": "https://www.nasdaq.com/articles/soluna-holdings-inc-completes-joint-venture-transactions-applied-digital-corporation",
+        "source_name": "Nasdaq",
+        "materiality_max": 93,
+        "newest_source_at": "2026-12-18T04:28:31Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-18T05:18:49Z",
+        "updated_at": "2026-12-18T05:18:49Z",
+        "decay_at": "2026-12-19T16:28:31Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-19T16:28:31Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-85a04b986d89",
+        "idea_version": "IDEAV-72a048fa7be4fb40",
+        "idea_version_started_at": "2026-12-18T04:37:56Z",
+        "ticker": "BBX",
+        "company": "Black Box",
+        "exchange": "NASDAQ",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company secured a $140 million data center order, which will directly contribute to its revenue and profitability.",
+        "why_now": "The data center order was announced today.",
+        "conviction": 50,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-cec3818f47d0"
+        ],
+        "primary_source_event_id": "EVT-cec3818f47d0",
+        "source_headlines": [
+          "Black Box shares jump 10% after bagging $140 million data center order"
+        ],
+        "source_headline": "Black Box shares jump 10% after bagging $140 million data center order",
+        "source_url": "https://www.cnbctv18.com/market/black-box-share-price-company-bags-data-center-order-what-happens-to-its-full-year-guidance-20056839.htm",
+        "source_name": "CNBC-TV18",
+        "materiality_max": 97,
+        "newest_source_at": "2026-12-18T04:26:07Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-18T04:37:56Z",
+        "updated_at": "2026-12-18T04:37:56Z",
+        "decay_at": "2026-12-19T16:26:07Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-19T16:26:07Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-4caa56259389",
         "idea_version": "IDEAV-40f9ec09b9d3184a",
@@ -344961,155 +345109,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-7137e0cf25b2",
-        "idea_version": "IDEAV-cdf71ce7235fb4bd",
-        "idea_version_started_at": "2026-12-08T01:24:46Z",
-        "ticker": "NST",
-        "company": "Northern Star Resources",
-        "exchange": "ASX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The rejection of a $39 billion takeover bid indicates the board believes the company's intrinsic value and future cash flows significantly exceed the offer price.",
-        "why_now": "The bid rejection was announced on 2026-12-08, signaling an immediate shift in the company's valuation floor.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-2efa19a54969"
-        ],
-        "primary_source_event_id": "EVT-2efa19a54969",
-        "source_headlines": [
-          "Australian held on suspicion of spying for China; Northern Star rejects $39b bid; MA Financial to develop luxury Bondi apartments"
-        ],
-        "source_headline": "Australian held on suspicion of spying for China; Northern Star rejects $39b bid; MA Financial to develop luxury Bondi apartments",
-        "source_url": "https://www.afr.com/markets/equity-markets/australian-held-on-suspicion-of-spying-for-china-northern-star-rejects-39b-bid-ma-financial-to-develop-luxury-bondi-apartments-20261208-p61kpg?ref=rss&utm_medium=rss&utm_source=rss_feed",
-        "source_name": "Australian Financial Review",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-08T01:05:11Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-08T01:24:46Z",
-        "updated_at": "2026-12-08T01:24:46Z",
-        "decay_at": "2026-12-09T13:05:11Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-11T01:33:26Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-bd4c243ce191",
-        "idea_version": "IDEAV-d8671586ad90948a",
-        "idea_version_started_at": "2026-12-08T01:24:46Z",
-        "ticker": "TOL",
-        "company": "Toll Brothers",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company reported FY 2026 Q4 earnings, providing a fresh data point on luxury housing demand and margin sustainability in the current interest rate environment.",
-        "why_now": "The earnings report was released on 2026-12-08, providing immediate actionable data for valuation adjustments.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 60,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "priced-in risk",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "priced",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-4288431e0fa7"
-        ],
-        "primary_source_event_id": "EVT-4288431e0fa7",
-        "source_headlines": [
-          "Toll Brothers Reports FY 2026 Fourth Quarter Results"
-        ],
-        "source_headline": "Toll Brothers Reports FY 2026 Fourth Quarter Results",
-        "source_url": "https://www.nasdaq.com/articles/toll-brothers-reports-fy-2026-fourth-quarter-results",
-        "source_name": "Nasdaq",
-        "materiality_max": 93,
-        "newest_source_at": "2026-12-08T00:48:27Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-08T01:24:46Z",
-        "updated_at": "2026-12-08T01:24:46Z",
-        "decay_at": "2026-12-09T12:48:27Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-11T01:01:35Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-61e111acfe07",
         "idea_version": "IDEAV-52849e478820c527",
         "idea_version_started_at": "2026-12-08T00:08:53Z",
@@ -352593,7 +352592,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3458,
-    "live_count": 50,
+    "live_count": 48,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -352612,9 +352611,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3196,
-    "news_picked_today": 585,
-    "news_dropped_today": 2611
+    "news_seen_today": 3253,
+    "news_picked_today": 591,
+    "news_dropped_today": 2662
   },
   "book_momentum": {
     "live_count": 8,
