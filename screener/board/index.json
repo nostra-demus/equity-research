@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T10:17:20Z",
+  "generated_at": "2026-12-19T10:29:04Z",
   "inbox": [
     {
       "inbox_id": "INB-20261219-238",
@@ -1816,6 +1816,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261219-247",
+      "headline": "Rüstungsboom: US-Drohnenbauer Red Cat sichert sich Mehrheit an Steyr Motors aus Österreich",
+      "headline_en": "Defense boom: US drone maker Red Cat secures majority stake in Austria's Steyr Motors",
+      "url": "https://www.handelsblatt.com/unternehmen/industrie/uebernahme-us-drohnenbauer-red-cat-sichert-sich-mehrheit-an-steyr-motors/100279137.html",
+      "source_name": "Handelsblatt",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T10:16:31Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Red Cat Holdings is acquiring a majority stake in Steyr Motors, representing a strategic expansion in the defense sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 93,
+      "triage_reason": "Red Cat Holdings is acquiring a majority stake in Steyr Motors, representing a strategic expansion in the defense sector.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Red Cat Holdings",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Steyr Motors",
+          "ticker": null,
+          "listing_country": "AT"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261219-228",
       "headline": "Micron shares crash 6% after Q1 results but US stock market rally extends to 3rd day: How Nvidia, AMD performed?",
       "headline_en": null,
@@ -1903,55 +1957,6 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-080",
-      "headline": "byNordic Acquisition Corporation Enters Agreement for Note Assignments, Terminates Administrative Support Agreement and Secures Up to $600,000 in Additional Financing",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/bynordic-acquisition-corporation-enters-agreement-note-assignments-terminates",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T02:08:47Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "The company secured $600,000 in additional financing and terminated an administrative support agreement.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "The company secured $600,000 in additional financing and terminated an administrative support agreement.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "debt_credit",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "byNordic Acquisition Corporation",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -307580,76 +307585,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-be7969dfa8a3",
-      "idea_version": "IDEAV-0910471c8347ed22",
-      "idea_version_started_at": "2026-12-18T00:11:15Z",
-      "ticker": "BB",
-      "company": "BlackBerry",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company raised its financial outlook due to stronger-than-expected demand, indicating successful execution in its software and services pivot.",
-      "why_now": "The guidance hike was announced on 2026-12-17.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 66,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-d0910719dab7"
-      ],
-      "primary_source_event_id": "EVT-d0910719dab7",
-      "source_headlines": [
-        "BlackBerry Lifts Outlook as Demand Fuels Jump in Profit, Revenue"
-      ],
-      "source_headline": "BlackBerry Lifts Outlook as Demand Fuels Jump in Profit, Revenue",
-      "source_url": "https://www.wsj.com/business/earnings/blackberry-lifts-outlook-as-demand-fuels-jump-in-profit-revenue-cc03ab15?mod=pls_whats_news_us_business_f",
-      "source_name": "The Wall Street Journal",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-17T22:22:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-18T00:11:15Z",
-      "updated_at": "2026-12-18T00:11:15Z",
-      "decay_at": "2026-12-19T10:22:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-969a2817844c",
       "idea_version": "IDEAV-e9ae6d58d8e653cc",
       "idea_version_started_at": "2026-12-18T02:08:12Z",
@@ -312206,6 +312141,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-be7969dfa8a3",
+      "idea_version": "IDEAV-0910471c8347ed22",
+      "idea_version_started_at": "2026-12-18T00:11:15Z",
+      "ticker": "BB",
+      "company": "BlackBerry",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company raised its financial outlook due to stronger-than-expected demand, indicating successful execution in its software and services pivot.",
+      "why_now": "The guidance hike was announced on 2026-12-17.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 66,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-d0910719dab7"
+      ],
+      "primary_source_event_id": "EVT-d0910719dab7",
+      "source_headlines": [
+        "BlackBerry Lifts Outlook as Demand Fuels Jump in Profit, Revenue"
+      ],
+      "source_headline": "BlackBerry Lifts Outlook as Demand Fuels Jump in Profit, Revenue",
+      "source_url": "https://www.wsj.com/business/earnings/blackberry-lifts-outlook-as-demand-fuels-jump-in-profit-revenue-cc03ab15?mod=pls_whats_news_us_business_f",
+      "source_name": "The Wall Street Journal",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-17T22:22:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-18T00:11:15Z",
+      "updated_at": "2026-12-18T00:11:15Z",
+      "decay_at": "2026-12-19T10:22:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-a2af7914e260",
       "idea_version": "IDEAV-f25eca22e381b6e7",
       "idea_version_started_at": "2026-12-17T19:17:16Z",
@@ -315282,14 +315287,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 550,
+    "total_count": 551,
     "shown_count": 500,
-    "hidden_count": 50,
+    "hidden_count": 51,
     "side_counts": {
       "long": {
-        "total_count": 287,
+        "total_count": 288,
         "shown_count": 250,
-        "hidden_count": 37
+        "hidden_count": 38
       },
       "short": {
         "total_count": 263,
@@ -315313,6 +315318,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-be7969dfa8a3",
+        "idea_version": "IDEAV-0910471c8347ed22",
+        "idea_version_started_at": "2026-12-18T00:11:15Z",
+        "ticker": "BB",
+        "company": "BlackBerry",
+        "exchange": "NYSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company raised its financial outlook due to stronger-than-expected demand, indicating successful execution in its software and services pivot.",
+        "why_now": "The guidance hike was announced on 2026-12-17.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 66,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-d0910719dab7"
+        ],
+        "primary_source_event_id": "EVT-d0910719dab7",
+        "source_headlines": [
+          "BlackBerry Lifts Outlook as Demand Fuels Jump in Profit, Revenue"
+        ],
+        "source_headline": "BlackBerry Lifts Outlook as Demand Fuels Jump in Profit, Revenue",
+        "source_url": "https://www.wsj.com/business/earnings/blackberry-lifts-outlook-as-demand-fuels-jump-in-profit-revenue-cc03ab15?mod=pls_whats_news_us_business_f",
+        "source_name": "The Wall Street Journal",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-17T22:22:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-18T00:11:15Z",
+        "updated_at": "2026-12-18T00:11:15Z",
+        "decay_at": "2026-12-19T10:22:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-19T10:22:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-1ce33e97dd06",
         "idea_version": "IDEAV-4d394ab9d61ac59c",
@@ -346617,82 +346695,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-898db93a545d",
-        "idea_version": "IDEAV-b446928e21c17572",
-        "idea_version_started_at": "2026-12-06T14:13:18Z",
-        "ticker": "2191",
-        "company": "SF REIT",
-        "exchange": "SEHK",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The REIT issued circular notices regarding a major asset disposal, proposed special distribution, cash payouts, and subsequent liquidation/delisting, establishing a clear cash distribution mechanism for unitholders.",
-        "why_now": "Detailed circular and EGM closure details were published via official HKEX filings on December 6, 2026.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 21,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-1fd5a45b49ec",
-          "EVT-e9f95ea6d048"
-        ],
-        "primary_source_event_id": "EVT-1fd5a45b49ec",
-        "source_headlines": [
-          "SF REIT (02191): Notification Letter and Request Form to Non-registered Unitholders-Notice of publication of i)Circular dated 7Dec2026 regarding1)Proposed Very Substantial Disposal and Connected Party Transaction;2)Proposed Special Distribution and Proposed 2026 Second Interim Distribution;3)Proposed Termination, Proposed Liquidation, Proposed Delisting and Proposed Deauthorisation of SF REIT;4)Application of Note 7 to Rule 2 of the Takeovers Code;and5)EGM and Closure of Regi",
-          "SF REIT (02191): Proposed Special Distribution in relation to the Proposed Very Substantial Disposal of all issued share of SF Logistics Holdings Limited and Connected Party Transaction (Updated)"
-        ],
-        "source_headline": "SF REIT (02191): Notification Letter and Request Form to Non-registered Unitholders-Notice of publication of i)Circular dated 7Dec2026 regarding1)Proposed Very Substantial Disposal and Connected Party Transaction;2)Proposed Special Distribution and Proposed 2026 Second Interim Distribution;3)Proposed Termination, Proposed Liquidation, Proposed Delisting and Proposed Deauthorisation of SF REIT;4)Application of Note 7 to Rule 2 of the Takeovers Code;and5)EGM and Closure of Regi",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1206/2026120600074.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-06T11:07:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-06T14:13:18Z",
-        "updated_at": "2026-12-06T14:13:18Z",
-        "decay_at": "2026-12-07T23:07:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-09T11:53:04Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-34081ba4b67d",
         "idea_version": "IDEAV-96d62af0213b458e",
         "idea_version_started_at": "2026-12-06T19:38:28Z",
@@ -352525,7 +352527,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3450,
-    "live_count": 68,
+    "live_count": 67,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -352544,9 +352546,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2031,
-    "news_picked_today": 374,
-    "news_dropped_today": 1657
+    "news_seen_today": 2073,
+    "news_picked_today": 383,
+    "news_dropped_today": 1690
   },
   "book_momentum": {
     "live_count": 8,
