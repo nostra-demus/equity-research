@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T05:45:24Z",
+  "generated_at": "2026-12-20T05:54:07Z",
   "inbox": [
     {
       "inbox_id": "INB-20261220-085",
@@ -1714,6 +1714,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261220-089",
+      "headline": "Pyxis Oncology Reports Responses in 13 of 22 Patients in Early Cancer Drug Combination Study",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/pyxis-oncology-reports-responses-13-22-patients-early-cancer-drug-combination-study",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T05:12:06Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "Pyxis Oncology reported clinical trial results showing responses in 13 of 22 patients, a significant data point for a biotech firm.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 80,
+      "triage_reason": "Pyxis Oncology reported clinical trial results showing responses in 13 of 22 patients, a significant data point for a biotech firm.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "product"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Pyxis Oncology",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261220-073",
       "headline": "Lyell Immunopharma’s CAR T Therapy Shows 92% Response Rate as FDA Filing Nears",
       "headline_en": null,
@@ -1850,49 +1899,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261220-088",
-      "headline": "China Plans More Proactive Fiscal Policy for 2027, CCTV Says",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-20/china-plans-more-proactive-fiscal-policy-for-2027-cctv-says",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-20T05:00:38Z",
-      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
-      "prelim_note": "China is planning a more proactive fiscal policy for 2027, which signals potential economic stimulus.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 77,
-      "triage_reason": "China is planning a more proactive fiscal policy for 2027, which signals potential economic stimulus.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -353730,9 +353736,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 532,
-    "news_picked_today": 103,
-    "news_dropped_today": 429
+    "news_seen_today": 556,
+    "news_picked_today": 106,
+    "news_dropped_today": 450
   },
   "book_momentum": {
     "live_count": 8,
