@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T21:41:27Z",
+  "generated_at": "2026-12-20T21:53:04Z",
   "inbox": [
     {
       "inbox_id": "INB-20261220-255",
@@ -145,6 +145,56 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261220-271",
+      "headline": "ASX to rise after Wall Street rally; Pro Medicus signs $288m US deal",
+      "headline_en": null,
+      "url": "https://www.afr.com/markets/equity-markets/asx-to-rise-after-wall-street-rally-extends-20261221-p61nv9?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T21:42:21Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "Pro Medicus signed a significant $288 million contract in the US, which is a material revenue event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Pro Medicus signed a significant $288 million contract in the US, which is a material revenue event.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna",
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Pro Medicus",
+          "ticker": "PME",
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1885,49 +1935,6 @@
       "launched_signal_id": null,
       "triage_score": 99,
       "triage_reason": "Geopolitical escalation involving a potential military conflict in the Caribbean region.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 9,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "geopolitical",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261220-240",
-      "headline": "Mali military strike kills 10 civilians: relatives, officials",
-      "headline_en": null,
-      "url": "https://www.newarab.com/news/mali-military-strike-kills-10-civilians-relatives-officials",
-      "source_name": "The New Arab",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-20T16:47:52Z",
-      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
-      "prelim_note": "Military strike killing civilians in Mali represents a significant geopolitical escalation and operational risk in the region.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "Military strike killing civilians in Mali represents a significant geopolitical escalation and operational risk in the region.",
       "region": "OTHER",
       "relevance": "material",
       "materiality_pre_score": 75,
@@ -309916,76 +309923,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-128012fdf966",
-      "idea_version": "IDEAV-43b55429d9c43f61",
-      "idea_version_started_at": "2026-12-19T10:15:57Z",
-      "ticker": "AMKR",
-      "company": "Amkor Technology",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The completion of the Songdo facility in Incheon expands the company's advanced packaging capacity for AI semiconductors, directly increasing its revenue-generating potential in a high-growth segment.",
-      "why_now": "The facility completion was announced on 2026-12-19, marking the transition from capital expenditure to operational capacity.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-eff4cca5387d"
-      ],
-      "primary_source_event_id": "EVT-eff4cca5387d",
-      "source_headlines": [
-        "Amkor Korea completes Songdo test building, Incheon AI semiconductor industry leaps forward"
-      ],
-      "source_headline": "앰코코리아 송도 테스트동 준공, 인천 AI 반도체산업 도약",
-      "source_url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284112",
-      "source_name": "Business Korea — All Articles (CDN)",
-      "materiality_max": 94,
-      "newest_source_at": "2026-12-19T09:45:33Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-19T10:15:57Z",
-      "updated_at": "2026-12-19T10:15:57Z",
-      "decay_at": "2026-12-20T21:45:33Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-860bed412f25",
       "idea_version": "IDEAV-c888d5030d6d0c6e",
       "idea_version_started_at": "2026-12-20T12:54:43Z",
@@ -311910,78 +311847,6 @@
       "surfaced_at": "2026-12-19T13:25:50Z",
       "updated_at": "2026-12-19T13:25:50Z",
       "decay_at": "2026-12-21T00:23:38Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-3495b6682569",
-      "idea_version": "IDEAV-4d0d5bb73132a09f",
-      "idea_version_started_at": "2026-12-19T09:56:25Z",
-      "ticker": "ADANIPORTS",
-      "company": "Adani Ports and Special Economic Zone",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The NCLT approval for the ₹85 crore acquisition of Tuticorin Coal Terminal allows the company to integrate a strategic asset into its port network at a relatively low cost.",
-      "why_now": "The final regulatory clearance from the National Company Law Tribunal (NCLT) was reported on December 19, 2026, removing the last legal hurdle for the transaction.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 15,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-1968ed3ab291"
-      ],
-      "primary_source_event_id": "EVT-1968ed3ab291",
-      "source_headlines": [
-        "APSEZ wins NCLT approval for ₹85 crore Tuticorin Coal Terminal acquisition"
-      ],
-      "source_headline": "APSEZ wins NCLT approval for ₹85 crore Tuticorin Coal Terminal acquisition",
-      "source_url": "https://www.thehindubusinessline.com/economy/logistics/apsez-wins-nclt-approval-for-85-crore-tuticorin-coal-terminal-acquisition/article71834635.ece",
-      "source_name": "The Hindu BusinessLine",
-      "materiality_max": 97,
-      "newest_source_at": "2026-12-19T09:44:28Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-19T09:56:25Z",
-      "updated_at": "2026-12-19T09:56:25Z",
-      "decay_at": "2026-12-20T21:44:28Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -314177,6 +314042,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-128012fdf966",
+      "idea_version": "IDEAV-43b55429d9c43f61",
+      "idea_version_started_at": "2026-12-19T10:15:57Z",
+      "ticker": "AMKR",
+      "company": "Amkor Technology",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The completion of the Songdo facility in Incheon expands the company's advanced packaging capacity for AI semiconductors, directly increasing its revenue-generating potential in a high-growth segment.",
+      "why_now": "The facility completion was announced on 2026-12-19, marking the transition from capital expenditure to operational capacity.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-eff4cca5387d"
+      ],
+      "primary_source_event_id": "EVT-eff4cca5387d",
+      "source_headlines": [
+        "Amkor Korea completes Songdo test building, Incheon AI semiconductor industry leaps forward"
+      ],
+      "source_headline": "앰코코리아 송도 테스트동 준공, 인천 AI 반도체산업 도약",
+      "source_url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284112",
+      "source_name": "Business Korea — All Articles (CDN)",
+      "materiality_max": 94,
+      "newest_source_at": "2026-12-19T09:45:33Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-19T10:15:57Z",
+      "updated_at": "2026-12-19T10:15:57Z",
+      "decay_at": "2026-12-20T21:45:33Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-47ec7c967504",
       "idea_version": "IDEAV-b9e9704bb7b34c22",
       "idea_version_started_at": "2026-12-18T05:18:49Z",
@@ -315959,6 +315894,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-3495b6682569",
+      "idea_version": "IDEAV-4d0d5bb73132a09f",
+      "idea_version_started_at": "2026-12-19T09:56:25Z",
+      "ticker": "ADANIPORTS",
+      "company": "Adani Ports and Special Economic Zone",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The NCLT approval for the ₹85 crore acquisition of Tuticorin Coal Terminal allows the company to integrate a strategic asset into its port network at a relatively low cost.",
+      "why_now": "The final regulatory clearance from the National Company Law Tribunal (NCLT) was reported on December 19, 2026, removing the last legal hurdle for the transaction.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 15,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-1968ed3ab291"
+      ],
+      "primary_source_event_id": "EVT-1968ed3ab291",
+      "source_headlines": [
+        "APSEZ wins NCLT approval for ₹85 crore Tuticorin Coal Terminal acquisition"
+      ],
+      "source_headline": "APSEZ wins NCLT approval for ₹85 crore Tuticorin Coal Terminal acquisition",
+      "source_url": "https://www.thehindubusinessline.com/economy/logistics/apsez-wins-nclt-approval-for-85-crore-tuticorin-coal-terminal-acquisition/article71834635.ece",
+      "source_name": "The Hindu BusinessLine",
+      "materiality_max": 97,
+      "newest_source_at": "2026-12-19T09:44:28Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-19T09:56:25Z",
+      "updated_at": "2026-12-19T09:56:25Z",
+      "decay_at": "2026-12-20T21:44:28Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-92e83afd6cf7",
       "idea_version": "IDEAV-8708aee1ffe96df9",
       "idea_version_started_at": "2026-12-19T06:37:33Z",
@@ -317264,14 +317271,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 564,
+    "total_count": 566,
     "shown_count": 499,
-    "hidden_count": 65,
+    "hidden_count": 67,
     "side_counts": {
       "long": {
-        "total_count": 295,
+        "total_count": 297,
         "shown_count": 250,
-        "hidden_count": 45
+        "hidden_count": 47
       },
       "short": {
         "total_count": 270,
@@ -317295,6 +317302,154 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-128012fdf966",
+        "idea_version": "IDEAV-43b55429d9c43f61",
+        "idea_version_started_at": "2026-12-19T10:15:57Z",
+        "ticker": "AMKR",
+        "company": "Amkor Technology",
+        "exchange": "NASDAQ",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The completion of the Songdo facility in Incheon expands the company's advanced packaging capacity for AI semiconductors, directly increasing its revenue-generating potential in a high-growth segment.",
+        "why_now": "The facility completion was announced on 2026-12-19, marking the transition from capital expenditure to operational capacity.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-eff4cca5387d"
+        ],
+        "primary_source_event_id": "EVT-eff4cca5387d",
+        "source_headlines": [
+          "Amkor Korea completes Songdo test building, Incheon AI semiconductor industry leaps forward"
+        ],
+        "source_headline": "앰코코리아 송도 테스트동 준공, 인천 AI 반도체산업 도약",
+        "source_url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284112",
+        "source_name": "Business Korea — All Articles (CDN)",
+        "materiality_max": 94,
+        "newest_source_at": "2026-12-19T09:45:33Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-19T10:15:57Z",
+        "updated_at": "2026-12-19T10:15:57Z",
+        "decay_at": "2026-12-20T21:45:33Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-20T21:45:33Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-3495b6682569",
+        "idea_version": "IDEAV-4d0d5bb73132a09f",
+        "idea_version_started_at": "2026-12-19T09:56:25Z",
+        "ticker": "ADANIPORTS",
+        "company": "Adani Ports and Special Economic Zone",
+        "exchange": "NSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The NCLT approval for the ₹85 crore acquisition of Tuticorin Coal Terminal allows the company to integrate a strategic asset into its port network at a relatively low cost.",
+        "why_now": "The final regulatory clearance from the National Company Law Tribunal (NCLT) was reported on December 19, 2026, removing the last legal hurdle for the transaction.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 15,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-1968ed3ab291"
+        ],
+        "primary_source_event_id": "EVT-1968ed3ab291",
+        "source_headlines": [
+          "APSEZ wins NCLT approval for ₹85 crore Tuticorin Coal Terminal acquisition"
+        ],
+        "source_headline": "APSEZ wins NCLT approval for ₹85 crore Tuticorin Coal Terminal acquisition",
+        "source_url": "https://www.thehindubusinessline.com/economy/logistics/apsez-wins-nclt-approval-for-85-crore-tuticorin-coal-terminal-acquisition/article71834635.ece",
+        "source_name": "The Hindu BusinessLine",
+        "materiality_max": 97,
+        "newest_source_at": "2026-12-19T09:44:28Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-19T09:56:25Z",
+        "updated_at": "2026-12-19T09:56:25Z",
+        "decay_at": "2026-12-20T21:44:28Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-20T21:44:28Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-da1a5506b4be",
         "idea_version": "IDEAV-7dcd5173ff62be4a",
@@ -346483,154 +346638,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-04ff478f1d78",
-        "idea_version": "IDEAV-3348ef6630d5d8de",
-        "idea_version_started_at": "2026-12-09T06:52:00Z",
-        "ticker": "TTKPRESTIG",
-        "company": "TTK Prestige Ltd",
-        "exchange": "NSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company is committing ₹500 crore in capex to expand product lines and distribution reach, which should drive long-term revenue growth.",
-        "why_now": "The investment plan was officially announced on 2026-12-09.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 18,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-f2c9642616e5"
-        ],
-        "primary_source_event_id": "EVT-f2c9642616e5",
-        "source_headlines": [
-          "TTK Prestige commits ₹500 crore investment over 3 years; plans 380 new products, 40% wider reach"
-        ],
-        "source_headline": "TTK Prestige commits ₹500 crore investment over 3 years; plans 380 new products, 40% wider reach",
-        "source_url": "https://www.cnbctv18.com/business/ttk-prestige-share-price-commits-500-crore-investment-plans-380-new-products-wider-reach-20051158.htm",
-        "source_name": "CNBC-TV18",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-09T06:17:11Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-09T06:52:00Z",
-        "updated_at": "2026-12-09T06:52:00Z",
-        "decay_at": "2026-12-10T18:17:11Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-12T06:27:23Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-3ca8f8fe21a8",
-        "idea_version": "IDEAV-9f58df8fb457eb9b",
-        "idea_version_started_at": "2026-12-09T11:52:34Z",
-        "ticker": "RIO",
-        "company": "Rio Tinto",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "A $2.9 billion investment in a Utah copper mine increases long-term production capacity for a critical industrial metal.",
-        "why_now": "The expansion project was announced on December 9, 2026.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "commodity_conditional",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-d0b86bb55787"
-        ],
-        "primary_source_event_id": "EVT-d0b86bb55787",
-        "source_headlines": [
-          "Rio Tinto plans $2.9bn expansion of Utah copper mine"
-        ],
-        "source_headline": "Rio Tinto plans $2.9bn expansion of Utah copper mine",
-        "source_url": "https://www.moneyweb.co.za/mineweb/rio-tinto-plans-2-9bn-expansion-of-utah-copper-mine/",
-        "source_name": "South Africa JSE / SENS — via Sharenet or Moneyweb (Africa completeness)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-09T06:06:29Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-06T06:28:20Z",
-        "updated_at": "2026-12-09T11:52:34Z",
-        "decay_at": "2026-12-10T18:06:29Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-12T06:27:23Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-54f8bd977a9e",
         "idea_version": "IDEAV-4a200c5d83f9b3de",
         "idea_version_started_at": "2026-12-09T06:28:54Z",
@@ -354401,7 +354408,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3498,
-    "live_count": 54,
+    "live_count": 52,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -354420,9 +354427,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2887,
-    "news_picked_today": 617,
-    "news_dropped_today": 2270
+    "news_seen_today": 2926,
+    "news_picked_today": 628,
+    "news_dropped_today": 2298
   },
   "book_momentum": {
     "live_count": 8,
