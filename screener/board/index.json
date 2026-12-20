@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T11:30:53Z",
+  "generated_at": "2026-12-20T11:40:32Z",
   "inbox": [
     {
       "inbox_id": "INB-20261220-166",
@@ -47,6 +47,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261220-192",
+      "headline": "After Rafale and Super Hornet defeat, Sweden’s Saab seals $2.1 billion deal for 16 more Gripen jets",
+      "headline_en": null,
+      "url": "https://www.livemint.com/industry/infrastructure/after-rafale-and-super-hornet-defeat-sweden-s-saab-seals-2-1-billion-deal-for-16-more-gripen-jets-11797764691598.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T11:29:49Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "Saab secured a $2.1 billion contract for 16 Gripen jets.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Saab secured a $2.1 billion contract for 16 Gripen jets.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Saab",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1025,6 +1074,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261220-190",
+      "headline": "CIRC (01763): DISCLOSEABLE TRANSACTION DEEMED DISPOSAL IN RELATION TO THE CAPITAL INCREASE OF CNGT",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1220/2026122000041.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-20T11:27:00Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "CIRC announced a discloseable transaction involving a capital increase of CNGT, representing a deemed disposal.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "CIRC announced a discloseable transaction involving a capital increase of CNGT, representing a deemed disposal.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "CIRC",
+          "ticker": "01763",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261220-189",
       "headline": "OpenAI faces harsher demands from lenders as doubts about its future grow",
       "headline_en": null,
@@ -1851,104 +1949,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261220-149",
-      "headline": "Signature Global to launch ₹12K crore projects in Gurugram by March: Pradeep Aggarwal",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/news/real-estate/signature-global-to-launch-12k-crore-projects-in-gurugram-by-march-pradeep-aggarwal/article71837741.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-20T09:15:19Z",
-      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
-      "prelim_note": "Signature Global announced a major project launch of Rs 12,000 crore.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Signature Global announced a major project launch of Rs 12,000 crore.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Signature Global",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261220-148",
-      "headline": "Signature Global to launch Rs 12,000 cr projects in Gurugram by March; to meet FY27 pre-sales target",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/industry/services/property-/-cstruction/signature-global-to-launch-rs-12000-cr-projects-in-gurugram-by-march-to-meet-fy27-pre-sales-target/articleshow/136892608.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-20T08:55:50Z",
-      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
-      "prelim_note": "Signature Global announced a major project launch of Rs 12,000 crore to meet FY27 targets.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Signature Global announced a major project launch of Rs 12,000 crore to meet FY27 targets.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Signature Global",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -354416,9 +354416,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1357,
-    "news_picked_today": 292,
-    "news_dropped_today": 1065
+    "news_seen_today": 1374,
+    "news_picked_today": 296,
+    "news_dropped_today": 1078
   },
   "book_momentum": {
     "live_count": 8,
