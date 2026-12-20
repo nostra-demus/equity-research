@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T11:42:40Z",
+  "generated_at": "2026-12-20T11:50:26Z",
   "inbox": [
     {
       "inbox_id": "INB-20261220-166",
@@ -96,6 +96,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261220-193",
+      "headline": "TAT Technologies Strikes $264 Million TurbineAero Deal to Expand in Asia-Pacific",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/tat-technologies-strikes-264-million-turbineaero-deal-expand-asia-pacific",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T11:12:05Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "TAT Technologies announced a $264 million acquisition of TurbineAero to expand its Asia-Pacific footprint.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "TAT Technologies announced a $264 million acquisition of TurbineAero to expand its Asia-Pacific footprint.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "TAT Technologies",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1900,55 +1949,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261220-138",
-      "headline": "‎First Avenue sells Hira Avenue project land for SAR70M, expects SAR2.45M profit",
-      "headline_en": null,
-      "url": "https://www.argaam.com/en/article/articledetail/id/1962284",
-      "source_name": "Argaam — Main News (English)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-20T11:24:00Z",
-      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
-      "prelim_note": "First Avenue sold land for SAR 70M, realizing a profit of SAR 2.45M.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "First Avenue sold land for SAR 70M, realizing a profit of SAR 2.45M.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "First Avenue",
-          "ticker": null,
-          "listing_country": "SA"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -310404,76 +310404,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-2fa1c211352e",
-      "idea_version": "IDEAV-b2f74985949a63af",
-      "idea_version_started_at": "2026-12-19T00:22:22Z",
-      "ticker": "TLRY",
-      "company": "Tilray Brands, Inc.",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The DEA judge's rejection of the Schedule 3 reclassification recommendation removes the primary near-term catalyst for federal legalization or tax relief, which is essential for the profitability of cannabis operators.",
-      "why_now": "The ruling was issued on December 18, 2026, directly invalidating the market's expectation of a near-term regulatory shift.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 62,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 16,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "policy_conditional",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-8caebeb465bd"
-      ],
-      "primary_source_event_id": "EVT-8caebeb465bd",
-      "source_headlines": [
-        "DEA judge rejects recommendation to reclassify marijuana to Schedule 3"
-      ],
-      "source_headline": "DEA judge rejects recommendation to reclassify marijuana to Schedule 3",
-      "source_url": "https://thehill.com/policy/healthcare/6292150-dea-judge-rejects-marijuana-rescheduling/",
-      "source_name": "The Hill — Homenews",
-      "materiality_max": 81,
-      "newest_source_at": "2026-12-18T23:42:51Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-19T00:22:22Z",
-      "updated_at": "2026-12-19T00:22:22Z",
-      "decay_at": "2026-12-20T11:42:51Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-143f98b0cc20",
       "idea_version": "IDEAV-d10a4c78b0927551",
       "idea_version_started_at": "2026-12-20T06:03:58Z",
@@ -315165,6 +315095,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-2fa1c211352e",
+      "idea_version": "IDEAV-b2f74985949a63af",
+      "idea_version_started_at": "2026-12-19T00:22:22Z",
+      "ticker": "TLRY",
+      "company": "Tilray Brands, Inc.",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The DEA judge's rejection of the Schedule 3 reclassification recommendation removes the primary near-term catalyst for federal legalization or tax relief, which is essential for the profitability of cannabis operators.",
+      "why_now": "The ruling was issued on December 18, 2026, directly invalidating the market's expectation of a near-term regulatory shift.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 62,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 16,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "policy_conditional",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-8caebeb465bd"
+      ],
+      "primary_source_event_id": "EVT-8caebeb465bd",
+      "source_headlines": [
+        "DEA judge rejects recommendation to reclassify marijuana to Schedule 3"
+      ],
+      "source_headline": "DEA judge rejects recommendation to reclassify marijuana to Schedule 3",
+      "source_url": "https://thehill.com/policy/healthcare/6292150-dea-judge-rejects-marijuana-rescheduling/",
+      "source_name": "The Hill — Homenews",
+      "materiality_max": 81,
+      "newest_source_at": "2026-12-18T23:42:51Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-19T00:22:22Z",
+      "updated_at": "2026-12-19T00:22:22Z",
+      "decay_at": "2026-12-20T11:42:51Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-603f208a2cc5",
       "idea_version": "IDEAV-7367dd9727871368",
       "idea_version_started_at": "2026-12-18T16:47:40Z",
@@ -317332,9 +317332,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 557,
+    "total_count": 558,
     "shown_count": 499,
-    "hidden_count": 58,
+    "hidden_count": 59,
     "side_counts": {
       "long": {
         "total_count": 291,
@@ -317342,9 +317342,9 @@
         "hidden_count": 41
       },
       "short": {
-        "total_count": 267,
+        "total_count": 268,
         "shown_count": 250,
-        "hidden_count": 17
+        "hidden_count": 18
       }
     },
     "retention": {
@@ -317363,6 +317363,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-2fa1c211352e",
+        "idea_version": "IDEAV-b2f74985949a63af",
+        "idea_version_started_at": "2026-12-19T00:22:22Z",
+        "ticker": "TLRY",
+        "company": "Tilray Brands, Inc.",
+        "exchange": "NASDAQ",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The DEA judge's rejection of the Schedule 3 reclassification recommendation removes the primary near-term catalyst for federal legalization or tax relief, which is essential for the profitability of cannabis operators.",
+        "why_now": "The ruling was issued on December 18, 2026, directly invalidating the market's expectation of a near-term regulatory shift.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 62,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 16,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "policy_conditional",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-8caebeb465bd"
+        ],
+        "primary_source_event_id": "EVT-8caebeb465bd",
+        "source_headlines": [
+          "DEA judge rejects recommendation to reclassify marijuana to Schedule 3"
+        ],
+        "source_headline": "DEA judge rejects recommendation to reclassify marijuana to Schedule 3",
+        "source_url": "https://thehill.com/policy/healthcare/6292150-dea-judge-rejects-marijuana-rescheduling/",
+        "source_name": "The Hill — Homenews",
+        "materiality_max": 81,
+        "newest_source_at": "2026-12-18T23:42:51Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-19T00:22:22Z",
+        "updated_at": "2026-12-19T00:22:22Z",
+        "decay_at": "2026-12-20T11:42:51Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-20T11:42:51Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-c534f287a00b",
         "idea_version": "IDEAV-a92b1a71895242dd",
@@ -354389,87 +354462,12 @@
         "archived_at": "2026-12-03T06:51:07Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-00ab669cee7e",
-        "idea_version": "IDEAV-5975e2f34ee6d031",
-        "idea_version_started_at": "2026-11-30T11:36:47Z",
-        "ticker": "4288",
-        "company": "Asumi HD Inc.",
-        "exchange": "TSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company is facing delisting, indicating severe financial distress and potential bankruptcy.",
-        "why_now": "The decision on delisting was announced on November 30, 2026.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 21,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "price and market expectations",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "unknown",
-        "thesis_type": "balance_sheet_survival",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-d8d7fd795010"
-        ],
-        "primary_source_event_id": "EVT-d8d7fd795010",
-        "source_headlines": [
-          "[TSE]Decision on Delisting, etc.:Asumi HD Inc."
-        ],
-        "source_headline": "[TSE]Decision on Delisting, etc.:Asumi HD Inc.",
-        "source_url": "https://www.jpx.co.jp/english/news/1021/20261130_18.html",
-        "source_name": "Japan Exchange Group (JPX) — Market News",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-30T03:15:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-30T11:36:47Z",
-        "updated_at": "2026-11-30T11:36:47Z",
-        "decay_at": "2026-12-01T15:15:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-03T03:49:39Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3489,
-    "live_count": 62,
+    "live_count": 61,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -354488,9 +354486,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1374,
-    "news_picked_today": 296,
-    "news_dropped_today": 1078
+    "news_seen_today": 1395,
+    "news_picked_today": 297,
+    "news_dropped_today": 1098
   },
   "book_momentum": {
     "live_count": 8,
