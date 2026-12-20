@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T01:11:57Z",
+  "generated_at": "2026-12-20T01:20:08Z",
   "inbox": [
     {
       "inbox_id": "INB-20261220-013",
@@ -100,6 +100,49 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261220-016",
+      "headline": "'Devastation in Gaza can't be allowed to occur again': Hakeem Jeffries opposes Israel weapons sale",
+      "headline_en": null,
+      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/devastation-gaza-cant-be-allowed-occur-again-hakeem-jeffries-opposes",
+      "source_name": "Middle East Eye",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T01:16:26Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "A senior US lawmaker's opposition to a weapons sale to Israel signals potential political friction and regulatory risk for defense-related exports.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 81,
+      "triage_reason": "A senior US lawmaker's opposition to a weapons sale to Israel signals potential political friction and regulatory risk for defense-related exports.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -595,6 +638,49 @@
         "event": 0,
         "size": 0,
         "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "macro",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261220-017",
+      "headline": "Russia’s ‘everywhere war’ includes over 400 incidents in Europe this year. Now the U.S. thinks it’s behind the destruction of a vital explosives plant",
+      "headline_en": null,
+      "url": "https://fortune.com/2026/12/19/russia-hybrid-war-grey-zone-attacks-europe-nato-ukraine-invasion-prva-iskra-serbia-explosives-plant/",
+      "source_name": "Fortune",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T23:55:29Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "Reports of Russian-backed sabotage against European defense infrastructure represent a significant escalation in geopolitical risk and potential supply chain disruption.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 46,
+      "triage_reason": "Reports of Russian-backed sabotage against European defense infrastructure represent a significant escalation in geopolitical risk and potential supply chain disruption.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 0,
+        "recency": 4,
         "materiality_label_floor": 10,
         "quantified": 0,
         "boost_weight": 1,
@@ -352243,7 +352329,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6262,
+    "inbox_unconsumed": 6264,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -352252,9 +352338,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 103,
-    "news_picked_today": 15,
-    "news_dropped_today": 88
+    "news_seen_today": 120,
+    "news_picked_today": 17,
+    "news_dropped_today": 103
   },
   "book_momentum": {
     "live_count": 8,
