@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-20T06:05:19Z",
+  "generated_at": "2026-12-20T06:13:31Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261220-097",
+      "headline": "JK Tyre lines up ₹6,000 crore capex over 3 years to expand capacity by 25%: CMD Singhania",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/companies/jk-tyre-lines-up-6000-crore-capex-over-3-years-to-expand-capacity-by-25-cmd-singhania/article71837485.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T06:02:08Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "JK Tyre announced a significant capacity expansion plan involving a 6,000 crore rupee investment over 3 years.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "JK Tyre announced a significant capacity expansion plan involving a 6,000 crore rupee investment over 3 years.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "JK Tyre & Industries",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261220-096",
       "headline": "Rs925.4 million lost in Bank of Maharashtra cyberattack?",
@@ -1466,6 +1515,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261220-098",
+      "headline": "Delhi Metro targets UAE expansion in deal with Dubai royal family member",
+      "headline_en": null,
+      "url": "https://www.arabianbusiness.com/business/delhi-metro-targets-uae-expansion-in-deal-with-dubai-royal-family-member",
+      "source_name": "Arabian Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T06:09:36Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "Delhi Metro is pursuing international expansion through a new partnership in the UAE.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 81,
+      "triage_reason": "Delhi Metro is pursuing international expansion through a new partnership in the UAE.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Delhi Metro Rail Corporation",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261220-082",
       "headline": "Trump’s 50% tariff threat on hangs over Canada auto sector as deadline nears",
       "headline_en": null,
@@ -1807,104 +1905,6 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261220-089",
-      "headline": "Pyxis Oncology Reports Responses in 13 of 22 Patients in Early Cancer Drug Combination Study",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/pyxis-oncology-reports-responses-13-22-patients-early-cancer-drug-combination-study",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-20T05:12:06Z",
-      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
-      "prelim_note": "Pyxis Oncology reported clinical trial results showing responses in 13 of 22 patients, a significant data point for a biotech firm.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 80,
-      "triage_reason": "Pyxis Oncology reported clinical trial results showing responses in 13 of 22 patients, a significant data point for a biotech firm.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "product"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Pyxis Oncology",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261220-073",
-      "headline": "Lyell Immunopharma’s CAR T Therapy Shows 92% Response Rate as FDA Filing Nears",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/lyell-immunopharmas-car-t-therapy-shows-92-response-rate-fda-filing-nears",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-20T04:12:05Z",
-      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
-      "prelim_note": "Lyell Immunopharma reported a 92% response rate for its CAR T therapy, a significant clinical milestone ahead of an FDA filing.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 80,
-      "triage_reason": "Lyell Immunopharma reported a 92% response rate for its CAR T therapy, a significant clinical milestone ahead of an FDA filing.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "product"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Lyell Immunopharma",
-          "ticker": "LYEL",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -353740,9 +353740,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 573,
-    "news_picked_today": 113,
-    "news_dropped_today": 460
+    "news_seen_today": 591,
+    "news_picked_today": 115,
+    "news_dropped_today": 476
   },
   "book_momentum": {
     "live_count": 8,
