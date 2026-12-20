@@ -1,6 +1,56 @@
 {
-  "generated_at": "2026-12-20T10:20:36Z",
+  "generated_at": "2026-12-20T10:29:50Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261220-166",
+      "headline": "GLOBALSTRAT (08007): INSIDE INFORMATION (1) ESTABLISHMENT OF INDEPENDENT BOARD COMMITTEE; (2) POSTPONEMENT OF BOARD MEETING; (3) POSSIBLE DELAY IN PUBLICATION OF FY2026 ANNUAL RESULTS; (4) POSSIBLE DELAY IN PUBLICATION OF FY2026 ANNUAL REPORT; AND (5) POSSIBLE SUSPENSION OF TRADING",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/gem/2026/1220/2026122000021.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-20T10:19:00Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "The company announced a possible delay in financial reporting and a potential trading suspension, indicating severe financial or operational distress.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The company announced a possible delay in financial reporting and a potential trading suspension, indicating severe financial or operational distress.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress",
+        "accounting_restatement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "GLOBALSTRAT",
+          "ticker": "08007",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261220-106",
       "headline": "‎NADEC signs SAR370M deal to acquire Nada’s dairy herd, supply milk for 20 years",
@@ -47,6 +97,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261220-171",
+      "headline": "Saudi Acwa finalizes $500m Hamriyah desalination project in UAE",
+      "headline_en": null,
+      "url": "https://english.mubasher.info/news/21593833/Saudi-Acwa-finalizes-500m-Hamriyah-desalination-project-in-UAE",
+      "source_name": "Mubasher — Saudi Tadawul (TDWL) News, English",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T09:59:19Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "ACWA Power finalized a $500 million desalination project in the UAE.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "ACWA Power finalized a $500 million desalination project in the UAE.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ACWA Power",
+          "ticker": null,
+          "listing_country": "SA"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -829,6 +928,55 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261220-167",
+      "headline": "GF HEALTHCARE (08143): SUPPLEMENTAL ANNOUNCEMENT MAJOR TRANSACTION IN RELATION TO ACQUISITION OF INTERESTS IN LIMITED PARTNERSHIP",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/gem/2026/1220/2026122000017.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-20T10:16:00Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "The company provided a supplemental announcement regarding a previously disclosed major acquisition of interests in a limited partnership.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "The company provided a supplemental announcement regarding a previously disclosed major acquisition of interests in a limited partnership.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "GF HEALTHCARE",
+          "ticker": "08143",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1803,153 +1951,6 @@
           "name": "IDBI Bank",
           "ticker": null,
           "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261220-165",
-      "headline": "Paris airport imposes passenger tax to help pay for express train",
-      "headline_en": null,
-      "url": "https://gulfnews.com/world/europe/paris-airport-imposes-passenger-tax-to-help-pay-for-express-train-1.500790351",
-      "source_name": "Gulf News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-20T09:51:52Z",
-      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
-      "prelim_note": "The imposition of a new passenger tax at Paris airports increases operational costs and may impact passenger demand.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "The imposition of a new passenger tax at Paris airports increases operational costs and may impact passenger demand.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Groupe ADP",
-          "ticker": null,
-          "listing_country": "FR"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261220-131",
-      "headline": "Google researcher becomes latest to quit over AI fears as he warns of 'Chernobyl' moment",
-      "headline_en": null,
-      "url": "https://www.thenationalnews.com/future/technology/2026/12/20/google-researcher-latest-to-quit-on-ai-fears-warning-of-chernobyl-moment/",
-      "source_name": "The National — All News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-20T06:49:51Z",
-      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
-      "prelim_note": "The departure of a key AI researcher citing existential risks highlights ongoing internal governance and reputational challenges for Google's AI development.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "The departure of a key AI researcher citing existential risks highlights ongoing internal governance and reputational challenges for Google's AI development.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Alphabet Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261220-119",
-      "headline": "Don Quijote operator reports data leak affecting over 748,000 customers",
-      "headline_en": null,
-      "url": "https://mainichi.jp/english/articles/20261220/p2g/00m/0bu/022000c",
-      "source_name": "The Mainichi",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-20T06:48:16Z",
-      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
-      "prelim_note": "Pan Pacific International Holdings (Don Quijote operator) reports a data leak affecting 748,000 customers, posing reputational and legal risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Pan Pacific International Holdings (Don Quijote operator) reports a data leak affecting 748,000 customers, posing reputational and legal risk.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "cybersecurity"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Pan Pacific International Holdings",
-          "ticker": null,
-          "listing_country": "JP"
         }
       ],
       "size_bucket": "large",
@@ -354205,9 +354206,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1156,
-    "news_picked_today": 248,
-    "news_dropped_today": 908
+    "news_seen_today": 1190,
+    "news_picked_today": 257,
+    "news_dropped_today": 933
   },
   "book_momentum": {
     "live_count": 8,
