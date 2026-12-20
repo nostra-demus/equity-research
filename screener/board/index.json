@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T00:04:52Z",
+  "generated_at": "2026-12-20T00:06:18Z",
   "inbox": [
     {
       "inbox_id": "INB-20261220-001",
@@ -309128,6 +309128,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-0690599448a8",
+      "idea_version": "IDEAV-6450ef6be78b36b0",
+      "idea_version_started_at": "2026-12-20T00:05:17Z",
+      "ticker": "RWE.DE",
+      "company": "RWE AG",
+      "exchange": "XETRA",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Germany may need 50 new power plants to maintain its electricity supply, which will drive significant capital expenditure for power generation companies.",
+      "why_now": "The need for new power plants is an immediate concern for Germany's energy security.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 62,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 16,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "sector_cycle",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-3edc9a1616d1"
+      ],
+      "primary_source_event_id": "EVT-3edc9a1616d1",
+      "source_headlines": [
+        "Germany May Need 50 New Power Plants to Keep the Lights On"
+      ],
+      "source_headline": "Germany May Need 50 New Power Plants to Keep the Lights On",
+      "source_url": "https://oilprice.com/Energy/Energy-General/Germany-May-Need-50-New-Power-Plants-to-Keep-the-Lights-On.html",
+      "source_name": "OilPrice.com",
+      "materiality_max": 55,
+      "newest_source_at": "2026-12-20T00:00:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-20T00:05:17Z",
+      "updated_at": "2026-12-20T00:05:17Z",
+      "decay_at": "2026-12-21T12:00:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-eaf659086da7",
       "idea_version": "IDEAV-a47c57e985a189ff",
       "idea_version_started_at": "2026-12-19T01:02:58Z",
@@ -310564,77 +310634,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-59066f739637",
-      "idea_version": "IDEAV-7e1e37663e848c73",
-      "idea_version_started_at": "2026-12-17T01:19:25Z",
-      "ticker": "WTRG",
-      "company": "Essential Utilities, Inc.",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "American Water Works filed Form 425 M&A disclosures indicating an ongoing business combination process targeting Essential Utilities.",
-      "why_now": "Form 425 regulatory filings were submitted on December 16, 2026.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 77,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 20,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-b52f055c986d",
-        "EVT-fd79701fde07"
-      ],
-      "primary_source_event_id": "EVT-b52f055c986d",
-      "source_headlines": [
-        "425 - American Water Works Company, Inc. (0001410636) (Filed by)",
-        "425 - Essential Utilities, Inc. (0000078128) (Subject)"
-      ],
-      "source_headline": "425 - American Water Works Company, Inc. (0001410636) (Filed by)",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/1410636/000119312526499486/0001193125-26-499486-index.htm",
-      "source_name": "SEC EDGAR — Latest 425 (M&A Business-Combination Communications)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-16T21:47:50Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-17T01:19:25Z",
-      "updated_at": "2026-12-17T01:19:25Z",
-      "decay_at": "2026-12-18T09:47:50Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-4b467da5d4b8",
       "idea_version": "IDEAV-4f2a83d3b9fd7c25",
       "idea_version_started_at": "2026-12-17T23:49:37Z",
@@ -311407,76 +311406,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-8e38ef15bf4e",
-      "idea_version": "IDEAV-97641e63c4396ca3",
-      "idea_version_started_at": "2026-12-17T01:43:01Z",
-      "ticker": "RTX",
-      "company": "RTX Corporation",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company secured a $2.7 billion contract for NATO Patriot interceptors, providing a significant, multi-year revenue tailwind for its defense segment.",
-      "why_now": "The contract award was announced on December 16, 2026.",
-      "conviction": 85,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 66,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-7aa0702ec502"
-      ],
-      "primary_source_event_id": "EVT-7aa0702ec502",
-      "source_headlines": [
-        "RTX And MBDA Joint Venture Win $2.7 Billion For NATO Patriot Interceptors"
-      ],
-      "source_headline": "RTX And MBDA Joint Venture Win $2.7 Billion For NATO Patriot Interceptors",
-      "source_url": "https://www.defensedaily.com/rtx-and-mbda-joint-venture-win-2-7-billion-for-nato-patriot-interceptors/international/",
-      "source_name": "Defense Daily",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-16T22:15:31Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-17T01:43:01Z",
-      "updated_at": "2026-12-17T01:43:01Z",
-      "decay_at": "2026-12-18T10:15:31Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-969a2817844c",
       "idea_version": "IDEAV-e9ae6d58d8e653cc",
       "idea_version_started_at": "2026-12-18T02:08:12Z",
@@ -311751,76 +311680,6 @@
       "surfaced_at": "2026-12-18T05:18:49Z",
       "updated_at": "2026-12-18T05:18:49Z",
       "decay_at": "2026-12-19T16:28:31Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-b1db4cfd6b4d",
-      "idea_version": "IDEAV-006d1821b3c0f7d5",
-      "idea_version_started_at": "2026-12-17T01:43:01Z",
-      "ticker": "RYCEY",
-      "company": "Rolls-Royce Holdings",
-      "exchange": "OQX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company was awarded a 600 million pound contract for Royal Navy submarine reactors, bolstering its long-term defense order book.",
-      "why_now": "The contract win was announced on December 16, 2026.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-696bfee21b19"
-      ],
-      "primary_source_event_id": "EVT-696bfee21b19",
-      "source_headlines": [
-        "Rolls Royce Wins 600 Million Pound Submarine Reactor Contract With The Royal Navy"
-      ],
-      "source_headline": "Rolls Royce Wins 600 Million Pound Submarine Reactor Contract With The Royal Navy",
-      "source_url": "https://www.nasdaq.com/articles/rolls-royce-wins-600-million-pound-submarine-reactor-contract-royal-navy",
-      "source_name": "Nasdaq",
-      "materiality_max": 88,
-      "newest_source_at": "2026-12-16T23:20:02Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-17T01:43:01Z",
-      "updated_at": "2026-12-17T01:43:01Z",
-      "decay_at": "2026-12-18T11:20:02Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -313262,79 +313121,6 @@
       "surfaced_at": "2026-12-17T02:02:11Z",
       "updated_at": "2026-12-17T02:02:11Z",
       "decay_at": "2026-12-18T12:08:54Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-083270c0e35b",
-      "idea_version": "IDEAV-e96895f2d3dd9057",
-      "idea_version_started_at": "2026-12-17T01:43:01Z",
-      "ticker": "ROKU",
-      "company": "Roku, Inc.",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Fox Corporation's acquisition of Roku provides a clear exit premium for shareholders and integrates Roku's platform into a major media conglomerate.",
-      "why_now": "The acquisition was reported on December 16, 2026.",
-      "conviction": 80,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-939558460de7"
-      ],
-      "primary_source_event_id": "EVT-939558460de7",
-      "source_headlines": [
-        "Fox Corporation Reports Acquisition of Roku, Inc. and Supplemental Segment Information"
-      ],
-      "source_headline": "Fox Corporation Reports Acquisition of Roku, Inc. and Supplemental Segment Information",
-      "source_url": "https://www.nasdaq.com/articles/fox-corporation-reports-acquisition-roku-inc-and-supplemental-segment-information",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-16T22:59:41Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-17T01:43:01Z",
-      "updated_at": "2026-12-17T01:43:01Z",
-      "decay_at": "2026-12-18T10:59:41Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -315132,79 +314918,6 @@
       "promoted_signal_id": null,
       "feedback": null,
       "stale": true
-    },
-    {
-      "idea_id": "IDEA-df7fd101fc49",
-      "idea_version": "IDEAV-6711828670494489",
-      "idea_version_started_at": "2026-12-17T02:02:11Z",
-      "ticker": "EVRI",
-      "company": "Evri",
-      "exchange": null,
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Evri is facing allegations of incorrectly categorizing parcels daily amid a fraud probe, which could lead to regulatory action and reputational damage.",
-      "why_now": "The allegations and probe are current as of December 17, 2026.",
-      "conviction": 45,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 44,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 13,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-d36822665fa8"
-      ],
-      "primary_source_event_id": "EVT-d36822665fa8",
-      "source_headlines": [
-        "Evri incorrectly categorises parcels daily, couriers say amid fraud probe"
-      ],
-      "source_headline": "Evri incorrectly categorises parcels daily, couriers say amid fraud probe",
-      "source_url": "https://www.independent.co.uk/news/business/serious-fraud-office-press-association-issues-nca-west-yorkshire-b3104221.html",
-      "source_name": "The Independent — Business",
-      "materiality_max": 87,
-      "newest_source_at": "2026-12-17T00:01:50Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-17T02:02:11Z",
-      "updated_at": "2026-12-17T02:02:11Z",
-      "decay_at": "2026-12-18T12:01:50Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
     }
   ],
   "ideas_archive": {
@@ -315217,33 +314930,33 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 566,
+    "total_count": 561,
     "shown_count": 499,
-    "hidden_count": 67,
+    "hidden_count": 62,
     "side_counts": {
       "long": {
-        "total_count": 302,
+        "total_count": 298,
         "shown_count": 250,
-        "hidden_count": 52
+        "hidden_count": 48
       },
       "short": {
-        "total_count": 265,
+        "total_count": 264,
         "shown_count": 250,
-        "hidden_count": 15
+        "hidden_count": 14
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2846,
-      "oldest_retained_at": "2026-11-29T15:32:15Z",
+      "evicted_count": 2851,
+      "oldest_retained_at": "2026-11-29T16:36:27Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1775,
-          "oldest_retained_at": "2026-12-06T12:33:35Z"
+          "evicted_count": 1779,
+          "oldest_retained_at": "2026-12-06T15:21:35Z"
         },
         "short": {
-          "evicted_count": 1075,
-          "oldest_retained_at": "2026-11-29T15:32:15Z"
+          "evicted_count": 1076,
+          "oldest_retained_at": "2026-11-29T16:36:27Z"
         }
       }
     },
@@ -319862,8 +319575,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-18T12:01:50Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-20T00:05:28Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -319935,8 +319648,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-18T11:20:02Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-20T00:05:28Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -320011,8 +319724,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-18T10:59:41Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-20T00:05:28Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -320084,8 +319797,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-18T10:15:31Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-20T00:05:28Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -320233,8 +319946,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-18T09:47:50Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-20T00:05:28Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -352378,8 +352091,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3461,
-    "live_count": 48,
+    "surfaced_total": 3462,
+    "live_count": 49,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
