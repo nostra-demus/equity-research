@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T04:35:13Z",
+  "generated_at": "2026-12-20T04:44:03Z",
   "inbox": [
     {
       "inbox_id": "INB-20261220-069",
@@ -789,6 +789,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261220-072",
+      "headline": "Maharashtra Bank Cyber Attack: ₹92 crore defrauded from two major accounts, one linked to govt scheme — What we know",
+      "headline_en": null,
+      "url": "https://www.livemint.com/industry/banking/bank-of-maharashtra-s-rs-92-crore-fraud-two-major-accounts-one-linked-to-govt-scheme-targeted-what-we-know-so-far-11797738241128.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T04:15:40Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "Bank of Maharashtra reported a cyber fraud incident involving 92 crore rupees, indicating operational risk and potential financial loss.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 84,
+      "triage_reason": "Bank of Maharashtra reported a cyber fraud incident involving 92 crore rupees, indicating operational risk and potential financial loss.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "cybersecurity",
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Bank of Maharashtra",
+          "ticker": "MAHABANK",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261220-058",
       "headline": "Cyberfraud At Bank of Maharashtra: BCCI, State Scheme Accounts Hit — Here's What Happened",
       "headline_en": null,
@@ -1246,6 +1296,55 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261220-073",
+      "headline": "Lyell Immunopharma’s CAR T Therapy Shows 92% Response Rate as FDA Filing Nears",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/lyell-immunopharmas-car-t-therapy-shows-92-response-rate-fda-filing-nears",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T04:12:05Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "Lyell Immunopharma reported a 92% response rate for its CAR T therapy, a significant clinical milestone ahead of an FDA filing.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 80,
+      "triage_reason": "Lyell Immunopharma reported a 92% response rate for its CAR T therapy, a significant clinical milestone ahead of an FDA filing.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "product"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Lyell Immunopharma",
+          "ticker": "LYEL",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1813,92 +1912,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261220-071",
-      "headline": "Inter-state office shift of company barred while IBC plan faces appeal: Supreme Court",
-      "headline_en": null,
-      "url": "https://www.deccanherald.com/india/inter-state-office-shift-of-company-barred-while-ibc-plan-faces-appeal-supreme-court-4261122",
-      "source_name": "Deccan Herald",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-20T04:23:22Z",
-      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
-      "prelim_note": "The Supreme Court has barred an inter-state office shift for a company undergoing an IBC process, creating legal and operational uncertainty.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 61,
-      "triage_reason": "The Supreme Court has barred an inter-state office shift for a company undergoing an IBC process, creating legal and operational uncertainty.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261220-066",
-      "headline": "Bhopal Utilises Only 72% Of ₹283 Crore Clean Air Funds, NGT Seeks Action-Taken Report Within Two Weeks",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/bhopal/bhopal-utilises-only-72-of-283-crore-clean-air-funds-ngt-seeks-action-taken-report-within-two-weeks",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-20T03:58:56Z",
-      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
-      "prelim_note": "The National Green Tribunal is seeking an action-taken report regarding the underutilization of 283 crore in clean air funds in Bhopal.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 61,
-      "triage_reason": "The National Green Tribunal is seeking an action-taken report regarding the underutilization of 283 crore in clean air funds in Bhopal.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -309792,76 +309805,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-75faeacb3b26",
-      "idea_version": "IDEAV-2817573b0d942b00",
-      "idea_version_started_at": "2026-12-18T18:50:07Z",
-      "ticker": "TLRY",
-      "company": "Tilray Brands",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Tilray Brands is acquiring Carlsberg's Canadian unit for $100 million, which will expand its market presence and product offerings in the Canadian beverage sector.",
-      "why_now": "The acquisition was announced on December 18, 2026.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-c28c11bc0f84"
-      ],
-      "primary_source_event_id": "EVT-c28c11bc0f84",
-      "source_headlines": [
-        "Cannabis and alcohol company Tilray to buy Carlsberg’s Canadian unit for $100-million"
-      ],
-      "source_headline": "Cannabis and alcohol company Tilray to buy Carlsberg’s Canadian unit for $100-million",
-      "source_url": "https://www.theglobeandmail.com/business/article-tilray-to-buy-carlsbergs-canadian-unit-for-100-million/",
-      "source_name": "The Globe and Mail",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-18T16:41:03Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-18T18:50:07Z",
-      "updated_at": "2026-12-18T18:50:07Z",
-      "decay_at": "2026-12-20T04:41:03Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-cbc33ddc581c",
       "idea_version": "IDEAV-1230131f8d53b7d3",
       "idea_version_started_at": "2026-12-19T07:41:11Z",
@@ -313553,6 +313496,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-75faeacb3b26",
+      "idea_version": "IDEAV-2817573b0d942b00",
+      "idea_version_started_at": "2026-12-18T18:50:07Z",
+      "ticker": "TLRY",
+      "company": "Tilray Brands",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Tilray Brands is acquiring Carlsberg's Canadian unit for $100 million, which will expand its market presence and product offerings in the Canadian beverage sector.",
+      "why_now": "The acquisition was announced on December 18, 2026.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-c28c11bc0f84"
+      ],
+      "primary_source_event_id": "EVT-c28c11bc0f84",
+      "source_headlines": [
+        "Cannabis and alcohol company Tilray to buy Carlsberg’s Canadian unit for $100-million"
+      ],
+      "source_headline": "Cannabis and alcohol company Tilray to buy Carlsberg’s Canadian unit for $100-million",
+      "source_url": "https://www.theglobeandmail.com/business/article-tilray-to-buy-carlsbergs-canadian-unit-for-100-million/",
+      "source_name": "The Globe and Mail",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-18T16:41:03Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-18T18:50:07Z",
+      "updated_at": "2026-12-18T18:50:07Z",
+      "decay_at": "2026-12-20T04:41:03Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-592c16bb26a8",
       "idea_version": "IDEAV-d39f837e124b5514",
       "idea_version_started_at": "2026-12-18T16:47:40Z",
@@ -316502,14 +316515,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 559,
+    "total_count": 560,
     "shown_count": 499,
-    "hidden_count": 60,
+    "hidden_count": 61,
     "side_counts": {
       "long": {
-        "total_count": 295,
+        "total_count": 296,
         "shown_count": 250,
-        "hidden_count": 45
+        "hidden_count": 46
       },
       "short": {
         "total_count": 265,
@@ -316533,6 +316546,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-75faeacb3b26",
+        "idea_version": "IDEAV-2817573b0d942b00",
+        "idea_version_started_at": "2026-12-18T18:50:07Z",
+        "ticker": "TLRY",
+        "company": "Tilray Brands",
+        "exchange": "NASDAQ",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Tilray Brands is acquiring Carlsberg's Canadian unit for $100 million, which will expand its market presence and product offerings in the Canadian beverage sector.",
+        "why_now": "The acquisition was announced on December 18, 2026.",
+        "conviction": 55,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-c28c11bc0f84"
+        ],
+        "primary_source_event_id": "EVT-c28c11bc0f84",
+        "source_headlines": [
+          "Cannabis and alcohol company Tilray to buy Carlsberg’s Canadian unit for $100-million"
+        ],
+        "source_headline": "Cannabis and alcohol company Tilray to buy Carlsberg’s Canadian unit for $100-million",
+        "source_url": "https://www.theglobeandmail.com/business/article-tilray-to-buy-carlsbergs-canadian-unit-for-100-million/",
+        "source_name": "The Globe and Mail",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-18T16:41:03Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-18T18:50:07Z",
+        "updated_at": "2026-12-18T18:50:07Z",
+        "decay_at": "2026-12-20T04:41:03Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-20T04:41:03Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-6eaa39d0c07c",
         "idea_version": "IDEAV-12832e68548fea27",
@@ -345579,81 +345665,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-8dbe5ec41352",
-        "idea_version": "IDEAV-1899e15b3b4a1a0f",
-        "idea_version_started_at": "2026-12-09T00:22:44Z",
-        "ticker": "EA",
-        "company": "Electronic Arts",
-        "exchange": "NASDAQ",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Reports indicate the company is nearing a deal to combine with Savvy Games Group, which would likely provide a significant capital infusion and strategic alignment with Saudi sovereign wealth interests.",
-        "why_now": "The report emerged on December 8, 2026; timing unproven — thesis is directional.",
-        "conviction": 50,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-9b8c5d4b960e"
-        ],
-        "primary_source_event_id": "EVT-9b8c5d4b960e",
-        "source_headlines": [
-          "Saudi Arabia nears deal to combine EA and Savvy Games"
-        ],
-        "source_headline": "Saudi Arabia nears deal to combine EA and Savvy Games",
-        "source_url": "https://www.ft.com/content/b91adad7-1ab5-43fd-909b-de193e12491c?syn-25a6b1a6=1",
-        "source_name": "Financial Times",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-08T21:41:31Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-09T00:22:44Z",
-        "updated_at": "2026-12-09T00:22:44Z",
-        "decay_at": "2026-12-10T09:41:31Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-11T21:56:02Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-0c6d82b4b0e4",
         "idea_version": "IDEAV-d7eacffad9ce9c3a",
         "idea_version_started_at": "2026-12-08T22:33:45Z",
@@ -353645,7 +353656,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3471,
-    "live_count": 49,
+    "live_count": 48,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -353664,9 +353675,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 401,
-    "news_picked_today": 78,
-    "news_dropped_today": 323
+    "news_seen_today": 410,
+    "news_picked_today": 80,
+    "news_dropped_today": 330
   },
   "book_momentum": {
     "live_count": 8,
