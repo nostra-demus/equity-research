@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T09:39:45Z",
+  "generated_at": "2026-12-20T09:49:06Z",
   "inbox": [
     {
       "inbox_id": "INB-20261220-106",
@@ -96,6 +96,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261220-152",
+      "headline": "Embattled South East Water put up for sale",
+      "headline_en": null,
+      "url": "https://www.cityam.com/embattled-south-east-water-put-up-for-sale/",
+      "source_name": "City A.M.",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T09:44:00Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "South East Water has been put up for sale, representing a major corporate event for the utility provider.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "South East Water has been put up for sale, representing a major corporate event for the utility provider.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "strategic_review",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "strategic_review"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "South East Water",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1922,55 +1971,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261220-139",
-      "headline": "Bank of Maharashtra Cyberfraud: OTP Facility Tampered; Over 1,100 Transactions Made, Say Police",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/india/bank-of-maharashtra-cyberfraud-otp-facility-tampered-over-1-100-transactions-made-say-police-12489786#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-20T08:00:58Z",
-      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
-      "prelim_note": "Bank of Maharashtra reported a cyberfraud incident involving over 1,100 unauthorized transactions.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 86,
-      "triage_reason": "Bank of Maharashtra reported a cyberfraud incident involving over 1,100 unauthorized transactions.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "cybersecurity"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Bank of Maharashtra",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -354081,9 +354081,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1045,
-    "news_picked_today": 227,
-    "news_dropped_today": 818
+    "news_seen_today": 1064,
+    "news_picked_today": 229,
+    "news_dropped_today": 835
   },
   "book_momentum": {
     "live_count": 8,
