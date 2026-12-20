@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T09:49:48Z",
+  "generated_at": "2026-12-20T09:54:07Z",
   "inbox": [
     {
       "inbox_id": "INB-20261220-106",
@@ -1868,6 +1868,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261220-156",
+      "headline": "Bank of Maharashtra Cyber-Attack: BCCI Says Its Funds 'Fully Secure', Entire Amount Reversed",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/india/bank-of-maharashtra-cyber-attack-bcci-says-its-funds-fully-secure-entire-amount-reversed-12489965#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T09:03:12Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "A cyber-attack on a bank is material, though the recovery of funds mitigates the impact.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 86,
+      "triage_reason": "A cyber-attack on a bank is material, though the recovery of funds mitigates the impact.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Bank of Maharashtra",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261220-141",
       "headline": "Saudi Arabia’s Moneymoon raises $6 million to scale P2P lending",
       "headline_en": null,
@@ -1912,65 +1961,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261220-143",
-      "headline": "NextDC prepares for boardroom stoush with Goodman, Digital Realty",
-      "headline_en": null,
-      "url": "https://www.afr.com/technology/nextdc-prepares-for-boardroom-stoush-with-goodman-digital-realty-20261220-p61nta?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-20T09:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
-      "prelim_note": "NextDC is facing a potential boardroom conflict with major stakeholders Goodman and Digital Realty.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 86,
-      "triage_reason": "NextDC is facing a potential boardroom conflict with major stakeholders Goodman and Digital Realty.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "NextDC",
-          "ticker": null,
-          "listing_country": "AU"
-        },
-        {
-          "name": "Goodman Group",
-          "ticker": null,
-          "listing_country": "AU"
-        },
-        {
-          "name": "Digital Realty",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -354081,9 +354071,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1064,
-    "news_picked_today": 229,
-    "news_dropped_today": 835
+    "news_seen_today": 1084,
+    "news_picked_today": 236,
+    "news_dropped_today": 848
   },
   "book_momentum": {
     "live_count": 8,
