@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T02:22:39Z",
+  "generated_at": "2026-12-20T02:35:29Z",
   "inbox": [
     {
       "inbox_id": "INB-20261220-021",
@@ -88,6 +88,55 @@
       ],
       "issuer_linkage": "macro",
       "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261220-040",
+      "headline": "Bucks fined $15 mil, lose 2 first-round picks and GM Horst is suspended for salary cap circumvention",
+      "headline_en": null,
+      "url": "https://japantoday.com/category/sports/bucks-fined-15m-lose-2-first-round-picks-and-gm-horst-is-suspended-for-salary-cap-circumvention",
+      "source_name": "Japan Today",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T02:29:02Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "The Milwaukee Bucks were fined $15 million and lost draft picks for salary cap violations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 93,
+      "triage_reason": "The Milwaukee Bucks were fined $15 million and lost draft picks for salary cap violations.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Milwaukee Bucks",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -1327,6 +1376,55 @@
       ],
       "issuer_linkage": "macro",
       "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261220-039",
+      "headline": "Donald Trump’s Scottish golf resorts keep losing money",
+      "headline_en": null,
+      "url": "https://www.moneyweb.co.za/news/international/donald-trumps-scottish-golf-resorts-keep-losing-money/",
+      "source_name": "South Africa JSE / SENS — via Sharenet or Moneyweb (Africa completeness)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T02:00:33Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "Private company financial performance reporting.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 48,
+      "triage_reason": "Private company financial performance reporting.",
+      "region": "GB",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 35,
+      "rank_factors": {
+        "materiality": 35,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Trump Organization",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -353449,7 +353547,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6285,
+    "inbox_unconsumed": 6287,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
