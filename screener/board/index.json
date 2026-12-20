@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T15:36:51Z",
+  "generated_at": "2026-12-20T15:46:02Z",
   "inbox": [
     {
       "inbox_id": "INB-20261220-166",
@@ -47,6 +47,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261220-226",
+      "headline": "Vedanta plans ₹1 lakh crore investment in Bihar, eyes manufacturing facility and critical mineral reserves",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/vedanta-plans-rs-1-lakh-crore-investment-in-bihar-eyes-manufacturing-facility-and-critical-mineral-reserves-11797778553636.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T15:31:44Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "Vedanta announced a major capital expenditure plan of ₹1 lakh crore for manufacturing and mineral reserves in Bihar.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Vedanta announced a major capital expenditure plan of ₹1 lakh crore for manufacturing and mineral reserves in Bihar.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Vedanta",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1891,55 +1940,6 @@
           "name": "IDBI Bank",
           "ticker": null,
           "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261220-121",
-      "headline": "‎Acwa achieves financial close on SAR1.9 B Al Hamriyah IWP",
-      "headline_en": null,
-      "url": "https://www.argaam.com/en/article/articledetail/id/1962257",
-      "source_name": "Argaam — Main News (English)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-20T09:50:00Z",
-      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
-      "prelim_note": "ACWA Power reached financial close on a SAR 1.9 billion water project, securing funding for a major infrastructure development.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "ACWA Power reached financial close on a SAR 1.9 billion water project, securing funding for a major infrastructure development.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "ACWA Power",
-          "ticker": null,
-          "listing_country": "SA"
         }
       ],
       "size_bucket": "large",
@@ -354623,9 +354623,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2009,
-    "news_picked_today": 421,
-    "news_dropped_today": 1588
+    "news_seen_today": 2026,
+    "news_picked_today": 426,
+    "news_dropped_today": 1600
   },
   "book_momentum": {
     "live_count": 8,
