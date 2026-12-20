@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T07:19:11Z",
+  "generated_at": "2026-12-20T07:28:27Z",
   "inbox": [
     {
       "inbox_id": "INB-20261220-106",
@@ -1217,6 +1217,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261220-131",
+      "headline": "Google researcher becomes latest to quit over AI fears as he warns of 'Chernobyl' moment",
+      "headline_en": null,
+      "url": "https://www.thenationalnews.com/future/technology/2026/12/20/google-researcher-latest-to-quit-on-ai-fears-warning-of-chernobyl-moment/",
+      "source_name": "The National — All News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T06:49:51Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "The departure of a key AI researcher citing existential risks highlights ongoing internal governance and reputational challenges for Google's AI development.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "The departure of a key AI researcher citing existential risks highlights ongoing internal governance and reputational challenges for Google's AI development.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Alphabet Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261220-119",
       "headline": "Don Quijote operator reports data leak affecting over 748,000 customers",
       "headline_en": null,
@@ -1902,55 +1951,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261220-057",
-      "headline": "Mangaluru-CSMT Express derails near Ratnagiri in Maharashtra; no casualties",
-      "headline_en": null,
-      "url": "https://www.deccanherald.com/india/maharashtra/mangaluru-csmt-express-derails-near-ratnagiri-in-maharashtra-no-casualties-4261095",
-      "source_name": "Deccan Herald",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-20T03:27:22Z",
-      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
-      "prelim_note": "A train derailment causes operational disruption and potential liability for the rail operator.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 83,
-      "triage_reason": "A train derailment causes operational disruption and potential liability for the rail operator.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Indian Railways",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -354000,9 +354000,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 732,
-    "news_picked_today": 155,
-    "news_dropped_today": 577
+    "news_seen_today": 748,
+    "news_picked_today": 159,
+    "news_dropped_today": 589
   },
   "book_momentum": {
     "live_count": 8,
