@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-20T20:30:41Z",
+  "generated_at": "2026-12-20T20:35:39Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261220-254",
+      "headline": "FRW: Impairment of Big Chill Distribution [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.FRW?key=2924-03176740-3A709413",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-20T20:30:36Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "Freightways announced a material impairment charge regarding its Big Chill Distribution unit.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Freightways announced a material impairment charge regarding its Big Chill Distribution unit.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "accounting_restatement",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "accounting_restatement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Freightways",
+          "ticker": "FRW",
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261220-166",
       "headline": "GLOBALSTRAT (08007): INSIDE INFORMATION (1) ESTABLISHMENT OF INDEPENDENT BOARD COMMITTEE; (2) POSTPONEMENT OF BOARD MEETING; (3) POSSIBLE DELAY IN PUBLICATION OF FY2026 ANNUAL RESULTS; (4) POSSIBLE DELAY IN PUBLICATION OF FY2026 ANNUAL REPORT; AND (5) POSSIBLE SUSPENSION OF TRADING",
@@ -1884,49 +1933,6 @@
         "size": 0,
         "recency": 5,
         "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "geopolitical",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261220-182",
-      "headline": "Sudan army drone strike on displacement camp kills 13",
-      "headline_en": null,
-      "url": "https://www.newarab.com/news/sudan-army-drone-strike-displacement-camp-kills-13",
-      "source_name": "The New Arab",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-20T10:51:43Z",
-      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
-      "prelim_note": "A military drone strike on a displacement camp in Sudan resulted in 13 deaths, representing a significant escalation in the ongoing conflict.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "A military drone strike on a displacement camp in Sudan resulted in 13 deaths, representing a significant escalation in the ongoing conflict.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 9,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "geopolitical",
@@ -354410,9 +354416,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2664,
-    "news_picked_today": 564,
-    "news_dropped_today": 2100
+    "news_seen_today": 2682,
+    "news_picked_today": 566,
+    "news_dropped_today": 2116
   },
   "book_momentum": {
     "live_count": 8,
