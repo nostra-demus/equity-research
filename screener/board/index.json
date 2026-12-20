@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-20T05:54:07Z",
+  "generated_at": "2026-12-20T06:03:31Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261220-096",
+      "headline": "Rs925.4 million lost in Bank of Maharashtra cyberattack?",
+      "headline_en": null,
+      "url": "https://gulfnews.com/business/banking/rs9254-million-lost-in-bank-of-maharashtra-cyberattack-1.500789603",
+      "source_name": "Gulf News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T05:29:39Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "Bank of Maharashtra reportedly lost Rs925.4 million in a cyberattack, a significant financial impact.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Bank of Maharashtra reportedly lost Rs925.4 million in a cyberattack, a significant financial impact.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Bank of Maharashtra",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261220-085",
       "headline": "Essar Ports Wins Bid for $867-Million India Logistics Hub",
@@ -438,6 +487,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261220-092",
+      "headline": "Sintex targets ₹2,000 cr revenue in 3-4 years driven by category expansion",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/companies/sintex-targets-2000-cr-revenue-in-3-4-years-driven-by-category-expansion/article71837486.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T05:58:24Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "Sintex announced a specific revenue target of ₹2,000 crore over the next 3-4 years.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "Sintex announced a specific revenue target of ₹2,000 crore over the next 3-4 years.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Sintex",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261220-024",
       "headline": "Ashok Leyland sets up Indonesia subsidiary to expand commercial vehicle business in Southeast Asia",
       "headline_en": null,
@@ -479,6 +577,55 @@
           "name": "Ashok Leyland",
           "ticker": null,
           "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261220-090",
+      "headline": "US markets news: Micron posts stellar earnings - yet shares fall post results - Why are investors dumping AI chip stock?",
+      "headline_en": null,
+      "url": "https://www.livemint.com/market/stock-market-news/us-markets-news-micron-posts-stellar-earnings-yet-shares-fall-post-results-why-are-investors-dumping-ai-chip-stock-11797742852684.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T05:52:28Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "Micron reported strong earnings but shares fell, indicating market disappointment with guidance or valuation despite the beat.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "Micron reported strong earnings but shares fell, indicating market disappointment with guidance or valuation despite the beat.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Micron Technology",
+          "ticker": "MU",
+          "listing_country": "US"
         }
       ],
       "size_bucket": "large",
@@ -531,55 +678,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261220-084",
-      "headline": "Sintex targets Rs 2,000 cr revenue in 3-4 years driven by category expansion",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/industry/indl-goods/svs/paper-/-wood-/-glass/-plastic/-marbles/sintex-targets-rs-2000-cr-revenue-in-3-4-years-driven-by-category-expansion/articleshow/136889832.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-20T05:14:21Z",
-      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
-      "prelim_note": "Sintex has announced a specific revenue target of Rs 2,000 crore over the next 3-4 years driven by category expansion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Sintex has announced a specific revenue target of Rs 2,000 crore over the next 3-4 years driven by category expansion.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Sintex",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1803,98 +1901,6 @@
         {
           "name": "Lyell Immunopharma",
           "ticker": "LYEL",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261220-078",
-      "headline": "Japan’s tariff-free steel quota for EU to rise 10%",
-      "headline_en": null,
-      "url": "https://www.japantimes.co.jp/business/2026/12/20/japan-eu-tariff-free-quota-agreement/",
-      "source_name": "The Japan Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-20T03:41:00Z",
-      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
-      "prelim_note": "A 10% increase in the tariff-free steel quota for EU exports to Japan provides a direct trade benefit to the European steel sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 80,
-      "triage_reason": "A 10% increase in the tariff-free steel quota for EU exports to Japan provides a direct trade benefit to the European steel sector.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261220-009",
-      "headline": "Exagen Targets 2027 Myositis Test Launch, Outlines Autoimmune Diagnostics Pipeline",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/exagen-targets-2027-myositis-test-launch-outlines-autoimmune-diagnostics-pipeline",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-20T00:12:10Z",
-      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
-      "prelim_note": "Exagen announced a specific product launch timeline for 2027, providing visibility into their long-term pipeline.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 80,
-      "triage_reason": "Exagen announced a specific product launch timeline for 2027, providing visibility into their long-term pipeline.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "product"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Exagen",
-          "ticker": null,
           "listing_country": "US"
         }
       ],
@@ -353736,9 +353742,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 556,
-    "news_picked_today": 106,
-    "news_dropped_today": 450
+    "news_seen_today": 573,
+    "news_picked_today": 113,
+    "news_dropped_today": 460
   },
   "book_momentum": {
     "live_count": 8,
