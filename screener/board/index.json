@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T06:58:40Z",
+  "generated_at": "2026-12-20T07:08:37Z",
   "inbox": [
     {
       "inbox_id": "INB-20261220-106",
@@ -96,6 +96,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261220-123",
+      "headline": "Is Cloudflare Stock a Buy After Its Blockbuster $8.6 Billion AI Agreement?",
+      "headline_en": null,
+      "url": "https://www.fool.com/investing/2026/12/20/is-cloudflare-stock-a-buy-after-its-blockbuster-usd8-6-billion-ai-agreement/?source=iedfolrf0000001",
+      "source_name": "The Motley Fool",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T07:00:02Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "Cloudflare secured an $8.6 billion AI agreement, representing a major revenue-generating contract.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Cloudflare secured an $8.6 billion AI agreement, representing a major revenue-generating contract.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Cloudflare",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1897,55 +1946,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261220-028",
-      "headline": "포스코퓨처엠, 글로벌 배터리사와 음극재 공급계약 체결",
-      "headline_en": "POSCO Future M signs anode material supply contract with global battery company",
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284196",
-      "source_name": "Business Korea — All Articles (CDN)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-20T00:42:15Z",
-      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
-      "prelim_note": "POSCO Future M has signed a supply contract for anode materials with a global battery manufacturer.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 82,
-      "triage_reason": "POSCO Future M has signed a supply contract for anode materials with a global battery manufacturer.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "POSCO Future M",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -353925,9 +353925,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 688,
-    "news_picked_today": 144,
-    "news_dropped_today": 544
+    "news_seen_today": 703,
+    "news_picked_today": 148,
+    "news_dropped_today": 555
   },
   "book_momentum": {
     "live_count": 8,
