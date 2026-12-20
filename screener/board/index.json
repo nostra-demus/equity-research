@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T10:57:25Z",
+  "generated_at": "2026-12-20T11:05:21Z",
   "inbox": [
     {
       "inbox_id": "INB-20261220-166",
@@ -842,6 +842,49 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261220-182",
+      "headline": "Sudan army drone strike on displacement camp kills 13",
+      "headline_en": null,
+      "url": "https://www.newarab.com/news/sudan-army-drone-strike-displacement-camp-kills-13",
+      "source_name": "The New Arab",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T10:51:43Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "A military drone strike on a displacement camp in Sudan resulted in 13 deaths, representing a significant escalation in the ongoing conflict.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "A military drone strike on a displacement camp in Sudan resulted in 13 deaths, representing a significant escalation in the ongoing conflict.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1902,55 +1945,6 @@
           "name": "Maharashtra State Electricity Distribution Co",
           "ticker": null,
           "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261220-090",
-      "headline": "US markets news: Micron posts stellar earnings - yet shares fall post results - Why are investors dumping AI chip stock?",
-      "headline_en": null,
-      "url": "https://www.livemint.com/market/stock-market-news/us-markets-news-micron-posts-stellar-earnings-yet-shares-fall-post-results-why-are-investors-dumping-ai-chip-stock-11797742852684.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-20T05:52:28Z",
-      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
-      "prelim_note": "Micron reported strong earnings but shares fell, indicating market disappointment with guidance or valuation despite the beat.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Micron reported strong earnings but shares fell, indicating market disappointment with guidance or valuation despite the beat.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Micron Technology",
-          "ticker": "MU",
-          "listing_country": "US"
         }
       ],
       "size_bucket": "large",
@@ -354421,9 +354415,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1265,
-    "news_picked_today": 275,
-    "news_dropped_today": 990
+    "news_seen_today": 1293,
+    "news_picked_today": 282,
+    "news_dropped_today": 1011
   },
   "book_momentum": {
     "live_count": 8,
