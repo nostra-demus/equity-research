@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T01:00:29Z",
+  "generated_at": "2026-12-20T01:11:41Z",
   "inbox": [
     {
       "inbox_id": "INB-20261220-013",
@@ -247,6 +247,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261220-014",
+      "headline": "Kevin Feige’s ‘Doomsday’ Plan to Cure Marvel Fatigue: Blow It Up and Start Over",
+      "headline_en": null,
+      "url": "https://www.wsj.com/business/media/kevin-feiges-doomsday-plan-to-cure-marvel-fatigue-blow-it-up-and-start-over-5170548d?mod=pls_whats_news_us_business_f",
+      "source_name": "The Wall Street Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T01:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "Strategic shift in creative direction for a major franchise unit of Disney.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 62,
+      "triage_reason": "Strategic shift in creative direction for a major franchise unit of Disney.",
+      "region": "US",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Walt Disney",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261220-001",
       "headline": "Palantir's Stock Is Back Where It Started 2026. Its Business Isn't.",
       "headline_en": null,
@@ -386,6 +435,49 @@
         "capex"
       ],
       "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261220-015",
+      "headline": "Houthis threaten to strike Saudi Red Sea ports as coalition downs cruise missile",
+      "headline_en": null,
+      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/houthis-threaten-strike-saudi-red-sea-ports-coalition-downs-cruise",
+      "source_name": "Middle East Eye",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T00:57:06Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "Direct military threat to Saudi port infrastructure and ongoing missile activity in the Red Sea represents a significant geopolitical escalation.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 47,
+      "triage_reason": "Direct military threat to Saudi port infrastructure and ongoing missile activity in the Red Sea represents a significant geopolitical escalation.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "macro",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
@@ -314043,78 +314135,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-54895abb3017",
-      "idea_version": "IDEAV-364ba88f38fb2280",
-      "idea_version_started_at": "2026-12-17T03:33:12Z",
-      "ticker": "195940",
-      "company": "HK inno.N",
-      "exchange": "KRX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company secured a 760 billion KRW export deal for its K-CAB product across 47 European countries, significantly expanding its addressable market and revenue potential.",
-      "why_now": "The deal was announced on 2026-12-17, providing a fresh catalyst for revenue growth.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-72c885089f46"
-      ],
-      "primary_source_event_id": "EVT-72c885089f46",
-      "source_headlines": [
-        "HK inno.N K-CAB, record-breaking export deal worth 760 billion KRW to 47 European countries"
-      ],
-      "source_headline": "HK이노엔 케이캡, 유럽 47개국 7600억원 규모 역대 최대 수출",
-      "source_url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283973",
-      "source_name": "Business Korea — All Articles (CDN)",
-      "materiality_max": 97,
-      "newest_source_at": "2026-12-17T00:56:29Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-17T03:33:12Z",
-      "updated_at": "2026-12-17T03:33:12Z",
-      "decay_at": "2026-12-18T12:56:29Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-0eea2ca831f9",
       "idea_version": "IDEAV-fd25ad5ea6e9ec46",
       "idea_version_started_at": "2026-12-18T03:18:16Z",
@@ -315058,14 +315078,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 560,
+    "total_count": 559,
     "shown_count": 499,
-    "hidden_count": 61,
+    "hidden_count": 60,
     "side_counts": {
       "long": {
-        "total_count": 296,
+        "total_count": 295,
         "shown_count": 250,
-        "hidden_count": 46
+        "hidden_count": 45
       },
       "short": {
         "total_count": 265,
@@ -315075,12 +315095,12 @@
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2855,
+      "evicted_count": 2856,
       "oldest_retained_at": "2026-11-29T16:36:27Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1783,
-          "oldest_retained_at": "2026-12-06T21:15:49Z"
+          "evicted_count": 1784,
+          "oldest_retained_at": "2026-12-06T22:00:00Z"
         },
         "short": {
           "evicted_count": 1076,
@@ -319547,8 +319567,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-18T12:56:29Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-20T01:11:09Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -352223,7 +352243,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6260,
+    "inbox_unconsumed": 6262,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -352232,9 +352252,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 89,
-    "news_picked_today": 13,
-    "news_dropped_today": 76
+    "news_seen_today": 103,
+    "news_picked_today": 15,
+    "news_dropped_today": 88
   },
   "book_momentum": {
     "live_count": 8,
