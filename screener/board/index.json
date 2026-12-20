@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T21:37:54Z",
+  "generated_at": "2026-12-20T21:40:54Z",
   "inbox": [
     {
       "inbox_id": "INB-20261220-255",
@@ -1822,6 +1822,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261220-260",
+      "headline": "RWC: Scheme implemented",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.RWC?key=2924-03176818-3A709423",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-20T21:33:06Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "Reliance Worldwide Corporation confirmed the implementation of its scheme of arrangement.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Reliance Worldwide Corporation confirmed the implementation of its scheme of arrangement.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Reliance Worldwide Corporation",
+          "ticker": "RWC",
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261220-246",
       "headline": "US invasion of Cuba would be 'massive violation' of international law, UN ambassador says",
       "headline_en": null,
@@ -1903,55 +1952,6 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261220-234",
-      "headline": "Anaam International to acquire 51% in Masar AlUla",
-      "headline_en": null,
-      "url": "https://english.mubasher.info/news/21593932/Anaam-International-to-acquire-51-in-Masar-AlUla",
-      "source_name": "Mubasher — Saudi Tadawul (TDWL) News, English",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-20T16:05:05Z",
-      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
-      "prelim_note": "Anaam International is acquiring a 51% stake in Masar AlUla.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "Anaam International is acquiring a 51% stake in Masar AlUla.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Anaam International",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -354420,9 +354420,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2860,
-    "news_picked_today": 611,
-    "news_dropped_today": 2249
+    "news_seen_today": 2887,
+    "news_picked_today": 617,
+    "news_dropped_today": 2270
   },
   "book_momentum": {
     "live_count": 8,
