@@ -1,6 +1,49 @@
 {
-  "generated_at": "2026-12-20T01:20:08Z",
+  "generated_at": "2026-12-20T01:31:08Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261220-019",
+      "headline": "Russian shelling kills two in Ukraine's Zaporizhzhia, governor says",
+      "headline_en": null,
+      "url": "https://www.deccanherald.com/world/russia/russian-shelling-kills-two-in-ukraines-zaporizhzhia-governor-says-4261079",
+      "source_name": "Deccan Herald",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T01:21:20Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "Ongoing military conflict in Ukraine continues to pose geopolitical and commodity supply risks.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Ongoing military conflict in Ukraine continues to pose geopolitical and commodity supply risks.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261220-013",
       "headline": "Bank of Maharashtra cyber fraud: BCCI, Maharashtra accounts lose ₹92 crore; key lessons for bank customers explained",
@@ -100,6 +143,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261220-018",
+      "headline": "77-year-old family-owned shoe chain closing all stores",
+      "headline_en": null,
+      "url": "https://www.thestreet.com/retail/77-year-old-family-owned-shoe-chain-warrens-shoes-closing-all-stores",
+      "source_name": "TheStreet",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T01:17:00Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "A family-owned shoe chain is closing all stores, representing a total business liquidation.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 84,
+      "triage_reason": "A family-owned shoe chain is closing all stores, representing a total business liquidation.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "restructuring_layoffs",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "restructuring_layoffs"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Unnamed shoe chain",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -308321,76 +308413,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-5e39d5394ed3",
-      "idea_version": "IDEAV-7a5ec13886ce38b1",
-      "idea_version_started_at": "2026-12-18T14:57:50Z",
-      "ticker": "STRL",
-      "company": "Sterling Infrastructure, Inc.",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The acquisition of Birdsong Construction for $405 million expands the company's footprint in the infrastructure sector, likely driving long-term revenue growth and margin accretion.",
-      "why_now": "The definitive agreement was announced on 2026-12-18.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 66,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-b51c28fc6871"
-      ],
-      "primary_source_event_id": "EVT-b51c28fc6871",
-      "source_headlines": [
-        "Sterling Infrastructure, Inc. Enters Into Agreement to Acquire Birdsong Construction Company, Inc. for $405 Million"
-      ],
-      "source_headline": "Sterling Infrastructure, Inc. Enters Into Agreement to Acquire Birdsong Construction Company, Inc. for $405 Million",
-      "source_url": "https://www.nasdaq.com/articles/sterling-infrastructure-inc-enters-agreement-acquire-birdsong-construction-company-inc-405",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-18T13:20:41Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-18T14:57:50Z",
-      "updated_at": "2026-12-18T14:57:50Z",
-      "decay_at": "2026-12-20T01:20:41Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-ab211b817901",
       "idea_version": "IDEAV-5563ccbf67a43f12",
       "idea_version_started_at": "2026-12-19T22:57:54Z",
@@ -311572,6 +311594,76 @@
       "surfaced_at": "2026-12-17T04:38:33Z",
       "updated_at": "2026-12-17T04:38:33Z",
       "decay_at": "2026-12-18T16:38:37Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-5e39d5394ed3",
+      "idea_version": "IDEAV-7a5ec13886ce38b1",
+      "idea_version_started_at": "2026-12-18T14:57:50Z",
+      "ticker": "STRL",
+      "company": "Sterling Infrastructure, Inc.",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The acquisition of Birdsong Construction for $405 million expands the company's footprint in the infrastructure sector, likely driving long-term revenue growth and margin accretion.",
+      "why_now": "The definitive agreement was announced on 2026-12-18.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 66,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-b51c28fc6871"
+      ],
+      "primary_source_event_id": "EVT-b51c28fc6871",
+      "source_headlines": [
+        "Sterling Infrastructure, Inc. Enters Into Agreement to Acquire Birdsong Construction Company, Inc. for $405 Million"
+      ],
+      "source_headline": "Sterling Infrastructure, Inc. Enters Into Agreement to Acquire Birdsong Construction Company, Inc. for $405 Million",
+      "source_url": "https://www.nasdaq.com/articles/sterling-infrastructure-inc-enters-agreement-acquire-birdsong-construction-company-inc-405",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-18T13:20:41Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-18T14:57:50Z",
+      "updated_at": "2026-12-18T14:57:50Z",
+      "decay_at": "2026-12-20T01:20:41Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -315164,14 +315256,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 559,
+    "total_count": 560,
     "shown_count": 499,
-    "hidden_count": 60,
+    "hidden_count": 61,
     "side_counts": {
       "long": {
-        "total_count": 295,
+        "total_count": 296,
         "shown_count": 250,
-        "hidden_count": 45
+        "hidden_count": 46
       },
       "short": {
         "total_count": 265,
@@ -315195,6 +315287,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-5e39d5394ed3",
+        "idea_version": "IDEAV-7a5ec13886ce38b1",
+        "idea_version_started_at": "2026-12-18T14:57:50Z",
+        "ticker": "STRL",
+        "company": "Sterling Infrastructure, Inc.",
+        "exchange": "NASDAQ",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The acquisition of Birdsong Construction for $405 million expands the company's footprint in the infrastructure sector, likely driving long-term revenue growth and margin accretion.",
+        "why_now": "The definitive agreement was announced on 2026-12-18.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 66,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-b51c28fc6871"
+        ],
+        "primary_source_event_id": "EVT-b51c28fc6871",
+        "source_headlines": [
+          "Sterling Infrastructure, Inc. Enters Into Agreement to Acquire Birdsong Construction Company, Inc. for $405 Million"
+        ],
+        "source_headline": "Sterling Infrastructure, Inc. Enters Into Agreement to Acquire Birdsong Construction Company, Inc. for $405 Million",
+        "source_url": "https://www.nasdaq.com/articles/sterling-infrastructure-inc-enters-agreement-acquire-birdsong-construction-company-inc-405",
+        "source_name": "Nasdaq",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-18T13:20:41Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-18T14:57:50Z",
+        "updated_at": "2026-12-18T14:57:50Z",
+        "decay_at": "2026-12-20T01:20:41Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-20T01:20:41Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-cd58ffa042aa",
         "idea_version": "IDEAV-91b50d52c9afac76",
@@ -344913,81 +345078,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-985b365ebada",
-        "idea_version": "IDEAV-ff2b1a3a3b398f7f",
-        "idea_version_started_at": "2026-12-08T10:54:56Z",
-        "ticker": "BHARATFORG",
-        "company": "Bharat Forge",
-        "exchange": "NSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company secured a major defense contract as part of a ₹15,000 crore fighter jet project, significantly increasing its order book and long-term revenue visibility.",
-        "why_now": "The contract win was reported on 2026-12-08, driving immediate market reaction.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-01f47422906f"
-        ],
-        "primary_source_event_id": "EVT-01f47422906f",
-        "source_headlines": [
-          "Bharat Forge Soars 11% On Mega Defence Win, ₹15,000 Crore Fighter Jet Project Lifts BEML And Data Patterns"
-        ],
-        "source_headline": "Bharat Forge Soars 11% On Mega Defence Win, ₹15,000 Crore Fighter Jet Project Lifts BEML And Data Patterns",
-        "source_url": "https://www.freepressjournal.in/business/bharat-forge-soars-11-on-mega-defence-win-15000-crore-fighter-jet-project-lifts-beml-and-data-patterns",
-        "source_name": "Free Press Journal",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-08T07:32:17Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-08T01:44:00Z",
-        "updated_at": "2026-12-08T10:54:56Z",
-        "decay_at": "2026-12-09T19:32:17Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-11T14:58:31Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-46c3f797929b",
         "idea_version": "IDEAV-7f43669b9cc9ec7d",
         "idea_version_started_at": "2026-12-08T02:11:39Z",
@@ -352319,7 +352409,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3462,
-    "live_count": 46,
+    "live_count": 45,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -352329,7 +352419,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6264,
+    "inbox_unconsumed": 6266,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -352338,9 +352428,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 120,
-    "news_picked_today": 17,
-    "news_dropped_today": 103
+    "news_seen_today": 129,
+    "news_picked_today": 19,
+    "news_dropped_today": 110
   },
   "book_momentum": {
     "live_count": 8,
