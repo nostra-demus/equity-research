@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T15:47:57Z",
+  "generated_at": "2026-12-20T15:54:30Z",
   "inbox": [
     {
       "inbox_id": "INB-20261220-166",
@@ -52,6 +52,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261220-230",
+      "headline": "JK Tyre's big ₹6,000 crore bet: Production capacity to rise 25% as EV and export plans take shape",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/jk-tyres-big-rs-6-000-crore-bet-production-capacity-to-rise-25-per-cent-as-ev-and-export-plans-take-shape-11797780456562.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T15:46:42Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "JK Tyre announced a ₹6,000 crore investment to increase production capacity by 25%.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "JK Tyre announced a ₹6,000 crore investment to increase production capacity by 25%.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "JK Tyre",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261220-226",
       "headline": "Vedanta plans ₹1 lakh crore investment in Bihar, eyes manufacturing facility and critical mineral reserves",
       "headline_en": null,
@@ -96,6 +145,104 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261220-231",
+      "headline": "Vedanta's Anil Agarwal plans ₹1 lakh crore investment in Bihar, pitches for state's own IPL team",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/vedanta-plans-rs-1-lakh-crore-investment-in-bihar-eyes-manufacturing-facility-and-critical-mineral-reserves-11797778553636.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T15:31:44Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "Vedanta announced a ₹1 lakh crore investment plan in Bihar.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Vedanta announced a ₹1 lakh crore investment plan in Bihar.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Vedanta",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261220-229",
+      "headline": "TSMC's $22.6 Billion Texas Bet Could Reshape America's Chipmaking Landscape",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/tsmcs-226-billion-texas-bet-could-reshape-americas-chipmaking-landscape",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T15:30:00Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "TSMC is committing $22.6 billion to expand its Texas chipmaking capacity.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "TSMC is committing $22.6 billion to expand its Texas chipmaking capacity.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "TSMC",
+          "ticker": null,
+          "listing_country": "TW"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1794,155 +1941,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261220-217",
-      "headline": "OpenAI faces tougher loan conditions as lenders question its financial standing: Report",
-      "headline_en": null,
-      "url": "https://timesofindia.indiatimes.com/business/international-business/openai-faces-tougher-loan-conditions-as-lenders-question-its-financial-standing-report/articleshow/136897425.cms",
-      "source_name": "The Times of India (Business)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-20T13:59:53Z",
-      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
-      "prelim_note": "OpenAI is facing tighter credit conditions due to lender concerns over its financial position.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "OpenAI is facing tighter credit conditions due to lender concerns over its financial position.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "debt_credit",
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "OpenAI",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261220-145",
-      "headline": "IGI eyes more acquisitions after AGL deal, raises FY27 guidance",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/industry/cons-products/fashion-/-cosmetics-/-jewellery/igi-eyes-more-acquisitions-after-agl-deal-raises-fy27-guidance/articleshow/136892548.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-20T08:53:38Z",
-      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
-      "prelim_note": "Indraprastha Gas Limited (IGI) announced acquisition plans and raised its FY27 guidance.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "Indraprastha Gas Limited (IGI) announced acquisition plans and raised its FY27 guidance.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna",
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Indraprastha Gas",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261220-219",
-      "headline": "Government raises ₹60,262 cr through disinvestment in 2026, highest in 8 years; IDBI Bank sale emerges as biggest deal",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/government-raises-rs-60-262-cr-through-disinvestment-in-2026-highest-in-8-years-idbi-bank-sale-emerges-as-biggest-deal-11797775436175.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-20T14:39:25Z",
-      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
-      "prelim_note": "The Indian government raised ₹60,262 crore through disinvestment, the highest in 8 years, with IDBI Bank identified as the largest transaction.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "The Indian government raised ₹60,262 crore through disinvestment, the highest in 8 years, with IDBI Bank identified as the largest transaction.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "IDBI Bank",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -354553,9 +354551,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2026,
-    "news_picked_today": 426,
-    "news_dropped_today": 1600
+    "news_seen_today": 2054,
+    "news_picked_today": 434,
+    "news_dropped_today": 1620
   },
   "book_momentum": {
     "live_count": 8,
