@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T07:58:07Z",
+  "generated_at": "2026-12-20T08:02:07Z",
   "inbox": [
     {
       "inbox_id": "INB-20261220-106",
@@ -915,6 +915,55 @@
           "name": "Bank of Maharashtra",
           "ticker": null,
           "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261220-134",
+      "headline": "Alandalus Property secures SAR 134m financing from SAB",
+      "headline_en": null,
+      "url": "https://english.mubasher.info/news/21593777/Alandalus-Property-secures-SAR-134m-financing-from-SAB",
+      "source_name": "Mubasher — Saudi Tadawul (TDWL) News, English",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T07:28:10Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "Alandalus Property secured SAR 134 million in financing, impacting its capital structure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "Alandalus Property secured SAR 134 million in financing, impacting its capital structure.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Alandalus Property",
+          "ticker": null,
+          "listing_country": "SA"
         }
       ],
       "size_bucket": "mid",
@@ -1902,55 +1951,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261220-018",
-      "headline": "77-year-old family-owned shoe chain closing all stores",
-      "headline_en": null,
-      "url": "https://www.thestreet.com/retail/77-year-old-family-owned-shoe-chain-warrens-shoes-closing-all-stores",
-      "source_name": "TheStreet",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-20T01:17:00Z",
-      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
-      "prelim_note": "A family-owned shoe chain is closing all stores, representing a total business liquidation.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 84,
-      "triage_reason": "A family-owned shoe chain is closing all stores, representing a total business liquidation.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "restructuring_layoffs",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "restructuring_layoffs"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Unnamed shoe chain",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -309424,76 +309424,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-50f379c78b21",
-      "idea_version": "IDEAV-b549a54d7852de58",
-      "idea_version_started_at": "2026-12-18T20:33:17Z",
-      "ticker": "NVDA",
-      "company": "Nvidia",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The sudden resignation of CEO Jensen Huang creates significant leadership uncertainty and potential strategic instability for the company's core AI hardware business.",
-      "why_now": "The resignation was announced today, December 18, 2026, and is compounded by immediate congressional scrutiny regarding administration communications.",
-      "conviction": 85,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 66,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-47de66eb88d4"
-      ],
-      "primary_source_event_id": "EVT-47de66eb88d4",
-      "source_headlines": [
-        "Nvidia's board tells Congress it spoke with Trump admin a day after Jensen Huang resigned"
-      ],
-      "source_headline": "Nvidia's board tells Congress it spoke with Trump admin a day after Jensen Huang resigned",
-      "source_url": "https://www.tomshardware.com/tech-industry/big-tech/nvidia-reinstated-jensen-huang-because-it-was-worried-about-the-companys-future-a-letter-to-congress-shows-it-had-no-other-replacement",
-      "source_name": "Tom's Hardware",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-18T20:02:02Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-15T15:27:47Z",
-      "updated_at": "2026-12-18T20:33:17Z",
-      "decay_at": "2026-12-20T08:02:02Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-ab211b817901",
       "idea_version": "IDEAV-5563ccbf67a43f12",
       "idea_version_started_at": "2026-12-19T22:57:54Z",
@@ -313473,6 +313403,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-50f379c78b21",
+      "idea_version": "IDEAV-b549a54d7852de58",
+      "idea_version_started_at": "2026-12-18T20:33:17Z",
+      "ticker": "NVDA",
+      "company": "Nvidia",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The sudden resignation of CEO Jensen Huang creates significant leadership uncertainty and potential strategic instability for the company's core AI hardware business.",
+      "why_now": "The resignation was announced today, December 18, 2026, and is compounded by immediate congressional scrutiny regarding administration communications.",
+      "conviction": 85,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 66,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-47de66eb88d4"
+      ],
+      "primary_source_event_id": "EVT-47de66eb88d4",
+      "source_headlines": [
+        "Nvidia's board tells Congress it spoke with Trump admin a day after Jensen Huang resigned"
+      ],
+      "source_headline": "Nvidia's board tells Congress it spoke with Trump admin a day after Jensen Huang resigned",
+      "source_url": "https://www.tomshardware.com/tech-industry/big-tech/nvidia-reinstated-jensen-huang-because-it-was-worried-about-the-companys-future-a-letter-to-congress-shows-it-had-no-other-replacement",
+      "source_name": "Tom's Hardware",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-18T20:02:02Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-15T15:27:47Z",
+      "updated_at": "2026-12-18T20:33:17Z",
+      "decay_at": "2026-12-20T08:02:02Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-5e39d5394ed3",
       "idea_version": "IDEAV-7a5ec13886ce38b1",
       "idea_version_started_at": "2026-12-18T14:57:50Z",
@@ -316980,9 +316980,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 559,
+    "total_count": 560,
     "shown_count": 499,
-    "hidden_count": 60,
+    "hidden_count": 61,
     "side_counts": {
       "long": {
         "total_count": 295,
@@ -316990,9 +316990,9 @@
         "hidden_count": 45
       },
       "short": {
-        "total_count": 265,
+        "total_count": 266,
         "shown_count": 250,
-        "hidden_count": 15
+        "hidden_count": 16
       }
     },
     "retention": {
@@ -317011,6 +317011,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-50f379c78b21",
+        "idea_version": "IDEAV-b549a54d7852de58",
+        "idea_version_started_at": "2026-12-18T20:33:17Z",
+        "ticker": "NVDA",
+        "company": "Nvidia",
+        "exchange": "NASDAQ",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The sudden resignation of CEO Jensen Huang creates significant leadership uncertainty and potential strategic instability for the company's core AI hardware business.",
+        "why_now": "The resignation was announced today, December 18, 2026, and is compounded by immediate congressional scrutiny regarding administration communications.",
+        "conviction": 85,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 66,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-47de66eb88d4"
+        ],
+        "primary_source_event_id": "EVT-47de66eb88d4",
+        "source_headlines": [
+          "Nvidia's board tells Congress it spoke with Trump admin a day after Jensen Huang resigned"
+        ],
+        "source_headline": "Nvidia's board tells Congress it spoke with Trump admin a day after Jensen Huang resigned",
+        "source_url": "https://www.tomshardware.com/tech-industry/big-tech/nvidia-reinstated-jensen-huang-because-it-was-worried-about-the-companys-future-a-letter-to-congress-shows-it-had-no-other-replacement",
+        "source_name": "Tom's Hardware",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-18T20:02:02Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-15T15:27:47Z",
+        "updated_at": "2026-12-18T20:33:17Z",
+        "decay_at": "2026-12-20T08:02:02Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-20T08:02:02Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-34f3fd6848aa",
         "idea_version": "IDEAV-1c855d2a8767b127",
@@ -354041,89 +354114,12 @@
         "archived_at": "2026-12-03T03:49:39Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-ded6fa4d2e56",
-        "idea_version": "IDEAV-06685ed3269c0e1f",
-        "idea_version_started_at": "2026-11-30T01:32:16Z",
-        "ticker": "MGH",
-        "company": "Maas Group Holdings",
-        "exchange": "ASX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The failure of the Aerotropolis land deal removes a major expected catalyst for capital recycling and growth, forcing the company to seek alternative buyers in a potentially softer market.",
-        "why_now": "The deal collapse was confirmed in an exchange-related news cycle on 2026-11-30.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 15,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-c8f57ab70040",
-          "EVT-d170ff8d035d"
-        ],
-        "primary_source_event_id": "EVT-c8f57ab70040",
-        "source_headlines": [
-          "ASX rallies; Maas sinks as Aerotropolis deal fails; NAB to block Muse AI agent",
-          "Maas seeks buyer for Western Sydney Airport land after deal talks fail"
-        ],
-        "source_headline": "ASX rallies; Maas sinks as Aerotropolis deal fails; NAB to block Muse AI agent",
-        "source_url": "https://www.afr.com/markets/equity-markets/asx-to-rise-on-wall-street-copper-rebounds-bhp-rallies-20261130-p61i7v?ref=rss&utm_medium=rss&utm_source=rss_feed",
-        "source_name": "Australian Financial Review",
-        "materiality_max": 90,
-        "newest_source_at": "2026-11-30T01:12:52Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-30T01:32:16Z",
-        "updated_at": "2026-11-30T01:32:16Z",
-        "decay_at": "2026-12-01T13:12:52Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-03T06:51:07Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3480,
-    "live_count": 55,
+    "live_count": 54,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -354142,9 +354138,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 812,
-    "news_picked_today": 176,
-    "news_dropped_today": 636
+    "news_seen_today": 828,
+    "news_picked_today": 181,
+    "news_dropped_today": 647
   },
   "book_momentum": {
     "live_count": 8,
