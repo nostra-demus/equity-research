@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T02:15:49Z",
+  "generated_at": "2026-12-20T02:20:36Z",
   "inbox": [
     {
       "inbox_id": "INB-20261220-021",
@@ -1326,6 +1326,49 @@
         "macro_sector"
       ],
       "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261220-038",
+      "headline": "Hong Kong’s IPO Boom Loses Steam With 600 Deals in Waiting",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-20/hong-kong-s-ipo-boom-loses-steam-with-600-deals-in-waiting",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T01:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "The backlog of 600 pending IPOs in Hong Kong indicates a significant slowdown in capital market activity and liquidity.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 48,
+      "triage_reason": "The backlog of 600 pending IPOs in Hong Kong indicates a significant slowdown in capital market activity and liquidity.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": -26,
+        "event": 0,
+        "size": 0,
+        "recency": 4,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "sector",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
@@ -353407,7 +353450,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6284,
+    "inbox_unconsumed": 6285,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -353416,9 +353459,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 195,
-    "news_picked_today": 37,
-    "news_dropped_today": 158
+    "news_seen_today": 208,
+    "news_picked_today": 38,
+    "news_dropped_today": 170
   },
   "book_momentum": {
     "live_count": 8,
