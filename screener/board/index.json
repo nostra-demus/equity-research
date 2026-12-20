@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T00:32:06Z",
+  "generated_at": "2026-12-20T00:40:05Z",
   "inbox": [
     {
       "inbox_id": "INB-20261220-009",
@@ -46,6 +46,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261220-010",
+      "headline": "Microsoft has a $33 billion business investors may overlook",
+      "headline_en": null,
+      "url": "https://www.thestreet.com/investing/microsoft-has-a-33-billion-business-investors-may-overlook",
+      "source_name": "TheStreet",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T00:33:00Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "The article discusses an existing $33 billion business segment within Microsoft, providing analysis rather than new financial data.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 63,
+      "triage_reason": "The article discusses an existing $33 billion business segment within Microsoft, providing analysis rather than new financial data.",
+      "region": "US",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Microsoft",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -352171,7 +352220,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6256,
+    "inbox_unconsumed": 6257,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -352180,9 +352229,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 45,
-    "news_picked_today": 9,
-    "news_dropped_today": 36
+    "news_seen_today": 52,
+    "news_picked_today": 10,
+    "news_dropped_today": 42
   },
   "book_momentum": {
     "live_count": 8,
