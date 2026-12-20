@@ -1,6 +1,60 @@
 {
-  "generated_at": "2026-12-20T00:40:05Z",
+  "generated_at": "2026-12-20T00:50:42Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261220-011",
+      "headline": "Home affairs, Aldi, Kmart among latest affected by cyber-attacks as Australia braces for more",
+      "headline_en": null,
+      "url": "https://www.theguardian.com/australia-news/2026/dec/20/home-affairs-aldi-kmart-among-latest-affected-by-cyber-attacks-as-australia-braces-for-more",
+      "source_name": "The Guardian — World news",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T00:29:45Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "Multiple major retailers including Aldi and Kmart are impacted by cyber-attacks, indicating a significant operational risk for the Australian retail sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 86,
+      "triage_reason": "Multiple major retailers including Aldi and Kmart are impacted by cyber-attacks, indicating a significant operational risk for the Australian retail sector.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [
+        {
+          "name": "Aldi",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "Kmart",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261220-009",
       "headline": "Exagen Targets 2027 Myositis Test Launch, Outlines Autoimmune Diagnostics Pipeline",
@@ -95,6 +149,50 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261220-012",
+      "headline": "Over 40 Years After Bhopal Gas Tragedy, MP High Court Flags Lingering Pollution Threat, Seeks Time-Bound Environmental Restoration Plan",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/bhopal/over-40-years-after-bhopal-gas-tragedy-mp-high-court-flags-lingering-pollution-threat-seeks-time-bound-environmental-restoration-plan",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T00:30:00Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "The MP High Court is mandating a time-bound environmental restoration plan for the Bhopal site, which may impose long-term legal and financial liabilities on associated entities.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 63,
+      "triage_reason": "The MP High Court is mandating a time-bound environmental restoration plan for the Bhopal site, which may impose long-term legal and financial liabilities on associated entities.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory",
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -352220,7 +352318,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6257,
+    "inbox_unconsumed": 6259,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -352229,9 +352327,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 52,
-    "news_picked_today": 10,
-    "news_dropped_today": 42
+    "news_seen_today": 71,
+    "news_picked_today": 12,
+    "news_dropped_today": 59
   },
   "book_momentum": {
     "live_count": 8,
