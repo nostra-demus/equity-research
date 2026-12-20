@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T03:29:08Z",
+  "generated_at": "2026-12-20T03:30:27Z",
   "inbox": [
     {
       "inbox_id": "INB-20261220-047",
@@ -311924,6 +311924,78 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-aaed0a1c84fe",
+      "idea_version": "IDEAV-c7e2f25c8dafb306",
+      "idea_version_started_at": "2026-12-20T03:29:30Z",
+      "ticker": "QAN",
+      "company": "Qantas Airways",
+      "exchange": "ASX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Widespread flight cancellations during the peak Christmas travel period will lead to significant revenue loss and increased operational costs from passenger rebooking and compensation.",
+      "why_now": "The industrial action is occurring immediately ahead of the December 2026 holiday travel window.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 14,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-16bed3a4cbf3"
+      ],
+      "primary_source_event_id": "EVT-16bed3a4cbf3",
+      "source_headlines": [
+        "Christmas flights cancelled as regional pilots battle Qantas over pay and conditions"
+      ],
+      "source_headline": "Christmas flights cancelled as regional pilots battle Qantas over pay and conditions",
+      "source_url": "https://www.theguardian.com/business/2026/dec/20/qantaslink-regional-domestic-flights-cancelled-pilots-qantas-industrial-dispute",
+      "source_name": "The Guardian — World news",
+      "materiality_max": 87,
+      "newest_source_at": "2026-12-20T03:19:54Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-20T03:29:30Z",
+      "updated_at": "2026-12-20T03:29:30Z",
+      "decay_at": "2026-12-21T15:19:54Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-4e13044da814",
       "idea_version": "IDEAV-97ce2c7dee6fe261",
       "idea_version_started_at": "2026-12-20T02:00:18Z",
@@ -316275,78 +316347,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-8b4dd8fff709",
-      "idea_version": "IDEAV-b8a387bd207ba021",
-      "idea_version_started_at": "2026-12-17T03:57:24Z",
-      "ticker": "MCP",
-      "company": "McPherson's Ltd",
-      "exchange": "ASX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The settlement of ASIC proceedings regarding litigation creates a negative overhang and potential financial penalty impact on the company's balance sheet.",
-      "why_now": "The settlement was disclosed in an exchange filing on 2026-12-17.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 16,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-1c0766fd00dd"
-      ],
-      "primary_source_event_id": "EVT-1c0766fd00dd",
-      "source_headlines": [
-        "MCP: McPherson's agrees settlement in ASIC Proceeding [price-sensitive]"
-      ],
-      "source_headline": "MCP: McPherson's agrees settlement in ASIC Proceeding [price-sensitive]",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.MCP?key=2924-03175938-2A1717544",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 94,
-      "newest_source_at": "2026-12-17T03:03:18Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-17T03:57:24Z",
-      "updated_at": "2026-12-17T03:57:24Z",
-      "decay_at": "2026-12-18T15:03:18Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-5efadd64af04",
       "idea_version": "IDEAV-c4e283b02800a149",
       "idea_version_started_at": "2026-12-18T02:34:02Z",
@@ -316574,9 +316574,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 560,
+    "total_count": 559,
     "shown_count": 499,
-    "hidden_count": 61,
+    "hidden_count": 60,
     "side_counts": {
       "long": {
         "total_count": 295,
@@ -316584,23 +316584,23 @@
         "hidden_count": 45
       },
       "short": {
-        "total_count": 266,
+        "total_count": 265,
         "shown_count": 250,
-        "hidden_count": 16
+        "hidden_count": 15
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2858,
-      "oldest_retained_at": "2026-11-29T16:36:27Z",
+      "evicted_count": 2859,
+      "oldest_retained_at": "2026-11-29T17:00:30Z",
       "side_counts": {
         "long": {
           "evicted_count": 1786,
           "oldest_retained_at": "2026-12-07T01:57:19Z"
         },
         "short": {
-          "evicted_count": 1076,
-          "oldest_retained_at": "2026-11-29T16:36:27Z"
+          "evicted_count": 1077,
+          "oldest_retained_at": "2026-11-29T17:00:30Z"
         }
       }
     },
@@ -321059,8 +321059,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-18T15:03:18Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-20T03:29:44Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -353721,8 +353721,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3468,
-    "live_count": 49,
+    "surfaced_total": 3469,
+    "live_count": 50,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
