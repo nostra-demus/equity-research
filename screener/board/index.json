@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T10:12:03Z",
+  "generated_at": "2026-12-20T10:19:52Z",
   "inbox": [
     {
       "inbox_id": "INB-20261220-106",
@@ -1222,6 +1222,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261220-163",
+      "headline": "HENLIUS (02696): VOLUNTARY ANNOUNCEMENT - BREAKTHROUGH THERAPY DESIGNATION OF HLX43 FOR INJECTION (AN ANTIBODY-DRUG CONJUGATE TARGETING PD-L1) FOR THE TREATMENT OF ADVANCED OR METASTATIC THYMIC CARCINOMA GRANTED BY THE UNITED STATES FOOD AND DRUG ADMINISTRATION (FDA)",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1220/2026122000009.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-20T10:11:00Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "Henlius received FDA breakthrough therapy designation for its ADC drug HLX43, a positive regulatory milestone for its pipeline.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "Henlius received FDA breakthrough therapy designation for its ADC drug HLX43, a positive regulatory milestone for its pipeline.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 0,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": null,
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "product"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Henlius",
+          "ticker": "02696",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261220-136",
       "headline": "E-Autos: Tesla braucht Tausende neue Mitarbeiter für Werksausbau in Grünheide",
       "headline_en": "E-cars: Tesla needs thousands of new employees for plant expansion in Grünheide",
@@ -1762,6 +1811,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261220-165",
+      "headline": "Paris airport imposes passenger tax to help pay for express train",
+      "headline_en": null,
+      "url": "https://gulfnews.com/world/europe/paris-airport-imposes-passenger-tax-to-help-pay-for-express-train-1.500790351",
+      "source_name": "Gulf News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T09:51:52Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "The imposition of a new passenger tax at Paris airports increases operational costs and may impact passenger demand.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "The imposition of a new passenger tax at Paris airports increases operational costs and may impact passenger demand.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Groupe ADP",
+          "ticker": null,
+          "listing_country": "FR"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261220-131",
       "headline": "Google researcher becomes latest to quit over AI fears as he warns of 'Chernobyl' moment",
       "headline_en": null,
@@ -1852,106 +1950,6 @@
           "name": "Pan Pacific International Holdings",
           "ticker": null,
           "listing_country": "JP"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261220-063",
-      "headline": "Elon Musk’s Tesla pushes through to bring $29,990 driverless Cybercab to Americans, but crash clouds ambitions",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/elon-musk-s-tesla-pushes-through-to-bring-29-990-driverless-cybercab-to-americans-but-crash-clouds-ambitions-11797738295228.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-20T03:53:05Z",
-      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
-      "prelim_note": "Tesla's autonomous vehicle ambitions face increased regulatory and safety scrutiny following a crash involving the $29,990 Cybercab.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Tesla's autonomous vehicle ambitions face increased regulatory and safety scrutiny following a crash involving the $29,990 Cybercab.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "product",
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tesla",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261220-053",
-      "headline": "Christmas flights cancelled as regional pilots battle Qantas over pay and conditions",
-      "headline_en": null,
-      "url": "https://www.theguardian.com/business/2026/dec/20/qantaslink-regional-domestic-flights-cancelled-pilots-qantas-industrial-dispute",
-      "source_name": "The Guardian — World news",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-20T03:19:54Z",
-      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
-      "prelim_note": "Labor disputes and pilot strikes at Qantas are causing flight cancellations, impacting the company's operational capacity and customer service during a peak travel period.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Labor disputes and pilot strikes at Qantas are causing flight cancellations, impacting the company's operational capacity and customer service during a peak travel period.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "restructuring_layoffs",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "operations",
-        "restructuring_layoffs"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Qantas",
-          "ticker": null,
-          "listing_country": "AU"
         }
       ],
       "size_bucket": "large",
@@ -354207,9 +354205,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1127,
-    "news_picked_today": 244,
-    "news_dropped_today": 883
+    "news_seen_today": 1156,
+    "news_picked_today": 248,
+    "news_dropped_today": 908
   },
   "book_momentum": {
     "live_count": 8,
