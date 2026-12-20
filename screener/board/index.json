@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T16:09:09Z",
+  "generated_at": "2026-12-20T16:12:20Z",
   "inbox": [
     {
       "inbox_id": "INB-20261220-166",
@@ -47,6 +47,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261220-232",
+      "headline": "38-year-old budget airline shuts down forever, cancels all flights",
+      "headline_en": null,
+      "url": "https://www.thestreet.com/travel/38-year-old-budget-airline-shuts-down-forever-cancels-all-flights",
+      "source_name": "TheStreet",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T16:02:56Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "A budget airline has ceased operations and cancelled all flights, indicating a total business failure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "A budget airline has ceased operations and cancelled all flights, indicating a total business failure.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Budget Airline",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1892,55 +1941,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261220-159",
-      "headline": "Pfizer Just Issued Its 2027 Forecast. Here's What It Means for Its 6.6%-Yielding Dividend",
-      "headline_en": null,
-      "url": "https://www.fool.com/investing/2026/12/20/pfizer-just-issued-its-2027-forecast-here-s-what-it-means-for-its-6-6-yielding-dividend/?source=iedfolrf0000001",
-      "source_name": "The Motley Fool",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-20T10:05:01Z",
-      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
-      "prelim_note": "Pfizer has provided a long-term 2027 financial forecast, which is a key input for analyst valuation models and dividend sustainability assessments.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Pfizer has provided a long-term 2027 financial forecast, which is a key input for analyst valuation models and dividend sustainability assessments.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Pfizer",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -354551,9 +354551,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2081,
-    "news_picked_today": 442,
-    "news_dropped_today": 1639
+    "news_seen_today": 2097,
+    "news_picked_today": 445,
+    "news_dropped_today": 1652
   },
   "book_momentum": {
     "live_count": 8,
