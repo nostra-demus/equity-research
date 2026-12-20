@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T08:11:56Z",
+  "generated_at": "2026-12-20T08:17:00Z",
   "inbox": [
     {
       "inbox_id": "INB-20261220-106",
@@ -918,6 +918,56 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261220-136",
+      "headline": "E-Autos: Tesla braucht Tausende neue Mitarbeiter für Werksausbau in Grünheide",
+      "headline_en": "E-cars: Tesla needs thousands of new employees for plant expansion in Grünheide",
+      "url": "https://www.handelsblatt.com/unternehmen/industrie/e-autos-tesla-braucht-tausende-neue-mitarbeiter-fuer-werksausbau/100279227.html",
+      "source_name": "Handelsblatt",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T08:13:31Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "Tesla is expanding its Grünheide plant capacity, requiring thousands of new employees.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "Tesla is expanding its Grünheide plant capacity, requiring thousands of new employees.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tesla",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1897,56 +1947,6 @@
         {
           "name": "Bank of Maharashtra",
           "ticker": "MAHABANK",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261220-058",
-      "headline": "Cyberfraud At Bank of Maharashtra: BCCI, State Scheme Accounts Hit — Here's What Happened",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/india/cyberfraud-at-bank-of-maharashtra-bcci-state-scheme-accounts-hit-here-is-what-happened-12489037#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-20T03:22:10Z",
-      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
-      "prelim_note": "Cyberfraud incident affecting bank accounts poses operational and reputational risk to the institution.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 84,
-      "triage_reason": "Cyberfraud incident affecting bank accounts poses operational and reputational risk to the institution.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "regulatory",
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Bank of Maharashtra",
-          "ticker": null,
           "listing_country": "IN"
         }
       ],
@@ -353991,9 +353991,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 839,
-    "news_picked_today": 182,
-    "news_dropped_today": 657
+    "news_seen_today": 850,
+    "news_picked_today": 185,
+    "news_dropped_today": 665
   },
   "book_momentum": {
     "live_count": 8,
