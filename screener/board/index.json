@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T03:59:59Z",
+  "generated_at": "2026-12-20T04:06:50Z",
   "inbox": [
     {
       "inbox_id": "INB-20261220-047",
@@ -340,6 +340,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261220-063",
+      "headline": "Elon Musk’s Tesla pushes through to bring $29,990 driverless Cybercab to Americans, but crash clouds ambitions",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/elon-musk-s-tesla-pushes-through-to-bring-29-990-driverless-cybercab-to-americans-but-crash-clouds-ambitions-11797738295228.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T03:53:05Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "Tesla's autonomous vehicle ambitions face increased regulatory and safety scrutiny following a crash involving the $29,990 Cybercab.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Tesla's autonomous vehicle ambitions face increased regulatory and safety scrutiny following a crash involving the $29,990 Cybercab.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "product",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tesla",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261220-053",
       "headline": "Christmas flights cancelled as regional pilots battle Qantas over pay and conditions",
       "headline_en": null,
@@ -537,6 +587,56 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261220-065",
+      "headline": "AsiaPhos pivots to AI data centres as fertiliser trading struggles",
+      "headline_en": null,
+      "url": "https://www.businesstimes.com.sg/companies-markets/asiaphos-pivots-ai-data-centres-fertiliser-trading-struggles",
+      "source_name": "The Business Times (Singapore)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T04:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "AsiaPhos is pivoting its business model from struggling fertiliser trading to AI data centres, representing a major strategic shift.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 85,
+      "triage_reason": "AsiaPhos is pivoting its business model from struggling fertiliser trading to AI data centres, representing a major strategic shift.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "strategic_review",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "strategic_review",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "AsiaPhos",
+          "ticker": null,
+          "listing_country": "SG"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1626,6 +1726,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261220-064",
+      "headline": "Can China’s CATL power Indonesia’s EV battery ambitions?",
+      "headline_en": null,
+      "url": "https://www.scmp.com/week-asia/economics/article/3378640/can-chinas-catl-power-indonesias-ev-battery-ambitions",
+      "source_name": "South China Morning Post",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T04:00:08Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "CATL is expanding its international footprint by supporting Indonesia's EV battery manufacturing ambitions.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 60,
+      "triage_reason": "CATL is expanding its international footprint by supporting Indonesia's EV battery manufacturing ambitions.",
+      "region": "OTHER",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "commercial",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "CATL",
+          "ticker": null,
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261220-026",
       "headline": "쿠팡, 딸기 전용 트레이 도입…연간 온실가스 140톤 감축",
       "headline_en": "Coupang introduces strawberry-specific trays, reducing annual greenhouse gas emissions by 140 tons",
@@ -1762,158 +1912,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261220-043",
-      "headline": "PVR INOX partners with M3M India to open 11 screens in Noida’s The Cullinan, Gurugram’s 65th Avenue | What we know",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/pvr-inox-partners-with-m3m-india-to-open-11-screens-in-noida-s-the-cullinan-gurugram-s-65th-avenue-what-we-know-11797733064352.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-20T02:29:18Z",
-      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
-      "prelim_note": "PVR INOX is expanding its footprint with 11 new screens, indicating continued capital investment and growth in the cinema sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 57,
-      "triage_reason": "PVR INOX is expanding its footprint with 11 new screens, indicating continued capital investment and growth in the cinema sector.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 45,
-      "rank_factors": {
-        "materiality": 45,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "PVR INOX",
-          "ticker": "PVRINOX",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261220-041",
-      "headline": "Charles River Associates Targets 2027 Growth With Hiring Push and Rising Demand",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/charles-river-associates-targets-2027-growth-hiring-push-and-rising-demand",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-20T02:12:06Z",
-      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
-      "prelim_note": "Charles River Associates is expanding headcount to meet rising demand, signaling growth expectations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 57,
-      "triage_reason": "Charles River Associates is expanding headcount to meet rising demand, signaling growth expectations.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 45,
-      "rank_factors": {
-        "materiality": 45,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Charles River Associates",
-          "ticker": "CRAI",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261220-002",
-      "headline": "Wells Fargo resets Nvidia stock price target",
-      "headline_en": null,
-      "url": "https://www.thestreet.com/investing/stocks/wells-fargo-resets-nvidia-stock-price-target",
-      "source_name": "TheStreet",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T23:47:00Z",
-      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
-      "prelim_note": "Analyst price target adjustments are routine and generally do not move the stock unless accompanied by a significant change in thesis.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 57,
-      "triage_reason": "Analyst price target adjustments are routine and generally do not move the stock unless accompanied by a significant change in thesis.",
-      "region": "US",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 42,
-      "rank_factors": {
-        "materiality": 42,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 3,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Wells Fargo",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -353612,9 +353610,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 344,
-    "news_picked_today": 64,
-    "news_dropped_today": 280
+    "news_seen_today": 356,
+    "news_picked_today": 69,
+    "news_dropped_today": 287
   },
   "book_momentum": {
     "live_count": 8,
