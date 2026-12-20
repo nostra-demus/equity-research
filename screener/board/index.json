@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T16:56:31Z",
+  "generated_at": "2026-12-20T17:11:35Z",
   "inbox": [
     {
       "inbox_id": "INB-20261220-166",
@@ -1577,6 +1577,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261220-240",
+      "headline": "Mali military strike kills 10 civilians: relatives, officials",
+      "headline_en": null,
+      "url": "https://www.newarab.com/news/mali-military-strike-kills-10-civilians-relatives-officials",
+      "source_name": "The New Arab",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T16:47:52Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "Military strike killing civilians in Mali represents a significant geopolitical escalation and operational risk in the region.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Military strike killing civilians in Mali represents a significant geopolitical escalation and operational risk in the region.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261220-234",
       "headline": "Anaam International to acquire 51% in Masar AlUla",
       "headline_en": null,
@@ -1888,55 +1931,6 @@
           "name": "Khazeen Gas",
           "ticker": null,
           "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261220-190",
-      "headline": "CIRC (01763): DISCLOSEABLE TRANSACTION DEEMED DISPOSAL IN RELATION TO THE CAPITAL INCREASE OF CNGT",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1220/2026122000041.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-20T11:27:00Z",
-      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
-      "prelim_note": "CIRC announced a discloseable transaction involving a capital increase of CNGT, representing a deemed disposal.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 97,
-      "triage_reason": "CIRC announced a discloseable transaction involving a capital increase of CNGT, representing a deemed disposal.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "CIRC",
-          "ticker": "01763",
-          "listing_country": "CN"
         }
       ],
       "size_bucket": "unknown",
@@ -354550,9 +354544,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2236,
-    "news_picked_today": 475,
-    "news_dropped_today": 1761
+    "news_seen_today": 2274,
+    "news_picked_today": 483,
+    "news_dropped_today": 1791
   },
   "book_momentum": {
     "live_count": 8,
