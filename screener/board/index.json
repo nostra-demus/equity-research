@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T04:24:07Z",
+  "generated_at": "2026-12-20T04:33:36Z",
   "inbox": [
     {
       "inbox_id": "INB-20261220-069",
@@ -335,6 +335,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261220-070",
+      "headline": "BCCI account among targets as cybercriminals siphon Rs 92 crore from Bank of Maharashtra",
+      "headline_en": null,
+      "url": "https://www.deccanherald.com/india/maharashtra/bcci-account-among-targets-as-cybercriminals-siphon-rs-92-crore-from-bank-of-maharashtra-4260926",
+      "source_name": "Deccan Herald",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T04:24:52Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "Cybercriminals siphoned 92 crore rupees from Bank of Maharashtra, impacting the bank's operational and security risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "Cybercriminals siphoned 92 crore rupees from Bank of Maharashtra, impacting the bank's operational and security risk.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Bank of Maharashtra",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1769,6 +1818,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261220-071",
+      "headline": "Inter-state office shift of company barred while IBC plan faces appeal: Supreme Court",
+      "headline_en": null,
+      "url": "https://www.deccanherald.com/india/inter-state-office-shift-of-company-barred-while-ibc-plan-faces-appeal-supreme-court-4261122",
+      "source_name": "Deccan Herald",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T04:23:22Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "The Supreme Court has barred an inter-state office shift for a company undergoing an IBC process, creating legal and operational uncertainty.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 61,
+      "triage_reason": "The Supreme Court has barred an inter-state office shift for a company undergoing an IBC process, creating legal and operational uncertainty.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261220-066",
       "headline": "Bhopal Utilises Only 72% Of ₹283 Crore Clean Air Funds, NGT Seeks Action-Taken Report Within Two Weeks",
       "headline_en": null,
@@ -1806,104 +1898,6 @@
       ],
       "issuer_linkage": "macro",
       "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261220-034",
-      "headline": "Mere designation as director not enough to prosecute for cheque bounce: Supreme Court quashes cases against Syska LED director",
-      "headline_en": null,
-      "url": "https://www.deccanherald.com/india/mere-designation-as-director-not-enough-to-prosecute-for-cheque-bounce-supreme-court-quashes-cases-against-syska-led-director-4261080",
-      "source_name": "Deccan Herald",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-20T02:04:38Z",
-      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
-      "prelim_note": "Supreme Court ruling clarifies legal liability for directors in cheque bounce cases, reducing legal risk for Syska LED.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 61,
-      "triage_reason": "Supreme Court ruling clarifies legal liability for directors in cheque bounce cases, reducing legal risk for Syska LED.",
-      "region": "IN",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 40,
-      "rank_factors": {
-        "materiality": 40,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Syska LED",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261220-023",
-      "headline": "Indore Airport Runway Death Probe Exposes Serious Safety Lapses, No AAI Civil Official Present At Work Site Throughout Night",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/indore/indore-airport-runway-death-probe-exposes-serious-safety-lapses-no-aai-civil-official-present-at-work-site-throughout-night",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-20T01:30:00Z",
-      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
-      "prelim_note": "Safety lapses at Indore Airport expose operational and regulatory risks for AAI.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 61,
-      "triage_reason": "Safety lapses at Indore Airport expose operational and regulatory risks for AAI.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Airports Authority of India",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -309727,76 +309721,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-6eaa39d0c07c",
-      "idea_version": "IDEAV-12832e68548fea27",
-      "idea_version_started_at": "2026-12-18T18:50:07Z",
-      "ticker": "WOLF",
-      "company": "Wolfspeed",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Wolfspeed's stock surged after Micron reportedly paid a premium for a stake, indicating strong investor confidence in Wolfspeed's business prospects.",
-      "why_now": "The stock price movement occurred on December 18, 2026, following news of Micron's investment.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-525e45611143"
-      ],
-      "primary_source_event_id": "EVT-525e45611143",
-      "source_headlines": [
-        "Wolfspeed Stock Soars 37% After Micron Pays a 20% Premium for a Stake"
-      ],
-      "source_headline": "Wolfspeed Stock Soars 37% After Micron Pays a 20% Premium for a Stake",
-      "source_url": "https://247wallst.com/investing/2026/12/18/wolfspeed-stock-soars-37-after-micron-pays-a-20-premium-for-a-stake/",
-      "source_name": "24/7 Wall St.",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-18T16:27:08Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-17T17:53:50Z",
-      "updated_at": "2026-12-18T18:50:07Z",
-      "decay_at": "2026-12-20T04:27:08Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-75faeacb3b26",
       "idea_version": "IDEAV-2817573b0d942b00",
       "idea_version_started_at": "2026-12-18T18:50:07Z",
@@ -313416,6 +313340,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-6eaa39d0c07c",
+      "idea_version": "IDEAV-12832e68548fea27",
+      "idea_version_started_at": "2026-12-18T18:50:07Z",
+      "ticker": "WOLF",
+      "company": "Wolfspeed",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Wolfspeed's stock surged after Micron reportedly paid a premium for a stake, indicating strong investor confidence in Wolfspeed's business prospects.",
+      "why_now": "The stock price movement occurred on December 18, 2026, following news of Micron's investment.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-525e45611143"
+      ],
+      "primary_source_event_id": "EVT-525e45611143",
+      "source_headlines": [
+        "Wolfspeed Stock Soars 37% After Micron Pays a 20% Premium for a Stake"
+      ],
+      "source_headline": "Wolfspeed Stock Soars 37% After Micron Pays a 20% Premium for a Stake",
+      "source_url": "https://247wallst.com/investing/2026/12/18/wolfspeed-stock-soars-37-after-micron-pays-a-20-premium-for-a-stake/",
+      "source_name": "24/7 Wall St.",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-18T16:27:08Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-17T17:53:50Z",
+      "updated_at": "2026-12-18T18:50:07Z",
+      "decay_at": "2026-12-20T04:27:08Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-592c16bb26a8",
       "idea_version": "IDEAV-d39f837e124b5514",
       "idea_version_started_at": "2026-12-18T16:47:40Z",
@@ -316437,14 +316431,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 559,
+    "total_count": 560,
     "shown_count": 499,
-    "hidden_count": 60,
+    "hidden_count": 61,
     "side_counts": {
       "long": {
-        "total_count": 294,
+        "total_count": 295,
         "shown_count": 250,
-        "hidden_count": 44
+        "hidden_count": 45
       },
       "short": {
         "total_count": 266,
@@ -316468,6 +316462,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-6eaa39d0c07c",
+        "idea_version": "IDEAV-12832e68548fea27",
+        "idea_version_started_at": "2026-12-18T18:50:07Z",
+        "ticker": "WOLF",
+        "company": "Wolfspeed",
+        "exchange": "NYSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Wolfspeed's stock surged after Micron reportedly paid a premium for a stake, indicating strong investor confidence in Wolfspeed's business prospects.",
+        "why_now": "The stock price movement occurred on December 18, 2026, following news of Micron's investment.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-525e45611143"
+        ],
+        "primary_source_event_id": "EVT-525e45611143",
+        "source_headlines": [
+          "Wolfspeed Stock Soars 37% After Micron Pays a 20% Premium for a Stake"
+        ],
+        "source_headline": "Wolfspeed Stock Soars 37% After Micron Pays a 20% Premium for a Stake",
+        "source_url": "https://247wallst.com/investing/2026/12/18/wolfspeed-stock-soars-37-after-micron-pays-a-20-premium-for-a-stake/",
+        "source_name": "24/7 Wall St.",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-18T16:27:08Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-17T17:53:50Z",
+        "updated_at": "2026-12-18T18:50:07Z",
+        "decay_at": "2026-12-20T04:27:08Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-20T04:27:08Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-29697a500abf",
         "idea_version": "IDEAV-7bb1707faad3c301",
@@ -346031,81 +346098,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-c07fe9c5910d",
-        "idea_version": "IDEAV-e45e0e3e2462cb4d",
-        "idea_version_started_at": "2026-12-08T10:54:56Z",
-        "ticker": "03336",
-        "company": "Ju Teng International",
-        "exchange": "HKEX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company is the target of a voluntary conditional general cash offer by Lens Technology, providing a floor near the offer price.",
-        "why_now": "The filing on 2026-12-08 confirms the ongoing status of the pre-conditional offer.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 21,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "priced-in risk",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "priced",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-abce420ddfde"
-        ],
-        "primary_source_event_id": "EVT-abce420ddfde",
-        "source_headlines": [
-          "JU TENG INTL (03336): JOINT ANNOUNCEMENT MONTHLY UPDATE IN RELATION TO THE PRE-CONDITIONAL VOLUNTARY CONDITIONAL GENERAL CASH OFFER BY CLSA LIMITED FOR AND ON BEHALF OF LENS TECHNOLOGY CO., LTD. TO ACQUIRE ALL THE ISSUED SHARES OF JU TENG INTERNATIONAL HOLDINGS LIMITED (OTHER THAN THOSE SHARES ALREADY OWNED OR AGREED TO BE ACQUIRED BY LENS TECHNOLOGY CO., LTD. AND PARTIES ACTING IN CONCERT WITH IT)"
-        ],
-        "source_headline": "JU TENG INTL (03336): JOINT ANNOUNCEMENT MONTHLY UPDATE IN RELATION TO THE PRE-CONDITIONAL VOLUNTARY CONDITIONAL GENERAL CASH OFFER BY CLSA LIMITED FOR AND ON BEHALF OF LENS TECHNOLOGY CO., LTD. TO ACQUIRE ALL THE ISSUED SHARES OF JU TENG INTERNATIONAL HOLDINGS LIMITED (OTHER THAN THOSE SHARES ALREADY OWNED OR AGREED TO BE ACQUIRED BY LENS TECHNOLOGY CO., LTD. AND PARTIES ACTING IN CONCERT WITH IT)",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1208/2026120800819.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-08T09:54:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-08T10:54:56Z",
-        "updated_at": "2026-12-08T10:54:56Z",
-        "decay_at": "2026-12-09T21:54:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-11T16:27:32Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-b5da682bfe06",
         "idea_version": "IDEAV-f16e6f101f5a82f7",
         "idea_version_started_at": "2026-12-08T12:46:12Z",
@@ -353582,7 +353574,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3469,
-    "live_count": 48,
+    "live_count": 47,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -353601,9 +353593,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 382,
-    "news_picked_today": 76,
-    "news_dropped_today": 306
+    "news_seen_today": 401,
+    "news_picked_today": 78,
+    "news_dropped_today": 323
   },
   "book_momentum": {
     "live_count": 8,
