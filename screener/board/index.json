@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T11:22:00Z",
+  "generated_at": "2026-12-20T11:30:26Z",
   "inbox": [
     {
       "inbox_id": "INB-20261220-166",
@@ -1025,6 +1025,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261220-189",
+      "headline": "OpenAI faces harsher demands from lenders as doubts about its future grow",
+      "headline_en": null,
+      "url": "https://www.ft.com/content/ca2618e0-3e14-4aa2-b29b-42dc787a4a4f?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T11:00:01Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "OpenAI faces increased pressure from lenders amid growing concerns regarding its financial future.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "OpenAI faces increased pressure from lenders amid growing concerns regarding its financial future.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "debt_credit",
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "OpenAI",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261220-167",
       "headline": "GF HEALTHCARE (08143): SUPPLEMENTAL ANNOUNCEMENT MAJOR TRANSACTION IN RELATION TO ACQUISITION OF INTERESTS IN LIMITED PARTNERSHIP",
       "headline_en": null,
@@ -1899,55 +1949,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261220-124",
-      "headline": "Nirmala Sitharaman receives ₹1,245 crore dividend cheque from IRFC; PSU get Maharatna status",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/nirmala-sitharaman-receives-1-245-crore-dividend-cheque-from-irfc-psu-get-maharatna-status-11797748680366.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-20T07:11:17Z",
-      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
-      "prelim_note": "IRFC paid a dividend of ₹1,245 crore to the government and received Maharatna status, which enhances its operational and financial autonomy.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "IRFC paid a dividend of ₹1,245 crore to the government and received Maharatna status, which enhances its operational and financial autonomy.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Indian Railway Finance Corporation",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -354415,9 +354416,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1335,
-    "news_picked_today": 289,
-    "news_dropped_today": 1046
+    "news_seen_today": 1357,
+    "news_picked_today": 292,
+    "news_dropped_today": 1065
   },
   "book_momentum": {
     "live_count": 8,
