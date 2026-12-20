@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T05:13:28Z",
+  "generated_at": "2026-12-20T05:28:26Z",
   "inbox": [
     {
       "inbox_id": "INB-20261220-069",
@@ -1221,6 +1221,92 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261220-082",
+      "headline": "Trump’s 50% tariff threat on hangs over Canada auto sector as deadline nears",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/news/world/trumps-50-tariff-threat-on-hangs-over-canada-auto-sector-as-deadline-nears/article71837441.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T05:20:58Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "Potential 50% tariff threat on Canadian auto sector poses a significant risk to cross-border supply chains and margins.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 81,
+      "triage_reason": "Potential 50% tariff threat on Canadian auto sector poses a significant risk to cross-border supply chains and margins.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261220-081",
+      "headline": "PSU disinvestment hits 8-year high at ₹60,262 crore; IDBI privatisation looms large",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/money-and-banking/psu-disinvestment-hits-8-year-high-at-60262-crore-idbi-privatisation-looms-large/article71837464.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T05:14:30Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "Government disinvestment reached 60.26 billion INR, signaling progress in state-owned asset monetization.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 81,
+      "triage_reason": "Government disinvestment reached 60.26 billion INR, signaling progress in state-owned asset monetization.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261220-075",
       "headline": "Bengal coal mine disaster prompts review of private mining contract, safety audits",
       "headline_en": null,
@@ -1802,99 +1888,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261220-056",
-      "headline": "Test case challenges redundancies that target WFH employees",
-      "headline_en": null,
-      "url": "https://www.afr.com/work-and-careers/workplace/test-case-challenges-redundancies-that-target-wfh-employees-20261220-p61njt?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-20T03:40:54Z",
-      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
-      "prelim_note": "A legal test case regarding WFH redundancies could set a precedent affecting operational flexibility and labor costs across sectors.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 63,
-      "triage_reason": "A legal test case regarding WFH redundancies could set a precedent affecting operational flexibility and labor costs across sectors.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory",
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261220-051",
-      "headline": "SpaceX aims again for double catch on Starship rocket launch",
-      "headline_en": null,
-      "url": "https://gulfnews.com/technology/spacex-aims-again-for-double-catch-on-starship-rocket-launch-1.500790110",
-      "source_name": "Gulf News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-20T02:51:17Z",
-      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
-      "prelim_note": "SpaceX is conducting a high-profile operational test of its Starship launch system, which is critical to its long-term commercial and government contract viability.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 63,
-      "triage_reason": "SpaceX is conducting a high-profile operational test of its Starship launch system, which is critical to its long-term commercial and government contract viability.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpaceX",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -309018,76 +309011,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-34f3fd6848aa",
-      "idea_version": "IDEAV-1c855d2a8767b127",
-      "idea_version_started_at": "2026-12-18T19:27:21Z",
-      "ticker": "PRGS",
-      "company": "Progress Software",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Revenue miss will lower the company's revenue and margins, reducing earnings and share price.",
-      "why_now": "The after‑hours revenue miss is a fresh catalyst that has already moved the stock.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 67,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-fd5c0a12a4ba"
-      ],
-      "primary_source_event_id": "EVT-fd5c0a12a4ba",
-      "source_headlines": [
-        "Progress Software Stock Crashes 18% After Hours on a Revenue Miss"
-      ],
-      "source_headline": "Progress Software Stock Crashes 18% After Hours on a Revenue Miss",
-      "source_url": "https://247wallst.com/investing/2026/12/18/progress-software-stock-crashes-18-after-hours-on-a-revenue-miss/",
-      "source_name": "24/7 Wall St.",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-18T17:13:30Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-18T19:27:21Z",
-      "updated_at": "2026-12-18T19:27:21Z",
-      "decay_at": "2026-12-20T05:13:30Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-c4b0d661a82b",
       "idea_version": "IDEAV-4aa6b823097a4b79",
       "idea_version_started_at": "2026-12-19T13:49:33Z",
@@ -312561,6 +312484,76 @@
       "surfaced_at": "2026-12-16T02:32:06Z",
       "updated_at": "2026-12-18T16:47:40Z",
       "decay_at": "2026-12-20T02:57:27Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-34f3fd6848aa",
+      "idea_version": "IDEAV-1c855d2a8767b127",
+      "idea_version_started_at": "2026-12-18T19:27:21Z",
+      "ticker": "PRGS",
+      "company": "Progress Software",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Revenue miss will lower the company's revenue and margins, reducing earnings and share price.",
+      "why_now": "The after‑hours revenue miss is a fresh catalyst that has already moved the stock.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 67,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-fd5c0a12a4ba"
+      ],
+      "primary_source_event_id": "EVT-fd5c0a12a4ba",
+      "source_headlines": [
+        "Progress Software Stock Crashes 18% After Hours on a Revenue Miss"
+      ],
+      "source_headline": "Progress Software Stock Crashes 18% After Hours on a Revenue Miss",
+      "source_url": "https://247wallst.com/investing/2026/12/18/progress-software-stock-crashes-18-after-hours-on-a-revenue-miss/",
+      "source_name": "24/7 Wall St.",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-18T17:13:30Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-18T19:27:21Z",
+      "updated_at": "2026-12-18T19:27:21Z",
+      "decay_at": "2026-12-20T05:13:30Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -316498,9 +316491,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 560,
+    "total_count": 561,
     "shown_count": 499,
-    "hidden_count": 61,
+    "hidden_count": 62,
     "side_counts": {
       "long": {
         "total_count": 296,
@@ -316508,9 +316501,9 @@
         "hidden_count": 46
       },
       "short": {
-        "total_count": 265,
+        "total_count": 266,
         "shown_count": 250,
-        "hidden_count": 15
+        "hidden_count": 16
       }
     },
     "retention": {
@@ -316529,6 +316522,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-34f3fd6848aa",
+        "idea_version": "IDEAV-1c855d2a8767b127",
+        "idea_version_started_at": "2026-12-18T19:27:21Z",
+        "ticker": "PRGS",
+        "company": "Progress Software",
+        "exchange": "NASDAQ",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "Revenue miss will lower the company's revenue and margins, reducing earnings and share price.",
+        "why_now": "The after‑hours revenue miss is a fresh catalyst that has already moved the stock.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 67,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-fd5c0a12a4ba"
+        ],
+        "primary_source_event_id": "EVT-fd5c0a12a4ba",
+        "source_headlines": [
+          "Progress Software Stock Crashes 18% After Hours on a Revenue Miss"
+        ],
+        "source_headline": "Progress Software Stock Crashes 18% After Hours on a Revenue Miss",
+        "source_url": "https://247wallst.com/investing/2026/12/18/progress-software-stock-crashes-18-after-hours-on-a-revenue-miss/",
+        "source_name": "24/7 Wall St.",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-18T17:13:30Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-18T19:27:21Z",
+        "updated_at": "2026-12-18T19:27:21Z",
+        "decay_at": "2026-12-20T05:13:30Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-20T05:13:30Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-4806b2fa02eb",
         "idea_version": "IDEAV-12d47d8557175dba",
@@ -353563,85 +353629,12 @@
         "archived_at": "2026-12-03T06:51:07Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-4e4abdc55d24",
-        "idea_version": "IDEAV-bb536a7092fced3c",
-        "idea_version_started_at": "2026-11-30T01:32:16Z",
-        "ticker": "CVS",
-        "company": "CVS Health Corporation",
-        "exchange": "NYSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "A proposed CMS rule change threatens to disqualify a significant portion of CVS's Medicare Advantage plans from star-rating bonuses, which are critical to their margin structure.",
-        "why_now": "The proposal is live and creates immediate regulatory uncertainty for the upcoming plan year enrollment cycle.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 62,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 16,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "policy_conditional",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-070c209e5305"
-        ],
-        "primary_source_event_id": "EVT-070c209e5305",
-        "source_headlines": [
-          "She Picks a 4-Star Medicare Advantage Plan at 65 for Its Extra Benefits. A $100 Billion CMS Proposal Could Cut CVS Members in 4-Star Plans From 70% to Zero, and After Her First Year, Medigap Insurers Can Turn Her Down"
-        ],
-        "source_headline": "She Picks a 4-Star Medicare Advantage Plan at 65 for Its Extra Benefits. A $100 Billion CMS Proposal Could Cut CVS Members in 4-Star Plans From 70% to Zero, and After Her First Year, Medigap Insurers Can Turn Her Down",
-        "source_url": "https://247wallst.com/personal-finance/2026/11/29/she-picks-a-4-star-medicare-advantage-plan-at-65-for-its-extra-benefits-a-100-billion-cms-proposal-could-cut-cvs-members-in-4-star-plans-from-70-to-zero-and-leaving-for-medigap-after-her-first-year/",
-        "source_name": "24/7 Wall St.",
-        "materiality_max": 87,
-        "newest_source_at": "2026-11-30T01:03:41Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-30T01:32:16Z",
-        "updated_at": "2026-11-30T01:32:16Z",
-        "decay_at": "2026-12-01T13:03:41Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-03T03:49:39Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3472,
-    "live_count": 48,
+    "live_count": 47,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -353660,9 +353653,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 471,
-    "news_picked_today": 88,
-    "news_dropped_today": 383
+    "news_seen_today": 497,
+    "news_picked_today": 94,
+    "news_dropped_today": 403
   },
   "book_momentum": {
     "live_count": 8,
