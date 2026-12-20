@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T04:07:39Z",
+  "generated_at": "2026-12-20T04:16:55Z",
   "inbox": [
     {
       "inbox_id": "INB-20261220-047",
@@ -1628,6 +1628,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261220-066",
+      "headline": "Bhopal Utilises Only 72% Of ₹283 Crore Clean Air Funds, NGT Seeks Action-Taken Report Within Two Weeks",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/bhopal/bhopal-utilises-only-72-of-283-crore-clean-air-funds-ngt-seeks-action-taken-report-within-two-weeks",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T03:58:56Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "The National Green Tribunal is seeking an action-taken report regarding the underutilization of 283 crore in clean air funds in Bhopal.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 61,
+      "triage_reason": "The National Green Tribunal is seeking an action-taken report regarding the underutilization of 283 crore in clean air funds in Bhopal.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261220-034",
       "headline": "Mere designation as director not enough to prosecute for cheque bounce: Supreme Court quashes cases against Syska LED director",
       "headline_en": null,
@@ -1863,55 +1906,6 @@
       "issuer_linkage": "primary",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261220-001",
-      "headline": "Palantir's Stock Is Back Where It Started 2026. Its Business Isn't.",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/palantirs-stock-back-where-it-started-2026-its-business-isnt",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T23:24:02Z",
-      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
-      "prelim_note": "The headline provides a retrospective analysis of stock performance versus business fundamentals without a specific new catalyst.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 58,
-      "triage_reason": "The headline provides a retrospective analysis of stock performance versus business fundamentals without a specific new catalyst.",
-      "region": "US",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 40,
-      "rank_factors": {
-        "materiality": 40,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Palantir",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -353610,9 +353604,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 356,
-    "news_picked_today": 69,
-    "news_dropped_today": 287
+    "news_seen_today": 372,
+    "news_picked_today": 73,
+    "news_dropped_today": 299
   },
   "book_momentum": {
     "live_count": 8,
