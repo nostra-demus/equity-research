@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T07:28:27Z",
+  "generated_at": "2026-12-20T07:30:33Z",
   "inbox": [
     {
       "inbox_id": "INB-20261220-106",
@@ -310055,6 +310055,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-2d2c051d1a68",
+      "idea_version": "IDEAV-af3606b10a017997",
+      "idea_version_started_at": "2026-12-20T07:29:27Z",
+      "ticker": "IRFC.NS",
+      "company": "Indian Railway Finance Corporation",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The granting of Maharatna status provides the company with greater operational and financial autonomy, enhancing its ability to execute large-scale capital projects.",
+      "why_now": "The status upgrade was officially announced on 2026-12-20.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-a8da921a7263"
+      ],
+      "primary_source_event_id": "EVT-a8da921a7263",
+      "source_headlines": [
+        "Nirmala Sitharaman receives ₹1,245 crore dividend cheque from IRFC; PSU get Maharatna status"
+      ],
+      "source_headline": "Nirmala Sitharaman receives ₹1,245 crore dividend cheque from IRFC; PSU get Maharatna status",
+      "source_url": "https://www.livemint.com/companies/news/nirmala-sitharaman-receives-1-245-crore-dividend-cheque-from-irfc-psu-get-maharatna-status-11797748680366.html",
+      "source_name": "Mint",
+      "materiality_max": 88,
+      "newest_source_at": "2026-12-20T07:11:17Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-20T07:29:27Z",
+      "updated_at": "2026-12-20T07:29:27Z",
+      "decay_at": "2026-12-21T19:11:17Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-c534f287a00b",
       "idea_version": "IDEAV-a92b1a71895242dd",
       "idea_version_started_at": "2026-12-18T21:04:10Z",
@@ -310819,6 +310889,78 @@
       "surfaced_at": "2026-12-19T00:47:52Z",
       "updated_at": "2026-12-19T00:47:52Z",
       "decay_at": "2026-12-20T12:29:24Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-ae786a1903f6",
+      "idea_version": "IDEAV-339d9bad2403afff",
+      "idea_version_started_at": "2026-12-20T07:29:27Z",
+      "ticker": "2222.SR",
+      "company": "Saudi Aramco",
+      "exchange": "TADAWUL",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A drone attack on critical infrastructure increases operational risk and potential for supply chain disruption in the region.",
+      "why_now": "The attack was reported on 2026-12-20, creating immediate geopolitical uncertainty.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-c2f40b005112"
+      ],
+      "primary_source_event_id": "EVT-c2f40b005112",
+      "source_headlines": [
+        "Saudi Arabia reports Houthi drone attack on Jeddah gas company"
+      ],
+      "source_headline": "Saudi Arabia reports Houthi drone attack on Jeddah gas company",
+      "source_url": "https://gulfnews.com/world/gulf/saudi/saudi-arabia-reports-houthi-drone-attack-on-jeddah-gas-company-1.500790256",
+      "source_name": "Gulf News",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-20T06:58:42Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-20T07:29:27Z",
+      "updated_at": "2026-12-20T07:29:27Z",
+      "decay_at": "2026-12-21T18:58:42Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -353980,8 +354122,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3478,
-    "live_count": 53,
+    "surfaced_total": 3480,
+    "live_count": 55,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
