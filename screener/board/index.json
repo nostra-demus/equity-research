@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-20T04:16:55Z",
+  "generated_at": "2026-12-20T04:23:43Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261220-069",
+      "headline": "Daewoo E&C secures W3.2tr LNG plant order in Papua New Guinea",
+      "headline_en": null,
+      "url": "https://www.koreaherald.com/article/10975066",
+      "source_name": "The Korea Herald — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T04:19:51Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "Daewoo E&C secured a major LNG plant order worth W3.2 trillion, significantly impacting its order backlog and revenue outlook.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Daewoo E&C secured a major LNG plant order worth W3.2 trillion, significantly impacting its order backlog and revenue outlook.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Daewoo E&C",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261220-047",
       "headline": "SK chief wants the state to share the risk of a $1 trillion AI bet",
@@ -642,6 +691,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261220-067",
+      "headline": "Bank of Maharashtra’s ₹92 crore fraud: Two major accounts, one linked to govt scheme, targeted — what we know so far",
+      "headline_en": null,
+      "url": "https://www.livemint.com/industry/banking/bank-of-maharashtra-s-rs-92-crore-fraud-two-major-accounts-one-linked-to-govt-scheme-targeted-what-we-know-so-far-11797738241128.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T04:15:40Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "Bank of Maharashtra reported a fraud involving ₹92 crore, which impacts operational risk and potential asset quality.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 84,
+      "triage_reason": "Bank of Maharashtra reported a fraud involving ₹92 crore, which impacts operational risk and potential asset quality.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Bank of Maharashtra",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261220-058",
       "headline": "Cyberfraud At Bank of Maharashtra: BCCI, State Scheme Accounts Hit — Here's What Happened",
       "headline_en": null,
@@ -927,6 +1025,49 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261220-068",
+      "headline": "Homan vows ICE will step up arrests next year: 'You ain't seen s--- yet'",
+      "headline_en": null,
+      "url": "https://thehill.com/homenews/administration/6293007-tom-homan-tpusa-ice-more-arrests/",
+      "source_name": "The Hill — Homenews",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T04:15:50Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "Increased enforcement actions by ICE signal potential labor market and operational impacts for sectors reliant on immigrant labor.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 81,
+      "triage_reason": "Increased enforcement actions by ICE signal potential labor market and operational impacts for sectors reliant on immigrant labor.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1763,148 +1904,6 @@
           "listing_country": "IN"
         }
       ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261220-064",
-      "headline": "Can China’s CATL power Indonesia’s EV battery ambitions?",
-      "headline_en": null,
-      "url": "https://www.scmp.com/week-asia/economics/article/3378640/can-chinas-catl-power-indonesias-ev-battery-ambitions",
-      "source_name": "South China Morning Post",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-20T04:00:08Z",
-      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
-      "prelim_note": "CATL is expanding its international footprint by supporting Indonesia's EV battery manufacturing ambitions.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 60,
-      "triage_reason": "CATL is expanding its international footprint by supporting Indonesia's EV battery manufacturing ambitions.",
-      "region": "OTHER",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 40,
-      "rank_factors": {
-        "materiality": 40,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "commercial",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "CATL",
-          "ticker": null,
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261220-026",
-      "headline": "쿠팡, 딸기 전용 트레이 도입…연간 온실가스 140톤 감축",
-      "headline_en": "Coupang introduces strawberry-specific trays, reducing annual greenhouse gas emissions by 140 tons",
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284198",
-      "source_name": "Business Korea — All Articles (CDN)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-20T00:49:56Z",
-      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
-      "prelim_note": "Coupang's adoption of strawberry-specific trays reduces annual greenhouse gas emissions by 140 tons, improving ESG metrics.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 60,
-      "triage_reason": "Coupang's adoption of strawberry-specific trays reduces annual greenhouse gas emissions by 140 tons, improving ESG metrics.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 45,
-      "rank_factors": {
-        "materiality": 45,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Coupang",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261220-062",
-      "headline": "Maharashtra MPSC Paper Leak Case: Special Court Grants Bail To 7 Accused In 2025 Drug Inspector Recruitment Exam Scam, Imposes Strict Conditions",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/education/maharashtra-mpsc-paper-leak-case-special-court-grants-bail-to-7-accused-in-2025-drug-inspector-recruitment-exam-scam-imposes-strict-conditions",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-20T03:28:17Z",
-      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
-      "prelim_note": "Legal proceedings regarding recruitment exam scams impact institutional credibility and administrative processes.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 58,
-      "triage_reason": "Legal proceedings regarding recruitment exam scams impact institutional credibility and administrative processes.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 45,
-      "rank_factors": {
-        "materiality": 45,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -309728,76 +309727,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-29697a500abf",
-      "idea_version": "IDEAV-7bb1707faad3c301",
-      "idea_version_started_at": "2026-12-18T18:50:07Z",
-      "ticker": "BYND",
-      "company": "Beyond Meat",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The founder and CEO of Beyond Meat is stepping down, which often signals internal challenges and can lead to uncertainty about the company's future strategy and performance.",
-      "why_now": "The CEO's departure was announced on December 18, 2026.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-c3af8ad37783"
-      ],
-      "primary_source_event_id": "EVT-c3af8ad37783",
-      "source_headlines": [
-        "Beyond Meat founder Ethan Brown steps down as CEO"
-      ],
-      "source_headline": "Beyond Meat founder Ethan Brown steps down as CEO",
-      "source_url": "https://www.theglobeandmail.com/business/article-beyond-meat-founder-ethan-brown-steps-down-as-ceo/",
-      "source_name": "The Globe and Mail",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-18T16:17:21Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-18T18:50:07Z",
-      "updated_at": "2026-12-18T18:50:07Z",
-      "decay_at": "2026-12-20T04:17:21Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-6eaa39d0c07c",
       "idea_version": "IDEAV-12832e68548fea27",
       "idea_version_started_at": "2026-12-18T18:50:07Z",
@@ -313417,6 +313346,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-29697a500abf",
+      "idea_version": "IDEAV-7bb1707faad3c301",
+      "idea_version_started_at": "2026-12-18T18:50:07Z",
+      "ticker": "BYND",
+      "company": "Beyond Meat",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The founder and CEO of Beyond Meat is stepping down, which often signals internal challenges and can lead to uncertainty about the company's future strategy and performance.",
+      "why_now": "The CEO's departure was announced on December 18, 2026.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-c3af8ad37783"
+      ],
+      "primary_source_event_id": "EVT-c3af8ad37783",
+      "source_headlines": [
+        "Beyond Meat founder Ethan Brown steps down as CEO"
+      ],
+      "source_headline": "Beyond Meat founder Ethan Brown steps down as CEO",
+      "source_url": "https://www.theglobeandmail.com/business/article-beyond-meat-founder-ethan-brown-steps-down-as-ceo/",
+      "source_name": "The Globe and Mail",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-18T16:17:21Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-18T18:50:07Z",
+      "updated_at": "2026-12-18T18:50:07Z",
+      "decay_at": "2026-12-20T04:17:21Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-592c16bb26a8",
       "idea_version": "IDEAV-d39f837e124b5514",
       "idea_version_started_at": "2026-12-18T16:47:40Z",
@@ -316438,9 +316437,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 558,
+    "total_count": 559,
     "shown_count": 499,
-    "hidden_count": 59,
+    "hidden_count": 60,
     "side_counts": {
       "long": {
         "total_count": 294,
@@ -316448,9 +316447,9 @@
         "hidden_count": 44
       },
       "short": {
-        "total_count": 265,
+        "total_count": 266,
         "shown_count": 250,
-        "hidden_count": 15
+        "hidden_count": 16
       }
     },
     "retention": {
@@ -316469,6 +316468,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-29697a500abf",
+        "idea_version": "IDEAV-7bb1707faad3c301",
+        "idea_version_started_at": "2026-12-18T18:50:07Z",
+        "ticker": "BYND",
+        "company": "Beyond Meat",
+        "exchange": "NASDAQ",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The founder and CEO of Beyond Meat is stepping down, which often signals internal challenges and can lead to uncertainty about the company's future strategy and performance.",
+        "why_now": "The CEO's departure was announced on December 18, 2026.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-c3af8ad37783"
+        ],
+        "primary_source_event_id": "EVT-c3af8ad37783",
+        "source_headlines": [
+          "Beyond Meat founder Ethan Brown steps down as CEO"
+        ],
+        "source_headline": "Beyond Meat founder Ethan Brown steps down as CEO",
+        "source_url": "https://www.theglobeandmail.com/business/article-beyond-meat-founder-ethan-brown-steps-down-as-ceo/",
+        "source_name": "The Globe and Mail",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-18T16:17:21Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-18T18:50:07Z",
+        "updated_at": "2026-12-18T18:50:07Z",
+        "decay_at": "2026-12-20T04:17:21Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-20T04:17:21Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-603f208a2cc5",
         "idea_version": "IDEAV-7367dd9727871368",
@@ -353505,87 +353577,12 @@
         "archived_at": "2026-12-03T03:49:39Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-3a64bee57475",
-        "idea_version": "IDEAV-b848a1336b31a147",
-        "idea_version_started_at": "2026-11-30T11:36:47Z",
-        "ticker": "01991",
-        "company": "Ta Yang Group",
-        "exchange": "HKEX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "Trading suspension indicates severe financial distress and potential default.",
-        "why_now": "Trading was suspended on November 30, 2026, indicating an immediate liquidity crisis.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "price and market expectations",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "unknown",
-        "thesis_type": "balance_sheet_survival",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-5c57a5828c0c"
-        ],
-        "primary_source_event_id": "EVT-5c57a5828c0c",
-        "source_headlines": [
-          "TA YANG GROUP (01991): EXCHANGE NOTICE - SUSPENSION OF TRADING"
-        ],
-        "source_headline": "TA YANG GROUP (01991): EXCHANGE NOTICE - SUSPENSION OF TRADING",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1130/2026113000093.htm",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-30T00:52:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-30T11:36:47Z",
-        "updated_at": "2026-11-30T11:36:47Z",
-        "decay_at": "2026-12-01T12:52:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-03T03:49:39Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3469,
-    "live_count": 49,
+    "live_count": 48,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -353604,9 +353601,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 372,
-    "news_picked_today": 73,
-    "news_dropped_today": 299
+    "news_seen_today": 382,
+    "news_picked_today": 76,
+    "news_dropped_today": 306
   },
   "book_momentum": {
     "live_count": 8,
