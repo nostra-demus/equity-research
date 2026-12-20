@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T13:37:40Z",
+  "generated_at": "2026-12-20T13:40:44Z",
   "inbox": [
     {
       "inbox_id": "INB-20261220-166",
@@ -47,6 +47,49 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261220-216",
+      "headline": "Financing complete for $500m seawater desalination plant in Sharjah",
+      "headline_en": null,
+      "url": "https://www.thenationalnews.com/business/energy/2026/12/20/financing-complete-for-500m-seawater-desalination-plant-in-sharjah/",
+      "source_name": "The National — All News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T13:32:51Z",
+      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
+      "prelim_note": "The completion of $500m in financing for a major desalination plant represents a significant capital investment project in Sharjah.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The completion of $500m in financing for a major desalination plant represents a significant capital investment project in Sharjah.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1903,56 +1946,6 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261220-030",
-      "headline": "Contango ORE Eyes $120 Million in Mine Cash as It Plans Debt Paydown, Project Studies",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/contango-ore-eyes-120-million-mine-cash-it-plans-debt-paydown-project-studies",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-20T01:12:09Z",
-      "sweep_file": "screener/inbox/2026-12-20_sweep.json",
-      "prelim_note": "Contango ORE plans to utilize $120 million in cash for debt reduction and project development.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "Contango ORE plans to utilize $120 million in cash for debt reduction and project development.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "debt_credit",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "debt_credit",
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Contango ORE",
-          "ticker": "CTGO",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -354418,9 +354411,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1674,
-    "news_picked_today": 355,
-    "news_dropped_today": 1319
+    "news_seen_today": 1678,
+    "news_picked_today": 357,
+    "news_dropped_today": 1321
   },
   "book_momentum": {
     "live_count": 8,
