@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T23:10:51Z",
+  "generated_at": "2026-12-21T23:35:19Z",
   "inbox": [
     {
       "inbox_id": "INB-20261221-794",
@@ -982,6 +982,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261221-814",
+      "headline": "Granite Point Mortgage Trust Inc. Reports NYSE Delisting and OTC Trading Update",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/granite-point-mortgage-trust-inc-reports-nyse-delisting-and-otc-trading-update",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T22:59:22Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "Granite Point Mortgage Trust is being delisted from the NYSE, a significant negative event for liquidity and capital structure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Granite Point Mortgage Trust is being delisted from the NYSE, a significant negative event for liquidity and capital structure.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Granite Point Mortgage Trust",
+          "ticker": "GPMT",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261221-809",
       "headline": "TOTE Tags Fincantieri As Lead LSM Shipyard With $1.2 Billion Contract",
       "headline_en": null,
@@ -1955,55 +2004,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-771",
-      "headline": "ArcelorMittal Nippon Steel commissions Rs 8,500 crore automotive steel complex at Hazira",
-      "headline_en": null,
-      "url": "https://www.deccanherald.com/business/arcelormittal-nippon-steel-commissions-rs-8500-crore-automotive-steel-complex-at-hazira-4262665",
-      "source_name": "Deccan Herald",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T14:29:25Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "ArcelorMittal Nippon Steel has commissioned a major Rs 8,500 crore automotive steel complex.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "ArcelorMittal Nippon Steel has commissioned a major Rs 8,500 crore automotive steel complex.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 2,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "ArcelorMittal Nippon Steel",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -311238,76 +311238,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-78fb38f0be63",
-      "idea_version": "IDEAV-8e7b3c110c8c2edc",
-      "idea_version_started_at": "2026-12-20T12:04:24Z",
-      "ticker": "TATT",
-      "company": "TAT Technologies",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The $264 million deal with TurbineAero significantly expands the company's footprint in the Asia-Pacific MRO market, representing a major revenue scale-up relative to its current market capitalization.",
-      "why_now": "The deal was announced on December 20, 2026, creating an immediate valuation inflection point as the market digests the scale of the acquisition.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-0fbdb4e06144"
-      ],
-      "primary_source_event_id": "EVT-0fbdb4e06144",
-      "source_headlines": [
-        "TAT Technologies Strikes $264 Million TurbineAero Deal to Expand in Asia-Pacific"
-      ],
-      "source_headline": "TAT Technologies Strikes $264 Million TurbineAero Deal to Expand in Asia-Pacific",
-      "source_url": "https://www.nasdaq.com/articles/tat-technologies-strikes-264-million-turbineaero-deal-expand-asia-pacific",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-20T11:12:05Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-20T12:04:24Z",
-      "updated_at": "2026-12-20T12:04:24Z",
-      "decay_at": "2026-12-21T23:12:05Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-ebfbd0cbbc7c",
       "idea_version": "IDEAV-9643ce472c405872",
       "idea_version_started_at": "2026-12-20T14:19:24Z",
@@ -312813,78 +312743,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-1e94d86b15c8",
-      "idea_version": "IDEAV-b4acc44d6090d2d7",
-      "idea_version_started_at": "2026-12-20T11:41:22Z",
-      "ticker": "SAAB-B",
-      "company": "Saab AB",
-      "exchange": "STO",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Saab secured a $2.1 billion deal to supply 16 additional Gripen fighter jets, directly boosting its order backlog and future defense revenue streams.",
-      "why_now": "Contract signing announced on December 20, 2026 provides an immediate revenue catalyst.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-61287d2f2515"
-      ],
-      "primary_source_event_id": "EVT-61287d2f2515",
-      "source_headlines": [
-        "After Rafale and Super Hornet defeat, Sweden’s Saab seals $2.1 billion deal for 16 more Gripen jets"
-      ],
-      "source_headline": "After Rafale and Super Hornet defeat, Sweden’s Saab seals $2.1 billion deal for 16 more Gripen jets",
-      "source_url": "https://www.livemint.com/industry/infrastructure/after-rafale-and-super-hornet-defeat-sweden-s-saab-seals-2-1-billion-deal-for-16-more-gripen-jets-11797764691598.html",
-      "source_name": "Mint",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-20T11:29:49Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-20T11:41:22Z",
-      "updated_at": "2026-12-20T11:41:22Z",
-      "decay_at": "2026-12-21T23:29:49Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-fc282053abf5",
       "idea_version": "IDEAV-c590829647a02864",
       "idea_version_started_at": "2026-12-21T05:46:00Z",
@@ -314090,6 +313948,76 @@
       "surfaced_at": "2026-12-17T23:49:37Z",
       "updated_at": "2026-12-19T11:46:49Z",
       "decay_at": "2026-12-20T23:01:09Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-78fb38f0be63",
+      "idea_version": "IDEAV-8e7b3c110c8c2edc",
+      "idea_version_started_at": "2026-12-20T12:04:24Z",
+      "ticker": "TATT",
+      "company": "TAT Technologies",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The $264 million deal with TurbineAero significantly expands the company's footprint in the Asia-Pacific MRO market, representing a major revenue scale-up relative to its current market capitalization.",
+      "why_now": "The deal was announced on December 20, 2026, creating an immediate valuation inflection point as the market digests the scale of the acquisition.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-0fbdb4e06144"
+      ],
+      "primary_source_event_id": "EVT-0fbdb4e06144",
+      "source_headlines": [
+        "TAT Technologies Strikes $264 Million TurbineAero Deal to Expand in Asia-Pacific"
+      ],
+      "source_headline": "TAT Technologies Strikes $264 Million TurbineAero Deal to Expand in Asia-Pacific",
+      "source_url": "https://www.nasdaq.com/articles/tat-technologies-strikes-264-million-turbineaero-deal-expand-asia-pacific",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-20T11:12:05Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-20T12:04:24Z",
+      "updated_at": "2026-12-20T12:04:24Z",
+      "decay_at": "2026-12-21T23:12:05Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -315492,6 +315420,78 @@
       "surfaced_at": "2026-12-19T00:47:52Z",
       "updated_at": "2026-12-19T00:47:52Z",
       "decay_at": "2026-12-20T12:29:24Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-1e94d86b15c8",
+      "idea_version": "IDEAV-b4acc44d6090d2d7",
+      "idea_version_started_at": "2026-12-20T11:41:22Z",
+      "ticker": "SAAB-B",
+      "company": "Saab AB",
+      "exchange": "STO",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Saab secured a $2.1 billion deal to supply 16 additional Gripen fighter jets, directly boosting its order backlog and future defense revenue streams.",
+      "why_now": "Contract signing announced on December 20, 2026 provides an immediate revenue catalyst.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-61287d2f2515"
+      ],
+      "primary_source_event_id": "EVT-61287d2f2515",
+      "source_headlines": [
+        "After Rafale and Super Hornet defeat, Sweden’s Saab seals $2.1 billion deal for 16 more Gripen jets"
+      ],
+      "source_headline": "After Rafale and Super Hornet defeat, Sweden’s Saab seals $2.1 billion deal for 16 more Gripen jets",
+      "source_url": "https://www.livemint.com/industry/infrastructure/after-rafale-and-super-hornet-defeat-sweden-s-saab-seals-2-1-billion-deal-for-16-more-gripen-jets-11797764691598.html",
+      "source_name": "Mint",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-20T11:29:49Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-20T11:41:22Z",
+      "updated_at": "2026-12-20T11:41:22Z",
+      "decay_at": "2026-12-21T23:29:49Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -317524,14 +317524,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 555,
+    "total_count": 557,
     "shown_count": 499,
-    "hidden_count": 56,
+    "hidden_count": 58,
     "side_counts": {
       "long": {
-        "total_count": 288,
+        "total_count": 290,
         "shown_count": 250,
-        "hidden_count": 38
+        "hidden_count": 40
       },
       "short": {
         "total_count": 268,
@@ -317555,6 +317555,154 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-1e94d86b15c8",
+        "idea_version": "IDEAV-b4acc44d6090d2d7",
+        "idea_version_started_at": "2026-12-20T11:41:22Z",
+        "ticker": "SAAB-B",
+        "company": "Saab AB",
+        "exchange": "STO",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Saab secured a $2.1 billion deal to supply 16 additional Gripen fighter jets, directly boosting its order backlog and future defense revenue streams.",
+        "why_now": "Contract signing announced on December 20, 2026 provides an immediate revenue catalyst.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-61287d2f2515"
+        ],
+        "primary_source_event_id": "EVT-61287d2f2515",
+        "source_headlines": [
+          "After Rafale and Super Hornet defeat, Sweden’s Saab seals $2.1 billion deal for 16 more Gripen jets"
+        ],
+        "source_headline": "After Rafale and Super Hornet defeat, Sweden’s Saab seals $2.1 billion deal for 16 more Gripen jets",
+        "source_url": "https://www.livemint.com/industry/infrastructure/after-rafale-and-super-hornet-defeat-sweden-s-saab-seals-2-1-billion-deal-for-16-more-gripen-jets-11797764691598.html",
+        "source_name": "Mint",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-20T11:29:49Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-20T11:41:22Z",
+        "updated_at": "2026-12-20T11:41:22Z",
+        "decay_at": "2026-12-21T23:29:49Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-21T23:29:49Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-78fb38f0be63",
+        "idea_version": "IDEAV-8e7b3c110c8c2edc",
+        "idea_version_started_at": "2026-12-20T12:04:24Z",
+        "ticker": "TATT",
+        "company": "TAT Technologies",
+        "exchange": "NASDAQ",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The $264 million deal with TurbineAero significantly expands the company's footprint in the Asia-Pacific MRO market, representing a major revenue scale-up relative to its current market capitalization.",
+        "why_now": "The deal was announced on December 20, 2026, creating an immediate valuation inflection point as the market digests the scale of the acquisition.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-0fbdb4e06144"
+        ],
+        "primary_source_event_id": "EVT-0fbdb4e06144",
+        "source_headlines": [
+          "TAT Technologies Strikes $264 Million TurbineAero Deal to Expand in Asia-Pacific"
+        ],
+        "source_headline": "TAT Technologies Strikes $264 Million TurbineAero Deal to Expand in Asia-Pacific",
+        "source_url": "https://www.nasdaq.com/articles/tat-technologies-strikes-264-million-turbineaero-deal-expand-asia-pacific",
+        "source_name": "Nasdaq",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-20T11:12:05Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-20T12:04:24Z",
+        "updated_at": "2026-12-20T12:04:24Z",
+        "decay_at": "2026-12-21T23:12:05Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-21T23:12:05Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-cab3a7c6da10",
         "idea_version": "IDEAV-bc3e6e55781662e3",
@@ -345990,79 +346138,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-1be35230099d",
-        "idea_version": "IDEAV-1047ec2706f8af1d",
-        "idea_version_started_at": "2026-12-11T00:16:49Z",
-        "ticker": "HUM",
-        "company": "Humana",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Humana provided positive forward-looking guidance, projecting earnings to exceed estimates for 2027 with sustained growth into 2028.",
-        "why_now": "The guidance update was issued on December 10, 2026.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-3f813cba85a9"
-        ],
-        "primary_source_event_id": "EVT-3f813cba85a9",
-        "source_headlines": [
-          "Humana expects 2027 earnings to top estimates, projects growth into 2028 and beyond"
-        ],
-        "source_headline": "Humana expects 2027 earnings to top estimates, projects growth into 2028 and beyond",
-        "source_url": "https://www.fiercehealthcare.com/payers/humana-expects-2027-earnings-top-estimates-projects-growth-2028-and-beyond",
-        "source_name": "Fierce Healthcare",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-10T22:58:23Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-11T00:16:49Z",
-        "updated_at": "2026-12-11T00:16:49Z",
-        "decay_at": "2026-12-12T10:58:23Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-13T23:11:46Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-5fd8f29f5d9f",
         "idea_version": "IDEAV-379498af87785907",
         "idea_version_started_at": "2026-12-11T00:16:49Z",
@@ -346207,79 +346282,6 @@
         "feedback": null,
         "stale": true,
         "archived_at": "2026-12-13T22:16:00Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-45dfc648cb37",
-        "idea_version": "IDEAV-b744f6647fb58cb0",
-        "idea_version_started_at": "2026-12-11T00:16:49Z",
-        "ticker": "COST",
-        "company": "Costco Wholesale",
-        "exchange": "NASDAQ",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Costco reported an 11% jump in comparable sales, signaling strong consumer demand and effective membership-based retail execution.",
-        "why_now": "The Q1 earnings results were released on December 10, 2026.",
-        "conviction": 85,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 66,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 20,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-a20f2c845911"
-        ],
-        "primary_source_event_id": "EVT-a20f2c845911",
-        "source_headlines": [
-          "Costco Posts Q1 Double Beat as Comparable Sales Jump 11%"
-        ],
-        "source_headline": "Costco Posts Q1 Double Beat as Comparable Sales Jump 11%",
-        "source_url": "https://www.benzinga.com/markets/earnings/26/12/64062205/costco-posts-q1-double-beat-as-comparable-sales-jump-11",
-        "source_name": "Benzinga",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-10T21:35:38Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-11T00:16:49Z",
-        "updated_at": "2026-12-11T00:16:49Z",
-        "decay_at": "2026-12-12T09:35:38Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-13T21:57:32Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
       },
@@ -354652,7 +354654,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3518,
-    "live_count": 37,
+    "live_count": 35,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -354671,9 +354673,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 258646,
-    "news_picked_today": 2039,
-    "news_dropped_today": 16908
+    "news_seen_today": 259030,
+    "news_picked_today": 2101,
+    "news_dropped_today": 17168
   },
   "book_momentum": {
     "live_count": 8,
