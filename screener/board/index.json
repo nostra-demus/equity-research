@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T20:39:46Z",
+  "generated_at": "2026-12-21T20:47:37Z",
   "inbox": [
     {
       "inbox_id": "INB-20261221-619",
@@ -1804,6 +1804,104 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261221-782",
+      "headline": "LS Cable & System to Build Rare-Earth Magnet Plant in Virginia",
+      "headline_en": null,
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284318",
+      "source_name": "Business Korea — All English Articles",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T13:44:03Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "LS Cable & System is building a new rare-earth magnet plant in Virginia, representing a significant capital investment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "LS Cable & System is building a new rare-earth magnet plant in Virginia, representing a significant capital investment.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 2,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "LS Cable & System",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261221-784",
+      "headline": "PC Jeweller approves ₹750 cr investment in new lightweight gold, lab-grown diamond business: Inside the expansion plan",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/pc-jeweller-approves-750-cr-investment-in-new-lightweight-gold-lab-grown-diamond-business-inside-the-expansion-plan-11797858394940.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T13:42:11Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "PC Jeweller announced a ₹750 crore investment for business expansion into lab-grown diamonds and gold.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "PC Jeweller announced a ₹750 crore investment for business expansion into lab-grown diamonds and gold.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": -1,
+        "recency": 2,
+        "materiality_label_floor": 15,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "PC Jeweller",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261221-551",
       "headline": "Trane Technologies to Buy Baltimore Aircoil for $6.75 Billion",
       "headline_en": null,
@@ -1907,104 +2005,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-532",
-      "headline": "Imperial Brands considers sweetened US$38-billion takeover bid",
-      "headline_en": null,
-      "url": "https://www.theglobeandmail.com/business/international-business/european-business/article-imperial-brands-considers-sweetened-us38-billion-takeover-bid/",
-      "source_name": "The Globe and Mail",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T12:19:03Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "Imperial Brands is considering a US$38-billion takeover bid.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Imperial Brands is considering a US$38-billion takeover bid.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Imperial Brands",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-545",
-      "headline": "DuPont to Acquire Healthcare Packaging Firm Nelipak From Kohlberg for $1.63 Billion",
-      "headline_en": null,
-      "url": "https://www.wsj.com/business/dupont-to-acquire-healthcare-packaging-firm-nelipak-from-kohlberg-for-1-63-billion-be91d272?mod=rss_markets_main",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T12:01:00Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "DuPont is acquiring Nelipak for $1.63 billion, a significant expansion in healthcare packaging.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "DuPont is acquiring Nelipak for $1.63 billion, a significant expansion in healthcare packaging.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "DuPont",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -354743,9 +354743,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 248033,
-    "news_picked_today": 1517,
-    "news_dropped_today": 14534
+    "news_seen_today": 248925,
+    "news_picked_today": 1539,
+    "news_dropped_today": 14608
   },
   "book_momentum": {
     "live_count": 8,
