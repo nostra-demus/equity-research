@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T06:49:10Z",
+  "generated_at": "2026-12-21T08:12:12Z",
   "inbox": [
     {
       "inbox_id": "INB-20261221-188",
@@ -1381,6 +1381,105 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261221-269",
+      "headline": "IXC: Completion of Rekover Acquisition and Board Appointments",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.IXC?key=2924-03177317-6A1361585",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-21T06:52:13Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "Innelec Multimedia (IXC) completed the acquisition of Rekover and appointed new board members.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "Innelec Multimedia (IXC) completed the acquisition of Rekover and appointed new board members.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna",
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Innelec Multimedia",
+          "ticker": "IXC",
+          "listing_country": "FR"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261221-270",
+      "headline": "Opening of Offer to Buy – Acquisition Window (Takeover) for SHREE KRISHNA JUTE PRODUCTS LIMITED",
+      "headline_en": null,
+      "url": "https://www.bseindia.com/downloads/UploadDocs/Notices/20261221-2/20261221-2.pdf",
+      "source_name": "BSE India — Notices (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-21T06:35:10Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "Opening of a takeover offer window for Shree Krishna Jute Products Limited.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "Opening of a takeover offer window for Shree Krishna Jute Products Limited.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Shree Krishna Jute Products Limited",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261221-208",
       "headline": "Adani Enterprises shares tank 9% after Rs 10,682 crore block deal as nearly 5 crore shares change hands",
       "headline_en": null,
@@ -1854,104 +1953,6 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-217",
-      "headline": "DBF: Early Termination of Mountain Valley Station Lease",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.DBF?key=2924-03177195-2A1718145",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-21T05:01:48Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "The early termination of a station lease indicates a potential operational disruption or change in business strategy for the company.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "The early termination of a station lease indicates a potential operational disruption or change in business strategy for the company.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 2,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "operations",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "DBF",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-267",
-      "headline": "PC Jeweller’s ₹750 crore bet: What is its expansion plan as it releases first tranche of ₹400 crore?",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/pc-jeweller-s-rs-750-crore-bet-what-is-its-expansion-plan-as-it-releases-first-tranche-of-rs-400-crore-11797829320160.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T06:08:03Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "PC Jeweller is undertaking a 750 crore expansion plan, with an initial 400 crore tranche released.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "PC Jeweller is undertaking a 750 crore expansion plan, with an initial 400 crore tranche released.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "PC Jeweller",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -311324,76 +311325,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-ab211b817901",
-      "idea_version": "IDEAV-5563ccbf67a43f12",
-      "idea_version_started_at": "2026-12-19T22:57:54Z",
-      "ticker": "NFLX",
-      "company": "Netflix",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company is committing $4 billion to live sports and high-profile content rights to drive subscriber retention and scale its nascent advertising tier.",
-      "why_now": "The capital commitment is being analyzed following recent rights acquisitions and the upcoming 2025 programming slate.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-fcd1491bf6ce"
-      ],
-      "primary_source_event_id": "EVT-fcd1491bf6ce",
-      "source_headlines": [
-        "Netflix Just Made a $4 Billion Bet. Here's Why It Could Pay Off Big Time"
-      ],
-      "source_headline": "Netflix Just Made a $4 Billion Bet. Here's Why It Could Pay Off Big Time",
-      "source_url": "https://www.nasdaq.com/articles/netflix-just-made-4-billion-bet-heres-why-it-could-pay-big-time",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-19T19:50:02Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-18T01:09:28Z",
-      "updated_at": "2026-12-19T22:57:54Z",
-      "decay_at": "2026-12-21T07:50:02Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-ebfbd0cbbc7c",
       "idea_version": "IDEAV-9643ce472c405872",
       "idea_version_started_at": "2026-12-20T14:19:24Z",
@@ -315246,6 +315177,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-ab211b817901",
+      "idea_version": "IDEAV-5563ccbf67a43f12",
+      "idea_version_started_at": "2026-12-19T22:57:54Z",
+      "ticker": "NFLX",
+      "company": "Netflix",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company is committing $4 billion to live sports and high-profile content rights to drive subscriber retention and scale its nascent advertising tier.",
+      "why_now": "The capital commitment is being analyzed following recent rights acquisitions and the upcoming 2025 programming slate.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-fcd1491bf6ce"
+      ],
+      "primary_source_event_id": "EVT-fcd1491bf6ce",
+      "source_headlines": [
+        "Netflix Just Made a $4 Billion Bet. Here's Why It Could Pay Off Big Time"
+      ],
+      "source_headline": "Netflix Just Made a $4 Billion Bet. Here's Why It Could Pay Off Big Time",
+      "source_url": "https://www.nasdaq.com/articles/netflix-just-made-4-billion-bet-heres-why-it-could-pay-big-time",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-19T19:50:02Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-18T01:09:28Z",
+      "updated_at": "2026-12-19T22:57:54Z",
+      "decay_at": "2026-12-21T07:50:02Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-7062f6254187",
       "idea_version": "IDEAV-20a00b5640203b08",
       "idea_version_started_at": "2026-12-19T18:36:10Z",
@@ -317881,14 +317882,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 546,
+    "total_count": 547,
     "shown_count": 499,
-    "hidden_count": 47,
+    "hidden_count": 48,
     "side_counts": {
       "long": {
-        "total_count": 277,
+        "total_count": 278,
         "shown_count": 250,
-        "hidden_count": 27
+        "hidden_count": 28
       },
       "short": {
         "total_count": 270,
@@ -317912,6 +317913,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-ab211b817901",
+        "idea_version": "IDEAV-5563ccbf67a43f12",
+        "idea_version_started_at": "2026-12-19T22:57:54Z",
+        "ticker": "NFLX",
+        "company": "Netflix",
+        "exchange": "NASDAQ",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company is committing $4 billion to live sports and high-profile content rights to drive subscriber retention and scale its nascent advertising tier.",
+        "why_now": "The capital commitment is being analyzed following recent rights acquisitions and the upcoming 2025 programming slate.",
+        "conviction": 55,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-fcd1491bf6ce"
+        ],
+        "primary_source_event_id": "EVT-fcd1491bf6ce",
+        "source_headlines": [
+          "Netflix Just Made a $4 Billion Bet. Here's Why It Could Pay Off Big Time"
+        ],
+        "source_headline": "Netflix Just Made a $4 Billion Bet. Here's Why It Could Pay Off Big Time",
+        "source_url": "https://www.nasdaq.com/articles/netflix-just-made-4-billion-bet-heres-why-it-could-pay-big-time",
+        "source_name": "Nasdaq",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-19T19:50:02Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-18T01:09:28Z",
+        "updated_at": "2026-12-19T22:57:54Z",
+        "decay_at": "2026-12-21T07:50:02Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-21T07:50:02Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-7062f6254187",
         "idea_version": "IDEAV-20a00b5640203b08",
@@ -347091,81 +347165,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-448c18421be3",
-        "idea_version": "IDEAV-d5e13765cafa397e",
-        "idea_version_started_at": "2026-12-09T21:59:30Z",
-        "ticker": "MLRO",
-        "company": "Melrose Industries",
-        "exchange": "LSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company is in active takeover talks for an 8.8 billion pound bid, which typically forces a premium to the current trading price.",
-        "why_now": "The news of the takeover talks was reported on 2026-12-09.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-caa0034b4f89"
-        ],
-        "primary_source_event_id": "EVT-caa0034b4f89",
-        "source_headlines": [
-          "Aerospace firm Melrose in talks over £8.8bn private equity takeover bid"
-        ],
-        "source_headline": "Aerospace firm Melrose in talks over £8.8bn private equity takeover bid",
-        "source_url": "https://www.independent.co.uk/news/business/melrose-london-stock-exchange-apollo-swedish-b3099585.html",
-        "source_name": "The Independent — Business",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-09T15:47:56Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-09T21:59:30Z",
-        "updated_at": "2026-12-09T21:59:30Z",
-        "decay_at": "2026-12-11T03:47:56Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-12T16:08:05Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-dbcd29e8ecf7",
         "idea_version": "IDEAV-c09eab9bcc974d02",
         "idea_version_started_at": "2026-12-09T20:46:20Z",
@@ -355018,7 +355017,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3509,
-    "live_count": 52,
+    "live_count": 51,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -355037,9 +355036,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 16833,
-    "news_picked_today": 402,
-    "news_dropped_today": 4488
+    "news_seen_today": 25773,
+    "news_picked_today": 420,
+    "news_dropped_today": 5118
   },
   "book_momentum": {
     "live_count": 8,
