@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T00:52:53Z",
+  "generated_at": "2026-12-21T01:00:50Z",
   "inbox": [
     {
       "inbox_id": "INB-20261221-001",
@@ -1510,6 +1510,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261221-066",
+      "headline": "AMNS India targets up to 30% share of automotive steel market by 2030",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/companies/amns-india-targets-up-to-30-share-of-automotive-steel-market-by-2030/article71839933.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T00:49:43Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "AMNS India aims to capture 30% of the automotive steel market by 2030, indicating a significant strategic expansion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 72,
+      "triage_reason": "AMNS India aims to capture 30% of the automotive steel market by 2030, indicating a significant strategic expansion.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "AMNS India",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261221-057",
       "headline": "PFE: Gilham Maiden Drilling Assay Results and Exploration Update [price-sensitive]",
       "headline_en": null,
@@ -1841,20 +1890,20 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261221-065",
-      "headline": "India's EV future: Yuma Energy expands rapid battery-swapping network",
+      "inbox_id": "INB-20261221-067",
+      "headline": "Tamara Leisure Experiences targets 40 properties in five years as expansion gathers pace",
       "headline_en": null,
-      "url": "https://www.deccanherald.com/business/companies/indias-ev-future-yuma-energy-expands-rapid-battery-swapping-network-4261716",
+      "url": "https://www.deccanherald.com/business/companies/tamara-leisure-experiences-targets-40-properties-in-five-years-as-expansion-gathers-pace-4261714",
       "source_name": "Deccan Herald",
       "input_nature": "news_headline",
-      "found_at": "2026-12-21T00:30:51Z",
+      "found_at": "2026-12-21T00:42:57Z",
       "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "Yuma Energy is expanding its battery-swapping infrastructure, indicating a growth-oriented capital investment in the EV sector.",
+      "prelim_note": "Tamara Leisure Experiences plans to expand to 40 properties over the next five years.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
-      "triage_score": 66,
-      "triage_reason": "Yuma Energy is expanding its battery-swapping infrastructure, indicating a growth-oriented capital investment in the EV sector.",
+      "triage_score": 67,
+      "triage_reason": "Tamara Leisure Experiences plans to expand to 40 properties over the next five years.",
       "region": "IN",
       "relevance": "material",
       "materiality_pre_score": 50,
@@ -1863,55 +1912,6 @@
         "source_tier": 0,
         "scope": 6,
         "event": 6,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Yuma Energy",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-026",
-      "headline": "Vanguard Australia boss Daniel Shrimski exits, successor named",
-      "headline_en": null,
-      "url": "https://www.afr.com/companies/financial-services/vanguard-australia-boss-daniel-shrimski-exits-successor-named-20261221-p61nw9?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T00:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "Vanguard Australia's CEO Daniel Shrimski is exiting, with a successor already named.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 65,
-      "triage_reason": "Vanguard Australia's CEO Daniel Shrimski is exiting, with a successor already named.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
         "size": 0,
         "recency": 5,
         "materiality_label_floor": 0,
@@ -1919,16 +1919,16 @@
         "boost_weight": 1,
         "scope_id": "single_name",
         "source_tier_id": "news",
-        "event_id": "management",
+        "event_id": "capex",
         "size_bucket": "unknown"
       },
       "event_types": [
-        "management"
+        "capex"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Vanguard Australia",
+          "name": "Tamara Leisure Experiences",
           "ticker": null,
           "listing_country": null
         }
@@ -356162,9 +356162,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 227,
-    "news_picked_today": 66,
-    "news_dropped_today": 161
+    "news_seen_today": 252,
+    "news_picked_today": 68,
+    "news_dropped_today": 184
   },
   "book_momentum": {
     "live_count": 8,
