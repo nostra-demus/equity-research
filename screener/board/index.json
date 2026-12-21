@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T10:22:15Z",
+  "generated_at": "2026-12-21T10:25:15Z",
   "inbox": [
     {
       "inbox_id": "INB-20261221-419",
@@ -695,6 +695,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261221-450",
+      "headline": "Imperial Brands suitors sweeten offer for FTSE tobacco giant",
+      "headline_en": null,
+      "url": "https://www.cityam.com/imperial-brands-suitors-sweeten-offer-for-ftse-tobacco-giant/",
+      "source_name": "City A.M.",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T08:04:06Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "Potential takeover bid for FTSE 100 tobacco giant Imperial Brands with sweetened offers reported.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Potential takeover bid for FTSE 100 tobacco giant Imperial Brands with sweetened offers reported.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Imperial Brands",
+          "ticker": "IMB",
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261221-411",
       "headline": "Lion Finance, JSC Bank Of Georgia To Buy Up To 90% Stake In Citadele Banka For EUR 580 Mln Cash",
       "headline_en": null,
@@ -852,6 +901,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261221-459",
+      "headline": "NADEC buys 21,100 cattle in $99m NADA dairy deal",
+      "headline_en": null,
+      "url": "https://gulfnews.com/business/nadec-buys-21100-cattle-in-99m-nada-dairy-deal-1.500791123",
+      "source_name": "Gulf News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T07:39:50Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "NADEC acquired NADA dairy assets for $99 million.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "NADEC acquired NADA dairy assets for $99 million.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "NADEC",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1659,6 +1757,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261221-457",
+      "headline": "Venture Life profit falls as Health & Her sales slump 28%",
+      "headline_en": null,
+      "url": "https://ukinvestormagazine.co.uk/venture-life-profit-falls-as-health-her-sales-slump-28/",
+      "source_name": "UK Investor Magazine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T08:28:26Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "Venture Life reported a profit decline driven by a 28% slump in Health & Her sales.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Venture Life reported a profit decline driven by a 28% slump in Health & Her sales.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": -1,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Venture Life Group",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261221-295",
       "headline": "Canadian miner Barrick declares force majeure at Reko Diq mine in Pakistan",
       "headline_en": null,
@@ -1850,147 +1997,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-206",
-      "headline": "HF24 I SGPCS-R HF24 I B2712-R HF24 I B2810-R (84542 85000 85077): SUSPENSION OF TRADING",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1221/2026121801735.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-21T04:45:00Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "Trading suspension of multiple financial instruments indicates potential distress or regulatory action.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "Trading suspension of multiple financial instruments indicates potential distress or regulatory action.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "default_distress",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-349",
-      "headline": "SpiceJet Nosedives Into Deeper Financial Vortex As Employee Revolt Over Unpaid Salaries, Pending PF Dues",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/spicejet-nosedives-into-deeper-financial-vortex-as-employee-revolt-over-unpaid-salaries-pending-pf-dues",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T06:03:36Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "SpiceJet faces missed employee wage payments and legal provident-fund breaches, signaling acute liquidity stress and going-concern risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "SpiceJet faces missed employee wage payments and legal provident-fund breaches, signaling acute liquidity stress and going-concern risk.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 78,
-      "rank_factors": {
-        "materiality": 78,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": 1,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpiceJet",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-259",
-      "headline": "TDO: US$11.1m Secured in ConocoPhillips Buy-Out of VIC/P79 [price-sensitive]",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.TDO?key=2924-03177238-3A709508",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-21T05:49:08Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "TDO secured US$11.1m from a buy-out of its interest in VIC/P79 by ConocoPhillips.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 97,
-      "triage_reason": "TDO secured US$11.1m from a buy-out of its interest in VIC/P79 by ConocoPhillips.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "TDO",
-          "ticker": "TDO",
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -355074,9 +355080,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 42179,
-    "news_picked_today": 694,
-    "news_dropped_today": 6770
+    "news_seen_today": 42294,
+    "news_picked_today": 709,
+    "news_dropped_today": 6827
   },
   "book_momentum": {
     "live_count": 8,
