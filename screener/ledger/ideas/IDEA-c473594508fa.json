@@ -1,25 +1,25 @@
 {
-  "idea_id": "IDEA-fd8768e2ed3d",
-  "idea_version": "IDEAV-8c3d29b7786f6fbf",
-  "idea_version_started_at": "2026-12-18T14:57:50Z",
-  "ticker": "OTTR",
-  "company": "Otter Tail Corporation",
-  "exchange": "NASDAQ",
+  "idea_id": "IDEA-c473594508fa",
+  "idea_version": "IDEAV-417758fc11dc0010",
+  "idea_version_started_at": "2026-12-21T14:26:28Z",
+  "ticker": "DD",
+  "company": "DuPont de Nemours, Inc.",
+  "exchange": "NYSE",
   "ticker_verified": true,
   "listing_verified": true,
   "liquidity_verified": false,
   "listing_verification_source": "yahoo_symbol_directory",
   "direction": "long",
   "pair_with": null,
-  "reason": "The company's new five-year $2.4 billion capital investment plan provides clear visibility into rate base growth and earnings potential for its utility segment.",
-  "why_now": "The plan was officially announced on 2026-12-18.",
-  "conviction": 60,
+  "reason": "DuPont is acquiring Nelipak for $1.63 billion to expand its high-margin healthcare packaging portfolio.",
+  "why_now": "The acquisition was announced on December 21, 2026.",
+  "conviction": 65,
   "conviction_basis": "pre_edge_proxy",
-  "trade_score": 65,
+  "trade_score": 60,
   "trade_score_basis": "event_driven_v3",
   "trade_score_breakdown": {
     "evidence": 14,
-    "impact": 19,
+    "impact": 20,
     "specificity": 15,
     "timing": 10,
     "expression": 7,
@@ -30,6 +30,7 @@
   "missing_checks": [
     "live liquidity",
     "dated catalyst",
+    "priced-in risk",
     "independent confirmation",
     "live price, liquidity, and consensus"
   ],
@@ -42,31 +43,31 @@
     "basis": "not_enough_outcomes",
     "evidenceIds": []
   },
-  "priced_in": "room",
+  "priced_in": "priced",
   "thesis_type": "company_specific",
   "origin_type": "wire",
   "source_themes": [],
   "source_event_ids": [
-    "EVT-ce574972e874"
+    "EVT-61d8ca5dbbd5"
   ],
-  "primary_source_event_id": "EVT-ce574972e874",
+  "primary_source_event_id": "EVT-61d8ca5dbbd5",
   "source_headlines": [
-    "Otter Tail Corporation Announces Five-Year Capital Investment Plan Totaling $2.4 Billion"
+    "DuPont to Acquire Healthcare Packaging Firm Nelipak From Kohlberg for $1.63 Billion"
   ],
-  "source_headline": "Otter Tail Corporation Announces Five-Year Capital Investment Plan Totaling $2.4 Billion",
-  "source_url": "https://www.nasdaq.com/articles/otter-tail-corporation-announces-five-year-capital-investment-plan-totaling-24-billion",
-  "source_name": "Nasdaq",
+  "source_headline": "DuPont to Acquire Healthcare Packaging Firm Nelipak From Kohlberg for $1.63 Billion",
+  "source_url": "https://www.wsj.com/business/dupont-to-acquire-healthcare-packaging-firm-nelipak-from-kohlberg-for-1-63-billion-be91d272?mod=rss_markets_main",
+  "source_name": "The Wall Street Journal",
   "materiality_max": 100,
-  "newest_source_at": "2026-12-18T12:08:36Z",
+  "newest_source_at": "2026-12-21T12:01:00Z",
   "prior_coverage": {
     "has_run": false,
     "latest_run": null,
     "latest_decision": null,
     "data_pool_present": false
   },
-  "surfaced_at": "2026-12-18T14:57:50Z",
-  "updated_at": "2026-12-18T14:57:50Z",
-  "decay_at": "2026-12-20T00:08:36Z",
+  "surfaced_at": "2026-12-21T14:26:28Z",
+  "updated_at": "2026-12-21T14:26:28Z",
+  "decay_at": "2026-12-23T00:01:00Z",
   "status": "live",
   "promoted_signal_id": null
 }
