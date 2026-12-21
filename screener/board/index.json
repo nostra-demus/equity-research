@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T18:07:59Z",
+  "generated_at": "2026-12-21T18:29:11Z",
   "inbox": [
     {
       "inbox_id": "INB-20261221-619",
@@ -928,6 +928,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261221-629",
+      "headline": "NCLT Orders Liquidation Of Avarsekar And Kejriwal Constructions As Creditors’ Claims Exceed ₹14,720 Crore",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/mumbai/nclt-orders-liquidation-of-avarsekar-and-kejriwal-constructions-as-creditors-claims-exceed-14720-crore",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T17:36:18Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "NCLT orders liquidation of Avarsekar and Kejriwal Constructions as creditors' claims exceed ₹14,720 crore.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "NCLT orders liquidation of Avarsekar and Kejriwal Constructions as creditors' claims exceed ₹14,720 crore.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Avarsekar and Kejriwal Constructions",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1950,55 +1999,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-362",
-      "headline": "Imperial Brands receives new £29bn takeover offer",
-      "headline_en": null,
-      "url": "https://www.ft.com/content/b9e19205-455f-46e2-9b2f-cba288cb5e85?syn-25a6b1a6=1",
-      "source_name": "Financial Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T08:28:50Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "Imperial Brands received a quantified takeover offer of £29bn.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Imperial Brands received a quantified takeover offer of £29bn.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Imperial Brands",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -313377,78 +313377,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-cd610332b346",
-      "idea_version": "IDEAV-d77f0a8d22e00717",
-      "idea_version_started_at": "2026-12-20T06:43:56Z",
-      "ticker": "LUPIN",
-      "company": "Lupin",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The divestment of the Brazilian subsidiary Medquimica for $40 million allows the company to streamline operations and improve its balance sheet by focusing on core markets.",
-      "why_now": "The sale was reported on December 20, 2026.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-2bb3c1b36699"
-      ],
-      "primary_source_event_id": "EVT-2bb3c1b36699",
-      "source_headlines": [
-        "Lupin sells Brazilian arm Medquimica for $40 million; here's what changes"
-      ],
-      "source_headline": "Lupin sells Brazilian arm Medquimica for $40 million; here's what changes",
-      "source_url": "https://www.livemint.com/news/india/lupin-sells-brazilian-arm-medquimica-for-40-million-heres-what-changes-11797745950491.html",
-      "source_name": "Mint",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-20T06:21:16Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-20T06:43:56Z",
-      "updated_at": "2026-12-20T06:43:56Z",
-      "decay_at": "2026-12-21T18:21:16Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-fc282053abf5",
       "idea_version": "IDEAV-c590829647a02864",
       "idea_version_started_at": "2026-12-21T05:46:00Z",
@@ -316066,6 +315994,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-cd610332b346",
+      "idea_version": "IDEAV-d77f0a8d22e00717",
+      "idea_version_started_at": "2026-12-20T06:43:56Z",
+      "ticker": "LUPIN",
+      "company": "Lupin",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The divestment of the Brazilian subsidiary Medquimica for $40 million allows the company to streamline operations and improve its balance sheet by focusing on core markets.",
+      "why_now": "The sale was reported on December 20, 2026.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-2bb3c1b36699"
+      ],
+      "primary_source_event_id": "EVT-2bb3c1b36699",
+      "source_headlines": [
+        "Lupin sells Brazilian arm Medquimica for $40 million; here's what changes"
+      ],
+      "source_headline": "Lupin sells Brazilian arm Medquimica for $40 million; here's what changes",
+      "source_url": "https://www.livemint.com/news/india/lupin-sells-brazilian-arm-medquimica-for-40-million-heres-what-changes-11797745950491.html",
+      "source_name": "Mint",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-20T06:21:16Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-20T06:43:56Z",
+      "updated_at": "2026-12-20T06:43:56Z",
+      "decay_at": "2026-12-21T18:21:16Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-70ae92af30c5",
       "idea_version": "IDEAV-9743c309c50234db",
       "idea_version_started_at": "2026-12-20T06:19:02Z",
@@ -317589,14 +317589,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 545,
+    "total_count": 546,
     "shown_count": 499,
-    "hidden_count": 46,
+    "hidden_count": 47,
     "side_counts": {
       "long": {
-        "total_count": 279,
+        "total_count": 280,
         "shown_count": 250,
-        "hidden_count": 29
+        "hidden_count": 30
       },
       "short": {
         "total_count": 267,
@@ -317620,6 +317620,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-cd610332b346",
+        "idea_version": "IDEAV-d77f0a8d22e00717",
+        "idea_version_started_at": "2026-12-20T06:43:56Z",
+        "ticker": "LUPIN",
+        "company": "Lupin",
+        "exchange": "NSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The divestment of the Brazilian subsidiary Medquimica for $40 million allows the company to streamline operations and improve its balance sheet by focusing on core markets.",
+        "why_now": "The sale was reported on December 20, 2026.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-2bb3c1b36699"
+        ],
+        "primary_source_event_id": "EVT-2bb3c1b36699",
+        "source_headlines": [
+          "Lupin sells Brazilian arm Medquimica for $40 million; here's what changes"
+        ],
+        "source_headline": "Lupin sells Brazilian arm Medquimica for $40 million; here's what changes",
+        "source_url": "https://www.livemint.com/news/india/lupin-sells-brazilian-arm-medquimica-for-40-million-heres-what-changes-11797745950491.html",
+        "source_name": "Mint",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-20T06:21:16Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-20T06:43:56Z",
+        "updated_at": "2026-12-20T06:43:56Z",
+        "decay_at": "2026-12-21T18:21:16Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-21T18:21:16Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-70ae92af30c5",
         "idea_version": "IDEAV-9743c309c50234db",
@@ -346499,81 +346574,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-a05f7ca52713",
-        "idea_version": "IDEAV-00aa93e001c7dafa",
-        "idea_version_started_at": "2026-12-10T04:24:24Z",
-        "ticker": "4280",
-        "company": "Kingdom Holding Co.",
-        "exchange": null,
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Asset sale of a 4% stake in Four Seasons for SAR 1.7bn generates substantial cash liquidity.",
-        "why_now": "Announced on December 10, 2026.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-e306056e64da"
-        ],
-        "primary_source_event_id": "EVT-e306056e64da",
-        "source_headlines": [
-          "Kingdom Holding sells 4% stake in Four Seasons for SAR 1.7bn"
-        ],
-        "source_headline": "Kingdom Holding sells 4% stake in Four Seasons for SAR 1.7bn",
-        "source_url": "https://english.mubasher.info/news/21592129/Kingdom-Holding-sells-4-stake-in-Four-Seasons-for-SAR-1-7bn",
-        "source_name": "Mubasher — Saudi Tadawul (TDWL) News, English",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-10T03:30:54Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-10T04:24:24Z",
-        "updated_at": "2026-12-10T04:24:24Z",
-        "decay_at": "2026-12-11T15:30:54Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-13T04:20:48Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-fbd2ba9846b5",
         "idea_version": "IDEAV-e8833d1e2e07ebb8",
         "idea_version_started_at": "2026-12-10T04:24:24Z",
@@ -354724,7 +354724,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3518,
-    "live_count": 48,
+    "live_count": 47,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -354743,9 +354743,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 204631,
-    "news_picked_today": 1148,
-    "news_dropped_today": 12527
+    "news_seen_today": 211852,
+    "news_picked_today": 1153,
+    "news_dropped_today": 12666
   },
   "book_momentum": {
     "live_count": 8,
