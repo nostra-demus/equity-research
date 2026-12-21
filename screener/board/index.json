@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T04:15:29Z",
+  "generated_at": "2026-12-21T04:26:50Z",
   "inbox": [
     {
       "inbox_id": "INB-20261221-100",
@@ -449,6 +449,55 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261221-179",
+      "headline": "Patanjali Foods shares in focus as Rs 965 crore buyback put on hold amid share price volatility",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/patanjali-foods-shares-in-focus-as-rs-965-crore-buyback-put-on-hold-amid-share-price-volatility/articleshow/136909983.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T04:06:08Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "Patanjali Foods has put a Rs 965 crore buyback on hold due to share price volatility.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "Patanjali Foods has put a Rs 965 crore buyback on hold due to share price volatility.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Patanjali Foods",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1171,6 +1220,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261221-181",
+      "headline": "Lupin shares in focus as pharma major to exit Brazilian subsidiary for $40 million",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/lupin-shares-in-focus-as-pharma-major-to-exit-brazilian-subsidiary-for-40-million/articleshow/136909833.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T03:57:33Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "Lupin to exit its Brazilian subsidiary for $40 million.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "Lupin to exit its Brazilian subsidiary for $40 million.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Lupin",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261221-136",
       "headline": "Singapore appoints veteran liquidator Nicky Tan to lead probe into Megaspeed, three other firms",
       "headline_en": null,
@@ -1766,6 +1864,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261221-182",
+      "headline": "Dr Reddy's Labs shares fall 4% as US FDA issues CRL for biosimilar. Why Nomura calls it disappointment, not derailment",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/dr-reddys-labs-shares-in-focus-after-us-fda-issues-crl-for-biosimilar-why-nomura-sees-delay-not-derailment/articleshow/136909791.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T03:55:54Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "Dr Reddy's shares fell 4% following a US FDA Complete Response Letter for a biosimilar.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "Dr Reddy's shares fell 4% following a US FDA Complete Response Letter for a biosimilar.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "regulatory",
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Dr Reddy's Labs",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261221-155",
       "headline": "Xpeng surges 13% in Hong Kong amid report of Turing chip unit spinoff",
       "headline_en": null,
@@ -1807,154 +1955,6 @@
           "name": "Xpeng",
           "ticker": null,
           "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-140",
-      "headline": "Godrej Capital targets ₹1 lakh crore AUM and FY31 IPO, rules out chase for banking licence: Report",
-      "headline_en": null,
-      "url": "https://www.businesstoday.in/latest/corporate/story/godrej-capital-targets-rs1-lakh-crore-aum-and-fy31-ipo-rules-out-chase-for-banking-licence-report-574599-2026-12-21?utm_source=rssfeed",
-      "source_name": "Business Today",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T02:47:29Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "Godrej Capital has set a growth target of ₹1 lakh crore AUM and plans for an IPO by FY31.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Godrej Capital has set a growth target of ₹1 lakh crore AUM and plans for an IPO by FY31.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Godrej Capital",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-129",
-      "headline": "Dr. Reddy's Laboratories earnings at risk after USFDA CRL delays Abtacept launch, analysts warn",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/dr-reddys-laboratories-share-price-usfda-crl-abtacept-delay-earnings-risk-estimates-cut-eps-impact-20057811.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T02:17:12Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "Dr. Reddy's Laboratories faces potential earnings risk following a USFDA Complete Response Letter (CRL) that delays the launch of Abtacept.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Dr. Reddy's Laboratories faces potential earnings risk following a USFDA Complete Response Letter (CRL) that delays the launch of Abtacept.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "earnings_revenue_margin",
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Dr. Reddy's Laboratories",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-123",
-      "headline": "Defence Stock: HAL's Tejas Mk1A Breakthrough May Trigger Re-Rating, Four Brokerages See Up To 22% Upside",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/markets/defence-stock-to-buy-hals-tejas-mk1a-breakthrough-may-trigger-re-rating-four-brokerages-see-up-to-22-percent-upside-bse-nse-sensex-today-hindustan-aer-12492043#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T01:47:22Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "Brokerages project up to 22% upside for HAL following a technical breakthrough for the Tejas Mk1A aircraft.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Brokerages project up to 22% upside for HAL following a technical breakthrough for the Tejas Mk1A aircraft.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Hindustan Aeronautics Ltd",
-          "ticker": null,
-          "listing_country": "IN"
         }
       ],
       "size_bucket": "large",
@@ -355545,9 +355545,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 987,
-    "news_picked_today": 240,
-    "news_dropped_today": 747
+    "news_seen_today": 1303,
+    "news_picked_today": 246,
+    "news_dropped_today": 1057
   },
   "book_momentum": {
     "live_count": 8,
