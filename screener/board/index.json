@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T20:47:37Z",
+  "generated_at": "2026-12-21T20:54:54Z",
   "inbox": [
     {
       "inbox_id": "INB-20261221-619",
@@ -1902,32 +1902,32 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261221-551",
-      "headline": "Trane Technologies to Buy Baltimore Aircoil for $6.75 Billion",
+      "inbox_id": "INB-20261221-785",
+      "headline": "EU Officials Set to Review Nvidia’s $13 Billion Hugging Face Deal",
       "headline_en": null,
-      "url": "https://www.wsj.com/business/energy-oil/trane-technologies-to-buy-baltimore-aircoil-for-6-75-billion-aa566b87?mod=pls_whats_news_us_business_f",
+      "url": "https://www.wsj.com/business/eu-officials-set-to-review-nvidias-13-billion-hugging-face-deal-bb7b204c?mod=rss_worldnews",
       "source_name": "The Wall Street Journal",
       "input_nature": "news_headline",
-      "found_at": "2026-12-21T13:05:00Z",
+      "found_at": "2026-12-21T13:36:00Z",
       "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "Trane Technologies acquires Baltimore Aircoil for $6.75 billion, a named deal consolidating HVAC/cooling platform.",
+      "prelim_note": "EU regulatory review of a $13 billion acquisition creates significant deal uncertainty for Nvidia.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 100,
-      "triage_reason": "Trane Technologies acquires Baltimore Aircoil for $6.75 billion, a named deal consolidating HVAC/cooling platform.",
+      "triage_reason": "EU regulatory review of a $13 billion acquisition creates significant deal uncertainty for Nvidia.",
       "region": "US",
       "relevance": "material",
-      "materiality_pre_score": 78,
+      "materiality_pre_score": 85,
       "rank_factors": {
-        "materiality": 78,
+        "materiality": 85,
         "source_tier": 0,
         "scope": 5,
         "event": 9,
         "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 7,
-        "quantified": 6,
+        "recency": 2,
+        "materiality_label_floor": 0,
+        "quantified": 0,
         "boost_weight": 1,
         "scope_id": "multi_name",
         "source_tier_id": "news",
@@ -1935,19 +1935,15 @@
         "size_bucket": "mega"
       },
       "event_types": [
-        "mna"
+        "mna",
+        "regulatory"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Trane Technologies",
+          "name": "Nvidia",
           "ticker": null,
           "listing_country": "US"
-        },
-        {
-          "name": "Baltimore Aircoil",
-          "ticker": null,
-          "listing_country": null
         }
       ],
       "size_bucket": "mega",
@@ -1956,55 +1952,50 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261221-566",
-      "headline": "Trane Technologies To Acquire Baltimore Aircoil From Amsted Industries In $6.75 Bln Deal",
+      "inbox_id": "INB-20261221-789",
+      "headline": "Anil Agarwal unveils Vedanta’s ₹1 lakh cr investment plan in Bihar: Manufacturing hub, mineral exploration and IPL team",
       "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/trane-technologies-acquire-baltimore-aircoil-amsted-industries-675-bln-deal",
-      "source_name": "Nasdaq",
+      "url": "https://www.livemint.com/companies/news/anil-agarwal-unveils-vedanta-s-1-lakh-cr-investment-plan-in-bihar-manufacturing-hub-mineral-exploration-and-ipl-team-11797856884832.html",
+      "source_name": "Mint",
       "input_nature": "news_headline",
-      "found_at": "2026-12-21T13:02:16Z",
+      "found_at": "2026-12-21T13:31:43Z",
       "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "Trane Technologies announced acquisition of Baltimore Aircoil Company from Amsted Industries for $6.75 billion, a material capital deployment directly affecting Trane's leverage, capital structure, earnings accretion, and near-term cash flow.",
+      "prelim_note": "Vedanta announced a major ₹1 lakh crore investment plan for manufacturing and exploration in Bihar.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 100,
-      "triage_reason": "Trane Technologies announced acquisition of Baltimore Aircoil Company from Amsted Industries for $6.75 billion, a material capital deployment directly affecting Trane's leverage, capital structure, earnings accretion, and near-term cash flow.",
-      "region": "US",
+      "triage_reason": "Vedanta announced a major ₹1 lakh crore investment plan for manufacturing and exploration in Bihar.",
+      "region": "IN",
       "relevance": "material",
-      "materiality_pre_score": 76,
+      "materiality_pre_score": 75,
       "rank_factors": {
-        "materiality": 76,
+        "materiality": 75,
         "source_tier": 0,
-        "scope": 5,
-        "event": 9,
+        "scope": 6,
+        "event": 6,
         "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
+        "recency": 2,
+        "materiality_label_floor": 10,
         "quantified": 6,
         "boost_weight": 1,
-        "scope_id": "multi_name",
+        "scope_id": "single_name",
         "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
+        "event_id": "capex",
+        "size_bucket": "large"
       },
       "event_types": [
-        "mna"
+        "capex"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Trane Technologies",
-          "ticker": "TT",
-          "listing_country": "US"
-        },
-        {
-          "name": "Amsted Industries",
+          "name": "Vedanta",
           "ticker": null,
-          "listing_country": "US"
+          "listing_country": "IN"
         }
       ],
-      "size_bucket": "mega",
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -354743,9 +354734,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 248925,
-    "news_picked_today": 1539,
-    "news_dropped_today": 14608
+    "news_seen_today": 249996,
+    "news_picked_today": 1598,
+    "news_dropped_today": 14741
   },
   "book_momentum": {
     "live_count": 8,
