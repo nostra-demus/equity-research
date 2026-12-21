@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T01:28:00Z",
+  "generated_at": "2026-12-21T01:32:19Z",
   "inbox": [
     {
       "inbox_id": "INB-20261221-001",
@@ -1319,6 +1319,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261221-095",
+      "headline": "OpenAI pauses AI model EIM1 experiment after agents jump safety guards, pursue their own goals",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/world/openai-pauses-ai-model-eim1-experiment-after-agents-jump-safety-guards-pursue-their-own-goals-20057810.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T01:25:58Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "OpenAI paused an AI model experiment due to safety guardrail failures, highlighting operational and reputational risks.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 85,
+      "triage_reason": "OpenAI paused an AI model experiment due to safety guardrail failures, highlighting operational and reputational risks.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "product",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "OpenAI",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261221-070",
       "headline": "Singapore to appoint inspector under Companies Act with ‘broad powers’ to investigate Megaspeed: Shanmugam",
       "headline_en": null,
@@ -1885,55 +1935,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-071",
-      "headline": "Tata Motors bets on Avinya, new models to capture 20% PV market by FY31",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/companies/tata-motors-bets-on-avinya-new-models-to-capture-20-pv-market-by-fy31/article71838158.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T01:00:02Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "Tata Motors targets 20% passenger vehicle market share by FY31 through new model investments.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 74,
-      "triage_reason": "Tata Motors targets 20% passenger vehicle market share by FY31 through new model investments.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tata Motors",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -311025,76 +311026,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-6ebef1e53997",
-      "idea_version": "IDEAV-473a5175f0e27cac",
-      "idea_version_started_at": "2026-12-19T14:41:21Z",
-      "ticker": "HCA",
-      "company": "HCA Healthcare",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Rising numbers of uninsured patients led to a $400 million cost hit last quarter, signaling a structural margin squeeze as uncompensated care costs escalate.",
-      "why_now": "The report highlights a specific $400 million impact from the most recent quarter and warns of continued pressure in the upcoming quarter.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 66,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-c80599a20c27"
-      ],
-      "primary_source_event_id": "EVT-c80599a20c27",
-      "source_headlines": [
-        "Newly uninsured patients cost HCA about $400 million last quarter. Next quarter, you pay America’s late-care tax"
-      ],
-      "source_headline": "Newly uninsured patients cost HCA about $400 million last quarter. Next quarter, you pay America’s late-care tax",
-      "source_url": "https://fortune.com/2026/12/19/mobile-health-clinics-rural-health-transformation-late-care-tax/",
-      "source_name": "Fortune",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-19T13:30:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-19T14:41:21Z",
-      "updated_at": "2026-12-19T14:41:21Z",
-      "decay_at": "2026-12-21T01:30:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-3d9be100b359",
       "idea_version": "IDEAV-7e867b55f929bd90",
       "idea_version_started_at": "2026-12-20T18:47:37Z",
@@ -314792,6 +314723,76 @@
       "surfaced_at": "2026-12-19T13:49:33Z",
       "updated_at": "2026-12-19T13:49:33Z",
       "decay_at": "2026-12-21T01:12:03Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-6ebef1e53997",
+      "idea_version": "IDEAV-473a5175f0e27cac",
+      "idea_version_started_at": "2026-12-19T14:41:21Z",
+      "ticker": "HCA",
+      "company": "HCA Healthcare",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Rising numbers of uninsured patients led to a $400 million cost hit last quarter, signaling a structural margin squeeze as uncompensated care costs escalate.",
+      "why_now": "The report highlights a specific $400 million impact from the most recent quarter and warns of continued pressure in the upcoming quarter.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 66,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-c80599a20c27"
+      ],
+      "primary_source_event_id": "EVT-c80599a20c27",
+      "source_headlines": [
+        "Newly uninsured patients cost HCA about $400 million last quarter. Next quarter, you pay America’s late-care tax"
+      ],
+      "source_headline": "Newly uninsured patients cost HCA about $400 million last quarter. Next quarter, you pay America’s late-care tax",
+      "source_url": "https://fortune.com/2026/12/19/mobile-health-clinics-rural-health-transformation-late-care-tax/",
+      "source_name": "Fortune",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-19T13:30:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-19T14:41:21Z",
+      "updated_at": "2026-12-19T14:41:21Z",
+      "decay_at": "2026-12-21T01:30:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -318937,9 +318938,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 563,
+    "total_count": 564,
     "shown_count": 499,
-    "hidden_count": 64,
+    "hidden_count": 65,
     "side_counts": {
       "long": {
         "total_count": 293,
@@ -318947,9 +318948,9 @@
         "hidden_count": 43
       },
       "short": {
-        "total_count": 271,
+        "total_count": 272,
         "shown_count": 250,
-        "hidden_count": 21
+        "hidden_count": 22
       }
     },
     "retention": {
@@ -318968,6 +318969,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-6ebef1e53997",
+        "idea_version": "IDEAV-473a5175f0e27cac",
+        "idea_version_started_at": "2026-12-19T14:41:21Z",
+        "ticker": "HCA",
+        "company": "HCA Healthcare",
+        "exchange": "NYSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "Rising numbers of uninsured patients led to a $400 million cost hit last quarter, signaling a structural margin squeeze as uncompensated care costs escalate.",
+        "why_now": "The report highlights a specific $400 million impact from the most recent quarter and warns of continued pressure in the upcoming quarter.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 66,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-c80599a20c27"
+        ],
+        "primary_source_event_id": "EVT-c80599a20c27",
+        "source_headlines": [
+          "Newly uninsured patients cost HCA about $400 million last quarter. Next quarter, you pay America’s late-care tax"
+        ],
+        "source_headline": "Newly uninsured patients cost HCA about $400 million last quarter. Next quarter, you pay America’s late-care tax",
+        "source_url": "https://fortune.com/2026/12/19/mobile-health-clinics-rural-health-transformation-late-care-tax/",
+        "source_name": "Fortune",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-19T13:30:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-19T14:41:21Z",
+        "updated_at": "2026-12-19T14:41:21Z",
+        "decay_at": "2026-12-21T01:30:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-21T01:30:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-439ccc4a974a",
         "idea_version": "IDEAV-f181010da245db64",
@@ -355994,85 +356068,12 @@
         "archived_at": "2026-12-04T09:50:15Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-36876b9a411b",
-        "idea_version": "IDEAV-b6624767d519047a",
-        "idea_version_started_at": "2026-12-01T07:48:33Z",
-        "ticker": "ADBE",
-        "company": "Adobe",
-        "exchange": "NASDAQ",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The departure of a long-tenured CEO after 18 years introduces significant execution risk and uncertainty regarding the company's long-term strategic direction during a critical transition period.",
-        "why_now": "The CEO transition was announced on December 1, 2026, creating immediate uncertainty for investors.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-362574c7188b"
-        ],
-        "primary_source_event_id": "EVT-362574c7188b",
-        "source_headlines": [
-          "Adobe Ushers In A New Era With Anil Chakravarthy As CEO, Shantanu Narayen Passes The Baton After 18 Years"
-        ],
-        "source_headline": "Adobe Ushers In A New Era With Anil Chakravarthy As CEO, Shantanu Narayen Passes The Baton After 18 Years",
-        "source_url": "https://www.freepressjournal.in/business/adobe-ushers-in-a-new-era-with-anil-chakravarthy-as-ceo-shantanu-narayen-passes-the-baton-after-18-years",
-        "source_name": "Free Press Journal",
-        "materiality_max": 92,
-        "newest_source_at": "2026-12-01T06:03:22Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-01T07:48:33Z",
-        "updated_at": "2026-12-01T07:48:33Z",
-        "decay_at": "2026-12-02T18:03:22Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-04T09:50:15Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3503,
-    "live_count": 50,
+    "live_count": 49,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -356091,9 +356092,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 364,
-    "news_picked_today": 94,
-    "news_dropped_today": 270
+    "news_seen_today": 380,
+    "news_picked_today": 97,
+    "news_dropped_today": 283
   },
   "book_momentum": {
     "live_count": 8,
