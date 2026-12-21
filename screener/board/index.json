@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T22:56:52Z",
+  "generated_at": "2026-12-21T23:04:05Z",
   "inbox": [
     {
       "inbox_id": "INB-20261221-794",
@@ -982,6 +982,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261221-809",
+      "headline": "TOTE Tags Fincantieri As Lead LSM Shipyard With $1.2 Billion Contract",
+      "headline_en": null,
+      "url": "https://www.defensedaily.com/tote-tags-fincantieri-as-lead-lsm-shipyard-with-1-2-billion-contract/navy-usmc/",
+      "source_name": "Defense Daily",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T22:07:09Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "Fincantieri secured a $1.2 billion shipbuilding contract, representing a major revenue-generating event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Fincantieri secured a $1.2 billion shipbuilding contract, representing a major revenue-generating event.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Fincantieri",
+          "ticker": null,
+          "listing_country": "IT"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261221-803",
       "headline": "Trane Technologies plc Amends Form 8-K to File $6,750,000,000 Equity Purchase Agreement for Baltimore Aircoil Company, Inc.",
       "headline_en": null,
@@ -1955,56 +2004,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-580",
-      "headline": "Ayo Technology and execs sanctioned combined R10m for false financial statements",
-      "headline_en": null,
-      "url": "https://www.moneyweb.co.za/news/companies-and-deals/ayo-technology-and-execs-sanctioned-combined-r10m-for-false-financial-statements/",
-      "source_name": "South Africa JSE / SENS — via Sharenet or Moneyweb (Africa completeness)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T14:05:13Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "Ayo Technology and executives sanctioned R10m combined for false financial statements; material accounting fraud affecting regulatory standing and listing credibility.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Ayo Technology and executives sanctioned R10m combined for false financial statements; material accounting fraud affecting regulatory standing and listing credibility.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 76,
-      "rank_factors": {
-        "materiality": 76,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 9,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "accounting_restatement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "accounting_restatement",
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Ayo Technology",
-          "ticker": null,
-          "listing_country": "ZA"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -354672,9 +354671,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 258256,
-    "news_picked_today": 2015,
-    "news_dropped_today": 16860
+    "news_seen_today": 258410,
+    "news_picked_today": 2023,
+    "news_dropped_today": 16876
   },
   "book_momentum": {
     "live_count": 8,
