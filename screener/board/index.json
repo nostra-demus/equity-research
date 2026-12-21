@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T13:36:06Z",
+  "generated_at": "2026-12-21T13:41:48Z",
   "inbox": [
     {
       "inbox_id": "INB-20261221-565",
@@ -685,6 +685,60 @@
           "name": "Baltimore Aircoil",
           "ticker": null,
           "listing_country": null
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261221-566",
+      "headline": "Trane Technologies To Acquire Baltimore Aircoil From Amsted Industries In $6.75 Bln Deal",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/trane-technologies-acquire-baltimore-aircoil-amsted-industries-675-bln-deal",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T13:02:16Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "Trane Technologies announced acquisition of Baltimore Aircoil Company from Amsted Industries for $6.75 billion, a material capital deployment directly affecting Trane's leverage, capital structure, earnings accretion, and near-term cash flow.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Trane Technologies announced acquisition of Baltimore Aircoil Company from Amsted Industries for $6.75 billion, a material capital deployment directly affecting Trane's leverage, capital structure, earnings accretion, and near-term cash flow.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 76,
+      "rank_factors": {
+        "materiality": 76,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Trane Technologies",
+          "ticker": "TT",
+          "listing_country": "US"
+        },
+        {
+          "name": "Amsted Industries",
+          "ticker": null,
+          "listing_country": "US"
         }
       ],
       "size_bucket": "mega",
@@ -1953,55 +2007,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-247",
-      "headline": "Mubadala Energy makes final investment decision on Indonesian gas project",
-      "headline_en": null,
-      "url": "https://www.thenationalnews.com/business/energy/2026/12/21/mubadala-energy-makes-final-investment-decision-on-indonesian-gas-project/",
-      "source_name": "The National — All News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T05:31:51Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "Mubadala Energy reached a final investment decision on an Indonesian gas project, representing a significant capital commitment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Mubadala Energy reached a final investment decision on an Indonesian gas project, representing a significant capital commitment.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Mubadala Energy",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -355300,9 +355305,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 102168,
-    "news_picked_today": 936,
-    "news_dropped_today": 10003
+    "news_seen_today": 104313,
+    "news_picked_today": 939,
+    "news_dropped_today": 10072
   },
   "book_momentum": {
     "live_count": 8,
