@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T01:02:28Z",
+  "generated_at": "2026-12-21T01:06:01Z",
   "inbox": [
     {
       "inbox_id": "INB-20261221-001",
@@ -43,6 +43,55 @@
           "name": "Innovent Biologics",
           "ticker": "01801",
           "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261221-068",
+      "headline": "A $4 Billion Buyout Collapsed in a Wrangle Over Tougher Scrutiny of Life Insurers",
+      "headline_en": null,
+      "url": "https://www.wsj.com/finance/a-4-billion-buyout-collapsed-in-a-wrangle-over-tougher-scrutiny-of-life-insurers-ed3729ac?mod=rss_markets_main",
+      "source_name": "The Wall Street Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T01:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "A $4 billion buyout deal collapsed due to regulatory scrutiny concerns.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "A $4 billion buyout deal collapsed due to regulatory scrutiny concerns.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Life Insurers",
+          "ticker": null,
+          "listing_country": null
         }
       ],
       "size_bucket": "large",
@@ -780,20 +829,20 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261221-003",
-      "headline": "ASX rises; Monash IVF soars 13pc as Genesis revives takeover talks",
+      "inbox_id": "INB-20261221-069",
+      "headline": "ASX rises; Monash IVF soars 15pc as Genesis revives takeover talks",
       "headline_en": null,
       "url": "https://www.afr.com/markets/equity-markets/asx-to-rise-after-wall-street-rally-extends-20261221-p61nv9?ref=rss&utm_medium=rss&utm_source=rss_feed",
       "source_name": "Australian Financial Review",
       "input_nature": "news_headline",
-      "found_at": "2026-12-21T00:14:28Z",
+      "found_at": "2026-12-21T01:03:50Z",
       "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "Genesis Research has revived takeover talks for Monash IVF, causing a 13% share price increase.",
+      "prelim_note": "Genesis has revived takeover talks for Monash IVF, causing a 15% share price increase.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 88,
-      "triage_reason": "Genesis Research has revived takeover talks for Monash IVF, causing a 13% share price increase.",
+      "triage_reason": "Genesis has revived takeover talks for Monash IVF, causing a 15% share price increase.",
       "region": "OTHER",
       "relevance": "material",
       "materiality_pre_score": 60,
@@ -820,7 +869,12 @@
         {
           "name": "Monash IVF",
           "ticker": null,
-          "listing_country": "AU"
+          "listing_country": null
+        },
+        {
+          "name": "Genesis",
+          "ticker": null,
+          "listing_country": null
         }
       ],
       "size_bucket": "small",
@@ -1118,6 +1172,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261221-070",
+      "headline": "Singapore to appoint inspector under Companies Act with ‘broad powers’ to investigate Megaspeed: Shanmugam",
+      "headline_en": null,
+      "url": "https://www.businesstimes.com.sg/singapore/singapore-appoint-inspector-under-companies-act-broad-powers-investigate-megaspeed-shanmugam",
+      "source_name": "The Business Times (Singapore)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T01:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "Singapore government is appointing an inspector with broad powers to investigate Megaspeed.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 85,
+      "triage_reason": "Singapore government is appointing an inspector with broad powers to investigate Megaspeed.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Megaspeed",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261221-063",
       "headline": "Pernod Ricard India confidentially files draft papers for proposed IPO",
       "headline_en": null,
@@ -1407,6 +1510,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261221-071",
+      "headline": "Tata Motors bets on Avinya, new models to capture 20% PV market by FY31",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/companies/tata-motors-bets-on-avinya-new-models-to-capture-20-pv-market-by-fy31/article71838158.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T01:00:02Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "Tata Motors targets 20% passenger vehicle market share by FY31 through new model investments.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 74,
+      "triage_reason": "Tata Motors targets 20% passenger vehicle market share by FY31 through new model investments.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tata Motors",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1799,141 +1951,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-053",
-      "headline": "Oil Prices Today: Brent Hovers Near $90 As Iranian Tanker Attacks Keep Supply Fears Alive",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/markets/oil-prices-today-brent-hovers-near-90-as-iranian-tanker-attacks-keep-supply-fears-alive-commodity-prices-oil-supply-iran-middle-east-conflict-12491966#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T00:26:25Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "Geopolitical escalation involving Iranian tanker attacks creates supply chain and energy price volatility.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 68,
-      "triage_reason": "Geopolitical escalation involving Iranian tanker attacks creates supply chain and energy price volatility.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": -22,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "commodity",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-027",
-      "headline": "Oil extends advance as Iran steps up tanker attacks in Mideast",
-      "headline_en": null,
-      "url": "https://www.businesstimes.com.sg/companies-markets/energy-commodities/oil-extends-advance-iran-steps-tanker-attacks-mideast",
-      "source_name": "The Business Times (Singapore)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T00:13:25Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "Escalating tanker attacks in the Middle East pose a significant supply shock risk to global oil markets.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 68,
-      "triage_reason": "Escalating tanker attacks in the Middle East pose a significant supply shock risk to global oil markets.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": -22,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "commodity",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-067",
-      "headline": "Tamara Leisure Experiences targets 40 properties in five years as expansion gathers pace",
-      "headline_en": null,
-      "url": "https://www.deccanherald.com/business/companies/tamara-leisure-experiences-targets-40-properties-in-five-years-as-expansion-gathers-pace-4261714",
-      "source_name": "Deccan Herald",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T00:42:57Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "Tamara Leisure Experiences plans to expand to 40 properties over the next five years.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 67,
-      "triage_reason": "Tamara Leisure Experiences plans to expand to 40 properties over the next five years.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tamara Leisure Experiences",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -356092,9 +356109,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 252,
-    "news_picked_today": 68,
-    "news_dropped_today": 184
+    "news_seen_today": 278,
+    "news_picked_today": 72,
+    "news_dropped_today": 206
   },
   "book_momentum": {
     "live_count": 8,
