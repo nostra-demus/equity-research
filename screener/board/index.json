@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T05:01:23Z",
+  "generated_at": "2026-12-21T05:05:41Z",
   "inbox": [
     {
       "inbox_id": "INB-20261221-188",
@@ -243,6 +243,49 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261221-213",
+      "headline": "56% rise in a year! Small-cap stock jumps 8% on Spanish Aerospace acquisition deal | What should investors do?",
+      "headline_en": null,
+      "url": "https://www.livemint.com/market/stock-market-news/smallcap-stock-belrise-industries-jumps-8-after-acquisition-of-spanish-defence-firm-what-should-investors-do-11797825521640.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T04:29:36Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "A small-cap company's stock rose 8% following the acquisition of a Spanish aerospace firm.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "A small-cap company's stock rose 8% following the acquisition of a Spanish aerospace firm.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -934,49 +977,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-196",
-      "headline": "56% rise in a year! Small-cap stock jumps 8% after acquisition of Spanish defense firm | What should investors do?",
-      "headline_en": null,
-      "url": "https://www.livemint.com/market/stock-market-news/smallcap-stock-belrise-industries-jumps-8-after-acquisition-of-spanish-defence-firm-what-should-investors-do-11797825521640.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T04:29:36Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "A small-cap company stock rose 8% following the acquisition of a Spanish defense firm.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "A small-cap company stock rose 8% following the acquisition of a Spanish defense firm.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1901,51 +1901,50 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261221-199",
-      "headline": "Bank of Maharashtra shares fall nearly 5% after cyberattack puts ₹93 crore fraud in spotlight",
+      "inbox_id": "INB-20261221-216",
+      "headline": "Japan state-funded body seeks civil rehabilitation of biotech firm Chitose",
       "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/bank-of-maharashtra-share-price-falls-after-cyberattack-puts-93-crore-fraud-in-spotlight-20057910.htm",
-      "source_name": "CNBC-TV18",
+      "url": "https://asia.nikkei.com/business/biotechnology/japan-state-funded-body-seeks-civil-rehabilitation-of-biotech-firm-chitose2",
+      "source_name": "Nikkei Asia",
       "input_nature": "news_headline",
-      "found_at": "2026-12-21T04:35:39Z",
+      "found_at": "2026-12-21T05:02:55Z",
       "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "Bank of Maharashtra faces a ₹93 crore fraud linked to a cyberattack, impacting operational risk and investor sentiment.",
+      "prelim_note": "A state-funded biotech firm is seeking civil rehabilitation, indicating a formal insolvency process.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 89,
-      "triage_reason": "Bank of Maharashtra faces a ₹93 crore fraud linked to a cyberattack, impacting operational risk and investor sentiment.",
-      "region": "IN",
+      "triage_reason": "A state-funded biotech firm is seeking civil rehabilitation, indicating a formal insolvency process.",
+      "region": "JP",
       "relevance": "material",
-      "materiality_pre_score": 75,
+      "materiality_pre_score": 70,
       "rank_factors": {
-        "materiality": 75,
+        "materiality": 70,
         "source_tier": 0,
-        "scope": 2,
-        "event": 6,
-        "size": 1,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
         "recency": 5,
         "materiality_label_floor": 0,
         "quantified": 0,
         "boost_weight": 1,
-        "scope_id": "policy",
+        "scope_id": "single_name",
         "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mid"
+        "event_id": "default_distress",
+        "size_bucket": "small"
       },
       "event_types": [
-        "cybersecurity",
-        "litigation_enforcement"
+        "default_distress"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Bank of Maharashtra",
+          "name": "Chitose",
           "ticker": null,
-          "listing_country": "IN"
+          "listing_country": "JP"
         }
       ],
-      "size_bucket": "mid",
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -355172,9 +355171,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2205,
-    "news_picked_today": 309,
-    "news_dropped_today": 1896
+    "news_seen_today": 2230,
+    "news_picked_today": 316,
+    "news_dropped_today": 1914
   },
   "book_momentum": {
     "live_count": 8,
