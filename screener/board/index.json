@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T23:35:19Z",
+  "generated_at": "2026-12-21T23:37:08Z",
   "inbox": [
     {
       "inbox_id": "INB-20261221-794",
@@ -982,6 +982,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261221-817",
+      "headline": "Nvidia scandal propels Congress to crack down on chip exports",
+      "headline_en": null,
+      "url": "https://www.theverge.com/policy/1060680/congress-chip-export-controls-nvidia",
+      "source_name": "The Verge",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T23:05:26Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "Congressional crackdown on chip exports following a scandal directly threatens Nvidia's primary revenue stream in restricted markets.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Congressional crackdown on chip exports following a scandal directly threatens Nvidia's primary revenue stream in restricted markets.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 82,
+      "rank_factors": {
+        "materiality": 82,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "regulatory",
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": "NVDA",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261221-814",
       "headline": "Granite Point Mortgage Trust Inc. Reports NYSE Delisting and OTC Trading Update",
       "headline_en": null,
@@ -1026,6 +1076,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261221-826",
+      "headline": "Novogratz’s Galaxy Must Pay $100 Million for Busted Crypto Deal",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-21/novogratz-s-galaxy-must-pay-100-million-for-busted-crypto-deal",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T22:57:19Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "Galaxy Digital is ordered to pay $100 million in damages related to a failed crypto acquisition.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Galaxy Digital is ordered to pay $100 million in damages related to a failed crypto acquisition.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Galaxy Digital",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1891,119 +1990,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-694",
-      "headline": "Imperial Brands Turns Down Altria, Japan Tobacco’s Sweetened $37 Billion Bid",
-      "headline_en": null,
-      "url": "https://www.wsj.com/business/altria-japan-tobacco-raise-imperial-brands-bid-to-roughly-37-billion-d76f156f?mod=pls_whats_news_us_business_f",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T15:52:00Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "Imperial Brands rejected a $37 billion acquisition offer from Altria and Japan Tobacco.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Imperial Brands rejected a $37 billion acquisition offer from Altria and Japan Tobacco.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 3,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Imperial Brands",
-          "ticker": null,
-          "listing_country": "GB"
-        },
-        {
-          "name": "Altria",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Japan Tobacco",
-          "ticker": null,
-          "listing_country": "JP"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-590",
-      "headline": "Capital One to Acquire Cars.com in $993 Million All-Cash Deal",
-      "headline_en": null,
-      "url": "https://www.benzinga.com/m-a/26/12/64340393/capital-one-to-acquire-cars-com-in-993-million-all-cash-deal",
-      "source_name": "Benzinga",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T15:11:32Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "Capital One to acquire Cars.com for $993 million in all-cash deal, a confirmed, quantified M&A transaction affecting Capital One's capital allocation and integration risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Capital One to acquire Cars.com for $993 million in all-cash deal, a confirmed, quantified M&A transaction affecting Capital One's capital allocation and integration risk.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Capital One Financial",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Cars.com",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -354673,9 +354659,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 259030,
-    "news_picked_today": 2101,
-    "news_dropped_today": 17168
+    "news_seen_today": 259092,
+    "news_picked_today": 2127,
+    "news_dropped_today": 17204
   },
   "book_momentum": {
     "live_count": 8,
