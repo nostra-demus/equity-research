@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T01:06:29Z",
+  "generated_at": "2026-12-21T01:16:02Z",
   "inbox": [
     {
       "inbox_id": "INB-20261221-001",
@@ -144,6 +144,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261221-078",
+      "headline": "Pernod Ricard's Indian subsidiary confidentially files for IPO: Reports",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/ipos/fpos/pernod-ricards-indian-subsidiary-confidentially-files-for-ipo-reports/articleshow/136907714.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T01:05:27Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "Pernod Ricard's Indian subsidiary has confidentially filed for an IPO, a major capital action.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "Pernod Ricard's Indian subsidiary has confidentially filed for an IPO, a major capital action.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Pernod Ricard",
+          "ticker": null,
+          "listing_country": "FR"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -481,6 +530,104 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261221-087",
+      "headline": "There will be no escape from inflation in 2027 as Corporate America’s price hikes and Trump’s new tariffs take hold—also, don’t forget the Iran war",
+      "headline_en": null,
+      "url": "https://fortune.com/2026/12/20/inflation-outlook-2027-fed-rates-corporate-america-price-hikes-trump-tariffs-oil-iran-war/",
+      "source_name": "Fortune",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T23:57:03Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "The headline highlights significant macroeconomic risks including persistent inflation, new tariffs, and the escalation of conflict in Iran, which impacts global market stability.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "The headline highlights significant macroeconomic risks including persistent inflation, new tariffs, and the escalation of conflict in Iran, which impacts global market stability.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261221-073",
+      "headline": "Monash IVF soars on takeover talks; Inquest rules William Tyrrell is dead; Vanguard Australia boss exits",
+      "headline_en": null,
+      "url": "https://www.afr.com/markets/equity-markets/monash-ivf-soars-on-takeover-talks-inquest-rules-william-tyrrell-is-dead-vanguard-australia-boss-exits-20261221-p61nyz?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T01:06:46Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "Monash IVF is in takeover talks, and the Vanguard Australia boss is exiting.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "Monash IVF is in takeover talks, and the Vanguard Australia boss is exiting.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna",
+        "executive_exit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Monash IVF",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "Vanguard Australia",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1221,6 +1368,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261221-077",
+      "headline": "Elon Musk sends strong warning to U.S. on China’s solar surge",
+      "headline_en": null,
+      "url": "https://www.thestreet.com/economy/elon-musk-strong-warning-to-us-on-china-solar-surge-national-debt",
+      "source_name": "TheStreet",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T01:07:00Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "Elon Musk's warning regarding China's solar dominance highlights potential trade and regulatory risks for the solar sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 83,
+      "triage_reason": "Elon Musk's warning regarding China's solar dominance highlights potential trade and regulatory risks for the solar sector.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "regulatory",
+        "macro_sector"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [
+        {
+          "name": "Tesla",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261221-063",
       "headline": "Pernod Ricard India confidentially files draft papers for proposed IPO",
       "headline_en": null,
@@ -1363,6 +1560,92 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261221-082",
+      "headline": "USA: US-Senat billigt strengere Exportregeln für KI-Chips",
+      "headline_en": "USA: US Senate approves stricter export rules for AI chips",
+      "url": "https://www.handelsblatt.com/politik/international/usa-us-senat-billigt-strengere-exportregeln-fuer-ki-chips/100279311.html",
+      "source_name": "Handelsblatt",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T01:14:25Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "US Senate passes stricter export rules for AI chips, impacting semiconductor trade and sector operations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 81,
+      "triage_reason": "US Senate passes stricter export rules for AI chips, impacting semiconductor trade and sector operations.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261221-083",
+      "headline": "New AI Chip Export Controls Pass US Senate",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/videos/2026-12-21/new-ai-chip-export-controls-pass-us-senate-video",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T01:05:21Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "US Senate passes new AI chip export controls, affecting semiconductor industry supply chains.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 81,
+      "triage_reason": "US Senate passes new AI chip export controls, affecting semiconductor industry supply chains.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1657,300 +1940,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-066",
-      "headline": "AMNS India targets up to 30% share of automotive steel market by 2030",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/companies/amns-india-targets-up-to-30-share-of-automotive-steel-market-by-2030/article71839933.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T00:49:43Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "AMNS India aims to capture 30% of the automotive steel market by 2030, indicating a significant strategic expansion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 72,
-      "triage_reason": "AMNS India aims to capture 30% of the automotive steel market by 2030, indicating a significant strategic expansion.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "AMNS India",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-057",
-      "headline": "PFE: Gilham Maiden Drilling Assay Results and Exploration Update [price-sensitive]",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.PFE?key=2924-03177087-6A1361494",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-21T00:41:07Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "The company reported maiden drilling assay results, which are material for a junior exploration firm.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 70,
-      "triage_reason": "The company reported maiden drilling assay results, which are material for a junior exploration firm.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 2,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "operations",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Gilham",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-009",
-      "headline": "TR8: Change in substantial holding",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.TR8?key=2924-03177080-6A1361493",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-21T00:07:31Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "A change in substantial holding indicates a shift in ownership structure for the company.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 70,
-      "triage_reason": "A change in substantial holding indicates a shift in ownership structure for the company.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 45,
-      "rank_factors": {
-        "materiality": 45,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "TR8",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-007",
-      "headline": "SSY GROUP (02005): VOLUNTARY ANNOUNCEMENT - AZITHROMYCIN PASSED EUROPEAN UNION CEP CERTIFICATION",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1221/2026122100119.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-20T23:45:00Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "SSY Group's Azithromycin product received EU CEP certification, facilitating potential market access.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 70,
-      "triage_reason": "SSY Group's Azithromycin product received EU CEP certification, facilitating potential market access.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "product"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SSY Group",
-          "ticker": "02005",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-011",
-      "headline": "BC8: Share Purchase Plan Offer to Eligible Shareholders",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.BC8?key=2924-03177072-6A1361490",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-21T00:00:21Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "Black Cat Syndicate is offering a share purchase plan to existing shareholders.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 68,
-      "triage_reason": "Black Cat Syndicate is offering a share purchase plan to existing shareholders.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Black Cat Syndicate",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-062",
-      "headline": "Dyson Awarded £95 Million in SICC Ruling Over Faulty Vacuum Cleaner Parts",
-      "headline_en": null,
-      "url": "https://www.prnewswire.com/news-releases/dyson-awarded-95-million-in-sicc-ruling-over-faulty-vacuum-cleaner-parts-302972407.html",
-      "source_name": "PR Newswire — All News Releases",
-      "input_nature": "company_press_release",
-      "found_at": "2026-12-21T00:45:00Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "Dyson was awarded 95 million GBP in a legal ruling.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 68,
-      "triage_reason": "Dyson was awarded 95 million GBP in a legal ruling.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": -36,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "company",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Dyson",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -310902,76 +310891,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-c4b0d661a82b",
-      "idea_version": "IDEAV-4aa6b823097a4b79",
-      "idea_version_started_at": "2026-12-19T13:49:33Z",
-      "ticker": "RZLT",
-      "company": "Rezolute, Inc.",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The successful Phase 3 trial results for its lead candidate significantly de-risk the company's primary asset and provide a clear path to FDA approval for treating congenital hyperinsulinism.",
-      "why_now": "The positive clinical data was released on 2026-12-19, providing an immediate catalyst for valuation re-rating.",
-      "conviction": 85,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 67,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-5da9902e9691"
-      ],
-      "primary_source_event_id": "EVT-5da9902e9691",
-      "source_headlines": [
-        "Rezolute Drug Meets Phase 3 Goal, Ending IV Glucose Use in 14 of 16 Patients"
-      ],
-      "source_headline": "Rezolute Drug Meets Phase 3 Goal, Ending IV Glucose Use in 14 of 16 Patients",
-      "source_url": "https://www.nasdaq.com/articles/rezolute-drug-meets-phase-3-goal-ending-iv-glucose-use-14-16-patients",
-      "source_name": "Nasdaq",
-      "materiality_max": 95,
-      "newest_source_at": "2026-12-19T13:12:03Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-19T13:49:33Z",
-      "updated_at": "2026-12-19T13:49:33Z",
-      "decay_at": "2026-12-21T01:12:03Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-c60c4513384e",
       "idea_version": "IDEAV-5e6bd07e9ad9f936",
       "idea_version_started_at": "2026-12-20T07:09:10Z",
@@ -314879,6 +314798,76 @@
       "surfaced_at": "2026-12-18T19:27:21Z",
       "updated_at": "2026-12-18T19:27:21Z",
       "decay_at": "2026-12-20T05:13:30Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-c4b0d661a82b",
+      "idea_version": "IDEAV-4aa6b823097a4b79",
+      "idea_version_started_at": "2026-12-19T13:49:33Z",
+      "ticker": "RZLT",
+      "company": "Rezolute, Inc.",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The successful Phase 3 trial results for its lead candidate significantly de-risk the company's primary asset and provide a clear path to FDA approval for treating congenital hyperinsulinism.",
+      "why_now": "The positive clinical data was released on 2026-12-19, providing an immediate catalyst for valuation re-rating.",
+      "conviction": 85,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 67,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-5da9902e9691"
+      ],
+      "primary_source_event_id": "EVT-5da9902e9691",
+      "source_headlines": [
+        "Rezolute Drug Meets Phase 3 Goal, Ending IV Glucose Use in 14 of 16 Patients"
+      ],
+      "source_headline": "Rezolute Drug Meets Phase 3 Goal, Ending IV Glucose Use in 14 of 16 Patients",
+      "source_url": "https://www.nasdaq.com/articles/rezolute-drug-meets-phase-3-goal-ending-iv-glucose-use-14-16-patients",
+      "source_name": "Nasdaq",
+      "materiality_max": 95,
+      "newest_source_at": "2026-12-19T13:12:03Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-19T13:49:33Z",
+      "updated_at": "2026-12-19T13:49:33Z",
+      "decay_at": "2026-12-21T01:12:03Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -318954,14 +318943,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 561,
+    "total_count": 562,
     "shown_count": 499,
-    "hidden_count": 62,
+    "hidden_count": 63,
     "side_counts": {
       "long": {
-        "total_count": 292,
+        "total_count": 293,
         "shown_count": 250,
-        "hidden_count": 42
+        "hidden_count": 43
       },
       "short": {
         "total_count": 270,
@@ -318985,6 +318974,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-c4b0d661a82b",
+        "idea_version": "IDEAV-4aa6b823097a4b79",
+        "idea_version_started_at": "2026-12-19T13:49:33Z",
+        "ticker": "RZLT",
+        "company": "Rezolute, Inc.",
+        "exchange": "NASDAQ",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The successful Phase 3 trial results for its lead candidate significantly de-risk the company's primary asset and provide a clear path to FDA approval for treating congenital hyperinsulinism.",
+        "why_now": "The positive clinical data was released on 2026-12-19, providing an immediate catalyst for valuation re-rating.",
+        "conviction": 85,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 67,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-5da9902e9691"
+        ],
+        "primary_source_event_id": "EVT-5da9902e9691",
+        "source_headlines": [
+          "Rezolute Drug Meets Phase 3 Goal, Ending IV Glucose Use in 14 of 16 Patients"
+        ],
+        "source_headline": "Rezolute Drug Meets Phase 3 Goal, Ending IV Glucose Use in 14 of 16 Patients",
+        "source_url": "https://www.nasdaq.com/articles/rezolute-drug-meets-phase-3-goal-ending-iv-glucose-use-14-16-patients",
+        "source_name": "Nasdaq",
+        "materiality_max": 95,
+        "newest_source_at": "2026-12-19T13:12:03Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-19T13:49:33Z",
+        "updated_at": "2026-12-19T13:49:33Z",
+        "decay_at": "2026-12-21T01:12:03Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-21T01:12:03Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-3ecd3140f6df",
         "idea_version": "IDEAV-329a76763ffe053c",
@@ -348394,80 +348456,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-76905c2eec7f",
-        "idea_version": "IDEAV-864ce38d39b59dd9",
-        "idea_version_started_at": "2026-12-09T11:52:34Z",
-        "ticker": "SPOT",
-        "company": "Spotify",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Reducing headcount by 400 roles is a direct cost-cutting measure intended to improve operating margins and cash flow.",
-        "why_now": "The layoff announcement was made on December 9, 2026.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 60,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 18,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "priced-in risk",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "priced",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-5d4045df0534"
-        ],
-        "primary_source_event_id": "EVT-5d4045df0534",
-        "source_headlines": [
-          "Spotify To Axe Around 400 Roles"
-        ],
-        "source_headline": "Spotify To Axe Around 400 Roles",
-        "source_url": "https://www.nasdaq.com/articles/spotify-axe-around-400-roles",
-        "source_name": "Nasdaq",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-09T08:01:49Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-09T11:52:34Z",
-        "updated_at": "2026-12-09T11:52:34Z",
-        "decay_at": "2026-12-10T20:01:49Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-12T08:22:12Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-ae978dc55935",
         "idea_version": "IDEAV-d5ada1e795cd102c",
         "idea_version_started_at": "2026-12-09T07:46:40Z",
@@ -356090,7 +356078,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3503,
-    "live_count": 52,
+    "live_count": 51,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -356109,9 +356097,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 278,
-    "news_picked_today": 72,
-    "news_dropped_today": 206
+    "news_seen_today": 334,
+    "news_picked_today": 88,
+    "news_dropped_today": 246
   },
   "book_momentum": {
     "live_count": 8,
