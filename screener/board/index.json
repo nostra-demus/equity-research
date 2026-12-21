@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T04:57:20Z",
+  "generated_at": "2026-12-21T05:00:40Z",
   "inbox": [
     {
       "inbox_id": "INB-20261221-188",
@@ -450,6 +450,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261221-209",
+      "headline": "NXL: Update in relation to Haveli indicative proposal [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.NXL?key=2924-03177190-2A1718142",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-21T04:52:02Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "Nuix provided an update regarding an indicative acquisition proposal from Haveli Investments.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "Nuix provided an update regarding an indicative acquisition proposal from Haveli Investments.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nuix",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -928,6 +977,55 @@
       "issuer_linkage": "primary",
       "companies": [],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261221-208",
+      "headline": "Adani Enterprises shares tank 9% after Rs 10,682 crore block deal as nearly 5 crore shares change hands",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/adani-enterprises-shares-tank-9-after-rs-10682-crore-block-deal-as-nearly-5-crore-shares-change-hands/articleshow/136910342.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T04:34:27Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "Adani Enterprises shares fell 9% following a large block deal involving 5 crore shares valued at Rs 10,682 crore.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "Adani Enterprises shares fell 9% following a large block deal involving 5 crore shares valued at Rs 10,682 crore.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "ownership_activist",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Adani Enterprises",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1650,6 +1748,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261221-211",
+      "headline": "Lupin shares fall over 2% as pharma major set to exit Brazilian subsidiary for $40 million",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/lupin-shares-in-focus-as-pharma-major-to-exit-brazilian-subsidiary-for-40-million/articleshow/136909833.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T03:57:33Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "Lupin is exiting its Brazilian subsidiary for $40 million, which impacts its international footprint and capital structure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "Lupin is exiting its Brazilian subsidiary for $40 million, which impacts its international footprint and capital structure.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Lupin",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261221-136",
       "headline": "Singapore appoints veteran liquidator Nicky Tan to lead probe into Megaspeed, three other firms",
       "headline_en": null,
@@ -1799,153 +1946,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-194",
-      "headline": "Huafa Offshore Bonds Jump as Guangdong Authorities Calm Fears",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-21/huafa-offshore-bonds-jump-as-guangdong-authorities-calm-fears",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T04:27:36Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "Huafa offshore bonds recovered following intervention by Guangdong authorities, reducing default fears.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Huafa offshore bonds recovered following intervention by Guangdong authorities, reducing default fears.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "debt_credit",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Huafa",
-          "ticker": null,
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-173",
-      "headline": "Adani Enterprises shares fall 6% after equity worth ₹10,682 crore changes hands in block deal",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/adani-enterprises-share-price-block-deal-over-10000-crore-buyer-seller-size-gqg-shareholding-trimming-stake-20057900.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T04:00:38Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "Large block deal of ₹10,682 crore indicates significant institutional selling pressure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Large block deal of ₹10,682 crore indicates significant institutional selling pressure.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "ownership_activist",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Adani Enterprises",
-          "ticker": "ADANIENT",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-172",
-      "headline": "Sensex Today | Stock Market Live Updates: Nifty falls towards 25,600; Adani Ent down 6% after block deal",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/stock-market-live-updates-sensex-nifty-50-today-bank-of-maharashtra-patanjali-drl-aurobindo-oil-belrise-lupin-share-price-liveblog-20057804.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T03:56:44Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "Adani Enterprises shares fell 6% following a block deal, indicating significant selling pressure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Adani Enterprises shares fell 6% following a block deal, indicating significant selling pressure.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "ownership_activist",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Adani Enterprises",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -355172,9 +355172,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2179,
-    "news_picked_today": 305,
-    "news_dropped_today": 1874
+    "news_seen_today": 2205,
+    "news_picked_today": 309,
+    "news_dropped_today": 1896
   },
   "book_momentum": {
     "live_count": 8,
