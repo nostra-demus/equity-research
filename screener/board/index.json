@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T02:45:57Z",
+  "generated_at": "2026-12-21T02:51:07Z",
   "inbox": [
     {
       "inbox_id": "INB-20261221-100",
@@ -1319,6 +1319,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261221-140",
+      "headline": "Godrej Capital targets ₹1 lakh crore AUM and FY31 IPO, rules out chase for banking licence: Report",
+      "headline_en": null,
+      "url": "https://www.businesstoday.in/latest/corporate/story/godrej-capital-targets-rs1-lakh-crore-aum-and-fy31-ipo-rules-out-chase-for-banking-licence-report-574599-2026-12-21?utm_source=rssfeed",
+      "source_name": "Business Today",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T02:47:29Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "Godrej Capital has set a growth target of ₹1 lakh crore AUM and plans for an IPO by FY31.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "Godrej Capital has set a growth target of ₹1 lakh crore AUM and plans for an IPO by FY31.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Godrej Capital",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261221-129",
       "headline": "Dr. Reddy's Laboratories earnings at risk after USFDA CRL delays Abtacept launch, analysts warn",
       "headline_en": null,
@@ -1908,49 +1957,6 @@
           "listing_country": "CN"
         }
       ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-064",
-      "headline": "AI chip export controls pass U.S. Senate in measure aimed at China",
-      "headline_en": null,
-      "url": "https://www.japantimes.co.jp/business/2026/12/21/tech/ai-chip-us-senate-china/",
-      "source_name": "The Japan Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T00:40:00Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "New U.S. Senate legislation to tighten AI chip export controls to China increases regulatory and operational risk for the semiconductor sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 86,
-      "triage_reason": "New U.S. Senate legislation to tighten AI chip export controls to China increases regulatory and operational risk for the semiconductor sector.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -355825,9 +355831,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 645,
-    "news_picked_today": 164,
-    "news_dropped_today": 481
+    "news_seen_today": 663,
+    "news_picked_today": 170,
+    "news_dropped_today": 493
   },
   "book_momentum": {
     "live_count": 8,
