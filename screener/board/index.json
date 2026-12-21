@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T10:19:00Z",
+  "generated_at": "2026-12-21T10:22:15Z",
   "inbox": [
     {
       "inbox_id": "INB-20261221-419",
@@ -749,31 +749,80 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261221-430",
-      "headline": "Altria, Japan Tobacco Raise Possible Imperial Brands Offer To £38.50/Shr",
+      "inbox_id": "INB-20261221-432",
+      "headline": "Cholamandalam Investment to raise funds to the tune of ₹5,000 crore soon, sources say",
       "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/altria-japan-tobacco-raise-possible-imperial-brands-offer-ps3850-shr",
-      "source_name": "Nasdaq",
+      "url": "https://www.cnbctv18.com/market/cholamandalam-investment-share-price-could-raise-5000-crore-shortly-sources-shareholding-management-outlook-20058127.htm",
+      "source_name": "CNBC-TV18",
       "input_nature": "news_headline",
-      "found_at": "2026-12-21T07:38:27Z",
+      "found_at": "2026-12-21T07:53:04Z",
       "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "Altria and Japan Tobacco have increased their takeover bid for Imperial Brands to £38.50 per share.",
+      "prelim_note": "Cholamandalam Investment is planning to raise ₹5,000 crore in debt, a significant capital structure event.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 100,
-      "triage_reason": "Altria and Japan Tobacco have increased their takeover bid for Imperial Brands to £38.50 per share.",
+      "triage_reason": "Cholamandalam Investment is planning to raise ₹5,000 crore in debt, a significant capital structure event.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Cholamandalam Investment",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261221-444",
+      "headline": "Altria, Japan Tobacco Submit New Bid for Imperial",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/videos/2026-12-21/altria-japan-tobacco-submit-new-bid-for-imperial-video",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T07:47:50Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "Altria and Japan Tobacco have submitted a new bid for Imperial Brands.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Altria and Japan Tobacco have submitted a new bid for Imperial Brands.",
       "region": "GLOBAL",
       "relevance": "material",
-      "materiality_pre_score": 85,
+      "materiality_pre_score": 75,
       "rank_factors": {
-        "materiality": 85,
+        "materiality": 75,
         "source_tier": 0,
         "scope": 5,
         "event": 9,
         "size": 2,
         "recency": 4,
-        "materiality_label_floor": 0,
+        "materiality_label_floor": 10,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "multi_name",
@@ -803,6 +852,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261221-436",
+      "headline": "Puncture guard tyres and more: JK Tyre plans ₹6,000 crore investment, aims to expand manufacturing capacity by 25%",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/puncture-guard-tyres-and-more-jk-tyre-plans-6-000-crore-investment-aims-to-expand-manufacturing-capacity-by-25-11797836843124.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T07:35:36Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "JK Tyre announced a ₹6,000 crore investment to expand manufacturing capacity by 25%.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "JK Tyre announced a ₹6,000 crore investment to expand manufacturing capacity by 25%.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "JK Tyre",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1890,104 +1988,6 @@
           "name": "TDO",
           "ticker": "TDO",
           "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-157",
-      "headline": "GLOBALSTRAT (08007): TRADING SUSPENSION",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/gem/2026/1221/2026122100271.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-21T03:21:00Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "Globalstrat has suspended trading, indicating a potential material operational or financial issue.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 97,
-      "triage_reason": "Globalstrat has suspended trading, indicating a potential material operational or financial issue.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Globalstrat",
-          "ticker": null,
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-132",
-      "headline": "SRL: Scheme Meeting and Scheme Booklet [price-sensitive]",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.SRL?key=2924-03177126-3A709479",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-21T02:25:12Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "SRL has issued a scheme booklet for a meeting, indicating a formal step in a pending acquisition or merger process.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 97,
-      "triage_reason": "SRL has issued a scheme booklet for a meeting, indicating a formal step in a pending acquisition or merger process.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SRL",
-          "ticker": null,
-          "listing_country": null
         }
       ],
       "size_bucket": "unknown",
@@ -355074,9 +355074,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 42016,
-    "news_picked_today": 677,
-    "news_dropped_today": 6739
+    "news_seen_today": 42179,
+    "news_picked_today": 694,
+    "news_dropped_today": 6770
   },
   "book_momentum": {
     "live_count": 8,
