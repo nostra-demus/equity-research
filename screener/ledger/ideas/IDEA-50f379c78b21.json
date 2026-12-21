@@ -1,9 +1,9 @@
 {
   "idea_id": "IDEA-50f379c78b21",
-  "idea_version": "IDEAV-b549a54d7852de58",
-  "idea_version_started_at": "2026-12-18T20:33:17Z",
+  "idea_version": "IDEAV-abecb82b2ac1b40a",
+  "idea_version_started_at": "2026-12-21T01:32:45Z",
   "ticker": "NVDA",
-  "company": "Nvidia",
+  "company": "NVIDIA Corporation",
   "exchange": "NASDAQ",
   "ticker_verified": true,
   "listing_verified": true,
@@ -11,26 +11,25 @@
   "listing_verification_source": "yahoo_symbol_directory",
   "direction": "short",
   "pair_with": null,
-  "reason": "The sudden resignation of CEO Jensen Huang creates significant leadership uncertainty and potential strategic instability for the company's core AI hardware business.",
-  "why_now": "The resignation was announced today, December 18, 2026, and is compounded by immediate congressional scrutiny regarding administration communications.",
-  "conviction": 85,
+  "reason": "Stricter US export controls on AI chips directly limit the company's ability to sell its high-end data center products to key international markets, impacting revenue growth.",
+  "why_now": "The US Senate passed the new export control legislation on 2026-12-21, creating immediate regulatory headwinds.",
+  "conviction": 75,
   "conviction_basis": "pre_edge_proxy",
-  "trade_score": 66,
+  "trade_score": 71,
   "trade_score_basis": "event_driven_v3",
   "trade_score_breakdown": {
     "evidence": 14,
-    "impact": 20,
+    "impact": 18,
     "specificity": 15,
     "timing": 10,
     "expression": 7,
-    "corroboration": 0,
+    "corroboration": 7,
     "learning_adjustment": 0
   },
   "trade_readiness": "needs_data",
   "missing_checks": [
     "live liquidity",
     "dated catalyst",
-    "independent confirmation",
     "live price, liquidity, and consensus"
   ],
   "learning": {
@@ -43,21 +42,23 @@
     "evidenceIds": []
   },
   "priced_in": "room",
-  "thesis_type": "company_specific",
+  "thesis_type": "policy_conditional",
   "origin_type": "wire",
   "source_themes": [],
   "source_event_ids": [
-    "EVT-47de66eb88d4"
+    "EVT-3c5cd5f9abbe",
+    "EVT-649a1ad16b46"
   ],
-  "primary_source_event_id": "EVT-47de66eb88d4",
+  "primary_source_event_id": "EVT-3c5cd5f9abbe",
   "source_headlines": [
-    "Nvidia's board tells Congress it spoke with Trump admin a day after Jensen Huang resigned"
+    "New AI Chip Export Controls Pass US Senate",
+    "USA: US Senate approves stricter export rules for AI chips"
   ],
-  "source_headline": "Nvidia's board tells Congress it spoke with Trump admin a day after Jensen Huang resigned",
-  "source_url": "https://www.tomshardware.com/tech-industry/big-tech/nvidia-reinstated-jensen-huang-because-it-was-worried-about-the-companys-future-a-letter-to-congress-shows-it-had-no-other-replacement",
-  "source_name": "Tom's Hardware",
-  "materiality_max": 100,
-  "newest_source_at": "2026-12-18T20:02:02Z",
+  "source_headline": "New AI Chip Export Controls Pass US Senate",
+  "source_url": "https://www.bloomberg.com/news/videos/2026-12-21/new-ai-chip-export-controls-pass-us-senate-video",
+  "source_name": "Bloomberg",
+  "materiality_max": 81,
+  "newest_source_at": "2026-12-21T01:14:25Z",
   "prior_coverage": {
     "has_run": false,
     "latest_run": null,
@@ -65,8 +66,8 @@
     "data_pool_present": false
   },
   "surfaced_at": "2026-12-15T15:27:47Z",
-  "updated_at": "2026-12-18T20:33:17Z",
-  "decay_at": "2026-12-20T08:02:02Z",
+  "updated_at": "2026-12-21T01:32:45Z",
+  "decay_at": "2026-12-22T13:14:25Z",
   "status": "live",
   "promoted_signal_id": null
 }
