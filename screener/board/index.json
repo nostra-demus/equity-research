@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T19:55:30Z",
+  "generated_at": "2026-12-21T20:01:30Z",
   "inbox": [
     {
       "inbox_id": "INB-20261221-619",
@@ -1188,6 +1188,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261221-641",
+      "headline": "AbbVie boosts obesity drug portfolio with $2.2B deal for Zepbound challenger",
+      "headline_en": null,
+      "url": "https://www.biopharmadive.com/news/abbvie-raynovent-obesity-drug-deal-china-GLP1-GIP/886425/",
+      "source_name": "BioPharma Dive",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T16:39:00Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "AbbVie announced a $2.2 billion deal to acquire an obesity drug developer, a major strategic expansion into a high-growth market.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "AbbVie announced a $2.2 billion deal to acquire an obesity drug developer, a major strategic expansion into a high-growth market.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 3,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "AbbVie",
+          "ticker": "ABBV",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261221-609",
       "headline": "Curis, Inc. Receives Nasdaq Delisting Notice and Announces Review of Strategic Alternatives",
       "headline_en": null,
@@ -1946,60 +1995,6 @@
           "name": "Anglo American PLC",
           "ticker": null,
           "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-413",
-      "headline": "Rizla maker Imperial Brands receives fourth takeover bid from Marlboro maker",
-      "headline_en": null,
-      "url": "https://www.thisismoney.co.uk/money/markets/article-16385033/Rizla-maker-Imperial-Brands-receives-fourth-takeover-bid-Marlboro-maker.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-      "source_name": "This is Money (Daily Mail) — Markets",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T09:16:54Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "Imperial Brands has received a fourth takeover bid from Philip Morris International, indicating potential M&A activity.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Imperial Brands has received a fourth takeover bid from Philip Morris International, indicating potential M&A activity.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Imperial Brands",
-          "ticker": null,
-          "listing_country": "GB"
-        },
-        {
-          "name": "Philip Morris International",
-          "ticker": null,
-          "listing_country": "US"
         }
       ],
       "size_bucket": "large",
@@ -313962,78 +313957,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-6393379cf80a",
-      "idea_version": "IDEAV-034e3e2d113d7eec",
-      "idea_version_started_at": "2026-12-20T08:53:33Z",
-      "ticker": "MAHBANK",
-      "company": "Bank of Maharashtra",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Bank of Maharashtra is reportedly involved in a cyberfraud incident where over 1,100 transactions were made through a tampered OTP facility.",
-      "why_now": "The police investigation into the cyberfraud was reported on December 20, 2026.",
-      "conviction": 45,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 14,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-3b8249b03fa9"
-      ],
-      "primary_source_event_id": "EVT-3b8249b03fa9",
-      "source_headlines": [
-        "Bank of Maharashtra Cyberfraud: OTP Facility Tampered; Over 1,100 Transactions Made, Say Police"
-      ],
-      "source_headline": "Bank of Maharashtra Cyberfraud: OTP Facility Tampered; Over 1,100 Transactions Made, Say Police",
-      "source_url": "https://www.ndtvprofit.com/india/bank-of-maharashtra-cyberfraud-otp-facility-tampered-over-1-100-transactions-made-say-police-12489786#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "materiality_max": 86,
-      "newest_source_at": "2026-12-20T08:00:58Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-20T08:53:33Z",
-      "updated_at": "2026-12-20T08:53:33Z",
-      "decay_at": "2026-12-21T20:00:58Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-1e80c0cc8da4",
       "idea_version": "IDEAV-265b37fefdc8cfd7",
       "idea_version_started_at": "2026-12-21T00:17:09Z",
@@ -317294,6 +317217,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-6393379cf80a",
+      "idea_version": "IDEAV-034e3e2d113d7eec",
+      "idea_version_started_at": "2026-12-20T08:53:33Z",
+      "ticker": "MAHBANK",
+      "company": "Bank of Maharashtra",
+      "exchange": "NSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Bank of Maharashtra is reportedly involved in a cyberfraud incident where over 1,100 transactions were made through a tampered OTP facility.",
+      "why_now": "The police investigation into the cyberfraud was reported on December 20, 2026.",
+      "conviction": 45,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 14,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-3b8249b03fa9"
+      ],
+      "primary_source_event_id": "EVT-3b8249b03fa9",
+      "source_headlines": [
+        "Bank of Maharashtra Cyberfraud: OTP Facility Tampered; Over 1,100 Transactions Made, Say Police"
+      ],
+      "source_headline": "Bank of Maharashtra Cyberfraud: OTP Facility Tampered; Over 1,100 Transactions Made, Say Police",
+      "source_url": "https://www.ndtvprofit.com/india/bank-of-maharashtra-cyberfraud-otp-facility-tampered-over-1-100-transactions-made-say-police-12489786#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "materiality_max": 86,
+      "newest_source_at": "2026-12-20T08:00:58Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-20T08:53:33Z",
+      "updated_at": "2026-12-20T08:53:33Z",
+      "decay_at": "2026-12-21T20:00:58Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-f70c4df79315",
       "idea_version": "IDEAV-b5f888357ec2b211",
       "idea_version_started_at": "2026-12-19T01:02:58Z",
@@ -317593,9 +317588,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 548,
+    "total_count": 549,
     "shown_count": 499,
-    "hidden_count": 49,
+    "hidden_count": 50,
     "side_counts": {
       "long": {
         "total_count": 282,
@@ -317603,9 +317598,9 @@
         "hidden_count": 32
       },
       "short": {
-        "total_count": 267,
+        "total_count": 268,
         "shown_count": 250,
-        "hidden_count": 17
+        "hidden_count": 18
       }
     },
     "retention": {
@@ -317624,6 +317619,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-6393379cf80a",
+        "idea_version": "IDEAV-034e3e2d113d7eec",
+        "idea_version_started_at": "2026-12-20T08:53:33Z",
+        "ticker": "MAHBANK",
+        "company": "Bank of Maharashtra",
+        "exchange": "NSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "Bank of Maharashtra is reportedly involved in a cyberfraud incident where over 1,100 transactions were made through a tampered OTP facility.",
+        "why_now": "The police investigation into the cyberfraud was reported on December 20, 2026.",
+        "conviction": 45,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 14,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-3b8249b03fa9"
+        ],
+        "primary_source_event_id": "EVT-3b8249b03fa9",
+        "source_headlines": [
+          "Bank of Maharashtra Cyberfraud: OTP Facility Tampered; Over 1,100 Transactions Made, Say Police"
+        ],
+        "source_headline": "Bank of Maharashtra Cyberfraud: OTP Facility Tampered; Over 1,100 Transactions Made, Say Police",
+        "source_url": "https://www.ndtvprofit.com/india/bank-of-maharashtra-cyberfraud-otp-facility-tampered-over-1-100-transactions-made-say-police-12489786#publisher=newsstand",
+        "source_name": "NDTV Profit",
+        "materiality_max": 86,
+        "newest_source_at": "2026-12-20T08:00:58Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-20T08:53:33Z",
+        "updated_at": "2026-12-20T08:53:33Z",
+        "decay_at": "2026-12-21T20:00:58Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-21T20:00:58Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-2d2c051d1a68",
         "idea_version": "IDEAV-af3606b10a017997",
@@ -354644,87 +354714,12 @@
         "archived_at": "2026-12-04T13:24:02Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-9ee16cbb53b7",
-        "idea_version": "IDEAV-c8b31a8dc6fd555f",
-        "idea_version_started_at": "2026-12-01T13:08:43Z",
-        "ticker": "TATASTEEL",
-        "company": "Tata Steel",
-        "exchange": "NSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The cancellation of a major ₹28,000-crore asset transfer and stake acquisition signals a significant shift in capital allocation strategy and potential internal operational friction.",
-        "why_now": "The announcement was made on 2026-12-01, creating immediate uncertainty regarding the company's growth strategy and balance sheet efficiency.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-4438071d2073"
-        ],
-        "primary_source_event_id": "EVT-4438071d2073",
-        "source_headlines": [
-          "Tata Steel scraps ₹28,000-crore asset transfer to APL Apollo, scales back stake acquisition plan"
-        ],
-        "source_headline": "Tata Steel scraps ₹28,000-crore asset transfer to APL Apollo, scales back stake acquisition plan",
-        "source_url": "https://www.cnbctv18.com/market/tata-steel-scraps-rs-28000-crore-apl-apollo-asset-transfer-cuts-stake-acquisition-plan-20045598.htm",
-        "source_name": "CNBC-TV18",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-01T12:18:39Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-01T13:08:43Z",
-        "updated_at": "2026-12-01T13:08:43Z",
-        "decay_at": "2026-12-03T00:18:39Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-04T13:24:02Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3518,
-    "live_count": 45,
+    "live_count": 44,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -354743,9 +354738,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 240530,
-    "news_picked_today": 1349,
-    "news_dropped_today": 13886
+    "news_seen_today": 242113,
+    "news_picked_today": 1362,
+    "news_dropped_today": 13945
   },
   "book_momentum": {
     "live_count": 8,
