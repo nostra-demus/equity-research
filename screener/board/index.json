@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T05:27:36Z",
+  "generated_at": "2026-12-21T05:35:51Z",
   "inbox": [
     {
       "inbox_id": "INB-20261221-188",
@@ -193,6 +193,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261221-247",
+      "headline": "Mubadala Energy makes final investment decision on Indonesian gas project",
+      "headline_en": null,
+      "url": "https://www.thenationalnews.com/business/energy/2026/12/21/mubadala-energy-makes-final-investment-decision-on-indonesian-gas-project/",
+      "source_name": "The National — All News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T05:31:51Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "Mubadala Energy reached a final investment decision on an Indonesian gas project, representing a significant capital commitment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Mubadala Energy reached a final investment decision on an Indonesian gas project, representing a significant capital commitment.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Mubadala Energy",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1749,6 +1798,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261221-240",
+      "headline": "Sports venture founded by Woods and McIlroy hits $1.2bn valuation",
+      "headline_en": null,
+      "url": "https://www.ft.com/content/1b3dd071-ba29-4c85-953f-14eb67cf6485?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T05:00:12Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "A sports venture founded by Tiger Woods and Rory McIlroy has achieved a $1.2 billion valuation, indicating significant capital interest.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "A sports venture founded by Tiger Woods and Rory McIlroy has achieved a $1.2 billion valuation, indicating significant capital interest.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261221-207",
       "headline": "HAL shares skyrocket 7%; Jefferies sees 25% more returns, says Tejas Mk1A IAF induction key re-rating trigger for stock",
       "headline_en": null,
@@ -1842,104 +1934,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-211",
-      "headline": "Lupin shares fall over 2% as pharma major set to exit Brazilian subsidiary for $40 million",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/markets/stocks/news/lupin-shares-in-focus-as-pharma-major-to-exit-brazilian-subsidiary-for-40-million/articleshow/136909833.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T03:57:33Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "Lupin is exiting its Brazilian subsidiary for $40 million, which impacts its international footprint and capital structure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "Lupin is exiting its Brazilian subsidiary for $40 million, which impacts its international footprint and capital structure.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Lupin",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-136",
-      "headline": "Singapore appoints veteran liquidator Nicky Tan to lead probe into Megaspeed, three other firms",
-      "headline_en": null,
-      "url": "https://www.businesstimes.com.sg/singapore/singapore-appoints-veteran-liquidator-nicky-tan-lead-probe-megaspeed-three-other-firms",
-      "source_name": "The Business Times (Singapore)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T02:30:00Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "Appointment of a liquidator to probe firms indicates potential insolvency or severe governance failure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "Appointment of a liquidator to probe firms indicates potential insolvency or severe governance failure.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Megaspeed",
-          "ticker": null,
-          "listing_country": "SG"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -313308,78 +313302,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-e5a33fd56bcc",
-      "idea_version": "IDEAV-433c7866e137cb09",
-      "idea_version_started_at": "2026-12-19T17:40:32Z",
-      "ticker": "PCJEWELLER",
-      "company": "PC Jeweller",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company is deploying ₹750 crore of capital to fund retail store expansion and enter higher-margin categories like lightweight gold and lab-grown diamonds.",
-      "why_now": "Announced on December 19, 2026, marking an immediate operational shift and capex rollout.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 18,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-a7eb229a0371"
-      ],
-      "primary_source_event_id": "EVT-a7eb229a0371",
-      "source_headlines": [
-        "PC Jeweller plans ₹750 crore investment to launch lightweight gold, lab-grown diamond products and expand its stores"
-      ],
-      "source_headline": "PC Jeweller plans ₹750 crore investment to launch lightweight gold, lab-grown diamond products and expand its stores",
-      "source_url": "https://www.livemint.com/companies/news/pc-jeweller-plans-750-crore-investment-to-launch-lightweight-gold-lab-grown-diamond-products-and-expand-its-stores-11797699985866.html",
-      "source_name": "Mint",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-19T17:34:53Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-19T17:40:32Z",
-      "updated_at": "2026-12-19T17:40:32Z",
-      "decay_at": "2026-12-21T05:34:53Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-0e86fc174ccf",
       "idea_version": "IDEAV-3452956f03e66494",
       "idea_version_started_at": "2026-12-21T04:27:17Z",
@@ -316637,6 +316559,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-e5a33fd56bcc",
+      "idea_version": "IDEAV-433c7866e137cb09",
+      "idea_version_started_at": "2026-12-19T17:40:32Z",
+      "ticker": "PCJEWELLER",
+      "company": "PC Jeweller",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company is deploying ₹750 crore of capital to fund retail store expansion and enter higher-margin categories like lightweight gold and lab-grown diamonds.",
+      "why_now": "Announced on December 19, 2026, marking an immediate operational shift and capex rollout.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 18,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-a7eb229a0371"
+      ],
+      "primary_source_event_id": "EVT-a7eb229a0371",
+      "source_headlines": [
+        "PC Jeweller plans ₹750 crore investment to launch lightweight gold, lab-grown diamond products and expand its stores"
+      ],
+      "source_headline": "PC Jeweller plans ₹750 crore investment to launch lightweight gold, lab-grown diamond products and expand its stores",
+      "source_url": "https://www.livemint.com/companies/news/pc-jeweller-plans-750-crore-investment-to-launch-lightweight-gold-lab-grown-diamond-products-and-expand-its-stores-11797699985866.html",
+      "source_name": "Mint",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-19T17:34:53Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-19T17:40:32Z",
+      "updated_at": "2026-12-19T17:40:32Z",
+      "decay_at": "2026-12-21T05:34:53Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-5630459fe31f",
       "idea_version": "IDEAV-106cbfb6a4928d4d",
       "idea_version_started_at": "2026-12-19T16:36:19Z",
@@ -317798,14 +317792,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 544,
+    "total_count": 545,
     "shown_count": 499,
-    "hidden_count": 45,
+    "hidden_count": 46,
     "side_counts": {
       "long": {
-        "total_count": 275,
+        "total_count": 276,
         "shown_count": 250,
-        "hidden_count": 25
+        "hidden_count": 26
       },
       "short": {
         "total_count": 270,
@@ -317829,6 +317823,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-e5a33fd56bcc",
+        "idea_version": "IDEAV-433c7866e137cb09",
+        "idea_version_started_at": "2026-12-19T17:40:32Z",
+        "ticker": "PCJEWELLER",
+        "company": "PC Jeweller",
+        "exchange": "NSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company is deploying ₹750 crore of capital to fund retail store expansion and enter higher-margin categories like lightweight gold and lab-grown diamonds.",
+        "why_now": "Announced on December 19, 2026, marking an immediate operational shift and capex rollout.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 18,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-a7eb229a0371"
+        ],
+        "primary_source_event_id": "EVT-a7eb229a0371",
+        "source_headlines": [
+          "PC Jeweller plans ₹750 crore investment to launch lightweight gold, lab-grown diamond products and expand its stores"
+        ],
+        "source_headline": "PC Jeweller plans ₹750 crore investment to launch lightweight gold, lab-grown diamond products and expand its stores",
+        "source_url": "https://www.livemint.com/companies/news/pc-jeweller-plans-750-crore-investment-to-launch-lightweight-gold-lab-grown-diamond-products-and-expand-its-stores-11797699985866.html",
+        "source_name": "Mint",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-19T17:34:53Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-19T17:40:32Z",
+        "updated_at": "2026-12-19T17:40:32Z",
+        "decay_at": "2026-12-21T05:34:53Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-21T05:34:53Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-5630459fe31f",
         "idea_version": "IDEAV-106cbfb6a4928d4d",
@@ -347008,80 +347077,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-6c904385ab89",
-        "idea_version": "IDEAV-9eae8a015383b110",
-        "idea_version_started_at": "2026-12-09T22:28:34Z",
-        "ticker": "02459",
-        "company": "Sanergy Group",
-        "exchange": "HKEX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company is executing a major acquisition of a 51% equity interest alongside a share subscription, signaling a strategic expansion and capital injection.",
-        "why_now": "The clarification announcement was filed on 2026-12-09, confirming the terms of the transaction.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-72e723bab160"
-        ],
-        "primary_source_event_id": "EVT-72e723bab160",
-        "source_headlines": [
-          "SANERGY GROUP (02459): CLARIFICATION ANNOUNCEMENT IN RELATION TO (1) CONNECTED TRANSACTION - SUBSCRIPTION OF NEW SHARES UNDER SPECIFIC MANDATE; (2) APPLICATION FOR WHITEWASH WAIVER; AND (3) MAJOR TRANSACTION - ACQUISITION OF 51% EQUITY INTEREST IN THE TARGET COMPANY"
-        ],
-        "source_headline": "SANERGY GROUP (02459): CLARIFICATION ANNOUNCEMENT IN RELATION TO (1) CONNECTED TRANSACTION - SUBSCRIPTION OF NEW SHARES UNDER SPECIFIC MANDATE; (2) APPLICATION FOR WHITEWASH WAIVER; AND (3) MAJOR TRANSACTION - ACQUISITION OF 51% EQUITY INTEREST IN THE TARGET COMPANY",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1209/2026120901458.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-09T14:58:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-09T22:28:34Z",
-        "updated_at": "2026-12-09T22:28:34Z",
-        "decay_at": "2026-12-11T02:58:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-12T15:09:06Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-dbcd29e8ecf7",
         "idea_version": "IDEAV-c09eab9bcc974d02",
         "idea_version_started_at": "2026-12-09T20:46:20Z",
@@ -354934,7 +354929,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3508,
-    "live_count": 53,
+    "live_count": 52,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -354953,9 +354948,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2323,
-    "news_picked_today": 337,
-    "news_dropped_today": 1986
+    "news_seen_today": 2409,
+    "news_picked_today": 356,
+    "news_dropped_today": 2053
   },
   "book_momentum": {
     "live_count": 8,
