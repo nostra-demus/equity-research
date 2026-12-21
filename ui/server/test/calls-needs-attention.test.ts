@@ -5,8 +5,8 @@
 // drift with the real clock. Run: npx tsx test/calls-needs-attention.test.ts
 process.env.ENGINE_ACTIVITY_LOG_DISABLED = '1'
 import assert from 'node:assert/strict'
-import { forecastsOverdue, listAllCalls } from '../src/outputs'
-import type { ReviewForecastSource } from '../src/outputs'
+import { forecastsOverdue, killCriteriaOverdue, listAllCalls } from '../src/outputs'
+import type { ReviewForecastSource, ReviewKillCriteriaSource } from '../src/outputs'
 import type { PublishedTreeAuthority } from '../src/published-git'
 
 const DATE = '2020-01-01'
@@ -307,6 +307,65 @@ await check('full-stop fallback preserves latest-per-entry history and walked-ba
   assert.deepEqual(forecastsOverdue(ledger, '2020-06-01', [...reviews,
     filedReview([{ prediction: 'EPS up.', status: 'falsified' }], '2020-05-01'),
   ]), [], 'a later resolution clears the contradiction using the existing status policy')
+})
+
+await check('AW × filed reviews: kill_criteria_results settles a criterion end to end (listAllCalls)', async () => {
+  const root = mkCallDir('ZZATTK', {
+    ticker: 'ZZATTK', company_name: 'Attention Co K', decision_date: DATE, decision: 'Watchlist',
+    kill_criteria: [
+      { condition: 'Revenue misses', monitor: 'Q4 print 2020-02-10' },  // settled by index
+      { condition: 'Margin breaks', monitor: 'Q4 print 2020-02-10' },   // settled by unique text
+      { condition: 'Rolling pair', monitor: 'Q4 print 2020-02-10' },    // read but not settled
+      { condition: 'Never read', monitor: 'Q4 print 2020-02-10' },      // no review row at all
+    ],
+  })
+  files.set(`${root}/reviews/2020-03-01_30d_decision_review.json`, Buffer.from(JSON.stringify({
+    review_date: '2020-03-01', review_window: '30d', thesis_status: 'on-track',
+    kill_criteria_results: [
+      { criterion_index: 1, status: 'not triggered' },
+      { condition: '  margin   BREAKS ', status: 'Not Triggered' },
+      { criterion_index: 3, status: 'not assessable' },
+    ],
+  })))
+  const { calls } = await listAllCalls(authority())
+  const owed = calls.find((c: any) => c.ticker === 'ZZATTK').needs_attention.kill_criteria_overdue
+  assert.deepEqual(owed.map((o: any) => o.description.match(/kill_criteria\[(\d+)\]/)[1]), ['2', '3'])
+  assert.deepEqual(owed[0].last_review, { date: '2020-03-01', status: 'not assessable' })
+  assert.match(owed[1].description, /was never checked: Never read/)
+})
+
+// Same inputs and expected strings as scripts/eval.py's AW×reviews selftest (Python is the reference).
+const kcRow = [{ condition: 'c2', monitor: 'resolves 2026-07-22' }]
+const kcReview = (date: string, rows: unknown[], ts = 'on-track', basename?: string): ReviewKillCriteriaSource => ({
+  review_date: date, basename: basename ?? `${date}_90d_decision_review.json`, thesis_status: ts, kill_criteria_results: rows,
+})
+await check('AW × filed reviews: byte-identical to the Python reference on every settling rule', () => {
+  const run = (reviews: ReviewKillCriteriaSource[]) => killCriteriaOverdue(kcRow, '2026-08-01', reviews)
+  assert.deepEqual(run([kcReview('2026-07-25', [{ criterion_index: 1, status: 'not triggered' }])]), [])
+  assert.deepEqual(run([kcReview('2026-07-15', [{ criterion_index: 1, status: 'not triggered' }])]), [{
+    due_date: '2026-07-22',
+    description: 'kill_criteria[0] monitor event (2026-07-22) has passed and is not settled [last reviewed 2026-07-15 — before the monitor event: not triggered]: c2',
+    last_review: { date: '2026-07-15', status: 'not triggered' },
+  }])
+  assert.deepEqual(run([kcReview('2026-07-25', [{ criterion_index: 1, status: 'Not Assessable' }])]), [{
+    due_date: '2026-07-22',
+    description: 'kill_criteria[0] monitor event (2026-07-22) has passed and is not settled [last reviewed 2026-07-25: not assessable]: c2',
+    last_review: { date: '2026-07-25', status: 'not assessable' },
+  }])
+  assert.deepEqual(run([kcReview('2026-07-25', [{ criterion_index: 1, status: 'triggered' }], 'broken')]), [])
+  assert.deepEqual(run([kcReview('2026-07-25', [{ criterion_index: 1, status: 'triggered' }], 'on-track')]), [{
+    due_date: '2026-07-22',
+    description: "kill_criteria[0] was recorded TRIGGERED by the 2026-07-25 review, but that review's thesis_status is 'on-track' — a fired kill criterion under an intact thesis is a contradiction; adjudicate (§3/§8): c2",
+    last_review: { date: '2026-07-25', status: 'triggered' },
+  }])
+  assert.deepEqual(run([kcReview('2026-07-25', [{ condition: '  C2 ', status: 'not triggered' }])]), [])
+  assert.deepEqual(run([
+    kcReview('2026-07-25', [{ criterion_index: 1, status: 'not assessable' }]),
+    kcReview('2026-07-25', [{ criterion_index: 1, status: 'not triggered' }], 'on-track', '2026-07-25_90d_decision_review_v2.json'),
+  ]), [], 'a same-day _v2 correction is the standing review')
+  assert.equal(run([kcReview('2026-07-25', [{ criterion_index: 0, status: 'not triggered' }])]).length, 1, '0 is not a 1-based index')
+  assert.equal(killCriteriaOverdue([...kcRow, ...kcRow], '2026-08-01',
+    [kcReview('2026-07-25', [{ condition: 'c2', status: 'not triggered' }])]).length, 2, 'ambiguous text is never linked')
 })
 
 console.log(`\n${passed} checks passed${process.exitCode ? ' (with failures)' : ''}`)

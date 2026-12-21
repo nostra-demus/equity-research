@@ -398,15 +398,79 @@ def _kc_criterion_text(entry):
                 return v.strip()
     return ""
 
-def eval_aw_kill_criteria_overdue(kill_criteria, today):
+# ---- AW × filed reviews: a kill criterion is settled in reviews/*_decision_review*.json -------------
+# decision_record.json is immutable, so — exactly like a forecast — a kill criterion can only ever be
+# CHECKED in an outcome review. Until this linkage existed AW never read the reviews at all: a criterion a
+# review had explicitly tested still read "never checked" forever (NU_2026-09-01: the 2026-11-14 and
+# 2026-12-09 reviews both recorded kill_criteria[1] `not triggered` against the Q3 print, and AW kept
+# reporting it unchecked), while eval.py told the operator to "record it in risk_results" — a field AW
+# never looked at. Reviews carry `kill_criteria_results[]` (frameworks/DECISION_LEDGER.md §8): one row per
+# kill criterion, joined by its 1-based `criterion_index` or by condition text identical (whitespace-
+# collapsed, case-folded) to exactly ONE criterion — never by array position.
+#
+# Settling is deliberately narrow, so the learning loop cannot be quieted by a premature or vague read:
+#   * only `not triggered` or `triggered` settle — `not assessable`, `still open` or any other text keeps
+#     the criterion owed (annotated with the last read);
+#   * only a review dated ON/AFTER the criterion's monitor date settles it — a "not triggered" written
+#     before the event it waits on is not a check of that event;
+#   * a `triggered` read settles only when that same review calls the thesis `broken` or `at-risk`. A
+#     fired kill criterion under an `on-track`/`confirmed` thesis is a self-contradiction (§3/§8: the
+#     disconfirming test fired and the verdict ignored it), surfaced for a human to adjudicate.
+# The latest standing review wins (same date/_vN ordering as check AS).
+KC_SETTLED = ("not triggered", "triggered")
+KC_TRIGGERED_ACTED = ("broken", "at-risk")
+
+def review_kill_criteria_links(kill_criteria, reviews):
+    """{criterion index: {"status", "review_date", "thesis_status"}} — the LATEST review row that
+    deliberately refers to each kill criterion. Pure; malformed rows are simply unlinked."""
+    if not isinstance(kill_criteria, list) or not isinstance(reviews, list):
+        return {}
+    n = len(kill_criteria)
+    keys = [_review_norm(_kc_criterion_text(e)) for e in kill_criteria]
+    counts = {}
+    for k in keys:
+        if k:
+            counts[k] = counts.get(k, 0) + 1
+    by_text = {k: i for i, k in enumerate(keys) if k and counts[k] == 1}
+    revs = [r for r in reviews if isinstance(r, dict)]
+    revs.sort(key=lambda r: (str(r.get("review_date") or ""), _review_version(r.get("_basename")),
+                             str(r.get("_basename") or "")))
+    out = {}
+    for r in revs:
+        rows = r.get("kill_criteria_results")
+        if not isinstance(rows, list):
+            continue
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            idx = row.get("criterion_index")
+            # integral float accepted for parity with the TS port (JSON `2.0` is the number 2 in JS)
+            if isinstance(idx, float) and idx.is_integer():
+                idx = int(idx)
+            if isinstance(idx, int) and not isinstance(idx, bool) and 1 <= idx <= n:
+                i = idx - 1
+            else:
+                i = by_text.get(_review_norm(_kc_criterion_text(row)))
+            if i is None:
+                continue
+            out[i] = {"status": _review_norm(row.get("status")) or "unset",
+                      "review_date": str(r.get("review_date") or ""),
+                      "thesis_status": _review_norm(r.get("thesis_status"))}
+    return out
+
+def eval_aw_kill_criteria_overdue(kill_criteria, today, reviews=None):
     """Check AW. Reuses eval_as_forecast_overdue's date-extraction against each kill_criteria
     entry's free-text `monitor` field (kill_criteria carries no structured due-date field of its
-    own). Returns None (undateable / empty / malformed) or a list of overdue descriptions."""
+    own). Returns None (undateable / empty / malformed) or a list of overdue descriptions.
+    `reviews` (optional list of parsed review dicts) lets a filed outcome review's
+    `kill_criteria_results[]` settle a criterion — see the linkage block above. Omitted →
+    criteria-only behaviour, unchanged."""
     if kill_criteria is not None and not isinstance(kill_criteria, list):
         return None
     kc = kill_criteria or []
     if not kc or not isdate(today):
         return None
+    links = review_kill_criteria_links(kc, reviews) if reviews else {}
     out = []
     for i, e in enumerate(kc):
         mon = _kc_monitor_text(e)
@@ -416,6 +480,26 @@ def eval_aw_kill_criteria_overdue(kill_criteria, today):
         if not due or due >= today:
             continue
         crit = _kc_criterion_text(e)[:110] or "<empty criterion>"
-        out.append({"due_date": due,
-                    "description": f"kill_criteria[{i}] monitor event ({due}) has passed and was never checked: {crit}"})
+        link = links.get(i)
+        # strict zero-padded YYYY-MM-DD only (parity with the TS port): lexical >= is then a date compare
+        after = (bool(link) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", link["review_date"]) is not None
+                 and isdate(link["review_date"]) and link["review_date"] >= due)
+        if after and link["status"] == "not triggered":
+            continue  # checked against its event by a filed review
+        if after and link["status"] == "triggered" and link["thesis_status"] in KC_TRIGGERED_ACTED:
+            continue  # fired, and the review acted on it
+        if after and link["status"] == "triggered":
+            desc = (f"kill_criteria[{i}] was recorded TRIGGERED by the {link['review_date']} review, but that "
+                    f"review's thesis_status is '{link['thesis_status'] or 'unset'}' — a fired kill criterion "
+                    f"under an intact thesis is a contradiction; adjudicate (§3/§8): {crit}")
+        elif link:
+            when = "" if after else " — before the monitor event"
+            desc = (f"kill_criteria[{i}] monitor event ({due}) has passed and is not settled "
+                    f"[last reviewed {link['review_date'] or 'undated'}{when}: {link['status']}]: {crit}")
+        else:
+            desc = f"kill_criteria[{i}] monitor event ({due}) has passed and was never checked: {crit}"
+        item = {"due_date": due, "description": desc}
+        if link:
+            item["last_review"] = {"date": link["review_date"] or None, "status": link["status"]}
+        out.append(item)
     return out
