@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T23:43:23Z",
+  "generated_at": "2026-12-21T23:48:13Z",
   "inbox": [
     {
       "inbox_id": "INB-20261221-794",
@@ -310944,32 +310944,33 @@
     },
     {
       "idea_id": "IDEA-50f379c78b21",
-      "idea_version": "IDEAV-abecb82b2ac1b40a",
-      "idea_version_started_at": "2026-12-21T01:32:45Z",
+      "idea_version": "IDEAV-58a51edad51524e4",
+      "idea_version_started_at": "2026-12-21T23:44:21Z",
       "ticker": "NVDA",
-      "company": "NVIDIA Corporation",
+      "company": "Nvidia",
       "exchange": "NASDAQ",
       "direction": "short",
       "pair_with": null,
-      "reason": "Stricter US export controls on AI chips directly limit the company's ability to sell its high-end data center products to key international markets, impacting revenue growth.",
-      "why_now": "The US Senate passed the new export control legislation on 2026-12-21, creating immediate regulatory headwinds.",
-      "conviction": 75,
+      "reason": "Increased Congressional scrutiny and potential new export restrictions on high-end chips threaten a significant portion of the company's revenue derived from restricted regions.",
+      "why_now": "The news of the crackdown emerged on 2026-12-21, creating immediate regulatory overhang.",
+      "conviction": 65,
       "conviction_basis": "pre_edge_proxy",
-      "trade_score": 71,
+      "trade_score": 67,
       "trade_score_basis": "event_driven_v3",
       "trade_score_breakdown": {
         "evidence": 14,
-        "impact": 18,
+        "impact": 21,
         "specificity": 15,
         "timing": 10,
         "expression": 7,
-        "corroboration": 7,
+        "corroboration": 0,
         "learning_adjustment": 0
       },
       "trade_readiness": "needs_data",
       "missing_checks": [
         "live liquidity",
         "dated catalyst",
+        "independent confirmation",
         "live price, liquidity, and consensus"
       ],
       "learning": {
@@ -310986,19 +310987,17 @@
       "origin_type": "wire",
       "source_themes": [],
       "source_event_ids": [
-        "EVT-3c5cd5f9abbe",
-        "EVT-649a1ad16b46"
+        "EVT-9b9b4f4b0d6b"
       ],
-      "primary_source_event_id": "EVT-3c5cd5f9abbe",
+      "primary_source_event_id": "EVT-9b9b4f4b0d6b",
       "source_headlines": [
-        "New AI Chip Export Controls Pass US Senate",
-        "USA: US Senate approves stricter export rules for AI chips"
+        "Nvidia scandal propels Congress to crack down on chip exports"
       ],
-      "source_headline": "New AI Chip Export Controls Pass US Senate",
-      "source_url": "https://www.bloomberg.com/news/videos/2026-12-21/new-ai-chip-export-controls-pass-us-senate-video",
-      "source_name": "Bloomberg",
-      "materiality_max": 81,
-      "newest_source_at": "2026-12-21T01:14:25Z",
+      "source_headline": "Nvidia scandal propels Congress to crack down on chip exports",
+      "source_url": "https://www.theverge.com/policy/1060680/congress-chip-export-controls-nvidia",
+      "source_name": "The Verge",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-21T23:05:26Z",
       "prior_coverage": {
         "has_run": false,
         "latest_run": null,
@@ -311006,8 +311005,8 @@
         "data_pool_present": false
       },
       "surfaced_at": "2026-12-15T15:27:47Z",
-      "updated_at": "2026-12-21T01:32:45Z",
-      "decay_at": "2026-12-22T13:14:25Z",
+      "updated_at": "2026-12-21T23:44:21Z",
+      "decay_at": "2026-12-23T11:05:26Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -311084,6 +311083,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-534b7c85e9c6",
+      "idea_version": "IDEAV-4cd03778aa215046",
+      "idea_version_started_at": "2026-12-21T23:44:21Z",
+      "ticker": "CSBR",
+      "company": "Champions Oncology",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company secured a significant licensing deal worth up to $880 million with Ipsen, providing a major non-dilutive capital injection and validation of its AI platform.",
+      "why_now": "The deal was announced on 2026-12-21, providing an immediate catalyst for valuation re-rating.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 66,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-3b2a76271043"
+      ],
+      "primary_source_event_id": "EVT-3b2a76271043",
+      "source_headlines": [
+        "Champions Oncology Announces Corellia AI’s Exclusive Licensing Agreement with Ipsen in a Deal Worth up to $880 Million"
+      ],
+      "source_headline": "Champions Oncology Announces Corellia AI’s Exclusive Licensing Agreement with Ipsen in a Deal Worth up to $880 Million",
+      "source_url": "https://www.nasdaq.com/articles/champions-oncology-announces-corellia-ais-exclusive-licensing-agreement-ipsen-deal-worth",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-21T16:58:45Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-21T23:44:21Z",
+      "updated_at": "2026-12-21T23:44:21Z",
+      "decay_at": "2026-12-23T04:58:45Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-3d9be100b359",
       "idea_version": "IDEAV-7e867b55f929bd90",
       "idea_version_started_at": "2026-12-20T18:47:37Z",
@@ -311148,6 +311217,76 @@
       "surfaced_at": "2026-12-16T19:03:31Z",
       "updated_at": "2026-12-20T18:47:37Z",
       "decay_at": "2026-12-22T06:40:56Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-ca6a1d8c5669",
+      "idea_version": "IDEAV-2a31f63e68d15f3c",
+      "idea_version_started_at": "2026-12-21T23:44:21Z",
+      "ticker": "GLXY",
+      "company": "Galaxy Digital",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The $100 million penalty for a failed acquisition directly impacts the company's cash position and earnings, signaling potential operational or legal mismanagement.",
+      "why_now": "The court-ordered payment was reported on 2026-12-21, creating an immediate hit to the balance sheet.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-bfc299d3845b"
+      ],
+      "primary_source_event_id": "EVT-bfc299d3845b",
+      "source_headlines": [
+        "Novogratz’s Galaxy Must Pay $100 Million for Busted Crypto Deal"
+      ],
+      "source_headline": "Novogratz’s Galaxy Must Pay $100 Million for Busted Crypto Deal",
+      "source_url": "https://www.bloomberg.com/news/articles/2026-12-21/novogratz-s-galaxy-must-pay-100-million-for-busted-crypto-deal",
+      "source_name": "Bloomberg",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-21T22:57:19Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-21T23:44:21Z",
+      "updated_at": "2026-12-21T23:44:21Z",
+      "decay_at": "2026-12-23T10:57:19Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -311436,26 +311575,26 @@
     },
     {
       "idea_id": "IDEA-3f6ecc465b6a",
-      "idea_version": "IDEAV-c3c509a1943b6ffa",
-      "idea_version_started_at": "2026-12-21T17:12:16Z",
+      "idea_version": "IDEAV-281365ad60ffe65d",
+      "idea_version_started_at": "2026-12-21T23:44:21Z",
       "ticker": "CARS",
       "company": "Cars.com",
       "exchange": "NYSE",
       "direction": "long",
       "pair_with": null,
-      "reason": "Capital One is acquiring Cars.com for $993 million, providing a clear exit valuation for shareholders.",
-      "why_now": "The deal was announced on 2026-12-21; the stock should trade toward the acquisition price as the market prices in deal certainty.",
-      "conviction": 85,
+      "reason": "The acquisition by Capital One provides a clear exit premium for shareholders as the company integrates into a larger financial services ecosystem.",
+      "why_now": "The acquisition was announced on 2026-12-21, and the stock should trade toward the deal price.",
+      "conviction": 80,
       "conviction_basis": "pre_edge_proxy",
       "trade_score": 60,
       "trade_score_basis": "event_driven_v3",
       "trade_score_breakdown": {
         "evidence": 14,
-        "impact": 21,
+        "impact": 20,
         "specificity": 15,
         "timing": 10,
         "expression": 7,
-        "corroboration": 7,
+        "corroboration": 0,
         "learning_adjustment": 0
       },
       "trade_readiness": "needs_data",
@@ -311463,6 +311602,7 @@
         "live liquidity",
         "dated catalyst",
         "priced-in risk",
+        "independent confirmation",
         "live price, liquidity, and consensus"
       ],
       "learning": {
@@ -311479,19 +311619,17 @@
       "origin_type": "wire",
       "source_themes": [],
       "source_event_ids": [
-        "EVT-fea26e95f7f1",
-        "EVT-ff2259aef933"
+        "EVT-bf1b7e27e3b8"
       ],
-      "primary_source_event_id": "EVT-fea26e95f7f1",
+      "primary_source_event_id": "EVT-bf1b7e27e3b8",
       "source_headlines": [
-        "Capital One to buy Cars.com for about $993 million",
-        "Capital One to Acquire Cars.com in $993 Million All-Cash Deal"
+        "Capital One to acquire Cars.com as Americans borrow more and for longer to buy vehicles"
       ],
-      "source_headline": "Capital One to buy Cars.com for about $993 million",
-      "source_url": "https://www.cnbc.com/2026/12/21/capital-one-cars-dot-com-acquisition.html",
-      "source_name": "CNBC",
+      "source_headline": "Capital One to acquire Cars.com as Americans borrow more and for longer to buy vehicles",
+      "source_url": "https://www.livemint.com/companies/capital-one-to-acquire-cars-com-as-americans-borrow-more-and-for-longer-to-buy-vehicles-11797880548639.html",
+      "source_name": "Mint",
       "materiality_max": 100,
-      "newest_source_at": "2026-12-21T16:36:03Z",
+      "newest_source_at": "2026-12-21T19:15:48Z",
       "prior_coverage": {
         "has_run": false,
         "latest_run": null,
@@ -311499,8 +311637,8 @@
         "data_pool_present": false
       },
       "surfaced_at": "2026-12-21T17:12:16Z",
-      "updated_at": "2026-12-21T17:12:16Z",
-      "decay_at": "2026-12-23T04:36:03Z",
+      "updated_at": "2026-12-21T23:44:21Z",
+      "decay_at": "2026-12-23T07:15:48Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -314992,76 +315130,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-2fa1c211352e",
-      "idea_version": "IDEAV-b2f74985949a63af",
-      "idea_version_started_at": "2026-12-19T00:22:22Z",
-      "ticker": "TLRY",
-      "company": "Tilray Brands, Inc.",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The DEA judge's rejection of the Schedule 3 reclassification recommendation removes the primary near-term catalyst for federal legalization or tax relief, which is essential for the profitability of cannabis operators.",
-      "why_now": "The ruling was issued on December 18, 2026, directly invalidating the market's expectation of a near-term regulatory shift.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 62,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 16,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "policy_conditional",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-8caebeb465bd"
-      ],
-      "primary_source_event_id": "EVT-8caebeb465bd",
-      "source_headlines": [
-        "DEA judge rejects recommendation to reclassify marijuana to Schedule 3"
-      ],
-      "source_headline": "DEA judge rejects recommendation to reclassify marijuana to Schedule 3",
-      "source_url": "https://thehill.com/policy/healthcare/6292150-dea-judge-rejects-marijuana-rescheduling/",
-      "source_name": "The Hill — Homenews",
-      "materiality_max": 81,
-      "newest_source_at": "2026-12-18T23:42:51Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-19T00:22:22Z",
-      "updated_at": "2026-12-19T00:22:22Z",
-      "decay_at": "2026-12-20T11:42:51Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-143f98b0cc20",
       "idea_version": "IDEAV-d10a4c78b0927551",
       "idea_version_started_at": "2026-12-20T06:03:58Z",
@@ -317510,9 +317578,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 557,
+    "total_count": 556,
     "shown_count": 499,
-    "hidden_count": 58,
+    "hidden_count": 57,
     "side_counts": {
       "long": {
         "total_count": 290,
@@ -317520,23 +317588,23 @@
         "hidden_count": 40
       },
       "short": {
-        "total_count": 268,
+        "total_count": 267,
         "shown_count": 250,
-        "hidden_count": 18
+        "hidden_count": 17
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2925,
-      "oldest_retained_at": "2026-12-01T15:03:57Z",
+      "evicted_count": 2926,
+      "oldest_retained_at": "2026-12-01T15:15:00Z",
       "side_counts": {
         "long": {
           "evicted_count": 1834,
           "oldest_retained_at": "2026-12-10T09:43:41Z"
         },
         "short": {
-          "evicted_count": 1095,
-          "oldest_retained_at": "2026-12-01T15:03:57Z"
+          "evicted_count": 1096,
+          "oldest_retained_at": "2026-12-01T15:15:00Z"
         }
       }
     },
@@ -321832,8 +321900,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-20T11:42:51Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-21T23:45:00Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -354639,8 +354707,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3518,
-    "live_count": 35,
+    "surfaced_total": 3520,
+    "live_count": 37,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
