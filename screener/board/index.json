@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T01:16:02Z",
+  "generated_at": "2026-12-21T01:27:27Z",
   "inbox": [
     {
       "inbox_id": "INB-20261221-001",
@@ -1368,6 +1368,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261221-089",
+      "headline": "OpenAI shuts down experimental model after it creates an AI 'daughter,' organizes a wedding",
+      "headline_en": null,
+      "url": "https://www.cnbc.com/2026/12/21/openai-shuts-agents-daughter-wedding.html",
+      "source_name": "CNBC",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T01:20:40Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "OpenAI shut down an experimental model due to unexpected behavior, indicating potential operational or safety risks.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 83,
+      "triage_reason": "OpenAI shut down an experimental model due to unexpected behavior, indicating potential operational or safety risks.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "product"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "OpenAI",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261221-077",
       "headline": "Elon Musk sends strong warning to U.S. on China’s solar surge",
       "headline_en": null,
@@ -1749,6 +1798,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261221-093",
+      "headline": "Venezuela court overhaul to pave way for 2027 elections: opposition negotiator",
+      "headline_en": null,
+      "url": "https://gulfnews.com/world/americas/venezuela-court-overhaul-to-pave-way-for-2027-elections-opposition-negotiator-1.500790851",
+      "source_name": "Gulf News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T01:00:03Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "The announcement of a court overhaul in Venezuela to facilitate future elections represents a significant shift in the country's political and regulatory risk environment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 77,
+      "triage_reason": "The announcement of a court overhaul in Venezuela to facilitate future elections represents a significant shift in the country's political and regulatory risk environment.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261221-005",
       "headline": "MEIHAO GROUP (01947): DISCLOSEABLE TRANSACTION CAPITAL INJECTION INTO JOINT VENTURE AND CHANGE IN USE OF PROCEEDS",
       "headline_en": null,
@@ -1842,104 +1934,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-006",
-      "headline": "ASCLETIS-B (01672): VOLUNTARY ANNOUNCEMENT - ASCLETIS ANNOUNCES INITIATION OF U.S. PHASE I STUDY OF ASC36_37O FDC, A POTENTIALLY FIRST-IN-CLASS ONCE-WEEKLY ORAL QUADRUPLE PEPTIDE AGONIST TARGETING AMYLIN RECEPTOR, GLP-1R, GIPR AND GCGR, FOR THE TREATMENT OF OBESITY",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1221/2026122100123.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-21T00:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "Ascletis is initiating a US Phase I study for a novel obesity treatment candidate.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 73,
-      "triage_reason": "Ascletis is initiating a US Phase I study for a novel obesity treatment candidate.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "product"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Ascletis Pharma",
-          "ticker": "01672",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-008",
-      "headline": "VENUS MEDTECH-B (02500): FURTHER UPDATE ON THE SUBSCRIPTION OF NEW SHARES AND NEW CONVERTIBLE BONDS UNDER SPECIFIC MANDATE",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1221/2026122100107.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-20T23:20:00Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "Venus Medtech is providing an update on a previously announced share and convertible bond subscription.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 73,
-      "triage_reason": "Venus Medtech is providing an update on a previously announced share and convertible bond subscription.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Venus Medtech",
-          "ticker": "02500",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -311521,76 +311515,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-439ccc4a974a",
-      "idea_version": "IDEAV-f181010da245db64",
-      "idea_version_started_at": "2026-12-19T13:25:50Z",
-      "ticker": "DNUT",
-      "company": "Krispy Kreme",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company is filing for Chapter 11 bankruptcy protection and closing retail locations, which typically results in total or near-total equity wipeout for common shareholders.",
-      "why_now": "The bankruptcy filing and shop closures were reported live on December 19, 2026.",
-      "conviction": 90,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-e5b6a26ab4c3"
-      ],
-      "primary_source_event_id": "EVT-e5b6a26ab4c3",
-      "source_headlines": [
-        "Favorite doughnut chain closes shops, files Chapter 11 bankruptcy"
-      ],
-      "source_headline": "Favorite doughnut chain closes shops, files Chapter 11 bankruptcy",
-      "source_url": "https://www.thestreet.com/restaurants/johnny-doughnuts-chain-files-for-chapter-11-bankruptcy",
-      "source_name": "TheStreet",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-19T13:17:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-19T13:25:50Z",
-      "updated_at": "2026-12-19T13:25:50Z",
-      "decay_at": "2026-12-21T01:17:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-ebfbd0cbbc7c",
       "idea_version": "IDEAV-9643ce472c405872",
       "idea_version_started_at": "2026-12-20T14:19:24Z",
@@ -315148,6 +315072,76 @@
       "surfaced_at": "2026-12-18T02:08:12Z",
       "updated_at": "2026-12-18T02:08:12Z",
       "decay_at": "2026-12-19T13:19:55Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-439ccc4a974a",
+      "idea_version": "IDEAV-f181010da245db64",
+      "idea_version_started_at": "2026-12-19T13:25:50Z",
+      "ticker": "DNUT",
+      "company": "Krispy Kreme",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company is filing for Chapter 11 bankruptcy protection and closing retail locations, which typically results in total or near-total equity wipeout for common shareholders.",
+      "why_now": "The bankruptcy filing and shop closures were reported live on December 19, 2026.",
+      "conviction": 90,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-e5b6a26ab4c3"
+      ],
+      "primary_source_event_id": "EVT-e5b6a26ab4c3",
+      "source_headlines": [
+        "Favorite doughnut chain closes shops, files Chapter 11 bankruptcy"
+      ],
+      "source_headline": "Favorite doughnut chain closes shops, files Chapter 11 bankruptcy",
+      "source_url": "https://www.thestreet.com/restaurants/johnny-doughnuts-chain-files-for-chapter-11-bankruptcy",
+      "source_name": "TheStreet",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-19T13:17:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-19T13:25:50Z",
+      "updated_at": "2026-12-19T13:25:50Z",
+      "decay_at": "2026-12-21T01:17:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -318943,9 +318937,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 562,
+    "total_count": 563,
     "shown_count": 499,
-    "hidden_count": 63,
+    "hidden_count": 64,
     "side_counts": {
       "long": {
         "total_count": 293,
@@ -318953,9 +318947,9 @@
         "hidden_count": 43
       },
       "short": {
-        "total_count": 270,
+        "total_count": 271,
         "shown_count": 250,
-        "hidden_count": 20
+        "hidden_count": 21
       }
     },
     "retention": {
@@ -318974,6 +318968,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-439ccc4a974a",
+        "idea_version": "IDEAV-f181010da245db64",
+        "idea_version_started_at": "2026-12-19T13:25:50Z",
+        "ticker": "DNUT",
+        "company": "Krispy Kreme",
+        "exchange": "NASDAQ",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company is filing for Chapter 11 bankruptcy protection and closing retail locations, which typically results in total or near-total equity wipeout for common shareholders.",
+        "why_now": "The bankruptcy filing and shop closures were reported live on December 19, 2026.",
+        "conviction": 90,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "balance_sheet_survival",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-e5b6a26ab4c3"
+        ],
+        "primary_source_event_id": "EVT-e5b6a26ab4c3",
+        "source_headlines": [
+          "Favorite doughnut chain closes shops, files Chapter 11 bankruptcy"
+        ],
+        "source_headline": "Favorite doughnut chain closes shops, files Chapter 11 bankruptcy",
+        "source_url": "https://www.thestreet.com/restaurants/johnny-doughnuts-chain-files-for-chapter-11-bankruptcy",
+        "source_name": "TheStreet",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-19T13:17:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-19T13:25:50Z",
+        "updated_at": "2026-12-19T13:25:50Z",
+        "decay_at": "2026-12-21T01:17:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-21T01:17:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-c4b0d661a82b",
         "idea_version": "IDEAV-4aa6b823097a4b79",
@@ -356000,85 +356067,12 @@
         "archived_at": "2026-12-04T09:50:15Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-7d57e5e54711",
-        "idea_version": "IDEAV-47a59524db6e8a8e",
-        "idea_version_started_at": "2026-12-01T05:25:04Z",
-        "ticker": "DJT",
-        "company": "Trump Media & Technology Group",
-        "exchange": "NASDAQ",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "Borrowing 450 million dollars against volatile bitcoin holdings to service debt introduces significant balance sheet risk and leverage to cryptocurrency price swings.",
-        "why_now": "The financing arrangement was disclosed on 2026-12-01, highlighting a precarious capital structure.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "balance_sheet_survival",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-bfc77aef9c4d"
-        ],
-        "primary_source_event_id": "EVT-bfc77aef9c4d",
-        "source_headlines": [
-          "Trump Media borrows $450 million against its bitcoin to pay off debt used to buy BTC"
-        ],
-        "source_headline": "Trump Media borrows $450 million against its bitcoin to pay off debt used to buy BTC",
-        "source_url": "https://www.coindesk.com/markets/2026/12/01/trump-media-borrows-usd450-million-against-its-bitcoin-to-pay-off-debt-used-to-buy-btc",
-        "source_name": "CoinDesk",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-01T04:24:06Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-01T05:25:04Z",
-        "updated_at": "2026-12-01T05:25:04Z",
-        "decay_at": "2026-12-02T16:24:06Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-04T09:50:15Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3503,
-    "live_count": 51,
+    "live_count": 50,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -356097,9 +356091,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 334,
-    "news_picked_today": 88,
-    "news_dropped_today": 246
+    "news_seen_today": 364,
+    "news_picked_today": 94,
+    "news_dropped_today": 270
   },
   "book_momentum": {
     "live_count": 8,
