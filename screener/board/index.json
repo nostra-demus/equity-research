@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T09:31:21Z",
+  "generated_at": "2026-12-21T09:39:54Z",
   "inbox": [
     {
       "inbox_id": "INB-20261221-353",
@@ -394,31 +394,31 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261221-407",
-      "headline": "Exclusive | IIFL Finance faces potential tax penalty of ₹9,292 crore; shares decline over 10%",
+      "inbox_id": "INB-20261221-412",
+      "headline": "Exclusive | IIFL Finance faces potential tax penalty of ₹9,292 crore; shares decline 12%",
       "headline_en": null,
       "url": "https://www.cnbctv18.com/market/exclusive-iifl-finance-faces-potential-tax-penalty-rs-9292-crore-shares-decline-10-pc-20058146.htm",
       "source_name": "CNBC-TV18",
       "input_nature": "news_headline",
-      "found_at": "2026-12-21T08:52:53Z",
+      "found_at": "2026-12-21T09:16:58Z",
       "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "IIFL Finance faces a potential tax penalty of ₹9,292 crore, which is a significant financial risk.",
+      "prelim_note": "IIFL Finance faces a potential tax penalty of ₹9,292 crore, representing a significant financial risk.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 100,
-      "triage_reason": "IIFL Finance faces a potential tax penalty of ₹9,292 crore, which is a significant financial risk.",
+      "triage_reason": "IIFL Finance faces a potential tax penalty of ₹9,292 crore, representing a significant financial risk.",
       "region": "IN",
       "relevance": "material",
-      "materiality_pre_score": 80,
+      "materiality_pre_score": 85,
       "rank_factors": {
-        "materiality": 80,
+        "materiality": 85,
         "source_tier": 0,
         "scope": 6,
         "event": 6,
         "size": 1,
         "recency": 5,
-        "materiality_label_floor": 5,
+        "materiality_label_floor": 0,
         "quantified": 6,
         "boost_weight": 1,
         "scope_id": "single_name",
@@ -427,7 +427,8 @@
         "size_bucket": "mid"
       },
       "event_types": [
-        "litigation_enforcement"
+        "litigation_enforcement",
+        "regulatory"
       ],
       "issuer_linkage": "primary",
       "companies": [
@@ -438,6 +439,60 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261221-413",
+      "headline": "Rizla maker Imperial Brands receives fourth takeover bid from Marlboro maker",
+      "headline_en": null,
+      "url": "https://www.thisismoney.co.uk/money/markets/article-16385033/Rizla-maker-Imperial-Brands-receives-fourth-takeover-bid-Marlboro-maker.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+      "source_name": "This is Money (Daily Mail) — Markets",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T09:16:54Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "Imperial Brands has received a fourth takeover bid from Philip Morris International, indicating potential M&A activity.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Imperial Brands has received a fourth takeover bid from Philip Morris International, indicating potential M&A activity.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Imperial Brands",
+          "ticker": null,
+          "listing_country": "GB"
+        },
+        {
+          "name": "Philip Morris International",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1926,55 +1981,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-377",
-      "headline": "TOPSPORTS (06110): LATEST OPERATIONAL UPDATE FOR THE THIRD QUARTER OF FY2026/27",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1221/2026122100429.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-21T08:36:00Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "Topsports released its Q3 FY2026/27 operational update, providing key performance metrics for the period.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Topsports released its Q3 FY2026/27 operational update, providing key performance metrics for the period.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "TOPSPORTS",
-          "ticker": "06110",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -355058,9 +355064,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 34790,
-    "news_picked_today": 582,
-    "news_dropped_today": 6186
+    "news_seen_today": 36388,
+    "news_picked_today": 584,
+    "news_dropped_today": 6232
   },
   "book_momentum": {
     "live_count": 8,
