@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T05:59:55Z",
+  "generated_at": "2026-12-21T06:09:24Z",
   "inbox": [
     {
       "inbox_id": "INB-20261221-188",
@@ -190,6 +190,56 @@
           "name": "Innovent Biologics",
           "ticker": "01801",
           "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261221-248",
+      "headline": "Bank Of Maharashtra Shares Sink Over 6%, ₹92.54 Crore Cyber Fraud Rattles Investors",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/bank-of-maharashtra-shares-sink-over-6-9254-crore-cyber-fraud-rattles-investors",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T05:34:11Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "A cyber fraud of ₹92.54 Crore is a significant financial event for the bank.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "A cyber fraud of ₹92.54 Crore is a significant financial event for the bank.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "cybersecurity",
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Bank Of Maharashtra",
+          "ticker": null,
+          "listing_country": "IN"
         }
       ],
       "size_bucket": "large",
@@ -1885,55 +1935,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-181",
-      "headline": "Lupin shares in focus as pharma major to exit Brazilian subsidiary for $40 million",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/markets/stocks/news/lupin-shares-in-focus-as-pharma-major-to-exit-brazilian-subsidiary-for-40-million/articleshow/136909833.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T03:57:33Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "Lupin to exit its Brazilian subsidiary for $40 million.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "Lupin to exit its Brazilian subsidiary for $40 million.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Lupin",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -355019,9 +355020,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 7667,
-    "news_picked_today": 357,
-    "news_dropped_today": 3156
+    "news_seen_today": 11267,
+    "news_picked_today": 368,
+    "news_dropped_today": 3385
   },
   "book_momentum": {
     "live_count": 8,
