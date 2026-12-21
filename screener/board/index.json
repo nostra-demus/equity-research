@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T10:31:11Z",
+  "generated_at": "2026-12-21T10:35:14Z",
   "inbox": [
     {
       "inbox_id": "INB-20261221-419",
@@ -443,20 +443,20 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261221-412",
-      "headline": "Exclusive | IIFL Finance faces potential tax penalty of ₹9,292 crore; shares decline 12%",
+      "inbox_id": "INB-20261221-471",
+      "headline": "IIFL Finance share price crashes 13% to 6-month low on ₹9,292 crore tax penalty threat; key levels to watch",
       "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/exclusive-iifl-finance-faces-potential-tax-penalty-rs-9292-crore-shares-decline-10-pc-20058146.htm",
-      "source_name": "CNBC-TV18",
+      "url": "https://www.livemint.com/market/stock-market-news/iifl-finance-share-price-crashes-13-to-6-month-low-on-rs-9292-crore-tax-penalty-threat-key-levels-to-watch-11797844701053.html",
+      "source_name": "Mint",
       "input_nature": "news_headline",
-      "found_at": "2026-12-21T09:16:58Z",
+      "found_at": "2026-12-21T10:05:01Z",
       "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "IIFL Finance faces a potential tax penalty of ₹9,292 crore, representing a significant financial risk.",
+      "prelim_note": "IIFL Finance faces a potential tax penalty of ₹9,292 crore, causing a 13% share price decline.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 100,
-      "triage_reason": "IIFL Finance faces a potential tax penalty of ₹9,292 crore, representing a significant financial risk.",
+      "triage_reason": "IIFL Finance faces a potential tax penalty of ₹9,292 crore, causing a 13% share price decline.",
       "region": "IN",
       "relevance": "material",
       "materiality_pre_score": 85,
@@ -476,8 +476,56 @@
         "size_bucket": "mid"
       },
       "event_types": [
-        "litigation_enforcement",
-        "regulatory"
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "IIFL Finance",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261221-472",
+      "headline": "IIFL Finance shares plunge 13% on reports of potential Rs 9,292 crore tax penalty",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/iifl-finance-shares-plunge-13-on-reports-of-potential-rs-9292-crore-tax-penalty/articleshow/136917172.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T09:37:28Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "IIFL Finance shares dropped 13% on reports of a potential ₹9,292 crore tax penalty.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "IIFL Finance shares dropped 13% on reports of a potential ₹9,292 crore tax penalty.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "litigation_enforcement"
       ],
       "issuer_linkage": "primary",
       "companies": [
@@ -1948,55 +1996,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-414",
-      "headline": "ADWAY (06189): INSIDE INFORMATION (1) QUARTERLY UPDATE ON PROGRESS OF RESUMPTION; AND (2) CONTINUED SUSPENSION OF TRADING",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1221/2026122100530.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-21T08:57:00Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "Trading suspension persists with an update on resumption progress, a material survival event restricting investor liquidity.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "Trading suspension persists with an update on resumption progress, a material survival event restricting investor liquidity.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 68,
-      "rank_factors": {
-        "materiality": 68,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 2,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "default_distress",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "ADWAY",
-          "ticker": "06189",
-          "listing_country": "HK"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -355080,9 +355079,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 42375,
-    "news_picked_today": 720,
-    "news_dropped_today": 6859
+    "news_seen_today": 44153,
+    "news_picked_today": 734,
+    "news_dropped_today": 6893
   },
   "book_momentum": {
     "live_count": 8,
