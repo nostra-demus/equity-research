@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T21:04:57Z",
+  "generated_at": "2026-12-21T21:08:56Z",
   "inbox": [
     {
       "inbox_id": "INB-20261221-619",
@@ -933,6 +933,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261221-792",
+      "headline": "Sundar Pichai's Alphabet Just Got Hit With a $1 Billion FTC Penalty. Should Shareholders Be Worried?",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/sundar-pichais-alphabet-just-got-hit-1-billion-ftc-penalty-should-shareholders-be-worried",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T20:35:02Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "Alphabet faces a $1 billion FTC penalty, representing a significant regulatory enforcement action.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Alphabet faces a $1 billion FTC penalty, representing a significant regulatory enforcement action.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "litigation_enforcement",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Alphabet",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261221-790",
       "headline": "Apple CEO John Ternus Just Made an $8.5 Billion Deal With Micron. Is Apple Stock a Buy in December?",
       "headline_en": null,
@@ -977,55 +1027,6 @@
         },
         {
           "name": "Micron",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-791",
-      "headline": "Sundar Pichai's Alphabet Just Got Hit With a $1 Billion FTC Penalty. Should Shareholders Be Worried?",
-      "headline_en": null,
-      "url": "https://www.fool.com/investing/2026/12/21/sundar-pichai-alphabet-hit-with-usd1-billion-ftc-penalty-shareholders-worried/?source=iedfolrf0000001",
-      "source_name": "The Motley Fool",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T20:15:02Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "Alphabet faces a $1 billion penalty from the FTC, representing a material regulatory enforcement action.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Alphabet faces a $1 billion penalty from the FTC, representing a material regulatory enforcement action.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Alphabet",
           "ticker": null,
           "listing_country": "US"
         }
@@ -354738,9 +354739,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 250960,
-    "news_picked_today": 1709,
-    "news_dropped_today": 15110
+    "news_seen_today": 251444,
+    "news_picked_today": 1710,
+    "news_dropped_today": 15133
   },
   "book_momentum": {
     "live_count": 8,
