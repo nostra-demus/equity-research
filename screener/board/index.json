@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T11:42:51Z",
+  "generated_at": "2026-12-21T11:46:57Z",
   "inbox": [
     {
       "inbox_id": "INB-20261221-486",
@@ -1960,50 +1960,50 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261221-493",
-      "headline": "DuPont to Acquire Nelipak® Healthcare Packaging",
+      "inbox_id": "INB-20261221-499",
+      "headline": "Narayana Hrudayalaya share price tanks 13% top-level exit; time to buy the dip or stay away? Check key levels",
       "headline_en": null,
-      "url": "https://www.prnewswire.com/news-releases/dupont-to-acquire-nelipak-healthcare-packaging-302972350.html",
-      "source_name": "PR Newswire — All News Releases",
-      "input_nature": "company_press_release",
-      "found_at": "2026-12-21T11:00:00Z",
+      "url": "https://www.livemint.com/market/stock-market-news/narayana-hrudayalaya-share-price-tanks-13-top-level-exit-time-to-buy-the-dip-or-stay-away-check-key-levels-11797848306386.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T10:51:58Z",
       "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "DuPont announced an agreement to acquire Nelipak Healthcare Packaging.",
+      "prelim_note": "Narayana Hrudayalaya shares fell 13% following the resignation of a top-level executive.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
-      "triage_score": 70,
-      "triage_reason": "DuPont announced an agreement to acquire Nelipak Healthcare Packaging.",
-      "region": "US",
+      "triage_score": 98,
+      "triage_reason": "Narayana Hrudayalaya shares fell 13% following the resignation of a top-level executive.",
+      "region": "IN",
       "relevance": "material",
       "materiality_pre_score": 75,
       "rank_factors": {
         "materiality": 75,
-        "source_tier": -36,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 1,
         "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
+        "materiality_label_floor": 0,
+        "quantified": 6,
         "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "company",
-        "event_id": "mna",
-        "size_bucket": "large"
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "executive_exit",
+        "size_bucket": "mid"
       },
       "event_types": [
-        "mna"
+        "executive_exit"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "DuPont",
-          "ticker": "DD",
-          "listing_country": "US"
+          "name": "Narayana Hrudayalaya",
+          "ticker": null,
+          "listing_country": "IN"
         }
       ],
-      "size_bucket": "large",
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -355375,9 +355375,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 51900,
-    "news_picked_today": 828,
-    "news_dropped_today": 8647
+    "news_seen_today": 53001,
+    "news_picked_today": 836,
+    "news_dropped_today": 8663
   },
   "book_momentum": {
     "live_count": 8,
