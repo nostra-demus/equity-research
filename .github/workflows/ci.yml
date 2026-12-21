@@ -66,6 +66,20 @@ jobs:
           # exports until requested; checkout still fetches every blob in the tested revision.
           filter: blob:limit=9m
 
+      # screener/ledger/ideas.ndjson grew past the 9 MB filter, so blame below would lazily fetch
+      # each deferred historical version in its own round trip. Fetch them in one batch instead.
+      - name: Prefetch deferred append-only ledger history
+        run: |
+          git log --format= --raw --no-abbrev -- screener/ledger \
+            | awk '$4 !~ /^0+$/ {print $4}' | sort -u >"$RUNNER_TEMP/ledger-blobs"
+          git rev-list --objects --missing=print HEAD | sed -n 's/^?//p' | sort \
+            | comm -12 - "$RUNNER_TEMP/ledger-blobs" >"$RUNNER_TEMP/ledger-missing"
+          echo "deferred ledger blobs: $(wc -l <"$RUNNER_TEMP/ledger-missing")"
+          if [ -s "$RUNNER_TEMP/ledger-missing" ]; then
+            git -c fetch.negotiationAlgorithm=noop fetch --no-tags --no-write-fetch-head \
+              --recurse-submodules=no --filter=blob:none --stdin origin <"$RUNNER_TEMP/ledger-missing"
+          fi
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:

@@ -56,6 +56,12 @@ POLICY = {
     "retain_until": None,
 }
 GIT_ARGUMENT_BATCH_SIZE = 100
+# ``git blame`` of an append-only ledger costs one diff of the whole file per commit that
+# touched it, so a fixed deadline expires as the ledger grows (screener/ledger/ideas.ndjson
+# passed 2,000 commits and ~28s warm in Dec 2026). The deadline scales with that history
+# instead; it still exists so a hung Git fails loudly as missing receipts, never silently.
+GIT_BLAME_MIN_TIMEOUT_SECONDS = 30.0
+GIT_BLAME_SECONDS_PER_COMMIT = 0.1
 
 _DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
@@ -580,6 +586,24 @@ def _git_commit_time(repo_root_text: str, commit: str) -> str | None:
         return None
 
 
+def _git_blame_timeout(repo_root_text: str, relative_path: str) -> float:
+    """Return a blame deadline proportional to the path's commit history."""
+
+    try:
+        result = subprocess.run(
+            ["git", "rev-list", "--count", "HEAD", "--", relative_path],
+            cwd=repo_root_text,
+            check=False,
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        commits = int(result.stdout.strip()) if result.returncode == 0 else 0
+    except (OSError, subprocess.SubprocessError, ValueError):
+        commits = 0
+    return max(GIT_BLAME_MIN_TIMEOUT_SECONDS, commits * GIT_BLAME_SECONDS_PER_COMMIT)
+
+
 @lru_cache(maxsize=256)
 def _git_line_commits(repo_root_text: str, relative_path: str) -> dict[int, str]:
     """Map current NDJSON line numbers to the commits that introduced those bytes."""
@@ -590,7 +614,7 @@ def _git_line_commits(repo_root_text: str, relative_path: str) -> dict[int, str]
             check=False,
             capture_output=True,
             text=True,
-            timeout=30,
+            timeout=_git_blame_timeout(repo_root_text, relative_path),
         )
     except (OSError, subprocess.SubprocessError):
         return {}

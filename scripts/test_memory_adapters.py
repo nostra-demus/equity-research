@@ -384,6 +384,51 @@ class MemoryAdapterTests(unittest.TestCase):
             self.assertEqual(dirty_events, [])
             self.assertEqual(dirty_diagnostics[0]["code"], "uncommitted_source_time")
 
+    def test_ndjson_blame_deadline_scales_with_path_history(self) -> None:
+        # A fixed 30s blame deadline expired once screener/ledger/ideas.ndjson passed ~2,000
+        # commits, dropping every line's receipt. The deadline must grow with the history.
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+            subprocess.run(["git", "config", "user.name", "Memory Test"], cwd=root, check=True)
+            subprocess.run(
+                ["git", "config", "user.email", "memory@example.test"], cwd=root, check=True,
+            )
+            relative = "screener/ledger/events.ndjson"
+            rows: list[dict] = []
+            for index in range(3):
+                rows.append({
+                    "event_id": f"EVT-{index:012d}", "signal_id": "SIG-20260103-aaaaaaaa",
+                    "ts": f"2026-01-03T1{index}:00:00Z", "status": "LOG",
+                })
+                _write_ndjson(root, relative, rows)
+                subprocess.run(["git", "add", "."], cwd=root, check=True)
+                subprocess.run(
+                    ["git", "commit", "-q", "--no-gpg-sign", "-m", f"append {index}"],
+                    cwd=root, check=True,
+                )
+            root_text = str(root.resolve())
+            real_run = subprocess.run
+            blame_timeouts: list[float] = []
+
+            def recording_run(args, *positional, **keywords):
+                if list(args[:2]) == ["git", "blame"]:
+                    blame_timeouts.append(keywords.get("timeout"))
+                return real_run(args, *positional, **keywords)
+
+            memory_adapters._git_line_commits.cache_clear()
+            with mock.patch.object(memory_adapters, "GIT_BLAME_SECONDS_PER_COMMIT", 25.0), \
+                    mock.patch.object(memory_adapters.subprocess, "run", side_effect=recording_run):
+                mapping = memory_adapters._git_line_commits(root_text, relative)
+            memory_adapters._git_line_commits.cache_clear()
+            self.assertEqual(blame_timeouts, [75.0])
+            self.assertEqual(sorted(mapping), [1, 2, 3])
+            self.assertEqual(len(set(mapping.values())), 3)
+            self.assertEqual(
+                memory_adapters._git_blame_timeout(root_text, "missing.ndjson"),
+                memory_adapters.GIT_BLAME_MIN_TIMEOUT_SECONDS,
+            )
+
     def test_repository_git_snapshot_batches_metadata_without_changing_events(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
