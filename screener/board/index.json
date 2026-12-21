@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-21T12:54:43Z",
+  "generated_at": "2026-12-21T12:59:39Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261221-518",
+      "headline": "HAITONG UT (01905): JOINT ANNOUNCEMENT - UPDATE ON THE STATUS OF SATISFACTION OF PRE-CONDITIONS IN RELATION TO (1) PRE-CONDITIONAL VOLUNTARY CASH PARTIAL OFFER BY THE DOMESTIC SHARE OFFEROR TO ACQUIRE 1,244,831,880 DOMESTIC SHARES IN THE ISSUED SHARE CAPITAL OF THE COMPANY; AND (2) PRE CONDITIONAL VOLUNTARY CASH PARTIAL OFFER BY THE JOINT FINANCIAL ADVISER ON BEHALF OF THE H SHARE OFFEROR TO ACQUIRE 2,955,171,120 H SHARES IN THE ISSUED SHARE CAPITAL OF THE COMPANY",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1221/2026122101144.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-21T12:03:00Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "Haitong UT provided an update on the status of pre-conditions for a large-scale voluntary cash partial offer to acquire over 4 billion shares.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Haitong UT provided an update on the status of pre-conditions for a large-scale voluntary cash partial offer to acquire over 4 billion shares.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Haitong UT",
+          "ticker": "01905",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261221-486",
       "headline": "IIFL Finance Limited: The Exchange has sought clarification from IIFL Finance Limited with respect to recent news item captioned I-T department questions IIFL Finance over Rs 9,292-crore cash splitting, initiates penalty proceedings. The response from the Company is awaited.",
@@ -1944,56 +1993,6 @@
         },
         {
           "name": "Samvardhana Motherson International",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-153",
-      "headline": "Belrise Industries shares in focus on aerospace, defence foray after ₹895 crore Spanish acquisition",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/belrise-industries-share-price-aerospace-defence-foray-spanish-acquisition-audeline-investments-margin-eps-impact-20057823.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T03:17:06Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "Belrise Industries is expanding into aerospace and defense through a ₹895 crore acquisition.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Belrise Industries is expanding into aerospace and defense through a ₹895 crore acquisition.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna",
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Belrise Industries",
           "ticker": null,
           "listing_country": "IN"
         }
@@ -355295,9 +355294,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 80396,
-    "news_picked_today": 862,
-    "news_dropped_today": 9525
+    "news_seen_today": 82434,
+    "news_picked_today": 864,
+    "news_dropped_today": 9595
   },
   "book_momentum": {
     "live_count": 8,
