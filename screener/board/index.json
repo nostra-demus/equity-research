@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T03:17:00Z",
+  "generated_at": "2026-12-21T03:20:16Z",
   "inbox": [
     {
       "inbox_id": "INB-20261221-100",
@@ -140,6 +140,60 @@
         {
           "name": "Innovent Biologics",
           "ticker": "01801",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261221-152",
+      "headline": "Innovent, a China biotech heavyweight, to buy startup Puhe Biopharma for $224M",
+      "headline_en": null,
+      "url": "https://endpoints.news/innovent-a-china-biotech-heavyweight-to-buy-startup-puhe-biopharma-for-224m/",
+      "source_name": "Endpoints News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T03:12:44Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "Innovent Biologics is acquiring Puhe Biopharma for $224M.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Innovent Biologics is acquiring Puhe Biopharma for $224M.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Innovent Biologics",
+          "ticker": null,
+          "listing_country": "CN"
+        },
+        {
+          "name": "Puhe Biopharma",
+          "ticker": null,
           "listing_country": "CN"
         }
       ],
@@ -1909,55 +1963,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-051",
-      "headline": "Prime Focus eyes ₹2,000 crore equity raise as forex swings swell debt",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/prime-focus-eyes-2-000-crore-equity-raise-as-forex-swings-swell-debt-11797746437953.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T00:30:36Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "Prime Focus is planning a significant equity raise of ₹2,000 crore to address debt pressures.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Prime Focus is planning a significant equity raise of ₹2,000 crore to address debt pressures.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Prime Focus",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -311050,76 +311055,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-0ac5d784c64f",
-      "idea_version": "IDEAV-dae70e9315e1c029",
-      "idea_version_started_at": "2026-12-19T15:41:46Z",
-      "ticker": "TSLA",
-      "company": "Tesla",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The 167% cost overrun to $8 billion for the Terafab chip facility significantly pressures free cash flow and raises concerns regarding capital allocation efficiency.",
-      "why_now": "The cost escalation was reported on 2026-12-19, indicating immediate negative impact on capital expenditure projections.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 66,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-739e5b4ac061"
-      ],
-      "primary_source_event_id": "EVT-739e5b4ac061",
-      "source_headlines": [
-        "Tesla’s R&D Terafab chip fab cost jumps 167% to $8 billion in under eight months"
-      ],
-      "source_headline": "Tesla’s R&D Terafab chip fab cost jumps 167% to $8 billion in under eight months",
-      "source_url": "https://www.tomshardware.com/tech-industry/semiconductors/teslas-r-and-d-terafab-chip-fab-cost-jumps-167-percent-to-usd8-billion-in-under-eight-months-massive-2-million-square-foot-fab-is-larger-than-americas-largest-chip-research-complex",
-      "source_name": "Tom's Hardware",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-19T15:20:00Z",
-      "prior_coverage": {
-        "has_run": true,
-        "latest_run": "analyses/TSLA_2026-07-25",
-        "latest_decision": "Short Candidate",
-        "data_pool_present": true
-      },
-      "surfaced_at": "2026-12-19T15:41:46Z",
-      "updated_at": "2026-12-19T15:41:46Z",
-      "decay_at": "2026-12-21T03:20:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-3d9be100b359",
       "idea_version": "IDEAV-7e867b55f929bd90",
       "idea_version_started_at": "2026-12-20T18:47:37Z",
@@ -314890,6 +314825,76 @@
       "surfaced_at": "2026-12-19T13:49:33Z",
       "updated_at": "2026-12-19T13:49:33Z",
       "decay_at": "2026-12-21T01:12:03Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-0ac5d784c64f",
+      "idea_version": "IDEAV-dae70e9315e1c029",
+      "idea_version_started_at": "2026-12-19T15:41:46Z",
+      "ticker": "TSLA",
+      "company": "Tesla",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The 167% cost overrun to $8 billion for the Terafab chip facility significantly pressures free cash flow and raises concerns regarding capital allocation efficiency.",
+      "why_now": "The cost escalation was reported on 2026-12-19, indicating immediate negative impact on capital expenditure projections.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 66,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-739e5b4ac061"
+      ],
+      "primary_source_event_id": "EVT-739e5b4ac061",
+      "source_headlines": [
+        "Tesla’s R&D Terafab chip fab cost jumps 167% to $8 billion in under eight months"
+      ],
+      "source_headline": "Tesla’s R&D Terafab chip fab cost jumps 167% to $8 billion in under eight months",
+      "source_url": "https://www.tomshardware.com/tech-industry/semiconductors/teslas-r-and-d-terafab-chip-fab-cost-jumps-167-percent-to-usd8-billion-in-under-eight-months-massive-2-million-square-foot-fab-is-larger-than-americas-largest-chip-research-complex",
+      "source_name": "Tom's Hardware",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-19T15:20:00Z",
+      "prior_coverage": {
+        "has_run": true,
+        "latest_run": "analyses/TSLA_2026-07-25",
+        "latest_decision": "Short Candidate",
+        "data_pool_present": true
+      },
+      "surfaced_at": "2026-12-19T15:41:46Z",
+      "updated_at": "2026-12-19T15:41:46Z",
+      "decay_at": "2026-12-21T03:20:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -318676,9 +318681,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 558,
+    "total_count": 559,
     "shown_count": 499,
-    "hidden_count": 59,
+    "hidden_count": 60,
     "side_counts": {
       "long": {
         "total_count": 288,
@@ -318686,9 +318691,9 @@
         "hidden_count": 38
       },
       "short": {
-        "total_count": 271,
+        "total_count": 272,
         "shown_count": 250,
-        "hidden_count": 21
+        "hidden_count": 22
       }
     },
     "retention": {
@@ -318707,6 +318712,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-0ac5d784c64f",
+        "idea_version": "IDEAV-dae70e9315e1c029",
+        "idea_version_started_at": "2026-12-19T15:41:46Z",
+        "ticker": "TSLA",
+        "company": "Tesla",
+        "exchange": "NASDAQ",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The 167% cost overrun to $8 billion for the Terafab chip facility significantly pressures free cash flow and raises concerns regarding capital allocation efficiency.",
+        "why_now": "The cost escalation was reported on 2026-12-19, indicating immediate negative impact on capital expenditure projections.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 66,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-739e5b4ac061"
+        ],
+        "primary_source_event_id": "EVT-739e5b4ac061",
+        "source_headlines": [
+          "Tesla’s R&D Terafab chip fab cost jumps 167% to $8 billion in under eight months"
+        ],
+        "source_headline": "Tesla’s R&D Terafab chip fab cost jumps 167% to $8 billion in under eight months",
+        "source_url": "https://www.tomshardware.com/tech-industry/semiconductors/teslas-r-and-d-terafab-chip-fab-cost-jumps-167-percent-to-usd8-billion-in-under-eight-months-massive-2-million-square-foot-fab-is-larger-than-americas-largest-chip-research-complex",
+        "source_name": "Tom's Hardware",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-19T15:20:00Z",
+        "prior_coverage": {
+          "has_run": true,
+          "latest_run": "analyses/TSLA_2026-07-25",
+          "latest_decision": "Short Candidate",
+          "data_pool_present": true
+        },
+        "surfaced_at": "2026-12-19T15:41:46Z",
+        "updated_at": "2026-12-19T15:41:46Z",
+        "decay_at": "2026-12-21T03:20:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-21T03:20:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-e8c55fdf66d6",
         "idea_version": "IDEAV-18620a04b8bca032",
@@ -355733,85 +355811,12 @@
         "archived_at": "2026-12-04T09:50:15Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-36876b9a411b",
-        "idea_version": "IDEAV-b6624767d519047a",
-        "idea_version_started_at": "2026-12-01T07:48:33Z",
-        "ticker": "ADBE",
-        "company": "Adobe",
-        "exchange": "NASDAQ",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The departure of a long-tenured CEO after 18 years introduces significant execution risk and uncertainty regarding the company's long-term strategic direction during a critical transition period.",
-        "why_now": "The CEO transition was announced on December 1, 2026, creating immediate uncertainty for investors.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-362574c7188b"
-        ],
-        "primary_source_event_id": "EVT-362574c7188b",
-        "source_headlines": [
-          "Adobe Ushers In A New Era With Anil Chakravarthy As CEO, Shantanu Narayen Passes The Baton After 18 Years"
-        ],
-        "source_headline": "Adobe Ushers In A New Era With Anil Chakravarthy As CEO, Shantanu Narayen Passes The Baton After 18 Years",
-        "source_url": "https://www.freepressjournal.in/business/adobe-ushers-in-a-new-era-with-anil-chakravarthy-as-ceo-shantanu-narayen-passes-the-baton-after-18-years",
-        "source_name": "Free Press Journal",
-        "materiality_max": 92,
-        "newest_source_at": "2026-12-01T06:03:22Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-01T07:48:33Z",
-        "updated_at": "2026-12-01T07:48:33Z",
-        "decay_at": "2026-12-02T18:03:22Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-04T09:50:15Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3504,
-    "live_count": 51,
+    "live_count": 50,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -355830,9 +355835,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 746,
-    "news_picked_today": 187,
-    "news_dropped_today": 559
+    "news_seen_today": 772,
+    "news_picked_today": 192,
+    "news_dropped_today": 580
   },
   "book_momentum": {
     "live_count": 8,
