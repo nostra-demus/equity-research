@@ -1,6 +1,104 @@
 {
-  "generated_at": "2026-12-21T14:27:59Z",
+  "generated_at": "2026-12-21T14:37:39Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261221-568",
+      "headline": "CSSC SHIPPING (03877): MAJOR AND CONNECTED TRANSACTIONS IN RELATION TO THE ACQUISITION OF VESSELS",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1221/2026122101403.htm",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-21T14:11:00Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "CSSC Shipping is acquiring vessels, representing a major capital expenditure and growth transaction.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "CSSC Shipping is acquiring vessels, representing a major capital expenditure and growth transaction.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "CSSC Shipping",
+          "ticker": "03877",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261221-573",
+      "headline": "CANOPY SKYFIRE (08245): (1) MAJOR TRANSACTION - ACQUISITION OF THE SALE SHARES IN THE TARGET COMPANIES AND (2) NOTICE OF EGM",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/gem/2026/1221/2026122101320.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-21T13:56:00Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "Major acquisition transaction requiring shareholder approval.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Major acquisition transaction requiring shareholder approval.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Canopy Skyfire",
+          "ticker": "08245",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261221-565",
       "headline": "425 - Corebridge Financial, Inc. (0001889539) (Subject)",
@@ -1903,110 +2001,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-249",
-      "headline": "StarHub Proposes To Buy Singapore Telecom Firm M1 In All-share Deal",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/starhub-proposes-buy-singapore-telecom-firm-m1-all-share-deal",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T05:49:08Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "StarHub announced an all-share acquisition of M1 to consolidate its position in the Singapore telecom market.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "StarHub announced an all-share acquisition of M1 to consolidate its position in the Singapore telecom market.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "StarHub",
-          "ticker": null,
-          "listing_country": "SG"
-        },
-        {
-          "name": "M1",
-          "ticker": null,
-          "listing_country": "SG"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-248",
-      "headline": "Bank Of Maharashtra Shares Sink Over 6%, ₹92.54 Crore Cyber Fraud Rattles Investors",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/bank-of-maharashtra-shares-sink-over-6-9254-crore-cyber-fraud-rattles-investors",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T05:34:11Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "A cyber fraud of ₹92.54 Crore is a significant financial event for the bank.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "A cyber fraud of ₹92.54 Crore is a significant financial event for the bank.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "cybersecurity",
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Bank Of Maharashtra",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -314678,78 +314672,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-488ad3e42649",
-      "idea_version": "IDEAV-50fa5dee09ba834f",
-      "idea_version_started_at": "2026-12-20T03:10:23Z",
-      "ticker": "PVRINOX",
-      "company": "PVR INOX",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company is expanding its footprint by adding 11 new screens in high-traffic commercial hubs, which will directly increase its total box office capacity and revenue potential.",
-      "why_now": "The partnership and specific locations were announced on 2026-12-20, signaling immediate expansion plans.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 42,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 11,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-eca29486886b"
-      ],
-      "primary_source_event_id": "EVT-eca29486886b",
-      "source_headlines": [
-        "PVR INOX partners with M3M India to open 11 screens in Noida’s The Cullinan, Gurugram’s 65th Avenue | What we know"
-      ],
-      "source_headline": "PVR INOX partners with M3M India to open 11 screens in Noida’s The Cullinan, Gurugram’s 65th Avenue | What we know",
-      "source_url": "https://www.livemint.com/companies/news/pvr-inox-partners-with-m3m-india-to-open-11-screens-in-noida-s-the-cullinan-gurugram-s-65th-avenue-what-we-know-11797733064352.html",
-      "source_name": "Mint",
-      "materiality_max": 57,
-      "newest_source_at": "2026-12-20T02:29:18Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-20T03:10:23Z",
-      "updated_at": "2026-12-20T03:10:23Z",
-      "decay_at": "2026-12-21T14:29:18Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-41f871048ef0",
       "idea_version": "IDEAV-4f44c91d4ca12b0f",
       "idea_version_started_at": "2026-12-18T16:47:40Z",
@@ -317933,6 +317855,78 @@
       "promoted_signal_id": null,
       "feedback": null,
       "stale": true
+    },
+    {
+      "idea_id": "IDEA-488ad3e42649",
+      "idea_version": "IDEAV-50fa5dee09ba834f",
+      "idea_version_started_at": "2026-12-20T03:10:23Z",
+      "ticker": "PVRINOX",
+      "company": "PVR INOX",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company is expanding its footprint by adding 11 new screens in high-traffic commercial hubs, which will directly increase its total box office capacity and revenue potential.",
+      "why_now": "The partnership and specific locations were announced on 2026-12-20, signaling immediate expansion plans.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 42,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 11,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-eca29486886b"
+      ],
+      "primary_source_event_id": "EVT-eca29486886b",
+      "source_headlines": [
+        "PVR INOX partners with M3M India to open 11 screens in Noida’s The Cullinan, Gurugram’s 65th Avenue | What we know"
+      ],
+      "source_headline": "PVR INOX partners with M3M India to open 11 screens in Noida’s The Cullinan, Gurugram’s 65th Avenue | What we know",
+      "source_url": "https://www.livemint.com/companies/news/pvr-inox-partners-with-m3m-india-to-open-11-screens-in-noida-s-the-cullinan-gurugram-s-65th-avenue-what-we-know-11797733064352.html",
+      "source_name": "Mint",
+      "materiality_max": 57,
+      "newest_source_at": "2026-12-20T02:29:18Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-20T03:10:23Z",
+      "updated_at": "2026-12-20T03:10:23Z",
+      "decay_at": "2026-12-21T14:29:18Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
     }
   ],
   "ideas_archive": {
@@ -317945,14 +317939,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 544,
+    "total_count": 545,
     "shown_count": 499,
-    "hidden_count": 45,
+    "hidden_count": 46,
     "side_counts": {
       "long": {
-        "total_count": 278,
+        "total_count": 279,
         "shown_count": 250,
-        "hidden_count": 28
+        "hidden_count": 29
       },
       "short": {
         "total_count": 267,
@@ -317976,6 +317970,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-488ad3e42649",
+        "idea_version": "IDEAV-50fa5dee09ba834f",
+        "idea_version_started_at": "2026-12-20T03:10:23Z",
+        "ticker": "PVRINOX",
+        "company": "PVR INOX",
+        "exchange": "NSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company is expanding its footprint by adding 11 new screens in high-traffic commercial hubs, which will directly increase its total box office capacity and revenue potential.",
+        "why_now": "The partnership and specific locations were announced on 2026-12-20, signaling immediate expansion plans.",
+        "conviction": 55,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 42,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 11,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-eca29486886b"
+        ],
+        "primary_source_event_id": "EVT-eca29486886b",
+        "source_headlines": [
+          "PVR INOX partners with M3M India to open 11 screens in Noida’s The Cullinan, Gurugram’s 65th Avenue | What we know"
+        ],
+        "source_headline": "PVR INOX partners with M3M India to open 11 screens in Noida’s The Cullinan, Gurugram’s 65th Avenue | What we know",
+        "source_url": "https://www.livemint.com/companies/news/pvr-inox-partners-with-m3m-india-to-open-11-screens-in-noida-s-the-cullinan-gurugram-s-65th-avenue-what-we-know-11797733064352.html",
+        "source_name": "Mint",
+        "materiality_max": 57,
+        "newest_source_at": "2026-12-20T02:29:18Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-20T03:10:23Z",
+        "updated_at": "2026-12-20T03:10:23Z",
+        "decay_at": "2026-12-21T14:29:18Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-21T14:29:18Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-37b234184503",
         "idea_version": "IDEAV-27844362006c465f",
@@ -347080,80 +347149,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-6f996b827aff",
-        "idea_version": "IDEAV-54768716a0daf000",
-        "idea_version_started_at": "2026-12-10T00:54:38Z",
-        "ticker": "06938",
-        "company": "Ribo Life Science",
-        "exchange": "SEHK",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Out-licensing agreement with Swedish Orphan Biovitrum for six siRNA assets provides upfront capital validation and milestone payment potential.",
-        "why_now": "HKEX inside information disclosure published on December 9, 2026.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 16,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-8ceaca811da3"
-        ],
-        "primary_source_event_id": "EVT-8ceaca811da3",
-        "source_headlines": [
-          "RIBOLIFE-B (06938): INSIDE INFORMATION - EXCLUSIVE OPTION AND LICENSE AGREEMENT WITH SWEDISH ORPHAN BIOVITRUM AB (PUBL) FOR SIX SIRNA ASSETS"
-        ],
-        "source_headline": "RIBOLIFE-B (06938): INSIDE INFORMATION - EXCLUSIVE OPTION AND LICENSE AGREEMENT WITH SWEDISH ORPHAN BIOVITRUM AB (PUBL) FOR SIX SIRNA ASSETS",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1210/2026121000019.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 87,
-        "newest_source_at": "2026-12-09T22:10:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-10T00:54:38Z",
-        "updated_at": "2026-12-10T00:54:38Z",
-        "decay_at": "2026-12-11T10:10:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-12T22:35:34Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-dbcd29e8ecf7",
         "idea_version": "IDEAV-c09eab9bcc974d02",
         "idea_version_started_at": "2026-12-09T20:46:20Z",
@@ -355079,7 +355074,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3515,
-    "live_count": 54,
+    "live_count": 53,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -355098,9 +355093,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 124623,
-    "news_picked_today": 965,
-    "news_dropped_today": 10598
+    "news_seen_today": 131238,
+    "news_picked_today": 982,
+    "news_dropped_today": 10605
   },
   "book_momentum": {
     "live_count": 8,
