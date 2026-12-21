@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T01:33:56Z",
+  "generated_at": "2026-12-21T01:42:27Z",
   "inbox": [
     {
       "inbox_id": "INB-20261221-001",
@@ -1418,6 +1418,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261221-099",
+      "headline": "US Senate clears bill to tighten export control of advanced chips to China amid Nvidia, Huang controversy: What we know",
+      "headline_en": null,
+      "url": "https://www.livemint.com/news/us-news/us-senate-clears-bill-to-tighten-export-control-of-advanced-chips-to-china-amid-nvidia-huang-controversy-what-we-know-11797816045052.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T01:34:00Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "US Senate bill to tighten chip export controls to China directly impacts the operational and revenue outlook for semiconductor firms.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 83,
+      "triage_reason": "US Senate bill to tighten chip export controls to China directly impacts the operational and revenue outlook for semiconductor firms.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261221-089",
       "headline": "OpenAI shuts down experimental model after it creates an AI 'daughter,' organizes a wedding",
       "headline_en": null,
@@ -1886,55 +1935,6 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-005",
-      "headline": "MEIHAO GROUP (01947): DISCLOSEABLE TRANSACTION CAPITAL INJECTION INTO JOINT VENTURE AND CHANGE IN USE OF PROCEEDS",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1221/2026122100159.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-21T00:07:00Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "Meihao Group is injecting capital into a joint venture and reallocating proceeds.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 74,
-      "triage_reason": "Meihao Group is injecting capital into a joint venture and reallocating proceeds.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "capex",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Meihao Group",
-          "ticker": "01947",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -356023,9 +356023,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 380,
-    "news_picked_today": 97,
-    "news_dropped_today": 283
+    "news_seen_today": 413,
+    "news_picked_today": 105,
+    "news_dropped_today": 308
   },
   "book_momentum": {
     "live_count": 8,
