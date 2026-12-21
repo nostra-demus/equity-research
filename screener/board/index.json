@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T22:37:46Z",
+  "generated_at": "2026-12-21T22:46:05Z",
   "inbox": [
     {
       "inbox_id": "INB-20261221-794",
@@ -982,6 +982,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261221-803",
+      "headline": "Trane Technologies plc Amends Form 8-K to File $6,750,000,000 Equity Purchase Agreement for Baltimore Aircoil Company, Inc.",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/trane-technologies-plc-amends-form-8-k-file-6750000000-equity-purchase-agreement-baltimore",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T21:38:46Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "Trane Technologies filed an agreement for a $6.75 billion acquisition.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Trane Technologies filed an agreement for a $6.75 billion acquisition.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Trane Technologies plc",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Baltimore Aircoil Company, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261221-792",
       "headline": "Sundar Pichai's Alphabet Just Got Hit With a $1 Billion FTC Penalty. Should Shareholders Be Worried?",
       "headline_en": null,
@@ -1951,56 +2005,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-574",
-      "headline": "Trane Tech's $6.75 Billion Acquisition Deal Targets Data Center Cooling Demand",
-      "headline_en": null,
-      "url": "https://www.benzinga.com/markets/large-cap/26/12/64334919/trane-techs-6-75-billion-acquisition-deal-targets-data-center-cooling-demand",
-      "source_name": "Benzinga",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T13:55:05Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "$6.75 billion acquisition by Trane Technologies expands its data-center cooling capacity in a high-growth infrastructure segment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "$6.75 billion acquisition by Trane Technologies expands its data-center cooling capacity in a high-growth infrastructure segment.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 78,
-      "rank_factors": {
-        "materiality": 78,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna",
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Trane Technologies",
-          "ticker": "TT",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -354668,9 +354672,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 257194,
-    "news_picked_today": 1964,
-    "news_dropped_today": 16575
+    "news_seen_today": 257684,
+    "news_picked_today": 1989,
+    "news_dropped_today": 16670
   },
   "book_momentum": {
     "live_count": 8,
