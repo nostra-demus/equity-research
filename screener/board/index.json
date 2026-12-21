@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T19:00:13Z",
+  "generated_at": "2026-12-21T19:09:23Z",
   "inbox": [
     {
       "inbox_id": "INB-20261221-619",
@@ -1134,6 +1134,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261221-631",
+      "headline": "Champions Oncology Announces Corellia AI’s Exclusive Licensing Agreement with Ipsen in a Deal Worth up to $880 Million",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/champions-oncology-announces-corellia-ais-exclusive-licensing-agreement-ipsen-deal-worth",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T16:58:45Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "Champions Oncology announced an exclusive licensing deal with Ipsen worth up to $880 million.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Champions Oncology announced an exclusive licensing deal with Ipsen worth up to $880 million.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Champions Oncology",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Ipsen",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261221-609",
       "headline": "Curis, Inc. Receives Nasdaq Delisting Notice and Announces Review of Strategic Alternatives",
       "headline_en": null,
@@ -1949,56 +2003,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-408",
-      "headline": "Pallas founders call in BDO and gate funds for PAG-backed restructure",
-      "headline_en": null,
-      "url": "https://www.afr.com/property/residential/pallas-founders-call-in-bdo-and-gate-funds-for-pag-backed-restructure-20261221-p61nyq?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T08:50:06Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "Pallas founders have initiated a restructuring process involving BDO and PAG, indicating significant financial distress.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Pallas founders have initiated a restructuring process involving BDO and PAG, indicating significant financial distress.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "default_distress",
-        "restructuring_layoffs"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Pallas",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -354741,9 +354745,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 222471,
-    "news_picked_today": 1282,
-    "news_dropped_today": 13113
+    "news_seen_today": 226467,
+    "news_picked_today": 1306,
+    "news_dropped_today": 13161
   },
   "book_momentum": {
     "live_count": 8,
