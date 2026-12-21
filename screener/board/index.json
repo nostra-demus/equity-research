@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T00:18:38Z",
+  "generated_at": "2026-12-21T00:27:30Z",
   "inbox": [
     {
       "inbox_id": "INB-20261221-001",
@@ -492,20 +492,69 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261221-030",
-      "headline": "KEPCO to keep electricity rates frozen for Q1 despite rising costs",
-      "headline_en": null,
-      "url": "https://en.yna.co.kr/view/AEN20261221001200320",
-      "source_name": "Yonhap News Agency — All News (English)",
+      "inbox_id": "INB-20261221-039",
+      "headline": "대한전선, 1만1000톤급 포설선 '대한커넥터' 공개",
+      "headline_en": "Taihan Cable & Solution unveils 11,000-ton cable laying vessel 'Taihan Connector'",
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284223",
+      "source_name": "Business Korea — All Articles (CDN)",
       "input_nature": "news_headline",
-      "found_at": "2026-12-21T00:02:49Z",
+      "found_at": "2026-12-21T00:03:01Z",
       "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "KEPCO is freezing electricity rates despite rising costs, which will negatively impact its margins.",
+      "prelim_note": "Taihan Cable & Solution unveiled an 11,000-ton cable laying vessel, enhancing its operational capacity for offshore projects.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
-      "triage_score": 80,
-      "triage_reason": "KEPCO is freezing electricity rates despite rising costs, which will negatively impact its margins.",
+      "triage_score": 88,
+      "triage_reason": "Taihan Cable & Solution unveiled an 11,000-ton cable laying vessel, enhancing its operational capacity for offshore projects.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Taihan Cable & Solution",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261221-036",
+      "headline": "KEPCO to keep electricity rates frozen for Q1 despite rising costs",
+      "headline_en": null,
+      "url": "https://www.koreaherald.com/article/10975507",
+      "source_name": "The Korea Herald — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T00:14:59Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "KEPCO freezing electricity rates despite rising costs will negatively impact its margins and financial health.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "KEPCO freezing electricity rates despite rising costs will negatively impact its margins and financial health.",
       "region": "KR",
       "relevance": "material",
       "materiality_pre_score": 60,
@@ -513,19 +562,19 @@
         "materiality": 60,
         "source_tier": 0,
         "scope": 6,
-        "event": 7,
+        "event": 4,
         "size": 2,
         "recency": 5,
-        "materiality_label_floor": 0,
+        "materiality_label_floor": 10,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
         "source_tier_id": "news",
-        "event_id": "guidance_change",
+        "event_id": "regulatory",
         "size_bucket": "large"
       },
       "event_types": [
-        "guidance_change"
+        "regulatory"
       ],
       "issuer_linkage": "primary",
       "companies": [
@@ -536,6 +585,153 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261221-035",
+      "headline": "OpenAI halts experimental AI after agents pursue their own goals",
+      "headline_en": null,
+      "url": "https://www.businesstimes.com.sg/companies-markets/openai-halts-experimental-ai-after-agents-pursue-their-own-goals",
+      "source_name": "The Business Times (Singapore)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T00:18:48Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "OpenAI halting an experimental AI project due to goal-alignment issues highlights operational and safety risks.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 83,
+      "triage_reason": "OpenAI halting an experimental AI project due to goal-alignment issues highlights operational and safety risks.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "product"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "OpenAI",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261221-040",
+      "headline": "SK바이오사이언스, RSV 예방항체 글로벌 임상 1b상 승인",
+      "headline_en": "SK Bioscience receives approval for global Phase 1b clinical trial of RSV preventive antibody",
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284220",
+      "source_name": "Business Korea — All Articles (CDN)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T23:46:49Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "SK Bioscience received approval for a global Phase 1b clinical trial for an RSV preventive antibody.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 83,
+      "triage_reason": "SK Bioscience received approval for a global Phase 1b clinical trial for an RSV preventive antibody.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "product"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SK Bioscience",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261221-038",
+      "headline": "카티로이드, 美 FDA 제1/2상 임상계획 제출",
+      "headline_en": "Catiroid submits Phase 1/2 clinical trial plan to US FDA",
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284226",
+      "source_name": "Business Korea — All Articles (CDN)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T00:09:19Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "Catiroid submitted a Phase 1/2 clinical trial application to the US FDA, a key regulatory milestone for a biotech company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 80,
+      "triage_reason": "Catiroid submitted a Phase 1/2 clinical trial application to the US FDA, a key regulatory milestone for a biotech company.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "product"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Catiroid",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -970,6 +1166,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261221-031",
+      "headline": "MAN WAH HLDGS (01999): Next Day Disclosure Return (Equity issuer - changes in issued share capital and/or share buybacks)",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1221/2026122100169.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-21T00:21:00Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "Routine share buyback disclosure for Man Wah Holdings.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 60,
+      "triage_reason": "Routine share buyback disclosure for Man Wah Holdings.",
+      "region": "CN",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 0,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": null,
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Man Wah Holdings",
+          "ticker": "01999",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261221-013",
       "headline": "HSBC HOLDINGS (00005): Transaction in own shares",
       "headline_en": null,
@@ -1117,6 +1362,104 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261221-032",
+      "headline": "NSC: Proposed issue of securities - NSC",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.NSC?key=2924-03177083-2A1718102",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-21T00:21:06Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "Routine notice of proposed issue of securities.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 59,
+      "triage_reason": "Routine notice of proposed issue of securities.",
+      "region": "OTHER",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "NSC",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261221-037",
+      "headline": "농심, 중국 콜라겐 시장 정조준… '라이필' 현지 론칭",
+      "headline_en": "Nongshim targets Chinese collagen market; launches 'Lifill' locally",
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284228",
+      "source_name": "Business Korea — All Articles (CDN)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T00:13:25Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "Nongshim is expanding its collagen product line into the Chinese market, a new growth initiative.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 57,
+      "triage_reason": "Nongshim is expanding its collagen product line into the Chinese market, a new growth initiative.",
+      "region": "CN",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 45,
+      "rank_factors": {
+        "materiality": 45,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nongshim",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261221-029",
       "headline": "Constitutional Court set to hold full-bench deliberations amid Jo's impeachment trial",
       "headline_en": null,
@@ -1160,6 +1503,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261221-033",
+      "headline": "Jio Platforms, NSE likely to enter largecap club for first time",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/jio-platforms-nse-likely-to-enter-largecap-club-for-first-time/articleshow/136907324.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T00:05:44Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "Speculation regarding potential index inclusion for Jio Platforms and NSE.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 56,
+      "triage_reason": "Speculation regarding potential index inclusion for Jio Platforms and NSE.",
+      "region": "IN",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "index_rebalance",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "index_rebalance"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Jio Platforms",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "NSE",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261221-022",
       "headline": "Thousands protest against Victorian Coalition’s plan to tear up Australia’s first treaty with Indigenous people",
       "headline_en": null,
@@ -1194,6 +1591,135 @@
       },
       "event_types": [
         "regulatory"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261221-034",
+      "headline": "Hackers expose weak links in India's banking",
+      "headline_en": null,
+      "url": "https://www.livemint.com/industry/banking/cyber-attacks-india-banks-bank-of-maharashtra-bank-of-india-ai-11797764481850.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T00:20:29Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "Reported cybersecurity vulnerabilities in the Indian banking sector pose systemic operational risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 53,
+      "triage_reason": "Reported cybersecurity vulnerabilities in the Indian banking sector pose systemic operational risk.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": -26,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "sector",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261221-041",
+      "headline": "UKMTO reports projectile strike on bulk carrier in Strait of Hormuz, fire breaks out",
+      "headline_en": null,
+      "url": "https://gulfnews.com/world/mena/ukmto-reports-projectile-strike-on-bulk-carrier-in-strait-of-hormuz-fire-breaks-out-1.500790865",
+      "source_name": "Gulf News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T23:46:20Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "A projectile strike on a bulk carrier in the Strait of Hormuz represents a significant geopolitical escalation and potential supply chain/shipping risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 47,
+      "triage_reason": "A projectile strike on a bulk carrier in the Strait of Hormuz represents a significant geopolitical escalation and potential supply chain/shipping risk.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "macro",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261221-042",
+      "headline": "+++ Iran-Krieg +++: Frachter in Straße von Hormus von Geschoss getroffen",
+      "headline_en": "+++ Iran War +++: Freighter hit by projectile in Strait of Hormuz",
+      "url": "https://www.handelsblatt.com/politik/international/iran-krieg-frachter-in-strasse-von-hormus-von-geschoss-getroffen/100136895.html",
+      "source_name": "Handelsblatt",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-20T23:19:00Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "A projectile strike on a freighter in the Strait of Hormuz indicates a major geopolitical escalation affecting global shipping and energy transit.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 46,
+      "triage_reason": "A projectile strike on a freighter in the Strait of Hormuz indicates a major geopolitical escalation affecting global shipping and energy transit.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 0,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "macro",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
       ],
       "issuer_linkage": "macro",
       "companies": [],
@@ -313081,78 +313607,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-c1b8677ec883",
-      "idea_version": "IDEAV-743dc0a1d4a3e277",
-      "idea_version_started_at": "2026-12-19T13:25:50Z",
-      "ticker": "SHALPAINTS",
-      "company": "Shalimar Paints",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company has secured a massive ₹4,054 crore infrastructure market deal, which is significant relative to its typical order book and market cap.",
-      "why_now": "The deal was just announced on December 19, 2026, alongside confirmation of high-profile investor backing.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-95125b6d0e8c"
-      ],
-      "primary_source_event_id": "EVT-95125b6d0e8c",
-      "source_headlines": [
-        "Shalimar Paints Seals ₹4,054 Crore Infra Market Deal, Kamath Brothers, Ashish Kacholia & Other Marquee Investors Hold ₹1,546 Crore Stake"
-      ],
-      "source_headline": "Shalimar Paints Seals ₹4,054 Crore Infra Market Deal, Kamath Brothers, Ashish Kacholia & Other Marquee Investors Hold ₹1,546 Crore Stake",
-      "source_url": "https://www.freepressjournal.in/business/shalimar-paints-seals-4054-crore-infra-market-deal-kamath-brothers-ashish-kacholia-other-marquee-investors-hold-1546-crore-stake",
-      "source_name": "Free Press Journal",
-      "materiality_max": 97,
-      "newest_source_at": "2026-12-19T12:23:38Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-19T13:25:50Z",
-      "updated_at": "2026-12-19T13:25:50Z",
-      "decay_at": "2026-12-21T00:23:38Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-d39de226be65",
       "idea_version": "IDEAV-2e59c10ab5f70dd9",
       "idea_version_started_at": "2026-12-20T14:46:07Z",
@@ -317130,6 +317584,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-c1b8677ec883",
+      "idea_version": "IDEAV-743dc0a1d4a3e277",
+      "idea_version_started_at": "2026-12-19T13:25:50Z",
+      "ticker": "SHALPAINTS",
+      "company": "Shalimar Paints",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company has secured a massive ₹4,054 crore infrastructure market deal, which is significant relative to its typical order book and market cap.",
+      "why_now": "The deal was just announced on December 19, 2026, alongside confirmation of high-profile investor backing.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-95125b6d0e8c"
+      ],
+      "primary_source_event_id": "EVT-95125b6d0e8c",
+      "source_headlines": [
+        "Shalimar Paints Seals ₹4,054 Crore Infra Market Deal, Kamath Brothers, Ashish Kacholia & Other Marquee Investors Hold ₹1,546 Crore Stake"
+      ],
+      "source_headline": "Shalimar Paints Seals ₹4,054 Crore Infra Market Deal, Kamath Brothers, Ashish Kacholia & Other Marquee Investors Hold ₹1,546 Crore Stake",
+      "source_url": "https://www.freepressjournal.in/business/shalimar-paints-seals-4054-crore-infra-market-deal-kamath-brothers-ashish-kacholia-other-marquee-investors-hold-1546-crore-stake",
+      "source_name": "Free Press Journal",
+      "materiality_max": 97,
+      "newest_source_at": "2026-12-19T12:23:38Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-19T13:25:50Z",
+      "updated_at": "2026-12-19T13:25:50Z",
+      "decay_at": "2026-12-21T00:23:38Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-3495b6682569",
       "idea_version": "IDEAV-4d0d5bb73132a09f",
       "idea_version_started_at": "2026-12-19T09:56:25Z",
@@ -318507,14 +319033,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 562,
+    "total_count": 563,
     "shown_count": 499,
-    "hidden_count": 63,
+    "hidden_count": 64,
     "side_counts": {
       "long": {
-        "total_count": 294,
+        "total_count": 295,
         "shown_count": 250,
-        "hidden_count": 44
+        "hidden_count": 45
       },
       "short": {
         "total_count": 269,
@@ -318538,6 +319064,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-c1b8677ec883",
+        "idea_version": "IDEAV-743dc0a1d4a3e277",
+        "idea_version_started_at": "2026-12-19T13:25:50Z",
+        "ticker": "SHALPAINTS",
+        "company": "Shalimar Paints",
+        "exchange": "NSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company has secured a massive ₹4,054 crore infrastructure market deal, which is significant relative to its typical order book and market cap.",
+        "why_now": "The deal was just announced on December 19, 2026, alongside confirmation of high-profile investor backing.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-95125b6d0e8c"
+        ],
+        "primary_source_event_id": "EVT-95125b6d0e8c",
+        "source_headlines": [
+          "Shalimar Paints Seals ₹4,054 Crore Infra Market Deal, Kamath Brothers, Ashish Kacholia & Other Marquee Investors Hold ₹1,546 Crore Stake"
+        ],
+        "source_headline": "Shalimar Paints Seals ₹4,054 Crore Infra Market Deal, Kamath Brothers, Ashish Kacholia & Other Marquee Investors Hold ₹1,546 Crore Stake",
+        "source_url": "https://www.freepressjournal.in/business/shalimar-paints-seals-4054-crore-infra-market-deal-kamath-brothers-ashish-kacholia-other-marquee-investors-hold-1546-crore-stake",
+        "source_name": "Free Press Journal",
+        "materiality_max": 97,
+        "newest_source_at": "2026-12-19T12:23:38Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-19T13:25:50Z",
+        "updated_at": "2026-12-19T13:25:50Z",
+        "decay_at": "2026-12-21T00:23:38Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-21T00:23:38Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-1ce33e97dd06",
         "idea_version": "IDEAV-edaf70f7804b659c",
@@ -347873,81 +348474,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-c89495927383",
-        "idea_version": "IDEAV-10d9af02ae180afb",
-        "idea_version_started_at": "2026-12-09T11:52:34Z",
-        "ticker": "LUG",
-        "company": "Lundin Gold",
-        "exchange": "TSX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company is expanding its mine-to-mill capacity, which directly increases gold production volume and revenue potential.",
-        "why_now": "The expansion plan was officially approved on December 9, 2026.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 18,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-32062bc269d4"
-        ],
-        "primary_source_event_id": "EVT-32062bc269d4",
-        "source_headlines": [
-          "Lundin Gold Approves Mine-To-Mill Expansion Plan"
-        ],
-        "source_headline": "Lundin Gold Approves Mine-To-Mill Expansion Plan",
-        "source_url": "https://www.nasdaq.com/articles/lundin-gold-approves-mine-mill-expansion-plan",
-        "source_name": "Nasdaq",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-09T06:26:46Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-09T11:52:34Z",
-        "updated_at": "2026-12-09T11:52:34Z",
-        "decay_at": "2026-12-10T18:26:46Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-12T06:27:23Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-ae978dc55935",
         "idea_version": "IDEAV-d5ada1e795cd102c",
         "idea_version_started_at": "2026-12-09T07:46:40Z",
@@ -355645,7 +356171,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3503,
-    "live_count": 54,
+    "live_count": 53,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -355655,7 +356181,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6314,
+    "inbox_unconsumed": 6325,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -355664,9 +356190,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 104,
-    "news_picked_today": 31,
-    "news_dropped_today": 73
+    "news_seen_today": 141,
+    "news_picked_today": 43,
+    "news_dropped_today": 98
   },
   "book_momentum": {
     "live_count": 8,
