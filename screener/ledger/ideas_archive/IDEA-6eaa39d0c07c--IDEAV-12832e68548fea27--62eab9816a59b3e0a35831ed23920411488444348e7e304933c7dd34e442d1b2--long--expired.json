@@ -1,0 +1,77 @@
+{
+  "schema_version": "idea-archive/v1",
+  "archived_at": "2026-12-21T17:12:41Z",
+  "archive_reason": "expired_pruned",
+  "snapshot": {
+    "idea_id": "IDEA-6eaa39d0c07c",
+    "idea_version": "IDEAV-12832e68548fea27",
+    "idea_version_started_at": "2026-12-18T18:50:07Z",
+    "ticker": "WOLF",
+    "company": "Wolfspeed",
+    "exchange": "NYSE",
+    "ticker_verified": true,
+    "listing_verified": true,
+    "liquidity_verified": false,
+    "listing_verification_source": "yahoo_symbol_directory",
+    "direction": "long",
+    "pair_with": null,
+    "reason": "Wolfspeed's stock surged after Micron reportedly paid a premium for a stake, indicating strong investor confidence in Wolfspeed's business prospects.",
+    "why_now": "The stock price movement occurred on December 18, 2026, following news of Micron's investment.",
+    "conviction": 65,
+    "conviction_basis": "pre_edge_proxy",
+    "trade_score": 65,
+    "trade_score_basis": "event_driven_v3",
+    "trade_score_breakdown": {
+      "evidence": 14,
+      "impact": 19,
+      "specificity": 15,
+      "timing": 10,
+      "expression": 7,
+      "corroboration": 0,
+      "learning_adjustment": 0
+    },
+    "trade_readiness": "needs_data",
+    "missing_checks": [
+      "live liquidity",
+      "dated catalyst",
+      "independent confirmation",
+      "live price, liquidity, and consensus"
+    ],
+    "learning": {
+      "resolved": 0,
+      "positive": 0,
+      "negative": 0,
+      "neutral": 0,
+      "adjustment": 0,
+      "basis": "not_enough_outcomes",
+      "evidenceIds": []
+    },
+    "priced_in": "room",
+    "thesis_type": "company_specific",
+    "origin_type": "wire",
+    "source_themes": [],
+    "source_event_ids": [
+      "EVT-525e45611143"
+    ],
+    "primary_source_event_id": "EVT-525e45611143",
+    "source_headlines": [
+      "Wolfspeed Stock Soars 37% After Micron Pays a 20% Premium for a Stake"
+    ],
+    "source_headline": "Wolfspeed Stock Soars 37% After Micron Pays a 20% Premium for a Stake",
+    "source_url": "https://247wallst.com/investing/2026/12/18/wolfspeed-stock-soars-37-after-micron-pays-a-20-premium-for-a-stake/",
+    "source_name": "24/7 Wall St.",
+    "materiality_max": 100,
+    "newest_source_at": "2026-12-18T16:27:08Z",
+    "prior_coverage": {
+      "has_run": false,
+      "latest_run": null,
+      "latest_decision": null,
+      "data_pool_present": false
+    },
+    "surfaced_at": "2026-12-17T17:53:50Z",
+    "updated_at": "2026-12-18T18:50:07Z",
+    "decay_at": "2026-12-20T04:27:08Z",
+    "status": "live",
+    "promoted_signal_id": null
+  }
+}

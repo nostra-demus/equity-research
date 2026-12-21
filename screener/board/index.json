@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T17:12:02Z",
+  "generated_at": "2026-12-21T17:17:59Z",
   "inbox": [
     {
       "inbox_id": "INB-20261221-600",
@@ -310888,6 +310888,79 @@
   "handoffs": [],
   "ideas": [
     {
+      "idea_id": "IDEA-6b41bf2eef0a",
+      "idea_version": "IDEAV-16334d8fb51da607",
+      "idea_version_started_at": "2026-12-21T17:12:16Z",
+      "ticker": "TT",
+      "company": "Trane Technologies",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The acquisition of Baltimore Aircoil expands Trane's footprint in high-growth data center cooling infrastructure, a key margin-accretive segment.",
+      "why_now": "The deal was announced on 2026-12-21; the market is currently digesting the $6.75 billion price tag and strategic fit.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 76,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 10,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-92fad2929962",
+        "EVT-f14401898485",
+        "EVT-93fd46ea1e3a"
+      ],
+      "primary_source_event_id": "EVT-92fad2929962",
+      "source_headlines": [
+        "Trane Technologies To Acquire Baltimore Aircoil From Amsted Industries In $6.75 Bln Deal",
+        "Trane Technologies to Buy Baltimore Aircoil for $6.75 Billion",
+        "Trane Tech's $6.75 Billion Acquisition Deal Targets Data Center Cooling Demand"
+      ],
+      "source_headline": "Trane Technologies To Acquire Baltimore Aircoil From Amsted Industries In $6.75 Bln Deal",
+      "source_url": "https://www.nasdaq.com/articles/trane-technologies-acquire-baltimore-aircoil-amsted-industries-675-bln-deal",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-21T13:55:05Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-21T17:12:16Z",
+      "updated_at": "2026-12-21T17:12:16Z",
+      "decay_at": "2026-12-23T01:55:05Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-50f379c78b21",
       "idea_version": "IDEAV-abecb82b2ac1b40a",
       "idea_version_started_at": "2026-12-21T01:32:45Z",
@@ -311661,34 +311734,34 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-143f98b0cc20",
-      "idea_version": "IDEAV-d10a4c78b0927551",
-      "idea_version_started_at": "2026-12-20T06:03:58Z",
-      "ticker": "PYXS",
-      "company": "Pyxis Oncology",
-      "exchange": "NASDAQ",
+      "idea_id": "IDEA-3f6ecc465b6a",
+      "idea_version": "IDEAV-c3c509a1943b6ffa",
+      "idea_version_started_at": "2026-12-21T17:12:16Z",
+      "ticker": "CARS",
+      "company": "Cars.com",
+      "exchange": "NYSE",
       "direction": "long",
       "pair_with": null,
-      "reason": "Positive clinical data showing responses in 13 of 22 patients validates the efficacy of their cancer drug combination, significantly de-risking the pipeline and improving the company's long-term valuation prospects.",
-      "why_now": "The data was released on 2026-12-20, and the market has yet to fully price in the improved probability of success for this clinical program.",
-      "conviction": 55,
+      "reason": "Capital One is acquiring Cars.com for $993 million, providing a clear exit valuation for shareholders.",
+      "why_now": "The deal was announced on 2026-12-21; the stock should trade toward the acquisition price as the market prices in deal certainty.",
+      "conviction": 85,
       "conviction_basis": "pre_edge_proxy",
-      "trade_score": 62,
+      "trade_score": 60,
       "trade_score_basis": "event_driven_v3",
       "trade_score_breakdown": {
         "evidence": 14,
-        "impact": 16,
+        "impact": 21,
         "specificity": 15,
         "timing": 10,
         "expression": 7,
-        "corroboration": 0,
+        "corroboration": 7,
         "learning_adjustment": 0
       },
       "trade_readiness": "needs_data",
       "missing_checks": [
         "live liquidity",
         "dated catalyst",
-        "independent confirmation",
+        "priced-in risk",
         "live price, liquidity, and consensus"
       ],
       "learning": {
@@ -311700,31 +311773,33 @@
         "basis": "not_enough_outcomes",
         "evidenceIds": []
       },
-      "priced_in": "room",
+      "priced_in": "priced",
       "thesis_type": "company_specific",
       "origin_type": "wire",
       "source_themes": [],
       "source_event_ids": [
-        "EVT-59c33fef1dd4"
+        "EVT-fea26e95f7f1",
+        "EVT-ff2259aef933"
       ],
-      "primary_source_event_id": "EVT-59c33fef1dd4",
+      "primary_source_event_id": "EVT-fea26e95f7f1",
       "source_headlines": [
-        "Pyxis Oncology Reports Responses in 13 of 22 Patients in Early Cancer Drug Combination Study"
+        "Capital One to buy Cars.com for about $993 million",
+        "Capital One to Acquire Cars.com in $993 Million All-Cash Deal"
       ],
-      "source_headline": "Pyxis Oncology Reports Responses in 13 of 22 Patients in Early Cancer Drug Combination Study",
-      "source_url": "https://www.nasdaq.com/articles/pyxis-oncology-reports-responses-13-22-patients-early-cancer-drug-combination-study",
-      "source_name": "Nasdaq",
-      "materiality_max": 80,
-      "newest_source_at": "2026-12-20T05:12:06Z",
+      "source_headline": "Capital One to buy Cars.com for about $993 million",
+      "source_url": "https://www.cnbc.com/2026/12/21/capital-one-cars-dot-com-acquisition.html",
+      "source_name": "CNBC",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-21T16:36:03Z",
       "prior_coverage": {
         "has_run": false,
         "latest_run": null,
         "latest_decision": null,
         "data_pool_present": false
       },
-      "surfaced_at": "2026-12-20T06:03:58Z",
-      "updated_at": "2026-12-20T06:03:58Z",
-      "decay_at": "2026-12-21T17:12:06Z",
+      "surfaced_at": "2026-12-21T17:12:16Z",
+      "updated_at": "2026-12-21T17:12:16Z",
+      "decay_at": "2026-12-23T04:36:03Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -314105,78 +314180,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-c0b5046ecbee",
-      "idea_version": "IDEAV-5476eeb8b9bdfb55",
-      "idea_version_started_at": "2026-12-20T05:44:21Z",
-      "ticker": "SINTEX",
-      "company": "Sintex Plastics Technology Limited",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company is targeting a revenue milestone of Rs 2,000 crore within 3-4 years by expanding into new product categories beyond its core water tank business.",
-      "why_now": "The management's specific revenue guidance and expansion roadmap were released on December 20, 2026.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 16,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-5b1f03434157"
-      ],
-      "primary_source_event_id": "EVT-5b1f03434157",
-      "source_headlines": [
-        "Sintex targets Rs 2,000 cr revenue in 3-4 years driven by category expansion"
-      ],
-      "source_headline": "Sintex targets Rs 2,000 cr revenue in 3-4 years driven by category expansion",
-      "source_url": "https://economictimes.indiatimes.com/industry/indl-goods/svs/paper-/-wood-/-glass/-plastic/-marbles/sintex-targets-rs-2000-cr-revenue-in-3-4-years-driven-by-category-expansion/articleshow/136889832.cms",
-      "source_name": "The Economic Times",
-      "materiality_max": 87,
-      "newest_source_at": "2026-12-20T05:14:21Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-20T05:44:21Z",
-      "updated_at": "2026-12-20T05:44:21Z",
-      "decay_at": "2026-12-21T17:14:21Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-91212ff3f8b9",
       "idea_version": "IDEAV-ec8b0d923090163e",
       "idea_version_started_at": "2026-12-21T02:52:10Z",
@@ -314459,76 +314462,6 @@
       "surfaced_at": "2026-12-20T04:34:02Z",
       "updated_at": "2026-12-20T04:34:02Z",
       "decay_at": "2026-12-21T16:24:52Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-41f871048ef0",
-      "idea_version": "IDEAV-4f44c91d4ca12b0f",
-      "idea_version_started_at": "2026-12-18T16:47:40Z",
-      "ticker": "ORCL",
-      "company": "Oracle Corporation",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The mandatory refund of $13.3 billion in customer prepayments due to export rule changes will severely impact near-term cash flow and liquidity.",
-      "why_now": "The news of the contract cancellations and refund obligation broke on December 18, 2026.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 69,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 23,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-93a0eea1afbd"
-      ],
-      "primary_source_event_id": "EVT-93a0eea1afbd",
-      "source_headlines": [
-        "Oracle Will Refund $13.3 Billion in Customer Prepayments After Canceling Contracts Over New U.S. AI Chip Export Rules"
-      ],
-      "source_headline": "Oracle Will Refund $13.3 Billion in Customer Prepayments After Canceling Contracts Over New U.S. AI Chip Export Rules",
-      "source_url": "https://247wallst.com/investing/2026/12/18/oracle-will-refund-13-3-billion-in-customer-prepayments-after-canceling-contracts-over-new-u-s-ai-chip-export-rules/",
-      "source_name": "24/7 Wall St.",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-18T14:57:27Z",
-      "prior_coverage": {
-        "has_run": true,
-        "latest_run": "analyses/ORCL_2026-08-14",
-        "latest_decision": "Watchlist",
-        "data_pool_present": true
-      },
-      "surfaced_at": "2026-12-16T02:32:06Z",
-      "updated_at": "2026-12-18T16:47:40Z",
-      "decay_at": "2026-12-20T02:57:27Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -315375,286 +315308,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-29697a500abf",
-      "idea_version": "IDEAV-7bb1707faad3c301",
-      "idea_version_started_at": "2026-12-18T18:50:07Z",
-      "ticker": "BYND",
-      "company": "Beyond Meat",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The founder and CEO of Beyond Meat is stepping down, which often signals internal challenges and can lead to uncertainty about the company's future strategy and performance.",
-      "why_now": "The CEO's departure was announced on December 18, 2026.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-c3af8ad37783"
-      ],
-      "primary_source_event_id": "EVT-c3af8ad37783",
-      "source_headlines": [
-        "Beyond Meat founder Ethan Brown steps down as CEO"
-      ],
-      "source_headline": "Beyond Meat founder Ethan Brown steps down as CEO",
-      "source_url": "https://www.theglobeandmail.com/business/article-beyond-meat-founder-ethan-brown-steps-down-as-ceo/",
-      "source_name": "The Globe and Mail",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-18T16:17:21Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-18T18:50:07Z",
-      "updated_at": "2026-12-18T18:50:07Z",
-      "decay_at": "2026-12-20T04:17:21Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-6eaa39d0c07c",
-      "idea_version": "IDEAV-12832e68548fea27",
-      "idea_version_started_at": "2026-12-18T18:50:07Z",
-      "ticker": "WOLF",
-      "company": "Wolfspeed",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Wolfspeed's stock surged after Micron reportedly paid a premium for a stake, indicating strong investor confidence in Wolfspeed's business prospects.",
-      "why_now": "The stock price movement occurred on December 18, 2026, following news of Micron's investment.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-525e45611143"
-      ],
-      "primary_source_event_id": "EVT-525e45611143",
-      "source_headlines": [
-        "Wolfspeed Stock Soars 37% After Micron Pays a 20% Premium for a Stake"
-      ],
-      "source_headline": "Wolfspeed Stock Soars 37% After Micron Pays a 20% Premium for a Stake",
-      "source_url": "https://247wallst.com/investing/2026/12/18/wolfspeed-stock-soars-37-after-micron-pays-a-20-premium-for-a-stake/",
-      "source_name": "24/7 Wall St.",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-18T16:27:08Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-17T17:53:50Z",
-      "updated_at": "2026-12-18T18:50:07Z",
-      "decay_at": "2026-12-20T04:27:08Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-75faeacb3b26",
-      "idea_version": "IDEAV-2817573b0d942b00",
-      "idea_version_started_at": "2026-12-18T18:50:07Z",
-      "ticker": "TLRY",
-      "company": "Tilray Brands",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Tilray Brands is acquiring Carlsberg's Canadian unit for $100 million, which will expand its market presence and product offerings in the Canadian beverage sector.",
-      "why_now": "The acquisition was announced on December 18, 2026.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-c28c11bc0f84"
-      ],
-      "primary_source_event_id": "EVT-c28c11bc0f84",
-      "source_headlines": [
-        "Cannabis and alcohol company Tilray to buy Carlsberg’s Canadian unit for $100-million"
-      ],
-      "source_headline": "Cannabis and alcohol company Tilray to buy Carlsberg’s Canadian unit for $100-million",
-      "source_url": "https://www.theglobeandmail.com/business/article-tilray-to-buy-carlsbergs-canadian-unit-for-100-million/",
-      "source_name": "The Globe and Mail",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-18T16:41:03Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-18T18:50:07Z",
-      "updated_at": "2026-12-18T18:50:07Z",
-      "decay_at": "2026-12-20T04:41:03Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-592c16bb26a8",
-      "idea_version": "IDEAV-d39f837e124b5514",
-      "idea_version_started_at": "2026-12-18T16:47:40Z",
-      "ticker": "TRMB",
-      "company": "Trimble Inc.",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The sale of two divisions for $2.2 billion provides a significant cash infusion and allows the company to focus on its core higher-margin software and technology segments.",
-      "why_now": "The divestiture was announced on December 18, 2026.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-208f274e91f5"
-      ],
-      "primary_source_event_id": "EVT-208f274e91f5",
-      "source_headlines": [
-        "Punch List: Amtrak opens third phase of $6B Baltimore tunnel, Trimble sells 2 divisions for $2.2B"
-      ],
-      "source_headline": "Punch List: Amtrak opens third phase of $6B Baltimore tunnel, Trimble sells 2 divisions for $2.2B",
-      "source_url": "https://www.constructiondive.com/news/punch-list-amtrak-opens-phase-baltimore-tunnel-trimble-sells-businesses/886282/",
-      "source_name": "Construction Dive",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-18T14:47:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-15T23:56:32Z",
-      "updated_at": "2026-12-18T16:47:40Z",
-      "decay_at": "2026-12-20T02:47:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-cbc33ddc581c",
       "idea_version": "IDEAV-1230131f8d53b7d3",
       "idea_version_started_at": "2026-12-19T07:41:11Z",
@@ -316216,6 +315869,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-143f98b0cc20",
+      "idea_version": "IDEAV-d10a4c78b0927551",
+      "idea_version_started_at": "2026-12-20T06:03:58Z",
+      "ticker": "PYXS",
+      "company": "Pyxis Oncology",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Positive clinical data showing responses in 13 of 22 patients validates the efficacy of their cancer drug combination, significantly de-risking the pipeline and improving the company's long-term valuation prospects.",
+      "why_now": "The data was released on 2026-12-20, and the market has yet to fully price in the improved probability of success for this clinical program.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 62,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 16,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-59c33fef1dd4"
+      ],
+      "primary_source_event_id": "EVT-59c33fef1dd4",
+      "source_headlines": [
+        "Pyxis Oncology Reports Responses in 13 of 22 Patients in Early Cancer Drug Combination Study"
+      ],
+      "source_headline": "Pyxis Oncology Reports Responses in 13 of 22 Patients in Early Cancer Drug Combination Study",
+      "source_url": "https://www.nasdaq.com/articles/pyxis-oncology-reports-responses-13-22-patients-early-cancer-drug-combination-study",
+      "source_name": "Nasdaq",
+      "materiality_max": 80,
+      "newest_source_at": "2026-12-20T05:12:06Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-20T06:03:58Z",
+      "updated_at": "2026-12-20T06:03:58Z",
+      "decay_at": "2026-12-21T17:12:06Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-0690599448a8",
       "idea_version": "IDEAV-6450ef6be78b36b0",
       "idea_version_started_at": "2026-12-20T00:05:17Z",
@@ -316490,77 +316213,6 @@
       "surfaced_at": "2026-12-19T00:47:52Z",
       "updated_at": "2026-12-19T00:47:52Z",
       "decay_at": "2026-12-20T12:29:24Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-603f208a2cc5",
-      "idea_version": "IDEAV-7367dd9727871368",
-      "idea_version_started_at": "2026-12-18T16:47:40Z",
-      "ticker": "GTE",
-      "company": "Gran Tierra Energy",
-      "exchange": "NYSE MKT",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The $1.3 billion acquisition of its assets by Maurel & Prom provides a clear valuation floor and liquidity event for shareholders.",
-      "why_now": "The acquisition agreement was announced on December 18, 2026.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 60,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-4a97577c0519"
-      ],
-      "primary_source_event_id": "EVT-4a97577c0519",
-      "source_headlines": [
-        "Maurel & Prom Seals $1.3B Acquisition of Gran Tierra Assets"
-      ],
-      "source_headline": "Maurel & Prom Seals $1.3B Acquisition of Gran Tierra Assets",
-      "source_url": "https://www.rigzone.com/news/maurel_prom_seals_13b_acquisition_of_gran_tierra_assets-18-dec-2026-185356-article/?rss=true",
-      "source_name": "Rigzone",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-18T15:53:26Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-18T16:47:40Z",
-      "updated_at": "2026-12-18T16:47:40Z",
-      "decay_at": "2026-12-20T03:53:26Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -317071,78 +316723,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-4806b2fa02eb",
-      "idea_version": "IDEAV-12d47d8557175dba",
-      "idea_version_started_at": "2026-12-18T18:50:07Z",
-      "ticker": "RNS",
-      "company": "Renesas Electronics",
-      "exchange": "TSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Renesas Electronics is acquiring US chip software developer Aras for $2.25 billion, which will enhance its software capabilities and expand its reach in the automotive and industrial sectors.",
-      "why_now": "The acquisition was announced on December 18, 2026.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-e0d9b19d3656"
-      ],
-      "primary_source_event_id": "EVT-e0d9b19d3656",
-      "source_headlines": [
-        "Japan's Renesas to buy US chip software developer Aras in $2.25bn deal"
-      ],
-      "source_headline": "Japan's Renesas to buy US chip software developer Aras in $2.25bn deal",
-      "source_url": "https://asia.nikkei.com/business/business-deals/japan-s-renesas-to-buy-us-chip-software-developer-aras-in-2.25bn-deal",
-      "source_name": "Nikkei Asia",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-18T16:53:08Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-18T18:50:07Z",
-      "updated_at": "2026-12-18T18:50:07Z",
-      "decay_at": "2026-12-20T04:53:08Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-c1b8677ec883",
       "idea_version": "IDEAV-743dc0a1d4a3e277",
       "idea_version_started_at": "2026-12-19T13:25:50Z",
@@ -317575,6 +317155,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-c0b5046ecbee",
+      "idea_version": "IDEAV-5476eeb8b9bdfb55",
+      "idea_version_started_at": "2026-12-20T05:44:21Z",
+      "ticker": "SINTEX",
+      "company": "Sintex Plastics Technology Limited",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company is targeting a revenue milestone of Rs 2,000 crore within 3-4 years by expanding into new product categories beyond its core water tank business.",
+      "why_now": "The management's specific revenue guidance and expansion roadmap were released on December 20, 2026.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 16,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-5b1f03434157"
+      ],
+      "primary_source_event_id": "EVT-5b1f03434157",
+      "source_headlines": [
+        "Sintex targets Rs 2,000 cr revenue in 3-4 years driven by category expansion"
+      ],
+      "source_headline": "Sintex targets Rs 2,000 cr revenue in 3-4 years driven by category expansion",
+      "source_url": "https://economictimes.indiatimes.com/industry/indl-goods/svs/paper-/-wood-/-glass/-plastic/-marbles/sintex-targets-rs-2000-cr-revenue-in-3-4-years-driven-by-category-expansion/articleshow/136889832.cms",
+      "source_name": "The Economic Times",
+      "materiality_max": 87,
+      "newest_source_at": "2026-12-20T05:14:21Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-20T05:44:21Z",
+      "updated_at": "2026-12-20T05:44:21Z",
+      "decay_at": "2026-12-21T17:14:21Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-aaed0a1c84fe",
       "idea_version": "IDEAV-c7e2f25c8dafb306",
       "idea_version_started_at": "2026-12-20T03:29:30Z",
@@ -317946,37 +317598,185 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 549,
+    "total_count": 544,
     "shown_count": 499,
-    "hidden_count": 50,
+    "hidden_count": 45,
     "side_counts": {
       "long": {
-        "total_count": 281,
+        "total_count": 278,
         "shown_count": 250,
-        "hidden_count": 31
+        "hidden_count": 28
       },
       "short": {
-        "total_count": 269,
+        "total_count": 267,
         "shown_count": 250,
-        "hidden_count": 19
+        "hidden_count": 17
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2916,
-      "oldest_retained_at": "2026-12-01T12:41:52Z",
+      "evicted_count": 2923,
+      "oldest_retained_at": "2026-12-01T13:03:41Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1829,
-          "oldest_retained_at": "2026-12-09T19:32:17Z"
+          "evicted_count": 1834,
+          "oldest_retained_at": "2026-12-10T09:43:41Z"
         },
         "short": {
-          "evicted_count": 1091,
-          "oldest_retained_at": "2026-12-01T12:41:52Z"
+          "evicted_count": 1093,
+          "oldest_retained_at": "2026-12-01T13:03:41Z"
         }
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-c0b5046ecbee",
+        "idea_version": "IDEAV-5476eeb8b9bdfb55",
+        "idea_version_started_at": "2026-12-20T05:44:21Z",
+        "ticker": "SINTEX",
+        "company": "Sintex Plastics Technology Limited",
+        "exchange": "NSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company is targeting a revenue milestone of Rs 2,000 crore within 3-4 years by expanding into new product categories beyond its core water tank business.",
+        "why_now": "The management's specific revenue guidance and expansion roadmap were released on December 20, 2026.",
+        "conviction": 55,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 16,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-5b1f03434157"
+        ],
+        "primary_source_event_id": "EVT-5b1f03434157",
+        "source_headlines": [
+          "Sintex targets Rs 2,000 cr revenue in 3-4 years driven by category expansion"
+        ],
+        "source_headline": "Sintex targets Rs 2,000 cr revenue in 3-4 years driven by category expansion",
+        "source_url": "https://economictimes.indiatimes.com/industry/indl-goods/svs/paper-/-wood-/-glass/-plastic/-marbles/sintex-targets-rs-2000-cr-revenue-in-3-4-years-driven-by-category-expansion/articleshow/136889832.cms",
+        "source_name": "The Economic Times",
+        "materiality_max": 87,
+        "newest_source_at": "2026-12-20T05:14:21Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-20T05:44:21Z",
+        "updated_at": "2026-12-20T05:44:21Z",
+        "decay_at": "2026-12-21T17:14:21Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-21T17:14:21Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-143f98b0cc20",
+        "idea_version": "IDEAV-d10a4c78b0927551",
+        "idea_version_started_at": "2026-12-20T06:03:58Z",
+        "ticker": "PYXS",
+        "company": "Pyxis Oncology",
+        "exchange": "NASDAQ",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Positive clinical data showing responses in 13 of 22 patients validates the efficacy of their cancer drug combination, significantly de-risking the pipeline and improving the company's long-term valuation prospects.",
+        "why_now": "The data was released on 2026-12-20, and the market has yet to fully price in the improved probability of success for this clinical program.",
+        "conviction": 55,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 62,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 16,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-59c33fef1dd4"
+        ],
+        "primary_source_event_id": "EVT-59c33fef1dd4",
+        "source_headlines": [
+          "Pyxis Oncology Reports Responses in 13 of 22 Patients in Early Cancer Drug Combination Study"
+        ],
+        "source_headline": "Pyxis Oncology Reports Responses in 13 of 22 Patients in Early Cancer Drug Combination Study",
+        "source_url": "https://www.nasdaq.com/articles/pyxis-oncology-reports-responses-13-22-patients-early-cancer-drug-combination-study",
+        "source_name": "Nasdaq",
+        "materiality_max": 80,
+        "newest_source_at": "2026-12-20T05:12:06Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-20T06:03:58Z",
+        "updated_at": "2026-12-20T06:03:58Z",
+        "decay_at": "2026-12-21T17:12:06Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-21T17:12:06Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-f561bf599277",
         "idea_version": "IDEAV-cf99084e5a0bae72",
@@ -321226,8 +321026,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-20T04:53:08Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-21T17:12:41Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -321299,8 +321099,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-20T04:41:03Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-21T17:12:41Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -321372,8 +321172,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-20T04:27:08Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-21T17:12:41Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -321445,8 +321245,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-20T04:17:21Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-21T17:12:41Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -321519,8 +321319,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-20T03:53:26Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-21T17:12:41Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -321592,8 +321392,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-20T02:57:27Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-21T17:12:41Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -321665,8 +321465,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-20T02:47:00Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-21T17:12:41Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -347084,156 +346884,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-83131c32c3ef",
-        "idea_version": "IDEAV-b5fa41c5a0fcb4dc",
-        "idea_version_started_at": "2026-12-10T01:28:07Z",
-        "ticker": "NXT",
-        "company": "NextDC",
-        "exchange": "ASX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Goodman Group's acquisition of a 19.9% stake in NextDC signals a potential takeover bid or strategic consolidation, forcing the company to seek rival suitors to maximize shareholder value.",
-        "why_now": "The 19.9% stake acquisition was reported on 2026-12-10, creating immediate M&A speculation.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 16,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-7a048ec956a1"
-        ],
-        "primary_source_event_id": "EVT-7a048ec956a1",
-        "source_headlines": [
-          "NextDC hunts for rival suitors after Goodman secures 19.9pc"
-        ],
-        "source_headline": "NextDC hunts for rival suitors after Goodman secures 19.9pc",
-        "source_url": "https://www.afr.com/companies/infrastructure/nextdc-hunts-for-rival-suitors-after-goodman-secures-19-9pc-20261210-p61lbb?ref=rss&utm_medium=rss&utm_source=rss_feed",
-        "source_name": "Australian Financial Review",
-        "materiality_max": 91,
-        "newest_source_at": "2026-12-10T00:22:51Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-10T01:28:07Z",
-        "updated_at": "2026-12-10T01:28:07Z",
-        "decay_at": "2026-12-11T12:22:51Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-13T00:30:19Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-4708ede384fb",
-        "idea_version": "IDEAV-45c42793828dc481",
-        "idea_version_started_at": "2026-12-10T00:54:38Z",
-        "ticker": "005160",
-        "company": "Huneed Technologies",
-        "exchange": "KRX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "First component shipments for the US MQ-9B drone validate execution and revenue recognition following the major 103.1 billion KRW contract win.",
-        "why_now": "Milestone delivery announced on December 10, 2026, just two months post-contract signing.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-fbc2fa9b5099"
-        ],
-        "primary_source_event_id": "EVT-fbc2fa9b5099",
-        "source_headlines": [
-          "Huneed Technologies ships first batch of key components for US MQ-9B drone, achieving milestone two months after 103.1 billion KRW contract"
-        ],
-        "source_headline": "휴니드, 美 무인기 MQ-9B 핵심 부품 초도 출하…1031억 계약 두 달 만의 성과",
-        "source_url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283358",
-        "source_name": "Business Korea — All Articles (CDN)",
-        "materiality_max": 95,
-        "newest_source_at": "2026-12-10T00:07:06Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-10T00:54:38Z",
-        "updated_at": "2026-12-10T00:54:38Z",
-        "decay_at": "2026-12-11T12:07:06Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-13T00:30:19Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-50f379c78b21",
         "idea_version": "IDEAV-acaff0c9ac0ec65e",
         "idea_version_started_at": "2026-12-09T23:42:03Z",
@@ -355083,7 +354733,7 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3515,
+    "surfaced_total": 3517,
     "live_count": 49,
     "promoted_total": 0,
     "machine_confirmed": 0,
