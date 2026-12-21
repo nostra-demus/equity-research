@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T16:33:57Z",
+  "generated_at": "2026-12-21T16:51:10Z",
   "inbox": [
     {
       "inbox_id": "INB-20261221-568",
@@ -732,6 +732,60 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261221-585",
+      "headline": "Capital One to buy Cars.com for about $993 million",
+      "headline_en": null,
+      "url": "https://www.cnbc.com/2026/12/21/capital-one-cars-dot-com-acquisition.html",
+      "source_name": "CNBC",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T16:36:03Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "Capital One's $993 million acquisition of Cars.com is a named deal affecting capital structure, capital allocation, and analyst expectations for both companies.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Capital One's $993 million acquisition of Cars.com is a named deal affecting capital structure, capital allocation, and analyst expectations for both companies.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Capital One",
+          "ticker": "COF",
+          "listing_country": "US"
+        },
+        {
+          "name": "Cars.com",
+          "ticker": "CARS",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1949,60 +2003,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-332",
-      "headline": "Ipsen adds Corellia to blood cancer dealmaking in pact worth up to $880M",
-      "headline_en": null,
-      "url": "https://endpoints.news/ipsen-extends-blood-cancer-deal-spree-with-corellia-pact-worth-up-to-880m/",
-      "source_name": "Endpoints News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T06:30:53Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "Ipsen entered a deal worth up to $880M to acquire Corellia, a significant M&A event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Ipsen entered a deal worth up to $880M to acquire Corellia, a significant M&A event.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Ipsen",
-          "ticker": null,
-          "listing_country": null
-        },
-        {
-          "name": "Corellia",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -355098,9 +355098,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 171834,
-    "news_picked_today": 1048,
-    "news_dropped_today": 11595
+    "news_seen_today": 183329,
+    "news_picked_today": 1066,
+    "news_dropped_today": 11649
   },
   "book_momentum": {
     "live_count": 8,
