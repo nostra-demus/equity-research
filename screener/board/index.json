@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T14:49:45Z",
+  "generated_at": "2026-12-21T15:01:50Z",
   "inbox": [
     {
       "inbox_id": "INB-20261221-568",
@@ -732,6 +732,106 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261221-580",
+      "headline": "Ayo Technology and execs sanctioned combined R10m for false financial statements",
+      "headline_en": null,
+      "url": "https://www.moneyweb.co.za/news/companies-and-deals/ayo-technology-and-execs-sanctioned-combined-r10m-for-false-financial-statements/",
+      "source_name": "South Africa JSE / SENS — via Sharenet or Moneyweb (Africa completeness)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T14:05:13Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "Ayo Technology and executives sanctioned R10m combined for false financial statements; material accounting fraud affecting regulatory standing and listing credibility.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Ayo Technology and executives sanctioned R10m combined for false financial statements; material accounting fraud affecting regulatory standing and listing credibility.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 76,
+      "rank_factors": {
+        "materiality": 76,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 9,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "accounting_restatement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "accounting_restatement",
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Ayo Technology",
+          "ticker": null,
+          "listing_country": "ZA"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261221-574",
+      "headline": "Trane Tech's $6.75 Billion Acquisition Deal Targets Data Center Cooling Demand",
+      "headline_en": null,
+      "url": "https://www.benzinga.com/markets/large-cap/26/12/64334919/trane-techs-6-75-billion-acquisition-deal-targets-data-center-cooling-demand",
+      "source_name": "Benzinga",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T13:55:05Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "$6.75 billion acquisition by Trane Technologies expands its data-center cooling capacity in a high-growth infrastructure segment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "$6.75 billion acquisition by Trane Technologies expands its data-center cooling capacity in a high-growth infrastructure segment.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 78,
+      "rank_factors": {
+        "materiality": 78,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna",
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Trane Technologies",
+          "ticker": "TT",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1903,104 +2003,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-335",
-      "headline": "Shyam Metalics shares jump as board clears ₹1,800 crore capex for pipe, steel expansion",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/shyam-metalics-share-price-1800-crore-capex-plan-pipe-steel-capacity-expansion-west-bengal-andhra-nellore-durgapur-20058024.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T06:17:11Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "Shyam Metalics board approved a ₹1,800 crore capex for expansion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Shyam Metalics board approved a ₹1,800 crore capex for expansion.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Shyam Metalics",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-321",
-      "headline": "SpiceJet Faces Employee Revolt, Unpaid Salaries & PF Dues Add To Airline's Financial Turbulence",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/spicejet-faces-employee-revolt-unpaid-salaries-pf-dues-add-to-airlines-financial-turbulence",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T06:03:36Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "SpiceJet has unpaid employee salaries and provident fund dues, indicating acute liquidity distress and payment default.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "SpiceJet has unpaid employee salaries and provident fund dues, indicating acute liquidity distress and payment default.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": 0,
-        "recency": 4,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpiceJet",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -355093,9 +355095,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 136098,
-    "news_picked_today": 997,
-    "news_dropped_today": 10638
+    "news_seen_today": 143244,
+    "news_picked_today": 1009,
+    "news_dropped_today": 10698
   },
   "book_momentum": {
     "live_count": 8,
