@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T05:05:41Z",
+  "generated_at": "2026-12-21T05:10:36Z",
   "inbox": [
     {
       "inbox_id": "INB-20261221-188",
@@ -1460,6 +1460,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261221-217",
+      "headline": "DBF: Early Termination of Mountain Valley Station Lease",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.DBF?key=2924-03177195-2A1718145",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-21T05:01:48Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "The early termination of a station lease indicates a potential operational disruption or change in business strategy for the company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "The early termination of a station lease indicates a potential operational disruption or change in business strategy for the company.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 2,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "operations",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "DBF",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261221-198",
       "headline": "Samvardhana Motherson’s twin buys could power growth beyond auto components",
       "headline_en": null,
@@ -1896,55 +1945,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-216",
-      "headline": "Japan state-funded body seeks civil rehabilitation of biotech firm Chitose",
-      "headline_en": null,
-      "url": "https://asia.nikkei.com/business/biotechnology/japan-state-funded-body-seeks-civil-rehabilitation-of-biotech-firm-chitose2",
-      "source_name": "Nikkei Asia",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T05:02:55Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "A state-funded biotech firm is seeking civil rehabilitation, indicating a formal insolvency process.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "A state-funded biotech firm is seeking civil rehabilitation, indicating a formal insolvency process.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Chitose",
-          "ticker": null,
-          "listing_country": "JP"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -355171,9 +355171,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2230,
-    "news_picked_today": 316,
-    "news_dropped_today": 1914
+    "news_seen_today": 2246,
+    "news_picked_today": 318,
+    "news_dropped_today": 1928
   },
   "book_momentum": {
     "live_count": 8,
