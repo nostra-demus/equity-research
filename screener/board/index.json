@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T02:01:05Z",
+  "generated_at": "2026-12-21T02:10:56Z",
   "inbox": [
     {
       "inbox_id": "INB-20261221-100",
@@ -1177,6 +1177,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261221-107",
+      "headline": "Nvidia Struck Gold in China With Compliance Shortcuts and Workarounds",
+      "headline_en": null,
+      "url": "https://www.wsj.com/tech/nvidia-huang-china-chips-d2f68aa5?mod=pls_whats_news_us_business_f",
+      "source_name": "The Wall Street Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T02:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "Nvidia faces potential regulatory risk regarding its compliance with US export controls on chips sold in China.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Nvidia faces potential regulatory risk regarding its compliance with US export controls on chips sold in China.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": "NVDA",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261221-045",
       "headline": "Sebi probes Stockal’s role in alleged US stock account breach",
       "headline_en": null,
@@ -1811,6 +1860,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261221-116",
+      "headline": "Almonty’s South Korean Tungsten Plant Surpasses 55% of Capacity",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-21/almonty-s-south-korean-tungsten-plant-surpasses-55-of-capacity",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T01:56:51Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "Almonty Industries reports its South Korean tungsten plant has reached 55% capacity, indicating operational progress.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 82,
+      "triage_reason": "Almonty Industries reports its South Korean tungsten plant has reached 55% capacity, indicating operational progress.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Almonty Industries",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261221-106",
       "headline": "Chip Boom’s Irony: Korea's Record Exports Reignite U.S. Trade Pressure",
       "headline_en": null,
@@ -1836,92 +1934,6 @@
         "size": 0,
         "recency": 5,
         "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-082",
-      "headline": "USA: US-Senat billigt strengere Exportregeln für KI-Chips",
-      "headline_en": "USA: US Senate approves stricter export rules for AI chips",
-      "url": "https://www.handelsblatt.com/politik/international/usa-us-senat-billigt-strengere-exportregeln-fuer-ki-chips/100279311.html",
-      "source_name": "Handelsblatt",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T01:14:25Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "US Senate passes stricter export rules for AI chips, impacting semiconductor trade and sector operations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 81,
-      "triage_reason": "US Senate passes stricter export rules for AI chips, impacting semiconductor trade and sector operations.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-083",
-      "headline": "New AI Chip Export Controls Pass US Senate",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/videos/2026-12-21/new-ai-chip-export-controls-pass-us-senate-video",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T01:05:21Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "US Senate passes new AI chip export controls, affecting semiconductor industry supply chains.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 81,
-      "triage_reason": "US Senate passes new AI chip export controls, affecting semiconductor industry supply chains.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "policy",
@@ -313445,78 +313457,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-e8c55fdf66d6",
-      "idea_version": "IDEAV-18620a04b8bca032",
-      "idea_version_started_at": "2026-12-19T14:41:21Z",
-      "ticker": "AAL",
-      "company": "Anglo American",
-      "exchange": "LSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A fresh spill in Chile risks a government-mandated shutdown of critical copper mining operations, directly threatening production volumes and cash flow.",
-      "why_now": "The news of the fresh spill and potential shutdown is live as of December 19, creating an immediate operational and regulatory overhang.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-242faf7e1a81"
-      ],
-      "primary_source_event_id": "EVT-242faf7e1a81",
-      "source_headlines": [
-        "Anglo Faces Copper-Mine Shutdown After Fresh Spill in Chile"
-      ],
-      "source_headline": "Anglo Faces Copper-Mine Shutdown After Fresh Spill in Chile",
-      "source_url": "https://www.bloomberg.com/news/articles/2026-12-19/anglo-faces-copper-mine-shutdown-after-fresh-spill-in-chile",
-      "source_name": "Bloomberg",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-19T14:01:45Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-19T14:41:21Z",
-      "updated_at": "2026-12-19T14:41:21Z",
-      "decay_at": "2026-12-21T02:01:45Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-d39de226be65",
       "idea_version": "IDEAV-2e59c10ab5f70dd9",
       "idea_version_started_at": "2026-12-20T14:46:07Z",
@@ -316482,6 +316422,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-e8c55fdf66d6",
+      "idea_version": "IDEAV-18620a04b8bca032",
+      "idea_version_started_at": "2026-12-19T14:41:21Z",
+      "ticker": "AAL",
+      "company": "Anglo American",
+      "exchange": "LSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A fresh spill in Chile risks a government-mandated shutdown of critical copper mining operations, directly threatening production volumes and cash flow.",
+      "why_now": "The news of the fresh spill and potential shutdown is live as of December 19, creating an immediate operational and regulatory overhang.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-242faf7e1a81"
+      ],
+      "primary_source_event_id": "EVT-242faf7e1a81",
+      "source_headlines": [
+        "Anglo Faces Copper-Mine Shutdown After Fresh Spill in Chile"
+      ],
+      "source_headline": "Anglo Faces Copper-Mine Shutdown After Fresh Spill in Chile",
+      "source_url": "https://www.bloomberg.com/news/articles/2026-12-19/anglo-faces-copper-mine-shutdown-after-fresh-spill-in-chile",
+      "source_name": "Bloomberg",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-19T14:01:45Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-19T14:41:21Z",
+      "updated_at": "2026-12-19T14:41:21Z",
+      "decay_at": "2026-12-21T02:01:45Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-1a14a4d0e043",
       "idea_version": "IDEAV-86b092cbd38ec59a",
       "idea_version_started_at": "2026-12-19T10:15:57Z",
@@ -318869,9 +318881,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 562,
+    "total_count": 563,
     "shown_count": 499,
-    "hidden_count": 63,
+    "hidden_count": 64,
     "side_counts": {
       "long": {
         "total_count": 292,
@@ -318879,9 +318891,9 @@
         "hidden_count": 42
       },
       "short": {
-        "total_count": 271,
+        "total_count": 272,
         "shown_count": 250,
-        "hidden_count": 21
+        "hidden_count": 22
       }
     },
     "retention": {
@@ -318900,6 +318912,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-e8c55fdf66d6",
+        "idea_version": "IDEAV-18620a04b8bca032",
+        "idea_version_started_at": "2026-12-19T14:41:21Z",
+        "ticker": "AAL",
+        "company": "Anglo American",
+        "exchange": "LSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "A fresh spill in Chile risks a government-mandated shutdown of critical copper mining operations, directly threatening production volumes and cash flow.",
+        "why_now": "The news of the fresh spill and potential shutdown is live as of December 19, creating an immediate operational and regulatory overhang.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-242faf7e1a81"
+        ],
+        "primary_source_event_id": "EVT-242faf7e1a81",
+        "source_headlines": [
+          "Anglo Faces Copper-Mine Shutdown After Fresh Spill in Chile"
+        ],
+        "source_headline": "Anglo Faces Copper-Mine Shutdown After Fresh Spill in Chile",
+        "source_url": "https://www.bloomberg.com/news/articles/2026-12-19/anglo-faces-copper-mine-shutdown-after-fresh-spill-in-chile",
+        "source_name": "Bloomberg",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-19T14:01:45Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-19T14:41:21Z",
+        "updated_at": "2026-12-19T14:41:21Z",
+        "decay_at": "2026-12-21T02:01:45Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-21T02:01:45Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-6ebef1e53997",
         "idea_version": "IDEAV-473a5175f0e27cac",
@@ -355926,85 +356013,12 @@
         "archived_at": "2026-12-04T09:50:15Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-36876b9a411b",
-        "idea_version": "IDEAV-b6624767d519047a",
-        "idea_version_started_at": "2026-12-01T07:48:33Z",
-        "ticker": "ADBE",
-        "company": "Adobe",
-        "exchange": "NASDAQ",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The departure of a long-tenured CEO after 18 years introduces significant execution risk and uncertainty regarding the company's long-term strategic direction during a critical transition period.",
-        "why_now": "The CEO transition was announced on December 1, 2026, creating immediate uncertainty for investors.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-362574c7188b"
-        ],
-        "primary_source_event_id": "EVT-362574c7188b",
-        "source_headlines": [
-          "Adobe Ushers In A New Era With Anil Chakravarthy As CEO, Shantanu Narayen Passes The Baton After 18 Years"
-        ],
-        "source_headline": "Adobe Ushers In A New Era With Anil Chakravarthy As CEO, Shantanu Narayen Passes The Baton After 18 Years",
-        "source_url": "https://www.freepressjournal.in/business/adobe-ushers-in-a-new-era-with-anil-chakravarthy-as-ceo-shantanu-narayen-passes-the-baton-after-18-years",
-        "source_name": "Free Press Journal",
-        "materiality_max": 92,
-        "newest_source_at": "2026-12-01T06:03:22Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-01T07:48:33Z",
-        "updated_at": "2026-12-01T07:48:33Z",
-        "decay_at": "2026-12-02T18:03:22Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-04T09:50:15Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3503,
-    "live_count": 50,
+    "live_count": 49,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -356023,9 +356037,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 470,
-    "news_picked_today": 118,
-    "news_dropped_today": 352
+    "news_seen_today": 511,
+    "news_picked_today": 130,
+    "news_dropped_today": 381
   },
   "book_momentum": {
     "live_count": 8,
