@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T02:12:45Z",
+  "generated_at": "2026-12-22T02:16:51Z",
   "inbox": [
     {
       "inbox_id": "INB-20261222-065",
@@ -1127,6 +1127,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261222-140",
+      "headline": "Sensex Today | Stock Market Live Updates: GIFT Nifty up 40 points; JPMorgan downgrades IIFL Fin",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/stock-market-live-updates-sensex-nifty-50-expiry-today-psu-banks-boi-bom-sbi-iifl-sudarshan-chem-chola-share-price-liveblog-20058508.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-22T02:08:43Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "JPMorgan downgraded IIFL Finance, which is a material signal for the stock.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "JPMorgan downgraded IIFL Finance, which is a material signal for the stock.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "credit_rating_downgrade",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "credit_rating_downgrade"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "IIFL Finance",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261222-133",
       "headline": "International Flavors & Fragrances Inc. Reports Termination of Cooperation Agreement and Departure of Directors",
       "headline_en": null,
@@ -1897,55 +1946,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-138",
-      "headline": "Xpeng opens robotaxi service to public, starting with Guangzhou",
-      "headline_en": null,
-      "url": "https://cnevpost.com/2026/12/22/xpeng-opens-robotaxi-service-to-public/?ref=rss",
-      "source_name": "CnEVPost",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-22T01:58:23Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "Xpeng is expanding its commercial robotaxi operations to the public in Guangzhou.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 83,
-      "triage_reason": "Xpeng is expanding its commercial robotaxi operations to the public in Guangzhou.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "product"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Xpeng",
-          "ticker": null,
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -356898,9 +356898,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 823,
-    "news_picked_today": 164,
-    "news_dropped_today": 635
+    "news_seen_today": 853,
+    "news_picked_today": 171,
+    "news_dropped_today": 658
   },
   "book_momentum": {
     "live_count": 8,
