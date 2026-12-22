@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T01:59:58Z",
+  "generated_at": "2026-12-22T02:01:31Z",
   "inbox": [
     {
       "inbox_id": "INB-20261222-065",
@@ -474,6 +474,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261222-119",
+      "headline": "DTR: Dateline wins in Federal Court against Gladiator US1 (USC) [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.DTR?key=2924-03177726-2A1718420",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-22T01:46:57Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "Dateline Resources wins a Federal Court case against Gladiator US1, flagged as price-sensitive by the exchange.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "Dateline Resources wins a Federal Court case against Gladiator US1, flagged as price-sensitive by the exchange.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Dateline Resources Limited",
+          "ticker": "DTR",
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1870,55 +1919,6 @@
       "launched_signal_id": null,
       "triage_score": 81,
       "triage_reason": "Richard A. Hayne filed an amended Schedule 13D regarding his stake in Urban Outfitters Inc.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Urban Outfitters Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-097",
-      "headline": "SCHEDULE 13D/A - URBAN OUTFITTERS INC (0000912615) (Subject)",
-      "headline_en": null,
-      "url": "https://www.sec.gov/Archives/edgar/data/912615/000119312526505961/0001193125-26-505961-index.htm",
-      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-12-22T01:24:02Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "Urban Outfitters Inc. is the subject of an amended Schedule 13D filing.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 81,
-      "triage_reason": "Urban Outfitters Inc. is the subject of an amended Schedule 13D filing.",
       "region": "US",
       "relevance": "material",
       "materiality_pre_score": 55,
@@ -356901,9 +356901,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 710,
-    "news_picked_today": 133,
-    "news_dropped_today": 553
+    "news_seen_today": 734,
+    "news_picked_today": 138,
+    "news_dropped_today": 572
   },
   "book_momentum": {
     "live_count": 8,
