@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T06:05:12Z",
+  "generated_at": "2026-12-22T06:24:23Z",
   "inbox": [
     {
       "inbox_id": "INB-20261222-215",
@@ -1220,6 +1220,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261222-238",
+      "headline": "CKA: Passing of Director and Interim Board Appointment",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.CKA?key=2924-03177822-6A1361806",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-22T05:41:27Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "An unexpected director departure (death) with interim board appointment named; affects management continuity and governance stability.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "An unexpected director departure (death) with interim board appointment named; affects management continuity and governance stability.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 5,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "executive_exit",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "executive_exit",
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "CKA",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261222-119",
       "headline": "DTR: Dateline wins in Federal Court against Gladiator US1 (USC) [price-sensitive]",
       "headline_en": null,
@@ -1907,60 +1957,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-235",
-      "headline": "Commerzbank CEO, 3 Further BoMD Members Agree To Resign; UniCredit Withdraws No Confidence Request",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/commerzbank-ceo-3-further-bomd-members-agree-resign-unicredit-withdraws-no-confidence",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-22T05:14:04Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "Commerzbank CEO and board members are resigning, and UniCredit has withdrawn its no-confidence request, stabilizing the governance situation.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "Commerzbank CEO and board members are resigning, and UniCredit has withdrawn its no-confidence request, stabilizing the governance situation.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Commerzbank",
-          "ticker": null,
-          "listing_country": "DE"
-        },
-        {
-          "name": "UniCredit",
-          "ticker": null,
-          "listing_country": "IT"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -357056,9 +357052,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 7367,
-    "news_picked_today": 408,
-    "news_dropped_today": 3264
+    "news_seen_today": 8317,
+    "news_picked_today": 416,
+    "news_dropped_today": 3947
   },
   "book_momentum": {
     "live_count": 8,
