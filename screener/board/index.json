@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T17:46:31Z",
+  "generated_at": "2026-12-22T17:57:23Z",
   "inbox": [
     {
       "inbox_id": "INB-20261222-558",
@@ -988,6 +988,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261222-637",
+      "headline": "Nama Chemicals suffers SAR 164.5m accumulated losses",
+      "headline_en": null,
+      "url": "https://english.mubasher.info/news/21594373/Nama-Chemicals-suffers-SAR-164-5m-accumulated-losses",
+      "source_name": "Mubasher — Saudi Tadawul (TDWL) News, English",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-22T14:52:08Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "Nama Chemicals reported accumulated losses of SAR 164.5 million, indicating significant financial distress.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Nama Chemicals reported accumulated losses of SAR 164.5 million, indicating significant financial distress.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nama Chemicals",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261222-568",
       "headline": "AAR CORP. Completes Acquisition of 65% Controlling Interest in MRO Holdings",
       "headline_en": null,
@@ -1941,61 +1990,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-384",
-      "headline": "Blackstone-IIFL Finance deal: ₹5,000 crore investment to proceed despite tax notice worth up to ₹9,292 crore",
-      "headline_en": null,
-      "url": "https://www.businesstoday.in/latest/corporate/story/blackstone-iifl-finance-deal-rs5000-crore-investment-to-proceed-despite-tax-notice-worth-up-to-rs9292-crore-574906-2026-12-22?utm_source=rssfeed",
-      "source_name": "Business Today",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-22T06:19:12Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "Blackstone ₹5,000 crore investment in IIFL Finance proceeding despite pending tax notice up to ₹9,292 crore; material capital raise and material contingent liability for IIFL Finance.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Blackstone ₹5,000 crore investment in IIFL Finance proceeding despite pending tax notice up to ₹9,292 crore; material capital raise and material contingent liability for IIFL Finance.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna",
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "IIFL Finance",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "Blackstone Inc.",
-          "ticker": "BX",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -356879,9 +356873,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 229259,
-    "news_picked_today": 1305,
-    "news_dropped_today": 14546
+    "news_seen_today": 230520,
+    "news_picked_today": 1320,
+    "news_dropped_today": 14603
   },
   "book_momentum": {
     "live_count": 8,
