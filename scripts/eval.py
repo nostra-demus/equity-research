@@ -342,6 +342,9 @@ from verify_evidence_checks import AZ_DATE, eval_az_contradiction_sweep
 # Check BM (verify-evidence verdict floor) lives in the same module, for the same two callers (this
 # harness + the live /research:full Step 10B.2 F30 stamp). See the BM_DATE comment block there.
 from verify_evidence_checks import BM_DATE, eval_bm_verdict_floor
+# Check BS (a re-audit moves a scored conclusion only on a named new finding) — same function the audit
+# commands run live through `research_audit_outcome.py --drift`.
+from research_audit_outcome import audit_pairs, eval_bs_audit_drift
 
 # ── Check Y (§11 data-sufficiency cap) — module-level so `eval.py selftest` can drive it ──
 # CLAUDE.md §11 / synthesizer.md Rating Cap Rules: data_sufficiency_score < 30 → the decision MUST be the
@@ -3575,6 +3578,34 @@ if scope=="selftest":
         print(("  [ok] " if ok else "  [BAD] ")+f"BR malformed -> {_mf!r} (want None)")
         if not ok: bad+=1
 
+    # ---- check BS: a re-audit may move a scored conclusion only by naming a new finding (advisory) ----
+    _bsE={"edge_score":35,"gap_direction":"overvalued","variant_perception_quality":"Weak","is_exploitable":False,"engine_view":"Base $331.56","notes":"n1"}
+    _bsP={"verdict":"Survives","recommended_confidence":53,"recommended_rating_cap":"","killer_risk":"WACC choice","overconfidence_flags":["Price is 26 days stale"]}
+    _bsC={"prior_report":"p.json","changed_fields":["recommended_confidence"],"new_finding":"Diluted shares omit 5.353m note shares","evidence":"[valuation/01, §2]"}
+    bscases=[
+        ("expectations_gap",_bsE,dict(_bsE,notes="n2"),[]),                                   # notes only
+        ("expectations_gap",_bsE,dict(_bsE,edge_score=35.0),[]),                              # 35 == 35.0
+        ("expectations_gap",_bsE,dict(_bsE,edge_score=25,gap_direction="fairly priced",notes="n2"),["edge_score 35 -> 25","every analytical field is identical"]),  # V_2026-09-23
+        ("expectations_gap",_bsE,dict(_bsE,edge_score=25,engine_view="Base $300"),["with no change_from_prior"]),
+        ("pre_mortem",_bsP,dict(_bsP,killer_risk="reworded"),[]),                             # reworded, same conclusion
+        ("pre_mortem",dict(_bsP,recommended_rating_cap="cap at Watchlist"),dict(_bsP,recommended_rating_cap="Watchlist"),[]),  # legacy prefix
+        ("pre_mortem",_bsP,dict(_bsP,recommended_confidence=48),["recommended_confidence 53 -> 48"]),
+        ("pre_mortem",_bsP,dict(_bsP,recommended_confidence=48,change_from_prior=_bsC),[]),   # owned
+        ("pre_mortem",dict(_bsP,recommended_confidence=48),dict(_bsP,change_from_prior=_bsC),[]),  # a raise is owned the same way
+        ("pre_mortem",_bsP,dict(_bsP,recommended_confidence=48,change_from_prior=dict(_bsC,new_finding="price is 26 days  stale")),["already stated"]),
+        ("pre_mortem",_bsP,dict(_bsP,recommended_confidence=48,change_from_prior=dict(_bsC,new_finding=" ",evidence=None)),["new_finding is blank","evidence is blank"]),
+        ("pre_mortem",_bsP,dict(_bsP,recommended_confidence=48,change_from_prior=dict(_bsC,prior_report="x.json")),["prior_report must be"]),
+        ("pre_mortem",_bsP,dict(_bsP,verdict="Survives with haircut",recommended_confidence=48,change_from_prior=_bsC),["changed_fields must list exactly"]),
+        ("pre_mortem",_bsP,dict(_bsP,recommended_confidence=48,change_from_prior=dict(_bsC,changed_fields=[["x"]])),["changed_fields must list exactly"]),
+        ("pre_mortem",_bsP,dict(_bsP,recommended_confidence=48,change_from_prior="because"),["with no change_from_prior"]),
+        ("pre_mortem",_bsP,[],["not a JSON object"]),
+    ]
+    for _k,_a,_b,_want in bscases:
+        got=eval_bs_audit_drift(_k,"p.json",_a,_b); j="\n".join(got)
+        ok=bool(got)==bool(_want) and all(w in j for w in _want)
+        print(("  [ok] " if ok else "  [BAD] ")+f"BS {_k} -> {got!r} (want {_want!r})")
+        if not ok: bad+=1
+
     # ---- check AW: a kill criterion whose own monitor event ELAPSED and was never checked (advisory) ----
     _aw_open      = {"criterion":"c1","monitor":"FY2026 results release (~March 2027)"}
     _aw_iso       = {"criterion":"c2","monitor":"resolves 2026-07-22"}
@@ -5804,6 +5835,15 @@ for drp in runs:
                              "read and why it changed (a §20 error class), or carry the prior status forward; "
                              "run /research:review-decisions to adjudicate; informational only, does not affect "
                              "pass/gate_eligible/suite_pass"})
+    # BS: a later pre-mortem / expectations-gap report moved a scored conclusion without naming what was new.
+    # ADVISORY: sealed audits are immutable, so a finding here cannot be fixed in place. The live control is
+    # the --drift step each audit command runs on its own unsealed report.
+    try: _bsr=[f"{_n}: {_i}" for _k,_pn,_p,_n,_l in audit_pairs(run) for _i in eval_bs_audit_drift(_k,_pn,_p,_l)]
+    except (OSError,ValueError) as ex: _bsr=[f"audit versions unreadable ({ex})"]
+    if _bsr:
+        retro.append({"check":"BS_audit_drift","status":"ADVISORY","detail":"; ".join(_bsr),
+                      "note":"treat the later score as carrying re-audit noise, not new evidence (CLAUDE.md §3); "
+                             "informational only, does not affect pass/gate_eligible/suite_pass"})
     # AW: kill criteria whose own named monitor event has ELAPSED and that no outcome review dated on/after
     # that event has settled in kill_criteria_results[]. Advisory by construction — same reason as AS:
     # overdue-ness is the calendar, not a defect in the run.
@@ -5952,6 +5992,11 @@ FRAMEWORK_CONTRACTS[".claude/commands/research/full.md"] += ["eval_bq_forecast_s
 FRAMEWORK_CONTRACTS[".claude/agents/synthesizer.md"] += ["check BQ", "settles_on"]
 FRAMEWORK_CONTRACTS["frameworks/DECISION_LEDGER.md"] += ["check BQ", "settles_on"]
 FRAMEWORK_CONTRACTS.setdefault(".claude/commands/research/review-decisions.md", []).append("settles_on")
+# Check BS: the rule lives in the two audit commands and the --drift action; losing either re-opens silent drift.
+for _bs_path in (".claude/commands/research/pre-mortem.md", ".claude/commands/research/expectations-gap.md"):
+    FRAMEWORK_CONTRACTS.setdefault(_bs_path, []).extend(["check BS", "change_from_prior", "--drift"])
+FRAMEWORK_CONTRACTS[".claude/commands/research/full.md"] += ["check BS", "--drift"]
+FRAMEWORK_CONTRACTS.setdefault("scripts/research_audit_outcome.py", []).extend(["eval_bs_audit_drift", "audit_pairs", "SCORED"])
 # Check AW × reviews: a kill criterion is settled only by a review's kill_criteria_results[] row — the
 # authoring rule, the schema field, and the live tracker's review read-back must not silently disappear.
 FRAMEWORK_CONTRACTS[".claude/commands/research/review-decisions.md"] += ["kill_criteria_results", "criterion_index", "A `triggered` row binds `thesis_status`"]

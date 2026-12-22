@@ -20,6 +20,80 @@ MARK = "PROVISIONAL — the automated finish-gate"
 WARNING_HEADER = "> ⚠️ **PROVISIONAL — the automated finish-gate found an integrity issue; this thesis was committed UNVERIFIED.**"
 REPAIR = ".evidence_repair_attempted.json"
 STABILIZE = ".audit_reconciliation_attempted.json"
+# Check BS: the conclusions of each audit that reach the published record (outcome() above the seal), or
+# that a reader takes as its verdict. A later version may move one only by naming what is new.
+SCORED = {
+    "pre_mortem": ("verdict", "recommended_confidence", "recommended_rating_cap"),
+    "expectations_gap": ("variant_perception_quality", "gap_direction", "edge_score", "is_exploitable"),
+}
+_BOOKKEEPING = {"performed_at", "final_thesis_sha256", "decision_record_sha256", "decision_record_hash_basis",
+                "confidence_haircut", "survives", "notes", "change_from_prior"}
+
+
+def eval_bs_audit_drift(kind, prior_name, prior, latest):
+    """Issues where `latest` moves a scored conclusion of `prior` without naming a new finding ([] = pass).
+
+    A re-audit is a fresh model pass, so its score carries sampling noise. An unexplained move is either
+    published as if it were evidence or strands a finished run at the one-shot reconciliation. This tests
+    that the reason is stated and is not already in the prior report; it cannot judge whether it is sound.
+    """
+    def norm(value):
+        if isinstance(value, str):
+            return " ".join(re.sub(r"^cap at ", "", value.strip(), flags=re.I).split()).casefold()
+        return value
+
+    def leaves(value):
+        if isinstance(value, dict):
+            value = list(value.values())
+        if isinstance(value, list):
+            return [text for item in value for text in leaves(item)]
+        return [norm(value)] if isinstance(value, str) else []
+
+    if not isinstance(prior, dict) or not isinstance(latest, dict):
+        return [f"{kind}: report is not a JSON object"]
+    changed = [key for key in SCORED[kind] if norm(prior.get(key)) != norm(latest.get(key))]
+    if not changed:
+        return []
+    moves = ", ".join(f"{key} {prior.get(key)!r} -> {latest.get(key)!r}" for key in changed)
+    head = f"{kind}: {moves} against {prior_name}"
+    reason = latest.get("change_from_prior")
+    if not isinstance(reason, dict):
+        body = set(prior) | set(latest)
+        same = all(prior.get(key) == latest.get(key) for key in body - _BOOKKEEPING - set(SCORED[kind]))
+        return [f"{head} with no change_from_prior"
+                + (" — every analytical field is identical to the prior report" if same else "")]
+    issues = []
+    if reason.get("prior_report") != prior_name:
+        issues.append(f"{head}: change_from_prior.prior_report must be {prior_name!r}")
+    fields = reason.get("changed_fields")
+    if (not isinstance(fields, list) or not all(isinstance(item, str) for item in fields)
+            or set(fields) != set(changed)):
+        issues.append(f"{head}: change_from_prior.changed_fields must list exactly {changed}")
+    for key in ("new_finding", "evidence"):
+        if not isinstance(reason.get(key), str) or not reason[key].strip():
+            issues.append(f"{head}: change_from_prior.{key} is blank")
+    finding = reason.get("new_finding")
+    if isinstance(finding, str) and finding.strip() and any(norm(finding) in text for text in leaves(prior)):
+        issues.append(f"{head}: change_from_prior.new_finding is already stated in {prior_name}, so it was already weighed")
+    return issues
+
+
+def audit_versions(run_path, kind):
+    """Canonical reports of one kind, oldest first, by numeric version."""
+    from create_idea_projection_manifest import VERSIONED
+    rows = [(int(match.group(1) or 1), path) for path in Path(run_path).glob("*.json")
+            if (match := VERSIONED[kind].fullmatch(path.name))]
+    return [path for _, path in sorted(rows)]
+
+
+def audit_pairs(run_path, latest_only=False):
+    """(kind, prior name, prior, latest name, latest) for consecutive versions, or only the newest pair."""
+    for kind in SCORED:
+        paths = audit_versions(run_path, kind)
+        pairs = list(zip(paths, paths[1:]))
+        for before, after in pairs[-1:] if latest_only else pairs:
+            prior, latest = (json.loads(path.read_text(encoding="utf-8")) for path in (before, after))
+            yield kind, before.name, prior, after.name, latest
 
 
 def outcome(decision, audits):
@@ -150,6 +224,12 @@ def run(run_root, action, repo=None):
     lock = os.open(run_path, os.O_RDONLY)
     try:
         fcntl.flock(lock, fcntl.LOCK_EX)
+        if action == "drift":  # read-only, consumes no attempt
+            issues = [f"{name}: {issue}" for kind, prior_name, prior, name, latest in audit_pairs(run_path, latest_only=True)
+                      for issue in eval_bs_audit_drift(kind, prior_name, prior, latest)]
+            if issues:
+                raise ValueError("unexplained audit drift — " + "; ".join(issues))
+            return {"status": "explained"}
         if any((run_path / name).exists() for name in ("idea_projection_manifest.json", "idea_admission.json")):
             raise ValueError("sealed runs cannot be reconciled or repaired")
         paths = {name: str(run_path / f"{name}.{'md' if name == 'final_thesis' else 'json'}")
@@ -201,7 +281,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run_root")
     actions = parser.add_mutually_exclusive_group(required=True)
-    for action in ("check", "apply", "claim-repair", "hashes"):
+    for action in ("check", "apply", "claim-repair", "hashes", "drift"):
         actions.add_argument("--" + action, dest="action", action="store_const", const=action)
     args = parser.parse_args()
     try:

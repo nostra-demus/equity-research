@@ -113,6 +113,11 @@ RETROSPECTIVE_ONLY = {
         "which a freshly-finishing /research:full run never has (it has none at publish), so it cannot "
         "run in the per-thesis finish gate; it fires at review time over the data stream, advisory by "
         "construction (never fatal), like AS/AW. The forward fix is the review-decisions authoring rule.",
+    "eval_bs_audit_drift":
+        "CLAUDE.md §3 re-audit consistency check — live in the audit commands themselves "
+        "(pre-mortem.md / expectations-gap.md run `research_audit_outcome.py --drift` on the report "
+        "they just wrote, and full.md Step 10B.3A requires it), where the author can still correct an "
+        "unsealed report. Retrospectively it is advisory, because a sealed audit is immutable.",
     "eval_statistic_label":
         "A PREVENTIVE check over 02's markdown prose (the min-max range printed under the word "
         "'percentile'); the thesis finish gate enforces valuation basis through the sidecar "

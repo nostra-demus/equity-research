@@ -109,6 +109,27 @@ report, compute SHA-256 over the exact bytes you audited (`sha256sum` on Linux o
 and record both lowercase 64-hex digests. If either path or digest cannot be recorded, stop and do not emit
 a report that could later be mistaken for an audit of different bytes.
 
+**Re-audit rule (check BS — a score moves only on a new finding).** If an earlier `expectations_gap*.json` exists in
+this run, read the highest-numbered one before scoring. Audit the current bytes with fresh eyes, then compare.
+Where you found nothing that report had not already weighed, carry its `variant_perception_quality`, `gap_direction`, `edge_score` and `is_exploitable` forward unchanged: a second
+reading of the same evidence is sampling noise, not information. Where you did find something new — a defect it
+missed, a figure since corrected, a passage a repair or rerun changed — charge it in full, in either direction the
+evidence supports, and add this object to your report:
+
+```json
+"change_from_prior": {
+  "prior_report": "expectations_gap.json",
+  "changed_fields": ["edge_score"],
+  "new_finding": "what this audit found that the prior report does not contain",
+  "evidence": "[file, section] citation for it"
+}
+```
+
+Never drop or soften a real new finding to avoid writing this object. After writing the report, run
+`python3 scripts/research_audit_outcome.py <RUN_ROOT> --drift`. It is read-only and consumes no attempt. If it
+fails, correct the report you just wrote, in this same pass: name the new finding, or restore the prior
+conclusion if there is none. Never edit an earlier report, and never launch another audit to clear it.
+
 Conventions: valid JSON; no fences/comments/trailing commas; `null`/`""`/`[]`/`{}` for unknowns; never fabricate. Validate: `python3 -m json.tool "<file>" >/tmp/expgap_check.json`. Fix if invalid. Confirm no original artifact was modified.
 
 ## 8. Human summary
