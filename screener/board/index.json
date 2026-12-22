@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T03:08:03Z",
+  "generated_at": "2026-12-22T03:09:49Z",
   "inbox": [
     {
       "inbox_id": "INB-20261222-065",
@@ -313465,6 +313465,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-7ee47714cf50",
+      "idea_version": "IDEAV-d3b8c6453e3f3e7f",
+      "idea_version_started_at": "2026-12-22T03:08:48Z",
+      "ticker": "6758.T",
+      "company": "Sony Group Corporation",
+      "exchange": "Tokyo Stock Exchange",
+      "direction": "pair",
+      "pair_with": "7740.T",
+      "reason": "Sony terminates acquisition of Tamron, avoiding integration risk and cost in volatile markets while Tamron loses the deal premium and faces re-rating as a standalone lens maker.",
+      "why_now": "Deal termination announced December 22, 2026 per Japan Times report.",
+      "conviction": 62,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "pair_trade",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-938c591decea"
+      ],
+      "primary_source_event_id": "EVT-938c591decea",
+      "source_headlines": [
+        "Sony scuttles takeover of lens-maker Tamron in volatile market"
+      ],
+      "source_headline": "Sony scuttles takeover of lens-maker Tamron in volatile market",
+      "source_url": "https://www.japantimes.co.jp/business/2026/12/22/companies/sony-tamron-takeover-abandon/",
+      "source_name": "The Japan Times",
+      "materiality_max": 96,
+      "newest_source_at": "2026-12-22T02:25:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-22T03:08:48Z",
+      "updated_at": "2026-12-22T03:08:48Z",
+      "decay_at": "2026-12-23T14:25:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-828c99426cfb",
       "idea_version": "IDEAV-b1f69326ea012727",
       "idea_version_started_at": "2026-12-22T01:28:18Z",
@@ -315892,76 +315962,6 @@
       "surfaced_at": "2026-12-19T13:25:50Z",
       "updated_at": "2026-12-19T13:25:50Z",
       "decay_at": "2026-12-21T00:32:35Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-223d1a718d78",
-      "idea_version": "IDEAV-998741660446a071",
-      "idea_version_started_at": "2026-12-19T04:29:56Z",
-      "ticker": "VATE",
-      "company": "INNOVATE Corp.",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company has entered into a forbearance agreement following redemption defaults, signaling severe liquidity stress and potential equity dilution or restructuring.",
-      "why_now": "The news of the default and forbearance agreement was reported on 2026-12-19.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 67,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-899f88b1c0f4"
-      ],
-      "primary_source_event_id": "EVT-899f88b1c0f4",
-      "source_headlines": [
-        "INNOVATE Corp. Reports Redemption Defaults and Enters Into Forbearance Agreement"
-      ],
-      "source_headline": "INNOVATE Corp. Reports Redemption Defaults and Enters Into Forbearance Agreement",
-      "source_url": "https://www.nasdaq.com/articles/innovate-corp-reports-redemption-defaults-and-enters-forbearance-agreement",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-19T02:58:58Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-19T04:29:56Z",
-      "updated_at": "2026-12-19T04:29:56Z",
-      "decay_at": "2026-12-20T14:58:58Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -319753,9 +319753,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 555,
+    "total_count": 554,
     "shown_count": 499,
-    "hidden_count": 56,
+    "hidden_count": 55,
     "side_counts": {
       "long": {
         "total_count": 289,
@@ -319763,23 +319763,23 @@
         "hidden_count": 39
       },
       "short": {
-        "total_count": 267,
+        "total_count": 266,
         "shown_count": 250,
-        "hidden_count": 17
+        "hidden_count": 16
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2934,
-      "oldest_retained_at": "2026-12-01T17:23:29Z",
+      "evicted_count": 2935,
+      "oldest_retained_at": "2026-12-01T23:12:02Z",
       "side_counts": {
         "long": {
           "evicted_count": 1839,
           "oldest_retained_at": "2026-12-10T12:58:56Z"
         },
         "short": {
-          "evicted_count": 1099,
-          "oldest_retained_at": "2026-12-01T17:23:29Z"
+          "evicted_count": 1100,
+          "oldest_retained_at": "2026-12-01T23:12:02Z"
         }
       }
     },
@@ -323934,8 +323934,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-20T14:58:58Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-22T03:09:07Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -356891,8 +356891,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3531,
-    "live_count": 41,
+    "surfaced_total": 3532,
+    "live_count": 42,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
