@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T09:29:24Z",
+  "generated_at": "2026-12-22T09:36:17Z",
   "inbox": [
     {
       "inbox_id": "INB-20261222-255",
@@ -1502,6 +1502,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261222-439",
+      "headline": "SDF: Suspension from Quotation [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.SDF?key=2924-03177926-2A1718488",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-22T08:20:18Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "Company suspended from quotation, indicating a significant operational or regulatory issue.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "Company suspended from quotation, indicating a significant operational or regulatory issue.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SDF",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261222-024",
       "headline": "SDF: Scheme of Arrangement approved by Court and is Effective [price-sensitive]",
       "headline_en": null,
@@ -1933,49 +1982,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-115",
-      "headline": "US readies rule to bar Chinese companies from American cloud access",
-      "headline_en": null,
-      "url": "https://www.businesstimes.com.sg/international/us-readies-rule-bar-chinese-companies-american-cloud-access",
-      "source_name": "The Business Times (Singapore)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-22T01:42:49Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "New US rules restricting Chinese companies from cloud access represent a significant regulatory and operational risk for the sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "New US rules restricting Chinese companies from cloud access represent a significant regulatory and operational risk for the sector.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -314768,77 +314774,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-502a06f9e6c0",
-      "idea_version": "IDEAV-d4878363ad59d59a",
-      "idea_version_started_at": "2026-12-20T21:36:39Z",
-      "ticker": "WRX",
-      "company": "Western Ridge Mines",
-      "exchange": "ASX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Western Ridge has officially completed its acquisition of the Murchison Gold-Antimony Project, adding high-grade gold and critical mineral antimony assets to its asset base.",
-      "why_now": "The transaction completion was formally announced to the market on December 20, 2026.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-887639a023cc"
-      ],
-      "primary_source_event_id": "EVT-887639a023cc",
-      "source_headlines": [
-        "WRX: Western Ridge Completes Murchison Gold-Antimony Acquisition [price-sensitive]"
-      ],
-      "source_headline": "WRX: Western Ridge Completes Murchison Gold-Antimony Acquisition [price-sensitive]",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.WRX?key=2924-03176805-6A1361398",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-20T21:31:36Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-20T21:36:39Z",
-      "updated_at": "2026-12-20T21:36:39Z",
-      "decay_at": "2026-12-22T09:31:36Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-1202c733deac",
       "idea_version": "IDEAV-98cee6328f495100",
       "idea_version_started_at": "2026-12-22T03:56:13Z",
@@ -317818,6 +317753,77 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-502a06f9e6c0",
+      "idea_version": "IDEAV-d4878363ad59d59a",
+      "idea_version_started_at": "2026-12-20T21:36:39Z",
+      "ticker": "WRX",
+      "company": "Western Ridge Mines",
+      "exchange": "ASX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Western Ridge has officially completed its acquisition of the Murchison Gold-Antimony Project, adding high-grade gold and critical mineral antimony assets to its asset base.",
+      "why_now": "The transaction completion was formally announced to the market on December 20, 2026.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-887639a023cc"
+      ],
+      "primary_source_event_id": "EVT-887639a023cc",
+      "source_headlines": [
+        "WRX: Western Ridge Completes Murchison Gold-Antimony Acquisition [price-sensitive]"
+      ],
+      "source_headline": "WRX: Western Ridge Completes Murchison Gold-Antimony Acquisition [price-sensitive]",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.WRX?key=2924-03176805-6A1361398",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-20T21:31:36Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-20T21:36:39Z",
+      "updated_at": "2026-12-20T21:36:39Z",
+      "decay_at": "2026-12-22T09:31:36Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-ae786a1903f6",
       "idea_version": "IDEAV-f00de245dd12dd15",
       "idea_version_started_at": "2026-12-20T19:51:29Z",
@@ -319916,14 +319922,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 553,
+    "total_count": 554,
     "shown_count": 499,
-    "hidden_count": 54,
+    "hidden_count": 55,
     "side_counts": {
       "long": {
-        "total_count": 289,
+        "total_count": 290,
         "shown_count": 250,
-        "hidden_count": 39
+        "hidden_count": 40
       },
       "short": {
         "total_count": 265,
@@ -319947,6 +319953,80 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-502a06f9e6c0",
+        "idea_version": "IDEAV-d4878363ad59d59a",
+        "idea_version_started_at": "2026-12-20T21:36:39Z",
+        "ticker": "WRX",
+        "company": "Western Ridge Mines",
+        "exchange": "ASX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Western Ridge has officially completed its acquisition of the Murchison Gold-Antimony Project, adding high-grade gold and critical mineral antimony assets to its asset base.",
+        "why_now": "The transaction completion was formally announced to the market on December 20, 2026.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-887639a023cc"
+        ],
+        "primary_source_event_id": "EVT-887639a023cc",
+        "source_headlines": [
+          "WRX: Western Ridge Completes Murchison Gold-Antimony Acquisition [price-sensitive]"
+        ],
+        "source_headline": "WRX: Western Ridge Completes Murchison Gold-Antimony Acquisition [price-sensitive]",
+        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.WRX?key=2924-03176805-6A1361398",
+        "source_name": "ASX (Australia Exchange Filing)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-20T21:31:36Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-20T21:36:39Z",
+        "updated_at": "2026-12-20T21:36:39Z",
+        "decay_at": "2026-12-22T09:31:36Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-22T09:31:36Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-ae786a1903f6",
         "idea_version": "IDEAV-f00de245dd12dd15",
@@ -348241,81 +348321,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-84b717ff403d",
-        "idea_version": "IDEAV-a44eee2721793f68",
-        "idea_version_started_at": "2026-12-11T04:40:25Z",
-        "ticker": "MTARTECH",
-        "company": "MTAR Technologies",
-        "exchange": "NSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company is expanding its manufacturing capacity with a 60-acre land acquisition and a Rs 1,000-crore investment, signaling significant long-term revenue growth potential.",
-        "why_now": "The MoU with the Telangana government was announced today, December 11, 2026.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-244a06fb7188"
-        ],
-        "primary_source_event_id": "EVT-244a06fb7188",
-        "source_headlines": [
-          "MTAR Technologies shares in focus as it signs MoU with Telangana govt to secure 60 acres land, plans Rs 1,000-cr investment"
-        ],
-        "source_headline": "MTAR Technologies shares in focus as it signs MoU with Telangana govt to secure 60 acres land, plans Rs 1,000-cr investment",
-        "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/mtar-technologies-shares-in-focus-as-it-signs-mou-with-telangana-govt-to-secure-60-acres-land-plans-rs-1000-cr-investment/articleshow/136642163.cms",
-        "source_name": "The Economic Times",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-11T04:04:47Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-11T04:40:25Z",
-        "updated_at": "2026-12-11T04:40:25Z",
-        "decay_at": "2026-12-12T16:04:47Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-14T04:19:51Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-5ee4b721317d",
         "idea_version": "IDEAV-42d6aac9f49d87c5",
         "idea_version_started_at": "2026-12-11T04:40:25Z",
@@ -357056,7 +357061,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3538,
-    "live_count": 45,
+    "live_count": 44,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -357075,9 +357080,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 39745,
-    "news_picked_today": 692,
-    "news_dropped_today": 5885
+    "news_seen_today": 39967,
+    "news_picked_today": 717,
+    "news_dropped_today": 5932
   },
   "book_momentum": {
     "live_count": 8,
