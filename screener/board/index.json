@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T06:31:30Z",
+  "generated_at": "2026-12-22T06:40:23Z",
   "inbox": [
     {
       "inbox_id": "INB-20261222-215",
@@ -1623,6 +1623,61 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261222-254",
+      "headline": "China Mobile places $3.9 billion order for 52,000 AI chips, all from Huawei’s Ascend ecosystem",
+      "headline_en": null,
+      "url": "https://technode.com/2026/12/22/china-mobile-places-3-9-billion-order-for-52000-ai-chips-all-from-huaweis-ascend-ecosystem/",
+      "source_name": "TechNode",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-22T06:20:12Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "China Mobile orders $3.9 billion of AI chips exclusively from Huawei, securing supply-chain self-sufficiency and reducing Western semiconductor dependence.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 93,
+      "triage_reason": "China Mobile orders $3.9 billion of AI chips exclusively from Huawei, securing supply-chain self-sufficiency and reducing Western semiconductor dependence.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex",
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "China Mobile",
+          "ticker": null,
+          "listing_country": "CN"
+        },
+        {
+          "name": "Huawei",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261222-248",
       "headline": "IIFL Finance Shares Fall For Second Straight Day Amid ₹9,292 Crore Tax Penalty Row Over Gold Loan Repayments",
       "headline_en": null,
@@ -1917,55 +1972,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-057",
-      "headline": "iRhythm Holdings, Inc. Reaches Preliminary Settlement With DOJ",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/irhythm-holdings-inc-reaches-preliminary-settlement-doj",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-22T00:18:47Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "Preliminary settlement with the DOJ reduces legal uncertainty.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "Preliminary settlement with the DOJ reduces legal uncertainty.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "iRhythm Holdings",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
