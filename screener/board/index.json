@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T08:45:10Z",
+  "generated_at": "2026-12-22T09:20:28Z",
   "inbox": [
     {
       "inbox_id": "INB-20261222-255",
@@ -1058,6 +1058,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261222-414",
+      "headline": "SHANGHAI IND H (00363): VOLUNTARY ANNOUNCEMENT - PROPOSED SPIN-OFF AND SEPARATE LISTING OF A COMMERCIAL REAL ESTATE INVESTMENT TRUST IN RESPECT OF THE QINGDAO PROPERTIES",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1222/2026122200280.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-22T08:31:00Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "Proposed spin-off and separate listing of commercial REIT for Qingdao properties; material capital and governance restructuring.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Proposed spin-off and separate listing of commercial REIT for Qingdao properties; material capital and governance restructuring.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna",
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Shanghai Industrial Holdings",
+          "ticker": "00363",
+          "listing_country": "HK"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261222-343",
       "headline": "Deadly drone strike in Iraq sparks calls for revenge in Iran",
       "headline_en": null,
@@ -1550,6 +1600,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261222-416",
+      "headline": "CLX: Profit Guidance [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.CLX?key=2924-03177928-6A1361869",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-22T08:22:53Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "ASX-listed company CLX issued profit guidance marked price-sensitive, a high-signal disclosure, but headline omits direction (raise/cut/hold) and magnitude versus consensus.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "ASX-listed company CLX issued profit guidance marked price-sensitive, a high-signal disclosure, but headline omits direction (raise/cut/hold) and magnitude versus consensus.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 7,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "guidance_change",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "CLX",
+          "ticker": "CLX",
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261222-195",
       "headline": "ZJXC B2912-R (85537): PUBLICATION OF THE OFFERING CIRCULAR - CNY1,928,000,000 2.40 PER CENT. BONDS DUE 2029 ISSUED BY ZHEJIANG XINCHANG INVESTMENT AND DEVELOPMENT HOLDING CO., LTD.",
       "headline_en": null,
@@ -1871,109 +1970,6 @@
       "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-171",
-      "headline": "VEN: Execution of finance facility [price-sensitive]",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.VEN?key=2924-03177756-2A1718442",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-22T03:04:02Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "Vintage Energy (VEN) has executed a finance facility, which is flagged as price-sensitive for the small-cap energy company.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "Vintage Energy (VEN) has executed a finance facility, which is flagged as price-sensitive for the small-cap energy company.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 7,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "debt_credit",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Vintage Energy Ltd",
-          "ticker": "VEN",
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-389",
-      "headline": "France’s Safran Signs $570 Million Deal for American Engine-Parts Maker TGS",
-      "headline_en": null,
-      "url": "https://www.wsj.com/business/deals/frances-safran-signs-570-million-deal-for-american-engine-parts-maker-tgs-39662387?mod=pls_whats_news_us_business_f",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-22T07:27:00Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "Safran signed a 570 million dollar deal to acquire engine-parts maker TGS.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "Safran signed a 570 million dollar deal to acquire engine-parts maker TGS.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Safran",
-          "ticker": null,
-          "listing_country": "FR"
-        },
-        {
-          "name": "TGS",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -357073,9 +357069,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 35347,
-    "news_picked_today": 681,
-    "news_dropped_today": 5848
+    "news_seen_today": 38293,
+    "news_picked_today": 691,
+    "news_dropped_today": 5862
   },
   "book_momentum": {
     "live_count": 8,
