@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T11:20:58Z",
+  "generated_at": "2026-12-22T11:27:57Z",
   "inbox": [
     {
       "inbox_id": "INB-20261222-457",
@@ -1896,6 +1896,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261222-480",
+      "headline": "Abu Dhabi moves to expand alternative investment market with $500 million hedge fund",
+      "headline_en": null,
+      "url": "https://economymiddleeast.com/news/abu-dhabi-moves-to-expand-alternative-investment-market-with-500-million-hedge-fund/?utm_source=rss&utm_medium=rss&utm_campaign=abu-dhabi-moves-to-expand-alternative-investment-market-with-500-million-hedge-fund",
+      "source_name": "Economy Middle East",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-22T10:00:30Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "Abu Dhabi is launching a $500 million hedge fund to expand its alternative investment market.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "Abu Dhabi is launching a $500 million hedge fund to expand its alternative investment market.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Abu Dhabi Investment Authority",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261222-417",
       "headline": "Reckitt Cuts Revenue Outlook on Demand Slump in China",
       "headline_en": null,
@@ -1940,55 +1989,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-416",
-      "headline": "CLX: Profit Guidance [price-sensitive]",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.CLX?key=2924-03177928-6A1361869",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-22T08:22:53Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "ASX-listed company CLX issued profit guidance marked price-sensitive, a high-signal disclosure, but headline omits direction (raise/cut/hold) and magnitude versus consensus.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "ASX-listed company CLX issued profit guidance marked price-sensitive, a high-signal disclosure, but headline omits direction (raise/cut/hold) and magnitude versus consensus.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 7,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "guidance_change",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "CLX",
-          "ticker": "CLX",
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -356873,9 +356873,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 54415,
-    "news_picked_today": 837,
-    "news_dropped_today": 8314
+    "news_seen_today": 54635,
+    "news_picked_today": 856,
+    "news_dropped_today": 8343
   },
   "book_momentum": {
     "live_count": 8,
