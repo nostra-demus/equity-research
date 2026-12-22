@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T14:44:50Z",
+  "generated_at": "2026-12-22T14:53:10Z",
   "inbox": [
     {
       "inbox_id": "INB-20261222-558",
@@ -782,6 +782,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261222-559",
+      "headline": "SIFCO Industries, Inc. Enters Into Merger Agreement to Be Acquired by Affiliates of Arcline Investment Management for $32.34 Per Share in Cash",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/sifco-industries-inc-enters-merger-agreement-be-acquired-affiliates-arcline-investment",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-22T13:59:16Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "SIFCO Industries to be acquired for $32.34 per share in cash.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SIFCO Industries to be acquired for $32.34 per share in cash.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SIFCO Industries",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1941,55 +1990,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-531",
-      "headline": "425 - SmartKem, Inc. (0001817760) (Subject)",
-      "headline_en": null,
-      "url": "https://www.sec.gov/Archives/edgar/data/1817760/000110465926139856/0001104659-26-139856-index.htm",
-      "source_name": "SEC EDGAR — Latest 425 (M&A Business-Combination Communications)",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-12-22T12:00:23Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "SmartKem Inc files Form 425 (preliminary business-combination prospectus), confirming a material M&A transaction in process; deal terms, valuation, and counter-party not disclosed in headline.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "SmartKem Inc files Form 425 (preliminary business-combination prospectus), confirming a material M&A transaction in process; deal terms, valuation, and counter-party not disclosed in headline.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 72,
-      "rank_factors": {
-        "materiality": 72,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SmartKem, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -356809,9 +356809,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 145129,
-    "news_picked_today": 1043,
-    "news_dropped_today": 11712
+    "news_seen_today": 148052,
+    "news_picked_today": 1054,
+    "news_dropped_today": 12301
   },
   "book_momentum": {
     "live_count": 8,
