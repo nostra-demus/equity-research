@@ -614,19 +614,91 @@ function killCriterionText(entry: any): string {
   return ''
 }
 
+// ---- AW × filed reviews — the EXACT port of scripts/overdue_checks.py review_kill_criteria_links() ----
+// A kill criterion, like a forecast, can only be CHECKED in an outcome review's kill_criteria_results[]
+// (decision_record.json is immutable). Join by 1-based criterion_index, else condition text identical
+// (whitespace-collapsed, case-folded) to exactly ONE criterion — never by position. Only `not triggered`
+// or `triggered` from a review dated ON/AFTER the monitor date settles; a `triggered` read settles only
+// when that review's thesis_status is broken/at-risk, otherwise it is surfaced as a contradiction.
+// Latest standing review wins. Keep parity with Python.
+export interface ReviewKillCriteriaSource {
+  review_date: string; basename: string; thesis_status: unknown; kill_criteria_results: unknown
+}
+interface KillCriterionLink { status: string; review_date: string; thesis_status: string }
+const KC_TRIGGERED_ACTED = new Set(['broken', 'at-risk'])
+
+function reviewKillCriteriaLinks(killCriteria: unknown[], reviews: ReviewKillCriteriaSource[]): Map<number, KillCriterionLink> {
+  const out = new Map<number, KillCriterionLink>()
+  const n = killCriteria.length
+  const keys = killCriteria.map((e) => reviewNorm(killCriterionText(e)))
+  const counts = new Map<string, number>()
+  for (const k of keys) if (k) counts.set(k, (counts.get(k) || 0) + 1)
+  const byText = new Map<string, number>()
+  keys.forEach((k, i) => { if (k && counts.get(k) === 1) byText.set(k, i) })
+  const version = (b: string) => { const m = /_v(\d+)\.json$/i.exec(b); return m ? Number(m[1]) : 1 }
+  const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0)
+  const ordered = reviews
+    .map(r => ({ r, date: r.review_date || '', ver: version(r.basename), base: r.basename || '' }))
+    .sort((a, b) => cmp(a.date, b.date) || a.ver - b.ver || cmp(a.base, b.base))
+    .map(d => d.r)
+  for (const r of ordered) {
+    if (!Array.isArray(r.kill_criteria_results)) continue
+    for (const row of r.kill_criteria_results as any[]) {
+      if (!row || typeof row !== 'object' || Array.isArray(row)) continue
+      const idx = row.criterion_index
+      let i: number | null = null
+      if (typeof idx === 'number' && Number.isInteger(idx) && idx >= 1 && idx <= n) i = idx - 1
+      else i = byText.get(reviewNorm(killCriterionText(row))) ?? null
+      if (i === null) continue
+      out.set(i, {
+        status: reviewNorm(row.status) || 'unset',
+        review_date: typeof r.review_date === 'string' ? r.review_date : '',
+        thesis_status: reviewNorm(r.thesis_status),
+      })
+    }
+  }
+  return out
+}
+
 // check AW — CLAUDE.md §8: disconfirming evidence is "a required test the thesis must survive," not a
 // closing caveat. Reuses forecast_ledger's own date-extraction against kill_criteria's free-text
 // `monitor` field (kill_criteria carries no structured due-date field of its own).
-function killCriteriaOverdue(killCriteria: unknown, today: string): OverdueItem[] {
+export function killCriteriaOverdue(killCriteria: unknown, today: string, reviews: ReviewKillCriteriaSource[] = []): OverdueItem[] {
   if (!Array.isArray(killCriteria) || !isISODate(today)) return []
+  const links = reviews.length ? reviewKillCriteriaLinks(killCriteria, reviews) : new Map<number, KillCriterionLink>()
   const out: OverdueItem[] = []
   killCriteria.forEach((e: any, i: number) => {
-    const mon = killCriterionMonitorText(e)
-    if (!mon) return // no monitor text (e.g. a legacy plain-string entry) — undateable, never flagged
-    const due = dueDateFromFreeText(mon)
-    if (!due || due >= today) return
     const crit = killCriterionText(e).slice(0, 110) || '<empty criterion>'
-    out.push({ due_date: due, description: `kill_criteria[${i}] monitor event (${due}) has passed and was never checked: ${crit}` })
+    const link = links.get(i)
+    const mon = killCriterionMonitorText(e)
+    const due = mon ? dueDateFromFreeText(mon) : null
+    const passed = !!due && due < today
+    const datedReview = !!link && isValidCalendarISODate(link.review_date)
+    // A fired criterion under an intact thesis is a contradiction whatever the monitor says — it must
+    // surface even when the monitor is undateable (an event-based trigger) or its date is still ahead.
+    if (datedReview && link!.status === 'triggered' && !KC_TRIGGERED_ACTED.has(link!.thesis_status)) {
+      out.push({
+        due_date: passed ? due! : link!.review_date,
+        description: `kill_criteria[${i}] was recorded TRIGGERED by the ${link!.review_date} review, but that review's thesis_status is '${link!.thesis_status || 'unset'}' — a fired kill criterion under an intact thesis is a contradiction; adjudicate (§3/§8): ${crit}`,
+        last_review: { date: link!.review_date, status: link!.status },
+      })
+      return
+    }
+    if (!mon) return // no monitor text (e.g. a legacy plain-string entry) — undateable, never flagged
+    if (!passed) return
+    const after = datedReview && link!.review_date >= due!
+    if (after && link!.status === 'not triggered') return // checked against its event by a filed review
+    if (after && link!.status === 'triggered') return // fired, and acted on (the intact-thesis case returned above)
+    let description: string
+    if (link) {
+      const when = after ? '' : ' — before the monitor event'
+      description = `kill_criteria[${i}] monitor event (${due}) has passed and is not settled [last reviewed ${link.review_date || 'undated'}${when}: ${link.status}]: ${crit}`
+    } else {
+      description = `kill_criteria[${i}] monitor event (${due}) has passed and was never checked: ${crit}`
+    }
+    const item: OverdueItem = { due_date: due, description }
+    if (link) item.last_review = { date: link.review_date || null, status: link.status }
+    out.push(item)
   })
   return out
 }
@@ -645,6 +717,8 @@ export interface ReviewFile {
   forecasts_falsified: number
   // raw forecast_results rows — read only by the AS × reviews link (forecastsOverdue); never projected
   forecast_results?: unknown
+  // raw kill_criteria_results rows — read only by the AW × reviews link (killCriteriaOverdue); never projected
+  kill_criteria_results?: unknown
   // §8 memo_delta block (DECISION_LEDGER): the human-readable "what changed since the memo" tier.
   memo_delta_file: string | null
   stage_one_comment: string | null
@@ -768,6 +842,7 @@ function listReviewFiles(runRoot: string, authority: PublishedTreeAuthority): Re
       forecasts_confirmed: fc.confirmed,
       forecasts_falsified: fc.falsified,
       forecast_results: j?.forecast_results,
+      kill_criteria_results: j?.kill_criteria_results,
       memo_delta_file: safeRunArtifact(md?.memo_delta_file, runRoot, authority.paths, 'reviews'),
       stage_one_comment: typeof md?.stage_one_comment === 'string' && md.stage_one_comment ? md.stage_one_comment : null,
       memo_delta_summary: typeof md?.summary === 'string' && md.summary.trim() ? md.summary.trim() : null,
@@ -1229,7 +1304,10 @@ async function projectAllCalls(authority: PublishedTreeAuthority) {
     const forecastsDue = forecastsOverdue(d?.forecast_ledger, today, reviews.map((r) => ({
       review_date: r.review_date, basename: r.basename, forecast_results: r.forecast_results,
     })))
-    const killCriteriaDue = killCriteriaOverdue(d?.kill_criteria, today)
+    const killCriteriaDue = killCriteriaOverdue(d?.kill_criteria, today, reviews.map((r) => ({
+      review_date: r.review_date, basename: r.basename, thesis_status: r.thesis_status,
+      kill_criteria_results: r.kill_criteria_results,
+    })))
     const call = {
       ticker: d?.ticker ?? name.replace(/_\d{4}-\d{2}-\d{2}$/, ''),
       company: d?.company_name ?? null,

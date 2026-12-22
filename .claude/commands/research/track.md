@@ -120,7 +120,8 @@ for _e in load_standing_records():
     # Pass the run's filed reviews: decision_record.json is immutable, so a forecast is resolved in
     # reviews/*.json forecast_results — without them every resolved forecast reads "overdue" forever.
     _fc_overdue = eval_as_forecast_overdue(d.get("forecast_ledger"), today, load_run_reviews(run_root)) or []
-    _kc_overdue = eval_aw_kill_criteria_overdue(d.get("kill_criteria"), today) or []
+    # Same for kill criteria: a criterion is checked in a review's kill_criteria_results, never in the record.
+    _kc_overdue = eval_aw_kill_criteria_overdue(d.get("kill_criteria"), today, load_run_reviews(run_root)) or []
     calls.append({
         "ticker": d.get("ticker"), "company": d.get("company_name"), "decision_date": d.get("decision_date"),
         # truth-integrity status (ledger_records.resolve_integrity_status): "verified" (verify-evidence
@@ -189,7 +190,8 @@ H = [f"# Calls Tracker — {today}\n",
 if needs_attention:
     H.append(f"## ⚠ Needs attention now ({len(needs_attention)})\n")
     H.append("> A forecast whose window closed with no resolution, or a kill criterion whose named "
-              "monitor event already passed unchecked (`CLAUDE.md` §8/§19) — ranked oldest-due first. "
+              "monitor event already passed with no review settling it in `kill_criteria_results` — or a "
+              "review that recorded it TRIGGERED while keeping the thesis intact (`CLAUDE.md` §3/§8/§19) — ranked oldest-due first. "
               "Resolve with `/research:review-decisions <ticker> ad-hoc`.\n")
     H.append("| Due | Type | Ticker | Detail |")
     H.append("| --- | --- | --- | --- |")

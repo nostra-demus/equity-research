@@ -250,6 +250,14 @@ One of: `on-track`, `at-risk`, `confirmed`, `broken`, `expired` (§8). Base it o
 
 - `catalyst_results`: for each catalyst in the thesis's catalyst calendar, mark materialized / not / pending with evidence.
 - `risk_results`: for each Critical/High risk or red flag, mark materialized / not / pending with evidence.
+- `kill_criteria_results`: **one row for EVERY entry in the record's `kill_criteria`** — the disconfirming tests the thesis promised to survive (`CLAUDE.md` §8). Each row carries `criterion_index` (the 1-based position in `kill_criteria` — the join key), `condition` (copied verbatim), `status`, `evidence` (a §5 citation to the document that settles it, or why none exists yet), and `as_of`. `status` is exactly one of:
+  - `triggered` — the condition, as written, is met by evidence dated on/after its `monitor` event;
+  - `not triggered` — the `monitor` event has happened and the condition, as written, is not met;
+  - `still open` — the `monitor` event has not happened yet, or a rolling condition can still fire in a later period (say which);
+  - `not assessable` — the event happened but the settling evidence is not available; say what is missing.
+
+  Judge the condition exactly as written, including every leg of an AND/OR conjunction and its `comparable_basis` — do not settle a criterion on the gist. A kill criterion is not a risk-register row: recording it only in `risk_results` or prose settles nothing. `decision_record.json` is immutable, so this array is the only place a kill criterion is ever checked: check **AW** (`scripts/overdue_checks.py` — `/research:eval`, `/research:track`, and the cockpit's "needs attention" list) joins each row back by `criterion_index` (or condition text identical to exactly one criterion) and keeps reporting the criterion as owed until a review dated **on or after** its monitor event records `not triggered` or `triggered`. A pre-event "not triggered" settles nothing.
+  **A `triggered` row binds `thesis_status`.** If any row is `triggered`, `thesis_status` must be `broken` or `at-risk`, and `action_now` must say what the fired criterion means for the position. A fired kill criterion under an `on-track` / `confirmed` thesis is a self-contradiction (§3): check AW surfaces it as a CONTRADICTION for a human to adjudicate instead of treating the criterion as checked. If you judge that the criterion fired but the thesis still holds, the criterion was badly written — say so in `lessons` with a §20 error class, and still set `at-risk`.
 
 ## 7A. Pre-mortem calibration check (`pre_mortem_check`) — audit-of-the-auditor
 
@@ -303,7 +311,7 @@ Populate `module_calibration_notes` as a JSON object (§13). Address, where evid
 
 **Information-partition rule (no look-ahead in the process judgment).** Two different questions get two different evidence sets, and mixing them corrupts the calibration-feedback haircut (which reads these notes):
 - **Process / "should-have-known" judgment** (`decision_quality`, `module_calibration_notes`, "confidence should have been higher/lower", `error_taxonomy` of type *bad process*) uses **only information dated on or before `decision_date`** — the evidence the engine actually had. A miss that only a post-decision disclosure revealed is **not** a process error; grading it as one teaches the engine the wrong lesson (resulting / hindsight bias). If a web fact you found is dated after `decision_date`, it may NOT downgrade the original reasoning.
-- **Outcome fields** (`thesis_status`, `forecast_results`, `catalyst_results`, `risk_results`, returns) use **post-decision facts** — that is their whole point. Label each web fact with its date so the two sets stay separable.
+- **Outcome fields** (`thesis_status`, `forecast_results`, `catalyst_results`, `risk_results`, `kill_criteria_results`, returns) use **post-decision facts** — that is their whole point. Label each web fact with its date so the two sets stay separable.
 
 If there is not enough evidence yet (e.g. an early `30d` review), say so explicitly in the object rather than guessing.
 
@@ -367,6 +375,7 @@ Use the **exact** outcome-review schema from `DECISION_LEDGER.md` §8 (do not dr
   "forecast_results": [],
   "catalyst_results": [],
   "risk_results": [],
+  "kill_criteria_results": [],
   "decision_quality": "",
   "error_taxonomy": [],
   "lessons": [],

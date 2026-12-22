@@ -710,11 +710,13 @@ def eval_as_forecast_overdue(decision_date, forecast_ledger, today, reviews=None
     r = _overdue_as_forecast_overdue(forecast_ledger, today, reviews)
     return None if r is None else [x["description"] for x in r]
 
-def eval_aw_kill_criteria_overdue(decision_date, kill_criteria, today):
+def eval_aw_kill_criteria_overdue(decision_date, kill_criteria, today, reviews=None):
     """Check AW: a kill_criteria entry whose own named monitor event has ELAPSED, never checked
     (§8: disconfirming evidence is "a required test the thesis must survive," not a closing
-    caveat). None = N/A; [] = nothing due."""
-    r = _overdue_aw_kill_criteria_overdue(kill_criteria, today)
+    caveat). None = N/A; [] = nothing due. `reviews`: the run's parsed outcome reviews — a criterion
+    a review dated on/after its monitor event recorded `not triggered` (or `triggered` under a
+    broken/at-risk thesis) in `kill_criteria_results[]` is not owed."""
+    r = _overdue_aw_kill_criteria_overdue(kill_criteria, today, reviews)
     return None if r is None else [x["description"] for x in r]
 
 # ── Check BA (§17 / HARD GATE 11 — kill-criteria trigger test) ──────────────────────────────────
@@ -3605,6 +3607,44 @@ if scope=="selftest":
             ok = got is not None and len(got)==len(_want) and all(any(w in g for g in got) for w in _want)
         print(("  [ok] " if ok else "  [BAD] ")+f"AW({_dd!r},today={_td!r}) -> {got!r} (want {_want!r})")
         if not ok: bad+=1
+    # AW × filed reviews (kill_criteria_results[]): only a settled read dated ON/AFTER the monitor event
+    # clears a criterion; a TRIGGERED read under an intact thesis is surfaced as a contradiction.
+    def _awrev(date,rows,ts="on-track",base=None):
+        return {"review_date":date,"thesis_status":ts,"kill_criteria_results":rows,
+                "_basename":base or f"{date}_90d_decision_review.json"}
+    _aw_nt  = [{"criterion_index":1,"status":"not triggered","evidence":"e"}]
+    _aw_tr  = [{"criterion_index":1,"status":"triggered","evidence":"e"}]
+    _aw_na  = [{"criterion_index":1,"status":"not assessable","evidence":"e"}]
+    awrcases=[  # (kill_criteria, reviews, expect substrings; [] = nothing owed)
+        ([_aw_iso],[_awrev("2026-07-25",_aw_nt)],[]),                                       # settled after the event
+        ([_aw_iso],[_awrev("2026-07-22",_aw_nt)],[]),                                       # ON the event date counts
+        ([_aw_iso],[_awrev("2026-07-15",_aw_nt)],["before the monitor event: not triggered"]),  # pre-event read settles nothing
+        ([_aw_iso],[_awrev("2026-07-25",_aw_na)],["not settled [last reviewed 2026-07-25: not assessable]"]),
+        ([_aw_iso],[_awrev("2026-07-25",_aw_tr,"broken")],[]),                              # fired + review acted
+        ([_aw_iso],[_awrev("2026-07-25",_aw_tr,"at-risk")],[]),
+        ([_aw_iso],[_awrev("2026-07-25",_aw_tr,"on-track")],["TRIGGERED by the 2026-07-25 review","'on-track'"]),
+        ([_aw_iso],[_awrev("2026-07-25",[{"condition":"  C2 ","status":"not triggered"}])],[]),  # unique text join
+        ([_aw_iso,_aw_iso],[_awrev("2026-07-25",[{"condition":"c2","status":"not triggered"}])],
+         ["kill_criteria[0]","kill_criteria[1]"]),                                          # ambiguous text → unlinked, both owed
+        ([_aw_iso],[_awrev("2026-07-25",[{"criterion_index":0,"status":"not triggered"}])],["never checked"]),  # 0 is not 1-based
+        ([_aw_iso],[_awrev("2026-07-25",[{"criterion_index":True,"status":"not triggered"}])],["never checked"]),  # bool is not an index
+        ([_aw_iso],[_awrev("2026-07-25",[{"criterion_index":1.0,"status":"not triggered"}])],[]),  # integral float = TS parity
+        ([_aw_iso],[_awrev("2026-07-25",_aw_nt),_awrev("2026-07-30",_aw_na)],["last reviewed 2026-07-30: not assessable"]),  # latest wins
+        ([_aw_iso],[_awrev("2026-07-25",_aw_na),_awrev("2026-07-25",_aw_nt,base="2026-07-25_90d_decision_review_v2.json")],[]),  # same-day _v2 correction stands
+        ([_aw_iso],[{"review_date":"2026-07-25","risk_results":[]}],["never checked"]),     # no kill_criteria_results → unlinked
+        # a fired criterion under an intact thesis surfaces whatever the monitor says (undateable / still ahead)
+        ([{"condition":"c3","monitor":"Rebuild after a sourced required return"}],[_awrev("2026-07-25",_aw_tr)],
+         ["TRIGGERED by the 2026-07-25 review","'on-track'"]),
+        ([{"condition":"c4","monitor":"resolves 2026-09-30"}],[_awrev("2026-07-25",_aw_tr)],
+         ["TRIGGERED by the 2026-07-25 review"]),
+        ([{"condition":"c3","monitor":"Rebuild after a sourced required return"}],[_awrev("2026-07-25",_aw_tr,"broken")],[]),
+        ([{"condition":"c3","monitor":"Rebuild after a sourced required return"}],[_awrev("2026-07-25",_aw_nt)],[]),
+    ]
+    for _kc,_rv,_want in awrcases:
+        got=eval_aw_kill_criteria_overdue("2026-07-10",_kc,"2026-08-01",_rv)
+        ok = got is not None and (len(got)==0 if not _want else all(any(w in g for g in got) for w in _want))
+        print(("  [ok] " if ok else "  [BAD] ")+f"AW×reviews -> {got!r} (want {_want!r})")
+        if not ok: bad+=1
 
     # ---- check BA: HARD GATE 11 kill-criteria trigger-test schema presence ------------------------
     _ba_good  = {"condition":"c1","comparable_basis":"H1 FY26 gross margin vs H1 FY25 gross margin","fired_last_two_periods":False}
@@ -4440,7 +4480,7 @@ if scope=="selftest":
         _ok = _got == _want
         print(f"  [{'ok' if _ok else 'XX'}] {_nm}")
         if not _ok: bad += 1
-    print(("SELFTEST PASS" if not bad else f"SELFTEST FAIL ({bad} case(s))")+f" — {len(cases)} check-W + {len(xcases)} check-X + {len(aycases)} check-AY + {len(azcases)} check-AZ + {len(bmcases)} check-BM + {len(ycases)} check-Y + {len(zcases)} check-Z + {len(t2cases)} check-T2 + {len(t3cases)} check-T3 + {len(t4cases)} check-T4 + {len(aacases)} check-AA + {len(evcases)} AA-extractor + {len(abcases)} check-AB + {len(accases)} check-AC + {len(adcases)} check-AD + {len(aecases)} check-AE + {len(afcases)} check-AF + {len(aqcases)} check-AQ + {len(agcases)+len(agci_cases)} check-AG + {len(ahcases)} check-AH + {len(aicases)} check-AI + {len(ajcases)} check-AJ + {len(akcases)} check-AK + {len(ancases)+len(angatecases)} check-AN + {len(amcases)} check-AM + {len(arcases)} check-AR + {len(aocases)} check-AO + {len(ascases)} check-AS + {len(awcases)} check-AW + {len(bacases)} check-BA + {len(bbcases)} check-BB + {len(becases)} check-BE + {len(atcases)} check-AT + {len(aucases)} check-AU + {len(avcases)} check-AV + {len(bccases)} check-BC + {len(bdcases)} check-BD + {len(axcases)} check-AX cases + AP lever-sidecar (module selftest)")
+    print(("SELFTEST PASS" if not bad else f"SELFTEST FAIL ({bad} case(s))")+f" — {len(cases)} check-W + {len(xcases)} check-X + {len(aycases)} check-AY + {len(azcases)} check-AZ + {len(bmcases)} check-BM + {len(ycases)} check-Y + {len(zcases)} check-Z + {len(t2cases)} check-T2 + {len(t3cases)} check-T3 + {len(t4cases)} check-T4 + {len(aacases)} check-AA + {len(evcases)} AA-extractor + {len(abcases)} check-AB + {len(accases)} check-AC + {len(adcases)} check-AD + {len(aecases)} check-AE + {len(afcases)} check-AF + {len(aqcases)} check-AQ + {len(agcases)+len(agci_cases)} check-AG + {len(ahcases)} check-AH + {len(aicases)} check-AI + {len(ajcases)} check-AJ + {len(akcases)} check-AK + {len(ancases)+len(angatecases)} check-AN + {len(amcases)} check-AM + {len(arcases)} check-AR + {len(aocases)} check-AO + {len(ascases)} check-AS + {len(awcases)+len(awrcases)} check-AW + {len(bacases)} check-BA + {len(bbcases)} check-BB + {len(becases)} check-BE + {len(atcases)} check-AT + {len(aucases)} check-AU + {len(avcases)} check-AV + {len(bccases)} check-BC + {len(bdcases)} check-BD + {len(axcases)} check-AX cases + AP lever-sidecar (module selftest)")
     sys.exit(0 if not bad else 1)
 
 runs=sorted(glob.glob("analyses/*/decision_record.json"))
@@ -5764,13 +5804,14 @@ for drp in runs:
                              "read and why it changed (a §20 error class), or carry the prior status forward; "
                              "run /research:review-decisions to adjudicate; informational only, does not affect "
                              "pass/gate_eligible/suite_pass"})
-    # AW: kill criteria whose own named monitor event has ELAPSED, with no outcome review on file.
-    # Advisory by construction — same reason as AS: overdue-ness is the calendar, not a defect in the run.
-    _awr=eval_aw_kill_criteria_overdue(ddte,d.get("kill_criteria"),TODAY)
+    # AW: kill criteria whose own named monitor event has ELAPSED and that no outcome review dated on/after
+    # that event has settled in kill_criteria_results[]. Advisory by construction — same reason as AS:
+    # overdue-ness is the calendar, not a defect in the run.
+    _awr=eval_aw_kill_criteria_overdue(ddte,d.get("kill_criteria"),TODAY,_load_run_reviews(run))
     if _awr:
         retro.append({"check":"AW_kill_criteria_overdue","status":"DUE","detail":"; ".join(_awr),
                       "note":"a kill criterion's own named monitor event has passed — run "
-                             "/research:review-decisions for this ticker and record it in risk_results "
+                             "/research:review-decisions for this ticker and record it in kill_criteria_results "
                              "(§8: disconfirming evidence is a required test, not a closing caveat); "
                              "informational only, does not affect pass/gate_eligible/suite_pass"})
     # WARN non-schema files
@@ -5911,6 +5952,11 @@ FRAMEWORK_CONTRACTS[".claude/commands/research/full.md"] += ["eval_bq_forecast_s
 FRAMEWORK_CONTRACTS[".claude/agents/synthesizer.md"] += ["check BQ", "settles_on"]
 FRAMEWORK_CONTRACTS["frameworks/DECISION_LEDGER.md"] += ["check BQ", "settles_on"]
 FRAMEWORK_CONTRACTS.setdefault(".claude/commands/research/review-decisions.md", []).append("settles_on")
+# Check AW × reviews: a kill criterion is settled only by a review's kill_criteria_results[] row — the
+# authoring rule, the schema field, and the live tracker's review read-back must not silently disappear.
+FRAMEWORK_CONTRACTS[".claude/commands/research/review-decisions.md"] += ["kill_criteria_results", "criterion_index", "A `triggered` row binds `thesis_status`"]
+FRAMEWORK_CONTRACTS["frameworks/DECISION_LEDGER.md"] += ["kill_criteria_results", "criterion_index"]
+FRAMEWORK_CONTRACTS[".claude/commands/research/track.md"] += ['eval_aw_kill_criteria_overdue(d.get("kill_criteria"), today, load_run_reviews(run_root))']
 jchecks=[]
 for jf,subs in FRAMEWORK_CONTRACTS.items():
     try: jtxt=open(jf).read()
