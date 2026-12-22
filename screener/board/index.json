@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T20:52:49Z",
+  "generated_at": "2026-12-22T20:54:30Z",
   "inbox": [
     {
       "inbox_id": "INB-20261222-558",
@@ -313363,6 +313363,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-12f13a762bfa",
+      "idea_version": "IDEAV-f2f3474504619a20",
+      "idea_version_started_at": "2026-12-22T20:53:15Z",
+      "ticker": "PAYX",
+      "company": "Paychex",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company has downwardly revised its annual adjusted profit growth outlook, signaling potential headwinds in its core payroll and human resources services business.",
+      "why_now": "The guidance revision was released on 2026-12-22, providing a fresh catalyst for a re-rating of the stock.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 66,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-f1896f0eb49d"
+      ],
+      "primary_source_event_id": "EVT-f1896f0eb49d",
+      "source_headlines": [
+        "Paychex Revises Annual Adj. Profit Growth Outlook"
+      ],
+      "source_headline": "Paychex Revises Annual Adj. Profit Growth Outlook",
+      "source_url": "https://www.nasdaq.com/articles/paychex-revises-annual-adj-profit-growth-outlook",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-22T14:15:49Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-22T20:53:15Z",
+      "updated_at": "2026-12-22T20:53:15Z",
+      "decay_at": "2026-12-24T02:15:49Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-4b21496be24f",
       "idea_version": "IDEAV-9fd4cb9b767d93b1",
       "idea_version_started_at": "2026-12-22T10:01:32Z",
@@ -356506,8 +356576,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3547,
-    "live_count": 38,
+    "surfaced_total": 3548,
+    "live_count": 39,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
