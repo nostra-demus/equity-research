@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T02:01:31Z",
+  "generated_at": "2026-12-22T02:12:45Z",
   "inbox": [
     {
       "inbox_id": "INB-20261222-065",
@@ -95,6 +95,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261222-122",
+      "headline": "Definitive Healthcare Corp. Enters Into Merger Agreement to Be Acquired for $1.15 Per Share in Cash",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/definitive-healthcare-corp-enters-merger-agreement-be-acquired-115-share-cash",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-22T01:48:33Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "Definitive Healthcare Corp. entered a definitive merger agreement to be acquired for $1.15 per share.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Definitive Healthcare Corp. entered a definitive merger agreement to be acquired for $1.15 per share.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Definitive Healthcare Corp.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -724,6 +773,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261222-137",
+      "headline": "HC stays proceedings against IIFL Fin, stock crashes 12%",
+      "headline_en": null,
+      "url": "https://timesofindia.indiatimes.com/business/india-business/hc-stays-proceedings-against-iifl-fin-stock-crashes-12/articleshow/136936335.cms",
+      "source_name": "The Times of India (Business)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-22T01:42:19Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "High Court stay on proceedings against IIFL Finance caused a 12% stock crash.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 93,
+      "triage_reason": "High Court stay on proceedings against IIFL Finance caused a 12% stock crash.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "IIFL Finance",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261222-108",
       "headline": "Cherry Hill Mortgage Investment Corporation Completed Merger With TPG Mortgage Investment Trust, Inc.",
       "headline_en": null,
@@ -1029,6 +1127,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261222-133",
+      "headline": "International Flavors & Fragrances Inc. Reports Termination of Cooperation Agreement and Departure of Directors",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/international-flavors-fragrances-inc-reports-termination-cooperation-agreement-and",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-22T01:48:33Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "IFF terminated a cooperation agreement and saw board departures.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "IFF terminated a cooperation agreement and saw board departures.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "ownership_activist",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "management",
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "International Flavors & Fragrances Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261222-013",
       "headline": "Bankrupt burger franchisee closes 93 locations, then sells 215",
       "headline_en": null,
@@ -1068,6 +1216,56 @@
       "issuer_linkage": "primary",
       "companies": [],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261222-131",
+      "headline": "XWELL, Inc. Completes Asset Sale and Announces Leadership Changes",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/xwell-inc-completes-asset-sale-and-announces-leadership-changes",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-22T01:58:39Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "XWELL completed an asset sale and announced leadership changes.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "XWELL completed an asset sale and announced leadership changes.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna",
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "XWELL, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1704,251 +1902,50 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261222-091",
-      "headline": "HD현대중공업, 차세대 이지스함 '다산정약용함' 조기 인도",
-      "headline_en": "HD Hyundai Heavy Industries delivers next-generation Aegis destroyer 'Dasan Jeong Yak-yong' early.",
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284344",
-      "source_name": "Business Korea — All Articles (CDN)",
+      "inbox_id": "INB-20261222-138",
+      "headline": "Xpeng opens robotaxi service to public, starting with Guangzhou",
+      "headline_en": null,
+      "url": "https://cnevpost.com/2026/12/22/xpeng-opens-robotaxi-service-to-public/?ref=rss",
+      "source_name": "CnEVPost",
       "input_nature": "news_headline",
-      "found_at": "2026-12-22T00:49:16Z",
+      "found_at": "2026-12-22T01:58:23Z",
       "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "Early delivery of a next-generation Aegis destroyer indicates strong operational performance.",
+      "prelim_note": "Xpeng is expanding its commercial robotaxi operations to the public in Guangzhou.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 83,
-      "triage_reason": "Early delivery of a next-generation Aegis destroyer indicates strong operational performance.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "HD Hyundai Heavy Industries",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-088",
-      "headline": "GS, POSCO Win Laguna Lake Road Deal",
-      "headline_en": null,
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284349",
-      "source_name": "Business Korea — All English Articles",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-22T04:26:00Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "GS and POSCO secured a major infrastructure deal for the Laguna Lake Road project.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 82,
-      "triage_reason": "GS and POSCO secured a major infrastructure deal for the Laguna Lake Road project.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "GS",
-          "ticker": null,
-          "listing_country": "KR"
-        },
-        {
-          "name": "POSCO",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-055",
-      "headline": "Sana Biotechnology Announces Execution of $100 Million Equity Financing",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/sana-biotechnology-announces-execution-100-million-equity-financing",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-22T00:28:45Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "Company announced a $100 million equity financing, which is dilutive.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 82,
-      "triage_reason": "Company announced a $100 million equity financing, which is dilutive.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Sana Biotechnology",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-019",
-      "headline": "Nike Ends Lifetime Sponsorship Deal With NBA’s Kevin Durant",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-21/nike-ends-lifetime-sponsorship-deal-with-nba-s-kevin-durant",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T22:29:36Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "Nike ending a lifetime sponsorship deal is a notable change in marketing strategy and cost structure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 82,
-      "triage_reason": "Nike ending a lifetime sponsorship deal is a notable change in marketing strategy and cost structure.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nike",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-096",
-      "headline": "SCHEDULE 13D/A - HAYNE RICHARD A (0000940569) (Filed by)",
-      "headline_en": null,
-      "url": "https://www.sec.gov/Archives/edgar/data/940569/000119312526505961/0001193125-26-505961-index.htm",
-      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-12-22T01:24:02Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "Richard A. Hayne filed an amended Schedule 13D regarding his stake in Urban Outfitters Inc.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 81,
-      "triage_reason": "Richard A. Hayne filed an amended Schedule 13D regarding his stake in Urban Outfitters Inc.",
-      "region": "US",
+      "triage_reason": "Xpeng is expanding its commercial robotaxi operations to the public in Guangzhou.",
+      "region": "CN",
       "relevance": "material",
       "materiality_pre_score": 55,
       "rank_factors": {
         "materiality": 55,
-        "source_tier": 8,
+        "source_tier": 0,
         "scope": 6,
-        "event": 6,
-        "size": 1,
+        "event": 0,
+        "size": 2,
         "recency": 5,
-        "materiality_label_floor": 0,
+        "materiality_label_floor": 15,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "mid"
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "large"
       },
       "event_types": [
-        "ownership_activist"
+        "product"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Urban Outfitters Inc.",
+          "name": "Xpeng",
           "ticker": null,
-          "listing_country": "US"
+          "listing_country": "CN"
         }
       ],
-      "size_bucket": "mid",
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -314745,78 +314742,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-839f0c1525a6",
-      "idea_version": "IDEAV-5f0d6502088c499a",
-      "idea_version_started_at": "2026-12-20T14:19:24Z",
-      "ticker": "VEDL",
-      "company": "Vedanta Limited",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Vedanta's chairman announced a ₹1 lakh crore investment plan for Bihar, which is expected to drive future growth and operational expansion.",
-      "why_now": "The announcement was made by the chairman on December 20, 2026, indicating immediate strategic direction.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-74b8372dbe01"
-      ],
-      "primary_source_event_id": "EVT-74b8372dbe01",
-      "source_headlines": [
-        "Vedanta chairman announces ₹1 lakh crore investment plan for Bihar, bats for state's IPL team"
-      ],
-      "source_headline": "Vedanta chairman announces ₹1 lakh crore investment plan for Bihar, bats for state's IPL team",
-      "source_url": "https://www.cnbctv18.com/business/vedanta-chairman-announces-rs-1-lakh-crore-investment-plan-for-bihar-bats-for-states-ipl-team-20057748.htm",
-      "source_name": "CNBC-TV18",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-20T14:07:13Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-20T14:19:24Z",
-      "updated_at": "2026-12-20T14:19:24Z",
-      "decay_at": "2026-12-22T02:07:13Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-fc282053abf5",
       "idea_version": "IDEAV-c590829647a02864",
       "idea_version_started_at": "2026-12-21T05:46:00Z",
@@ -317647,6 +317572,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-839f0c1525a6",
+      "idea_version": "IDEAV-5f0d6502088c499a",
+      "idea_version_started_at": "2026-12-20T14:19:24Z",
+      "ticker": "VEDL",
+      "company": "Vedanta Limited",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Vedanta's chairman announced a ₹1 lakh crore investment plan for Bihar, which is expected to drive future growth and operational expansion.",
+      "why_now": "The announcement was made by the chairman on December 20, 2026, indicating immediate strategic direction.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-74b8372dbe01"
+      ],
+      "primary_source_event_id": "EVT-74b8372dbe01",
+      "source_headlines": [
+        "Vedanta chairman announces ₹1 lakh crore investment plan for Bihar, bats for state's IPL team"
+      ],
+      "source_headline": "Vedanta chairman announces ₹1 lakh crore investment plan for Bihar, bats for state's IPL team",
+      "source_url": "https://www.cnbctv18.com/business/vedanta-chairman-announces-rs-1-lakh-crore-investment-plan-for-bihar-bats-for-states-ipl-team-20057748.htm",
+      "source_name": "CNBC-TV18",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-20T14:07:13Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-20T14:19:24Z",
+      "updated_at": "2026-12-20T14:19:24Z",
+      "decay_at": "2026-12-22T02:07:13Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-4e13044da814",
       "idea_version": "IDEAV-b4a5c5cf29700fdd",
       "idea_version_started_at": "2026-12-20T13:42:09Z",
@@ -319745,14 +319742,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 555,
+    "total_count": 556,
     "shown_count": 499,
-    "hidden_count": 56,
+    "hidden_count": 57,
     "side_counts": {
       "long": {
-        "total_count": 289,
+        "total_count": 290,
         "shown_count": 250,
-        "hidden_count": 39
+        "hidden_count": 40
       },
       "short": {
         "total_count": 267,
@@ -319776,6 +319773,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-839f0c1525a6",
+        "idea_version": "IDEAV-5f0d6502088c499a",
+        "idea_version_started_at": "2026-12-20T14:19:24Z",
+        "ticker": "VEDL",
+        "company": "Vedanta Limited",
+        "exchange": "NSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Vedanta's chairman announced a ₹1 lakh crore investment plan for Bihar, which is expected to drive future growth and operational expansion.",
+        "why_now": "The announcement was made by the chairman on December 20, 2026, indicating immediate strategic direction.",
+        "conviction": 55,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-74b8372dbe01"
+        ],
+        "primary_source_event_id": "EVT-74b8372dbe01",
+        "source_headlines": [
+          "Vedanta chairman announces ₹1 lakh crore investment plan for Bihar, bats for state's IPL team"
+        ],
+        "source_headline": "Vedanta chairman announces ₹1 lakh crore investment plan for Bihar, bats for state's IPL team",
+        "source_url": "https://www.cnbctv18.com/business/vedanta-chairman-announces-rs-1-lakh-crore-investment-plan-for-bihar-bats-for-states-ipl-team-20057748.htm",
+        "source_name": "CNBC-TV18",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-20T14:07:13Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-20T14:19:24Z",
+        "updated_at": "2026-12-20T14:19:24Z",
+        "decay_at": "2026-12-22T02:07:13Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-22T02:07:13Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-ebfbd0cbbc7c",
         "idea_version": "IDEAV-9643ce472c405872",
@@ -348290,81 +348362,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-aba1e604fd86",
-        "idea_version": "IDEAV-c2dad7f5548c165c",
-        "idea_version_started_at": "2026-12-11T02:18:58Z",
-        "ticker": "SHRIRAMFIN",
-        "company": "Shriram Finance",
-        "exchange": "NSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "A strategic lending partnership with MUFG provides lower-cost capital to fund a massive 2 lakh crore lending expansion, boosting net interest income.",
-        "why_now": "Announced on December 11, 2026, setting up an immediate catalyst for credit growth realization.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-1c997301ceba"
-        ],
-        "primary_source_event_id": "EVT-1c997301ceba",
-        "source_headlines": [
-          "Deal with MUFG to fuel 2 lakh crore lending expansion at Shriram"
-        ],
-        "source_headline": "Deal with MUFG to fuel 2 lakh crore lending expansion at Shriram",
-        "source_url": "https://timesofindia.indiatimes.com/business/india-business/deal-with-mufg-to-fuel-2-lakh-crore-lending-expansion-at-shriram/articleshow/136639870.cms",
-        "source_name": "The Times of India (Business)",
-        "materiality_max": 88,
-        "newest_source_at": "2026-12-11T01:23:03Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-11T02:18:58Z",
-        "updated_at": "2026-12-11T02:18:58Z",
-        "decay_at": "2026-12-12T13:23:03Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-14T02:23:30Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-1ce33e97dd06",
         "idea_version": "IDEAV-86c0b64bb703c972",
         "idea_version_started_at": "2026-12-11T01:58:50Z",
@@ -356882,7 +356879,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3529,
-    "live_count": 41,
+    "live_count": 40,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -356901,9 +356898,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 734,
-    "news_picked_today": 138,
-    "news_dropped_today": 572
+    "news_seen_today": 823,
+    "news_picked_today": 164,
+    "news_dropped_today": 635
   },
   "book_momentum": {
     "live_count": 8,
