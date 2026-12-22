@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T17:29:23Z",
+  "generated_at": "2026-12-22T17:40:23Z",
   "inbox": [
     {
       "inbox_id": "INB-20261222-558",
@@ -929,6 +929,60 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261222-630",
+      "headline": "Meritage Hospitality Group to sell 215 Wendy’s restaurants for $90M",
+      "headline_en": null,
+      "url": "https://www.restaurantdive.com/news/meritage-hospitality-group-sale-215-wendys-restaurants-90-million/886499/",
+      "source_name": "Restaurant Dive",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-22T15:02:00Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "Meritage Hospitality Group is divesting 215 restaurants for $90M, a significant asset sale.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Meritage Hospitality Group is divesting 215 restaurants for $90M, a significant asset sale.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Meritage Hospitality Group",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "Wendy's",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1942,65 +1996,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-240",
-      "headline": "Imperial Brands Rejects Around £29.1 Bln All-cash Revised Takeover Offer From Altria, Japan Tobacco",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/imperial-brands-rejects-around-ps291-bln-all-cash-revised-takeover-offer-altria-japan",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-22T05:55:56Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "Rejection of a massive £29.1 billion takeover offer is a major corporate event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Rejection of a massive £29.1 billion takeover offer is a major corporate event.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Imperial Brands",
-          "ticker": null,
-          "listing_country": "GB"
-        },
-        {
-          "name": "Altria",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Japan Tobacco",
-          "ticker": null,
-          "listing_country": "JP"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -356884,9 +356879,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 223855,
-    "news_picked_today": 1223,
-    "news_dropped_today": 14364
+    "news_seen_today": 225380,
+    "news_picked_today": 1272,
+    "news_dropped_today": 14507
   },
   "book_momentum": {
     "live_count": 8,
