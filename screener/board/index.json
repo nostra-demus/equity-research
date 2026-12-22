@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T02:39:37Z",
+  "generated_at": "2026-12-22T02:47:38Z",
   "inbox": [
     {
       "inbox_id": "INB-20261222-065",
@@ -1225,6 +1225,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261222-161",
+      "headline": "Binance reports $3 billion pre-tax profit in 2025",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/money-and-banking/cryptocurrency/binance-reports-3-billion-pre-tax-profit-in-2025/article71843626.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-22T02:39:43Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "Binance reported a significant pre-tax profit of $3 billion for 2025.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "Binance reported a significant pre-tax profit of $3 billion for 2025.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Binance",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261222-007",
       "headline": "HANSOH PHARMA (03692): VOLUNTARY ANNOUNCEMENT - AUMOLERTINIB WAS APPROVED BY THE EUROPEAN COMMISSION FOR MARKETING IN THE EU",
       "headline_en": null,
@@ -1904,55 +1953,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-102",
-      "headline": "Unifi, Inc. Enters Into New $80.0 Million Senior Secured Asset-Based Revolving Credit Facility and Terminates Existing Facilities",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/unifi-inc-enters-new-800-million-senior-secured-asset-based-revolving-credit-facility-and",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-22T00:38:43Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "Unifi, Inc. secured a new $80 million revolving credit facility.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Unifi, Inc. secured a new $80 million revolving credit facility.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "debt_credit",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Unifi, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -356837,9 +356837,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 960,
-    "news_picked_today": 196,
-    "news_dropped_today": 740
+    "news_seen_today": 1021,
+    "news_picked_today": 209,
+    "news_dropped_today": 788
   },
   "book_momentum": {
     "live_count": 8,
