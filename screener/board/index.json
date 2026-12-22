@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T03:43:19Z",
+  "generated_at": "2026-12-22T03:57:34Z",
   "inbox": [
     {
       "inbox_id": "INB-20261222-179",
@@ -314826,6 +314826,78 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-1202c733deac",
+      "idea_version": "IDEAV-98cee6328f495100",
+      "idea_version_started_at": "2026-12-22T03:56:13Z",
+      "ticker": "IMB",
+      "company": "Imperial Brands",
+      "exchange": "LSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The rejection of acquisition bids by Altria and Japan Tobacco removes the immediate takeover premium that was supporting the stock price.",
+      "why_now": "The rejection was announced today, December 22, 2026, signaling the end of current M&A negotiations.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-c26840715a58"
+      ],
+      "primary_source_event_id": "EVT-c26840715a58",
+      "source_headlines": [
+        "Imperial Brands rejects latest bid by Altria Group and Japan Tobacco"
+      ],
+      "source_headline": "Imperial Brands rejects latest bid by Altria Group and Japan Tobacco",
+      "source_url": "https://www.japantimes.co.jp/business/2026/12/22/companies/imperial-rejects-jt-fourth-takeover-offer/",
+      "source_name": "The Japan Times",
+      "materiality_max": 99,
+      "newest_source_at": "2026-12-22T03:03:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-22T03:56:13Z",
+      "updated_at": "2026-12-22T03:56:13Z",
+      "decay_at": "2026-12-23T15:03:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-fc282053abf5",
       "idea_version": "IDEAV-c590829647a02864",
       "idea_version_started_at": "2026-12-21T05:46:00Z",
@@ -314963,79 +315035,6 @@
       "surfaced_at": "2026-12-21T04:27:17Z",
       "updated_at": "2026-12-21T04:27:17Z",
       "decay_at": "2026-12-22T16:06:08Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-37adedae3888",
-      "idea_version": "IDEAV-5cc23965d1264cea",
-      "idea_version_started_at": "2026-12-21T05:46:00Z",
-      "ticker": "ADANIENT",
-      "company": "Adani Enterprises",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A massive block deal involving 5 crore shares creates significant immediate supply overhang and signals potential institutional exit or liquidity pressure.",
-      "why_now": "The block deal occurred on 2026-12-21, causing an immediate 9% drop in share price.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "liquidity_positioning",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-c065020aa0a9"
-      ],
-      "primary_source_event_id": "EVT-c065020aa0a9",
-      "source_headlines": [
-        "Adani Enterprises shares tank 9% after Rs 10,682 crore block deal as nearly 5 crore shares change hands"
-      ],
-      "source_headline": "Adani Enterprises shares tank 9% after Rs 10,682 crore block deal as nearly 5 crore shares change hands",
-      "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/adani-enterprises-shares-tank-9-after-rs-10682-crore-block-deal-as-nearly-5-crore-shares-change-hands/articleshow/136910342.cms",
-      "source_name": "The Economic Times",
-      "materiality_max": 94,
-      "newest_source_at": "2026-12-21T04:34:27Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-21T04:01:22Z",
-      "updated_at": "2026-12-21T05:46:00Z",
-      "decay_at": "2026-12-22T16:34:27Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -315331,6 +315330,78 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-37adedae3888",
+      "idea_version": "IDEAV-9745651b0b5c01ae",
+      "idea_version_started_at": "2026-12-22T03:56:13Z",
+      "ticker": "ADANIENT",
+      "company": "Adani Enterprises",
+      "exchange": "NSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A major institutional holder, GQG Partners, is liquidating a significant position of ₹40,000 crore, creating a massive supply-demand imbalance in the stock.",
+      "why_now": "The sale was reported on December 22, 2026, and the market is currently absorbing the liquidity impact of this exit.",
+      "conviction": 80,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 18,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-535b3aeab470"
+      ],
+      "primary_source_event_id": "EVT-535b3aeab470",
+      "source_headlines": [
+        "GQG sells Adani Group stocks worth nearly ₹40,000 crore; Check its other India holdings"
+      ],
+      "source_headline": "GQG sells Adani Group stocks worth nearly ₹40,000 crore; Check its other India holdings",
+      "source_url": "https://www.cnbctv18.com/market/gqg-selling-adani-group-stocks-nearly-40000-crore-current-portfolio-look-india-holdings-adani-itc-jsw-share-price-20058534.htm",
+      "source_name": "CNBC-TV18",
+      "materiality_max": 90,
+      "newest_source_at": "2026-12-22T03:05:55Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-21T04:01:22Z",
+      "updated_at": "2026-12-22T03:56:13Z",
+      "decay_at": "2026-12-23T15:05:55Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-481a4b3ef631",
       "idea_version": "IDEAV-8bd442c92385fe97",
       "idea_version_started_at": "2026-12-22T00:22:37Z",
@@ -315396,6 +315467,78 @@
       "surfaced_at": "2026-12-22T00:22:37Z",
       "updated_at": "2026-12-22T00:22:37Z",
       "decay_at": "2026-12-23T11:02:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-9b21b52d3d4f",
+      "idea_version": "IDEAV-6205edf4d8dfa7d4",
+      "idea_version_started_at": "2026-12-22T03:56:13Z",
+      "ticker": "6981",
+      "company": "Murata Manufacturing",
+      "exchange": "TSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company is actively scaling production capacity to meet surging demand for capacitors specifically used in AI data centers, which will drive revenue growth.",
+      "why_now": "The CEO confirmed the production race on December 22, 2026, providing a clear catalyst for margin expansion as AI infrastructure spending accelerates.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 15,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-12bc06e7ddb6"
+      ],
+      "primary_source_event_id": "EVT-12bc06e7ddb6",
+      "source_headlines": [
+        "World’s top capacitor maker Murata races to meet AI data centre demand, CEO says"
+      ],
+      "source_headline": "World’s top capacitor maker Murata races to meet AI data centre demand, CEO says",
+      "source_url": "https://www.businesstimes.com.sg/startups-tech/technology/worlds-top-capacitor-maker-murata-races-meet-ai-data-centre-demand-ceo-says",
+      "source_name": "The Business Times (Singapore)",
+      "materiality_max": 89,
+      "newest_source_at": "2026-12-22T03:26:04Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-22T03:56:13Z",
+      "updated_at": "2026-12-22T03:56:13Z",
+      "decay_at": "2026-12-23T15:26:04Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -356900,8 +357043,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3532,
-    "live_count": 42,
+    "surfaced_total": 3534,
+    "live_count": 44,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -356920,7 +357063,7 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1258,
+    "news_seen_today": 1292,
     "news_picked_today": 274,
     "news_dropped_today": 960
   },

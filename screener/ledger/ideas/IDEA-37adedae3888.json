@@ -1,7 +1,7 @@
 {
   "idea_id": "IDEA-37adedae3888",
-  "idea_version": "IDEAV-5cc23965d1264cea",
-  "idea_version_started_at": "2026-12-21T05:46:00Z",
+  "idea_version": "IDEAV-9745651b0b5c01ae",
+  "idea_version_started_at": "2026-12-22T03:56:13Z",
   "ticker": "ADANIENT",
   "company": "Adani Enterprises",
   "exchange": "NSE",
@@ -11,15 +11,15 @@
   "listing_verification_source": null,
   "direction": "short",
   "pair_with": null,
-  "reason": "A massive block deal involving 5 crore shares creates significant immediate supply overhang and signals potential institutional exit or liquidity pressure.",
-  "why_now": "The block deal occurred on 2026-12-21, causing an immediate 9% drop in share price.",
-  "conviction": 70,
+  "reason": "A major institutional holder, GQG Partners, is liquidating a significant position of ₹40,000 crore, creating a massive supply-demand imbalance in the stock.",
+  "why_now": "The sale was reported on December 22, 2026, and the market is currently absorbing the liquidity impact of this exit.",
+  "conviction": 80,
   "conviction_basis": "pre_edge_proxy",
   "trade_score": 45,
   "trade_score_basis": "event_driven_v3",
   "trade_score_breakdown": {
     "evidence": 14,
-    "impact": 19,
+    "impact": 18,
     "specificity": 7,
     "timing": 10,
     "expression": 0,
@@ -32,7 +32,6 @@
     "verified listing",
     "live liquidity",
     "dated catalyst",
-    "priced-in risk",
     "independent confirmation",
     "live price, liquidity, and consensus"
   ],
@@ -45,22 +44,22 @@
     "basis": "not_enough_outcomes",
     "evidenceIds": []
   },
-  "priced_in": "priced",
-  "thesis_type": "liquidity_positioning",
+  "priced_in": "room",
+  "thesis_type": "company_specific",
   "origin_type": "wire",
   "source_themes": [],
   "source_event_ids": [
-    "EVT-c065020aa0a9"
+    "EVT-535b3aeab470"
   ],
-  "primary_source_event_id": "EVT-c065020aa0a9",
+  "primary_source_event_id": "EVT-535b3aeab470",
   "source_headlines": [
-    "Adani Enterprises shares tank 9% after Rs 10,682 crore block deal as nearly 5 crore shares change hands"
+    "GQG sells Adani Group stocks worth nearly ₹40,000 crore; Check its other India holdings"
   ],
-  "source_headline": "Adani Enterprises shares tank 9% after Rs 10,682 crore block deal as nearly 5 crore shares change hands",
-  "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/adani-enterprises-shares-tank-9-after-rs-10682-crore-block-deal-as-nearly-5-crore-shares-change-hands/articleshow/136910342.cms",
-  "source_name": "The Economic Times",
-  "materiality_max": 94,
-  "newest_source_at": "2026-12-21T04:34:27Z",
+  "source_headline": "GQG sells Adani Group stocks worth nearly ₹40,000 crore; Check its other India holdings",
+  "source_url": "https://www.cnbctv18.com/market/gqg-selling-adani-group-stocks-nearly-40000-crore-current-portfolio-look-india-holdings-adani-itc-jsw-share-price-20058534.htm",
+  "source_name": "CNBC-TV18",
+  "materiality_max": 90,
+  "newest_source_at": "2026-12-22T03:05:55Z",
   "prior_coverage": {
     "has_run": false,
     "latest_run": null,
@@ -68,8 +67,8 @@
     "data_pool_present": false
   },
   "surfaced_at": "2026-12-21T04:01:22Z",
-  "updated_at": "2026-12-21T05:46:00Z",
-  "decay_at": "2026-12-22T16:34:27Z",
+  "updated_at": "2026-12-22T03:56:13Z",
+  "decay_at": "2026-12-23T15:05:55Z",
   "status": "live",
   "promoted_signal_id": null
 }
