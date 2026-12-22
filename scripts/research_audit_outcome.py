@@ -49,6 +49,10 @@ def eval_bs_audit_drift(kind, prior_name, prior, latest):
             return [text for item in value for text in leaves(item)]
         return [norm(value)] if isinstance(value, str) else []
 
+    def sentences(texts):
+        # Whole sentences only: "no evidence the covenant is breached" does not state "the covenant is breached".
+        return {part.rstrip(".!?") for text in texts for part in re.split(r"(?<=[.!?])\s+", text) if part.rstrip(".!?")}
+
     if not isinstance(prior, dict) or not isinstance(latest, dict):
         return [f"{kind}: report is not a JSON object"]
     changed = [key for key in SCORED[kind] if norm(prior.get(key)) != norm(latest.get(key))]
@@ -73,7 +77,7 @@ def eval_bs_audit_drift(kind, prior_name, prior, latest):
         if not isinstance(reason.get(key), str) or not reason[key].strip():
             issues.append(f"{head}: change_from_prior.{key} is blank")
     finding = reason.get("new_finding")
-    if isinstance(finding, str) and finding.strip() and any(norm(finding) in text for text in leaves(prior)):
+    if isinstance(finding, str) and finding.strip() and sentences([norm(finding)]) <= sentences(leaves(prior)):
         issues.append(f"{head}: change_from_prior.new_finding is already stated in {prior_name}, so it was already weighed")
     return issues
 

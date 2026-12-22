@@ -3593,6 +3593,9 @@ if scope=="selftest":
         ("pre_mortem",_bsP,dict(_bsP,recommended_confidence=48,change_from_prior=_bsC),[]),   # owned
         ("pre_mortem",dict(_bsP,recommended_confidence=48),dict(_bsP,change_from_prior=_bsC),[]),  # a raise is owned the same way
         ("pre_mortem",_bsP,dict(_bsP,recommended_confidence=48,change_from_prior=dict(_bsC,new_finding="price is 26 days  stale")),["already stated"]),
+        # a prior DENIAL or hedge is not the finding itself: only a whole repeated sentence was already weighed
+        ("pre_mortem",dict(_bsP,value_trap_check="No evidence that the debt covenant is breached."),dict(_bsP,recommended_confidence=48,change_from_prior=dict(_bsC,new_finding="the debt covenant is breached")),[]),
+        ("pre_mortem",dict(_bsP,value_trap_check="Leverage is 0.41x. The covenant is breached; see note."),dict(_bsP,recommended_confidence=48,change_from_prior=dict(_bsC,new_finding="The covenant is breached; see note")),["already stated"]),
         ("pre_mortem",_bsP,dict(_bsP,recommended_confidence=48,change_from_prior=dict(_bsC,new_finding=" ",evidence=None)),["new_finding is blank","evidence is blank"]),
         ("pre_mortem",_bsP,dict(_bsP,recommended_confidence=48,change_from_prior=dict(_bsC,prior_report="x.json")),["prior_report must be"]),
         ("pre_mortem",_bsP,dict(_bsP,verdict="Survives with haircut",recommended_confidence=48,change_from_prior=_bsC),["changed_fields must list exactly"]),
