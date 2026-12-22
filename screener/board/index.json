@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T08:43:15Z",
+  "generated_at": "2026-12-22T08:45:10Z",
   "inbox": [
     {
       "inbox_id": "INB-20261222-255",
@@ -499,6 +499,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261222-385",
+      "headline": "Gucci owner Kering takes €1.2 billion hit on Valentino stake as luxury sales remain weak in US, China",
+      "headline_en": null,
+      "url": "https://www.businesstoday.in/latest/corporate/story/gucci-owner-kering-takes-eu1-2-billion-hit-on-valentino-stake-as-luxury-sales-remain-weak-in-us-china-574950-2026-12-22?utm_source=rssfeed",
+      "source_name": "Business Today",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-22T07:33:53Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "Kering reported a 1.2 billion euro impairment on its Valentino stake due to weak luxury demand.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Kering reported a 1.2 billion euro impairment on its Valentino stake due to weak luxury demand.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Kering",
+          "ticker": null,
+          "listing_country": "FR"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261222-288",
       "headline": "Reckitt cuts annual sales view again on weak China",
       "headline_en": null,
@@ -543,6 +592,109 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261222-405",
+      "headline": "Reckitt Trims Revenue Outlook on Falling Demand in China",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-22/reckitt-trims-revenue-outlook-on-falling-demand-in-china",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-22T07:16:15Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "Reckitt Benckiser trimmed its revenue outlook due to falling demand in China.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Reckitt Benckiser trimmed its revenue outlook due to falling demand in China.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Reckitt",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261222-411",
+      "headline": "US Clears $12 Billion Sale of Missile Warning Systems to Saudis",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-22/us-clears-12-billion-sale-of-missile-warning-systems-to-saudis",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-22T06:41:59Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "US government approved a $12 billion arms sale to Saudi Arabia, a significant contract for defense contractors.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "US government approved a $12 billion arms sale to Saudi Arabia, a significant contract for defense contractors.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 0,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Raytheon",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Lockheed Martin",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1197,6 +1349,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261222-394",
+      "headline": "Shyam Metalics to expand presence in higher-value steel with ₹1,800 cr investment in pipe, cold rolling facilities",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/shyam-metalics-to-expand-presence-in-higher-value-steel-with-rs-1-800-cr-investment-in-pipe-cold-rolling-facilities-11797920853310.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-22T06:33:07Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "Shyam Metalics announced a ₹1,800 crore investment in pipe and cold rolling facilities to expand high-value steel production.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "Shyam Metalics announced a ₹1,800 crore investment in pipe and cold rolling facilities to expand high-value steel production.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Shyam Metalics",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261222-194",
       "headline": "BitGo wins $100M ruling against Galaxy Digital over failed merger",
       "headline_en": null,
@@ -1724,116 +1925,21 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261222-303",
-      "headline": "US Chip Curb Bill Heads to Trump After House Passage",
+      "inbox_id": "INB-20261222-389",
+      "headline": "France’s Safran Signs $570 Million Deal for American Engine-Parts Maker TGS",
       "headline_en": null,
-      "url": "https://www.bloomberg.com/news/videos/2026-12-22/the-asia-trade-12-22-2026-video",
-      "source_name": "Bloomberg",
+      "url": "https://www.wsj.com/business/deals/frances-safran-signs-570-million-deal-for-american-engine-parts-maker-tgs-39662387?mod=pls_whats_news_us_business_f",
+      "source_name": "The Wall Street Journal",
       "input_nature": "news_headline",
-      "found_at": "2026-12-22T05:34:14Z",
+      "found_at": "2026-12-22T07:27:00Z",
       "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "Passage of a US chip curb bill heading to the President indicates a significant regulatory action impacting the semiconductor sector globally.",
+      "prelim_note": "Safran signed a 570 million dollar deal to acquire engine-parts maker TGS.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 95,
-      "triage_reason": "Passage of a US chip curb bill heading to the President indicates a significant regulatory action impacting the semiconductor sector globally.",
+      "triage_reason": "Safran signed a 570 million dollar deal to acquire engine-parts maker TGS.",
       "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory",
-        "macro_sector"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-199",
-      "headline": "Seattle biotech Sana raises $100M, gets FDA go-ahead to test one-time treatment for type 1 diabetes",
-      "headline_en": null,
-      "url": "https://www.geekwire.com/2026/seattle-biotech-sana-raises-100m-gets-fda-go-ahead-to-test-one-time-treatment-for-type-1-diabetes/",
-      "source_name": "GeekWire",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-22T04:02:09Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "Sana Biotechnology raised $100M and received FDA clearance to begin human testing for a type 1 diabetes treatment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "Sana Biotechnology raised $100M and received FDA clearance to begin human testing for a type 1 diabetes treatment.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "capital_actions",
-        "regulatory",
-        "product"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Sana Biotechnology",
-          "ticker": "SANA",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-020",
-      "headline": "Allient Inc. Enters Into Agreement and Plan of Merger to Acquire Micronix USA, LLC",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/allient-inc-enters-agreement-and-plan-merger-acquire-micronix-usa-llc",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-22T00:08:45Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "Allient Inc. is acquiring Micronix USA, LLC, representing a clear M&A event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "Allient Inc. is acquiring Micronix USA, LLC, representing a clear M&A event.",
-      "region": "US",
       "relevance": "material",
       "materiality_pre_score": 75,
       "rank_factors": {
@@ -1841,15 +1947,15 @@
         "source_tier": 0,
         "scope": 5,
         "event": 9,
-        "size": 1,
-        "recency": 5,
+        "size": 2,
+        "recency": 4,
         "materiality_label_floor": 0,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "multi_name",
         "source_tier_id": "news",
         "event_id": "mna",
-        "size_bucket": "mid"
+        "size_bucket": "large"
       },
       "event_types": [
         "mna"
@@ -1857,111 +1963,17 @@
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Allient Inc.",
+          "name": "Safran",
+          "ticker": null,
+          "listing_country": "FR"
+        },
+        {
+          "name": "TGS",
           "ticker": null,
           "listing_country": "US"
         }
       ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-238",
-      "headline": "CKA: Passing of Director and Interim Board Appointment",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.CKA?key=2924-03177822-6A1361806",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-22T05:41:27Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "An unexpected director departure (death) with interim board appointment named; affects management continuity and governance stability.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "An unexpected director departure (death) with interim board appointment named; affects management continuity and governance stability.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 5,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "executive_exit",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "executive_exit",
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "CKA",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-119",
-      "headline": "DTR: Dateline wins in Federal Court against Gladiator US1 (USC) [price-sensitive]",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.DTR?key=2924-03177726-2A1718420",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-22T01:46:57Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "Dateline Resources wins a Federal Court case against Gladiator US1, flagged as price-sensitive by the exchange.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "Dateline Resources wins a Federal Court case against Gladiator US1, flagged as price-sensitive by the exchange.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Dateline Resources Limited",
-          "ticker": "DTR",
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "small",
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -357061,9 +357073,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 35197,
-    "news_picked_today": 635,
-    "news_dropped_today": 5744
+    "news_seen_today": 35347,
+    "news_picked_today": 681,
+    "news_dropped_today": 5848
   },
   "book_momentum": {
     "live_count": 8,
