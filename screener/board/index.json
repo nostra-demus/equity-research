@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T23:37:21Z",
+  "generated_at": "2026-12-22T23:42:21Z",
   "inbox": [
     {
       "inbox_id": "INB-20261222-859",
@@ -1135,6 +1135,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261222-873",
+      "headline": "KB Home Reports Fourth Quarter 2026 Revenues of $1.54 Billion and Diluted Earnings Per Share of $1.07",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/kb-home-reports-fourth-quarter-2026-revenues-154-billion-and-diluted-earnings-share-107",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-22T23:19:27Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "KB Home reported Q4 2026 revenue of $1.54 billion and EPS of $1.07.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "KB Home reported Q4 2026 revenue of $1.54 billion and EPS of $1.07.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "KB Home",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261222-838",
       "headline": "KB Home Sees Rocky Start to 2027 as Borrowing Costs Stay High",
       "headline_en": null,
@@ -1914,55 +1963,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-583",
-      "headline": "Freight Tech H1 Loss Widens, Revenue Down 23% On Reduced Brokerage Business",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/freight-tech-h1-loss-widens-revenue-down-23-reduced-brokerage-business",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-22T15:59:46Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "Freight Tech reported a widening H1 loss and a 23% revenue decline.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Freight Tech reported a widening H1 loss and a 23% revenue decline.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 0,
-        "recency": 4,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Freight Tech",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -356710,9 +356710,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 275096,
-    "news_picked_today": 2154,
-    "news_dropped_today": 20205
+    "news_seen_today": 275127,
+    "news_picked_today": 2160,
+    "news_dropped_today": 20230
   },
   "book_momentum": {
     "live_count": 8,
