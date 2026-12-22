@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T18:44:14Z",
+  "generated_at": "2026-12-22T18:52:00Z",
   "inbox": [
     {
       "inbox_id": "INB-20261222-558",
@@ -782,6 +782,104 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261222-711",
+      "headline": "Nvidia credit rating cut by S&P on potential export violations and lack of executive oversight",
+      "headline_en": null,
+      "url": "https://www.cnbc.com/2026/12/22/nvidia-nvda-downgrade.html",
+      "source_name": "CNBC",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-22T18:25:04Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "S&P cut Nvidia's credit rating due to potential export violations and lack of executive oversight, a significant event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "S&P cut Nvidia's credit rating due to potential export violations and lack of executive oversight, a significant event.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "credit_rating_downgrade",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "credit_rating_downgrade"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261222-716",
+      "headline": "S&P Lowers Nvidia’s Credit Rating",
+      "headline_en": null,
+      "url": "https://www.wsj.com/business/s-p-lowers-nvidias-credit-rating-773e2f54?mod=pls_whats_news_us_business_f",
+      "source_name": "The Wall Street Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-22T18:13:00Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "S&P has lowered Nvidia's credit rating.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "S&P has lowered Nvidia's credit rating.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "credit_rating_downgrade",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "credit_rating_downgrade"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1886,104 +1984,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-499",
-      "headline": "Waterstones owner Elliott weighs blockbuster £1.5bn bid for Vue",
-      "headline_en": null,
-      "url": "https://www.cityam.com/waterstones-owner-elliott-weighs-blockbuster-1-5bn-bid-for-vue/",
-      "source_name": "City A.M.",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-22T09:01:12Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "Elliott weighing a £1.5bn bid for Vue indicates a major potential acquisition that could significantly impact the cinema and entertainment sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Elliott weighing a £1.5bn bid for Vue indicates a major potential acquisition that could significantly impact the cinema and entertainment sector.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Vue",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-456",
-      "headline": "Reckitt updates revenue outlook as China sales weaken",
-      "headline_en": null,
-      "url": "https://ukinvestormagazine.co.uk/reckitt-updates-revenue-outlook-as-china-sales-weaken/",
-      "source_name": "UK Investor Magazine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-22T08:20:44Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "Reckitt updated its revenue outlook due to weakening sales in China, a material change in guidance.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Reckitt updated its revenue outlook due to weakening sales in China, a material change in guidance.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Reckitt",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -314987,78 +314987,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-db8d0d7a70a2",
-      "idea_version": "IDEAV-434ffb3e6fb5048d",
-      "idea_version_started_at": "2026-12-21T10:35:45Z",
-      "ticker": "JAN",
-      "company": "Janison Education Group",
-      "exchange": "ASX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company has entered into a definitive Scheme Implementation Deed to be acquired by Volaris Education Australia, typically resulting in the stock price converging toward the offer price.",
-      "why_now": "The agreement was announced via official exchange filing on 2026-12-21.",
-      "conviction": 85,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-b8c3efb5299a"
-      ],
-      "primary_source_event_id": "EVT-b8c3efb5299a",
-      "source_headlines": [
-        "JAN: Scheme Implementation Deed with Volaris Education Australia [price-sensitive]"
-      ],
-      "source_headline": "JAN: Scheme Implementation Deed with Volaris Education Australia [price-sensitive]",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.JAN?key=2924-03177308-2A1718199",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-21T06:44:38Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-21T10:35:45Z",
-      "updated_at": "2026-12-21T10:35:45Z",
-      "decay_at": "2026-12-22T18:44:38Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-325dcdea473d",
       "idea_version": "IDEAV-54fe9b84d5097b6c",
       "idea_version_started_at": "2026-12-22T12:57:30Z",
@@ -316964,6 +316892,78 @@
       "surfaced_at": "2026-12-20T05:04:17Z",
       "updated_at": "2026-12-20T05:04:17Z",
       "decay_at": "2026-12-21T16:12:05Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-db8d0d7a70a2",
+      "idea_version": "IDEAV-434ffb3e6fb5048d",
+      "idea_version_started_at": "2026-12-21T10:35:45Z",
+      "ticker": "JAN",
+      "company": "Janison Education Group",
+      "exchange": "ASX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company has entered into a definitive Scheme Implementation Deed to be acquired by Volaris Education Australia, typically resulting in the stock price converging toward the offer price.",
+      "why_now": "The agreement was announced via official exchange filing on 2026-12-21.",
+      "conviction": 85,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-b8c3efb5299a"
+      ],
+      "primary_source_event_id": "EVT-b8c3efb5299a",
+      "source_headlines": [
+        "JAN: Scheme Implementation Deed with Volaris Education Australia [price-sensitive]"
+      ],
+      "source_headline": "JAN: Scheme Implementation Deed with Volaris Education Australia [price-sensitive]",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.JAN?key=2924-03177308-2A1718199",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-21T06:44:38Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-21T10:35:45Z",
+      "updated_at": "2026-12-21T10:35:45Z",
+      "decay_at": "2026-12-22T18:44:38Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -319714,14 +319714,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 554,
+    "total_count": 555,
     "shown_count": 499,
-    "hidden_count": 55,
+    "hidden_count": 56,
     "side_counts": {
       "long": {
-        "total_count": 289,
+        "total_count": 290,
         "shown_count": 250,
-        "hidden_count": 39
+        "hidden_count": 40
       },
       "short": {
         "total_count": 266,
@@ -319745,6 +319745,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-db8d0d7a70a2",
+        "idea_version": "IDEAV-434ffb3e6fb5048d",
+        "idea_version_started_at": "2026-12-21T10:35:45Z",
+        "ticker": "JAN",
+        "company": "Janison Education Group",
+        "exchange": "ASX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company has entered into a definitive Scheme Implementation Deed to be acquired by Volaris Education Australia, typically resulting in the stock price converging toward the offer price.",
+        "why_now": "The agreement was announced via official exchange filing on 2026-12-21.",
+        "conviction": 85,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 21,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "priced-in risk",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "priced",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-b8c3efb5299a"
+        ],
+        "primary_source_event_id": "EVT-b8c3efb5299a",
+        "source_headlines": [
+          "JAN: Scheme Implementation Deed with Volaris Education Australia [price-sensitive]"
+        ],
+        "source_headline": "JAN: Scheme Implementation Deed with Volaris Education Australia [price-sensitive]",
+        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.JAN?key=2924-03177308-2A1718199",
+        "source_name": "ASX (Australia Exchange Filing)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-21T06:44:38Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-21T10:35:45Z",
+        "updated_at": "2026-12-21T10:35:45Z",
+        "decay_at": "2026-12-22T18:44:38Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-22T18:44:38Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-fae9365a14f8",
         "idea_version": "IDEAV-7d2d7b7a3a98ae8a",
@@ -348331,79 +348406,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-c3228a35f8cd",
-        "idea_version": "IDEAV-db56b6c7a25f2509",
-        "idea_version_started_at": "2026-12-11T18:29:42Z",
-        "ticker": "AFRM",
-        "company": "Affirm Holdings",
-        "exchange": "NASDAQ",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "FDIC approval for a bank charter allows Affirm to hold deposits, significantly lowering its cost of capital and reducing reliance on expensive warehouse funding facilities.",
-        "why_now": "The regulatory approval was announced on 2026-12-11, providing an immediate catalyst for margin expansion.",
-        "conviction": 85,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 64,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 18,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-26378fa2c450"
-        ],
-        "primary_source_event_id": "EVT-26378fa2c450",
-        "source_headlines": [
-          "Affirm’s charter application gets FDIC approval"
-        ],
-        "source_headline": "Affirm’s charter application gets FDIC approval",
-        "source_url": "https://www.bankingdive.com/news/affirm-fdic-bank-charter-approval-nevada/877102/",
-        "source_name": "Banking Dive",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-11T15:30:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-11T18:29:42Z",
-        "updated_at": "2026-12-11T18:29:42Z",
-        "decay_at": "2026-12-13T03:30:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-14T15:49:18Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-960a78c2fa62",
         "idea_version": "IDEAV-c763a617e0b94b5f",
         "idea_version_started_at": "2026-12-11T14:58:01Z",
@@ -356849,7 +356851,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3547,
-    "live_count": 41,
+    "live_count": 40,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -356868,9 +356870,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 245021,
-    "news_picked_today": 1445,
-    "news_dropped_today": 15222
+    "news_seen_today": 246528,
+    "news_picked_today": 1476,
+    "news_dropped_today": 15407
   },
   "book_momentum": {
     "live_count": 8,
