@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T19:36:23Z",
+  "generated_at": "2026-12-22T19:41:17Z",
   "inbox": [
     {
       "inbox_id": "INB-20261222-558",
@@ -1838,6 +1838,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261222-758",
+      "headline": "Shell to Sell Silicon Ranch Stake to Apollo for $1.5 Billion",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-22/shell-to-sell-silicon-ranch-stake-to-apollo-for-1-5-billion",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-22T13:10:44Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "Shell is divesting its stake in Silicon Ranch to Apollo for $1.5 billion, a significant capital recycling event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Shell is divesting its stake in Silicon Ranch to Apollo for $1.5 billion, a significant capital recycling event.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 2,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Shell",
+          "ticker": null,
+          "listing_country": "GB"
+        },
+        {
+          "name": "Apollo Global Management",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261222-551",
       "headline": "Maruti Suzuki warns supplier fire could hit FY27 production by 35,000 cars",
       "headline_en": null,
@@ -1933,55 +1987,6 @@
           "name": "Sprng Energy",
           "ticker": null,
           "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-539",
-      "headline": "US Federal Trade Commission sues Roblox and its CEO for 'empty promises' over child safety claims",
-      "headline_en": null,
-      "url": "https://www.bbc.co.uk/news/articles/c6zxxg4n80wvo?at_medium=RSS&at_campaign=rss",
-      "source_name": "BBC News — World",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-22T11:56:42Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "The FTC is suing Roblox and its CEO, creating significant legal and reputational risk for the company.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "The FTC is suing Roblox and its CEO, creating significant legal and reputational risk for the company.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Roblox",
-          "ticker": null,
-          "listing_country": "US"
         }
       ],
       "size_bucket": "large",
@@ -356873,9 +356878,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 258828,
-    "news_picked_today": 1608,
-    "news_dropped_today": 15779
+    "news_seen_today": 260330,
+    "news_picked_today": 1636,
+    "news_dropped_today": 15823
   },
   "book_momentum": {
     "live_count": 8,
