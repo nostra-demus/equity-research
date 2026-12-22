@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T06:55:27Z",
+  "generated_at": "2026-12-22T06:56:30Z",
   "inbox": [
     {
       "inbox_id": "INB-20261222-255",
@@ -313965,6 +313965,77 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-ce4d9a3cbd38",
+      "idea_version": "IDEAV-36552384c8d488a6",
+      "idea_version_started_at": "2026-12-22T06:55:34Z",
+      "ticker": "8697",
+      "company": "Japan Exchange Group",
+      "exchange": "TSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The acquisition of Tokyo Tanshi expands JPX's footprint in the short-term money market, diversifying its revenue streams beyond traditional equity trading.",
+      "why_now": "The official announcement was released on 2026-12-22.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-5ef8116d5174"
+      ],
+      "primary_source_event_id": "EVT-5ef8116d5174",
+      "source_headlines": [
+        "[JPX]JPX to Acquire Shares in Tokyo Tanshi"
+      ],
+      "source_headline": "[JPX]JPX to Acquire Shares in Tokyo Tanshi",
+      "source_url": "https://www.jpx.co.jp/english/corporate/news/news-releases/0060/20261222-02.html",
+      "source_name": "Japan Exchange Group (JPX) — News Release",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-22T06:30:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-22T06:55:34Z",
+      "updated_at": "2026-12-22T06:55:34Z",
+      "decay_at": "2026-12-23T18:30:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-dd4083c8c42e",
       "idea_version": "IDEAV-9ff089d92e66af7b",
       "idea_version_started_at": "2026-12-22T04:20:14Z",
@@ -315034,6 +315105,79 @@
       "surfaced_at": "2026-12-21T04:27:17Z",
       "updated_at": "2026-12-21T04:27:17Z",
       "decay_at": "2026-12-22T16:06:08Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-20e3c2a189e6",
+      "idea_version": "IDEAV-a32c2a1bb38ff20f",
+      "idea_version_started_at": "2026-12-22T06:55:34Z",
+      "ticker": "IIFLSEC",
+      "company": "IIFL Finance",
+      "exchange": "NSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A ₹9,292 crore tax penalty creates a significant liquidity and balance sheet risk, threatening the company's capital adequacy ratios.",
+      "why_now": "The stock is currently reacting to the ongoing penalty row as of 2026-12-22.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 18,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-81ce5ec07b34"
+      ],
+      "primary_source_event_id": "EVT-81ce5ec07b34",
+      "source_headlines": [
+        "IIFL Finance Shares Fall For Second Straight Day Amid ₹9,292 Crore Tax Penalty Row Over Gold Loan Repayments"
+      ],
+      "source_headline": "IIFL Finance Shares Fall For Second Straight Day Amid ₹9,292 Crore Tax Penalty Row Over Gold Loan Repayments",
+      "source_url": "https://www.freepressjournal.in/business/iifl-finance-shares-fall-for-second-straight-day-amid-9292-crore-tax-penalty-row-over-gold-loan-repayments",
+      "source_name": "Free Press Journal",
+      "materiality_max": 93,
+      "newest_source_at": "2026-12-22T05:18:52Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-22T06:55:34Z",
+      "updated_at": "2026-12-22T06:55:34Z",
+      "decay_at": "2026-12-23T17:18:52Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -317451,76 +317595,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-ee12307d85cf",
-      "idea_version": "IDEAV-95ec8c9a4fc08403",
-      "idea_version_started_at": "2026-12-19T06:15:43Z",
-      "ticker": "RDY",
-      "company": "Dr. Reddy's Laboratories",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The USFDA delay for a key arthritis drug postpones expected revenue streams and increases R&D overhead, negatively impacting near-term margins.",
-      "why_now": "The regulatory setback was reported on 2026-12-19, creating an immediate overhang on the stock price.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 62,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 16,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-96d9c9440b44"
-      ],
-      "primary_source_event_id": "EVT-96d9c9440b44",
-      "source_headlines": [
-        "Dr Reddy's proposed arthritis drug faces USFDA approval delay"
-      ],
-      "source_headline": "Dr Reddy's proposed arthritis drug faces USFDA approval delay",
-      "source_url": "https://www.cnbctv18.com/business/companies/dr-reddys-share-price-usfda-approval-delay-for-arthritis-drug-abatacept-biosimilar-drl-ab-20057433.htm",
-      "source_name": "CNBC-TV18",
-      "materiality_max": 87,
-      "newest_source_at": "2026-12-19T05:59:47Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-19T06:15:43Z",
-      "updated_at": "2026-12-19T06:15:43Z",
-      "decay_at": "2026-12-20T17:59:47Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-143f98b0cc20",
       "idea_version": "IDEAV-d10a4c78b0927551",
       "idea_version_started_at": "2026-12-20T06:03:58Z",
@@ -319098,78 +319172,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-069ecd15a266",
-      "idea_version": "IDEAV-ca9ca2ec799d9e38",
-      "idea_version_started_at": "2026-12-19T05:51:54Z",
-      "ticker": "AUROPHARMA",
-      "company": "Aurobindo Pharma",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The acquisition of a 70% stake in a US supplements company is projected to deliver a specific ₹2.8 earnings per share accretion to the bottom line.",
-      "why_now": "The deal was announced on December 19, 2026, providing a fresh catalyst for a re-rating based on the quantified earnings boost.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-faadfa31290d"
-      ],
-      "primary_source_event_id": "EVT-faadfa31290d",
-      "source_headlines": [
-        "Aurobindo arm buys 70% stake in US supplements company, expects ₹2.8 earnings per share boost"
-      ],
-      "source_headline": "Aurobindo arm buys 70% stake in US supplements company, expects ₹2.8 earnings per share boost",
-      "source_url": "https://www.cnbctv18.com/market/aurobindo-arm-buys-70-stake-in-us-supplements-company-expects-%25e2%2582%25b92-8-earnings-per-share-boost-20057434.htm",
-      "source_name": "CNBC-TV18",
-      "materiality_max": 96,
-      "newest_source_at": "2026-12-19T05:32:32Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-19T05:51:54Z",
-      "updated_at": "2026-12-19T05:51:54Z",
-      "decay_at": "2026-12-20T17:32:32Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-d39de226be65",
       "idea_version": "IDEAV-2e59c10ab5f70dd9",
       "idea_version_started_at": "2026-12-20T14:46:07Z",
@@ -319899,33 +319901,33 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 554,
+    "total_count": 552,
     "shown_count": 499,
-    "hidden_count": 55,
+    "hidden_count": 53,
     "side_counts": {
       "long": {
-        "total_count": 290,
+        "total_count": 289,
         "shown_count": 250,
-        "hidden_count": 40
+        "hidden_count": 39
       },
       "short": {
-        "total_count": 265,
+        "total_count": 264,
         "shown_count": 250,
-        "hidden_count": 15
+        "hidden_count": 14
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2937,
-      "oldest_retained_at": "2026-12-01T23:24:49Z",
+      "evicted_count": 2939,
+      "oldest_retained_at": "2026-12-01T23:37:00Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1840,
-          "oldest_retained_at": "2026-12-10T13:44:05Z"
+          "evicted_count": 1841,
+          "oldest_retained_at": "2026-12-10T14:18:51Z"
         },
         "short": {
-          "evicted_count": 1101,
-          "oldest_retained_at": "2026-12-01T23:24:49Z"
+          "evicted_count": 1102,
+          "oldest_retained_at": "2026-12-01T23:37:00Z"
         }
       }
     },
@@ -323928,8 +323930,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-20T17:59:47Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-22T06:55:51Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -324003,8 +324005,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-20T17:32:32Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-22T06:55:51Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -357036,8 +357038,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3536,
-    "live_count": 44,
+    "surfaced_total": 3538,
+    "live_count": 46,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
