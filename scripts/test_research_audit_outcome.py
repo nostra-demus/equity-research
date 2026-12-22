@@ -136,6 +136,26 @@ class AuditOutcomeTests(unittest.TestCase):
             run(self.root, "apply", self.repo)
         self.assertTrue((self.path / STABILIZE).exists())
 
+    def test_drift_must_be_explained_and_consumes_no_attempt(self):
+        self.assertEqual(run(self.root, "drift", self.repo)["status"], "explained")  # single version
+        run(self.root, "apply", self.repo)
+        (self.path / STABILIZE).unlink()  # isolate: prove drift itself claims nothing
+        self.audit(version=2)
+        self.assertEqual(run(self.root, "drift", self.repo)["status"], "explained")
+        # Numeric, not lexical: v10 is compared with v2, not with a neighbour in name order.
+        self.audit(version=10, confidence=32)
+        with self.assertRaisesRegex(ValueError, "pre_mortem_v10.json.*37 -> 32 against pre_mortem_v2.json"):
+            run(self.root, "drift", self.repo)
+        report = self.read("pre_mortem_v10.json")
+        report["change_from_prior"] = {"prior_report": "pre_mortem_v2.json", "changed_fields": ["recommended_confidence"],
+                                       "new_finding": "Diluted shares omit the note shares", "evidence": "[valuation/01, §2]"}
+        self.write("pre_mortem_v10.json", report)
+        self.assertEqual(run(self.root, "drift", self.repo)["status"], "explained")
+        self.assertFalse((self.path / STABILIZE).exists() or (self.path / REPAIR).exists())
+        # An explained move is still a changed outcome: the bounded stop is not relaxed.
+        with self.assertRaisesRegex(ValueError, "not propagated"):
+            run(self.root, "check", self.repo)
+
     def test_harmless_integrity_rescore_does_not_force_another_write(self):
         self.audit(verdict="Clean", integrity=92)
         run(self.root, "apply", self.repo)

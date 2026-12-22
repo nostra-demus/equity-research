@@ -1555,6 +1555,13 @@ bytes; canonical analytical decision JSON excluding only runtime provenance). Th
 authoritative even when adverse. A malformed, missing, stale-input, or internally inconsistent audit is a
 visible failure; never copy new hashes into an old report to make it pass.
 
+**A re-audit moves a score only on a new finding (check BS).** Each pre-mortem and expectations-gap pass ends
+with `python3 scripts/research_audit_outcome.py <RUN_ROOT> --drift` (read-only, consumes no attempt). A changed
+conclusion with no `change_from_prior` is noise, and it would either be published as evidence or strand the run
+at the one-shot reconciliation below. The auditor that wrote the report corrects it in that same pass; the
+orchestrator never edits it. A drift that does name a new finding is authoritative and still meets the bounded
+stop in item 4.
+
 **One evidence repair, then one final reconciliation.** The first audit can find real defects after the
 10B.1a math repair has finished. A generated report is not evidence that those defects were repaired.
 Before sealing, execute this shared procedure for every full run and thesis-producing rerun, regardless
