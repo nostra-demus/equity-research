@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T09:20:28Z",
+  "generated_at": "2026-12-22T09:29:24Z",
   "inbox": [
     {
       "inbox_id": "INB-20261222-255",
@@ -1600,6 +1600,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261222-417",
+      "headline": "Reckitt Cuts Revenue Outlook on Demand Slump in China",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-22/reckitt-trims-revenue-outlook-on-falling-demand-in-china",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-22T07:16:15Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "Reckitt cutting revenue guidance due to demand slump in China — alters near-term earnings trajectory and analyst consensus.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "Reckitt cutting revenue guidance due to demand slump in China — alters near-term earnings trajectory and analyst consensus.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 78,
+      "rank_factors": {
+        "materiality": 78,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Reckitt Benckiser",
+          "ticker": "RB",
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261222-416",
       "headline": "CLX: Profit Guidance [price-sensitive]",
       "headline_en": null,
@@ -1914,49 +1963,6 @@
         "size": 0,
         "recency": 5,
         "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-103",
-      "headline": "Jensen Huang scandal fallout: US Congress passes legislation aimed at stricter export controls on AI chips to China",
-      "headline_en": null,
-      "url": "https://www.livemint.com/news/us-news/jensen-huang-scandal-fallout-us-congress-passes-legislation-aimed-at-stricter-export-controls-on-ai-chips-to-china-11797901622840.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-22T01:19:01Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "US Congress passed stricter export controls on AI chips to China, impacting the semiconductor sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "US Congress passed stricter export controls on AI chips to China, impacting the semiconductor sector.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "policy",
@@ -357069,9 +357075,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 38293,
-    "news_picked_today": 691,
-    "news_dropped_today": 5862
+    "news_seen_today": 39745,
+    "news_picked_today": 692,
+    "news_dropped_today": 5885
   },
   "book_momentum": {
     "live_count": 8,
