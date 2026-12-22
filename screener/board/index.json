@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T05:53:16Z",
+  "generated_at": "2026-12-22T06:05:12Z",
   "inbox": [
     {
       "inbox_id": "INB-20261222-215",
@@ -1912,52 +1912,52 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261222-222",
-      "headline": "Pernod, Carlsberg Take India IPO Route as Alcohol Market Surges",
+      "inbox_id": "INB-20261222-235",
+      "headline": "Commerzbank CEO, 3 Further BoMD Members Agree To Resign; UniCredit Withdraws No Confidence Request",
       "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-22/pernod-carlsberg-take-india-ipo-route-as-alcohol-market-surges",
-      "source_name": "Bloomberg",
+      "url": "https://www.nasdaq.com/articles/commerzbank-ceo-3-further-bomd-members-agree-resign-unicredit-withdraws-no-confidence",
+      "source_name": "Nasdaq",
       "input_nature": "news_headline",
-      "found_at": "2026-12-22T04:57:40Z",
+      "found_at": "2026-12-22T05:14:04Z",
       "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "Pernod Ricard and Carlsberg are pursuing IPOs in India to capitalize on the surging alcohol market, representing a significant capital strategy.",
+      "prelim_note": "Commerzbank CEO and board members are resigning, and UniCredit has withdrawn its no-confidence request, stabilizing the governance situation.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 91,
-      "triage_reason": "Pernod Ricard and Carlsberg are pursuing IPOs in India to capitalize on the surging alcohol market, representing a significant capital strategy.",
-      "region": "IN",
+      "triage_reason": "Commerzbank CEO and board members are resigning, and UniCredit has withdrawn its no-confidence request, stabilizing the governance situation.",
+      "region": "OTHER",
       "relevance": "material",
-      "materiality_pre_score": 60,
+      "materiality_pre_score": 75,
       "rank_factors": {
-        "materiality": 60,
+        "materiality": 75,
         "source_tier": 0,
         "scope": 5,
-        "event": 9,
+        "event": 4,
         "size": 2,
         "recency": 5,
-        "materiality_label_floor": 10,
+        "materiality_label_floor": 0,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "multi_name",
         "source_tier_id": "news",
-        "event_id": "mna",
+        "event_id": "management",
         "size_bucket": "large"
       },
       "event_types": [
-        "mna"
+        "management"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Pernod Ricard",
+          "name": "Commerzbank",
           "ticker": null,
-          "listing_country": "FR"
+          "listing_country": "DE"
         },
         {
-          "name": "Carlsberg",
+          "name": "UniCredit",
           "ticker": null,
-          "listing_country": "DK"
+          "listing_country": "IT"
         }
       ],
       "size_bucket": "large",
@@ -357056,9 +357056,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 6124,
-    "news_picked_today": 405,
-    "news_dropped_today": 2739
+    "news_seen_today": 7367,
+    "news_picked_today": 408,
+    "news_dropped_today": 3264
   },
   "book_momentum": {
     "live_count": 8,
