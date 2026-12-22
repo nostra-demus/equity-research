@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T20:54:30Z",
+  "generated_at": "2026-12-22T21:04:15Z",
   "inbox": [
     {
       "inbox_id": "INB-20261222-558",
@@ -782,6 +782,49 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261222-763",
+      "headline": "48-year-old boat company files for bankruptcy protection",
+      "headline_en": null,
+      "url": "https://www.thestreet.com/travel/bavaria-yachtbau-boat-yacht-company-files-for-bankruptcy",
+      "source_name": "TheStreet",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-22T20:33:00Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "A company has filed for bankruptcy protection.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "A company has filed for bankruptcy protection.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1933,60 +1976,6 @@
           "name": "Maruti Suzuki",
           "ticker": null,
           "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-541",
-      "headline": "Aditya Birla Renewables completes ₹17,200 crore Sprng Energy acquisition",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/companies/aditya-birla-renewables-completes-17200-crore-sprng-energy-acquisition/article71844767.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-22T13:01:33Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "M&A completion: Aditya Birla Renewables acquired Sprng Energy for ₹17,200 crore, expanding renewable-energy asset base and capacity.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "M&A completion: Aditya Birla Renewables acquired Sprng Energy for ₹17,200 crore, expanding renewable-energy asset base and capacity.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Aditya Birla Renewables",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "Sprng Energy",
-          "ticker": null,
-          "listing_country": null
         }
       ],
       "size_bucket": "large",
@@ -356596,9 +356585,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 268303,
-    "news_picked_today": 1819,
-    "news_dropped_today": 17512
+    "news_seen_today": 269195,
+    "news_picked_today": 1830,
+    "news_dropped_today": 17717
   },
   "book_momentum": {
     "live_count": 8,
