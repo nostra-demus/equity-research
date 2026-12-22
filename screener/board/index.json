@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T19:02:00Z",
+  "generated_at": "2026-12-22T19:06:13Z",
   "inbox": [
     {
       "inbox_id": "INB-20261222-558",
@@ -931,6 +931,55 @@
           "name": "Cars.com",
           "ticker": null,
           "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261222-719",
+      "headline": "JSW Group Plans To Set Up Electric Vehicle Manufacturing Plant In Singur, Says West Bengal CM Adhikari",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/jsw-group-plans-to-set-up-electric-vehicle-manufacturing-plant-in-singur-says-west-bengal-cm-adhikari",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-22T16:16:55Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "JSW Group plans to establish a new electric vehicle manufacturing plant in West Bengal.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "JSW Group plans to establish a new electric vehicle manufacturing plant in West Bengal.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "JSW Group",
+          "ticker": null,
+          "listing_country": "IN"
         }
       ],
       "size_bucket": "large",
@@ -1934,56 +1983,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-284",
-      "headline": "‎Anaam Holding seeks capital hike to acquire 51% stake in Masar AlUla",
-      "headline_en": null,
-      "url": "https://www.argaam.com/en/article/articledetail/id/1962777",
-      "source_name": "Argaam — Main News (English)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-22T09:40:00Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "Anaam Holding is seeking a capital increase to fund the acquisition of a 51% stake in Masar AlUla.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Anaam Holding is seeking a capital increase to fund the acquisition of a 51% stake in Masar AlUla.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna",
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Anaam Holding",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -314915,78 +314914,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-b25d37e5a84d",
-      "idea_version": "IDEAV-175c5ca566c06d6b",
-      "idea_version_started_at": "2026-12-21T10:35:45Z",
-      "ticker": "KER",
-      "company": "Kering",
-      "exchange": "Euronext Paris",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The €1.2 billion impairment charge on its Valentino stake highlights deteriorating asset values and potential margin pressure within the luxury portfolio.",
-      "why_now": "The impairment was disclosed on 2026-12-21.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-6e4593407cc0"
-      ],
-      "primary_source_event_id": "EVT-6e4593407cc0",
-      "source_headlines": [
-        "Kering Takes €1.2 Billion Impairment on Its 30% Valentino Stake"
-      ],
-      "source_headline": "Kering Takes €1.2 Billion Impairment on Its 30% Valentino Stake",
-      "source_url": "https://www.bloomberg.com/news/articles/2026-12-21/kering-takes-1-2-billion-impairment-on-its-30-valentino-stake",
-      "source_name": "Bloomberg",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-21T07:02:14Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-21T10:35:45Z",
-      "updated_at": "2026-12-21T10:35:45Z",
-      "decay_at": "2026-12-22T19:02:14Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-325dcdea473d",
       "idea_version": "IDEAV-54fe9b84d5097b6c",
       "idea_version_started_at": "2026-12-22T12:57:30Z",
@@ -316892,6 +316819,78 @@
       "surfaced_at": "2026-12-20T05:04:17Z",
       "updated_at": "2026-12-20T05:04:17Z",
       "decay_at": "2026-12-21T16:12:05Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-b25d37e5a84d",
+      "idea_version": "IDEAV-175c5ca566c06d6b",
+      "idea_version_started_at": "2026-12-21T10:35:45Z",
+      "ticker": "KER",
+      "company": "Kering",
+      "exchange": "Euronext Paris",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The €1.2 billion impairment charge on its Valentino stake highlights deteriorating asset values and potential margin pressure within the luxury portfolio.",
+      "why_now": "The impairment was disclosed on 2026-12-21.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-6e4593407cc0"
+      ],
+      "primary_source_event_id": "EVT-6e4593407cc0",
+      "source_headlines": [
+        "Kering Takes €1.2 Billion Impairment on Its 30% Valentino Stake"
+      ],
+      "source_headline": "Kering Takes €1.2 Billion Impairment on Its 30% Valentino Stake",
+      "source_url": "https://www.bloomberg.com/news/articles/2026-12-21/kering-takes-1-2-billion-impairment-on-its-30-valentino-stake",
+      "source_name": "Bloomberg",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-21T07:02:14Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-21T10:35:45Z",
+      "updated_at": "2026-12-21T10:35:45Z",
+      "decay_at": "2026-12-22T19:02:14Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -319714,9 +319713,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 555,
+    "total_count": 556,
     "shown_count": 499,
-    "hidden_count": 56,
+    "hidden_count": 57,
     "side_counts": {
       "long": {
         "total_count": 290,
@@ -319724,9 +319723,9 @@
         "hidden_count": 40
       },
       "short": {
-        "total_count": 266,
+        "total_count": 267,
         "shown_count": 250,
-        "hidden_count": 16
+        "hidden_count": 17
       }
     },
     "retention": {
@@ -319745,6 +319744,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-b25d37e5a84d",
+        "idea_version": "IDEAV-175c5ca566c06d6b",
+        "idea_version_started_at": "2026-12-21T10:35:45Z",
+        "ticker": "KER",
+        "company": "Kering",
+        "exchange": "Euronext Paris",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The €1.2 billion impairment charge on its Valentino stake highlights deteriorating asset values and potential margin pressure within the luxury portfolio.",
+        "why_now": "The impairment was disclosed on 2026-12-21.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-6e4593407cc0"
+        ],
+        "primary_source_event_id": "EVT-6e4593407cc0",
+        "source_headlines": [
+          "Kering Takes €1.2 Billion Impairment on Its 30% Valentino Stake"
+        ],
+        "source_headline": "Kering Takes €1.2 Billion Impairment on Its 30% Valentino Stake",
+        "source_url": "https://www.bloomberg.com/news/articles/2026-12-21/kering-takes-1-2-billion-impairment-on-its-30-valentino-stake",
+        "source_name": "Bloomberg",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-21T07:02:14Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-21T10:35:45Z",
+        "updated_at": "2026-12-21T10:35:45Z",
+        "decay_at": "2026-12-22T19:02:14Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-22T19:02:14Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-db8d0d7a70a2",
         "idea_version": "IDEAV-434ffb3e6fb5048d",
@@ -356773,85 +356847,12 @@
         "archived_at": "2026-12-05T04:57:43Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-6f9fa5492bbb",
-        "idea_version": "IDEAV-25b9fff34d96dc6e",
-        "idea_version_started_at": "2026-12-02T04:33:08Z",
-        "ticker": "NIO",
-        "company": "Nio Inc.",
-        "exchange": "NYSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company issued weak Q4 guidance and faces significant cost pressures, signaling a deterioration in margins and cash flow visibility.",
-        "why_now": "The guidance update was released on 2026-12-02, triggering a sharp market reaction.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 66,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 20,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-b706b9d95390"
-        ],
-        "primary_source_event_id": "EVT-b706b9d95390",
-        "source_headlines": [
-          "Nio plunges 10% in Hong Kong as weak Q4 guidance and cost pressures weigh"
-        ],
-        "source_headline": "Nio plunges 10% in Hong Kong as weak Q4 guidance and cost pressures weigh",
-        "source_url": "https://cnevpost.com/2026/12/02/nio-plunges-hk-weak-q4-guidance-cost-pressures/",
-        "source_name": "CnEVPost",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-02T02:45:40Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-02T04:33:08Z",
-        "updated_at": "2026-12-02T04:33:08Z",
-        "decay_at": "2026-12-03T14:45:40Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-05T02:54:36Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3547,
-    "live_count": 40,
+    "live_count": 39,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -356870,9 +356871,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 249086,
-    "news_picked_today": 1507,
-    "news_dropped_today": 15472
+    "news_seen_today": 250281,
+    "news_picked_today": 1525,
+    "news_dropped_today": 15502
   },
   "book_momentum": {
     "live_count": 8,
