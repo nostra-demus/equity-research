@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T11:35:04Z",
+  "generated_at": "2026-12-22T11:40:36Z",
   "inbox": [
     {
       "inbox_id": "INB-20261222-457",
@@ -489,6 +489,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261222-499",
+      "headline": "Waterstones owner Elliott weighs blockbuster £1.5bn bid for Vue",
+      "headline_en": null,
+      "url": "https://www.cityam.com/waterstones-owner-elliott-weighs-blockbuster-1-5bn-bid-for-vue/",
+      "source_name": "City A.M.",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-22T09:01:12Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "Elliott weighing a £1.5bn bid for Vue indicates a major potential acquisition that could significantly impact the cinema and entertainment sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Elliott weighing a £1.5bn bid for Vue indicates a major potential acquisition that could significantly impact the cinema and entertainment sector.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Vue",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1940,55 +1989,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-417",
-      "headline": "Reckitt Cuts Revenue Outlook on Demand Slump in China",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-22/reckitt-trims-revenue-outlook-on-falling-demand-in-china",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-22T07:16:15Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "Reckitt cutting revenue guidance due to demand slump in China — alters near-term earnings trajectory and analyst consensus.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 97,
-      "triage_reason": "Reckitt cutting revenue guidance due to demand slump in China — alters near-term earnings trajectory and analyst consensus.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 78,
-      "rank_factors": {
-        "materiality": 78,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Reckitt Benckiser",
-          "ticker": "RB",
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -356873,9 +356873,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 55151,
-    "news_picked_today": 886,
-    "news_dropped_today": 8385
+    "news_seen_today": 55251,
+    "news_picked_today": 909,
+    "news_dropped_today": 8438
   },
   "book_momentum": {
     "live_count": 8,
