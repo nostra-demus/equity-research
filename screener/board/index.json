@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T15:06:47Z",
+  "generated_at": "2026-12-22T15:10:38Z",
   "inbox": [
     {
       "inbox_id": "INB-20261222-558",
@@ -782,6 +782,60 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261222-564",
+      "headline": "Chubb To Acquire ASSA Seguros For $1.2 Bln In Cash",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/chubb-acquire-assa-seguros-12-bln-cash",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-22T14:27:59Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "Chubb is acquiring ASSA Seguros for $1.2 billion in cash.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Chubb is acquiring ASSA Seguros for $1.2 billion in cash.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Chubb",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "ASSA Seguros",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1941,55 +1995,6 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-533",
-      "headline": "Agi Infra Limited: The Exchange has sought clarification from Agi Infra Limited with respect to recent news item captioned AGI Infra shares crash 20% after ED raids premises linked to MD Sukhdev Singh; biggest single-day fall since mainboard listing. The response from the Company is awaited.",
-      "headline_en": null,
-      "url": "https://www.nseindia.com/companies-listing/corporate-filings-announcements?symbol=AGIIL&seq=106894231",
-      "source_name": "BSE / NSE Exchange Filing",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-22T12:20:13Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "The company is under investigation by the Enforcement Directorate, leading to a 20% share price decline.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "The company is under investigation by the Enforcement Directorate, leading to a 20% share price decline.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Agi Infra Limited",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -356880,9 +356885,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 155321,
-    "news_picked_today": 1054,
-    "news_dropped_today": 12397
+    "news_seen_today": 158016,
+    "news_picked_today": 1061,
+    "news_dropped_today": 12438
   },
   "book_momentum": {
     "live_count": 8,
