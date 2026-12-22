@@ -1,29 +1,29 @@
 {
   "schema_version": "idea-archive/v1",
-  "archived_at": "2026-12-03T03:49:39Z",
+  "archived_at": "2026-12-22T00:42:50Z",
   "archive_reason": "expired_pruned",
   "snapshot": {
-    "idea_id": "IDEA-00ab669cee7e",
-    "idea_version": "IDEAV-5975e2f34ee6d031",
-    "idea_version_started_at": "2026-11-30T11:36:47Z",
-    "ticker": "4288",
-    "company": "Asumi HD Inc.",
-    "exchange": "TSE",
+    "idea_id": "IDEA-8e629ff87056",
+    "idea_version": "IDEAV-a2ca3cc1f3c407e1",
+    "idea_version_started_at": "2026-12-19T00:47:52Z",
+    "ticker": "BWLPG",
+    "company": "BW LPG Limited",
+    "exchange": "OSE",
     "ticker_verified": false,
     "listing_verified": false,
     "liquidity_verified": false,
     "listing_verification_source": null,
-    "direction": "short",
+    "direction": "long",
     "pair_with": null,
-    "reason": "The company is facing delisting, indicating severe financial distress and potential bankruptcy.",
-    "why_now": "The decision on delisting was announced on November 30, 2026.",
-    "conviction": 70,
+    "reason": "The acquisition of Gas Gabriela expands the company's fleet and market share in the LPG shipping segment, likely increasing future cash flow generation.",
+    "why_now": "The acquisition was officially announced on December 19, 2026.",
+    "conviction": 65,
     "conviction_basis": "pre_edge_proxy",
     "trade_score": 45,
     "trade_score_basis": "event_driven_v3",
     "trade_score_breakdown": {
-      "evidence": 25,
-      "impact": 21,
+      "evidence": 14,
+      "impact": 19,
       "specificity": 7,
       "timing": 10,
       "expression": 0,
@@ -36,7 +36,7 @@
       "verified listing",
       "live liquidity",
       "dated catalyst",
-      "price and market expectations",
+      "independent confirmation",
       "live price, liquidity, and consensus"
     ],
     "learning": {
@@ -48,31 +48,31 @@
       "basis": "not_enough_outcomes",
       "evidenceIds": []
     },
-    "priced_in": "unknown",
-    "thesis_type": "balance_sheet_survival",
+    "priced_in": "room",
+    "thesis_type": "company_specific",
     "origin_type": "wire",
     "source_themes": [],
     "source_event_ids": [
-      "EVT-d8d7fd795010"
+      "EVT-3268711a2a37"
     ],
-    "primary_source_event_id": "EVT-d8d7fd795010",
+    "primary_source_event_id": "EVT-3268711a2a37",
     "source_headlines": [
-      "[TSE]Decision on Delisting, etc.:Asumi HD Inc."
+      "BW LPG Limited announces acquisition of Gas Gabriela"
     ],
-    "source_headline": "[TSE]Decision on Delisting, etc.:Asumi HD Inc.",
-    "source_url": "https://www.jpx.co.jp/english/news/1021/20261130_18.html",
-    "source_name": "Japan Exchange Group (JPX) — Market News",
-    "materiality_max": 100,
-    "newest_source_at": "2026-11-30T03:15:00Z",
+    "source_headline": "BW LPG Limited announces acquisition of Gas Gabriela",
+    "source_url": "https://www.nasdaq.com/articles/bw-lpg-limited-announces-acquisition-gas-gabriela",
+    "source_name": "Nasdaq",
+    "materiality_max": 95,
+    "newest_source_at": "2026-12-19T00:29:25Z",
     "prior_coverage": {
       "has_run": false,
       "latest_run": null,
       "latest_decision": null,
       "data_pool_present": false
     },
-    "surfaced_at": "2026-11-30T11:36:47Z",
-    "updated_at": "2026-11-30T11:36:47Z",
-    "decay_at": "2026-12-01T15:15:00Z",
+    "surfaced_at": "2026-12-19T00:47:52Z",
+    "updated_at": "2026-12-19T00:47:52Z",
+    "decay_at": "2026-12-20T12:29:25Z",
     "status": "live",
     "promoted_signal_id": null
   }
