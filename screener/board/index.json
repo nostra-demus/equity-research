@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T12:19:05Z",
+  "generated_at": "2026-12-22T12:24:30Z",
   "inbox": [
     {
       "inbox_id": "INB-20261222-502",
@@ -91,6 +91,55 @@
         {
           "name": "NEW CONCEPTS",
           "ticker": "02221",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261222-506",
+      "headline": "GOODBABY INTL (01086): JOINT ANNOUNCEMENT PROPOSAL FOR THE PRIVATISATION OF GOODBABY INTERNATIONAL HOLDINGS LIMITED BY THE OFFEROR BY WAY OF A SCHEME OF ARRANGEMENT UNDER SECTION 86 OF THE COMPANIES ACT OF THE CAYMAN ISLANDS PROPOSED WITHDRAWAL OF LISTING SPECIAL DEAL IN RELATION TO THE ROLLOVER ARRANGEMENT RESULTS OF THE COURT MEETING AND THE EGM AND LAPSE OF THE PROPOSAL, THE SCHEME AND THE SHARE OPTION OFFER",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1222/2026122200848.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-22T10:34:00Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "The proposed privatization and delisting of Goodbaby International has officially lapsed.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The proposed privatization and delisting of Goodbaby International has officially lapsed.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Goodbaby International",
+          "ticker": "01086",
           "listing_country": "CN"
         }
       ],
@@ -488,6 +537,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261222-524",
+      "headline": "Aditya Birla Group completes ₹17,200-crore Sprng Energy acquisition from Shell",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/energy/aditya-birla-group-completes-rs17200-crore-sprng-energy-acquisition-from-shell-20058999.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-22T11:53:28Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "Aditya Birla Group completed a significant acquisition of Sprng Energy for ₹17,200 crore.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Aditya Birla Group completed a significant acquisition of Sprng Energy for ₹17,200 crore.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Aditya Birla Group",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1886,104 +1984,6 @@
         },
         {
           "name": "Galaxy Digital",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-439",
-      "headline": "SDF: Suspension from Quotation [price-sensitive]",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.SDF?key=2924-03177926-2A1718488",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-22T08:20:18Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "Company suspended from quotation, indicating a significant operational or regulatory issue.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 97,
-      "triage_reason": "Company suspended from quotation, indicating a significant operational or regulatory issue.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SDF",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-024",
-      "headline": "SDF: Scheme of Arrangement approved by Court and is Effective [price-sensitive]",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.SDF?key=2924-03177693-2A1718401",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-22T00:19:11Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "SDF has received court approval for a scheme of arrangement, making the deal effective.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 97,
-      "triage_reason": "SDF has received court approval for a scheme of arrangement, making the deal effective.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SDF",
           "ticker": null,
           "listing_country": null
         }
@@ -356804,9 +356804,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 63451,
-    "news_picked_today": 918,
-    "news_dropped_today": 8837
+    "news_seen_today": 68465,
+    "news_picked_today": 947,
+    "news_dropped_today": 9096
   },
   "book_momentum": {
     "live_count": 8,
