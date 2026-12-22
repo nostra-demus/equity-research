@@ -1,29 +1,29 @@
 {
   "idea_id": "IDEA-233cdad20081",
-  "idea_version": "IDEAV-38cd834fb06164f6",
-  "idea_version_started_at": "2026-12-22T02:48:23Z",
+  "idea_version": "IDEAV-7c34a033a22ba0d3",
+  "idea_version_started_at": "2026-12-22T10:01:32Z",
   "ticker": "WOW",
   "company": "Woolworths Group",
-  "exchange": "ASX",
+  "exchange": null,
   "ticker_verified": false,
   "listing_verified": false,
   "liquidity_verified": false,
   "listing_verification_source": null,
   "direction": "short",
   "pair_with": null,
-  "reason": "A significant cybersecurity breach is projected to cause over A$1.1 billion in lost revenue, directly impacting margins and operational cash flow.",
-  "why_now": "The revenue loss projection was updated on 2026-12-22, highlighting a live operational crisis.",
-  "conviction": 75,
+  "reason": "The company faces a significant financial hit exceeding A$1 billion due to a major cybersecurity breach, which will directly impact margins and operational costs.",
+  "why_now": "The financial impact was quantified in a report released today, December 22, 2026.",
+  "conviction": 70,
   "conviction_basis": "pre_edge_proxy",
   "trade_score": 45,
   "trade_score_basis": "event_driven_v3",
   "trade_score_breakdown": {
     "evidence": 14,
-    "impact": 19,
+    "impact": 21,
     "specificity": 7,
     "timing": 10,
     "expression": 0,
-    "corroboration": 7,
+    "corroboration": 0,
     "learning_adjustment": 0
   },
   "trade_readiness": "watch_only",
@@ -32,6 +32,7 @@
     "verified listing",
     "live liquidity",
     "dated catalyst",
+    "independent confirmation",
     "live price, liquidity, and consensus"
   ],
   "learning": {
@@ -48,19 +49,17 @@
   "origin_type": "wire",
   "source_themes": [],
   "source_event_ids": [
-    "EVT-443cd7cd121b",
-    "EVT-e81a0029b3e1"
+    "EVT-bba5efdd08b6"
   ],
-  "primary_source_event_id": "EVT-443cd7cd121b",
+  "primary_source_event_id": "EVT-bba5efdd08b6",
   "source_headlines": [
-    "ASX pares gains; UBS tips $1.1b sales loss for Woolworths",
-    "Woolworths Lost Revenue Seen Soaring Past A$1 Billion After Hack"
+    "Lost revenue at Australia’s Woolworths to soar past A$1bn after hack"
   ],
-  "source_headline": "ASX pares gains; UBS tips $1.1b sales loss for Woolworths",
-  "source_url": "https://www.afr.com/markets/equity-markets/asx-to-open-little-changed-us-stocks-modestly-higher-20261222-p61o3d?ref=rss&utm_medium=rss&utm_source=rss_feed",
-  "source_name": "Australian Financial Review",
-  "materiality_max": 93,
-  "newest_source_at": "2026-12-22T02:21:37Z",
+  "source_headline": "Lost revenue at Australia’s Woolworths to soar past A$1bn after hack",
+  "source_url": "https://www.moneyweb.co.za/news/international/woolworths-lost-revenue-to-soar-past-a1bn-after-hack/",
+  "source_name": "South Africa JSE / SENS — via Sharenet or Moneyweb (Africa completeness)",
+  "materiality_max": 100,
+  "newest_source_at": "2026-12-22T07:45:59Z",
   "prior_coverage": {
     "has_run": false,
     "latest_run": null,
@@ -68,8 +67,8 @@
     "data_pool_present": false
   },
   "surfaced_at": "2026-12-22T02:48:23Z",
-  "updated_at": "2026-12-22T02:48:23Z",
-  "decay_at": "2026-12-23T14:21:37Z",
+  "updated_at": "2026-12-22T10:01:32Z",
+  "decay_at": "2026-12-23T19:45:59Z",
   "status": "live",
   "promoted_signal_id": null
 }
