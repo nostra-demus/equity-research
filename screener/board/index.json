@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T00:32:26Z",
+  "generated_at": "2026-12-22T00:41:54Z",
   "inbox": [
     {
       "inbox_id": "INB-20261222-008",
@@ -198,6 +198,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261222-038",
+      "headline": "TPG emerges front runner for stake in Baazar Retail at ₹5,000 crore valuation",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/tpg-frontrunner-baazar-kolkata-stake-sale-cvc-siguler-guff-11797824307406.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-22T00:30:23Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "TPG is the front runner to acquire a stake in Baazar Retail at a valuation of ₹5,000 crore.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "TPG is the front runner to acquire a stake in Baazar Retail at a valuation of ₹5,000 crore.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Baazar Retail",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261222-011",
       "headline": "Commerzbank: Vorstandschefin Orlopp und drei Vorstände kündigen Rückzug an",
       "headline_en": "Commerzbank: Chief Executive Orlopp and three board members announce withdrawal.",
@@ -242,6 +291,56 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261222-047",
+      "headline": "CBI Books Former SEBI Official, 2 Others In Multi-Crore IPO Bribery Case Involving Alleged Off-Market Transfer Of 2.50 Lakh Shares",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/cbi-books-former-sebi-official-2-others-in-multi-crore-ipo-bribery-case-involving-alleged-off-market-transfer-of-250-lakh-shares",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T23:42:41Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "A former SEBI official and others were booked in a bribery case involving IPO share transfers, indicating significant regulatory and legal risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "A former SEBI official and others were booked in a bribery case involving IPO share transfers, indicating significant regulatory and legal risk.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "litigation_enforcement",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Securities and Exchange Board of India",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -628,6 +727,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261222-039",
+      "headline": "Bitcoin wallet provider Casa warns of phishing after customer data breach",
+      "headline_en": null,
+      "url": "https://cointelegraph.com/news/bitcoin-wallet-provider-casa-warns-of-phishing-after-customer-data-breach?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source_name": "Cointelegraph",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-22T00:25:54Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "A customer data breach at a crypto wallet provider poses significant operational and reputational risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 85,
+      "triage_reason": "A customer data breach at a crypto wallet provider poses significant operational and reputational risk.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Casa",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261222-019",
       "headline": "Nike Ends Lifetime Sponsorship Deal With NBA’s Kevin Durant",
       "headline_en": null,
@@ -702,6 +850,49 @@
         "size": 0,
         "recency": 5,
         "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261222-046",
+      "headline": "Bombay HC Strikes Down Maharashtra Law Allowing Homeopaths To Practise Allopathy After CCMP; Judgment Stayed Until January 31",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/mumbai/bombay-hc-strikes-down-maharashtra-law-allowing-homeopaths-to-practise-allopathy-after-ccmp-judgment-stayed-until-january-31",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T23:48:57Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "The Bombay High Court struck down a law allowing homeopaths to practice allopathy, creating significant regulatory uncertainty for the healthcare sector in Maharashtra.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 81,
+      "triage_reason": "The Bombay High Court struck down a law allowing homeopaths to practice allopathy, creating significant regulatory uncertainty for the healthcare sector in Maharashtra.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "policy",
@@ -911,6 +1102,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261222-037",
+      "headline": "PKP: Update on claims by former CEO",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.PKP?key=2924-03177700-3A709597",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-22T00:35:32Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "Legal claims by a former CEO represent a potential financial and reputational risk for the company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 75,
+      "triage_reason": "Legal claims by a former CEO represent a potential financial and reputational risk for the company.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "PKP",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1161,6 +1401,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261222-041",
+      "headline": "Jetway Information Reports 37.83% Growth in Operating Profit for the First Three Quarters of 2026 and 12.66% Revenue Growth Through October, Accelerating Global Edge AI Expansion",
+      "headline_en": null,
+      "url": "https://www.prnewswire.com/news-releases/jetway-information-reports-37-83-growth-in-operating-profit-for-the-first-three-quarters-of-2026-and-12-66-revenue-growth-through-october-accelerating-global-edge-ai-expansion-302973210.html",
+      "source_name": "PR Newswire — All News Releases",
+      "input_nature": "company_press_release",
+      "found_at": "2026-12-22T00:32:00Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "Jetway Information reported 37.83% growth in operating profit and 12.66% revenue growth for the first three quarters of 2026.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 65,
+      "triage_reason": "Jetway Information reported 37.83% growth in operating profit and 12.66% revenue growth for the first three quarters of 2026.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": -36,
+        "scope": 6,
+        "event": 5,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "company",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Jetway Information",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261222-027",
       "headline": "Silo Pharma, Inc. Announces Name Change to Silo Innovations, Inc. to Reflect Recent Expansion into Agentic AI and Enterprise Software",
       "headline_en": null,
@@ -1302,6 +1591,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261222-040",
+      "headline": "Shivalik Bimetal Controls Limited - Ex-Date: 24-Dec-2026",
+      "headline_en": null,
+      "url": "https://www.nseindia.com/companies-listing/corporate-filings-actions",
+      "source_name": "NSE India — Corporate Actions (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-22T00:42:11Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "Routine ex-date announcement for dividend or corporate action.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 58,
+      "triage_reason": "Routine ex-date announcement for dividend or corporate action.",
+      "region": "IN",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 0,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": null,
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Shivalik Bimetal Controls Limited",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261222-004",
       "headline": "HAIZHI TECH GP (02706): VOLUNTARY ANNOUNCEMENT - SUCCESSFULLY LISTED IN THE CONTRACTOR LIST OF THE MAJOR GROUP OF CATEGORY A UNDER THE STANDING OFFER AGREEMENT FOR QUALITY PROFESSIONAL SERVICES 6 OF THE GOVERNMENT OF THE HONG KONG SPECIAL ADMINISTRATIVE REGION",
       "headline_en": null,
@@ -1400,6 +1738,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261222-043",
+      "headline": "Samsung and TSMC Just Shared Great News for This Top Semiconductor Stock",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/samsung-and-tsmc-just-shared-great-news-top-semiconductor-stock",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-22T00:20:02Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "Positive commentary from major semiconductor manufacturers suggests a favorable outlook for the broader sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 57,
+      "triage_reason": "Positive commentary from major semiconductor manufacturers suggests a favorable outlook for the broader sector.",
+      "region": "GLOBAL",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 45,
+      "rank_factors": {
+        "materiality": 45,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [
+        {
+          "name": "Samsung",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "TSMC",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261222-012",
       "headline": "Gatekeeper Reports Record FY2026 Results with $42.6M Revenue, 34% Growth, and $3.9M Adjusted EBITDA | GKPRF Stock News",
       "headline_en": null,
@@ -1449,6 +1841,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261222-044",
+      "headline": "Sagar Defence IPO: Can its technology justify a premium valuation?",
+      "headline_en": null,
+      "url": "https://www.livemint.com/market/ipo/sagar-defence-ipo-can-its-technology-justify-a-premium-valuation-11797854726648.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-22T00:30:43Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "Routine analysis of an upcoming IPO valuation.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 54,
+      "triage_reason": "Routine analysis of an upcoming IPO valuation.",
+      "region": "IN",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Sagar Defence",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261222-015",
       "headline": "Iran war live: IRGC claims Kuwait attack; 3 Iranians killed in Iraq strike",
       "headline_en": null,
@@ -1485,231 +1926,6 @@
         "macro_sector"
       ],
       "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-006",
-      "headline": "HSBC HOLDINGS (00005): Transaction in own shares",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1222/2026122200019.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-21T23:07:00Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "Routine share buyback transaction by HSBC.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 50,
-      "triage_reason": "Routine share buyback transaction by HSBC.",
-      "region": "CN",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 30,
-      "rank_factors": {
-        "materiality": 30,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "HSBC HOLDINGS",
-          "ticker": "00005",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-009",
-      "headline": "Innovent Announces NMPA Acceptance of a New Indication Application for SINTBILO® as First-Line Monotherapy for Hyperlipidemia",
-      "headline_en": null,
-      "url": "https://www.prnewswire.com/news-releases/innovent-announces-nmpa-acceptance-of-a-new-indication-application-for-sintbilo-as-first-line-monotherapy-for-hyperlipidemia-302972703.html",
-      "source_name": "PR Newswire — All News Releases",
-      "input_nature": "company_press_release",
-      "found_at": "2026-12-22T00:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "Innovent Biologics received NMPA acceptance for a new indication for SINTBILO, marking a positive regulatory milestone for its product pipeline.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 47,
-      "triage_reason": "Innovent Biologics received NMPA acceptance for a new indication for SINTBILO, marking a positive regulatory milestone for its product pipeline.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": -36,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "company",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "product"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Innovent Biologics",
-          "ticker": null,
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-034",
-      "headline": "N. Korea's Kim vows no change in military policy, nuclear expansion in key party meeting",
-      "headline_en": null,
-      "url": "https://www.koreaherald.com/article/10976744",
-      "source_name": "The Korea Herald — All News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-22T00:23:53Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "North Korea's vow to expand its nuclear program and maintain military policy is a significant geopolitical escalation.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 47,
-      "triage_reason": "North Korea's vow to expand its nuclear program and maintain military policy is a significant geopolitical escalation.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": -43,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "macro",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-017",
-      "headline": "PM says national cabinet endorsed ‘practical steps’ for cybersecurity",
-      "headline_en": null,
-      "url": "https://www.afr.com/politics/federal/new-us-attack-subs-risk-years-long-delivery-delay-20261222-p61o39?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T23:37:08Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "Government endorsement of cybersecurity steps is a broad policy statement without immediate corporate impact.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 46,
-      "triage_reason": "Government endorsement of cybersecurity steps is a broad policy statement without immediate corporate impact.",
-      "region": "GLOBAL",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 35,
-      "rank_factors": {
-        "materiality": 35,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-010",
-      "headline": "Trump Tariffs Look ‘Self-Defeating’ to Leaders in Developing Countries as 84% Say the Levies Made Them Think Worse of the U.S. as an Economic Partner",
-      "headline_en": null,
-      "url": "https://www.benzinga.com/news/politics/26/12/64363695/trump-tariffs-look-self-defeating-to-leaders-in-developing-countries-as-84-say-the-levies-made-them-think-worse-of-the-u-s-as-an-economic-partner",
-      "source_name": "Benzinga",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-22T00:00:05Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "not material",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 42,
-      "triage_reason": "not material",
-      "region": "US",
-      "relevance": "irrelevant",
-      "materiality_pre_score": 35,
-      "rank_factors": {
-        "materiality": 35,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [],
-      "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
@@ -356580,7 +356796,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6363,
+    "inbox_unconsumed": 6367,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -356589,9 +356805,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 177,
-    "news_picked_today": 36,
-    "news_dropped_today": 141
+    "news_seen_today": 237,
+    "news_picked_today": 49,
+    "news_dropped_today": 188
   },
   "book_momentum": {
     "live_count": 8,
