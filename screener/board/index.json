@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T01:18:03Z",
+  "generated_at": "2026-12-22T01:27:42Z",
   "inbox": [
     {
       "inbox_id": "INB-20261222-065",
@@ -290,6 +290,49 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261222-103",
+      "headline": "Jensen Huang scandal fallout: US Congress passes legislation aimed at stricter export controls on AI chips to China",
+      "headline_en": null,
+      "url": "https://www.livemint.com/news/us-news/jensen-huang-scandal-fallout-us-congress-passes-legislation-aimed-at-stricter-export-controls-on-ai-chips-to-china-11797901622840.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-22T01:19:01Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "US Congress passed stricter export controls on AI chips to China, impacting the semiconductor sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "US Congress passed stricter export controls on AI chips to China, impacting the semiconductor sector.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -889,6 +932,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261222-106",
+      "headline": "AI chip curbs passed by U.S. Congress in wake of Nvidia scandal",
+      "headline_en": null,
+      "url": "https://www.japantimes.co.jp/business/2026/12/22/tech/ai-chip-curbs-congress-nvidia/",
+      "source_name": "The Japan Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-22T01:13:00Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "New U.S. congressional restrictions on AI chip exports represent a significant regulatory shift affecting the semiconductor sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "New U.S. congressional restrictions on AI chip exports represent a significant regulatory shift affecting the semiconductor sector.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261222-077",
       "headline": "Google’s AI-Powered Answers Are Squeezing Its Cash-Cow Ad Business",
       "headline_en": null,
@@ -1031,6 +1123,104 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261222-105",
+      "headline": "Akasa Air Eyes New Jet Order Within Two Years, India IPO by 2030",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-22/akasa-air-eyes-new-jet-order-within-two-years-india-ipo-by-2030",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-22T01:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "Akasa Air is planning a new jet order within two years and targeting an IPO by 2030.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Akasa Air is planning a new jet order within two years and targeting an IPO by 2030.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Akasa Air",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261222-102",
+      "headline": "Unifi, Inc. Enters Into New $80.0 Million Senior Secured Asset-Based Revolving Credit Facility and Terminates Existing Facilities",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/unifi-inc-enters-new-800-million-senior-secured-asset-based-revolving-credit-facility-and",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-22T00:38:43Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "Unifi, Inc. secured a new $80 million revolving credit facility.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Unifi, Inc. secured a new $80 million revolving credit facility.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Unifi, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1574,106 +1764,118 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261222-080",
-      "headline": "Pro-independence parties should face ban after Taiwan reunification: ex-official",
+      "inbox_id": "INB-20261222-096",
+      "headline": "SCHEDULE 13D/A - HAYNE RICHARD A (0000940569) (Filed by)",
       "headline_en": null,
-      "url": "https://www.scmp.com/news/china/politics/article/3378867/pro-independence-parties-should-face-ban-after-taiwan-reunification-ex-official",
-      "source_name": "South China Morning Post",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-22T01:00:09Z",
+      "url": "https://www.sec.gov/Archives/edgar/data/940569/000119312526505961/0001193125-26-505961-index.htm",
+      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-22T01:24:02Z",
       "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "Political rhetoric regarding Taiwan reunification increases geopolitical risk in the region.",
+      "prelim_note": "Richard A. Hayne filed an amended Schedule 13D regarding his stake in Urban Outfitters Inc.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 81,
-      "triage_reason": "Political rhetoric regarding Taiwan reunification increases geopolitical risk in the region.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-078",
-      "headline": "US lawmakers celebrate overwhelming passage of AI chip export bill as Trump’s support for measure uncertain – as it happened",
-      "headline_en": null,
-      "url": "https://www.theguardian.com/us-news/live/2026/dec/21/house-vote-chips-nvidia-huang-schumer-warren-booker-trump-china-ai-security-latest-news-updates",
-      "source_name": "The Guardian — World news",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-22T00:59:17Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "Legislative action on AI chip exports impacts the semiconductor sector's addressable market.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 81,
-      "triage_reason": "Legislative action on AI chip exports impacts the semiconductor sector's addressable market.",
+      "triage_reason": "Richard A. Hayne filed an amended Schedule 13D regarding his stake in Urban Outfitters Inc.",
       "region": "US",
       "relevance": "material",
-      "materiality_pre_score": 65,
+      "materiality_pre_score": 55,
       "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
+        "materiality": 55,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
         "recency": 5,
-        "materiality_label_floor": 5,
+        "materiality_label_floor": 0,
         "quantified": 0,
         "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "ownership_activist",
+        "size_bucket": "mid"
       },
       "event_types": [
-        "regulatory"
+        "ownership_activist"
       ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Urban Outfitters Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261222-033",
-      "headline": "Commerce Readies Rule to Bar Chinese Firms From US Cloud Access",
+      "inbox_id": "INB-20261222-097",
+      "headline": "SCHEDULE 13D/A - URBAN OUTFITTERS INC (0000912615) (Subject)",
       "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-22/commerce-readies-rule-to-bar-chinese-firms-from-us-cloud-access",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-22T00:16:14Z",
+      "url": "https://www.sec.gov/Archives/edgar/data/912615/000119312526505961/0001193125-26-505961-index.htm",
+      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-22T01:24:02Z",
       "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "The US Commerce Department is preparing rules to bar Chinese firms from US cloud access, creating significant operational and regulatory risk for tech firms.",
+      "prelim_note": "Urban Outfitters Inc. is the subject of an amended Schedule 13D filing.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 81,
-      "triage_reason": "The US Commerce Department is preparing rules to bar Chinese firms from US cloud access, creating significant operational and regulatory risk for tech firms.",
+      "triage_reason": "Urban Outfitters Inc. is the subject of an amended Schedule 13D filing.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "ownership_activist",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Urban Outfitters Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261222-095",
+      "headline": "China Warns Against AI ‘Silicon Curtain’ as US Prepares More Curbs",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/videos/2026-12-22/china-warns-against-ai-silicon-curtain-amid-us-curbs-video",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-22T01:13:49Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "China warned against a 'Silicon Curtain' as the US prepares further restrictions on technology exports, signaling increased geopolitical and trade risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 81,
+      "triage_reason": "China warned against a 'Silicon Curtain' as the US prepares further restrictions on technology exports, signaling increased geopolitical and trade risk.",
       "region": "GLOBAL",
       "relevance": "material",
       "materiality_pre_score": 70,
@@ -1693,9 +1895,10 @@
         "size_bucket": "unknown"
       },
       "event_types": [
-        "regulatory"
+        "regulatory",
+        "macro_sector"
       ],
-      "issuer_linkage": "sector",
+      "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
@@ -1703,245 +1906,50 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261222-046",
-      "headline": "Bombay HC Strikes Down Maharashtra Law Allowing Homeopaths To Practise Allopathy After CCMP; Judgment Stayed Until January 31",
+      "inbox_id": "INB-20261222-104",
+      "headline": "Anthropic Unveils Claude Opus 5.6 And Sonnet 5.6, Promises Smarter Coding, Analysis And Design",
       "headline_en": null,
-      "url": "https://www.freepressjournal.in/mumbai/bombay-hc-strikes-down-maharashtra-law-allowing-homeopaths-to-practise-allopathy-after-ccmp-judgment-stayed-until-january-31",
-      "source_name": "Free Press Journal",
+      "url": "https://www.ndtvprofit.com/business/anthropic-unveils-claude-opus-5-6-and-sonnet-5-6-promises-smarter-coding-analysis-and-design-12496829#publisher=newsstand",
+      "source_name": "NDTV Profit",
       "input_nature": "news_headline",
-      "found_at": "2026-12-21T23:48:57Z",
+      "found_at": "2026-12-22T01:06:36Z",
       "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "The Bombay High Court struck down a law allowing homeopaths to practice allopathy, creating significant regulatory uncertainty for the healthcare sector in Maharashtra.",
+      "prelim_note": "Anthropic released new versions of its Claude AI models, potentially impacting competitive positioning.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 81,
-      "triage_reason": "The Bombay High Court struck down a law allowing homeopaths to practice allopathy, creating significant regulatory uncertainty for the healthcare sector in Maharashtra.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-022",
-      "headline": "SCHEDULE 13D/A - Nantahala Capital Management, LLC (0001472322) (Filed by)",
-      "headline_en": null,
-      "url": "https://www.sec.gov/Archives/edgar/data/1472322/000110465926139761/0001104659-26-139761-index.htm",
-      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-12-22T00:19:38Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "Nantahala Capital Management filed an amended 13D, indicating a significant stake change.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 80,
-      "triage_reason": "Nantahala Capital Management filed an amended 13D, indicating a significant stake change.",
+      "triage_reason": "Anthropic released new versions of its Claude AI models, potentially impacting competitive positioning.",
       "region": "US",
       "relevance": "material",
       "materiality_pre_score": 55,
       "rank_factors": {
         "materiality": 55,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nantahala Capital Management",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-061",
-      "headline": "SK온·현대글로비스, 북미 ESS 시장 향해 물류 동맹 결성",
-      "headline_en": "SK On and Hyundai Glovis form a logistics alliance for the North American ESS market",
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284333",
-      "source_name": "Business Korea — All Articles (CDN)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T23:56:23Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "SK On and Hyundai Glovis formed a logistics alliance targeting the North American ESS market.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 80,
-      "triage_reason": "SK On and Hyundai Glovis formed a logistics alliance targeting the North American ESS market.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
         "source_tier": 0,
-        "scope": 5,
+        "scope": 6,
         "event": 0,
         "size": 0,
         "recency": 5,
-        "materiality_label_floor": 10,
+        "materiality_label_floor": 15,
         "quantified": 0,
         "boost_weight": 1,
-        "scope_id": "multi_name",
+        "scope_id": "single_name",
         "source_tier_id": "news",
         "event_id": null,
         "size_bucket": "unknown"
       },
       "event_types": [
-        "commercial"
+        "product"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "SK On",
-          "ticker": null,
-          "listing_country": null
-        },
-        {
-          "name": "Hyundai Glovis",
+          "name": "Anthropic",
           "ticker": null,
           "listing_country": null
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-023",
-      "headline": "SCHEDULE 13D/A - AYTU BIOPHARMA, INC (0001385818) (Subject)",
-      "headline_en": null,
-      "url": "https://www.sec.gov/Archives/edgar/data/1385818/000110465926139761/0001104659-26-139761-index.htm",
-      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-12-22T00:19:38Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "Aytu BioPharma is the subject of an amended 13D filing.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 79,
-      "triage_reason": "Aytu BioPharma is the subject of an amended 13D filing.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Aytu BioPharma",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-005",
-      "headline": "BPG: Blackpearl sells non-core New Old Stamp, retains data access [price-sensitive]",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.BPG?key=2924-03177685-2A1718399",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-22T00:01:31Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "Blackpearl Group sold a non-core asset, which is a strategic move to streamline operations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 76,
-      "triage_reason": "Blackpearl Group sold a non-core asset, which is a strategic move to streamline operations.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Blackpearl Group",
-          "ticker": "BPG",
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -314670,151 +314678,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-4e13044da814",
-      "idea_version": "IDEAV-b4a5c5cf29700fdd",
-      "idea_version_started_at": "2026-12-20T13:42:09Z",
-      "ticker": "MAHABANK",
-      "company": "Bank of Maharashtra",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A cybersecurity breach resulting in the siphoning of ₹92.5 crore from two large accounts creates immediate financial loss and significant reputational risk for the lender.",
-      "why_now": "The incident was reported on December 20, 2026, and represents a live operational failure with immediate impact on capital and regulatory standing.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-2a984498620f"
-      ],
-      "primary_source_event_id": "EVT-2a984498620f",
-      "source_headlines": [
-        "Cybersecurity incident at Bank of Maharashtra: ₹92.5 cr alleged siphoned off from 2 large a/cs"
-      ],
-      "source_headline": "Cybersecurity incident at Bank of Maharashtra: ₹92.5 cr alleged siphoned off from 2 large a/cs",
-      "source_url": "https://www.thehindubusinessline.com/money-and-banking//article71838089.ece",
-      "source_name": "The Hindu BusinessLine",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-20T13:21:12Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-20T02:00:18Z",
-      "updated_at": "2026-12-20T13:42:09Z",
-      "decay_at": "2026-12-22T01:21:12Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-626e9f45b0c3",
-      "idea_version": "IDEAV-7b070ad6335e26ae",
-      "idea_version_started_at": "2026-12-20T13:42:09Z",
-      "ticker": "ARAMCO",
-      "company": "Saudi Arabian Oil Company",
-      "exchange": "TSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A physical strike by Houthi forces on a gas facility in Jeddah introduces immediate operational disruption and a heightened geopolitical risk premium to the company's infrastructure.",
-      "why_now": "The strike was reported on December 20, 2026, creating an immediate dislocation in the security profile of the asset base.",
-      "conviction": 50,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "macro_conditional",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-9132d5703a99"
-      ],
-      "primary_source_event_id": "EVT-9132d5703a99",
-      "source_headlines": [
-        "Iran-backed Houthis strike Jeddah gas company, Saudi-led coalition says"
-      ],
-      "source_headline": "Iran-backed Houthis strike Jeddah gas company, Saudi-led coalition says",
-      "source_url": "https://www.cnbc.com/2026/12/20/houthis-strike-saudi-gas-company.html",
-      "source_name": "CNBC",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-20T13:26:34Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-20T13:42:09Z",
-      "updated_at": "2026-12-20T13:42:09Z",
-      "decay_at": "2026-12-22T01:26:34Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-fc282053abf5",
       "idea_version": "IDEAV-c590829647a02864",
       "idea_version_started_at": "2026-12-21T05:46:00Z",
@@ -317643,6 +317506,151 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-4e13044da814",
+      "idea_version": "IDEAV-b4a5c5cf29700fdd",
+      "idea_version_started_at": "2026-12-20T13:42:09Z",
+      "ticker": "MAHABANK",
+      "company": "Bank of Maharashtra",
+      "exchange": "NSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A cybersecurity breach resulting in the siphoning of ₹92.5 crore from two large accounts creates immediate financial loss and significant reputational risk for the lender.",
+      "why_now": "The incident was reported on December 20, 2026, and represents a live operational failure with immediate impact on capital and regulatory standing.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-2a984498620f"
+      ],
+      "primary_source_event_id": "EVT-2a984498620f",
+      "source_headlines": [
+        "Cybersecurity incident at Bank of Maharashtra: ₹92.5 cr alleged siphoned off from 2 large a/cs"
+      ],
+      "source_headline": "Cybersecurity incident at Bank of Maharashtra: ₹92.5 cr alleged siphoned off from 2 large a/cs",
+      "source_url": "https://www.thehindubusinessline.com/money-and-banking//article71838089.ece",
+      "source_name": "The Hindu BusinessLine",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-20T13:21:12Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-20T02:00:18Z",
+      "updated_at": "2026-12-20T13:42:09Z",
+      "decay_at": "2026-12-22T01:21:12Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-626e9f45b0c3",
+      "idea_version": "IDEAV-7b070ad6335e26ae",
+      "idea_version_started_at": "2026-12-20T13:42:09Z",
+      "ticker": "ARAMCO",
+      "company": "Saudi Arabian Oil Company",
+      "exchange": "TSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A physical strike by Houthi forces on a gas facility in Jeddah introduces immediate operational disruption and a heightened geopolitical risk premium to the company's infrastructure.",
+      "why_now": "The strike was reported on December 20, 2026, creating an immediate dislocation in the security profile of the asset base.",
+      "conviction": 50,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "macro_conditional",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-9132d5703a99"
+      ],
+      "primary_source_event_id": "EVT-9132d5703a99",
+      "source_headlines": [
+        "Iran-backed Houthis strike Jeddah gas company, Saudi-led coalition says"
+      ],
+      "source_headline": "Iran-backed Houthis strike Jeddah gas company, Saudi-led coalition says",
+      "source_url": "https://www.cnbc.com/2026/12/20/houthis-strike-saudi-gas-company.html",
+      "source_name": "CNBC",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-20T13:26:34Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-20T13:42:09Z",
+      "updated_at": "2026-12-20T13:42:09Z",
+      "decay_at": "2026-12-22T01:26:34Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-af0a003f3df1",
       "idea_version": "IDEAV-08ef23b0d340fc0e",
       "idea_version_started_at": "2026-12-20T13:42:09Z",
@@ -319596,9 +319604,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 554,
+    "total_count": 556,
     "shown_count": 499,
-    "hidden_count": 55,
+    "hidden_count": 57,
     "side_counts": {
       "long": {
         "total_count": 290,
@@ -319606,9 +319614,9 @@
         "hidden_count": 40
       },
       "short": {
-        "total_count": 265,
+        "total_count": 267,
         "shown_count": 250,
-        "hidden_count": 15
+        "hidden_count": 17
       }
     },
     "retention": {
@@ -319627,6 +319635,157 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-626e9f45b0c3",
+        "idea_version": "IDEAV-7b070ad6335e26ae",
+        "idea_version_started_at": "2026-12-20T13:42:09Z",
+        "ticker": "ARAMCO",
+        "company": "Saudi Arabian Oil Company",
+        "exchange": "TSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "A physical strike by Houthi forces on a gas facility in Jeddah introduces immediate operational disruption and a heightened geopolitical risk premium to the company's infrastructure.",
+        "why_now": "The strike was reported on December 20, 2026, creating an immediate dislocation in the security profile of the asset base.",
+        "conviction": 50,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "price and market expectations",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "unknown",
+        "thesis_type": "macro_conditional",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-9132d5703a99"
+        ],
+        "primary_source_event_id": "EVT-9132d5703a99",
+        "source_headlines": [
+          "Iran-backed Houthis strike Jeddah gas company, Saudi-led coalition says"
+        ],
+        "source_headline": "Iran-backed Houthis strike Jeddah gas company, Saudi-led coalition says",
+        "source_url": "https://www.cnbc.com/2026/12/20/houthis-strike-saudi-gas-company.html",
+        "source_name": "CNBC",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-20T13:26:34Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-20T13:42:09Z",
+        "updated_at": "2026-12-20T13:42:09Z",
+        "decay_at": "2026-12-22T01:26:34Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-22T01:26:34Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-4e13044da814",
+        "idea_version": "IDEAV-b4a5c5cf29700fdd",
+        "idea_version_started_at": "2026-12-20T13:42:09Z",
+        "ticker": "MAHABANK",
+        "company": "Bank of Maharashtra",
+        "exchange": "NSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "A cybersecurity breach resulting in the siphoning of ₹92.5 crore from two large accounts creates immediate financial loss and significant reputational risk for the lender.",
+        "why_now": "The incident was reported on December 20, 2026, and represents a live operational failure with immediate impact on capital and regulatory standing.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-2a984498620f"
+        ],
+        "primary_source_event_id": "EVT-2a984498620f",
+        "source_headlines": [
+          "Cybersecurity incident at Bank of Maharashtra: ₹92.5 cr alleged siphoned off from 2 large a/cs"
+        ],
+        "source_headline": "Cybersecurity incident at Bank of Maharashtra: ₹92.5 cr alleged siphoned off from 2 large a/cs",
+        "source_url": "https://www.thehindubusinessline.com/money-and-banking//article71838089.ece",
+        "source_name": "The Hindu BusinessLine",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-20T13:21:12Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-20T02:00:18Z",
+        "updated_at": "2026-12-20T13:42:09Z",
+        "decay_at": "2026-12-22T01:21:12Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-22T01:21:12Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-af0a003f3df1",
         "idea_version": "IDEAV-08ef23b0d340fc0e",
@@ -356576,158 +356735,12 @@
         "archived_at": "2026-12-04T17:34:37Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-89681dc47bf8",
-        "idea_version": "IDEAV-20d451d5090a93d5",
-        "idea_version_started_at": "2026-12-02T04:07:21Z",
-        "ticker": "01166",
-        "company": "SOLARTECH INT'L",
-        "exchange": "HKEX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company is executing a share placement which dilutes existing equity holders.",
-        "why_now": "The announcement was made on 2026-12-01, and the market typically reacts negatively to immediate dilution events.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 15,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-c3cd3c62e496"
-        ],
-        "primary_source_event_id": "EVT-c3cd3c62e496",
-        "source_headlines": [
-          "SOLARTECH INT'L (01166): PLACING OF NEW SHARES UNDER GENERAL MANDATE"
-        ],
-        "source_headline": "SOLARTECH INT'L (01166): PLACING OF NEW SHARES UNDER GENERAL MANDATE",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120103791.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 85,
-        "newest_source_at": "2026-12-01T14:59:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-02T04:07:21Z",
-        "updated_at": "2026-12-02T04:07:21Z",
-        "decay_at": "2026-12-03T02:59:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-04T17:34:37Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-8266a1eb873f",
-        "idea_version": "IDEAV-a97ce079238d3183",
-        "idea_version_started_at": "2026-12-02T09:58:24Z",
-        "ticker": "HZO",
-        "company": "MarineMax Inc",
-        "exchange": "NYSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The filing of a 25-NSE delisting notification is a severe signal of potential insolvency or regulatory failure, indicating significant downside risk for equity holders.",
-        "why_now": "The delisting notification was filed on 2026-12-01.",
-        "conviction": 80,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 78,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 21,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "balance_sheet_survival",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-51b0fabd9fbb"
-        ],
-        "primary_source_event_id": "EVT-51b0fabd9fbb",
-        "source_headlines": [
-          "25-NSE - MARINEMAX INC (0001057060) (Subject)"
-        ],
-        "source_headline": "25-NSE - MARINEMAX INC (0001057060) (Subject)",
-        "source_url": "https://www.sec.gov/Archives/edgar/data/1057060/000087666126000972/0000876661-26-000972-index.htm",
-        "source_name": "SEC EDGAR — Latest 25-NSE (Delisting Notification)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-01T14:36:58Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-02T09:58:24Z",
-        "updated_at": "2026-12-02T09:58:24Z",
-        "decay_at": "2026-12-03T02:36:58Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-04T14:55:02Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3525,
-    "live_count": 40,
+    "live_count": 38,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -356746,9 +356759,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 466,
-    "news_picked_today": 101,
-    "news_dropped_today": 365
+    "news_seen_today": 544,
+    "news_picked_today": 116,
+    "news_dropped_today": 428
   },
   "book_momentum": {
     "live_count": 8,
