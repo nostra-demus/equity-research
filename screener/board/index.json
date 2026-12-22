@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T23:53:13Z",
+  "generated_at": "2026-12-22T00:03:28Z",
   "inbox": [
     {
       "inbox_id": "INB-20261221-829",
@@ -1031,6 +1031,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261221-837",
+      "headline": "ANI Pharmaceuticals, Inc. Declares Recommended Public Cash Offer for Egetis Therapeutics Unconditional After 92.086% of Shares Tendered",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/ani-pharmaceuticals-inc-declares-recommended-public-cash-offer-egetis-therapeutics",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-21T23:39:27Z",
+      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
+      "prelim_note": "ANI Pharmaceuticals has successfully completed a tender offer for Egetis Therapeutics with 92.086% of shares tendered.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "ANI Pharmaceuticals has successfully completed a tender offer for Egetis Therapeutics with 92.086% of shares tendered.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ANI Pharmaceuticals",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Egetis Therapeutics",
+          "ticker": null,
+          "listing_country": "SE"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261221-817",
       "headline": "Nvidia scandal propels Congress to crack down on chip exports",
       "headline_en": null,
@@ -1941,55 +1995,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261221-662",
-      "headline": "Shyam Metalics to invest Rs 1,800 cr in pipe, cold rolling facilities in Bengal, Andhra",
-      "headline_en": null,
-      "url": "https://theprint.in/economy/shyam-metalics-to-invest-rs-1800-cr-in-pipe-cold-rolling-facilities-in-bengal-andhra/3133007/",
-      "source_name": "The Print — Economy",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T16:17:44Z",
-      "sweep_file": "screener/inbox/2026-12-21_sweep.json",
-      "prelim_note": "Shyam Metalics announced a Rs 1,800 crore investment in new pipe and cold rolling facilities.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Shyam Metalics announced a Rs 1,800 crore investment in new pipe and cold rolling facilities.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 3,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Shyam Metalics",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -354727,9 +354732,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 259226,
-    "news_picked_today": 2143,
-    "news_dropped_today": 17322
+    "news_seen_today": 0,
+    "news_picked_today": 0,
+    "news_dropped_today": 0
   },
   "book_momentum": {
     "live_count": 8,
