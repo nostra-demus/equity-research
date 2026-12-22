@@ -1,6 +1,56 @@
 {
-  "generated_at": "2026-12-22T21:44:47Z",
+  "generated_at": "2026-12-22T21:53:20Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261222-817",
+      "headline": "COL: 1H27 Supermarkets Trading and Guidance Update [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.COL?key=2924-03178021-3A709665",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-22T21:32:10Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "Coles Group provided a trading update and guidance for 1H27.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Coles Group provided a trading update and guidance for 1H27.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "guidance_change",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "earnings_revenue_margin",
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Coles Group",
+          "ticker": "COL",
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261222-558",
       "headline": "CIFI HOLD GP (00884): INSIDE INFORMATION - WINDING-UP PETITION",
@@ -1924,55 +1974,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-559",
-      "headline": "SIFCO Industries, Inc. Enters Into Merger Agreement to Be Acquired by Affiliates of Arcline Investment Management for $32.34 Per Share in Cash",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/sifco-industries-inc-enters-merger-agreement-be-acquired-affiliates-arcline-investment",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-22T13:59:16Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "SIFCO Industries to be acquired for $32.34 per share in cash.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "SIFCO Industries to be acquired for $32.34 per share in cash.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SIFCO Industries",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -356579,9 +356580,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 271913,
-    "news_picked_today": 1907,
-    "news_dropped_today": 18648
+    "news_seen_today": 272658,
+    "news_picked_today": 1930,
+    "news_dropped_today": 18817
   },
   "book_momentum": {
     "live_count": 8,
