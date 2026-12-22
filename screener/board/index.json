@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T23:47:15Z",
+  "generated_at": "2026-12-22T23:49:32Z",
   "inbox": [
     {
       "inbox_id": "INB-20261222-859",
@@ -312841,6 +312841,77 @@
   "handoffs": [],
   "ideas": [
     {
+      "idea_id": "IDEA-52eba9581c57",
+      "idea_version": "IDEAV-7ec8551fc36a783e",
+      "idea_version_started_at": "2026-12-22T23:47:48Z",
+      "ticker": "WDS",
+      "company": "Woodside Energy",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Woodside Energy's Scarborough project has achieved its first cargo shipment, marking a significant operational milestone and potential revenue generation.",
+      "why_now": "The first cargo shipment was announced on December 22, 2026.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 85,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 7,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-d707249a06e6",
+        "EVT-9253fc351ecd"
+      ],
+      "primary_source_event_id": "EVT-d707249a06e6",
+      "source_headlines": [
+        "WDS: Scarborough achieves first cargo [price-sensitive]",
+        "Woodside Ships First LNG From $12.5 Billion Scarborough Project"
+      ],
+      "source_headline": "WDS: Scarborough achieves first cargo [price-sensitive]",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.WDS?key=2924-03178158-6A1361955",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-22T23:20:13Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-22T23:47:48Z",
+      "updated_at": "2026-12-22T23:47:48Z",
+      "decay_at": "2026-12-24T11:20:13Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-6c7a211f3786",
       "idea_version": "IDEAV-38be638aa4c19d18",
       "idea_version_started_at": "2026-12-22T14:36:12Z",
@@ -313050,6 +313121,80 @@
       "surfaced_at": "2026-12-21T17:12:16Z",
       "updated_at": "2026-12-21T17:12:16Z",
       "decay_at": "2026-12-23T01:55:05Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-d6b4116160c6",
+      "idea_version": "IDEAV-7ebb0e408f494802",
+      "idea_version_started_at": "2026-12-22T23:47:48Z",
+      "ticker": "KBH",
+      "company": "KB Home",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "KB Home reported falling Q4 profits and anticipates a challenging start to 2027 due to high borrowing costs, indicating potential future earnings pressure.",
+      "why_now": "The Q4 earnings report and 2027 outlook were released on December 22, 2026.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 73,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 7,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "macro_conditional",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-34283f3be48c",
+        "EVT-e593610c9aa8",
+        "EVT-e18c9bd4c8d1"
+      ],
+      "primary_source_event_id": "EVT-34283f3be48c",
+      "source_headlines": [
+        "KB Home Q4 Profit Falls",
+        "KB Home Sees Rocky Start to 2027 as Borrowing Costs Stay High",
+        "KB Home Reports Fourth Quarter 2026 Revenues of $1.54 Billion and Diluted Earnings Per Share of $1.07"
+      ],
+      "source_headline": "KB Home Q4 Profit Falls",
+      "source_url": "https://www.nasdaq.com/articles/kb-home-q4-profit-falls",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-22T23:19:27Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-22T23:47:48Z",
+      "updated_at": "2026-12-22T23:47:48Z",
+      "decay_at": "2026-12-24T11:19:27Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -314314,6 +314459,150 @@
       "surfaced_at": "2026-12-22T01:28:18Z",
       "updated_at": "2026-12-22T01:28:18Z",
       "decay_at": "2026-12-23T12:28:45Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-6abfdefc0524",
+      "idea_version": "IDEAV-90c72759f54a3fc8",
+      "idea_version_started_at": "2026-12-22T23:47:48Z",
+      "ticker": "CDA",
+      "company": "CDA",
+      "exchange": "ASX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "CDA announced an acquisition, which is typically a positive development for the target company.",
+      "why_now": "The acquisition announcement was made on December 22, 2026.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-6d5021b75516"
+      ],
+      "primary_source_event_id": "EVT-6d5021b75516",
+      "source_headlines": [
+        "CDA: Acquisition Announcement [price-sensitive]"
+      ],
+      "source_headline": "CDA: Acquisition Announcement [price-sensitive]",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.CDA?key=2924-03178157-2A1718616",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-22T23:02:11Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-22T23:47:48Z",
+      "updated_at": "2026-12-22T23:47:48Z",
+      "decay_at": "2026-12-24T11:02:11Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-957761963ee6",
+      "idea_version": "IDEAV-5f869a4b90d1ebd4",
+      "idea_version_started_at": "2026-12-22T23:47:48Z",
+      "ticker": "DTR",
+      "company": "DTR",
+      "exchange": "ASX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "DTR has secured a US$250M financing offer and a life-of-mine offtake agreement, which should improve its financial position and revenue streams.",
+      "why_now": "The financing and offtake announcement was made on December 22, 2026.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-885a81f6992e"
+      ],
+      "primary_source_event_id": "EVT-885a81f6992e",
+      "source_headlines": [
+        "DTR: US$250M Financing Offer & Life-of-Mine Offtake [price-sensitive]"
+      ],
+      "source_headline": "DTR: US$250M Financing Offer & Life-of-Mine Offtake [price-sensitive]",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.DTR?key=2924-03178148-2A1718611",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-22T22:56:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-22T23:47:48Z",
+      "updated_at": "2026-12-22T23:47:48Z",
+      "decay_at": "2026-12-24T10:56:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -356690,8 +356979,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3550,
-    "live_count": 39,
+    "surfaced_total": 3554,
+    "live_count": 43,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
