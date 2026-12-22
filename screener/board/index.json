@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T02:49:27Z",
+  "generated_at": "2026-12-22T02:57:40Z",
   "inbox": [
     {
       "inbox_id": "INB-20261222-065",
@@ -437,6 +437,60 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261222-163",
+      "headline": "Sony scuttles takeover of lens-maker Tamron in volatile market",
+      "headline_en": null,
+      "url": "https://www.japantimes.co.jp/business/2026/12/22/companies/sony-tamron-takeover-abandon/",
+      "source_name": "The Japan Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-22T02:25:00Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "Sony has cancelled its planned acquisition of Tamron.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "Sony has cancelled its planned acquisition of Tamron.",
+      "region": "JP",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Sony",
+          "ticker": null,
+          "listing_country": "JP"
+        },
+        {
+          "name": "Tamron",
+          "ticker": null,
+          "listing_country": "JP"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1018,60 +1072,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-049",
-      "headline": "Sony Scuttles Takeover of Lens-Maker Tamron in Volatile Market",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-22/sony-scuttles-takeover-of-lens-maker-tamron-in-volatile-market",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-22T00:28:30Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "Sony has cancelled its planned acquisition of Tamron due to market volatility.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "Sony has cancelled its planned acquisition of Tamron due to market volatility.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 72,
-      "rank_factors": {
-        "materiality": 72,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Sony Group Corporation",
-          "ticker": "SONY",
-          "listing_country": "JP"
-        },
-        {
-          "name": "Tamron Co., Ltd.",
-          "ticker": null,
-          "listing_country": "JP"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -356910,9 +356910,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1021,
-    "news_picked_today": 209,
-    "news_dropped_today": 788
+    "news_seen_today": 1094,
+    "news_picked_today": 226,
+    "news_dropped_today": 844
   },
   "book_momentum": {
     "live_count": 8,
