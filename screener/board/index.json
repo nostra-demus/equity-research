@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T05:23:25Z",
+  "generated_at": "2026-12-22T05:29:20Z",
   "inbox": [
     {
       "inbox_id": "INB-20261222-215",
@@ -1818,6 +1818,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261222-222",
+      "headline": "Pernod, Carlsberg Take India IPO Route as Alcohol Market Surges",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-22/pernod-carlsberg-take-india-ipo-route-as-alcohol-market-surges",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-22T04:57:40Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "Pernod Ricard and Carlsberg are pursuing IPOs in India to capitalize on the surging alcohol market, representing a significant capital strategy.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "Pernod Ricard and Carlsberg are pursuing IPOs in India to capitalize on the surging alcohol market, representing a significant capital strategy.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Pernod Ricard",
+          "ticker": null,
+          "listing_country": "FR"
+        },
+        {
+          "name": "Carlsberg",
+          "ticker": null,
+          "listing_country": "DK"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261222-161",
       "headline": "Binance reports $3 billion pre-tax profit in 2025",
       "headline_en": null,
@@ -1907,55 +1961,6 @@
       "companies": [
         {
           "name": "GLF",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-169",
-      "headline": "ADN: Andromeda receives tax refund of $1.87 million [price-sensitive]",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.ADN?key=2924-03177752-2A1718440",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-22T02:52:32Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "Company received a tax refund of $1.87 million, improving cash position.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "Company received a tax refund of $1.87 million, improving cash position.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 2,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "operations",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Andromeda",
           "ticker": null,
           "listing_country": "AU"
         }
@@ -357056,9 +357061,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2674,
-    "news_picked_today": 377,
-    "news_dropped_today": 2020
+    "news_seen_today": 2893,
+    "news_picked_today": 385,
+    "news_dropped_today": 2231
   },
   "book_momentum": {
     "live_count": 8,
