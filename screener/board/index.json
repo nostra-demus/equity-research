@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-22T14:03:02Z",
+  "generated_at": "2026-12-22T14:17:02Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261222-558",
+      "headline": "CIFI HOLD GP (00884): INSIDE INFORMATION - WINDING-UP PETITION",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1222/2026122201131.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-22T13:21:00Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "A winding-up petition disclosed as inside information to the Hong Kong Exchange signals involuntary liquidation proceedings against CIFI Hold GP; equity holders face total loss if the petition is granted.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "A winding-up petition disclosed as inside information to the Hong Kong Exchange signals involuntary liquidation proceedings against CIFI Hold GP; equity holders face total loss if the petition is granted.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 88,
+      "rank_factors": {
+        "materiality": 88,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "CIFI HOLD GP",
+          "ticker": "00884",
+          "listing_country": "HK"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261222-544",
       "headline": "CHINA JINMAO (00817): DISCLOSEABLE TRANSACTION DISPOSAL OF 100% EQUITY INTEREST IN JINMAO SHENZHEN INVESTMENT",
@@ -1941,56 +1990,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-414",
-      "headline": "SHANGHAI IND H (00363): VOLUNTARY ANNOUNCEMENT - PROPOSED SPIN-OFF AND SEPARATE LISTING OF A COMMERCIAL REAL ESTATE INVESTMENT TRUST IN RESPECT OF THE QINGDAO PROPERTIES",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1222/2026122200280.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-22T08:31:00Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "Proposed spin-off and separate listing of commercial REIT for Qingdao properties; material capital and governance restructuring.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "Proposed spin-off and separate listing of commercial REIT for Qingdao properties; material capital and governance restructuring.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna",
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Shanghai Industrial Holdings",
-          "ticker": "00363",
-          "listing_country": "HK"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -356739,9 +356738,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 125111,
-    "news_picked_today": 1023,
-    "news_dropped_today": 10916
+    "news_seen_today": 130331,
+    "news_picked_today": 1034,
+    "news_dropped_today": 11169
   },
   "book_momentum": {
     "live_count": 8,
