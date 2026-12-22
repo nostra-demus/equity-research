@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T06:56:30Z",
+  "generated_at": "2026-12-22T07:05:51Z",
   "inbox": [
     {
       "inbox_id": "INB-20261222-255",
@@ -291,6 +291,56 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261222-284",
+      "headline": "‎Anaam Holding seeks capital hike to acquire 51% stake in Masar AlUla",
+      "headline_en": null,
+      "url": "https://www.argaam.com/en/article/articledetail/id/1962777",
+      "source_name": "Argaam — Main News (English)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-22T09:40:00Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "Anaam Holding is seeking a capital increase to fund the acquisition of a 51% stake in Masar AlUla.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Anaam Holding is seeking a capital increase to fund the acquisition of a 51% stake in Masar AlUla.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna",
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Anaam Holding",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1882,55 +1932,6 @@
       "launched_signal_id": null,
       "triage_score": 93,
       "triage_reason": "UBS estimates a 1.1 billion dollar revenue loss for Woolworths due to a hack.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Woolworths",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-151",
-      "headline": "Woolworths Lost Revenue Seen Soaring Past A$1 Billion After Hack",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-22/woolworths-lost-revenue-seen-soaring-past-a-1-billion-after-hack",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-22T02:14:22Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "Woolworths faces over 1 billion Australian dollars in lost revenue following a cyber hack.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "Woolworths faces over 1 billion Australian dollars in lost revenue following a cyber hack.",
       "region": "OTHER",
       "relevance": "material",
       "materiality_pre_score": 75,
@@ -357058,9 +357059,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 10268,
-    "news_picked_today": 482,
-    "news_dropped_today": 4337
+    "news_seen_today": 11264,
+    "news_picked_today": 487,
+    "news_dropped_today": 4716
   },
   "book_momentum": {
     "live_count": 8,
