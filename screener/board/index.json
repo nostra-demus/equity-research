@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T01:27:42Z",
+  "generated_at": "2026-12-22T01:29:36Z",
   "inbox": [
     {
       "inbox_id": "INB-20261222-065",
@@ -313462,6 +313462,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-828c99426cfb",
+      "idea_version": "IDEAV-b1f69326ea012727",
+      "idea_version_started_at": "2026-12-22T01:28:18Z",
+      "ticker": "IRTC",
+      "company": "iRhythm Holdings",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Reaching a preliminary settlement with the DOJ removes a major legal overhang that has pressured the stock's valuation and created uncertainty regarding potential fines.",
+      "why_now": "The settlement was announced on 2026-12-22, providing immediate clarity on the company's regulatory risk profile.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-d7adda3afd90"
+      ],
+      "primary_source_event_id": "EVT-d7adda3afd90",
+      "source_headlines": [
+        "iRhythm Holdings, Inc. Reaches Preliminary Settlement With DOJ"
+      ],
+      "source_headline": "iRhythm Holdings, Inc. Reaches Preliminary Settlement With DOJ",
+      "source_url": "https://www.nasdaq.com/articles/irhythm-holdings-inc-reaches-preliminary-settlement-doj",
+      "source_name": "Nasdaq",
+      "materiality_max": 93,
+      "newest_source_at": "2026-12-22T00:18:47Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-22T01:28:18Z",
+      "updated_at": "2026-12-22T01:28:18Z",
+      "decay_at": "2026-12-23T12:18:47Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-b6715ba2ac9e",
       "idea_version": "IDEAV-24a6db24f40bdf54",
       "idea_version_started_at": "2026-12-21T17:27:41Z",
@@ -313738,6 +313808,77 @@
       "surfaced_at": "2026-12-21T14:26:28Z",
       "updated_at": "2026-12-21T14:26:28Z",
       "decay_at": "2026-12-23T00:01:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-666d563d3c2f",
+      "idea_version": "IDEAV-1e28983e937e6cf7",
+      "idea_version_started_at": "2026-12-22T01:28:18Z",
+      "ticker": "SANA",
+      "company": "Sana Biotechnology",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The execution of a $100 million equity financing will cause immediate dilution to existing shareholders, increasing the share count and pressuring earnings per share.",
+      "why_now": "The financing was announced on 2026-12-22, and the market typically reacts to the dilutive impact immediately.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 60,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 18,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-3dcf969aaa23"
+      ],
+      "primary_source_event_id": "EVT-3dcf969aaa23",
+      "source_headlines": [
+        "Sana Biotechnology Announces Execution of $100 Million Equity Financing"
+      ],
+      "source_headline": "Sana Biotechnology Announces Execution of $100 Million Equity Financing",
+      "source_url": "https://www.nasdaq.com/articles/sana-biotechnology-announces-execution-100-million-equity-financing",
+      "source_name": "Nasdaq",
+      "materiality_max": 82,
+      "newest_source_at": "2026-12-22T00:28:45Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-22T01:28:18Z",
+      "updated_at": "2026-12-22T01:28:18Z",
+      "decay_at": "2026-12-23T12:28:45Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -314960,6 +315101,77 @@
       "surfaced_at": "2026-12-20T14:46:07Z",
       "updated_at": "2026-12-20T14:46:07Z",
       "decay_at": "2026-12-22T02:39:25Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-97e8b6102526",
+      "idea_version": "IDEAV-2c5295323e602b94",
+      "idea_version_started_at": "2026-12-22T01:28:18Z",
+      "ticker": "SND",
+      "company": "Saunders International",
+      "exchange": "ASX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company secured $70 million in new contract awards, which significantly bolsters its order book and provides clear revenue visibility.",
+      "why_now": "The contract win was announced via an official exchange filing on 2026-12-22.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-68d233af76df"
+      ],
+      "primary_source_event_id": "EVT-68d233af76df",
+      "source_headlines": [
+        "SND: Saunders Secures $70m in Contract Awards [price-sensitive]"
+      ],
+      "source_headline": "SND: Saunders Secures $70m in Contract Awards [price-sensitive]",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.SND?key=2924-03177701-2A1718411",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 93,
+      "newest_source_at": "2026-12-22T00:39:47Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-22T01:28:18Z",
+      "updated_at": "2026-12-22T01:28:18Z",
+      "decay_at": "2026-12-23T12:39:47Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -317150,76 +317362,6 @@
       "surfaced_at": "2026-12-19T06:15:43Z",
       "updated_at": "2026-12-19T06:15:43Z",
       "decay_at": "2026-12-20T17:59:47Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-90b902d53889",
-      "idea_version": "IDEAV-926d40de122753f7",
-      "idea_version_started_at": "2026-12-19T01:58:21Z",
-      "ticker": "NVDA",
-      "company": "Nvidia",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The resolution of internal administration disputes regarding export curbs on China removes a significant overhang on Nvidia's ability to supply its high-end chips to the Chinese market.",
-      "why_now": "The news of the dispute being 'straightened out' was reported on 2026-12-19.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 62,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 16,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "policy_conditional",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-bdaa8f958fea"
-      ],
-      "primary_source_event_id": "EVT-bdaa8f958fea",
-      "source_headlines": [
-        "Trump says Bessent, Lutnick ‘straightened out’ dispute over Nvidia chip export curbs on China"
-      ],
-      "source_headline": "Trump says Bessent, Lutnick ‘straightened out’ dispute over Nvidia chip export curbs on China",
-      "source_url": "https://www.businesstimes.com.sg/international/trump-says-bessent-lutnick-straightened-out-dispute-over-nvidia-chip-export-curbs-china",
-      "source_name": "The Business Times (Singapore)",
-      "materiality_max": 87,
-      "newest_source_at": "2026-12-19T01:12:48Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-16T20:52:00Z",
-      "updated_at": "2026-12-19T01:58:21Z",
-      "decay_at": "2026-12-20T13:12:48Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -319604,14 +319746,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 556,
+    "total_count": 555,
     "shown_count": 499,
-    "hidden_count": 57,
+    "hidden_count": 56,
     "side_counts": {
       "long": {
-        "total_count": 290,
+        "total_count": 289,
         "shown_count": 250,
-        "hidden_count": 40
+        "hidden_count": 39
       },
       "short": {
         "total_count": 267,
@@ -319621,12 +319763,12 @@
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2930,
+      "evicted_count": 2931,
       "oldest_retained_at": "2026-12-01T16:20:00Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1836,
-          "oldest_retained_at": "2026-12-10T11:54:35Z"
+          "evicted_count": 1837,
+          "oldest_retained_at": "2026-12-10T12:00:49Z"
         },
         "short": {
           "evicted_count": 1098,
@@ -323853,8 +323995,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-20T13:12:48Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-22T01:28:53Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -356739,8 +356881,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3525,
-    "live_count": 38,
+    "surfaced_total": 3528,
+    "live_count": 41,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
