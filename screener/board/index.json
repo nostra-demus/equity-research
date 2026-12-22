@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T21:15:14Z",
+  "generated_at": "2026-12-22T21:25:42Z",
   "inbox": [
     {
       "inbox_id": "INB-20261222-558",
@@ -782,6 +782,49 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261222-766",
+      "headline": "Beloved pizza chain files Chapter 11 bankruptcy to cut high debt",
+      "headline_en": null,
+      "url": "https://www.thestreet.com/restaurants/rustic-doughworks-files-chapter-11-bankruptcy-to-cut-high-debt",
+      "source_name": "TheStreet",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-22T20:48:14Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "A major pizza chain (likely MOD Pizza or similar based on context) has filed for Chapter 11 bankruptcy to restructure debt.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "A major pizza chain (likely MOD Pizza or similar based on context) has filed for Chapter 11 bankruptcy to restructure debt.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1930,55 +1973,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-551",
-      "headline": "Maruti Suzuki warns supplier fire could hit FY27 production by 35,000 cars",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/auto/maruti-suzuki-estimates-up-to-35000-unit-production-impact-in-fy27-due-to-supplier-fire-20059046.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-22T13:08:16Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "Maruti Suzuki warned that a supplier fire could reduce FY27 production by 35,000 vehicles.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Maruti Suzuki warned that a supplier fire could reduce FY27 production by 35,000 vehicles.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Maruti Suzuki",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -314836,78 +314830,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-e8c55fdf66d6",
-      "idea_version": "IDEAV-cda27dffdf93b0bc",
-      "idea_version_started_at": "2026-12-21T14:26:28Z",
-      "ticker": "AAL",
-      "company": "Anglo American PLC",
-      "exchange": "LSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The shutdown of a copper mine due to a pollution crisis will directly reduce production volumes and increase operational costs.",
-      "why_now": "The shutdown was reported on December 21, 2026, with no immediate timeline for resumption.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-b0a9338a6828"
-      ],
-      "primary_source_event_id": "EVT-b0a9338a6828",
-      "source_headlines": [
-        "Anglo American shuts Chilean copper mine as pollution crisis deepens"
-      ],
-      "source_headline": "Anglo American shuts Chilean copper mine as pollution crisis deepens",
-      "source_url": "https://www.ft.com/content/621d9e30-1398-4878-bb28-896f7359279a?syn-25a6b1a6=1",
-      "source_name": "Financial Times",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-21T09:23:21Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-19T14:41:21Z",
-      "updated_at": "2026-12-21T14:26:28Z",
-      "decay_at": "2026-12-22T21:23:21Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-325dcdea473d",
       "idea_version": "IDEAV-54fe9b84d5097b6c",
       "idea_version_started_at": "2026-12-22T12:57:30Z",
@@ -316603,6 +316525,78 @@
       "surfaced_at": "2026-12-20T05:04:17Z",
       "updated_at": "2026-12-20T05:04:17Z",
       "decay_at": "2026-12-21T16:12:05Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-e8c55fdf66d6",
+      "idea_version": "IDEAV-cda27dffdf93b0bc",
+      "idea_version_started_at": "2026-12-21T14:26:28Z",
+      "ticker": "AAL",
+      "company": "Anglo American PLC",
+      "exchange": "LSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The shutdown of a copper mine due to a pollution crisis will directly reduce production volumes and increase operational costs.",
+      "why_now": "The shutdown was reported on December 21, 2026, with no immediate timeline for resumption.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-b0a9338a6828"
+      ],
+      "primary_source_event_id": "EVT-b0a9338a6828",
+      "source_headlines": [
+        "Anglo American shuts Chilean copper mine as pollution crisis deepens"
+      ],
+      "source_headline": "Anglo American shuts Chilean copper mine as pollution crisis deepens",
+      "source_url": "https://www.ft.com/content/621d9e30-1398-4878-bb28-896f7359279a?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-21T09:23:21Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-19T14:41:21Z",
+      "updated_at": "2026-12-21T14:26:28Z",
+      "decay_at": "2026-12-22T21:23:21Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -319425,9 +319419,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 552,
+    "total_count": 553,
     "shown_count": 499,
-    "hidden_count": 53,
+    "hidden_count": 54,
     "side_counts": {
       "long": {
         "total_count": 287,
@@ -319435,9 +319429,9 @@
         "hidden_count": 37
       },
       "short": {
-        "total_count": 266,
+        "total_count": 267,
         "shown_count": 250,
-        "hidden_count": 16
+        "hidden_count": 17
       }
     },
     "retention": {
@@ -319456,6 +319450,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-e8c55fdf66d6",
+        "idea_version": "IDEAV-cda27dffdf93b0bc",
+        "idea_version_started_at": "2026-12-21T14:26:28Z",
+        "ticker": "AAL",
+        "company": "Anglo American PLC",
+        "exchange": "LSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The shutdown of a copper mine due to a pollution crisis will directly reduce production volumes and increase operational costs.",
+        "why_now": "The shutdown was reported on December 21, 2026, with no immediate timeline for resumption.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-b0a9338a6828"
+        ],
+        "primary_source_event_id": "EVT-b0a9338a6828",
+        "source_headlines": [
+          "Anglo American shuts Chilean copper mine as pollution crisis deepens"
+        ],
+        "source_headline": "Anglo American shuts Chilean copper mine as pollution crisis deepens",
+        "source_url": "https://www.ft.com/content/621d9e30-1398-4878-bb28-896f7359279a?syn-25a6b1a6=1",
+        "source_name": "Financial Times",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-21T09:23:21Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-19T14:41:21Z",
+        "updated_at": "2026-12-21T14:26:28Z",
+        "decay_at": "2026-12-22T21:23:21Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-22T21:23:21Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-0b64a2ce2686",
         "idea_version": "IDEAV-537436b083591802",
@@ -356486,87 +356555,12 @@
         "archived_at": "2026-12-05T09:32:38Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-11b6e2c4e611",
-        "idea_version": "IDEAV-3a76ac39adbfce6a",
-        "idea_version_started_at": "2026-12-02T05:51:23Z",
-        "ticker": "MAP",
-        "company": "MAP",
-        "exchange": "ASX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company has entered administration and is seeking expressions of interest for asset sales, signaling a total loss of equity value for shareholders.",
-        "why_now": "The exchange filing dated 2026-12-02 confirms the formal administration process is underway.",
-        "conviction": 85,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 20,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "priced-in risk",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "priced",
-        "thesis_type": "balance_sheet_survival",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-ce0115e51339"
-        ],
-        "primary_source_event_id": "EVT-ce0115e51339",
-        "source_headlines": [
-          "MAP: Administrators Seek EOI and Administration Update"
-        ],
-        "source_headline": "MAP: Administrators Seek EOI and Administration Update",
-        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.MAP?key=2924-03170055-2A1714477",
-        "source_name": "ASX (Australia Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-02T04:55:24Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-02T05:51:23Z",
-        "updated_at": "2026-12-02T05:51:23Z",
-        "decay_at": "2026-12-03T16:55:24Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-05T04:57:43Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3548,
-    "live_count": 39,
+    "live_count": 38,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -356585,9 +356579,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 270233,
-    "news_picked_today": 1842,
-    "news_dropped_today": 17873
+    "news_seen_today": 271103,
+    "news_picked_today": 1853,
+    "news_dropped_today": 18390
   },
   "book_momentum": {
     "live_count": 8,
