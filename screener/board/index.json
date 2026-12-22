@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T18:21:06Z",
+  "generated_at": "2026-12-22T18:30:52Z",
   "inbox": [
     {
       "inbox_id": "INB-20261222-558",
@@ -782,6 +782,60 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261222-699",
+      "headline": "Capital One to buy auto retailer Cars.com for nearly $1B in all-cash deal",
+      "headline_en": null,
+      "url": "https://www.wardsauto.com/news/capital-one-to-buy-auto-retailer-carscom-for-nearly-1b-in-all-cash-deal/886513/",
+      "source_name": "WardsAuto (Automotive Dive)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-22T17:43:00Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "Capital One announced an agreement to acquire Cars.com for nearly $1 billion in an all-cash deal.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Capital One announced an agreement to acquire Cars.com for nearly $1 billion in an all-cash deal.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Capital One",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Cars.com",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1930,60 +1984,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-330",
-      "headline": "SAP looks to catch up in AI with Pigment deal. Source puts price at $3 billion",
-      "headline_en": null,
-      "url": "https://www.cnbc.com/2026/12/22/sap-agrees-to-buy-ai-business-planning-startup-pigment.html",
-      "source_name": "CNBC",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-22T08:03:00Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "SAP is reportedly acquiring Pigment for $3 billion to bolster its AI capabilities.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "SAP is reportedly acquiring Pigment for $3 billion to bolster its AI capabilities.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SAP",
-          "ticker": null,
-          "listing_country": "DE"
-        },
-        {
-          "name": "Pigment",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -356868,9 +356868,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 238987,
-    "news_picked_today": 1408,
-    "news_dropped_today": 14803
+    "news_seen_today": 240728,
+    "news_picked_today": 1429,
+    "news_dropped_today": 15094
   },
   "book_momentum": {
     "live_count": 8,
