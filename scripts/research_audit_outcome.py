@@ -44,7 +44,7 @@ def eval_bs_audit_drift(kind, prior_name, prior, latest):
 
     def leaves(value):
         if isinstance(value, dict):
-            value = list(value.values())
+            return [text for item in value.values() for text in leaves(item)]
         if isinstance(value, list):
             return [text for item in value for text in leaves(item)]
         return [norm(value)] if isinstance(value, str) else []
