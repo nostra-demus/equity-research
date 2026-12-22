@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T06:24:23Z",
+  "generated_at": "2026-12-22T06:31:30Z",
   "inbox": [
     {
       "inbox_id": "INB-20261222-215",
@@ -242,6 +242,65 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261222-240",
+      "headline": "Imperial Brands Rejects Around £29.1 Bln All-cash Revised Takeover Offer From Altria, Japan Tobacco",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/imperial-brands-rejects-around-ps291-bln-all-cash-revised-takeover-offer-altria-japan",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-22T05:55:56Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "Rejection of a massive £29.1 billion takeover offer is a major corporate event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Rejection of a massive £29.1 billion takeover offer is a major corporate event.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Imperial Brands",
+          "ticker": null,
+          "listing_country": "GB"
+        },
+        {
+          "name": "Altria",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Japan Tobacco",
+          "ticker": null,
+          "listing_country": "JP"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1564,6 +1623,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261222-248",
+      "headline": "IIFL Finance Shares Fall For Second Straight Day Amid ₹9,292 Crore Tax Penalty Row Over Gold Loan Repayments",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/iifl-finance-shares-fall-for-second-straight-day-amid-9292-crore-tax-penalty-row-over-gold-loan-repayments",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-22T05:18:52Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "Ongoing impact of a massive ₹9,292 crore tax penalty on company valuation and operations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 93,
+      "triage_reason": "Ongoing impact of a massive ₹9,292 crore tax penalty on company valuation and operations.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "IIFL Finance",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261222-204",
       "headline": "IIFL Finance’s Rs 9,292 crore tax demand a balance sheet risk? Motilal Oswal decodes the impact",
       "headline_en": null,
@@ -1858,105 +1966,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-011",
-      "headline": "Commerzbank: Vorstandschefin Orlopp und drei Vorstände kündigen Rückzug an",
-      "headline_en": "Commerzbank: Chief Executive Orlopp and three board members announce withdrawal.",
-      "url": "https://www.handelsblatt.com/finanzen/banken-versicherungen/banken/commerzbank-vorstandschefin-orlopp-und-drei-vorstaende-kuendigen-rueckzug-an/100279578.html",
-      "source_name": "Handelsblatt",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T22:20:42Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "CEO Orlopp and three board members announce departures from Commerzbank, signaling governance instability and raising questions about strategy and regulatory standing.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "CEO Orlopp and three board members announce departures from Commerzbank, signaling governance instability and raising questions about strategy and regulatory standing.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 76,
-      "rank_factors": {
-        "materiality": 76,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "executive_exit",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "executive_exit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Commerzbank",
-          "ticker": "CBK",
-          "listing_country": "DE"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-047",
-      "headline": "CBI Books Former SEBI Official, 2 Others In Multi-Crore IPO Bribery Case Involving Alleged Off-Market Transfer Of 2.50 Lakh Shares",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/cbi-books-former-sebi-official-2-others-in-multi-crore-ipo-bribery-case-involving-alleged-off-market-transfer-of-250-lakh-shares",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-21T23:42:41Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "A former SEBI official and others were booked in a bribery case involving IPO share transfers, indicating significant regulatory and legal risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "A former SEBI official and others were booked in a bribery case involving IPO share transfers, indicating significant regulatory and legal risk.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "litigation_enforcement",
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Securities and Exchange Board of India",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -357052,9 +357061,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 8317,
-    "news_picked_today": 416,
-    "news_dropped_today": 3947
+    "news_seen_today": 8801,
+    "news_picked_today": 426,
+    "news_dropped_today": 4105
   },
   "book_momentum": {
     "live_count": 8,
