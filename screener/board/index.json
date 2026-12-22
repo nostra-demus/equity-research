@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-22T13:21:54Z",
+  "generated_at": "2026-12-22T13:40:18Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261222-544",
+      "headline": "CHINA JINMAO (00817): DISCLOSEABLE TRANSACTION DISPOSAL OF 100% EQUITY INTEREST IN JINMAO SHENZHEN INVESTMENT",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1222/2026122201109.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-22T12:57:00Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "Disclosed disposal of 100% equity stake in Jinmao Shenzhen Investment flagged as discloseable transaction; consideration price, reason, and entity materiality to parent undefined.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Disclosed disposal of 100% equity stake in Jinmao Shenzhen Investment flagged as discloseable transaction; consideration price, reason, and entity materiality to parent undefined.",
+      "region": "CN",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "China Jinmao Holdings Group Limited",
+          "ticker": "00817",
+          "listing_country": "HK"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261222-540",
       "headline": "SINO-OCEAN GP (03377): UPDATE IN RELATION TO THE GOING CONCERN MATTERS SET OUT IN THE ANNUAL REPORTS",
@@ -684,6 +733,60 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261222-541",
+      "headline": "Aditya Birla Renewables completes ₹17,200 crore Sprng Energy acquisition",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/companies/aditya-birla-renewables-completes-17200-crore-sprng-energy-acquisition/article71844767.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-22T13:01:33Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "M&A completion: Aditya Birla Renewables acquired Sprng Energy for ₹17,200 crore, expanding renewable-energy asset base and capacity.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "M&A completion: Aditya Birla Renewables acquired Sprng Energy for ₹17,200 crore, expanding renewable-energy asset base and capacity.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Aditya Birla Renewables",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "Sprng Energy",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1858,103 +1961,6 @@
       "launched_signal_id": null,
       "triage_score": 99,
       "triage_reason": "A deadly drone strike in Iraq has triggered calls for retaliation from Iran, signaling a major geopolitical escalation.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 9,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "geopolitical",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-294",
-      "headline": "SAP looks to play catchup in AI with Pigment purchase",
-      "headline_en": null,
-      "url": "https://www.cnbc.com/2026/12/22/sap-agrees-to-buy-ai-business-planning-startup-pigment.html",
-      "source_name": "CNBC",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-22T07:34:33Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "SAP is acquiring Pigment to bolster its AI capabilities, a strategic move in a high-growth sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "SAP is acquiring Pigment to bolster its AI capabilities, a strategic move in a high-growth sector.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 78,
-      "rank_factors": {
-        "materiality": 78,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SAP SE",
-          "ticker": "SAP",
-          "listing_country": "US"
-        },
-        {
-          "name": "Pigment",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-214",
-      "headline": "Iran's IRGC Claims Missile Strike On Patriot Defence System At Kuwait's Ali Al Salem Air Base Amid Escalating US-Iran Tensions | Video",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/world/irans-irgc-claims-missile-strike-on-patriot-defence-system-at-kuwaits-ali-al-salem-air-base-amid-escalating-us-iran-tensions-video",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-22T03:40:07Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "A reported missile strike on a military base in Kuwait represents a significant geopolitical escalation in the Middle East.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "A reported missile strike on a military base in Kuwait represents a significant geopolitical escalation in the Middle East.",
       "region": "OTHER",
       "relevance": "material",
       "materiality_pre_score": 85,
@@ -356865,9 +356871,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 95326,
-    "news_picked_today": 997,
-    "news_dropped_today": 10150
+    "news_seen_today": 113075,
+    "news_picked_today": 1001,
+    "news_dropped_today": 10482
   },
   "book_momentum": {
     "live_count": 8,
