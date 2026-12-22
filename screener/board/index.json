@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T17:59:38Z",
+  "generated_at": "2026-12-22T18:03:26Z",
   "inbox": [
     {
       "inbox_id": "INB-20261222-558",
@@ -1292,6 +1292,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261222-659",
+      "headline": "Paychex Revises Annual Adj. Profit Growth Outlook",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/paychex-revises-annual-adj-profit-growth-outlook",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-22T14:15:49Z",
+      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
+      "prelim_note": "Paychex revised its annual adjusted profit growth outlook, a direct signal of changing financial expectations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Paychex revised its annual adjusted profit growth outlook, a direct signal of changing financial expectations.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 3,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Paychex",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261222-559",
       "headline": "SIFCO Industries, Inc. Enters Into Merger Agreement to Be Acquired by Affiliates of Arcline Investment Management for $32.34 Per Share in Cash",
       "headline_en": null,
@@ -1933,55 +1982,6 @@
           "name": "Kering",
           "ticker": null,
           "listing_country": "FR"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261222-288",
-      "headline": "Reckitt cuts annual sales view again on weak China",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/companies/reckitt-cuts-annual-sales-view-again-on-weak-china/article71844189.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-22T07:27:19Z",
-      "sweep_file": "screener/inbox/2026-12-22_sweep.json",
-      "prelim_note": "Reckitt cut its annual sales guidance again due to weak performance in China.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Reckitt cut its annual sales guidance again due to weak performance in China.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Reckitt",
-          "ticker": null,
-          "listing_country": "GB"
         }
       ],
       "size_bucket": "large",
@@ -356868,9 +356868,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 231709,
-    "news_picked_today": 1338,
-    "news_dropped_today": 14657
+    "news_seen_today": 233919,
+    "news_picked_today": 1355,
+    "news_dropped_today": 14688
   },
   "book_momentum": {
     "live_count": 8,
