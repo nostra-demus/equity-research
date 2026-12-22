@@ -368,4 +368,20 @@ await check('AW × filed reviews: byte-identical to the Python reference on ever
     [kcReview('2026-07-25', [{ condition: 'c2', status: 'not triggered' }])]).length, 2, 'ambiguous text is never linked')
 })
 
+await check('AW × filed reviews: a fired criterion under an intact thesis surfaces even with no passed monitor date', () => {
+  const fired = (ts: string) => [kcReview('2026-07-25', [{ criterion_index: 1, status: 'triggered' }], ts)]
+  const contradiction = (crit: string) => [{
+    due_date: '2026-07-25',
+    description: `kill_criteria[0] was recorded TRIGGERED by the 2026-07-25 review, but that review's thesis_status is 'on-track' — a fired kill criterion under an intact thesis is a contradiction; adjudicate (§3/§8): ${crit}`,
+    last_review: { date: '2026-07-25', status: 'triggered' },
+  }]
+  const undated = [{ condition: 'c3', monitor: 'Rebuild after a sourced required return' }]
+  const ahead = [{ condition: 'c4', monitor: 'resolves 2026-09-30' }]
+  assert.deepEqual(killCriteriaOverdue(undated, '2026-08-01', fired('on-track')), contradiction('c3'))
+  assert.deepEqual(killCriteriaOverdue(ahead, '2026-08-01', fired('on-track')), contradiction('c4'))
+  assert.deepEqual(killCriteriaOverdue(undated, '2026-08-01', fired('broken')), [])
+  assert.deepEqual(killCriteriaOverdue(undated, '2026-08-01',
+    [kcReview('2026-07-25', [{ criterion_index: 1, status: 'not triggered' }])]), [])
+})
+
 console.log(`\n${passed} checks passed${process.exitCode ? ' (with failures)' : ''}`)

@@ -3632,6 +3632,13 @@ if scope=="selftest":
         ([_aw_iso],[_awrev("2026-07-25",_aw_nt),_awrev("2026-07-30",_aw_na)],["last reviewed 2026-07-30: not assessable"]),  # latest wins
         ([_aw_iso],[_awrev("2026-07-25",_aw_na),_awrev("2026-07-25",_aw_nt,base="2026-07-25_90d_decision_review_v2.json")],[]),  # same-day _v2 correction stands
         ([_aw_iso],[{"review_date":"2026-07-25","risk_results":[]}],["never checked"]),     # no kill_criteria_results → unlinked
+        # a fired criterion under an intact thesis surfaces whatever the monitor says (undateable / still ahead)
+        ([{"condition":"c3","monitor":"Rebuild after a sourced required return"}],[_awrev("2026-07-25",_aw_tr)],
+         ["TRIGGERED by the 2026-07-25 review","'on-track'"]),
+        ([{"condition":"c4","monitor":"resolves 2026-09-30"}],[_awrev("2026-07-25",_aw_tr)],
+         ["TRIGGERED by the 2026-07-25 review"]),
+        ([{"condition":"c3","monitor":"Rebuild after a sourced required return"}],[_awrev("2026-07-25",_aw_tr,"broken")],[]),
+        ([{"condition":"c3","monitor":"Rebuild after a sourced required return"}],[_awrev("2026-07-25",_aw_nt)],[]),
     ]
     for _kc,_rv,_want in awrcases:
         got=eval_aw_kill_criteria_overdue("2026-07-10",_kc,"2026-08-01",_rv)

@@ -668,19 +668,29 @@ export function killCriteriaOverdue(killCriteria: unknown, today: string, review
   const links = reviews.length ? reviewKillCriteriaLinks(killCriteria, reviews) : new Map<number, KillCriterionLink>()
   const out: OverdueItem[] = []
   killCriteria.forEach((e: any, i: number) => {
-    const mon = killCriterionMonitorText(e)
-    if (!mon) return // no monitor text (e.g. a legacy plain-string entry) — undateable, never flagged
-    const due = dueDateFromFreeText(mon)
-    if (!due || due >= today) return
     const crit = killCriterionText(e).slice(0, 110) || '<empty criterion>'
     const link = links.get(i)
-    const after = !!link && isValidCalendarISODate(link.review_date) && link.review_date >= due
+    const mon = killCriterionMonitorText(e)
+    const due = mon ? dueDateFromFreeText(mon) : null
+    const passed = !!due && due < today
+    const datedReview = !!link && isValidCalendarISODate(link.review_date)
+    // A fired criterion under an intact thesis is a contradiction whatever the monitor says — it must
+    // surface even when the monitor is undateable (an event-based trigger) or its date is still ahead.
+    if (datedReview && link!.status === 'triggered' && !KC_TRIGGERED_ACTED.has(link!.thesis_status)) {
+      out.push({
+        due_date: passed ? due! : link!.review_date,
+        description: `kill_criteria[${i}] was recorded TRIGGERED by the ${link!.review_date} review, but that review's thesis_status is '${link!.thesis_status || 'unset'}' — a fired kill criterion under an intact thesis is a contradiction; adjudicate (§3/§8): ${crit}`,
+        last_review: { date: link!.review_date, status: link!.status },
+      })
+      return
+    }
+    if (!mon) return // no monitor text (e.g. a legacy plain-string entry) — undateable, never flagged
+    if (!passed) return
+    const after = datedReview && link!.review_date >= due!
     if (after && link!.status === 'not triggered') return // checked against its event by a filed review
-    if (after && link!.status === 'triggered' && KC_TRIGGERED_ACTED.has(link!.thesis_status)) return // fired, and acted on
+    if (after && link!.status === 'triggered') return // fired, and acted on (the intact-thesis case returned above)
     let description: string
-    if (after && link!.status === 'triggered') {
-      description = `kill_criteria[${i}] was recorded TRIGGERED by the ${link!.review_date} review, but that review's thesis_status is '${link!.thesis_status || 'unset'}' — a fired kill criterion under an intact thesis is a contradiction; adjudicate (§3/§8): ${crit}`
-    } else if (link) {
+    if (link) {
       const when = after ? '' : ' — before the monitor event'
       description = `kill_criteria[${i}] monitor event (${due}) has passed and is not settled [last reviewed ${link.review_date || 'undated'}${when}: ${link.status}]: ${crit}`
     } else {

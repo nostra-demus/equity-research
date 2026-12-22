@@ -473,26 +473,33 @@ def eval_aw_kill_criteria_overdue(kill_criteria, today, reviews=None):
     links = review_kill_criteria_links(kc, reviews) if reviews else {}
     out = []
     for i, e in enumerate(kc):
-        mon = _kc_monitor_text(e)
-        if not mon:
-            continue  # no monitor text (e.g. a legacy plain-string entry) — undateable, never flagged
-        due = due_date_from_text(mon)
-        if not due or due >= today:
-            continue
         crit = _kc_criterion_text(e)[:110] or "<empty criterion>"
         link = links.get(i)
-        # strict zero-padded YYYY-MM-DD only (parity with the TS port): lexical >= is then a date compare
-        after = (bool(link) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", link["review_date"]) is not None
-                 and isdate(link["review_date"]) and link["review_date"] >= due)
-        if after and link["status"] == "not triggered":
-            continue  # checked against its event by a filed review
-        if after and link["status"] == "triggered" and link["thesis_status"] in KC_TRIGGERED_ACTED:
-            continue  # fired, and the review acted on it
-        if after and link["status"] == "triggered":
+        mon = _kc_monitor_text(e)
+        due = due_date_from_text(mon) if mon else None
+        passed = bool(due) and due < today
+        # strict zero-padded YYYY-MM-DD only (parity with the TS port): lexical compares are date compares
+        dated_review = (bool(link) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", link["review_date"]) is not None
+                        and isdate(link["review_date"]))
+        # A fired criterion under an intact thesis is a contradiction whatever the monitor says — it must
+        # surface even when the monitor is undateable (an event-based trigger) or its date is still ahead.
+        if dated_review and link["status"] == "triggered" and link["thesis_status"] not in KC_TRIGGERED_ACTED:
             desc = (f"kill_criteria[{i}] was recorded TRIGGERED by the {link['review_date']} review, but that "
                     f"review's thesis_status is '{link['thesis_status'] or 'unset'}' — a fired kill criterion "
                     f"under an intact thesis is a contradiction; adjudicate (§3/§8): {crit}")
-        elif link:
+            out.append({"due_date": due if passed else link["review_date"], "description": desc,
+                        "last_review": {"date": link["review_date"], "status": link["status"]}})
+            continue
+        if not mon:
+            continue  # no monitor text (e.g. a legacy plain-string entry) — undateable, never flagged
+        if not passed:
+            continue
+        after = dated_review and link["review_date"] >= due
+        if after and link["status"] == "not triggered":
+            continue  # checked against its event by a filed review
+        if after and link["status"] == "triggered":
+            continue  # fired, and the review acted on it (the intact-thesis case returned above)
+        if link:
             when = "" if after else " — before the monitor event"
             desc = (f"kill_criteria[{i}] monitor event ({due}) has passed and is not settled "
                     f"[last reviewed {link['review_date'] or 'undated'}{when}: {link['status']}]: {crit}")
