@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T10:44:17Z",
+  "generated_at": "2026-12-23T10:49:59Z",
   "inbox": [
     {
       "inbox_id": "INB-20261223-493",
@@ -1309,6 +1309,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261223-511",
+      "headline": "Are the US and Israel shifting strategy in the war on Iran?",
+      "headline_en": null,
+      "url": "https://www.aljazeera.com/news/2026/12/23/are-the-us-and-israel-shifting-strategy-in-war-on-iran?traffic_source=rss",
+      "source_name": "Al Jazeera — All news",
+      "input_nature": "geopolitical_event",
+      "found_at": "2026-12-23T10:07:28Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "Geopolitical escalation regarding potential conflict between the US, Israel, and Iran poses systemic risk to global markets.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Geopolitical escalation regarding potential conflict between the US, Israel, and Iran poses systemic risk to global markets.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261223-309",
       "headline": "Afghanistan Says Pakistan Airstrike Kills 12 as Tensions Climb",
       "headline_en": null,
@@ -1897,55 +1940,6 @@
       "launched_signal_id": null,
       "triage_score": 96,
       "triage_reason": "Trafigura filed a Schedule 13D indicating a significant stake in CVR Energy, which often precedes strategic involvement or influence.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "CVR Energy",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-195",
-      "headline": "SCHEDULE 13D - CVR ENERGY INC (0001376139) (Subject)",
-      "headline_en": null,
-      "url": "https://www.sec.gov/Archives/edgar/data/1376139/000119312526507184/0001193125-26-507184-index.htm",
-      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-12-23T02:52:29Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "CVR Energy is the subject of a Schedule 13D filing, indicating a significant change in ownership structure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "CVR Energy is the subject of a Schedule 13D filing, indicating a significant change in ownership structure.",
       "region": "US",
       "relevance": "material",
       "materiality_pre_score": 60,
@@ -358693,9 +358687,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 36331,
-    "news_picked_today": 761,
-    "news_dropped_today": 8944
+    "news_seen_today": 38396,
+    "news_picked_today": 772,
+    "news_dropped_today": 9053
   },
   "book_momentum": {
     "live_count": 8,
