@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T18:30:55Z",
+  "generated_at": "2026-12-23T18:33:47Z",
   "inbox": [
     {
       "inbox_id": "INB-20261223-650",
@@ -598,6 +598,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261223-827",
+      "headline": "Churchill Downs Incorporated Announces Agreements to Sell Terre Haute Casino Resort and del Lago Resort & Casino to Clairvest Group Inc. for $940 Million",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/churchill-downs-incorporated-announces-agreements-sell-terre-haute-casino-resort-and-del",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T18:08:38Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "Churchill Downs is selling two casino resorts for $940 million.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Churchill Downs is selling two casino resorts for $940 million.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Churchill Downs Incorporated",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261223-819",
       "headline": "Safran To Acquire Triumph’s Geared Solutions Business For $570 Million",
       "headline_en": null,
@@ -697,6 +746,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261223-821",
+      "headline": "Who Is Aditya Mittal? The Man Behind Westview Sports' Rajasthan Royals Takeover Worth $1.65 Billion",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/business/who-is-aditya-mittal-the-man-behind-westview-sports-rajasthan-royals-takeover-worth-1-65-billion-12505732#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T17:20:12Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "Westview Sports is acquiring the Rajasthan Royals for $1.65 billion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Westview Sports is acquiring the Rajasthan Royals for $1.65 billion.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Rajasthan Royals",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1919,109 +2017,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-525",
-      "headline": "Abu Dhabi company acquires 51% stake in Gulf Energy Maritime for $875m",
-      "headline_en": null,
-      "url": "https://www.arabianbusiness.com/business/energy/abu-dhabi-company-acquires-51-stake-in-gulf-energy-maritime-for-875m",
-      "source_name": "Arabian Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T10:56:09Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "An Abu Dhabi company is acquiring a 51% stake in Gulf Energy Maritime for $875 million.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "An Abu Dhabi company is acquiring a 51% stake in Gulf Energy Maritime for $875 million.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Gulf Energy Maritime",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-516",
-      "headline": "EXG to acquire 51% stake in Gulf Energy Maritime at Dh3.21 billion valuation",
-      "headline_en": null,
-      "url": "https://www.khaleejtimes.com/business/exg-acquire-stake-gulf-energy-maritime",
-      "source_name": "Khaleej Times — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T10:47:46Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "EXG to acquire 51% stake in Gulf Energy Maritime at Dh3.21 billion (≈$870M) valuation — a named M&A deal.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "EXG to acquire 51% stake in Gulf Energy Maritime at Dh3.21 billion (≈$870M) valuation — a named M&A deal.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 78,
-      "rank_factors": {
-        "materiality": 78,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 7,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "EXG",
-          "ticker": null,
-          "listing_country": "AE"
-        },
-        {
-          "name": "Gulf Energy Maritime",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -358240,9 +358235,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 146154,
-    "news_picked_today": 1610,
-    "news_dropped_today": 15884
+    "news_seen_today": 146211,
+    "news_picked_today": 1622,
+    "news_dropped_today": 15929
   },
   "book_momentum": {
     "live_count": 8,
