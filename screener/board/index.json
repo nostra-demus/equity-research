@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T20:48:14Z",
+  "generated_at": "2026-12-23T20:52:01Z",
   "inbox": [
     {
       "inbox_id": "INB-20261223-877",
@@ -316328,6 +316328,77 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-f87b17c88a5f",
+      "idea_version": "IDEAV-61d4383a666c6749",
+      "idea_version_started_at": "2026-12-23T20:49:14Z",
+      "ticker": "ERD",
+      "company": "EROAD Limited",
+      "exchange": "ASX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company has confirmed receipt of an unsolicited takeover approach, which typically triggers a premium valuation for shareholders during the strategic review process.",
+      "why_now": "The filing was released on 2026-12-23, making the potential acquisition interest immediate and actionable.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-29f430818338"
+      ],
+      "primary_source_event_id": "EVT-29f430818338",
+      "source_headlines": [
+        "ERD: EROAD confirms unsolicited approach [price-sensitive]"
+      ],
+      "source_headline": "ERD: EROAD confirms unsolicited approach [price-sensitive]",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.ERD?key=2924-03178524-2A1718881",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-23T20:32:19Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-23T20:49:14Z",
+      "updated_at": "2026-12-23T20:49:14Z",
+      "decay_at": "2026-12-25T08:32:19Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-0d6204d6c555",
       "idea_version": "IDEAV-4cce0fc0f4bb01c9",
       "idea_version_started_at": "2026-12-23T20:06:39Z",
@@ -358355,8 +358426,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3582,
-    "live_count": 47,
+    "surfaced_total": 3583,
+    "live_count": 48,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
