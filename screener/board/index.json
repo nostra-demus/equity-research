@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T23:31:16Z",
+  "generated_at": "2026-12-23T23:39:51Z",
   "inbox": [
     {
       "inbox_id": "INB-20261223-917",
@@ -1095,6 +1095,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261223-948",
+      "headline": "Cable One Delisted From NYSE Due to Low Share Price",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-23/cable-one-delisted-from-nyse-due-to-low-share-price",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T23:26:36Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "Cable One has been delisted from the NYSE due to its low share price, a major liquidity and listing event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Cable One has been delisted from the NYSE due to its low share price, a major liquidity and listing event.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Cable One, Inc.",
+          "ticker": "CABO",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261223-935",
       "headline": "SK hynix to invest US$10 bln in AI, semiconductor fund",
       "headline_en": null,
@@ -1935,60 +1984,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-746",
-      "headline": "Emirates NBD to acquire ICD’s entire stake in Dubai Islamic Bank",
-      "headline_en": null,
-      "url": "https://www.arnnewscentre.ae/news/business/emirates-nbd-to-acquire-icds-entire-stake-in-dubai-islamic-bank/",
-      "source_name": "ARN News Centre — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T16:45:18Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "Emirates NBD to acquire ICD's entire stake in Dubai Islamic Bank.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Emirates NBD to acquire ICD's entire stake in Dubai Islamic Bank.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Emirates NBD",
-          "ticker": null,
-          "listing_country": "AE"
-        },
-        {
-          "name": "Dubai Islamic Bank",
-          "ticker": null,
-          "listing_country": "AE"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -358500,9 +358495,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 151979,
-    "news_picked_today": 1988,
-    "news_dropped_today": 19606
+    "news_seen_today": 152050,
+    "news_picked_today": 2003,
+    "news_dropped_today": 19662
   },
   "book_momentum": {
     "live_count": 8,
