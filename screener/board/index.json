@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T05:52:17Z",
+  "generated_at": "2026-12-23T05:54:59Z",
   "inbox": [
     {
       "inbox_id": "INB-20261223-237",
@@ -1732,6 +1732,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261223-295",
+      "headline": "Nvidia chips 'found in Iranian drones' used to attack US troops",
+      "headline_en": null,
+      "url": "https://www.thenationalnews.com/news/gulf/2026/12/23/nvidia-chips-found-in-iranian-drones-used-to-attack-us-forces/",
+      "source_name": "The National — All News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T05:13:50Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "Nvidia chips reported found in Iranian military drones used to attack US troops; raises material risk of US export-control violations, sanctions evasion, potential enforcement action, and regulatory/reputational damage to mega-cap.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "Nvidia chips reported found in Iranian military drones used to attack US troops; raises material risk of US export-control violations, sanctions evasion, potential enforcement action, and regulatory/reputational damage to mega-cap.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "regulatory",
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": "NVDA",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261223-222",
       "headline": "RRE: High-Grade Tungsten in Maiden Drilling at Moonlight [price-sensitive]",
       "headline_en": null,
@@ -1920,55 +1970,6 @@
           "name": "Craftsman Automation",
           "ticker": null,
           "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-197",
-      "headline": "ASX rallies 1pc; Codan acquires US defence tech firm",
-      "headline_en": null,
-      "url": "https://www.afr.com/markets/equity-markets/asx-to-rise-tech-paces-wall-st-lower-20261223-p61ocv?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T03:03:33Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "Codan is acquiring a US defense tech firm, representing a strategic expansion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "Codan is acquiring a US defense tech firm, representing a strategic expansion.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Codan",
-          "ticker": null,
-          "listing_country": null
         }
       ],
       "size_bucket": "mid",
@@ -359402,9 +359403,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3705,
-    "news_picked_today": 393,
-    "news_dropped_today": 2622
+    "news_seen_today": 3727,
+    "news_picked_today": 398,
+    "news_dropped_today": 2639
   },
   "book_momentum": {
     "live_count": 8,
