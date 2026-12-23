@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T15:48:27Z",
+  "generated_at": "2026-12-23T15:54:31Z",
   "inbox": [
     {
       "inbox_id": "INB-20261223-650",
@@ -943,6 +943,65 @@
           "name": "Altria",
           "ticker": null,
           "listing_country": "US"
+        },
+        {
+          "name": "Imperial Brands",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261223-678",
+      "headline": "Altria, Japan Tobacco Offer £30 Billion in ‘Final’ Imperial Bid",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-23/altria-japan-tobacco-raise-bid-for-imperial-say-offer-is-final",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T13:31:43Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "Altria and Japan Tobacco have made a £30 billion bid for Imperial Brands.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Altria and Japan Tobacco have made a £30 billion bid for Imperial Brands.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Altria Group",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Japan Tobacco",
+          "ticker": null,
+          "listing_country": "JP"
         },
         {
           "name": "Imperial Brands",
@@ -1956,55 +2015,6 @@
       "companies": [
         {
           "name": "Bathla",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-276",
-      "headline": "56-year-old travel company to liquidate, all trips off",
-      "headline_en": null,
-      "url": "https://www.thestreet.com/travel/56-year-old-travel-company-filers-travel-limited-to-liquidate-all-trips-off",
-      "source_name": "TheStreet",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T05:39:33Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "A 56-year-old travel company is liquidating and cancelling all trips, representing a total business failure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "A 56-year-old travel company is liquidating and cancelling all trips, representing a total business failure.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "TheStreet",
           "ticker": null,
           "listing_country": null
         }
@@ -358231,9 +358241,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 129749,
-    "news_picked_today": 1238,
-    "news_dropped_today": 13627
+    "news_seen_today": 130470,
+    "news_picked_today": 1263,
+    "news_dropped_today": 13698
   },
   "book_momentum": {
     "live_count": 8,
