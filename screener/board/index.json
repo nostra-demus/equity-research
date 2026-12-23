@@ -1,6 +1,56 @@
 {
-  "generated_at": "2026-12-23T04:11:09Z",
+  "generated_at": "2026-12-23T04:26:04Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261223-237",
+      "headline": "SHIMAO GROUP (00813): Adjournment of Winding-up Petition Hearing",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1223/2026122300155.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-23T04:10:00Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "The adjournment of a winding-up petition hearing provides Shimao Group temporary relief from immediate liquidation risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The adjournment of a winding-up petition hearing provides Shimao Group temporary relief from immediate liquidation risk.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 78,
+      "rank_factors": {
+        "materiality": 78,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress",
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Shimao Group Holdings Limited",
+          "ticker": "00813",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261223-198",
       "headline": "MVP: MVP enters into Scheme Implementation Deed with Aspen APAC [price-sensitive]",
@@ -100,6 +150,55 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261223-242",
+      "headline": "Nvidia's Credit Rating Cut By S&P On Management Failure'",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/markets/nvidias-credit-rating-cut-by-s-p-on-management-failure-12502107#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T04:01:26Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "Nvidia received a credit rating downgrade from S&P citing management failure, a significant negative signal.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Nvidia received a credit rating downgrade from S&P citing management failure, a significant negative signal.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "credit_rating_downgrade",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "credit_rating_downgrade"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -245,56 +344,6 @@
           "name": "Nvidia",
           "ticker": null,
           "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-171",
-      "headline": "Nvidia’s credit rating cut by S&P on senior management ‘failure’",
-      "headline_en": null,
-      "url": "https://www.moneyweb.co.za/investing/nvidias-credit-rating-cut-by-sp-on-senior-management-failure/",
-      "source_name": "South Africa JSE / SENS — via Sharenet or Moneyweb (Africa completeness)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T02:07:22Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "S&P downgraded Nvidia's credit rating, citing failures in senior management.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "S&P downgraded Nvidia's credit rating, citing failures in senior management.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "credit_rating_downgrade",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "credit_rating_downgrade",
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": "NVDA",
-          "listing_country": "US"
         }
       ],
       "size_bucket": "mega",
@@ -500,6 +549,111 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261223-236",
+      "headline": "ALPHAMAB-B (09966): VOLUNTARY ANNOUNCEMENT - ANBENITAMAB (KN026) RECEIVED THE U.S. FDA APPROVAL TO CONDUCT A PHASE II CLINICAL STUDY IN HER2-POSITIVE BREAST CANCER PREVIOUSLY TREATED WITH TRASTUZUMAB DERUXTECAN",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1223/2026122300177.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-23T04:20:00Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "Alphamab Oncology received FDA approval for a Phase II clinical study for its drug KN026 in HER2-positive breast cancer.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Alphamab Oncology received FDA approval for a Phase II clinical study for its drug KN026 in HER2-positive breast cancer.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 4,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "regulatory",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "product",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Alphamab Oncology",
+          "ticker": "09966",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261223-234",
+      "headline": "IIFL Finance's Blackstone deal on track at ₹600 per share; no penalty payable in tax case: Nirmal Jain",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/business/companies/iifl-finance-blackstone-deal-cci-approval-rs-9000-crore-tax-penalty-nirmal-jain-alpha-article-20059277.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T04:10:39Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "IIFL Finance confirms a deal with Blackstone at ₹600 per share and clarifies no tax penalty is payable, reducing regulatory risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "IIFL Finance confirms a deal with Blackstone at ₹600 per share and clarifies no tax penalty is payable, reducing regulatory risk.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna",
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "IIFL Finance",
+          "ticker": "IIFL",
+          "listing_country": "IN"
+        },
+        {
+          "name": "Blackstone",
+          "ticker": "BX",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -995,56 +1149,6 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261223-212",
-      "headline": "₹9,000 crore tax notice has no penalty liability, Blackstone deal on: IIFL Finance's Nirmal Jain",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/videos/business/iifl-finance-nirmal-jain-9000-crore-tax-notice-blackstone-investment-update-gold-loan-20059282.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T03:37:46Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "IIFL Finance clarified that a Rs 9,000 crore tax notice carries no penalty and confirmed the Blackstone deal is proceeding.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "IIFL Finance clarified that a Rs 9,000 crore tax notice carries no penalty and confirmed the Blackstone deal is proceeding.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "litigation_enforcement",
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "IIFL Finance",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
       "inbox_id": "INB-20261223-174",
       "headline": "SCHEDULE 13D/A - ADVENT INTERNATIONAL, L.P. (0001034196) (Filed by)",
       "headline_en": null,
@@ -1535,6 +1639,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261223-246",
+      "headline": "Craftsman Automation to sell identified manufacturing assets of Sunbeam subsidiary to Global Autotech for ₹55 crore",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/companies/craftsman-automation-to-sell-identified-manufacturing-assets-of-sunbeam-subsidiary-to-global-autotech-for-55-crore/article71847672.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T04:16:30Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "Craftsman Automation is selling manufacturing assets for ₹55 crore, a material divestment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "Craftsman Automation is selling manufacturing assets for ₹55 crore, a material divestment.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Craftsman Automation",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261223-197",
       "headline": "ASX rallies 1pc; Codan acquires US defence tech firm",
       "headline_en": null,
@@ -1782,69 +1935,20 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261223-232",
-      "headline": "Tzaneros family inks plan to regain control of collapsed ACFS",
+      "inbox_id": "INB-20261223-253",
+      "headline": "Tesla sued over 2025 crash that killed US doctor after driver-assistance tech failure",
       "headline_en": null,
-      "url": "https://www.afr.com/companies/infrastructure/tzaneros-family-inks-plan-to-regain-control-of-collapsed-acfs-20261223-p61ohc?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
+      "url": "https://www.khaleejtimes.com/business/auto/tesla-sued-2025-crash-us-doctor-killing-driver-assistance-tech-failure",
+      "source_name": "Khaleej Times — Business",
       "input_nature": "news_headline",
-      "found_at": "2026-12-23T04:03:49Z",
+      "found_at": "2026-12-23T04:09:38Z",
       "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "The Tzaneros family is moving to regain control of the collapsed logistics firm ACFS.",
+      "prelim_note": "A lawsuit alleging failure of driver-assistance technology poses legal and reputational risk to Tesla.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 89,
-      "triage_reason": "The Tzaneros family is moving to regain control of the collapsed logistics firm ACFS.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "ACFS Port Logistics",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-210",
-      "headline": "Nvidia chips found in Iranian drones: report",
-      "headline_en": null,
-      "url": "https://gulfnews.com/world/americas/nvidia-chips-found-in-iranian-drones-report-1.500793281",
-      "source_name": "Gulf News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T03:10:10Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "Reports indicate Nvidia chips were discovered in Iranian military drones, raising export control risks.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Reports indicate Nvidia chips were discovered in Iranian military drones, raising export control risks.",
+      "triage_reason": "A lawsuit alleging failure of driver-assistance technology poses legal and reputational risk to Tesla.",
       "region": "US",
       "relevance": "material",
       "materiality_pre_score": 55,
@@ -1864,112 +1968,12 @@
         "size_bucket": "mega"
       },
       "event_types": [
-        "regulatory",
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": "NVDA",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-209",
-      "headline": "Tesla sued over fatal 2025 crash tied to driver-assistance technology",
-      "headline_en": null,
-      "url": "https://www.deccanherald.com/world/us/tesla-sued-over-fatal-2025-crash-tied-to-driver-assistance-technology-4264589",
-      "source_name": "Deccan Herald",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T02:56:10Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "Tesla faces a lawsuit concerning a fatal 2025 crash associated with its driver-assistance software.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Tesla faces a lawsuit concerning a fatal 2025 crash associated with its driver-assistance software.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
         "litigation_enforcement"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
           "name": "Tesla",
-          "ticker": "TSLA",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-196",
-      "headline": "A 67-Year-Old Bought 1,000 PepsiCo Shares the Day Elliott Disclosed a $4 Billion Stake. Now the Hedge Fund Is Reportedly Approaching Board Candidates, the CEO’s Job Is Reportedly in Question, and He Is Still Under Water",
-      "headline_en": null,
-      "url": "https://247wallst.com/investing/2026/12/22/a-67-year-old-bought-1000-pepsico-shares-the-day-elliott-disclosed-a-4-billion-stake-now-the-hedge-fund-is-reportedly-approaching-board-candidates-the-ceos-job-is-reportedly-in-question/",
-      "source_name": "24/7 Wall St.",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T02:47:00Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "Elliott Management is pushing for board changes and questioning the CEO's position at PepsiCo following a $4 billion stake disclosure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Elliott Management is pushing for board changes and questioning the CEO's position at PepsiCo following a $4 billion stake disclosure.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "ownership_activist",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "ownership_activist",
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "PepsiCo",
           "ticker": null,
           "listing_country": "US"
         }
@@ -359475,9 +359479,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1557,
-    "news_picked_today": 294,
-    "news_dropped_today": 1101
+    "news_seen_today": 1650,
+    "news_picked_today": 317,
+    "news_dropped_today": 1171
   },
   "book_momentum": {
     "live_count": 8,
