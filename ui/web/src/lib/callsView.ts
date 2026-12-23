@@ -100,7 +100,7 @@ export function publishedCallUpdates(value: unknown): CallUpdate[] {
 
 function isNeedsAttentionRow(value: unknown): value is NeedsAttentionRow {
   if (!isRecord(value)) return false
-  return (value.type === 'forecast' || value.type === 'kill_criteria')
+  return (value.type === 'forecast' || value.type === 'kill_criteria' || value.type === 'forecast_reversal')
     && typeof value.ticker === 'string' && !!value.ticker
     && typeof value.run_root === 'string' && !!value.run_root
     && typeof value.final_thesis_path === 'string' && !!value.final_thesis_path

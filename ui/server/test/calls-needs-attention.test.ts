@@ -5,8 +5,10 @@
 // drift with the real clock. Run: npx tsx test/calls-needs-attention.test.ts
 process.env.ENGINE_ACTIVITY_LOG_DISABLED = '1'
 import assert from 'node:assert/strict'
-import { forecastsOverdue, killCriteriaOverdue, listAllCalls } from '../src/outputs'
-import type { ReviewForecastSource, ReviewKillCriteriaSource } from '../src/outputs'
+import { spawnSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
+import { forecastReversalsOpen, forecastsOverdue, killCriteriaOverdue, listAllCalls } from '../src/outputs'
+import type { ReviewForecastSource, ReviewKillCriteriaSource, ReviewReversalSource } from '../src/outputs'
 import type { PublishedTreeAuthority } from '../src/published-git'
 
 const DATE = '2020-01-01'
@@ -382,6 +384,66 @@ await check('AW × filed reviews: a fired criterion under an intact thesis surfa
   assert.deepEqual(killCriteriaOverdue(undated, '2026-08-01', fired('broken')), [])
   assert.deepEqual(killCriteriaOverdue(undated, '2026-08-01',
     [kcReview('2026-07-25', [{ criterion_index: 1, status: 'not triggered' }])]), [])
+})
+
+// Same cases as scripts/eval.py's BR selftest (Python is the reference); the parity check below runs both.
+const brLedger = ['Rev beats', 'Margin holds', 'Dup', 'dup'].map((prediction) => ({ prediction }))
+const brReview = (date: string, rows: unknown, win = '90d', suffix = ''): ReviewReversalSource => ({
+  review_date: date, review_window: win, basename: `${date}_${win}_decision_review${suffix}.json`, forecast_results: rows,
+})
+const brRow = (status: string, extra: Record<string, unknown> = {}) => [{ prediction: 'Rev beats', status, ...extra }]
+const owns = (prior_status: string, reason = 'the first read used a vendor figure') => ({ supersedes_prior_resolution: { prior_status, reason } })
+const flip = [brReview('2026-09-01', brRow('confirmed')), brReview('2026-10-01', brRow('falsified'))]
+const brCases: [string, ReviewReversalSource[], number][] = [
+  ['silent flip', flip, 1],
+  ['other direction', [brReview('2026-09-01', brRow('falsified')), brReview('2026-10-01', brRow('confirmed'))], 1],
+  ['input order does not matter', [...flip].reverse(), 1],
+  ['a non-directional read in between does not reset it', [flip[0], brReview('2026-09-15', brRow('still open')), flip[1]], 1],
+  ['owned by the flipping review', [flip[0], brReview('2026-10-01', brRow('falsified', owns('confirmed')))], 0],
+  ['blank reason does not own it', [flip[0], brReview('2026-10-01', brRow('falsified', owns('confirmed', '  ')))], 1],
+  ['owned by a later review', [...flip, brReview('2026-11-01', brRow('falsified', owns('confirmed')), 'ad-hoc')], 0],
+  ['a later bare repeat does not clear it', [...flip, brReview('2026-11-01', brRow('falsified'))], 1],
+  ['naming the standing verdict as prior does not clear it', [...flip, brReview('2026-11-01', brRow('falsified', owns('falsified')))], 1],
+  ['owning a different forecast does not clear it', [...flip, brReview('2026-11-01', [{ prediction: 'Margin holds', status: 'falsified', ...owns('confirmed') }])], 1],
+  ['flip and silent flip back', [...flip, brReview('2026-11-01', brRow('confirmed'))], 2],
+  ['flip then an owned flip back settles both', [...flip, brReview('2026-11-01', brRow('confirmed', owns('falsified')))], 0],
+  ['administrative close is not a reversal', [flip[0], brReview('2026-10-01', brRow('expired'))], 0],
+  ['same-day _v2 is a correction', [brReview('2026-10-01', brRow('confirmed')), brReview('2026-10-01', brRow('falsified'), '90d', '_v2')], 0],
+  ['same day, different window is a reversal', [brReview('2026-10-01', brRow('confirmed'), '30d'), brReview('2026-10-01', brRow('falsified'), '90d')], 1],
+  ['ambiguous duplicate text never links', [brReview('2026-09-01', [{ prediction: 'Dup', status: 'confirmed' }]), brReview('2026-10-01', [{ prediction: 'Dup', status: 'falsified' }])], 0],
+  ['malformed rows are ignored', [brReview('2026-09-01', 'nope'), brReview('2026-10-01', [5, null, { forecast_index: 9, status: 'confirmed' }, { prediction: 'Rev beats', status: 'falsified', supersedes_prior_resolution: 'x' }])], 0],
+]
+await check('BR: a verdict flipped in silence is listed until a review owns it', () => {
+  for (const [name, reviews, want] of brCases) assert.equal(forecastReversalsOpen(brLedger, reviews).length, want, name)
+  assert.deepEqual(forecastReversalsOpen(null, flip), [])
+})
+
+await check('BR: rows are identical to the Python reference in every case', () => {
+  const py = spawnSync('python3', ['-c', [
+    'import json,sys', `sys.path.insert(0, ${JSON.stringify(fileURLToPath(new URL('../../../scripts', import.meta.url)))})`,
+    'from overdue_checks import forecast_reversals_open',
+    'p = json.load(sys.stdin)',
+    'print(json.dumps([forecast_reversals_open(p["ledger"], [dict(r, _basename=r["basename"]) for r in c]) for c in p["cases"]]))',
+  ].join('\n')], { encoding: 'utf8', input: JSON.stringify({ ledger: brLedger, cases: brCases.map((c) => c[1]) }) })
+  assert.equal(py.status, 0, py.stderr)
+  assert.deepEqual(brCases.map((c) => forecastReversalsOpen(brLedger, c[1])), JSON.parse(py.stdout))
+})
+
+await check('BR: a flipped verdict reaches the ranked needs_attention list end to end', async () => {
+  const root = mkCallDir('ZZATTR', {
+    ticker: 'ZZATTR', company_name: 'Attention Co R', decision_date: DATE, decision: 'Watchlist',
+    forecast_ledger: [{ prediction: 'Rev beats', status: 'open', time_window: 'By 2020-02-01' }],
+  })
+  for (const r of flip) files.set(`${root}/reviews/${r.basename}`, Buffer.from(JSON.stringify(r)))
+  const { calls, needs_attention } = await listAllCalls(authority())
+  const c = calls.find((c: any) => c.ticker === 'ZZATTR')
+  assert.equal(c.needs_attention.forecasts_overdue.length, 0, 'AS is blind to it: both reads are resolved')
+  assert.equal(c.needs_attention.forecasts_reversed.length, 1)
+  const rows = needs_attention.filter((n: any) => n.ticker === 'ZZATTR')
+  assert.equal(rows.length, 1)
+  assert.equal(rows[0].type, 'forecast_reversal')
+  assert.equal(rows[0].due_date, '2026-10-01')
+  assert.deepEqual(rows[0].contradicted_resolution, { status: 'confirmed', date: '2026-09-01' })
 })
 
 console.log(`\n${passed} checks passed${process.exitCode ? ' (with failures)' : ''}`)

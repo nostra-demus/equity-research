@@ -2993,7 +2993,8 @@ export interface CallSummary {
   next_checkpoint: { window: string; due_date: string | null; status: string } | null
   review_count: number
   timeline: CallTimelineEntry[]
-  needs_attention: { forecasts_overdue: OverdueItem[]; kill_criteria_overdue: OverdueItem[] }
+  // forecasts_reversed is optional: a newer client may briefly read an older server's projection
+  needs_attention: { forecasts_overdue: OverdueItem[]; kill_criteria_overdue: OverdueItem[]; forecasts_reversed?: OverdueItem[] }
 }
 export interface CallsScorecardHorizon {
   window: '30d' | '90d' | '180d' | '365d'
@@ -3025,7 +3026,7 @@ export interface CallsScorecard {
 // ranked across ALL calls, oldest due_date first — the flattened, actionable form of every call's
 // needs_attention block, for the top-of-dashboard "needs attention now" panel.
 export interface NeedsAttentionRow extends OverdueItem {
-  type: 'forecast' | 'kill_criteria'
+  type: 'forecast' | 'kill_criteria' | 'forecast_reversal'
   ticker: string
   company: string | null
   run_root: string

@@ -300,6 +300,12 @@ def eval_as_forecast_overdue(forecast_ledger, today, reviews=None):
 # it changed (a §20 error class). Acknowledged → a documented correction (good). Unacknowledged → a silent
 # contradiction a human must adjudicate. Only confirmed↔falsified count; expired/void/withdrawn/superseded
 # are administrative closes, not an opposite factual verdict, and are out of scope (no false positives).
+#
+# A silent reversal stays OWED until some review owns it. Filed reviews are append-only, so the review that
+# flipped the verdict cannot be edited: a LATER review closes the finding by recording the standing verdict
+# with a `supersedes_prior_resolution` whose `prior_status` is the opposite (overturned) verdict and whose
+# `reason` is real. Without that path a surfaced reversal could never be cleared — a permanent alarm, which
+# trains the reader to ignore the list.
 _BR_DIRECTIONAL = ("confirmed", "falsified")
 
 def _br_acknowledged(row):
@@ -315,6 +321,14 @@ def _br_acknowledged(row):
     reason = sup.get("reason")
     return isinstance(reason, str) and any(ch.isalnum() for ch in reason)
 
+def _br_owns_standing_verdict(row, status):
+    """True iff the row explains why `status` stands over the OPPOSITE verdict — stricter than
+    `_br_acknowledged`, because it settles an EARLIER review's silence: `prior_status` must name the
+    overturned verdict, so an unrelated or copied-forward block never closes a finding."""
+    return (_br_acknowledged(row)
+            and _review_norm(row["supersedes_prior_resolution"].get("prior_status")) in _BR_DIRECTIONAL
+            and _review_norm(row["supersedes_prior_resolution"].get("prior_status")) != status)
+
 def eval_br_forecast_resolution_reversal(forecast_ledger, reviews):
     """Check BR. Returns None (ledger/reviews absent or malformed → inapplicable) or a list of findings,
     one per directional reversal (confirmed→falsified or falsified→confirmed) across a run's STANDING
@@ -324,7 +338,8 @@ def eval_br_forecast_resolution_reversal(forecast_ledger, reviews):
 
     `acknowledged` is True when the reversing review row owns the flip via `supersedes_prior_resolution`
     (an auditable, documented self-correction — the engine openly changing its mind, which is the DESIRED
-    behaviour, not a defect). An unacknowledged reversal is a silent contradiction a human must adjudicate.
+    behaviour, not a defect), or when a LATER standing review owns the standing verdict (see
+    `_br_owns_standing_verdict`). An unacknowledged reversal is a silent contradiction a human must adjudicate.
     ADVISORY by construction, exactly like checks AS/AW (the §19 overdue family): outcome reviews are the
     data stream (`frameworks/DECISION_LEDGER.md` §25 — committed straight to `main`, never behind the code
     CI gate), so BR surfaces the reversal for adjudication; it never turns a code PR red for a review-data
@@ -352,6 +367,14 @@ def eval_br_forecast_resolution_reversal(forecast_ledger, reviews):
                                   str(r.get("_basename") or "")))
     last_dir = {}  # ledger index -> (directional status, review_date) most recently recorded
     findings = []
+
+    def _describe(f, how):
+        i = f["ledger_index"]
+        pred = str((fl[i].get("prediction") if isinstance(fl[i], dict) else "") or "")[:110]
+        f["description"] = (f"forecast_ledger[{i}] resolution reversed — the {f['from_date'] or 'undated'} review "
+                            f"recorded '{f['from_status']}', the {f['to_date'] or 'undated'} review recorded "
+                            f"'{f['to_status']}'{how}: {pred}")
+
     for r in srevs:
         date = str(r.get("review_date") or "")
         rows = r.get("forecast_results")
@@ -364,21 +387,32 @@ def eval_br_forecast_resolution_reversal(forecast_ledger, reviews):
             st = _review_norm(row.get("status"))
             if st not in _BR_DIRECTIONAL:
                 continue
+            if _br_owns_standing_verdict(row, st):
+                for f in findings:
+                    if f["ledger_index"] == i and not f["acknowledged"]:
+                        f["acknowledged"] = True
+                        _describe(f, f" (acknowledged by the {date or 'undated'} review via supersedes_prior_resolution)")
             prev = last_dir.get(i)
             if prev and prev[0] != st:
                 ack = _br_acknowledged(row)
-                pred = str((fl[i].get("prediction") if isinstance(fl[i], dict) else "") or "")[:110]
-                desc = (f"forecast_ledger[{i}] resolution reversed — the {prev[1] or 'undated'} review "
-                        f"recorded '{prev[0]}', the {date or 'undated'} review recorded '{st}'")
-                desc += (" (acknowledged via supersedes_prior_resolution)" if ack
-                         else "; the later review overwrites the earlier verdict with no "
-                              "supersedes_prior_resolution — a silent contradiction, adjudicate (§3/§20)")
-                desc += f": {pred}"
-                findings.append({"ledger_index": i, "from_status": prev[0], "from_date": prev[1] or None,
-                                 "to_status": st, "to_date": date or None, "acknowledged": ack,
-                                 "description": desc})
+                f = {"ledger_index": i, "from_status": prev[0], "from_date": prev[1] or None,
+                     "to_status": st, "to_date": date or None, "acknowledged": ack}
+                _describe(f, " (acknowledged via supersedes_prior_resolution)" if ack
+                          else "; the later review overwrites the earlier verdict with no "
+                               "supersedes_prior_resolution — a silent contradiction, adjudicate (§3/§20)")
+                findings.append(f)
             last_dir[i] = (st, date)
     return findings
+
+def forecast_reversals_open(forecast_ledger, reviews):
+    """Check BR as "needs attention" rows — the UNACKNOWLEDGED reversals only, in the same row shape AS/AW
+    return, for `/research:track` and its TypeScript port `forecastReversalsOpen` (ui/server/src/outputs.ts,
+    GET /api/calls). `due_date` is the reversing review's date: the day the contradiction entered the record."""
+    return [{"due_date": f["to_date"] or "", "description": f["description"],
+             "last_review": {"date": f["to_date"], "status": f["to_status"]},
+             "contradicted_resolution": {"status": f["from_status"], "date": f["from_date"]}}
+            for f in eval_br_forecast_resolution_reversal(forecast_ledger, reviews) or []
+            if not f["acknowledged"]]
 
 def _kc_monitor_text(entry):
     if isinstance(entry, dict):

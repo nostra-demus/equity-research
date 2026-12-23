@@ -506,9 +506,8 @@ const FORECAST_REF_RE = /(?:forecast|prediction|fc)\s*#\s*(\d+)|^#\s*(\d+)$/
 
 export interface ReviewForecastSource { review_date: string; basename: string; forecast_results: unknown }
 
-function reviewForecastLinks(forecastLedger: unknown, reviews: ReviewForecastSource[]): Map<number, ForecastLink> {
-  const out = new Map<number, ForecastLink>()
-  if (!Array.isArray(forecastLedger)) return out
+// The one conservative review-row → ledger-index join, shared by AS and BR (python _forecast_row_target).
+function forecastRowTargeter(forecastLedger: any[]): (row: any) => number | null {
   const n = forecastLedger.length
   const counts = new Map<string, number>()
   const sentenceCounts = new Map<string, number>()
@@ -527,7 +526,7 @@ function reviewForecastLinks(forecastLedger: unknown, reviews: ReviewForecastSou
     // Probability/status eligibility must never remove an original ambiguity candidate.
     if (sentence && sentenceCounts.get(sentence) === 1) bySentence.set(sentence, i)
   })
-  const target = (row: any): number | null => {
+  return (row: any): number | null => {
     const idx = row.forecast_index
     if (typeof idx === 'number' && Number.isInteger(idx) && idx >= 1 && idx <= n) return idx - 1
     const k = reviewNorm(row.prediction)
@@ -536,13 +535,23 @@ function reviewForecastLinks(forecastLedger: unknown, reviews: ReviewForecastSou
     if (m) { const j = Number(m[1] ?? m[2]); if (j >= 1 && j <= n) return j - 1 }
     return bySentence.get(forecastSentenceKey(k)) ?? null
   }
+}
+
+// Oldest review first; same-day append-only corrections (_vN) by number, then basename.
+function orderedReviews<T extends { review_date: string; basename: string }>(reviews: T[]): T[] {
   const version = (b: string) => { const m = /_v(\d+)\.json$/i.exec(b); return m ? Number(m[1]) : 1 }
   const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0)
-  const ordered = reviews
+  return reviews
     .map(r => ({ r, date: r.review_date || '', ver: version(r.basename), base: r.basename || '' }))
     .sort((a, b) => cmp(a.date, b.date) || a.ver - b.ver || cmp(a.base, b.base))
     .map(d => d.r)
-  for (const r of ordered) {
+}
+
+function reviewForecastLinks(forecastLedger: unknown, reviews: ReviewForecastSource[]): Map<number, ForecastLink> {
+  const out = new Map<number, ForecastLink>()
+  if (!Array.isArray(forecastLedger)) return out
+  const target = forecastRowTargeter(forecastLedger)
+  for (const r of orderedReviews(reviews)) {
     if (!Array.isArray(r.forecast_results)) continue
     for (const row of r.forecast_results as any[]) {
       if (!row || typeof row !== 'object' || Array.isArray(row)) continue
@@ -593,6 +602,55 @@ export function forecastsOverdue(forecastLedger: unknown, today: string, reviews
   return out
 }
 
+// ---- BR × filed reviews — the EXACT port of scripts/overdue_checks.py forecast_reversals_open() ----
+// One review settles a forecast `confirmed`, a later one `falsified` (or the reverse). AS never sees it
+// (both reads are resolved) and calibration scores only the later read, so an unexplained flip rewrites
+// the track record with no trace (CLAUDE.md §3/§19/§20). It stays listed until a review owns it with
+// `supersedes_prior_resolution`: the flipping review itself, or a later one whose `prior_status` names the
+// rejected verdict (filed reviews are append-only). Keep parity with Python.
+export interface ReviewReversalSource extends ReviewForecastSource { review_window: string }
+const BR_DIRECTIONAL = new Set(['confirmed', 'falsified'])
+
+function reversalAcknowledged(row: any): boolean {
+  const reason = row.supersedes_prior_resolution?.reason
+  return typeof reason === 'string' && /[\p{L}\p{N}]/u.test(reason)
+}
+
+export function forecastReversalsOpen(forecastLedger: unknown, reviews: ReviewReversalSource[]): OverdueItem[] {
+  if (!Array.isArray(forecastLedger)) return []
+  const target = forecastRowTargeter(forecastLedger)
+  // only the highest same-day/same-window _vN stands: a correction is not a reversal
+  const standing = new Map<string, ReviewReversalSource>()
+  for (const r of orderedReviews(reviews)) standing.set(`${r.review_date || ''}|${reviewNorm(r.review_window)}`, r)
+  const last = new Map<number, { status: string; date: string }>()
+  let open: { index: number; item: OverdueItem }[] = []
+  for (const r of orderedReviews([...standing.values()])) {
+    if (!Array.isArray(r.forecast_results)) continue
+    const date = r.review_date || ''
+    for (const row of r.forecast_results as any[]) {
+      if (!row || typeof row !== 'object' || Array.isArray(row)) continue
+      const i = target(row)
+      const st = reviewNorm(row.status)
+      if (i === null || !BR_DIRECTIONAL.has(st)) continue
+      const owned = reversalAcknowledged(row)
+      const rejected = reviewNorm(row.supersedes_prior_resolution?.prior_status)
+      if (owned && BR_DIRECTIONAL.has(rejected) && rejected !== st) open = open.filter((o) => o.index !== i)
+      const prev = last.get(i)
+      if (prev && prev.status !== st && !owned) {
+        const pred = String((forecastLedger[i] as any)?.prediction ?? '').slice(0, 110)
+        open.push({ index: i, item: {
+          due_date: date,
+          description: `forecast_ledger[${i}] resolution reversed — the ${prev.date || 'undated'} review recorded '${prev.status}', the ${date || 'undated'} review recorded '${st}'; the later review overwrites the earlier verdict with no supersedes_prior_resolution — a silent contradiction, adjudicate (§3/§20): ${pred}`,
+          last_review: { date: date || null, status: st },
+          contradicted_resolution: { status: prev.status, date: prev.date || null },
+        } })
+      }
+      last.set(i, { status: st, date })
+    }
+  }
+  return open.map((o) => o.item)
+}
+
 function killCriterionMonitorText(entry: any): string {
   if (entry && typeof entry === 'object') {
     for (const f of ['monitor', 'monitor_via']) {
@@ -635,13 +693,7 @@ function reviewKillCriteriaLinks(killCriteria: unknown[], reviews: ReviewKillCri
   for (const k of keys) if (k) counts.set(k, (counts.get(k) || 0) + 1)
   const byText = new Map<string, number>()
   keys.forEach((k, i) => { if (k && counts.get(k) === 1) byText.set(k, i) })
-  const version = (b: string) => { const m = /_v(\d+)\.json$/i.exec(b); return m ? Number(m[1]) : 1 }
-  const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0)
-  const ordered = reviews
-    .map(r => ({ r, date: r.review_date || '', ver: version(r.basename), base: r.basename || '' }))
-    .sort((a, b) => cmp(a.date, b.date) || a.ver - b.ver || cmp(a.base, b.base))
-    .map(d => d.r)
-  for (const r of ordered) {
+  for (const r of orderedReviews(reviews)) {
     if (!Array.isArray(r.kill_criteria_results)) continue
     for (const row of r.kill_criteria_results as any[]) {
       if (!row || typeof row !== 'object' || Array.isArray(row)) continue
@@ -1308,6 +1360,10 @@ async function projectAllCalls(authority: PublishedTreeAuthority) {
       review_date: r.review_date, basename: r.basename, thesis_status: r.thesis_status,
       kill_criteria_results: r.kill_criteria_results,
     })))
+    // check BR — a verdict a later review flipped without owning it
+    const forecastsReversed = forecastReversalsOpen(d?.forecast_ledger, reviews.map((r) => ({
+      review_date: r.review_date, review_window: r.review_window, basename: r.basename, forecast_results: r.forecast_results,
+    })))
     const call = {
       ticker: d?.ticker ?? name.replace(/_\d{4}-\d{2}-\d{2}$/, ''),
       company: d?.company_name ?? null,
@@ -1352,9 +1408,9 @@ async function projectAllCalls(authority: PublishedTreeAuthority) {
       next_checkpoint: pending ? { window: pending.window, due_date: pending.due_date, status: pending.status } : null,
       review_count: reviews.length,
       timeline,
-      // AS_forecast_overdue / AW_kill_criteria_overdue, live — same two checks eval.py otherwise only
+      // AS_forecast_overdue / AW_kill_criteria_overdue / BR, live — same three checks eval.py otherwise only
       // reports when someone runs `/research:eval` by hand.
-      needs_attention: { forecasts_overdue: forecastsDue, kill_criteria_overdue: killCriteriaDue },
+      needs_attention: { forecasts_overdue: forecastsDue, kill_criteria_overdue: killCriteriaDue, forecasts_reversed: forecastsReversed },
       superseded: Boolean(supersededBy),
       superseded_by: supersededBy,
     }
@@ -1375,6 +1431,7 @@ async function projectAllCalls(authority: PublishedTreeAuthority) {
     .flatMap((c) => [
       ...c.needs_attention.forecasts_overdue.map((it: OverdueItem) => ({ type: 'forecast' as const, ...it })),
       ...c.needs_attention.kill_criteria_overdue.map((it: OverdueItem) => ({ type: 'kill_criteria' as const, ...it })),
+      ...c.needs_attention.forecasts_reversed.map((it: OverdueItem) => ({ type: 'forecast_reversal' as const, ...it })),
     ].map((it) => ({
       ticker: c.ticker,
       company: c.company,

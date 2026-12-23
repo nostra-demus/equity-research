@@ -26,11 +26,11 @@ sys.path.insert(0, "scripts")
 # append-only errata on read, so the tracker never double-counts a corrected-away call (e.g. an
 # EMAAR run replaced by a later correction) and never reads a defective legacy value verbatim.
 from ledger_records import load_standing_records
-# AS_forecast_overdue / AW_kill_criteria_overdue (scripts/overdue_checks.py — importable, side-effect-
+# AS_forecast_overdue / AW_kill_criteria_overdue / BR (scripts/overdue_checks.py — importable, side-effect-
 # free; scripts/eval.py itself cannot be imported here, it runs its whole suite and sys.exit()s at
-# module scope). Same two checks, live, without waiting for someone to run /research:eval by hand —
+# module scope). Same three checks, live, without waiting for someone to run /research:eval by hand —
 # byte-identical due-date rule to the TypeScript port in ui/server/src/outputs.ts.
-from overdue_checks import eval_as_forecast_overdue, eval_aw_kill_criteria_overdue, load_run_reviews
+from overdue_checks import eval_as_forecast_overdue, eval_aw_kill_criteria_overdue, forecast_reversals_open, load_run_reviews
 SCOPE = (os.environ.get("SCOPE") or "all").strip() or "all"
 today = subprocess.check_output(["date", "+%F"]).decode().strip()
 
@@ -115,13 +115,16 @@ for _e in load_standing_records():
                or next((t for t in timeline if t["status"] == "upcoming"), None))
     implied = round(entry * (1 + exp / 100.0), 2) if isinstance(entry, (int, float)) and isinstance(exp, (int, float)) else None
     integrity = _e.get("integrity") or {}
-    # checks AS / AW, live — same two checks eval.py otherwise only reports in retrospective_advisories
+    # checks AS / AW / BR, live — same three checks eval.py otherwise only reports in retrospective_advisories
     # when someone runs /research:eval by hand.
     # Pass the run's filed reviews: decision_record.json is immutable, so a forecast is resolved in
     # reviews/*.json forecast_results — without them every resolved forecast reads "overdue" forever.
     _fc_overdue = eval_as_forecast_overdue(d.get("forecast_ledger"), today, load_run_reviews(run_root)) or []
     # Same for kill criteria: a criterion is checked in a review's kill_criteria_results, never in the record.
     _kc_overdue = eval_aw_kill_criteria_overdue(d.get("kill_criteria"), today, load_run_reviews(run_root)) or []
+    # A forecast one review settled and a later review flipped to the opposite verdict without owning it
+    # (check BR). AS cannot see it — both reads are "resolved" — yet calibration scores only the later one.
+    _fc_reversed = forecast_reversals_open(d.get("forecast_ledger"), load_run_reviews(run_root))
     calls.append({
         "ticker": d.get("ticker"), "company": d.get("company_name"), "decision_date": d.get("decision_date"),
         # truth-integrity status (ledger_records.resolve_integrity_status): "verified" (verify-evidence
@@ -145,7 +148,8 @@ for _e in load_standing_records():
         "latest_thesis_status": (lat or {}).get("thesis_status"),
         "next_checkpoint": ({"window": pending["window"], "due_date": pending["due_date"], "status": pending["status"]} if pending else None),
         "review_count": len(reviews), "timeline": timeline,
-        "needs_attention": {"forecasts_overdue": _fc_overdue, "kill_criteria_overdue": _kc_overdue},
+        "needs_attention": {"forecasts_overdue": _fc_overdue, "kill_criteria_overdue": _kc_overdue,
+                            "forecasts_reversed": _fc_reversed},
     })
 calls.sort(key=lambda c: c.get("decision_date") or "", reverse=True)
 
@@ -154,7 +158,8 @@ calls.sort(key=lambda c: c.get("decision_date") or "", reverse=True)
 needs_attention = []
 for c in calls:
     for kind, items in (("forecast", c["needs_attention"]["forecasts_overdue"]),
-                         ("kill_criteria", c["needs_attention"]["kill_criteria_overdue"])):
+                         ("kill_criteria", c["needs_attention"]["kill_criteria_overdue"]),
+                         ("forecast_reversal", c["needs_attention"]["forecasts_reversed"])):
         for it in items:
             needs_attention.append({"type": kind, "ticker": c["ticker"], "company": c["company"],
                                      "run_root": c["run_root"], "final_thesis_path": c["final_thesis_path"], **it})
@@ -191,12 +196,16 @@ if needs_attention:
     H.append(f"## ⚠ Needs attention now ({len(needs_attention)})\n")
     H.append("> A forecast whose window closed with no resolution, or a kill criterion whose named "
               "monitor event already passed with no review settling it in `kill_criteria_results` — or a "
-              "review that recorded it TRIGGERED while keeping the thesis intact (`CLAUDE.md` §3/§8/§19) — ranked oldest-due first. "
-              "Resolve with `/research:review-decisions <ticker> ad-hoc`.\n")
+              "review that recorded it TRIGGERED while keeping the thesis intact — or a forecast whose verdict a "
+              "later review flipped without saying why the earlier read was wrong (due = the date it flipped) "
+              "(`CLAUDE.md` §3/§8/§19) — ranked oldest-due first. "
+              "Resolve with `/research:review-decisions <ticker> ad-hoc`; a flipped verdict clears when that "
+              "review records the verdict the evidence supports with `supersedes_prior_resolution`.\n")
     H.append("| Due | Type | Ticker | Detail |")
     H.append("| --- | --- | --- | --- |")
+    _kinds = {"forecast": "forecast", "kill_criteria": "kill criterion", "forecast_reversal": "reversal"}
     for n in needs_attention:
-        H.append(f'| {n["due_date"]} | {"forecast" if n["type"] == "forecast" else "kill criterion"} | '
+        H.append(f'| {cell(n["due_date"])} | {_kinds[n["type"]]} | '
                   f'{cell(n["ticker"])} | {cell(n["description"])} |')
     H.append("")
 H += ["## All calls\n",

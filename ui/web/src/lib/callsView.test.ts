@@ -106,6 +106,7 @@ const attention: NeedsAttentionRow = {
   final_thesis_path: 'analyses/SAFE_2026-08-12/final_thesis.md', due_date: '2026-08-11', description: 'check it',
 }
 assert.deepEqual(publishedNeedsAttention([undefined, { type: 'forecast' }, attention]), [attention], 'Needs Attention skips malformed rows')
+assert.equal(publishedNeedsAttention([{ ...attention, type: 'forecast_reversal' }]).length, 1, 'a flipped verdict reaches the panel')
 assert.equal(publishedNeedsAttention([{ ...attention, company: undefined }]).length, 1,
   'an omitted optional company survives deploy skew')
 
