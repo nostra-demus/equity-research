@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T06:17:34Z",
+  "generated_at": "2026-12-23T06:27:29Z",
   "inbox": [
     {
       "inbox_id": "INB-20261223-237",
@@ -199,6 +199,55 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261223-313",
+      "headline": "Aditya Mittal-Led Westview Sports Completes $1.65 Billion Rajasthan Royals Takeover, Adar Poonawalla Joins With 19% Stake",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/sports/aditya-mittal-led-westview-sports-completes-165-billion-rajasthan-royals-takeover-adar-poonawalla-joins-with-19-stake",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T05:57:48Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "Westview Sports acquired Rajasthan Royals for $1.65 billion, with Adar Poonawalla taking a 19% stake.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Westview Sports acquired Rajasthan Royals for $1.65 billion, with Adar Poonawalla taking a 19% stake.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Rajasthan Royals",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1917,55 +1966,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-278",
-      "headline": "Posco International to acquire stakes in three Indonesian gas blocks",
-      "headline_en": null,
-      "url": "https://www.koreaherald.com/article/10978576",
-      "source_name": "The Korea Herald — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T05:35:00Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "Posco International is acquiring stakes in three Indonesian gas blocks, representing a significant capital investment and expansion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "Posco International is acquiring stakes in three Indonesian gas blocks, representing a significant capital investment and expansion.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Posco International",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -359324,9 +359324,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3899,
-    "news_picked_today": 429,
-    "news_dropped_today": 2780
+    "news_seen_today": 4297,
+    "news_picked_today": 430,
+    "news_dropped_today": 2923
   },
   "book_momentum": {
     "live_count": 8,
