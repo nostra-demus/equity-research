@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T16:54:40Z",
+  "generated_at": "2026-12-23T17:05:47Z",
   "inbox": [
     {
       "inbox_id": "INB-20261223-650",
@@ -593,6 +593,109 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261223-746",
+      "headline": "Emirates NBD to acquire ICD’s entire stake in Dubai Islamic Bank",
+      "headline_en": null,
+      "url": "https://www.arnnewscentre.ae/news/business/emirates-nbd-to-acquire-icds-entire-stake-in-dubai-islamic-bank/",
+      "source_name": "ARN News Centre — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T16:45:18Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "Emirates NBD to acquire ICD's entire stake in Dubai Islamic Bank.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Emirates NBD to acquire ICD's entire stake in Dubai Islamic Bank.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Emirates NBD",
+          "ticker": null,
+          "listing_country": "AE"
+        },
+        {
+          "name": "Dubai Islamic Bank",
+          "ticker": null,
+          "listing_country": "AE"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261223-738",
+      "headline": "Rajasthan Royals Sold For $1.65 Billion: Aditya Mittal Completes Takeover, Adar Poonawalla Gets 19% Stake",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/sports/rajasthan-royals-sold-for-1-65-billion-aditya-mittals-westview-sports-completes-takeover-adar-poonawalla-gets-19-stake-12505689#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T16:44:04Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "Rajasthan Royals sold for $1.65 billion to Aditya Mittal and Adar Poonawalla.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Rajasthan Royals sold for $1.65 billion to Aditya Mittal and Adar Poonawalla.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Rajasthan Royals",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1914,109 +2017,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-507",
-      "headline": "Abu Dhabi’s EXG to acquire 51% stake in Dubai tanker operator at Dh3.2 billion valuation",
-      "headline_en": null,
-      "url": "https://gulfnews.com/business/markets/abu-dhabis-exg-to-acquire-51-stake-in-dubai-tanker-operator-at-dh32-billion-valuation-1.500793746",
-      "source_name": "Gulf News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T09:03:05Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "EXG is acquiring a 51% stake in a tanker operator for a disclosed value of Dh3.2 billion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "EXG is acquiring a 51% stake in a tanker operator for a disclosed value of Dh3.2 billion.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "EXG",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-492",
-      "headline": "IHG buys Plum Guide to move into luxury holiday homes",
-      "headline_en": null,
-      "url": "https://ukinvestormagazine.co.uk/ihg-buys-plum-guide-to-move-into-luxury-holiday-homes/",
-      "source_name": "UK Investor Magazine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T08:39:53Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "IHG is acquiring Plum Guide to expand into the luxury holiday homes market.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "IHG is acquiring Plum Guide to expand into the luxury holiday homes market.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "IHG",
-          "ticker": null,
-          "listing_country": "GB"
-        },
-        {
-          "name": "Plum Guide",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -358234,9 +358234,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 140195,
-    "news_picked_today": 1419,
-    "news_dropped_today": 14454
+    "news_seen_today": 142577,
+    "news_picked_today": 1436,
+    "news_dropped_today": 14485
   },
   "book_momentum": {
     "live_count": 8,
