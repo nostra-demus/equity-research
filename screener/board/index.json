@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T17:59:00Z",
+  "generated_at": "2026-12-23T18:06:01Z",
   "inbox": [
     {
       "inbox_id": "INB-20261223-650",
@@ -593,6 +593,56 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261223-814",
+      "headline": "USW, Cleveland-Cliffs ratify contract with $4B facility investment plans",
+      "headline_en": null,
+      "url": "https://www.manufacturingdive.com/news/united-steelworkers-cleveland-cliffs-ratify-4-year-labor-agreement/886742/",
+      "source_name": "Manufacturing Dive",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T17:29:00Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "Cleveland-Cliffs ratified USW labor contract and disclosed $4B facility investment plan, directly moving capital allocation, operational capacity, and labor cost structure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Cleveland-Cliffs ratified USW labor contract and disclosed $4B facility investment plan, directly moving capital allocation, operational capacity, and labor cost structure.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex",
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Cleveland-Cliffs",
+          "ticker": "CLF",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1968,60 +2018,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-794",
-      "headline": "Übernahme: Tesla darf schwäbischen Maschinenbauer Emag kaufen",
-      "headline_en": "Acquisition: Tesla allowed to buy Swabian machine builder Emag",
-      "url": "https://www.handelsblatt.com/unternehmen/industrie/uebernahme-tesla-darf-schwaebischen-maschinenbauer-emag-kaufen/100279941.html",
-      "source_name": "Handelsblatt",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T09:35:58Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "Tesla is permitted to acquire Swabian machine builder Emag.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Tesla is permitted to acquire Swabian machine builder Emag.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 2,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tesla",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Emag",
-          "ticker": null,
-          "listing_country": "DE"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -358241,9 +358237,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 145515,
-    "news_picked_today": 1547,
-    "news_dropped_today": 15408
+    "news_seen_today": 145670,
+    "news_picked_today": 1584,
+    "news_dropped_today": 15526
   },
   "book_momentum": {
     "live_count": 8,
