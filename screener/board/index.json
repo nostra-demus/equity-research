@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T16:50:54Z",
+  "generated_at": "2026-12-23T16:54:40Z",
   "inbox": [
     {
       "inbox_id": "INB-20261223-650",
@@ -1569,6 +1569,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261223-730",
+      "headline": "Brookfield to sell Arc Infrastructure to Western Australia for US$2-billion",
+      "headline_en": null,
+      "url": "https://www.theglobeandmail.com/business/article-brookfield-to-sell-arc-infrastructure-to-western-australia-for-us2/",
+      "source_name": "The Globe and Mail",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T11:47:25Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "Brookfield is selling Arc Infrastructure to the Western Australian government for $2 billion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Brookfield is selling Arc Infrastructure to the Western Australian government for $2 billion.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 3,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Brookfield",
+          "ticker": null,
+          "listing_country": "CA"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261223-583",
       "headline": "ACME Green Hydrogen withdraws ₹52,474-crore Thoothukudi project; surrenders 220 acres to VOC Port Authority",
       "headline_en": null,
@@ -1968,57 +2017,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-468",
-      "headline": "SEBI Investigates SpiceJet Auditor’s Resignation As Cash-Strapped Airline Eyes ₹5,500 Crore Fundraising",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/sebi-investigates-spicejet-auditors-resignation-as-cash-strapped-airline-eyes-5500-crore-fundraising",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T08:23:15Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "SpiceJet auditor resigns amid SEBI investigation while cash-strapped airline pursues ₹5,500 crore fundraising; auditor departure signals accounting red flag and going-concern distress.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "SpiceJet auditor resigns amid SEBI investigation while cash-strapped airline pursues ₹5,500 crore fundraising; auditor departure signals accounting red flag and going-concern distress.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 82,
-      "rank_factors": {
-        "materiality": 82,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 3,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "accounting_restatement",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "accounting_restatement",
-        "regulatory",
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpiceJet",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -358236,9 +358234,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 139657,
-    "news_picked_today": 1407,
-    "news_dropped_today": 14418
+    "news_seen_today": 140195,
+    "news_picked_today": 1419,
+    "news_dropped_today": 14454
   },
   "book_momentum": {
     "live_count": 8,
