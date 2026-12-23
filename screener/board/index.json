@@ -1,6 +1,60 @@
 {
-  "generated_at": "2026-12-23T21:37:22Z",
+  "generated_at": "2026-12-23T21:49:09Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261223-883",
+      "headline": "ECA2026-971 - (UPDATED: Merger closed) Information Regarding the Business Combination of Research Alliance Corporation III (RACC) and Oak Hill Bio Inc.",
+      "headline_en": null,
+      "url": "http://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2026-971",
+      "source_name": "Nasdaq Trader — Current Headlines / Market Alerts",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-23T23:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "Research Alliance Corporation III completed its business combination with Oak Hill Bio Inc.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Research Alliance Corporation III completed its business combination with Oak Hill Bio Inc.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Research Alliance Corporation III",
+          "ticker": "RACC",
+          "listing_country": "US"
+        },
+        {
+          "name": "Oak Hill Bio Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261223-881",
       "headline": "EIQ: Proposed Acquisition of HeartLab - Investor Presentation [price-sensitive]",
@@ -1954,49 +2008,6 @@
           "listing_country": "GB"
         }
       ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-672",
-      "headline": "Dubai Consolidates Stake in Top Lender in $4.8 Billion Deal",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-23/dubai-consolidates-stake-in-top-lender-in-4-8-billion-deal",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T14:14:51Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "Dubai is consolidating its stake in a top lender through a $4.8 billion deal, representing a major capital allocation.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Dubai is consolidating its stake in a top lender through a $4.8 billion deal, representing a major capital allocation.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [],
       "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
@@ -358506,9 +358517,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 149286,
-    "news_picked_today": 1775,
-    "news_dropped_today": 18119
+    "news_seen_today": 149594,
+    "news_picked_today": 1795,
+    "news_dropped_today": 18315
   },
   "book_momentum": {
     "live_count": 8,
