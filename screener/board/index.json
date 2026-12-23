@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T16:27:36Z",
+  "generated_at": "2026-12-23T16:34:40Z",
   "inbox": [
     {
       "inbox_id": "INB-20261223-650",
@@ -1166,6 +1166,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261223-723",
+      "headline": "Abu Dhabi’s IRH to Invest $1.25 Billion in Essar Energy Business",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-23/abu-dhabi-s-irh-to-invest-1-25-billion-in-essar-energy-business",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T13:41:37Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "International Resources Holding will invest $1.25 billion in Essar Energy, a significant capital injection.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "International Resources Holding will invest $1.25 billion in Essar Energy, a significant capital injection.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Essar Energy",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261223-622",
       "headline": "Nano-X Announces Wind-Down of Core Business Operations, CEO Departure and Additional Cash Preservation Measures",
       "headline_en": null,
@@ -1970,60 +2019,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-350",
-      "headline": "Harbour Energy To Sell Andaman Sea Licences In Indonesia To POSCO Intl For $120 Mln",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/harbour-energy-sell-andaman-sea-licences-indonesia-posco-intl-120-mln",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T07:17:52Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "Harbour Energy is selling assets for $120 million, a significant divestment transaction.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Harbour Energy is selling assets for $120 million, a significant divestment transaction.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Harbour Energy",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "POSCO Intl",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -358241,9 +358236,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 137597,
-    "news_picked_today": 1326,
-    "news_dropped_today": 14115
+    "news_seen_today": 138262,
+    "news_picked_today": 1352,
+    "news_dropped_today": 14209
   },
   "book_momentum": {
     "live_count": 8,
