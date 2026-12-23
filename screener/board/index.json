@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T03:42:20Z",
+  "generated_at": "2026-12-23T03:52:04Z",
   "inbox": [
     {
       "inbox_id": "INB-20261223-198",
@@ -456,6 +456,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261223-215",
+      "headline": "Bharat Electronics shares in focus as it bags Rs 440 crore defence deal for two Shakti Electronic Warfare systems",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/bharat-electronics-shares-in-focus-as-it-bags-rs-440-crore-defence-deal-for-two-shakti-electronic-warfare-systems/articleshow/136968230.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T03:33:09Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "Bharat Electronics secured a defence contract worth Rs 440 crore.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "Bharat Electronics secured a defence contract worth Rs 440 crore.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Bharat Electronics",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261223-118",
       "headline": "Sembcorp inks 5-year S$660 million gas sales agreement with Aster Power",
       "headline_en": null,
@@ -843,6 +892,56 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261223-212",
+      "headline": "₹9,000 crore tax notice has no penalty liability, Blackstone deal on: IIFL Finance's Nirmal Jain",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/videos/business/iifl-finance-nirmal-jain-9000-crore-tax-notice-blackstone-investment-update-gold-loan-20059282.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T03:37:46Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "IIFL Finance clarified that a Rs 9,000 crore tax notice carries no penalty and confirmed the Blackstone deal is proceeding.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "IIFL Finance clarified that a Rs 9,000 crore tax notice carries no penalty and confirmed the Blackstone deal is proceeding.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "litigation_enforcement",
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "IIFL Finance",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1876,104 +1975,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-026",
-      "headline": "TXNM Energy, Inc.’s subsidiary Texas-New Mexico Power Company issued $125,000,000 aggregate principal amount of its 5.93% First Mortgage Bonds, due December 22, 2033, Series 2026C and $55,000,000 aggregate principal amount of its 6.07% First Mortgage Bond",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/txnm-energy-incs-subsidiary-texas-new-mexico-power-company-issued-125000000-aggregate",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T00:09:22Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "Texas-New Mexico Power issued $180 million in aggregate principal amount of First Mortgage Bonds.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Texas-New Mexico Power issued $180 million in aggregate principal amount of First Mortgage Bonds.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "debt_credit",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "TXNM Energy, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-030",
-      "headline": "American Strategic Investment Co. Announces Receivership and Deconsolidation of Properties",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/american-strategic-investment-co-announces-receivership-and-deconsolidation-properties",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T00:00:18Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "American Strategic Investment Co. announced receivership and deconsolidation of properties.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "American Strategic Investment Co. announced receivership and deconsolidation of properties.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "American Strategic Investment Co.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -359330,9 +359331,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1365,
-    "news_picked_today": 264,
-    "news_dropped_today": 983
+    "news_seen_today": 1428,
+    "news_picked_today": 276,
+    "news_dropped_today": 1034
   },
   "book_momentum": {
     "live_count": 8,
