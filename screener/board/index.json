@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T13:49:11Z",
+  "generated_at": "2026-12-23T14:05:08Z",
   "inbox": [
     {
       "inbox_id": "INB-20261223-512",
@@ -451,6 +451,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261223-583",
+      "headline": "ACME Green Hydrogen withdraws ₹52,474-crore Thoothukudi project; surrenders 220 acres to VOC Port Authority",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/economy/logistics/acme-green-hydrogen-withdraws-52474-crore-thoothukudi-project-surrenders-220-acres-to-voc-port-authority/article71848372.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T11:44:57Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "ACME Green Hydrogen has withdrawn a major ₹52,474-crore project, representing a significant cancellation of planned capital expenditure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "ACME Green Hydrogen has withdrawn a major ₹52,474-crore project, representing a significant cancellation of planned capital expenditure.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ACME Green Hydrogen",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1899,100 +1948,44 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261223-456",
-      "headline": "China imposes record fines on Japan firms over mineral exports",
+      "inbox_id": "INB-20261223-570",
+      "headline": "Israel launches strikes on Lebanon amid Hezbollah protests",
       "headline_en": null,
-      "url": "https://www.japantimes.co.jp/business/2026/12/23/companies/china-fines-japan-firms-mineral-exports/",
-      "source_name": "The Japan Times",
+      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israel-launches-strikes-lebanon-amid-hezbollah-protests",
+      "source_name": "Middle East Eye",
       "input_nature": "news_headline",
-      "found_at": "2026-12-23T08:20:00Z",
+      "found_at": "2026-12-23T11:09:05Z",
       "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "China has imposed record fines on Japanese firms related to mineral exports, signaling increased regulatory risk.",
+      "prelim_note": "Israel launches strikes on Lebanon, representing a significant military escalation in the region.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 98,
-      "triage_reason": "China has imposed record fines on Japanese firms related to mineral exports, signaling increased regulatory risk.",
-      "region": "CN",
+      "triage_reason": "Israel launches strikes on Lebanon, representing a significant military escalation in the region.",
+      "region": "OTHER",
       "relevance": "material",
-      "materiality_pre_score": 70,
+      "materiality_pre_score": 75,
       "rank_factors": {
-        "materiality": 70,
+        "materiality": 75,
         "source_tier": 0,
-        "scope": 2,
-        "event": 6,
+        "scope": 9,
+        "event": 0,
         "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 15,
+        "recency": 4,
+        "materiality_label_floor": 10,
         "quantified": 0,
         "boost_weight": 1,
-        "scope_id": "policy",
+        "scope_id": "geopolitical",
         "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
+        "event_id": null,
         "size_bucket": "unknown"
       },
       "event_types": [
-        "regulatory",
-        "litigation_enforcement"
+        "macro_sector"
       ],
-      "issuer_linkage": "sector",
+      "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-234",
-      "headline": "IIFL Finance's Blackstone deal on track at ₹600 per share; no penalty payable in tax case: Nirmal Jain",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/business/companies/iifl-finance-blackstone-deal-cci-approval-rs-9000-crore-tax-penalty-nirmal-jain-alpha-article-20059277.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T04:10:39Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "IIFL Finance confirms a deal with Blackstone at ₹600 per share and clarifies no tax penalty is payable, reducing regulatory risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "IIFL Finance confirms a deal with Blackstone at ₹600 per share and clarifies no tax penalty is payable, reducing regulatory risk.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 72,
-      "rank_factors": {
-        "materiality": 72,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna",
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "IIFL Finance",
-          "ticker": "IIFL",
-          "listing_country": "IN"
-        },
-        {
-          "name": "Blackstone",
-          "ticker": "BX",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -358713,9 +358706,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 103226,
-    "news_picked_today": 998,
-    "news_dropped_today": 12259
+    "news_seen_today": 107889,
+    "news_picked_today": 1039,
+    "news_dropped_today": 12410
   },
   "book_momentum": {
     "live_count": 8,
