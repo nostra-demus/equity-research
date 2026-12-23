@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T05:19:26Z",
+  "generated_at": "2026-12-23T05:28:43Z",
   "inbox": [
     {
       "inbox_id": "INB-20261223-237",
@@ -1886,6 +1886,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261223-271",
+      "headline": "Nvidia chips 'found in Iranian drones' used to attack US forces",
+      "headline_en": null,
+      "url": "https://www.thenationalnews.com/news/gulf/2026/12/23/nvidia-chips-found-in-iranian-drones-used-to-attack-us-forces/",
+      "source_name": "The National — All News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T05:13:50Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "Nvidia chips are reportedly found in Iranian drones used to attack US forces; this raises potential US export-control and OFAC sanctions violations for Nvidia, though no formal enforcement action, fines, or quantified impact are disclosed.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "Nvidia chips are reportedly found in Iranian drones used to attack US forces; this raises potential US export-control and OFAC sanctions violations for Nvidia, though no formal enforcement action, fines, or quantified impact are disclosed.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 56,
+      "rank_factors": {
+        "materiality": 56,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 14,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "regulatory",
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": "NVDA",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261223-128",
       "headline": "K-SURE Backs Doosan Enerbility’s 86.6 Billion-Won AI Factory Upgrade",
       "headline_en": null,
@@ -1931,55 +1981,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-096",
-      "headline": "SK hynix to Build Silicon Valley AI Testbed to Advance Custom Memory",
-      "headline_en": null,
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284469",
-      "source_name": "Business Korea — All English Articles",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T04:27:06Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "SK hynix is investing in a new AI testbed in Silicon Valley to advance custom memory development, signaling a strategic capacity and R&D expansion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "SK hynix is investing in a new AI testbed in Silicon Valley to advance custom memory development, signaling a strategic capacity and R&D expansion.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SK hynix",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -359552,9 +359553,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3367,
-    "news_picked_today": 352,
-    "news_dropped_today": 2347
+    "news_seen_today": 3451,
+    "news_picked_today": 358,
+    "news_dropped_today": 2425
   },
   "book_momentum": {
     "live_count": 8,
