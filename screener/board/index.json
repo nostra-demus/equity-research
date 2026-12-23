@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T10:24:44Z",
+  "generated_at": "2026-12-23T10:26:53Z",
   "inbox": [
     {
       "inbox_id": "INB-20261223-237",
@@ -199,6 +199,60 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261223-492",
+      "headline": "IHG buys Plum Guide to move into luxury holiday homes",
+      "headline_en": null,
+      "url": "https://ukinvestormagazine.co.uk/ihg-buys-plum-guide-to-move-into-luxury-holiday-homes/",
+      "source_name": "UK Investor Magazine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T08:39:53Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "IHG is acquiring Plum Guide to expand into the luxury holiday homes market.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "IHG is acquiring Plum Guide to expand into the luxury holiday homes market.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "IHG",
+          "ticker": null,
+          "listing_country": "GB"
+        },
+        {
+          "name": "Plum Guide",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1920,56 +1974,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-467",
-      "headline": "Franklin Templeton debt fund case: SAT sets aside SEBI's ₹512 crore refund order, reduces penalty",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/franklin-templeton-debt-fund-case-sat-sets-aside-sebi-refund-order-reduces-penalty-20059580.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T08:58:43Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "SAT reduces SEBI's ₹512 crore refund order against Franklin Templeton's frozen debt fund, lowering a quantified liability and regulatory-action risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "SAT reduces SEBI's ₹512 crore refund order against Franklin Templeton's frozen debt fund, lowering a quantified liability and regulatory-action risk.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 68,
-      "rank_factors": {
-        "materiality": 68,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 2,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "debt_credit",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "regulatory",
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Franklin Templeton",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -359189,9 +359193,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 32052,
-    "news_picked_today": 714,
-    "news_dropped_today": 8484
+    "news_seen_today": 32127,
+    "news_picked_today": 745,
+    "news_dropped_today": 8528
   },
   "book_momentum": {
     "live_count": 8,
