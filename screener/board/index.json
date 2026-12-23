@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T10:53:18Z",
+  "generated_at": "2026-12-23T10:59:46Z",
   "inbox": [
     {
       "inbox_id": "INB-20261223-512",
@@ -250,6 +250,56 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261223-514",
+      "headline": "Syrian Sovereign Fund, Kuwait’s Zain sign $1.5 billion telecom deal to launch Zain Syria, targeting 80 percent 5G coverage by 2031",
+      "headline_en": null,
+      "url": "https://economymiddleeast.com/news/syrian-sovereign-fund-kuwaits-zain-sign-1-5-billion-telecom-deal-to-launch-zain-syria-targeting-80-percent-5g-coverage-by-2031/?utm_source=rss&utm_medium=rss&utm_campaign=syrian-sovereign-fund-kuwaits-zain-sign-1-5-billion-telecom-deal-to-launch-zain-syria-targeting-80-percent-5g-coverage-by-2031",
+      "source_name": "Economy Middle East",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T10:25:59Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "Zain signed a $1.5 billion deal to launch Zain Syria with the Syrian Sovereign Fund, targeting significant 5G infrastructure expansion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Zain signed a $1.5 billion deal to launch Zain Syria with the Syrian Sovereign Fund, targeting significant 5G infrastructure expansion.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna",
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Zain",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1927,50 +1977,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-428",
-      "headline": "US military kills two people in strike on alleged drug boat in Caribbean",
-      "headline_en": null,
-      "url": "https://www.aljazeera.com/news/2026/12/23/us-military-kills-two-people-in-strike-on-alleged-drug-boat-in-caribbean?traffic_source=rss",
-      "source_name": "Al Jazeera — All news",
-      "input_nature": "geopolitical_event",
-      "found_at": "2026-12-23T06:49:52Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "A US military strike resulting in deaths, even in the context of alleged drug interdiction, represents an escalation of operational risk and potential geopolitical implications in the Caribbean.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 97,
-      "triage_reason": "A US military strike resulting in deaths, even in the context of alleged drug interdiction, represents an escalation of operational risk and potential geopolitical implications in the Caribbean.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 6,
-        "size": 0,
-        "recency": 4,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "operations",
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -315663,76 +315669,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-ca6a1d8c5669",
-      "idea_version": "IDEAV-2a31f63e68d15f3c",
-      "idea_version_started_at": "2026-12-21T23:44:21Z",
-      "ticker": "GLXY",
-      "company": "Galaxy Digital",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The $100 million penalty for a failed acquisition directly impacts the company's cash position and earnings, signaling potential operational or legal mismanagement.",
-      "why_now": "The court-ordered payment was reported on 2026-12-21, creating an immediate hit to the balance sheet.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-bfc299d3845b"
-      ],
-      "primary_source_event_id": "EVT-bfc299d3845b",
-      "source_headlines": [
-        "Novogratz’s Galaxy Must Pay $100 Million for Busted Crypto Deal"
-      ],
-      "source_headline": "Novogratz’s Galaxy Must Pay $100 Million for Busted Crypto Deal",
-      "source_url": "https://www.bloomberg.com/news/articles/2026-12-21/novogratz-s-galaxy-must-pay-100-million-for-busted-crypto-deal",
-      "source_name": "Bloomberg",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-21T22:57:19Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-21T23:44:21Z",
-      "updated_at": "2026-12-21T23:44:21Z",
-      "decay_at": "2026-12-23T10:57:19Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-7ee47714cf50",
       "idea_version": "IDEAV-d3b8c6453e3f3e7f",
       "idea_version_started_at": "2026-12-22T03:08:48Z",
@@ -319295,6 +319231,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-ca6a1d8c5669",
+      "idea_version": "IDEAV-2a31f63e68d15f3c",
+      "idea_version_started_at": "2026-12-21T23:44:21Z",
+      "ticker": "GLXY",
+      "company": "Galaxy Digital",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The $100 million penalty for a failed acquisition directly impacts the company's cash position and earnings, signaling potential operational or legal mismanagement.",
+      "why_now": "The court-ordered payment was reported on 2026-12-21, creating an immediate hit to the balance sheet.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-bfc299d3845b"
+      ],
+      "primary_source_event_id": "EVT-bfc299d3845b",
+      "source_headlines": [
+        "Novogratz’s Galaxy Must Pay $100 Million for Busted Crypto Deal"
+      ],
+      "source_headline": "Novogratz’s Galaxy Must Pay $100 Million for Busted Crypto Deal",
+      "source_url": "https://www.bloomberg.com/news/articles/2026-12-21/novogratz-s-galaxy-must-pay-100-million-for-busted-crypto-deal",
+      "source_name": "Bloomberg",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-21T22:57:19Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-21T23:44:21Z",
+      "updated_at": "2026-12-21T23:44:21Z",
+      "decay_at": "2026-12-23T10:57:19Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-eafac0f00688",
       "idea_version": "IDEAV-b0e7acf440d2d48e",
       "idea_version_started_at": "2026-12-20T16:22:47Z",
@@ -321525,9 +321531,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 534,
+    "total_count": 535,
     "shown_count": 499,
-    "hidden_count": 35,
+    "hidden_count": 36,
     "side_counts": {
       "long": {
         "total_count": 271,
@@ -321535,9 +321541,9 @@
         "hidden_count": 21
       },
       "short": {
-        "total_count": 264,
+        "total_count": 265,
         "shown_count": 250,
-        "hidden_count": 14
+        "hidden_count": 15
       }
     },
     "retention": {
@@ -321556,6 +321562,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-ca6a1d8c5669",
+        "idea_version": "IDEAV-2a31f63e68d15f3c",
+        "idea_version_started_at": "2026-12-21T23:44:21Z",
+        "ticker": "GLXY",
+        "company": "Galaxy Digital",
+        "exchange": "NASDAQ",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The $100 million penalty for a failed acquisition directly impacts the company's cash position and earnings, signaling potential operational or legal mismanagement.",
+        "why_now": "The court-ordered payment was reported on 2026-12-21, creating an immediate hit to the balance sheet.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-bfc299d3845b"
+        ],
+        "primary_source_event_id": "EVT-bfc299d3845b",
+        "source_headlines": [
+          "Novogratz’s Galaxy Must Pay $100 Million for Busted Crypto Deal"
+        ],
+        "source_headline": "Novogratz’s Galaxy Must Pay $100 Million for Busted Crypto Deal",
+        "source_url": "https://www.bloomberg.com/news/articles/2026-12-21/novogratz-s-galaxy-must-pay-100-million-for-busted-crypto-deal",
+        "source_name": "Bloomberg",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-21T22:57:19Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-21T23:44:21Z",
+        "updated_at": "2026-12-21T23:44:21Z",
+        "decay_at": "2026-12-23T10:57:19Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-23T10:57:19Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-63bf721e2a74",
         "idea_version": "IDEAV-bebece71fa07d923",
@@ -358591,85 +358670,12 @@
         "archived_at": "2026-12-06T03:43:47Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-eca197f63cec",
-        "idea_version": "IDEAV-bf83b0590193ad38",
-        "idea_version_started_at": "2026-12-03T06:50:58Z",
-        "ticker": "CRM",
-        "company": "Salesforce",
-        "exchange": "NYSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company issued a weak revenue forecast and reported earnings that missed expectations, signaling a potential slowdown in growth.",
-        "why_now": "The earnings miss and guidance cut were reported on 2026-12-02.",
-        "conviction": 80,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 66,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 20,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-4687b97cdf52"
-        ],
-        "primary_source_event_id": "EVT-4687b97cdf52",
-        "source_headlines": [
-          "Salesforce stock sinks 10% on weak earnings and revenue forecast"
-        ],
-        "source_headline": "Salesforce stock sinks 10% on weak earnings and revenue forecast",
-        "source_url": "https://www.cnbc.com/2026/12/02/salesforce-crm-q3-earnings-report-2027.html",
-        "source_name": "CNBC",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-02T21:12:07Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-03T06:50:58Z",
-        "updated_at": "2026-12-03T06:50:58Z",
-        "decay_at": "2026-12-04T09:12:07Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-05T21:12:42Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3575,
-    "live_count": 59,
+    "live_count": 58,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -358688,9 +358694,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 40341,
-    "news_picked_today": 775,
-    "news_dropped_today": 9098
+    "news_seen_today": 44291,
+    "news_picked_today": 783,
+    "news_dropped_today": 9186
   },
   "book_momentum": {
     "live_count": 8,
