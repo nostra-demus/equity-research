@@ -1,6 +1,60 @@
 {
-  "generated_at": "2026-12-23T03:02:52Z",
+  "generated_at": "2026-12-23T03:07:58Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261223-198",
+      "headline": "MVP: MVP enters into Scheme Implementation Deed with Aspen APAC [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.MVP?key=2924-03178279-3A709720",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-23T03:00:06Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "MVP has entered into a Scheme Implementation Deed to be acquired by Aspen APAC.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "MVP has entered into a Scheme Implementation Deed to be acquired by Aspen APAC.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "MVP",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "Aspen APAC",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261223-156",
       "headline": "SGI: Completion of Pacific Optics acquisition [price-sensitive]",
@@ -1136,31 +1190,31 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261223-083",
-      "headline": "ASX rallies; Codan acquires US defence tech firm",
+      "inbox_id": "INB-20261223-197",
+      "headline": "ASX rallies 1pc; Codan acquires US defence tech firm",
       "headline_en": null,
       "url": "https://www.afr.com/markets/equity-markets/asx-to-rise-tech-paces-wall-st-lower-20261223-p61ocv?ref=rss&utm_medium=rss&utm_source=rss_feed",
       "source_name": "Australian Financial Review",
       "input_nature": "news_headline",
-      "found_at": "2026-12-23T01:15:12Z",
+      "found_at": "2026-12-23T03:03:33Z",
       "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "Codan is acquiring a US-based defence technology firm, expanding its operational footprint.",
+      "prelim_note": "Codan is acquiring a US defense tech firm, representing a strategic expansion.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 90,
-      "triage_reason": "Codan is acquiring a US-based defence technology firm, expanding its operational footprint.",
+      "triage_reason": "Codan is acquiring a US defense tech firm, representing a strategic expansion.",
       "region": "OTHER",
       "relevance": "material",
-      "materiality_pre_score": 50,
+      "materiality_pre_score": 55,
       "rank_factors": {
-        "materiality": 50,
+        "materiality": 55,
         "source_tier": 0,
         "scope": 5,
         "event": 9,
         "size": 1,
         "recency": 5,
-        "materiality_label_floor": 20,
+        "materiality_label_floor": 15,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "multi_name",
@@ -1176,7 +1230,7 @@
         {
           "name": "Codan",
           "ticker": null,
-          "listing_country": "AU"
+          "listing_country": null
         }
       ],
       "size_bucket": "mid",
@@ -1375,6 +1429,56 @@
           "name": "SK hynix",
           "ticker": null,
           "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261223-196",
+      "headline": "A 67-Year-Old Bought 1,000 PepsiCo Shares the Day Elliott Disclosed a $4 Billion Stake. Now the Hedge Fund Is Reportedly Approaching Board Candidates, the CEO’s Job Is Reportedly in Question, and He Is Still Under Water",
+      "headline_en": null,
+      "url": "https://247wallst.com/investing/2026/12/22/a-67-year-old-bought-1000-pepsico-shares-the-day-elliott-disclosed-a-4-billion-stake-now-the-hedge-fund-is-reportedly-approaching-board-candidates-the-ceos-job-is-reportedly-in-question/",
+      "source_name": "24/7 Wall St.",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T02:47:00Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "Elliott Management is pushing for board changes and questioning the CEO's position at PepsiCo following a $4 billion stake disclosure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "Elliott Management is pushing for board changes and questioning the CEO's position at PepsiCo following a $4 billion stake disclosure.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "ownership_activist",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "ownership_activist",
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "PepsiCo",
+          "ticker": null,
+          "listing_country": "US"
         }
       ],
       "size_bucket": "mega",
@@ -1868,110 +1972,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-092",
-      "headline": "Allegro-backed pork business BE Campbell goes whole hog on Meyer Food Co",
-      "headline_en": null,
-      "url": "https://www.afr.com/street-talk/allegro-backed-pork-business-be-campbell-goes-whole-hog-on-meyer-food-co-20261223-p61og2?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T01:13:37Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "Allegro-backed BE Campbell is acquiring Meyer Food Co, representing consolidation in the pork industry.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Allegro-backed BE Campbell is acquiring Meyer Food Co, representing consolidation in the pork industry.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "BE Campbell",
-          "ticker": null,
-          "listing_country": "AU"
-        },
-        {
-          "name": "Meyer Food Co",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-082",
-      "headline": "PwC international executives rush to limit damage from Japan accounting fraud",
-      "headline_en": null,
-      "url": "https://www.ft.com/content/f5970bd7-1b66-427c-8b71-086f508b6278?syn-25a6b1a6=1",
-      "source_name": "Financial Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T01:07:43Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "PwC is facing reputational and regulatory damage following an accounting fraud scandal in Japan.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "PwC is facing reputational and regulatory damage following an accounting fraud scandal in Japan.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "accounting_restatement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory",
-        "accounting_restatement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "PwC",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -359256,9 +359256,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1161,
-    "news_picked_today": 236,
-    "news_dropped_today": 854
+    "news_seen_today": 1189,
+    "news_picked_today": 243,
+    "news_dropped_today": 875
   },
   "book_momentum": {
     "live_count": 8,
