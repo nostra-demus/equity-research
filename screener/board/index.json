@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T21:49:09Z",
+  "generated_at": "2026-12-23T21:52:13Z",
   "inbox": [
     {
       "inbox_id": "INB-20261223-883",
@@ -894,6 +894,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261223-892",
+      "headline": "Luxuskonzern: Familie Arnault will 426 Euro je Aktie für restliche Christian-Dior-Anteile bieten",
+      "headline_en": "Luxury group: Arnault family wants to offer 426 Euro per share for remaining Christian Dior shares",
+      "url": "https://www.handelsblatt.com/unternehmen/handel-konsumgueter/luxuskonzern-familie-arnault-will-426-euro-je-aktie-fuer-restliche-christian-dior-anteile-bieten/100280059.html",
+      "source_name": "Handelsblatt",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T21:07:55Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "The Arnault family has offered to acquire remaining shares of Christian Dior at 426 Euro per share.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The Arnault family has offered to acquire remaining shares of Christian Dior at 426 Euro per share.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Christian Dior",
+          "ticker": null,
+          "listing_country": "FR"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1957,55 +2006,6 @@
           "name": "Bounce",
           "ticker": null,
           "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-643",
-      "headline": "Tobacco rivals make fifth and ‘final’ £30bn takeover bid for Imperial Brands",
-      "headline_en": null,
-      "url": "https://www.standard.co.uk/business/business-news/imperial-brands-imperial-bristol-british-b1310076.html",
-      "source_name": "The Standard (Evening Standard) — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T14:21:26Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "A £30bn takeover bid is a major M&A event for the target company.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "A £30bn takeover bid is a major M&A event for the target company.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Imperial Brands",
-          "ticker": null,
-          "listing_country": "GB"
         }
       ],
       "size_bucket": "large",
@@ -358517,9 +358517,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 149594,
-    "news_picked_today": 1795,
-    "news_dropped_today": 18315
+    "news_seen_today": 149686,
+    "news_picked_today": 1808,
+    "news_dropped_today": 18350
   },
   "book_momentum": {
     "live_count": 8,
