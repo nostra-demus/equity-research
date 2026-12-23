@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T18:33:47Z",
+  "generated_at": "2026-12-23T18:46:26Z",
   "inbox": [
     {
       "inbox_id": "INB-20261223-650",
@@ -593,6 +593,60 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261223-832",
+      "headline": "Emirates NBD signs deal to acquire 51.4% majority stake in Dubai Islamic Bank",
+      "headline_en": null,
+      "url": "https://www.arabianbusiness.com/finance/banking/emirates-nbd-signs-deal-to-acquire-51-4-majority-stake-in-dubai-islamic-bank",
+      "source_name": "Arabian Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T18:20:15Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "Emirates NBD is acquiring a 51.4% majority stake in Dubai Islamic Bank.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Emirates NBD is acquiring a 51.4% majority stake in Dubai Islamic Bank.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Emirates NBD",
+          "ticker": null,
+          "listing_country": "AE"
+        },
+        {
+          "name": "Dubai Islamic Bank",
+          "ticker": null,
+          "listing_country": "AE"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1964,56 +2018,6 @@
           "name": "ACME Green Hydrogen",
           "ticker": null,
           "listing_country": null
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-522",
-      "headline": "Aeroflex Industries raises FY27 revenue growth guidance to over 70%, expands capacity",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/business/companies/aeroflex-industries-eyes-data-centre-opportunity-expands-capacity-rising-demand-revenue-growth-fy27-flexible-flow-solutions-stainless-steel-artificial-intelligence-alpha-article-20059558.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T10:57:47Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "Aeroflex Industries raised FY27 revenue growth guidance to over 70% and announced capacity expansion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Aeroflex Industries raised FY27 revenue growth guidance to over 70% and announced capacity expansion.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "guidance_change",
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Aeroflex Industries",
-          "ticker": null,
-          "listing_country": "IN"
         }
       ],
       "size_bucket": "mid",
@@ -358235,9 +358239,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 146211,
-    "news_picked_today": 1622,
-    "news_dropped_today": 15929
+    "news_seen_today": 146385,
+    "news_picked_today": 1629,
+    "news_dropped_today": 16042
   },
   "book_momentum": {
     "live_count": 8,
