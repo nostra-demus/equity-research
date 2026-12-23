@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T06:52:31Z",
+  "generated_at": "2026-12-23T07:02:20Z",
   "inbox": [
     {
       "inbox_id": "INB-20261223-237",
@@ -1921,32 +1921,32 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261223-265",
-      "headline": "US Intelligence Finds Restricted Nvidia AI Chips In Iranian Drones Used Against US Military Sites, Exposing Global Smuggling Networks",
+      "inbox_id": "INB-20261223-316",
+      "headline": "CPUC Enforcement Order Proposes Penalty Of $2.5 Mln On Waymo For 387 Violations Of CPUC Regulations",
       "headline_en": null,
-      "url": "https://www.freepressjournal.in/tech/us-intelligence-finds-restricted-nvidia-chips-in-iranian-drones-raising-fresh-concerns-over-semiconductor-smuggling",
-      "source_name": "Free Press Journal",
+      "url": "https://www.nasdaq.com/articles/cpuc-enforcement-order-proposes-penalty-25-mln-waymo-387-violations-cpuc-regulations",
+      "source_name": "Nasdaq",
       "input_nature": "news_headline",
-      "found_at": "2026-12-23T04:21:30Z",
+      "found_at": "2026-12-23T05:43:34Z",
       "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "US intelligence confirmed restricted Nvidia AI chips in Iranian military drones targeting US military sites, exposing export-control violation and triggering regulatory enforcement and license tightening risk for Nvidia.",
+      "prelim_note": "CPUC enforcement order proposes $2.5M penalty on Waymo for 387 violations; confirmed regulatory action from official source, though fine is immaterial to mega-cap parent Alphabet.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 92,
-      "triage_reason": "US intelligence confirmed restricted Nvidia AI chips in Iranian military drones targeting US military sites, exposing export-control violation and triggering regulatory enforcement and license tightening risk for Nvidia.",
-      "region": "GLOBAL",
+      "triage_reason": "CPUC enforcement order proposes $2.5M penalty on Waymo for 387 violations; confirmed regulatory action from official source, though fine is immaterial to mega-cap parent Alphabet.",
+      "region": "US",
       "relevance": "material",
-      "materiality_pre_score": 75,
+      "materiality_pre_score": 70,
       "rank_factors": {
-        "materiality": 75,
+        "materiality": 70,
         "source_tier": 0,
         "scope": 6,
         "event": 4,
         "size": 2,
-        "recency": 5,
+        "recency": 4,
         "materiality_label_floor": 0,
-        "quantified": 0,
+        "quantified": 6,
         "boost_weight": 1,
         "scope_id": "single_name",
         "source_tier_id": "news",
@@ -1954,14 +1954,13 @@
         "size_bucket": "mega"
       },
       "event_types": [
-        "regulatory",
-        "operations"
+        "regulatory"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Nvidia",
-          "ticker": "NVDA",
+          "name": "Alphabet (Waymo)",
+          "ticker": "GOOGL",
           "listing_country": "US"
         }
       ],
@@ -359252,9 +359251,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 8703,
-    "news_picked_today": 442,
-    "news_dropped_today": 3415
+    "news_seen_today": 10146,
+    "news_picked_today": 445,
+    "news_dropped_today": 3820
   },
   "book_momentum": {
     "live_count": 8,
