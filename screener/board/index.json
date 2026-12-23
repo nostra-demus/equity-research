@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T16:02:46Z",
+  "generated_at": "2026-12-23T16:11:51Z",
   "inbox": [
     {
       "inbox_id": "INB-20261223-650",
@@ -593,6 +593,212 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261223-690",
+      "headline": "Vashi Logistics Company CEO Booked For Allegedly Cheating His Own Firm Of ₹10.60 Crore Through Parallel Company",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/mumbai/vashi-logistics-company-ceo-booked-for-allegedly-cheating-his-own-firm-of-1060-crore-through-parallel-company",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T15:35:47Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "CEO allegedly embezzled ₹10.60 crore via parallel company—a management-integrity disqualifier per §24 (Rejector Doctrine).",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "CEO allegedly embezzled ₹10.60 crore via parallel company—a management-integrity disqualifier per §24 (Rejector Doctrine).",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 82,
+      "rank_factors": {
+        "materiality": 82,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 3,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Vashi Logistics Company",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261223-691",
+      "headline": "CBI Registers ₹267.15 Crore Bank Fraud Case Against Odisha-Based Sugar Company, Conducts Searches In Three Cities",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/mumbai/cbi-registers-26715-crore-bank-fraud-case-against-odisha-based-sugar-company-conducts-searches-in-three-cities",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T15:30:46Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "CBI files ₹267.15 crore bank-fraud case with searches underway, creating acute solvency and regulatory risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "CBI files ₹267.15 crore bank-fraud case with searches underway, creating acute solvency and regulatory risk.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 86,
+      "rank_factors": {
+        "materiality": 86,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Odisha-based Sugar Company (CBI case, unnamed)",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261223-692",
+      "headline": "Palo Alto Networks To Acquire Terra Security To Unite AI-powered Offense, Defense In One Platform",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/palo-alto-networks-acquire-terra-security-unite-ai-powered-offense-defense-one-platform",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T15:03:54Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "Palo Alto Networks is acquiring Terra Security to integrate AI-powered security platforms.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Palo Alto Networks is acquiring Terra Security to integrate AI-powered security platforms.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Palo Alto Networks",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Terra Security",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261223-693",
+      "headline": "Bounce raises Rs 250 crore; Eicher Motors to acquire 4.8% stake",
+      "headline_en": null,
+      "url": "https://www.deccanherald.com/business/startups/bounce-raises-rs-250-crore-eicher-motors-to-acquire-48-stake-4265411",
+      "source_name": "Deccan Herald",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T14:45:39Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "Eicher Motors is acquiring a 4.8% stake in Bounce following a Rs 250 crore fundraising round.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Eicher Motors is acquiring a 4.8% stake in Bounce following a Rs 250 crore fundraising round.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Eicher Motors",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "Bounce",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1818,207 +2024,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-388",
-      "headline": "PRISM Puts IPO Proceeds To Work, OYO Parent Targets ₹2,500 Crore Debt Reduction",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/prism-puts-ipo-proceeds-to-work-oyo-parent-targets-2500-crore-debt-reduction",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T06:58:20Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "OYO parent targets a specific debt reduction of ₹2,500 crore using IPO proceeds.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "OYO parent targets a specific debt reduction of ₹2,500 crore using IPO proceeds.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 1,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "debt_credit",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "OYO",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-424",
-      "headline": "Al Ghurair Investment reaffirms Dh3.6 billion offer for National Cement",
-      "headline_en": null,
-      "url": "https://www.khaleejtimes.com/business/al-ghurair-investment-reaffirms-dh36-billion-offer-for-national-cement",
-      "source_name": "Khaleej Times — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T06:20:11Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "A Dh3.6 billion offer for National Cement is a significant M&A event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "A Dh3.6 billion offer for National Cement is a significant M&A event.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
-        "recency": 4,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "National Cement",
-          "ticker": null,
-          "listing_country": null
-        },
-        {
-          "name": "Al Ghurair Investment",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-301",
-      "headline": "Nvidia’s $70 billion investment spree in 2026 deepens AI companies’ reliance on chipmaker",
-      "headline_en": null,
-      "url": "https://www.cnbc.com/2026/12/23/nvidia-investment-spree-2026.html",
-      "source_name": "CNBC",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T06:00:01Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "Nvidia is committing $70 billion in capital expenditure for 2026, signaling massive infrastructure expansion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Nvidia is committing $70 billion in capital expenditure for 2026, signaling massive infrastructure expansion.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-313",
-      "headline": "Aditya Mittal-Led Westview Sports Completes $1.65 Billion Rajasthan Royals Takeover, Adar Poonawalla Joins With 19% Stake",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/sports/aditya-mittal-led-westview-sports-completes-165-billion-rajasthan-royals-takeover-adar-poonawalla-joins-with-19-stake",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T05:57:48Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "Westview Sports acquired Rajasthan Royals for $1.65 billion, with Adar Poonawalla taking a 19% stake.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Westview Sports acquired Rajasthan Royals for $1.65 billion, with Adar Poonawalla taking a 19% stake.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Rajasthan Royals",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -317062,77 +317067,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-dd4083c8c42e",
-      "idea_version": "IDEAV-9ff089d92e66af7b",
-      "idea_version_started_at": "2026-12-22T04:20:14Z",
-      "ticker": "02273",
-      "company": "Gushengtang Holdings",
-      "exchange": "HKEX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The acquisition of 100% equity interests in target companies will expand the firm's footprint in the traditional Chinese medicine clinic market and is expected to be accretive to revenue.",
-      "why_now": "The voluntary announcement of the completed acquisition was filed on 2026-12-22.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-fd9ecdb3f2fd"
-      ],
-      "primary_source_event_id": "EVT-fd9ecdb3f2fd",
-      "source_headlines": [
-        "GUSHENGTANG (02273): VOLUNTARY ANNOUNCEMENT ACQUISITIONS OF 100% EQUITY INTERESTS IN THE TARGET COMPANIES"
-      ],
-      "source_headline": "GUSHENGTANG (02273): VOLUNTARY ANNOUNCEMENT ACQUISITIONS OF 100% EQUITY INTERESTS IN THE TARGET COMPANIES",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1222/2026122200203.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-22T04:07:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-22T04:20:14Z",
-      "updated_at": "2026-12-22T04:20:14Z",
-      "decay_at": "2026-12-23T16:07:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-6a108fe22512",
       "idea_version": "IDEAV-ad4bbfe830368c3e",
       "idea_version_started_at": "2026-12-23T04:26:45Z",
@@ -319339,6 +319273,77 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-dd4083c8c42e",
+      "idea_version": "IDEAV-9ff089d92e66af7b",
+      "idea_version_started_at": "2026-12-22T04:20:14Z",
+      "ticker": "02273",
+      "company": "Gushengtang Holdings",
+      "exchange": "HKEX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The acquisition of 100% equity interests in target companies will expand the firm's footprint in the traditional Chinese medicine clinic market and is expected to be accretive to revenue.",
+      "why_now": "The voluntary announcement of the completed acquisition was filed on 2026-12-22.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-fd9ecdb3f2fd"
+      ],
+      "primary_source_event_id": "EVT-fd9ecdb3f2fd",
+      "source_headlines": [
+        "GUSHENGTANG (02273): VOLUNTARY ANNOUNCEMENT ACQUISITIONS OF 100% EQUITY INTERESTS IN THE TARGET COMPANIES"
+      ],
+      "source_headline": "GUSHENGTANG (02273): VOLUNTARY ANNOUNCEMENT ACQUISITIONS OF 100% EQUITY INTERESTS IN THE TARGET COMPANIES",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1222/2026122200203.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-22T04:07:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-22T04:20:14Z",
+      "updated_at": "2026-12-22T04:20:14Z",
+      "decay_at": "2026-12-23T16:07:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-e8c55fdf66d6",
       "idea_version": "IDEAV-cda27dffdf93b0bc",
       "idea_version_started_at": "2026-12-21T14:26:28Z",
@@ -321145,14 +321150,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 540,
+    "total_count": 541,
     "shown_count": 498,
-    "hidden_count": 42,
+    "hidden_count": 43,
     "side_counts": {
       "long": {
-        "total_count": 274,
+        "total_count": 275,
         "shown_count": 250,
-        "hidden_count": 24
+        "hidden_count": 25
       },
       "short": {
         "total_count": 268,
@@ -321176,6 +321181,80 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-dd4083c8c42e",
+        "idea_version": "IDEAV-9ff089d92e66af7b",
+        "idea_version_started_at": "2026-12-22T04:20:14Z",
+        "ticker": "02273",
+        "company": "Gushengtang Holdings",
+        "exchange": "HKEX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The acquisition of 100% equity interests in target companies will expand the firm's footprint in the traditional Chinese medicine clinic market and is expected to be accretive to revenue.",
+        "why_now": "The voluntary announcement of the completed acquisition was filed on 2026-12-22.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-fd9ecdb3f2fd"
+        ],
+        "primary_source_event_id": "EVT-fd9ecdb3f2fd",
+        "source_headlines": [
+          "GUSHENGTANG (02273): VOLUNTARY ANNOUNCEMENT ACQUISITIONS OF 100% EQUITY INTERESTS IN THE TARGET COMPANIES"
+        ],
+        "source_headline": "GUSHENGTANG (02273): VOLUNTARY ANNOUNCEMENT ACQUISITIONS OF 100% EQUITY INTERESTS IN THE TARGET COMPANIES",
+        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1222/2026122200203.pdf",
+        "source_name": "HKEXnews (HK Exchange Filing)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-22T04:07:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-22T04:20:14Z",
+        "updated_at": "2026-12-22T04:20:14Z",
+        "decay_at": "2026-12-23T16:07:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-23T16:07:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-6550debe78cf",
         "idea_version": "IDEAV-9c6e48ed172505cb",
@@ -348954,82 +349033,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-f0692b1a91b8",
-        "idea_version": "IDEAV-f10fc702627a140d",
-        "idea_version_started_at": "2026-12-12T08:41:53Z",
-        "ticker": "SVATANTRA.NS",
-        "company": "Svatantra Microfin",
-        "exchange": "NSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Svatantra Microfin has set its IPO price band, indicating an upcoming public offering.",
-        "why_now": "The IPO price band has been announced, with the IPO scheduled for December 16.",
-        "conviction": 50,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "price and market expectations",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "unknown",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-551443b981b5"
-        ],
-        "primary_source_event_id": "EVT-551443b981b5",
-        "source_headlines": [
-          "Ananya Birla's Svatantra Microfin's Dec 16 IPO: Company Sets Rs 104-110 Price Band; All You Need To Know"
-        ],
-        "source_headline": "Ananya Birla's Svatantra Microfin's Dec 16 IPO: Company Sets Rs 104-110 Price Band; All You Need To Know",
-        "source_url": "https://www.ndtvprofit.com/markets/ananya-birlas-svatantra-microfins-dec-16-ipo-company-sets-rs-104-110-price-band-all-you-need-to-know-12453616#publisher=newsstand",
-        "source_name": "NDTV Profit",
-        "materiality_max": 87,
-        "newest_source_at": "2026-12-12T07:51:29Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-11T05:55:23Z",
-        "updated_at": "2026-12-12T08:41:53Z",
-        "decay_at": "2026-12-13T19:51:29Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-15T08:03:58Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-263619da5fbd",
         "idea_version": "IDEAV-8ea9b05a0b6d2a8c",
         "idea_version_started_at": "2026-12-12T07:52:43Z",
@@ -358219,7 +358222,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3577,
-    "live_count": 47,
+    "live_count": 46,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -358238,9 +358241,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 131615,
-    "news_picked_today": 1285,
-    "news_dropped_today": 13772
+    "news_seen_today": 134762,
+    "news_picked_today": 1289,
+    "news_dropped_today": 13792
   },
   "book_momentum": {
     "live_count": 8,
