@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T20:27:14Z",
+  "generated_at": "2026-12-23T20:35:09Z",
   "inbox": [
     {
       "inbox_id": "INB-20261223-840",
@@ -642,6 +642,56 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261223-874",
+      "headline": "+++ Geschäftszahlen +++: Jenoptik verkauft Tochter Hommel Etamic und passt Prognose an",
+      "headline_en": "+++ Business Figures +++: Jenoptik sells subsidiary Hommel Etamic and adjusts forecast",
+      "url": "https://www.handelsblatt.com/unternehmen/industrie/quartalszahlen-jenoptik-verkauft-tochter-hommel-etamic-und-passt-prognose-an/24098412.html",
+      "source_name": "Handelsblatt",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T20:24:00Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "Jenoptik is selling its subsidiary Hommel Etamic and has adjusted its financial guidance accordingly.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Jenoptik is selling its subsidiary Hommel Etamic and has adjusted its financial guidance accordingly.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna",
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Jenoptik",
+          "ticker": null,
+          "listing_country": "DE"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1963,56 +2013,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-622",
-      "headline": "Nano-X Announces Wind-Down of Core Business Operations, CEO Departure and Additional Cash Preservation Measures",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/nano-x-announces-wind-down-core-business-operations-ceo-departure-and-additional-cash",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T13:39:28Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "Nano-X is winding down core business operations and the CEO is departing.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Nano-X is winding down core business operations and the CEO is departing.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "executive_exit",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "restructuring_layoffs",
-        "executive_exit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nano-X Imaging",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -358380,9 +358380,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 148035,
-    "news_picked_today": 1717,
-    "news_dropped_today": 17357
+    "news_seen_today": 148102,
+    "news_picked_today": 1727,
+    "news_dropped_today": 17414
   },
   "book_momentum": {
     "live_count": 8,
