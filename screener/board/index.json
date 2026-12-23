@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-23T14:54:20Z",
+  "generated_at": "2026-12-23T14:59:10Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261223-636",
+      "headline": "GOLDSTONE CAP (01160): SUPPLEMENTAL ANNOUNCEMENT IN RELATION TO RESUMPTION GUIDANCE AND CONTINUED SUSPENSION OF TRADING",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1223/2026122301423.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-23T14:37:00Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "The company remains suspended from trading, indicating ongoing financial or regulatory distress.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The company remains suspended from trading, indicating ongoing financial or regulatory distress.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Goldstone Capital Group",
+          "ticker": "01160",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261223-628",
       "headline": "TIANYE WATER (00840): MAJOR TRANSACTIONS AND CONNECTED TRANSACTIONS ACQUISITION OF 49% EQUITY INTERESTS IN EACH OF BINGTIAN LVCHENG AND TIANYU PRODUCTS",
@@ -495,6 +544,55 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261223-643",
+      "headline": "Tobacco rivals make fifth and ‘final’ £30bn takeover bid for Imperial Brands",
+      "headline_en": null,
+      "url": "https://www.standard.co.uk/business/business-news/imperial-brands-imperial-bristol-british-b1310076.html",
+      "source_name": "The Standard (Evening Standard) — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T14:21:26Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "A £30bn takeover bid is a major M&A event for the target company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "A £30bn takeover bid is a major M&A event for the target company.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Imperial Brands",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1915,104 +2013,6 @@
           "name": "Toyota Motor Corp",
           "ticker": null,
           "listing_country": "JP"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-242",
-      "headline": "Nvidia's Credit Rating Cut By S&P On Management Failure'",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/markets/nvidias-credit-rating-cut-by-s-p-on-management-failure-12502107#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T04:01:26Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "Nvidia received a credit rating downgrade from S&P citing management failure, a significant negative signal.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Nvidia received a credit rating downgrade from S&P citing management failure, a significant negative signal.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "credit_rating_downgrade",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "credit_rating_downgrade"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-223",
-      "headline": "Why is SAP betting $3 billion on Pigment? How the deal could transform business planning and decision-making",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/why-is-sap-betting-3-billion-on-pigment-how-the-deal-could-transform-business-planning-and-decisionmaking-11797997685951.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T03:56:08Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "SAP is reportedly planning a $3 billion acquisition of Pigment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "SAP is reportedly planning a $3 billion acquisition of Pigment.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SAP",
-          "ticker": null,
-          "listing_country": "DE"
         }
       ],
       "size_bucket": "mega",
@@ -358235,9 +358235,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 119043,
-    "news_picked_today": 1115,
-    "news_dropped_today": 12982
+    "news_seen_today": 120332,
+    "news_picked_today": 1128,
+    "news_dropped_today": 13041
   },
   "book_momentum": {
     "live_count": 8,
