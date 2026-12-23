@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T14:52:20Z",
+  "generated_at": "2026-12-23T14:54:20Z",
   "inbox": [
     {
       "inbox_id": "INB-20261223-628",
@@ -316269,6 +316269,150 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-409903d96751",
+      "idea_version": "IDEAV-1e81b8c8166ad785",
+      "idea_version_started_at": "2026-12-23T14:52:55Z",
+      "ticker": "01053",
+      "company": "Chongqing Iron & Steel",
+      "exchange": "HKEX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company faces a high risk of delisting as its A-share price has fallen below the RMB1 threshold, triggering a formal risk warning.",
+      "why_now": "The risk warning was filed today, December 23, 2026.",
+      "conviction": 80,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-a075e93b7a55"
+      ],
+      "primary_source_event_id": "EVT-a075e93b7a55",
+      "source_headlines": [
+        "CHONGQING IRON (01053): FIRST RISK WARNING ANNOUNCEMENT IN RELATION TO THE POSSIBLE TERMINATION OF LISTING OF THE COMPANY'S A SHARES DUE TO SHARE PRICE BELOW RMB1"
+      ],
+      "source_headline": "CHONGQING IRON (01053): FIRST RISK WARNING ANNOUNCEMENT IN RELATION TO THE POSSIBLE TERMINATION OF LISTING OF THE COMPANY'S A SHARES DUE TO SHARE PRICE BELOW RMB1",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1223/2026122301237.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-23T13:14:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-23T14:52:55Z",
+      "updated_at": "2026-12-23T14:52:55Z",
+      "decay_at": "2026-12-25T01:14:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-b5aed9a29a78",
+      "idea_version": "IDEAV-d980781a7dde74d6",
+      "idea_version_started_at": "2026-12-23T14:52:55Z",
+      "ticker": "AEROFLEX",
+      "company": "Aeroflex Industries",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company raised its FY27 revenue growth guidance to over 70% alongside a significant capacity expansion, signaling strong demand and operational scaling.",
+      "why_now": "The guidance update was released today, December 23, 2026.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-9b2ed7934357"
+      ],
+      "primary_source_event_id": "EVT-9b2ed7934357",
+      "source_headlines": [
+        "Aeroflex Industries raises FY27 revenue growth guidance to over 70%, expands capacity"
+      ],
+      "source_headline": "Aeroflex Industries raises FY27 revenue growth guidance to over 70%, expands capacity",
+      "source_url": "https://www.cnbctv18.com/business/companies/aeroflex-industries-eyes-data-centre-opportunity-expands-capacity-rising-demand-revenue-growth-fy27-flexible-flow-solutions-stainless-steel-artificial-intelligence-alpha-article-20059558.htm",
+      "source_name": "CNBC-TV18",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-23T10:57:47Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-23T14:52:55Z",
+      "updated_at": "2026-12-23T14:52:55Z",
+      "decay_at": "2026-12-24T22:57:47Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-b19428ab6739",
       "idea_version": "IDEAV-2880eba8624c9791",
       "idea_version_started_at": "2026-12-23T03:40:46Z",
@@ -318985,76 +319129,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-78fb38f0be63",
-      "idea_version": "IDEAV-8e7b3c110c8c2edc",
-      "idea_version_started_at": "2026-12-20T12:04:24Z",
-      "ticker": "TATT",
-      "company": "TAT Technologies",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The $264 million deal with TurbineAero significantly expands the company's footprint in the Asia-Pacific MRO market, representing a major revenue scale-up relative to its current market capitalization.",
-      "why_now": "The deal was announced on December 20, 2026, creating an immediate valuation inflection point as the market digests the scale of the acquisition.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-0fbdb4e06144"
-      ],
-      "primary_source_event_id": "EVT-0fbdb4e06144",
-      "source_headlines": [
-        "TAT Technologies Strikes $264 Million TurbineAero Deal to Expand in Asia-Pacific"
-      ],
-      "source_headline": "TAT Technologies Strikes $264 Million TurbineAero Deal to Expand in Asia-Pacific",
-      "source_url": "https://www.nasdaq.com/articles/tat-technologies-strikes-264-million-turbineaero-deal-expand-asia-pacific",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-20T11:12:05Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-20T12:04:24Z",
-      "updated_at": "2026-12-20T12:04:24Z",
-      "decay_at": "2026-12-21T23:12:05Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-7ee47714cf50",
       "idea_version": "IDEAV-d3b8c6453e3f3e7f",
       "idea_version_started_at": "2026-12-22T03:08:48Z",
@@ -319125,77 +319199,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-ebfbd0cbbc7c",
-      "idea_version": "IDEAV-9643ce472c405872",
-      "idea_version_started_at": "2026-12-20T14:19:24Z",
-      "ticker": "MSFT",
-      "company": "Microsoft Corporation",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "OpenAI faces tougher loan conditions due to questions about its financial standing, potentially impacting its ability to fund operations and development, which could indirectly affect Microsoft's investment and partnership.",
-      "why_now": "A report on December 20, 2026, details current difficulties in OpenAI's financing.",
-      "conviction": 45,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-87b522bceeea"
-      ],
-      "primary_source_event_id": "EVT-87b522bceeea",
-      "source_headlines": [
-        "OpenAI faces tougher loan conditions as lenders question its financial standing: Report"
-      ],
-      "source_headline": "OpenAI faces tougher loan conditions as lenders question its financial standing: Report",
-      "source_url": "https://timesofindia.indiatimes.com/business/international-business/openai-faces-tougher-loan-conditions-as-lenders-question-its-financial-standing-report/articleshow/136897425.cms",
-      "source_name": "The Times of India (Business)",
-      "materiality_max": 95,
-      "newest_source_at": "2026-12-20T13:59:53Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-20T14:19:24Z",
-      "updated_at": "2026-12-20T14:19:24Z",
-      "decay_at": "2026-12-22T01:59:53Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-828c99426cfb",
       "idea_version": "IDEAV-b1f69326ea012727",
       "idea_version_started_at": "2026-12-22T01:28:18Z",
@@ -319260,76 +319263,6 @@
       "surfaced_at": "2026-12-22T01:28:18Z",
       "updated_at": "2026-12-22T01:28:18Z",
       "decay_at": "2026-12-23T12:18:47Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-860bed412f25",
-      "idea_version": "IDEAV-c888d5030d6d0c6e",
-      "idea_version_started_at": "2026-12-20T12:54:43Z",
-      "ticker": "DAL",
-      "company": "Delta Air Lines",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Berkshire Hathaway has increased its stake in Delta Air Lines to over 10%, indicating significant institutional buying interest.",
-      "why_now": "The stake increase was just reported.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-20efc700918b"
-      ],
-      "primary_source_event_id": "EVT-20efc700918b",
-      "source_headlines": [
-        "New Berkshire buys push its Delta stake above 10%"
-      ],
-      "source_headline": "New Berkshire buys push its Delta stake above 10%",
-      "source_url": "https://www.cnbc.com/2026/12/20/new-berkshire-buys-push-its-delta-stake-above-10percent.html",
-      "source_name": "CNBC",
-      "materiality_max": 93,
-      "newest_source_at": "2026-12-20T12:30:21Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-20T12:54:43Z",
-      "updated_at": "2026-12-20T12:54:43Z",
-      "decay_at": "2026-12-22T00:30:21Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -320408,295 +320341,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-4e13044da814",
-      "idea_version": "IDEAV-b4a5c5cf29700fdd",
-      "idea_version_started_at": "2026-12-20T13:42:09Z",
-      "ticker": "MAHABANK",
-      "company": "Bank of Maharashtra",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A cybersecurity breach resulting in the siphoning of ₹92.5 crore from two large accounts creates immediate financial loss and significant reputational risk for the lender.",
-      "why_now": "The incident was reported on December 20, 2026, and represents a live operational failure with immediate impact on capital and regulatory standing.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-2a984498620f"
-      ],
-      "primary_source_event_id": "EVT-2a984498620f",
-      "source_headlines": [
-        "Cybersecurity incident at Bank of Maharashtra: ₹92.5 cr alleged siphoned off from 2 large a/cs"
-      ],
-      "source_headline": "Cybersecurity incident at Bank of Maharashtra: ₹92.5 cr alleged siphoned off from 2 large a/cs",
-      "source_url": "https://www.thehindubusinessline.com/money-and-banking//article71838089.ece",
-      "source_name": "The Hindu BusinessLine",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-20T13:21:12Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-20T02:00:18Z",
-      "updated_at": "2026-12-20T13:42:09Z",
-      "decay_at": "2026-12-22T01:21:12Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-626e9f45b0c3",
-      "idea_version": "IDEAV-7b070ad6335e26ae",
-      "idea_version_started_at": "2026-12-20T13:42:09Z",
-      "ticker": "ARAMCO",
-      "company": "Saudi Arabian Oil Company",
-      "exchange": "TSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A physical strike by Houthi forces on a gas facility in Jeddah introduces immediate operational disruption and a heightened geopolitical risk premium to the company's infrastructure.",
-      "why_now": "The strike was reported on December 20, 2026, creating an immediate dislocation in the security profile of the asset base.",
-      "conviction": 50,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "macro_conditional",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-9132d5703a99"
-      ],
-      "primary_source_event_id": "EVT-9132d5703a99",
-      "source_headlines": [
-        "Iran-backed Houthis strike Jeddah gas company, Saudi-led coalition says"
-      ],
-      "source_headline": "Iran-backed Houthis strike Jeddah gas company, Saudi-led coalition says",
-      "source_url": "https://www.cnbc.com/2026/12/20/houthis-strike-saudi-gas-company.html",
-      "source_name": "CNBC",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-20T13:26:34Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-20T13:42:09Z",
-      "updated_at": "2026-12-20T13:42:09Z",
-      "decay_at": "2026-12-22T01:26:34Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-af0a003f3df1",
-      "idea_version": "IDEAV-08ef23b0d340fc0e",
-      "idea_version_started_at": "2026-12-20T13:42:09Z",
-      "ticker": "INDIGO",
-      "company": "InterGlobe Aviation",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The board's approval for a massive 1,000-engine deal secures the long-term operational capacity and fleet modernization required to maintain its dominant market share in India.",
-      "why_now": "The board clearance on December 20, 2026, acts as a definitive catalyst for the airline's multi-year growth and capex roadmap.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-ff5b7ac2f3fe"
-      ],
-      "primary_source_event_id": "EVT-ff5b7ac2f3fe",
-      "source_headlines": [
-        "IndiGo’s board clears deal for 1,000 engines"
-      ],
-      "source_headline": "IndiGo’s board clears deal for 1,000 engines",
-      "source_url": "https://www.thehindubusinessline.com/economy/logistics/indigos-board-clears-deal-for-1000-engines/article71838124.ece",
-      "source_name": "The Hindu BusinessLine",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-20T13:09:14Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-20T13:42:09Z",
-      "updated_at": "2026-12-20T13:42:09Z",
-      "decay_at": "2026-12-22T01:09:14Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-1e94d86b15c8",
-      "idea_version": "IDEAV-b4acc44d6090d2d7",
-      "idea_version_started_at": "2026-12-20T11:41:22Z",
-      "ticker": "SAAB-B",
-      "company": "Saab AB",
-      "exchange": "STO",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Saab secured a $2.1 billion deal to supply 16 additional Gripen fighter jets, directly boosting its order backlog and future defense revenue streams.",
-      "why_now": "Contract signing announced on December 20, 2026 provides an immediate revenue catalyst.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-61287d2f2515"
-      ],
-      "primary_source_event_id": "EVT-61287d2f2515",
-      "source_headlines": [
-        "After Rafale and Super Hornet defeat, Sweden’s Saab seals $2.1 billion deal for 16 more Gripen jets"
-      ],
-      "source_headline": "After Rafale and Super Hornet defeat, Sweden’s Saab seals $2.1 billion deal for 16 more Gripen jets",
-      "source_url": "https://www.livemint.com/industry/infrastructure/after-rafale-and-super-hornet-defeat-sweden-s-saab-seals-2-1-billion-deal-for-16-more-gripen-jets-11797764691598.html",
-      "source_name": "Mint",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-20T11:29:49Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-20T11:41:22Z",
-      "updated_at": "2026-12-20T11:41:22Z",
-      "decay_at": "2026-12-21T23:29:49Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-fc282053abf5",
       "idea_version": "IDEAV-c590829647a02864",
       "idea_version_started_at": "2026-12-21T05:46:00Z",
@@ -320834,78 +320478,6 @@
       "surfaced_at": "2026-12-21T04:27:17Z",
       "updated_at": "2026-12-21T04:27:17Z",
       "decay_at": "2026-12-22T16:06:08Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-d39de226be65",
-      "idea_version": "IDEAV-2e59c10ab5f70dd9",
-      "idea_version_started_at": "2026-12-20T14:46:07Z",
-      "ticker": "IDBI",
-      "company": "IDBI Bank Limited",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The Indian government successfully completed the IDBI Bank sale as part of a record ₹60,262 crore disinvestment program, clearing the path for private ownership and strategic operational restructuring.",
-      "why_now": "The government announced the completion of the divestment deal on December 20, 2026, marking an immediate catalyst for the privatization process.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "policy_conditional",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-0e97ffe7c41a"
-      ],
-      "primary_source_event_id": "EVT-0e97ffe7c41a",
-      "source_headlines": [
-        "Government raises ₹60,262 cr through disinvestment in 2026, highest in 8 years; IDBI Bank sale emerges as biggest deal"
-      ],
-      "source_headline": "Government raises ₹60,262 cr through disinvestment in 2026, highest in 8 years; IDBI Bank sale emerges as biggest deal",
-      "source_url": "https://www.livemint.com/companies/news/government-raises-rs-60-262-cr-through-disinvestment-in-2026-highest-in-8-years-idbi-bank-sale-emerges-as-biggest-deal-11797775436175.html",
-      "source_name": "Mint",
-      "materiality_max": 94,
-      "newest_source_at": "2026-12-20T14:39:25Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-20T14:46:07Z",
-      "updated_at": "2026-12-20T14:46:07Z",
-      "decay_at": "2026-12-22T02:39:25Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -321570,33 +321142,33 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 544,
+    "total_count": 536,
     "shown_count": 498,
-    "hidden_count": 46,
+    "hidden_count": 38,
     "side_counts": {
       "long": {
-        "total_count": 277,
+        "total_count": 272,
         "shown_count": 250,
-        "hidden_count": 27
+        "hidden_count": 22
       },
       "short": {
-        "total_count": 269,
+        "total_count": 266,
         "shown_count": 250,
-        "hidden_count": 19
+        "hidden_count": 16
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2981,
-      "oldest_retained_at": "2026-12-03T02:36:58Z",
+      "evicted_count": 2989,
+      "oldest_retained_at": "2026-12-03T04:47:00Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1872,
-          "oldest_retained_at": "2026-12-12T09:35:38Z"
+          "evicted_count": 1877,
+          "oldest_retained_at": "2026-12-12T13:38:39Z"
         },
         "short": {
-          "evicted_count": 1113,
-          "oldest_retained_at": "2026-12-03T02:36:58Z"
+          "evicted_count": 1116,
+          "oldest_retained_at": "2026-12-03T04:47:00Z"
         }
       }
     },
@@ -324419,8 +323991,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-22T02:39:25Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-23T14:53:17Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -324493,8 +324065,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-22T01:59:53Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-23T14:53:17Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -324569,8 +324141,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-22T01:26:34Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-23T14:53:17Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -324644,8 +324216,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-22T01:21:12Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-23T14:53:17Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -324719,8 +324291,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-22T01:09:14Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-23T14:53:17Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -324792,8 +324364,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-22T00:30:21Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-23T14:53:17Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -324867,8 +324439,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-21T23:29:49Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-23T14:53:17Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -324940,8 +324512,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-21T23:12:05Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-23T14:53:17Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -358643,8 +358215,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3575,
-    "live_count": 49,
+    "surfaced_total": 3577,
+    "live_count": 51,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
