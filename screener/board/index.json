@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T07:24:26Z",
+  "generated_at": "2026-12-23T07:50:59Z",
   "inbox": [
     {
       "inbox_id": "INB-20261223-237",
@@ -346,6 +346,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261223-320",
+      "headline": "Toyota To Renovate Mass-production Lines At Motomachi Plant; Plans 10 Mln Vehicle Production In FY27",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/toyota-renovate-mass-production-lines-motomachi-plant-plans-10-mln-vehicle-production-fy27",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T05:30:24Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "Toyota is renovating production lines and targeting a specific production capacity of 10 million vehicles by FY27.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Toyota is renovating production lines and targeting a specific production capacity of 10 million vehicles by FY27.",
+      "region": "JP",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Toyota Motor Corp",
+          "ticker": null,
+          "listing_country": "JP"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1916,55 +1965,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-316",
-      "headline": "CPUC Enforcement Order Proposes Penalty Of $2.5 Mln On Waymo For 387 Violations Of CPUC Regulations",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/cpuc-enforcement-order-proposes-penalty-25-mln-waymo-387-violations-cpuc-regulations",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T05:43:34Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "CPUC enforcement order proposes $2.5M penalty on Waymo for 387 violations; confirmed regulatory action from official source, though fine is immaterial to mega-cap parent Alphabet.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "CPUC enforcement order proposes $2.5M penalty on Waymo for 387 violations; confirmed regulatory action from official source, though fine is immaterial to mega-cap parent Alphabet.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Alphabet (Waymo)",
-          "ticker": "GOOGL",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -359112,9 +359112,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 13732,
-    "news_picked_today": 456,
-    "news_dropped_today": 4601
+    "news_seen_today": 17014,
+    "news_picked_today": 466,
+    "news_dropped_today": 5503
   },
   "book_momentum": {
     "live_count": 8,
