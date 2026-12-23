@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T08:26:48Z",
+  "generated_at": "2026-12-23T08:34:07Z",
   "inbox": [
     {
       "inbox_id": "INB-20261223-237",
@@ -1099,6 +1099,50 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261223-456",
+      "headline": "China imposes record fines on Japan firms over mineral exports",
+      "headline_en": null,
+      "url": "https://www.japantimes.co.jp/business/2026/12/23/companies/china-fines-japan-firms-mineral-exports/",
+      "source_name": "The Japan Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T08:20:00Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "China has imposed record fines on Japanese firms related to mineral exports, signaling increased regulatory risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "China has imposed record fines on Japanese firms related to mineral exports, signaling increased regulatory risk.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory",
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261223-234",
       "headline": "IIFL Finance's Blackstone deal on track at ₹600 per share; no penalty payable in tax case: Nirmal Jain",
       "headline_en": null,
@@ -1486,50 +1530,6 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261223-414",
-      "headline": "China Imposes Record Fines on Japan Firms Over Mineral Exports",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-23/china-imposes-record-fines-on-japan-firms-over-mineral-exports",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T06:38:06Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "Record fines imposed on Japanese firms over mineral exports represent a significant regulatory and financial penalty, impacting profitability and operations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 97,
-      "triage_reason": "Record fines imposed on Japanese firms over mineral exports represent a significant regulatory and financial penalty, impacting profitability and operations.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 6,
-        "size": 0,
-        "recency": 4,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory",
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
       "inbox_id": "INB-20261223-194",
       "headline": "SCHEDULE 13D - Trafigura US Holdings, Inc. (0002170195) (Filed by)",
       "headline_en": null,
@@ -1775,6 +1775,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261223-452",
+      "headline": "Toyota, Nissan in talks on engine supply and capital tie-up",
+      "headline_en": null,
+      "url": "https://asia.nikkei.com/business/business-deals/toyota-nissan-in-talks-on-engine-supply-and-capital-tie-up2",
+      "source_name": "Nikkei Asia",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T08:28:46Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "Toyota and Nissan are in talks regarding a potential capital tie-up and engine supply partnership.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "Toyota and Nissan are in talks regarding a potential capital tie-up and engine supply partnership.",
+      "region": "JP",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Toyota",
+          "ticker": null,
+          "listing_country": "JP"
+        },
+        {
+          "name": "Nissan",
+          "ticker": null,
+          "listing_country": "JP"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261223-095",
       "headline": "POSCO International Buys Indonesian Gas Stakes",
       "headline_en": null,
@@ -1914,55 +1968,6 @@
           "name": "TAH",
           "ticker": "TAH",
           "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-174",
-      "headline": "SCHEDULE 13D/A - ADVENT INTERNATIONAL, L.P. (0001034196) (Filed by)",
-      "headline_en": null,
-      "url": "https://www.sec.gov/Archives/edgar/data/1034196/000114036126049301/0001140361-26-049301-index.htm",
-      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-12-23T02:35:16Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "Advent International filed a Schedule 13D/A, indicating a significant change in ownership or activist interest.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "Advent International filed a Schedule 13D/A, indicating a significant change in ownership or activist interest.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Advent International",
-          "ticker": null,
-          "listing_country": "US"
         }
       ],
       "size_bucket": "unknown",
@@ -359183,9 +359188,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 18409,
-    "news_picked_today": 627,
-    "news_dropped_today": 6125
+    "news_seen_today": 18560,
+    "news_picked_today": 652,
+    "news_dropped_today": 6227
   },
   "book_momentum": {
     "live_count": 8,
