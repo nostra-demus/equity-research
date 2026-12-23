@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T16:18:36Z",
+  "generated_at": "2026-12-23T16:27:36Z",
   "inbox": [
     {
       "inbox_id": "INB-20261223-650",
@@ -593,6 +593,65 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261223-714",
+      "headline": "Japan Tobacco, Altria sweeten Imperial bid to $38bn in final offer",
+      "headline_en": null,
+      "url": "https://asia.nikkei.com/business/business-deals/japan-tobacco-altria-sweeten-imperial-bid-to-38bn-in-final-offer",
+      "source_name": "Nikkei Asia",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T15:54:52Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "Japan Tobacco and Altria sweeten their bid for Imperial Brands to $38bn.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Japan Tobacco and Altria sweeten their bid for Imperial Brands to $38bn.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Japan Tobacco",
+          "ticker": null,
+          "listing_country": "JP"
+        },
+        {
+          "name": "Altria",
+          "ticker": "MO",
+          "listing_country": "US"
+        },
+        {
+          "name": "Imperial Brands",
+          "ticker": "IMB",
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1198,65 +1257,6 @@
           "name": "Altria",
           "ticker": null,
           "listing_country": "US"
-        },
-        {
-          "name": "Imperial Brands",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-678",
-      "headline": "Altria, Japan Tobacco Offer £30 Billion in ‘Final’ Imperial Bid",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-23/altria-japan-tobacco-raise-bid-for-imperial-say-offer-is-final",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T13:31:43Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "Altria and Japan Tobacco have made a £30 billion bid for Imperial Brands.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Altria and Japan Tobacco have made a £30 billion bid for Imperial Brands.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Altria Group",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Japan Tobacco",
-          "ticker": null,
-          "listing_country": "JP"
         },
         {
           "name": "Imperial Brands",
@@ -358241,9 +358241,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 136764,
-    "news_picked_today": 1297,
-    "news_dropped_today": 13976
+    "news_seen_today": 137597,
+    "news_picked_today": 1326,
+    "news_dropped_today": 14115
   },
   "book_momentum": {
     "live_count": 8,
