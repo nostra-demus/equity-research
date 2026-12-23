@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T09:28:41Z",
+  "generated_at": "2026-12-23T09:37:45Z",
   "inbox": [
     {
       "inbox_id": "INB-20261223-237",
@@ -145,6 +145,55 @@
       "companies": [
         {
           "name": "SGI",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261223-471",
+      "headline": "Abu Dhabi’s EXG to acquire 51% stake in Dubai taker operator at Dh3.2 billion valuation",
+      "headline_en": null,
+      "url": "https://gulfnews.com/business/markets/abu-dhabis-exg-to-acquire-51-stake-in-dubai-taker-operator-at-dh32-billion-valuation-1.500793746",
+      "source_name": "Gulf News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T09:03:05Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "EXG is acquiring a 51% stake in a Dubai tanker operator at a valuation of Dh3.2 billion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "EXG is acquiring a 51% stake in a Dubai tanker operator at a valuation of Dh3.2 billion.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "EXG",
           "ticker": null,
           "listing_country": null
         }
@@ -1918,60 +1967,6 @@
           "name": "Franklin Templeton",
           "ticker": null,
           "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-452",
-      "headline": "Toyota, Nissan in talks on engine supply and capital tie-up",
-      "headline_en": null,
-      "url": "https://asia.nikkei.com/business/business-deals/toyota-nissan-in-talks-on-engine-supply-and-capital-tie-up2",
-      "source_name": "Nikkei Asia",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T08:28:46Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "Toyota and Nissan are in talks regarding a potential capital tie-up and engine supply partnership.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Toyota and Nissan are in talks regarding a potential capital tie-up and engine supply partnership.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Toyota",
-          "ticker": null,
-          "listing_country": "JP"
-        },
-        {
-          "name": "Nissan",
-          "ticker": null,
-          "listing_country": "JP"
         }
       ],
       "size_bucket": "mega",
@@ -359192,9 +359187,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 24129,
-    "news_picked_today": 682,
-    "news_dropped_today": 6668
+    "news_seen_today": 26052,
+    "news_picked_today": 686,
+    "news_dropped_today": 7072
   },
   "book_momentum": {
     "live_count": 8,
