@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-23T00:22:27Z",
+  "generated_at": "2026-12-23T00:35:21Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261223-023",
+      "headline": "CPV: Pause in Trading [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.CPV?key=2924-03178210-6A1361970",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-23T00:20:21Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "Company has requested a trading halt pending a price-sensitive announcement.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "Company has requested a trading halt pending a price-sensitive announcement.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 5,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "strategic_review",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "strategic_review"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "CPV",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261223-003",
       "headline": "LUYE PHARMA (02186): VOLUNTARY ANNOUNCEMENT POSITIVE FEEDBACK RECEIVED FROM THE FDA ON THE U.S. PHASE III CLINICAL DEVELOPMENT OF THE GROUP'S INNOVATIVE DRUG LY03015 (VMAT2 INHIBITOR/SIGMA-1R AGONIST) FOR THE TREATMENT OF TARDIVE DYSKINESIA",
@@ -46,6 +95,153 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261223-027",
+      "headline": "Krispy Kreme, Inc. Completes Sale of Canadian Operations",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/krispy-kreme-inc-completes-sale-canadian-operations",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T00:09:21Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "Krispy Kreme completed the sale of its Canadian operations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "Krispy Kreme completed the sale of its Canadian operations.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Krispy Kreme, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261223-026",
+      "headline": "TXNM Energy, Inc.’s subsidiary Texas-New Mexico Power Company issued $125,000,000 aggregate principal amount of its 5.93% First Mortgage Bonds, due December 22, 2033, Series 2026C and $55,000,000 aggregate principal amount of its 6.07% First Mortgage Bond",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/txnm-energy-incs-subsidiary-texas-new-mexico-power-company-issued-125000000-aggregate",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T00:09:22Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "Texas-New Mexico Power issued $180 million in aggregate principal amount of First Mortgage Bonds.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "Texas-New Mexico Power issued $180 million in aggregate principal amount of First Mortgage Bonds.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "TXNM Energy, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261223-030",
+      "headline": "American Strategic Investment Co. Announces Receivership and Deconsolidation of Properties",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/american-strategic-investment-co-announces-receivership-and-deconsolidation-properties",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T00:00:18Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "American Strategic Investment Co. announced receivership and deconsolidation of properties.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "American Strategic Investment Co. announced receivership and deconsolidation of properties.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "American Strategic Investment Co.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -198,6 +394,105 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261223-031",
+      "headline": "Sembcorp unit signs $660 million gas supply deal with Aster Power",
+      "headline_en": null,
+      "url": "https://www.straitstimes.com/business/sembcorp-unit-signs-660-million-gas-supply-deal-with-aster-power",
+      "source_name": "The Straits Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T00:29:00Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "Sembcorp unit signed a $660 million gas supply deal.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 83,
+      "triage_reason": "Sembcorp unit signed a $660 million gas supply deal.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Sembcorp",
+          "ticker": null,
+          "listing_country": "SG"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261223-032",
+      "headline": "Double catch: SpaceX makes spaceflight history with first full Starship recovery",
+      "headline_en": null,
+      "url": "https://gulfnews.com/technology/double-catch-spacex-makes-spaceflight-history-with-first-full-starship-recovery-1.500793274",
+      "source_name": "Gulf News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-22T23:59:52Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "SpaceX successfully demonstrated the first full recovery of a Starship booster, a significant technical milestone for reusable launch vehicle economics.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 83,
+      "triage_reason": "SpaceX successfully demonstrated the first full recovery of a Starship booster, a significant technical milestone for reusable launch vehicle economics.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "product",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpaceX",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -589,6 +884,104 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261223-029",
+      "headline": "Global Ship Lease Announces Retirement of Director Ian Webber and Appointment of Anastasios Pantelias to the Board",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/global-ship-lease-announces-retirement-director-ian-webber-and-appointment-anastasios",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T00:00:19Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "Board change at Global Ship Lease involving the retirement of a director and appointment of a successor.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 59,
+      "triage_reason": "Board change at Global Ship Lease involving the retirement of a director and appointment of a successor.",
+      "region": "US",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 35,
+      "rank_factors": {
+        "materiality": 35,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Global Ship Lease",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261223-028",
+      "headline": "Sonoma Pharmaceuticals, Inc. Enters Into Affiliate Agreement With JNTL Consumer Health I (Switzerland) GmbH",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/sonoma-pharmaceuticals-inc-enters-affiliate-agreement-jntl-consumer-health-i-switzerland",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T00:00:19Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "Sonoma Pharmaceuticals entered into an affiliate agreement with JNTL Consumer Health.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 55,
+      "triage_reason": "Sonoma Pharmaceuticals entered into an affiliate agreement with JNTL Consumer Health.",
+      "region": "US",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Sonoma Pharmaceuticals, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261223-019",
       "headline": "메모마인드, 스피커 내장형 AI 글래스 사전예약 진행",
       "headline_en": "MemoMind begins pre-orders for speaker-integrated AI glasses",
@@ -682,6 +1075,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261223-024",
+      "headline": "Woodside Energy’s Scarborough Achieves First Cargo | WDS Stock News",
+      "headline_en": null,
+      "url": "https://www.stocktitan.net/news/WDS/woodside-energy-s-scarborough-achieves-first-r1gydpvsqnca.html",
+      "source_name": "Stock Titan — Latest News",
+      "input_nature": "company_press_release",
+      "found_at": "2026-12-23T00:25:00Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "Woodside Energy achieved first cargo from the Scarborough project, marking a key operational milestone.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 54,
+      "triage_reason": "Woodside Energy achieved first cargo from the Scarborough project, marking a key operational milestone.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": -36,
+        "scope": 6,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "company",
+        "event_id": "operations",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Woodside Energy",
+          "ticker": "WDS",
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -828,6 +1270,55 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261223-025",
+      "headline": "AADX CLASS ACTION NOTICE: Kirby McInerney LLP Files Securities Class Action on Behalf of Applied Aerospace, Inc. Investors.",
+      "headline_en": null,
+      "url": "http://www.businesswire.com/news/home/20261222447365/en/AADX-CLASS-ACTION-NOTICE-Kirby-McInerney-LLP-Files-Securities-Class-Action-on-Behalf-of-Applied-Aerospace-Inc.-Investors./?feedref=JjAwJuNHiystnCoBq_hl-adS5VAKkf1zsgyV8tTPInVcgiwDl5F89IquLVWUqfRVgLxDkSKfgoruKb9yWl5as-PbWreMWuYBefATrZ0EPTVXw2Oldt-3VQjUwU4Zj5HZBSvR87oUDgbHejiywQBpbg==",
+      "source_name": "Business Wire — Lawsuit News",
+      "input_nature": "company_press_release",
+      "found_at": "2026-12-23T00:20:00Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "Class action lawsuit filed against Applied Aerospace, Inc.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 50,
+      "triage_reason": "Class action lawsuit filed against Applied Aerospace, Inc.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": -36,
+        "scope": 6,
+        "event": 6,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "company",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Applied Aerospace, Inc.",
+          "ticker": "AADX",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1006,6 +1497,49 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261223-033",
+      "headline": "Trump Says No Immediate Plan to Hit Iran After Meeting Eisenkot",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-22/trump-says-he-ll-discuss-military-aid-with-israel-s-eisenkot",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-22T22:34:22Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "A de-escalation of potential military conflict between the US and Iran reduces geopolitical risk and potential supply chain/energy price volatility.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 46,
+      "triage_reason": "A de-escalation of potential military conflict between the US and Iran reduces geopolitical risk and potential supply chain/energy price volatility.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 0,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "macro",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -316598,6 +317132,77 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-aff3ebe132d7",
+      "idea_version": "IDEAV-2dbf39199878831d",
+      "idea_version_started_at": "2026-12-23T00:33:55Z",
+      "ticker": "02186",
+      "company": "Luye Pharma",
+      "exchange": "HKEX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "FDA positive feedback on the Phase III clinical development of LY03015 for tardive dyskinesia significantly de-risks a key pipeline asset and improves the probability of future commercialization in the U.S. market.",
+      "why_now": "The announcement was made via a voluntary exchange filing on December 22, 2026.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 15,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-3dc1cfe589f5"
+      ],
+      "primary_source_event_id": "EVT-3dc1cfe589f5",
+      "source_headlines": [
+        "LUYE PHARMA (02186): VOLUNTARY ANNOUNCEMENT POSITIVE FEEDBACK RECEIVED FROM THE FDA ON THE U.S. PHASE III CLINICAL DEVELOPMENT OF THE GROUP'S INNOVATIVE DRUG LY03015 (VMAT2 INHIBITOR/SIGMA-1R AGONIST) FOR THE TREATMENT OF TARDIVE DYSKINESIA"
+      ],
+      "source_headline": "LUYE PHARMA (02186): VOLUNTARY ANNOUNCEMENT POSITIVE FEEDBACK RECEIVED FROM THE FDA ON THE U.S. PHASE III CLINICAL DEVELOPMENT OF THE GROUP'S INNOVATIVE DRUG LY03015 (VMAT2 INHIBITOR/SIGMA-1R AGONIST) FOR THE TREATMENT OF TARDIVE DYSKINESIA",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1223/2026122300011.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 90,
+      "newest_source_at": "2026-12-22T23:30:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-23T00:33:55Z",
+      "updated_at": "2026-12-23T00:33:55Z",
+      "decay_at": "2026-12-24T11:30:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-37adedae3888",
       "idea_version": "IDEAV-9745651b0b5c01ae",
       "idea_version_started_at": "2026-12-22T03:56:13Z",
@@ -316807,6 +317412,149 @@
       "surfaced_at": "2026-12-22T03:56:13Z",
       "updated_at": "2026-12-22T03:56:13Z",
       "decay_at": "2026-12-23T15:26:04Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-5ba954274621",
+      "idea_version": "IDEAV-fcd8561f775d7fad",
+      "idea_version_started_at": "2026-12-23T00:33:55Z",
+      "ticker": "02142",
+      "company": "HBM Holdings",
+      "exchange": "HKEX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The license agreement with AstraZeneca provides immediate non-dilutive capital and validates the company's T-cell engager platform, likely leading to milestone payments and potential royalty streams.",
+      "why_now": "The agreement was formally announced via exchange filing on December 23, 2026.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 16,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-44e21818694e"
+      ],
+      "primary_source_event_id": "EVT-44e21818694e",
+      "source_headlines": [
+        "HBM HOLDINGS-B (02142): VOLUNTARY ANNOUNCEMENT - ENTERING INTO LICENSE AGREEMENT WITH ASTRAZENECA TO ADVANCE NEXT-GENERATION T-CELL ENGAGERS"
+      ],
+      "source_headline": "HBM HOLDINGS-B (02142): VOLUNTARY ANNOUNCEMENT - ENTERING INTO LICENSE AGREEMENT WITH ASTRAZENECA TO ADVANCE NEXT-GENERATION T-CELL ENGAGERS",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1223/2026122300019.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 87,
+      "newest_source_at": "2026-12-23T00:00:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-23T00:33:55Z",
+      "updated_at": "2026-12-23T00:33:55Z",
+      "decay_at": "2026-12-24T12:00:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-c03b6106117c",
+      "idea_version": "IDEAV-a6cf38536c646e80",
+      "idea_version_started_at": "2026-12-23T00:33:55Z",
+      "ticker": "09929",
+      "company": "YAOPOP",
+      "exchange": "HKEX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The announcement of a new share placement under a general mandate will result in immediate equity dilution for existing shareholders.",
+      "why_now": "The filing was released on December 22, 2026, and the market typically reacts negatively to the supply overhang of new shares.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 15,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-7129e2d2ec58"
+      ],
+      "primary_source_event_id": "EVT-7129e2d2ec58",
+      "source_headlines": [
+        "YAOPOP (09929): PLACING OF NEW SHARES UNDER GENERAL MANDATE"
+      ],
+      "source_headline": "YAOPOP (09929): PLACING OF NEW SHARES UNDER GENERAL MANDATE",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1223/2026122300005.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 87,
+      "newest_source_at": "2026-12-22T22:12:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-23T00:33:55Z",
+      "updated_at": "2026-12-23T00:33:55Z",
+      "decay_at": "2026-12-24T10:12:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -317722,76 +318470,6 @@
       "surfaced_at": "2026-12-20T06:03:58Z",
       "updated_at": "2026-12-20T06:03:58Z",
       "decay_at": "2026-12-21T17:12:06Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-0690599448a8",
-      "idea_version": "IDEAV-6450ef6be78b36b0",
-      "idea_version_started_at": "2026-12-20T00:05:17Z",
-      "ticker": "RWE.DE",
-      "company": "RWE AG",
-      "exchange": "XETRA",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Germany may need 50 new power plants to maintain its electricity supply, which will drive significant capital expenditure for power generation companies.",
-      "why_now": "The need for new power plants is an immediate concern for Germany's energy security.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 62,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 16,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "sector_cycle",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-3edc9a1616d1"
-      ],
-      "primary_source_event_id": "EVT-3edc9a1616d1",
-      "source_headlines": [
-        "Germany May Need 50 New Power Plants to Keep the Lights On"
-      ],
-      "source_headline": "Germany May Need 50 New Power Plants to Keep the Lights On",
-      "source_url": "https://oilprice.com/Energy/Energy-General/Germany-May-Need-50-New-Power-Plants-to-Keep-the-Lights-On.html",
-      "source_name": "OilPrice.com",
-      "materiality_max": 55,
-      "newest_source_at": "2026-12-20T00:00:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-20T00:05:17Z",
-      "updated_at": "2026-12-20T00:05:17Z",
-      "decay_at": "2026-12-21T12:00:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -320897,14 +321575,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 555,
+    "total_count": 554,
     "shown_count": 499,
-    "hidden_count": 56,
+    "hidden_count": 55,
     "side_counts": {
       "long": {
-        "total_count": 289,
+        "total_count": 288,
         "shown_count": 250,
-        "hidden_count": 39
+        "hidden_count": 38
       },
       "short": {
         "total_count": 267,
@@ -320914,12 +321592,12 @@
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2956,
+      "evicted_count": 2957,
       "oldest_retained_at": "2026-12-02T18:03:22Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1852,
-          "oldest_retained_at": "2026-12-11T03:47:56Z"
+          "evicted_count": 1853,
+          "oldest_retained_at": "2026-12-11T03:54:05Z"
         },
         "short": {
           "evicted_count": 1108,
@@ -325094,8 +325772,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-21T12:00:00Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-23T00:34:24Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -358038,8 +358716,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3554,
-    "live_count": 42,
+    "surfaced_total": 3557,
+    "live_count": 45,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -358049,7 +358727,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6389,
+    "inbox_unconsumed": 6400,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -358058,9 +358736,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 153,
-    "news_picked_today": 22,
-    "news_dropped_today": 131
+    "news_seen_today": 204,
+    "news_picked_today": 33,
+    "news_dropped_today": 171
   },
   "book_momentum": {
     "live_count": 8,
