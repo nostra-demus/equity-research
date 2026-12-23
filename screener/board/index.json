@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T17:30:53Z",
+  "generated_at": "2026-12-23T17:41:51Z",
   "inbox": [
     {
       "inbox_id": "INB-20261223-650",
@@ -1973,37 +1973,37 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261223-471",
-      "headline": "Abu Dhabi’s EXG to acquire 51% stake in Dubai taker operator at Dh3.2 billion valuation",
-      "headline_en": null,
-      "url": "https://gulfnews.com/business/markets/abu-dhabis-exg-to-acquire-51-stake-in-dubai-taker-operator-at-dh32-billion-valuation-1.500793746",
-      "source_name": "Gulf News",
+      "inbox_id": "INB-20261223-794",
+      "headline": "Übernahme: Tesla darf schwäbischen Maschinenbauer Emag kaufen",
+      "headline_en": "Acquisition: Tesla allowed to buy Swabian machine builder Emag",
+      "url": "https://www.handelsblatt.com/unternehmen/industrie/uebernahme-tesla-darf-schwaebischen-maschinenbauer-emag-kaufen/100279941.html",
+      "source_name": "Handelsblatt",
       "input_nature": "news_headline",
-      "found_at": "2026-12-23T09:03:05Z",
+      "found_at": "2026-12-23T09:35:58Z",
       "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "EXG is acquiring a 51% stake in a Dubai tanker operator at a valuation of Dh3.2 billion.",
+      "prelim_note": "Tesla is permitted to acquire Swabian machine builder Emag.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 100,
-      "triage_reason": "EXG is acquiring a 51% stake in a Dubai tanker operator at a valuation of Dh3.2 billion.",
-      "region": "OTHER",
+      "triage_reason": "Tesla is permitted to acquire Swabian machine builder Emag.",
+      "region": "GLOBAL",
       "relevance": "material",
-      "materiality_pre_score": 85,
+      "materiality_pre_score": 75,
       "rank_factors": {
-        "materiality": 85,
+        "materiality": 75,
         "source_tier": 0,
         "scope": 5,
         "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
+        "size": 2,
+        "recency": 2,
+        "materiality_label_floor": 10,
+        "quantified": 0,
         "boost_weight": 1,
         "scope_id": "multi_name",
         "source_tier_id": "news",
         "event_id": "mna",
-        "size_bucket": "unknown"
+        "size_bucket": "mega"
       },
       "event_types": [
         "mna"
@@ -2011,12 +2011,17 @@
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "EXG",
+          "name": "Tesla",
           "ticker": null,
-          "listing_country": null
+          "listing_country": "US"
+        },
+        {
+          "name": "Emag",
+          "ticker": null,
+          "listing_country": "DE"
         }
       ],
-      "size_bucket": "unknown",
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -358236,9 +358241,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 144553,
-    "news_picked_today": 1477,
-    "news_dropped_today": 14924
+    "news_seen_today": 144819,
+    "news_picked_today": 1531,
+    "news_dropped_today": 15110
   },
   "book_momentum": {
     "live_count": 8,
