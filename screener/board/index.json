@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-23T14:31:30Z",
+  "generated_at": "2026-12-23T14:38:36Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261223-628",
+      "headline": "TIANYE WATER (00840): MAJOR TRANSACTIONS AND CONNECTED TRANSACTIONS ACQUISITION OF 49% EQUITY INTERESTS IN EACH OF BINGTIAN LVCHENG AND TIANYU PRODUCTS",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1223/2026122301383.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-23T14:23:00Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "Tianye Water is acquiring a 49% equity interest in two entities, representing a significant expansion of its business interests.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Tianye Water is acquiring a 49% equity interest in two entities, representing a significant expansion of its business interests.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tianye Water",
+          "ticker": "00840",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261223-608",
       "headline": "PRINX CHENGSHAN (01809): PROFIT WARNING",
@@ -446,6 +495,60 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261223-635",
+      "headline": "Emirates NBD to acquire majority stake in Dubai Islamic Bank from government",
+      "headline_en": null,
+      "url": "https://gulfnews.com/business/banking/emirates-nbd-to-acquire-majority-stake-in-dubai-islamic-bank-1.500794181",
+      "source_name": "Gulf News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T13:52:54Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "Emirates NBD is acquiring a majority stake in Dubai Islamic Bank, a major consolidation event in the regional banking sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Emirates NBD is acquiring a majority stake in Dubai Islamic Bank, a major consolidation event in the regional banking sector.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Emirates NBD",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "Dubai Islamic Bank",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1910,105 +2013,6 @@
           "name": "SAP",
           "ticker": null,
           "listing_country": "DE"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-201",
-      "headline": "L&T Buyout Of Mitsubishi Power JVs Gets Macquarie's Thumbs-Up, Rs 662 Crore Deal May Unlock Faster Capacity Expansion",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/markets/l-t-buyout-of-mitsubishi-power-jvs-gets-macquaries-thumbs-up-rs-662-crore-deal-may-unlock-faster-capacity-expansion-12501918#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T03:07:41Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "L&T is acquiring Mitsubishi Power JVs for Rs 662 crore to expand capacity.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "L&T is acquiring Mitsubishi Power JVs for Rs 662 crore to expand capacity.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna",
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Larsen & Toubro",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-159",
-      "headline": "S&P downgrades Nvidia by one notch amid governance concerns, export scrutiny",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/sp-downgrades-nvidia-by-one-notch-amid-governance-concerns-export-scrutiny-20059233.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T02:15:04Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "A credit rating downgrade by S&P is a significant event affecting the company's cost of capital and market perception.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "A credit rating downgrade by S&P is a significant event affecting the company's cost of capital and market perception.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "credit_rating_downgrade",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "credit_rating_downgrade"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "IN"
         }
       ],
       "size_bucket": "mega",
@@ -358659,9 +358663,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 113074,
-    "news_picked_today": 1094,
-    "news_dropped_today": 12739
+    "news_seen_today": 114346,
+    "news_picked_today": 1110,
+    "news_dropped_today": 12891
   },
   "book_momentum": {
     "live_count": 8,
