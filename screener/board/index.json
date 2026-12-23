@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T05:29:43Z",
+  "generated_at": "2026-12-23T05:37:02Z",
   "inbox": [
     {
       "inbox_id": "INB-20261223-237",
@@ -1492,6 +1492,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261223-273",
+      "headline": "ANO: Breach of Listing rule 10.1 and proposed remedies",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.ANO?key=2924-03178356-2A1718706",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-23T05:27:22Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "Breach of ASX listing rules indicates potential governance or compliance issues for the company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 93,
+      "triage_reason": "Breach of ASX listing rules indicates potential governance or compliance issues for the company.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ANO",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261223-265",
       "headline": "US Intelligence Finds Restricted Nvidia AI Chips In Iranian Drones Used Against US Military Sites, Exposing Global Smuggling Networks",
       "headline_en": null,
@@ -1886,101 +1935,50 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261223-271",
-      "headline": "Nvidia chips 'found in Iranian drones' used to attack US forces",
+      "inbox_id": "INB-20261223-275",
+      "headline": "CTD: Contract Extension with Queensland Government [price-sensitive]",
       "headline_en": null,
-      "url": "https://www.thenationalnews.com/news/gulf/2026/12/23/nvidia-chips-found-in-iranian-drones-used-to-attack-us-forces/",
-      "source_name": "The National — All News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T05:13:50Z",
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.CTD?key=2924-03178346-2A1718718",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-23T05:19:57Z",
       "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "Nvidia chips are reportedly found in Iranian drones used to attack US forces; this raises potential US export-control and OFAC sanctions violations for Nvidia, though no formal enforcement action, fines, or quantified impact are disclosed.",
+      "prelim_note": "Contract extension with a government entity provides revenue visibility.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 89,
-      "triage_reason": "Nvidia chips are reportedly found in Iranian drones used to attack US forces; this raises potential US export-control and OFAC sanctions violations for Nvidia, though no formal enforcement action, fines, or quantified impact are disclosed.",
-      "region": "US",
+      "triage_reason": "Contract extension with a government entity provides revenue visibility.",
+      "region": "OTHER",
       "relevance": "material",
-      "materiality_pre_score": 56,
+      "materiality_pre_score": 60,
       "rank_factors": {
-        "materiality": 56,
-        "source_tier": 0,
+        "materiality": 60,
+        "source_tier": 8,
         "scope": 6,
-        "event": 6,
-        "size": 2,
+        "event": 0,
+        "size": 0,
         "recency": 5,
-        "materiality_label_floor": 14,
+        "materiality_label_floor": 10,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mega"
+        "source_tier_id": "primary_filing",
+        "event_id": null,
+        "size_bucket": "unknown"
       },
       "event_types": [
-        "regulatory",
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": "NVDA",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-128",
-      "headline": "K-SURE Backs Doosan Enerbility’s 86.6 Billion-Won AI Factory Upgrade",
-      "headline_en": null,
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284482",
-      "source_name": "Business Korea — All English Articles",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T05:06:46Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "K-SURE is providing financial backing for an 86.6 billion-won AI factory upgrade project.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "K-SURE is providing financial backing for an 86.6 billion-won AI factory upgrade project.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex",
         "commercial"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Doosan Enerbility",
-          "ticker": "034020",
-          "listing_country": "KR"
+          "name": "CTD",
+          "ticker": null,
+          "listing_country": "AU"
         }
       ],
-      "size_bucket": "large",
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -359411,9 +359409,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3451,
-    "news_picked_today": 358,
-    "news_dropped_today": 2425
+    "news_seen_today": 3530,
+    "news_picked_today": 371,
+    "news_dropped_today": 2491
   },
   "book_momentum": {
     "live_count": 8,
