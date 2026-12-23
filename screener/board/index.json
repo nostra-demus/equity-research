@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-23T14:16:41Z",
+  "generated_at": "2026-12-23T14:31:07Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261223-608",
+      "headline": "PRINX CHENGSHAN (01809): PROFIT WARNING",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1223/2026122301317.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-23T13:58:00Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "Prinx Chengshan issued a profit warning, indicating a decline in earnings.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Prinx Chengshan issued a profit warning, indicating a decline in earnings.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 7,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "guidance_change",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Prinx Chengshan",
+          "ticker": "01809",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261223-604",
       "headline": "ROYALE HOME (01198): MAJOR TRANSACTION DISPOSAL OF 55% EQUITY INTEREST IN TIANJIN ROYAL THROUGH PUBLIC TENDER AND TRANSFER",
@@ -510,6 +559,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261223-622",
+      "headline": "Nano-X Announces Wind-Down of Core Business Operations, CEO Departure and Additional Cash Preservation Measures",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/nano-x-announces-wind-down-core-business-operations-ceo-departure-and-additional-cash",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T13:39:28Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "Nano-X is winding down core business operations and the CEO is departing.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Nano-X is winding down core business operations and the CEO is departing.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "executive_exit",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "restructuring_layoffs",
+        "executive_exit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nano-X Imaging",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261223-593",
       "headline": "Altria makes final offer to buy Imperial Brands",
       "headline_en": null,
@@ -559,6 +658,55 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261223-627",
+      "headline": "Clairvest To Acquire Two Casino Resorts From Churchill Downs",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/clairvest-acquire-two-casino-resorts-churchill-downs",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T13:16:32Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "Clairvest is acquiring two casino resorts from Churchill Downs, representing a significant M&A transaction.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Clairvest is acquiring two casino resorts from Churchill Downs, representing a significant M&A transaction.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Churchill Downs",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1864,159 +2012,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-112",
-      "headline": "87-year-old poultry giant shuts down major plant, cuts 1,382 jobs",
-      "headline_en": null,
-      "url": "https://www.thestreet.com/retail/foster-farms-poultry-giant-shuts-closes-major-plant-cuts-1382-jobs-layoffs",
-      "source_name": "TheStreet",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T01:33:00Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "An 87-year-old poultry company is closing a major plant and cutting 1,382 jobs, indicating significant operational distress.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "An 87-year-old poultry company is closing a major plant and cutting 1,382 jobs, indicating significant operational distress.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "restructuring_layoffs",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "restructuring_layoffs"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Mountaire Farms",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-099",
-      "headline": "PE giant KKR sues Perpetual for killing $2.2b buyout",
-      "headline_en": null,
-      "url": "https://www.afr.com/companies/financial-services/pe-giant-kkr-sues-perpetual-for-killing-2-2b-buyout-20261223-p61oei?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T01:21:43Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "KKR is suing Perpetual over the termination of a $2.2 billion buyout deal, creating significant legal and financial uncertainty.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "KKR is suing Perpetual over the termination of a $2.2 billion buyout deal, creating significant legal and financial uncertainty.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna",
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "KKR",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Perpetual",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-045",
-      "headline": "포스코인터, 1억2000만 달러 규모 인도네시아 해상 가스전 인수",
-      "headline_en": "POSCO International acquires Indonesian offshore gas field for $120 million",
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284460",
-      "source_name": "Business Korea — All Articles (CDN)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T00:28:08Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "POSCO International acquired an Indonesian offshore gas field for $120 million.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "POSCO International acquired an Indonesian offshore gas field for $120 million.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "POSCO International",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -315499,76 +315494,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-7ee47714cf50",
-      "idea_version": "IDEAV-d3b8c6453e3f3e7f",
-      "idea_version_started_at": "2026-12-22T03:08:48Z",
-      "ticker": "6758.T",
-      "company": "Sony Group Corporation",
-      "exchange": "Tokyo Stock Exchange",
-      "direction": "pair",
-      "pair_with": "7740.T",
-      "reason": "Sony terminates acquisition of Tamron, avoiding integration risk and cost in volatile markets while Tamron loses the deal premium and faces re-rating as a standalone lens maker.",
-      "why_now": "Deal termination announced December 22, 2026 per Japan Times report.",
-      "conviction": 62,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "pair_trade",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-938c591decea"
-      ],
-      "primary_source_event_id": "EVT-938c591decea",
-      "source_headlines": [
-        "Sony scuttles takeover of lens-maker Tamron in volatile market"
-      ],
-      "source_headline": "Sony scuttles takeover of lens-maker Tamron in volatile market",
-      "source_url": "https://www.japantimes.co.jp/business/2026/12/22/companies/sony-tamron-takeover-abandon/",
-      "source_name": "The Japan Times",
-      "materiality_max": 96,
-      "newest_source_at": "2026-12-22T02:25:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-22T03:08:48Z",
-      "updated_at": "2026-12-22T03:08:48Z",
-      "decay_at": "2026-12-23T14:25:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-6550debe78cf",
       "idea_version": "IDEAV-9c6e48ed172505cb",
       "idea_version_started_at": "2026-12-22T04:43:26Z",
@@ -319126,6 +319051,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-7ee47714cf50",
+      "idea_version": "IDEAV-d3b8c6453e3f3e7f",
+      "idea_version_started_at": "2026-12-22T03:08:48Z",
+      "ticker": "6758.T",
+      "company": "Sony Group Corporation",
+      "exchange": "Tokyo Stock Exchange",
+      "direction": "pair",
+      "pair_with": "7740.T",
+      "reason": "Sony terminates acquisition of Tamron, avoiding integration risk and cost in volatile markets while Tamron loses the deal premium and faces re-rating as a standalone lens maker.",
+      "why_now": "Deal termination announced December 22, 2026 per Japan Times report.",
+      "conviction": 62,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "pair_trade",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-938c591decea"
+      ],
+      "primary_source_event_id": "EVT-938c591decea",
+      "source_headlines": [
+        "Sony scuttles takeover of lens-maker Tamron in volatile market"
+      ],
+      "source_headline": "Sony scuttles takeover of lens-maker Tamron in volatile market",
+      "source_url": "https://www.japantimes.co.jp/business/2026/12/22/companies/sony-tamron-takeover-abandon/",
+      "source_name": "The Japan Times",
+      "materiality_max": 96,
+      "newest_source_at": "2026-12-22T02:25:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-22T03:08:48Z",
+      "updated_at": "2026-12-22T03:08:48Z",
+      "decay_at": "2026-12-23T14:25:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-ebfbd0cbbc7c",
       "idea_version": "IDEAV-9643ce472c405872",
       "idea_version_started_at": "2026-12-20T14:19:24Z",
@@ -321571,19 +321566,19 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 543,
-    "shown_count": 499,
-    "hidden_count": 44,
+    "total_count": 544,
+    "shown_count": 498,
+    "hidden_count": 46,
     "side_counts": {
       "long": {
-        "total_count": 276,
+        "total_count": 277,
         "shown_count": 250,
-        "hidden_count": 26
+        "hidden_count": 27
       },
       "short": {
-        "total_count": 268,
+        "total_count": 269,
         "shown_count": 250,
-        "hidden_count": 18
+        "hidden_count": 19
       }
     },
     "retention": {
@@ -321602,6 +321597,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-7ee47714cf50",
+        "idea_version": "IDEAV-d3b8c6453e3f3e7f",
+        "idea_version_started_at": "2026-12-22T03:08:48Z",
+        "ticker": "6758.T",
+        "company": "Sony Group Corporation",
+        "exchange": "Tokyo Stock Exchange",
+        "direction": "pair",
+        "pair_with": "7740.T",
+        "reason": "Sony terminates acquisition of Tamron, avoiding integration risk and cost in volatile markets while Tamron loses the deal premium and faces re-rating as a standalone lens maker.",
+        "why_now": "Deal termination announced December 22, 2026 per Japan Times report.",
+        "conviction": 62,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "pair_trade",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-938c591decea"
+        ],
+        "primary_source_event_id": "EVT-938c591decea",
+        "source_headlines": [
+          "Sony scuttles takeover of lens-maker Tamron in volatile market"
+        ],
+        "source_headline": "Sony scuttles takeover of lens-maker Tamron in volatile market",
+        "source_url": "https://www.japantimes.co.jp/business/2026/12/22/companies/sony-tamron-takeover-abandon/",
+        "source_name": "The Japan Times",
+        "materiality_max": 96,
+        "newest_source_at": "2026-12-22T02:25:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-22T03:08:48Z",
+        "updated_at": "2026-12-22T03:08:48Z",
+        "decay_at": "2026-12-23T14:25:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-23T14:25:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-06a43c25cc5b",
         "idea_version": "IDEAV-3b42198c567617a5",
@@ -349381,79 +349449,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-d80e2af60ac5",
-        "idea_version": "IDEAV-00f2b2c778d09540",
-        "idea_version_started_at": "2026-12-12T05:51:42Z",
-        "ticker": "MTB",
-        "company": "M&T Bank",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "M&T Bank's target of a 17% return on equity for 2027 suggests improved operational efficiency and capital allocation despite increased technology spending.",
-        "why_now": "The guidance was released on 2026-12-12, setting a specific performance benchmark for the next fiscal year.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 64,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 18,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-8a5a112dfb95"
-        ],
-        "primary_source_event_id": "EVT-8a5a112dfb95",
-        "source_headlines": [
-          "M&T Bank Targets 17% Return in 2027 While Boosting Technology Investment"
-        ],
-        "source_headline": "M&T Bank Targets 17% Return in 2027 While Boosting Technology Investment",
-        "source_url": "https://www.nasdaq.com/articles/mt-bank-targets-17-return-2027-while-boosting-technology-investment",
-        "source_name": "Nasdaq",
-        "materiality_max": 96,
-        "newest_source_at": "2026-12-12T05:12:09Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-12T05:51:42Z",
-        "updated_at": "2026-12-12T05:51:42Z",
-        "decay_at": "2026-12-13T17:12:09Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-15T05:17:06Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-5cafd3edd0bd",
         "idea_version": "IDEAV-8525b42b9a1095c2",
         "idea_version_started_at": "2026-12-12T06:27:10Z",
@@ -358640,85 +358635,12 @@
         "archived_at": "2026-12-06T22:02:33Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-2e56bb035df5",
-        "idea_version": "IDEAV-1f17ad8e21451719",
-        "idea_version_started_at": "2026-12-04T13:23:43Z",
-        "ticker": "AEO",
-        "company": "American Eagle Outfitters",
-        "exchange": "NYSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company reported a 10% decline in after-hours trading following poor performance in its namesake brand, indicating weakening consumer demand.",
-        "why_now": "The earnings reaction occurred after hours on 2026-12-03, suggesting the stock will face continued downward pressure at the market open.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-999ed3cfcf08"
-        ],
-        "primary_source_event_id": "EVT-999ed3cfcf08",
-        "source_headlines": [
-          "American Eagle Stock Sinks 10% After Hours as Its Namesake Brand Slips"
-        ],
-        "source_headline": "American Eagle Stock Sinks 10% After Hours as Its Namesake Brand Slips",
-        "source_url": "https://247wallst.com/investing/2026/12/03/american-eagle-stock-sinks-10-after-hours-as-its-namesake-brand-slips/",
-        "source_name": "24/7 Wall St.",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-03T20:42:39Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-04T13:23:43Z",
-        "updated_at": "2026-12-04T13:23:43Z",
-        "decay_at": "2026-12-05T08:42:39Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-06T21:42:46Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3575,
-    "live_count": 50,
+    "live_count": 49,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -358737,9 +358659,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 110225,
-    "news_picked_today": 1073,
-    "news_dropped_today": 12568
+    "news_seen_today": 113074,
+    "news_picked_today": 1094,
+    "news_dropped_today": 12739
   },
   "book_momentum": {
     "live_count": 8,
