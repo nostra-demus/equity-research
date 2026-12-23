@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-23T15:05:13Z",
+  "generated_at": "2026-12-23T15:17:15Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261223-650",
+      "headline": "25-NSE - LiveWire Group, Inc. (0001898795) (Subject)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1898795/000087666126001032/0000876661-26-001032-index.htm",
+      "source_name": "SEC EDGAR — Latest 25-NSE (Delisting Notification)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-23T14:56:03Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "LiveWire Group subject of NYSE delisting notice (Form 25-NSE), indicating failure to maintain listing standards; existential threat to equity holders and trading liquidity.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "LiveWire Group subject of NYSE delisting notice (Form 25-NSE), indicating failure to maintain listing standards; existential threat to equity holders and trading liquidity.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 78,
+      "rank_factors": {
+        "materiality": 78,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 7,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "LiveWire Group, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261223-636",
       "headline": "GOLDSTONE CAP (01160): SUPPLEMENTAL ANNOUNCEMENT IN RELATION TO RESUMPTION GUIDANCE AND CONTINUED SUSPENSION OF TRADING",
@@ -1967,55 +2016,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-320",
-      "headline": "Toyota To Renovate Mass-production Lines At Motomachi Plant; Plans 10 Mln Vehicle Production In FY27",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/toyota-renovate-mass-production-lines-motomachi-plant-plans-10-mln-vehicle-production-fy27",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T05:30:24Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "Toyota is renovating production lines and targeting a specific production capacity of 10 million vehicles by FY27.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Toyota is renovating production lines and targeting a specific production capacity of 10 million vehicles by FY27.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Toyota Motor Corp",
-          "ticker": null,
-          "listing_country": "JP"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -318064,78 +318064,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-37adedae3888",
-      "idea_version": "IDEAV-9745651b0b5c01ae",
-      "idea_version_started_at": "2026-12-22T03:56:13Z",
-      "ticker": "ADANIENT",
-      "company": "Adani Enterprises",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A major institutional holder, GQG Partners, is liquidating a significant position of ₹40,000 crore, creating a massive supply-demand imbalance in the stock.",
-      "why_now": "The sale was reported on December 22, 2026, and the market is currently absorbing the liquidity impact of this exit.",
-      "conviction": 80,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 18,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-535b3aeab470"
-      ],
-      "primary_source_event_id": "EVT-535b3aeab470",
-      "source_headlines": [
-        "GQG sells Adani Group stocks worth nearly ₹40,000 crore; Check its other India holdings"
-      ],
-      "source_headline": "GQG sells Adani Group stocks worth nearly ₹40,000 crore; Check its other India holdings",
-      "source_url": "https://www.cnbctv18.com/market/gqg-selling-adani-group-stocks-nearly-40000-crore-current-portfolio-look-india-holdings-adani-itc-jsw-share-price-20058534.htm",
-      "source_name": "CNBC-TV18",
-      "materiality_max": 90,
-      "newest_source_at": "2026-12-22T03:05:55Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-21T04:01:22Z",
-      "updated_at": "2026-12-22T03:56:13Z",
-      "decay_at": "2026-12-23T15:05:55Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-1b994a384f0c",
       "idea_version": "IDEAV-aed53a0fd57f0b12",
       "idea_version_started_at": "2026-12-23T04:26:45Z",
@@ -320627,6 +320555,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-37adedae3888",
+      "idea_version": "IDEAV-9745651b0b5c01ae",
+      "idea_version_started_at": "2026-12-22T03:56:13Z",
+      "ticker": "ADANIENT",
+      "company": "Adani Enterprises",
+      "exchange": "NSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A major institutional holder, GQG Partners, is liquidating a significant position of ₹40,000 crore, creating a massive supply-demand imbalance in the stock.",
+      "why_now": "The sale was reported on December 22, 2026, and the market is currently absorbing the liquidity impact of this exit.",
+      "conviction": 80,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 18,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-535b3aeab470"
+      ],
+      "primary_source_event_id": "EVT-535b3aeab470",
+      "source_headlines": [
+        "GQG sells Adani Group stocks worth nearly ₹40,000 crore; Check its other India holdings"
+      ],
+      "source_headline": "GQG sells Adani Group stocks worth nearly ₹40,000 crore; Check its other India holdings",
+      "source_url": "https://www.cnbctv18.com/market/gqg-selling-adani-group-stocks-nearly-40000-crore-current-portfolio-look-india-holdings-adani-itc-jsw-share-price-20058534.htm",
+      "source_name": "CNBC-TV18",
+      "materiality_max": 90,
+      "newest_source_at": "2026-12-22T03:05:55Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-21T04:01:22Z",
+      "updated_at": "2026-12-22T03:56:13Z",
+      "decay_at": "2026-12-23T15:05:55Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-481a4b3ef631",
       "idea_version": "IDEAV-8bd442c92385fe97",
       "idea_version_started_at": "2026-12-22T00:22:37Z",
@@ -321142,9 +321142,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 537,
+    "total_count": 538,
     "shown_count": 498,
-    "hidden_count": 39,
+    "hidden_count": 40,
     "side_counts": {
       "long": {
         "total_count": 272,
@@ -321152,9 +321152,9 @@
         "hidden_count": 22
       },
       "short": {
-        "total_count": 267,
+        "total_count": 268,
         "shown_count": 250,
-        "hidden_count": 17
+        "hidden_count": 18
       }
     },
     "retention": {
@@ -321173,6 +321173,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-37adedae3888",
+        "idea_version": "IDEAV-9745651b0b5c01ae",
+        "idea_version_started_at": "2026-12-22T03:56:13Z",
+        "ticker": "ADANIENT",
+        "company": "Adani Enterprises",
+        "exchange": "NSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "A major institutional holder, GQG Partners, is liquidating a significant position of ₹40,000 crore, creating a massive supply-demand imbalance in the stock.",
+        "why_now": "The sale was reported on December 22, 2026, and the market is currently absorbing the liquidity impact of this exit.",
+        "conviction": 80,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 18,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-535b3aeab470"
+        ],
+        "primary_source_event_id": "EVT-535b3aeab470",
+        "source_headlines": [
+          "GQG sells Adani Group stocks worth nearly ₹40,000 crore; Check its other India holdings"
+        ],
+        "source_headline": "GQG sells Adani Group stocks worth nearly ₹40,000 crore; Check its other India holdings",
+        "source_url": "https://www.cnbctv18.com/market/gqg-selling-adani-group-stocks-nearly-40000-crore-current-portfolio-look-india-holdings-adani-itc-jsw-share-price-20058534.htm",
+        "source_name": "CNBC-TV18",
+        "materiality_max": 90,
+        "newest_source_at": "2026-12-22T03:05:55Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-21T04:01:22Z",
+        "updated_at": "2026-12-22T03:56:13Z",
+        "decay_at": "2026-12-23T15:05:55Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-23T15:05:55Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-1202c733deac",
         "idea_version": "IDEAV-98cee6328f495100",
@@ -358138,86 +358213,12 @@
         "archived_at": "2026-12-07T08:32:48Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-646fec0a2bcb",
-        "idea_version": "IDEAV-b34f0e801bee57f7",
-        "idea_version_started_at": "2026-12-04T14:09:21Z",
-        "ticker": "GPMT",
-        "company": "Granite Point Mortgage Trust Inc.",
-        "exchange": "NYSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The receipt of a delisting notice from the NYSE and the transition to OTC trading signals severe distress and likely liquidity impairment for shareholders.",
-        "why_now": "The delisting notice was announced on December 4, 2026.",
-        "conviction": 80,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 60,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "priced-in risk",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "priced",
-        "thesis_type": "balance_sheet_survival",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-2983ebb33359"
-        ],
-        "primary_source_event_id": "EVT-2983ebb33359",
-        "source_headlines": [
-          "Granite Point Mortgage Trust Inc. Receives NYSE Delisting Notice and Announces OTC Trading Transition"
-        ],
-        "source_headline": "Granite Point Mortgage Trust Inc. Receives NYSE Delisting Notice and Announces OTC Trading Transition",
-        "source_url": "https://www.nasdaq.com/articles/granite-point-mortgage-trust-inc-receives-nyse-delisting-notice-and-announces-otc-trading",
-        "source_name": "Nasdaq",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-04T03:48:36Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-04T14:09:21Z",
-        "updated_at": "2026-12-04T14:09:21Z",
-        "decay_at": "2026-12-05T15:48:36Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-07T04:04:27Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3577,
-    "live_count": 50,
+    "live_count": 49,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -358236,9 +358237,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 121749,
-    "news_picked_today": 1131,
-    "news_dropped_today": 13110
+    "news_seen_today": 123094,
+    "news_picked_today": 1146,
+    "news_dropped_today": 13359
   },
   "book_momentum": {
     "live_count": 8,
