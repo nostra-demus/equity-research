@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T18:06:01Z",
+  "generated_at": "2026-12-23T18:18:40Z",
   "inbox": [
     {
       "inbox_id": "INB-20261223-650",
@@ -593,6 +593,60 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261223-819",
+      "headline": "Safran To Acquire Triumph’s Geared Solutions Business For $570 Million",
+      "headline_en": null,
+      "url": "https://www.defensedaily.com/safran-to-acquire-triumphs-geared-solutions-business-for-570-million/business-financial/",
+      "source_name": "Defense Daily",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T18:01:29Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "Safran is acquiring a business unit for $570 million.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Safran is acquiring a business unit for $570 million.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Safran",
+          "ticker": null,
+          "listing_country": "FR"
+        },
+        {
+          "name": "Triumph",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1968,56 +2022,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-514",
-      "headline": "Syrian Sovereign Fund, Kuwait’s Zain sign $1.5 billion telecom deal to launch Zain Syria, targeting 80 percent 5G coverage by 2031",
-      "headline_en": null,
-      "url": "https://economymiddleeast.com/news/syrian-sovereign-fund-kuwaits-zain-sign-1-5-billion-telecom-deal-to-launch-zain-syria-targeting-80-percent-5g-coverage-by-2031/?utm_source=rss&utm_medium=rss&utm_campaign=syrian-sovereign-fund-kuwaits-zain-sign-1-5-billion-telecom-deal-to-launch-zain-syria-targeting-80-percent-5g-coverage-by-2031",
-      "source_name": "Economy Middle East",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T10:25:59Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "Zain signed a $1.5 billion deal to launch Zain Syria with the Syrian Sovereign Fund, targeting significant 5G infrastructure expansion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Zain signed a $1.5 billion deal to launch Zain Syria with the Syrian Sovereign Fund, targeting significant 5G infrastructure expansion.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna",
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Zain",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -358237,9 +358241,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 145670,
-    "news_picked_today": 1584,
-    "news_dropped_today": 15526
+    "news_seen_today": 145929,
+    "news_picked_today": 1603,
+    "news_dropped_today": 15723
   },
   "book_momentum": {
     "live_count": 8,
