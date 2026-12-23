@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T11:39:10Z",
+  "generated_at": "2026-12-23T11:51:14Z",
   "inbox": [
     {
       "inbox_id": "INB-20261223-512",
@@ -297,6 +297,55 @@
           "name": "Aeroflex Industries",
           "ticker": null,
           "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261223-525",
+      "headline": "Abu Dhabi company acquires 51% stake in Gulf Energy Maritime for $875m",
+      "headline_en": null,
+      "url": "https://www.arabianbusiness.com/business/energy/abu-dhabi-company-acquires-51-stake-in-gulf-energy-maritime-for-875m",
+      "source_name": "Arabian Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T10:56:09Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "An Abu Dhabi company is acquiring a 51% stake in Gulf Energy Maritime for $875 million.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "An Abu Dhabi company is acquiring a 51% stake in Gulf Energy Maritime for $875 million.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Gulf Energy Maritime",
+          "ticker": null,
+          "listing_country": null
         }
       ],
       "size_bucket": "mid",
@@ -1933,56 +1982,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-497",
-      "headline": "JIU RONG HOLD (02358): INSIDE INFORMATION - (I) DELAY IN THE PUBLICATION OF THE AUDITED ANNUAL RESULTS FOR 2026 AND DELAY IN DESPATCHING THE 2026 ANNUAL REPORT; (II) POSTPONEMENT OF THE 2026 ANNUAL GENERAL MEETING; AND (III) CONTINUED SUSPENSION OF TRADING",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1223/2026122300705.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-23T09:44:00Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "Jiu Rong Holdings announced a delay in 2026 annual results and continued suspension of trading, signaling significant financial or operational distress.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 97,
-      "triage_reason": "Jiu Rong Holdings announced a delay in 2026 annual results and continued suspension of trading, signaling significant financial or operational distress.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "accounting_restatement",
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Jiu Rong Holdings",
-          "ticker": "02358",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -358701,9 +358700,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 61185,
-    "news_picked_today": 833,
-    "news_dropped_today": 9664
+    "news_seen_today": 67059,
+    "news_picked_today": 837,
+    "news_dropped_today": 10044
   },
   "book_momentum": {
     "live_count": 8,
