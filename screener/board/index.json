@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T08:36:52Z",
+  "generated_at": "2026-12-23T08:52:08Z",
   "inbox": [
     {
       "inbox_id": "INB-20261223-237",
@@ -1099,6 +1099,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261223-465",
+      "headline": "ADWAY (06189): (1) APPOINTMENT OF COMPANY SECRETARY, AUTHORISED REPRESENTATIVE AND PROCESS AGENT; (2) COMPLIANCE WITH LISTING RULES; (3) CHANGE OF PRINCIPAL PLACE OF BUSINESS IN HONG KONG; AND (4) CONTINUED SUSPENSION OF TRADING",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1223/2026122300368.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-23T08:42:00Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "Adway announced continued suspension of trading combined with office relocation in Hong Kong and company secretary appointment, signaling unresolved regulatory action, governance failure, or going-concern distress.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "Adway announced continued suspension of trading combined with office relocation in Hong Kong and company secretary appointment, signaling unresolved regulatory action, governance failure, or going-concern distress.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory",
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Adway",
+          "ticker": "06189",
+          "listing_country": "HK"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261223-456",
       "headline": "China imposes record fines on Japan firms over mineral exports",
       "headline_en": null,
@@ -1919,55 +1969,6 @@
           "name": "NXT",
           "ticker": "NXT",
           "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-327",
-      "headline": "TAH: Becoming a substantial holder from MUFG",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.TAH?key=2924-03178468-3A709754",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-23T07:10:37Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "MUFG disclosed crossing into a 5%+ shareholding in TAH; a confirmed threshold event that signals potential activist or M&A intent but carries no announced action.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "MUFG disclosed crossing into a 5%+ shareholding in TAH; a confirmed threshold event that signals potential activist or M&A intent but carries no announced action.",
-      "region": "OTHER",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "TAH",
-          "ticker": "TAH",
-          "listing_country": "AU"
         }
       ],
       "size_bucket": "unknown",
@@ -359188,9 +359189,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 18584,
-    "news_picked_today": 656,
-    "news_dropped_today": 6247
+    "news_seen_today": 18887,
+    "news_picked_today": 670,
+    "news_dropped_today": 6425
   },
   "book_momentum": {
     "live_count": 8,
