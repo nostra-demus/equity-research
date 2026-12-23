@@ -390,7 +390,8 @@ function CallsUpdates({ rows, staticMode, onOpen }: { rows: CallUpdate[]; static
 
 // Ranked "needs attention now" list — AS_forecast_overdue / AW_kill_criteria_overdue (scripts/eval.py),
 // live: a forecast whose window closed with no resolution, or a kill criterion whose named monitor
-// event already passed unchecked (CLAUDE.md §8/§19). Previously visible only by running
+// event already passed unchecked (CLAUDE.md §8/§19), or a forecast verdict a later review flipped
+// without owning it (check BR). Previously visible only by running
 // `/research:eval` by hand; this is what makes them actionable without leaving the cockpit.
 function NeedsAttentionPanel({ rows, onOpen }: { rows: NeedsAttentionRow[]; onOpen: (path: string, title: string) => void }) {
   const [open, setOpen] = useState(true)
@@ -411,9 +412,9 @@ function NeedsAttentionPanel({ rows, onOpen }: { rows: NeedsAttentionRow[]; onOp
               title={r.description}
               onClick={() => onOpen(r.final_thesis_path, `Investment Thesis — ${r.ticker}`)}
             >
-              <span className="needsattn__kind">{r.type === 'forecast' ? 'forecast' : 'kill criterion'}</span>
+              <span className="needsattn__kind">{r.type === 'forecast' ? 'forecast' : r.type === 'forecast_reversal' ? 'reversal' : 'kill criterion'}</span>
               <span className="needsattn__tkr">{r.ticker}</span>
-              <span className="needsattn__due">due {r.due_date}</span>
+              <span className="needsattn__due">{r.type === 'forecast_reversal' ? 'flipped' : 'due'} {r.due_date || 'undated'}</span>
               <span className="needsattn__desc">{r.description}</span>
             </div>
           ))}

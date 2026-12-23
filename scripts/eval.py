@@ -21,6 +21,7 @@ from overdue_checks import (
     load_run_reviews as _load_run_reviews,
     eval_aw_kill_criteria_overdue as _overdue_aw_kill_criteria_overdue,
     eval_br_forecast_resolution_reversal,
+    forecast_reversals_open,
 )
 scope = (sys.argv[1] if len(sys.argv)>1 else "").strip() or "all"
 today = subprocess.check_output(["date","+%F"]).decode().strip()
@@ -3559,6 +3560,13 @@ if scope=="selftest":
         ([_brR("2026-10-01",[{"prediction":"Rev beats","status":"confirmed"}],"2026-10-01_90d_decision_review.json"),_brR("2026-10-01",[{"prediction":"Rev beats","status":"falsified"}],"2026-10-01_90d_decision_review_v2.json")],0,0,[],["reversed"]),
         # same forecast flip-flops twice → two findings
         ([_brR("2026-09-01",[{"prediction":"Rev beats","status":"confirmed"}]),_brR("2026-09-20",[{"prediction":"Rev beats","status":"falsified"}]),_brR("2026-10-01",[{"prediction":"Rev beats","status":"confirmed"}])],2,2,["reversed"],[]),
+        # a LATER review that restates the standing verdict and owns it closes the silent reversal
+        ([_brR("2026-09-01",[{"prediction":"Rev beats","status":"confirmed"}]),_brR("2026-10-01",[{"prediction":"Rev beats","status":"falsified"}]),_brR("2026-11-01",[{"prediction":"Rev beats","status":"falsified","supersedes_prior_resolution":_ACK}],win="ad-hoc")],1,0,["acknowledged by the 2026-11-01 review"],["no supersedes_prior_resolution"]),
+        # ...but a later row that merely repeats the verdict, or names the STANDING verdict as the prior one, does not
+        ([_brR("2026-09-01",[{"prediction":"Rev beats","status":"confirmed"}]),_brR("2026-10-01",[{"prediction":"Rev beats","status":"falsified"}]),_brR("2026-11-01",[{"prediction":"Rev beats","status":"falsified"}])],1,1,["no supersedes_prior_resolution"],[]),
+        ([_brR("2026-09-01",[{"prediction":"Rev beats","status":"confirmed"}]),_brR("2026-10-01",[{"prediction":"Rev beats","status":"falsified"}]),_brR("2026-11-01",[{"prediction":"Rev beats","status":"falsified","supersedes_prior_resolution":dict(_ACK,prior_status="falsified")}])],1,1,["no supersedes_prior_resolution"],[]),
+        # ...and an owning row for one forecast never closes another's reversal
+        ([_brR("2026-09-01",[{"prediction":"Rev beats","status":"confirmed"}]),_brR("2026-10-01",[{"prediction":"Rev beats","status":"falsified"}]),_brR("2026-11-01",[{"prediction":"Margin holds","status":"falsified","supersedes_prior_resolution":_ACK}])],1,1,["forecast_ledger[0]"],[]),
         # join is conservative: forecast_index and '#N' link; duplicate text never links (no false reversal)
         ([_brR("2026-09-01",[{"prediction":"anything","forecast_index":1,"status":"confirmed"}]),_brR("2026-10-01",[{"prediction":"forecast #1","status":"falsified"}])],1,1,["forecast_ledger[0]"],[]),
         ([_brR("2026-09-01",[{"prediction":"Dup","status":"confirmed"}]),_brR("2026-10-01",[{"prediction":"Dup","status":"falsified"}])],0,0,[],["reversed"]),
@@ -3570,6 +3578,7 @@ if scope=="selftest":
         j="\n".join(f["description"] for f in got)
         nunack=sum(1 for f in got if not f.get("acknowledged"))
         ok=len(got)==_nf and nunack==_nu and all(m in j for m in _must) and not any(m in j for m in _mustnot)
+        ok=ok and len(forecast_reversals_open(_brL,_rv))==_nu  # the dashboard rows are exactly the unowned ones
         print(("  [ok] " if ok else "  [BAD] ")+f"BR -> {len(got)} finding(s), {nunack} unacknowledged (want {_nf}/{_nu})")
         if not ok: bad+=1
     # malformed-ledger and non-list-reviews → None (inapplicable), never crash
@@ -6004,7 +6013,8 @@ FRAMEWORK_CONTRACTS.setdefault("scripts/research_audit_outcome.py", []).extend([
 # authoring rule, the schema field, and the live tracker's review read-back must not silently disappear.
 FRAMEWORK_CONTRACTS[".claude/commands/research/review-decisions.md"] += ["kill_criteria_results", "criterion_index", "A `triggered` row binds `thesis_status`"]
 FRAMEWORK_CONTRACTS["frameworks/DECISION_LEDGER.md"] += ["kill_criteria_results", "criterion_index"]
-FRAMEWORK_CONTRACTS[".claude/commands/research/track.md"] += ['eval_aw_kill_criteria_overdue(d.get("kill_criteria"), today, load_run_reviews(run_root))']
+FRAMEWORK_CONTRACTS[".claude/commands/research/track.md"] += ['eval_aw_kill_criteria_overdue(d.get("kill_criteria"), today, load_run_reviews(run_root))',
+    'forecast_reversals_open(d.get("forecast_ledger"), load_run_reviews(run_root))']
 jchecks=[]
 for jf,subs in FRAMEWORK_CONTRACTS.items():
     try: jtxt=open(jf).read()
