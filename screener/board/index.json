@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T10:59:46Z",
+  "generated_at": "2026-12-23T11:03:21Z",
   "inbox": [
     {
       "inbox_id": "INB-20261223-512",
@@ -245,6 +245,60 @@
       "companies": [
         {
           "name": "SGI",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261223-516",
+      "headline": "EXG to acquire 51% stake in Gulf Energy Maritime at Dh3.21 billion valuation",
+      "headline_en": null,
+      "url": "https://www.khaleejtimes.com/business/exg-acquire-stake-gulf-energy-maritime",
+      "source_name": "Khaleej Times — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T10:47:46Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "EXG to acquire 51% stake in Gulf Energy Maritime at Dh3.21 billion (≈$870M) valuation — a named M&A deal.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "EXG to acquire 51% stake in Gulf Energy Maritime at Dh3.21 billion (≈$870M) valuation — a named M&A deal.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 78,
+      "rank_factors": {
+        "materiality": 78,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 7,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "EXG",
+          "ticker": null,
+          "listing_country": "AE"
+        },
+        {
+          "name": "Gulf Energy Maritime",
           "ticker": null,
           "listing_country": null
         }
@@ -1928,55 +1982,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-146",
-      "headline": "SOLIS HOLDINGS (02227): TRADING HALT",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1223/2026122300125.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-23T02:14:00Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "Solis Holdings has halted trading, which is a significant event requiring immediate investor attention.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 97,
-      "triage_reason": "Solis Holdings has halted trading, which is a significant event requiring immediate investor attention.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "regulatory",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Solis Holdings",
-          "ticker": "02227",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -318517,77 +318522,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-481a4b3ef631",
-      "idea_version": "IDEAV-8bd442c92385fe97",
-      "idea_version_started_at": "2026-12-22T00:22:37Z",
-      "ticker": "03692",
-      "company": "Hansoh Pharmaceutical Group",
-      "exchange": "HKEX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The European Commission's approval of Aumolertinib for marketing in the EU provides a new revenue stream in a major regulated market.",
-      "why_now": "The approval was officially announced via exchange filing on 2026-12-21.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 15,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-029e42bfcf86"
-      ],
-      "primary_source_event_id": "EVT-029e42bfcf86",
-      "source_headlines": [
-        "HANSOH PHARMA (03692): VOLUNTARY ANNOUNCEMENT - AUMOLERTINIB WAS APPROVED BY THE EUROPEAN COMMISSION FOR MARKETING IN THE EU"
-      ],
-      "source_headline": "HANSOH PHARMA (03692): VOLUNTARY ANNOUNCEMENT - AUMOLERTINIB WAS APPROVED BY THE EUROPEAN COMMISSION FOR MARKETING IN THE EU",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1222/2026122200017.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 90,
-      "newest_source_at": "2026-12-21T23:02:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-22T00:22:37Z",
-      "updated_at": "2026-12-22T00:22:37Z",
-      "decay_at": "2026-12-23T11:02:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-1b994a384f0c",
       "idea_version": "IDEAV-aed53a0fd57f0b12",
       "idea_version_started_at": "2026-12-23T04:26:45Z",
@@ -321159,6 +321093,77 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-481a4b3ef631",
+      "idea_version": "IDEAV-8bd442c92385fe97",
+      "idea_version_started_at": "2026-12-22T00:22:37Z",
+      "ticker": "03692",
+      "company": "Hansoh Pharmaceutical Group",
+      "exchange": "HKEX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The European Commission's approval of Aumolertinib for marketing in the EU provides a new revenue stream in a major regulated market.",
+      "why_now": "The approval was officially announced via exchange filing on 2026-12-21.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 15,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-029e42bfcf86"
+      ],
+      "primary_source_event_id": "EVT-029e42bfcf86",
+      "source_headlines": [
+        "HANSOH PHARMA (03692): VOLUNTARY ANNOUNCEMENT - AUMOLERTINIB WAS APPROVED BY THE EUROPEAN COMMISSION FOR MARKETING IN THE EU"
+      ],
+      "source_headline": "HANSOH PHARMA (03692): VOLUNTARY ANNOUNCEMENT - AUMOLERTINIB WAS APPROVED BY THE EUROPEAN COMMISSION FOR MARKETING IN THE EU",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1222/2026122200017.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 90,
+      "newest_source_at": "2026-12-21T23:02:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-22T00:22:37Z",
+      "updated_at": "2026-12-22T00:22:37Z",
+      "decay_at": "2026-12-23T11:02:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-92e83afd6cf7",
       "idea_version": "IDEAV-35bcbbba31bbd10d",
       "idea_version_started_at": "2026-12-21T04:27:17Z",
@@ -321531,14 +321536,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 535,
+    "total_count": 536,
     "shown_count": 499,
-    "hidden_count": 36,
+    "hidden_count": 37,
     "side_counts": {
       "long": {
-        "total_count": 271,
+        "total_count": 272,
         "shown_count": 250,
-        "hidden_count": 21
+        "hidden_count": 22
       },
       "short": {
         "total_count": 265,
@@ -321562,6 +321567,80 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-481a4b3ef631",
+        "idea_version": "IDEAV-8bd442c92385fe97",
+        "idea_version_started_at": "2026-12-22T00:22:37Z",
+        "ticker": "03692",
+        "company": "Hansoh Pharmaceutical Group",
+        "exchange": "HKEX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The European Commission's approval of Aumolertinib for marketing in the EU provides a new revenue stream in a major regulated market.",
+        "why_now": "The approval was officially announced via exchange filing on 2026-12-21.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 15,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-029e42bfcf86"
+        ],
+        "primary_source_event_id": "EVT-029e42bfcf86",
+        "source_headlines": [
+          "HANSOH PHARMA (03692): VOLUNTARY ANNOUNCEMENT - AUMOLERTINIB WAS APPROVED BY THE EUROPEAN COMMISSION FOR MARKETING IN THE EU"
+        ],
+        "source_headline": "HANSOH PHARMA (03692): VOLUNTARY ANNOUNCEMENT - AUMOLERTINIB WAS APPROVED BY THE EUROPEAN COMMISSION FOR MARKETING IN THE EU",
+        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1222/2026122200017.pdf",
+        "source_name": "HKEXnews (HK Exchange Filing)",
+        "materiality_max": 90,
+        "newest_source_at": "2026-12-21T23:02:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-22T00:22:37Z",
+        "updated_at": "2026-12-22T00:22:37Z",
+        "decay_at": "2026-12-23T11:02:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-23T11:02:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-ca6a1d8c5669",
         "idea_version": "IDEAV-2a31f63e68d15f3c",
@@ -349934,79 +350013,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-aba14da070cb",
-        "idea_version": "IDEAV-1b3941da27df1308",
-        "idea_version_started_at": "2026-12-12T02:00:10Z",
-        "ticker": "KMB",
-        "company": "Kimberly-Clark Corporation",
-        "exchange": "NASDAQ",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Being added to the Nasdaq-100 index generates mandatory purchasing demand from exchange-traded funds and passive index portfolios.",
-        "why_now": "The rebalance announcement on December 12, 2026 triggers reweighting flows before the effective date.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 61,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 15,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "liquidity_positioning",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-81d8a0847abc"
-        ],
-        "primary_source_event_id": "EVT-81d8a0847abc",
-        "source_headlines": [
-          "Nasdaq Revamps Nasdaq-100 Index, Adds Anthropic, GM, Hilton, Kimberly-Clark, Medline"
-        ],
-        "source_headline": "Nasdaq Revamps Nasdaq-100 Index, Adds Anthropic, GM, Hilton, Kimberly-Clark, Medline",
-        "source_url": "https://www.nasdaq.com/articles/nasdaq-revamps-nasdaq-100-index-adds-anthropic-gm-hilton-kimberly-clark-medline",
-        "source_name": "Nasdaq",
-        "materiality_max": 86,
-        "newest_source_at": "2026-12-12T01:20:30Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-12T02:00:10Z",
-        "updated_at": "2026-12-12T02:00:10Z",
-        "decay_at": "2026-12-13T13:20:30Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-15T01:45:36Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-6940e0e9fad4",
         "idea_version": "IDEAV-41d0f1afee28030b",
         "idea_version_started_at": "2026-12-12T00:59:52Z",
@@ -358675,7 +358681,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3575,
-    "live_count": 58,
+    "live_count": 57,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -358694,9 +358700,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 44291,
-    "news_picked_today": 783,
-    "news_dropped_today": 9186
+    "news_seen_today": 46272,
+    "news_picked_today": 785,
+    "news_dropped_today": 9232
   },
   "book_momentum": {
     "live_count": 8,
