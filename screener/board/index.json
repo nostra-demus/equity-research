@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-23T19:11:02Z",
+  "generated_at": "2026-12-23T19:19:56Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261223-840",
+      "headline": "425 - Penumbra Inc (0001321732) (Subject)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1321732/000095010326019726/0000950103-26-019726-index.htm",
+      "source_name": "SEC EDGAR — Latest 425 (M&A Business-Combination Communications)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-23T19:01:05Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "SEC Form 425 filing confirms a merger or business-combination transaction by Penumbra Inc; M&A alters capital structure and shareholder returns.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SEC Form 425 filing confirms a merger or business-combination transaction by Penumbra Inc; M&A alters capital structure and shareholder returns.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 78,
+      "rank_factors": {
+        "materiality": 78,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Penumbra Inc",
+          "ticker": "PEN",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261223-650",
       "headline": "25-NSE - LiveWire Group, Inc. (0001898795) (Subject)",
@@ -1972,55 +2021,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-583",
-      "headline": "ACME Green Hydrogen withdraws ₹52,474-crore Thoothukudi project; surrenders 220 acres to VOC Port Authority",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/economy/logistics/acme-green-hydrogen-withdraws-52474-crore-thoothukudi-project-surrenders-220-acres-to-voc-port-authority/article71848372.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T11:44:57Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "ACME Green Hydrogen has withdrawn a major ₹52,474-crore project, representing a significant cancellation of planned capital expenditure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "ACME Green Hydrogen has withdrawn a major ₹52,474-crore project, representing a significant cancellation of planned capital expenditure.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 4,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "ACME Green Hydrogen",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -358313,9 +358313,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 146632,
-    "news_picked_today": 1646,
-    "news_dropped_today": 16271
+    "news_seen_today": 147086,
+    "news_picked_today": 1654,
+    "news_dropped_today": 16575
   },
   "book_momentum": {
     "live_count": 8,
