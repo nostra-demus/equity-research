@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T18:46:26Z",
+  "generated_at": "2026-12-23T18:48:20Z",
   "inbox": [
     {
       "inbox_id": "INB-20261223-650",
@@ -315152,6 +315152,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-35ef91f58a9d",
+      "idea_version": "IDEAV-71a0ce44c6ed64b5",
+      "idea_version_started_at": "2026-12-23T18:46:57Z",
+      "ticker": "PANW",
+      "company": "Palo Alto Networks",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The acquisition of Terra Security allows the company to integrate AI-powered offensive and defensive capabilities, strengthening its competitive moat in the cybersecurity market.",
+      "why_now": "The acquisition was announced on 2026-12-23.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 67,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-45db3168a396"
+      ],
+      "primary_source_event_id": "EVT-45db3168a396",
+      "source_headlines": [
+        "Palo Alto Networks To Acquire Terra Security To Unite AI-powered Offense, Defense In One Platform"
+      ],
+      "source_headline": "Palo Alto Networks To Acquire Terra Security To Unite AI-powered Offense, Defense In One Platform",
+      "source_url": "https://www.nasdaq.com/articles/palo-alto-networks-acquire-terra-security-unite-ai-powered-offense-defense-one-platform",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-23T15:03:54Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-23T18:46:57Z",
+      "updated_at": "2026-12-23T18:46:57Z",
+      "decay_at": "2026-12-25T03:03:54Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-1b7dc9255e43",
       "idea_version": "IDEAV-daa77cbd25128061",
       "idea_version_started_at": "2026-12-22T22:54:14Z",
@@ -316198,6 +316268,79 @@
       "surfaced_at": "2026-12-23T01:14:43Z",
       "updated_at": "2026-12-23T01:14:43Z",
       "decay_at": "2026-12-24T12:18:57Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-0b64a2ce2686",
+      "idea_version": "IDEAV-d8d95cbe0f69e93e",
+      "idea_version_started_at": "2026-12-23T18:46:57Z",
+      "ticker": "IMB",
+      "company": "Imperial Brands",
+      "exchange": "LSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company is the subject of a sweetened $38 billion final takeover bid from Japan Tobacco and Altria, creating a significant premium over current trading levels.",
+      "why_now": "The bid was confirmed as the final offer on 2026-12-23.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 7,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-3088aaab1610",
+        "EVT-e794c49bc51a"
+      ],
+      "primary_source_event_id": "EVT-3088aaab1610",
+      "source_headlines": [
+        "Japan Tobacco, Altria sweeten Imperial bid to $38bn in final offer",
+        "Tobacco rivals make fifth and ‘final’ £30bn takeover bid for Imperial Brands"
+      ],
+      "source_headline": "Japan Tobacco, Altria sweeten Imperial bid to $38bn in final offer",
+      "source_url": "https://asia.nikkei.com/business/business-deals/japan-tobacco-altria-sweeten-imperial-bid-to-38bn-in-final-offer",
+      "source_name": "Nikkei Asia",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-23T15:54:52Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-21T10:35:45Z",
+      "updated_at": "2026-12-23T18:46:57Z",
+      "decay_at": "2026-12-25T03:54:52Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -318351,76 +318494,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-3d9be100b359",
-      "idea_version": "IDEAV-7e867b55f929bd90",
-      "idea_version_started_at": "2026-12-20T18:47:37Z",
-      "ticker": "MU",
-      "company": "Micron Technology",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Micron reported a significant earnings beat and provided positive forward guidance, indicating strong demand for high-bandwidth memory products used in AI infrastructure.",
-      "why_now": "The earnings report was released on 2026-12-20, providing an immediate catalyst for price adjustment based on the beat and updated outlook.",
-      "conviction": 85,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 66,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-0fabb8f61c32"
-      ],
-      "primary_source_event_id": "EVT-0fabb8f61c32",
-      "source_headlines": [
-        "Micron CEO drops a bombshell after Micron’s huge earnings beat"
-      ],
-      "source_headline": "Micron CEO drops a bombshell after Micron’s huge earnings beat",
-      "source_url": "https://www.thestreet.com/investing/stocks/mu-micron-ceo-sanjay-mehrotra-says-data-center-demand-is-stronger-than-the-company-projected",
-      "source_name": "TheStreet",
-      "materiality_max": 98,
-      "newest_source_at": "2026-12-20T18:40:56Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-16T19:03:31Z",
-      "updated_at": "2026-12-20T18:47:37Z",
-      "decay_at": "2026-12-22T06:40:56Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-ca6a1d8c5669",
       "idea_version": "IDEAV-2a31f63e68d15f3c",
       "idea_version_started_at": "2026-12-21T23:44:21Z",
@@ -318485,76 +318558,6 @@
       "surfaced_at": "2026-12-21T23:44:21Z",
       "updated_at": "2026-12-21T23:44:21Z",
       "decay_at": "2026-12-23T10:57:19Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-eafac0f00688",
-      "idea_version": "IDEAV-b0e7acf440d2d48e",
-      "idea_version_started_at": "2026-12-20T16:22:47Z",
-      "ticker": "AENT",
-      "company": "Alliance Entertainment",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company reported a 56% profit increase driven by sustained consumer demand for vinyl records and collectibles, indicating strong margin expansion in their core entertainment distribution business.",
-      "why_now": "The earnings report was released on 2026-12-20, providing immediate confirmation of current demand trends.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-a775be83ae1b"
-      ],
-      "primary_source_event_id": "EVT-a775be83ae1b",
-      "source_headlines": [
-        "Alliance Entertainment Profit Jumps 56% as Vinyl and Collectibles Demand Grows"
-      ],
-      "source_headline": "Alliance Entertainment Profit Jumps 56% as Vinyl and Collectibles Demand Grows",
-      "source_url": "https://www.nasdaq.com/articles/alliance-entertainment-profit-jumps-56-vinyl-and-collectibles-demand-grows",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-20T16:12:07Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-20T16:22:47Z",
-      "updated_at": "2026-12-20T16:22:47Z",
-      "decay_at": "2026-12-22T04:12:07Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -319262,78 +319265,6 @@
       "surfaced_at": "2026-12-19T14:41:21Z",
       "updated_at": "2026-12-21T14:26:28Z",
       "decay_at": "2026-12-22T21:23:21Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-0b64a2ce2686",
-      "idea_version": "IDEAV-537436b083591802",
-      "idea_version_started_at": "2026-12-21T10:35:45Z",
-      "ticker": "IMB",
-      "company": "Imperial Brands",
-      "exchange": "LSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company has received a significant £29 billion takeover offer, which provides a floor for the valuation and potential upside if a bidding war ensues or the deal closes at a premium.",
-      "why_now": "The takeover offer was reported on 2026-12-21.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-7ae69120be5f"
-      ],
-      "primary_source_event_id": "EVT-7ae69120be5f",
-      "source_headlines": [
-        "Imperial Brands receives new £29bn takeover offer"
-      ],
-      "source_headline": "Imperial Brands receives new £29bn takeover offer",
-      "source_url": "https://www.ft.com/content/b9e19205-455f-46e2-9b2f-cba288cb5e85?syn-25a6b1a6=1",
-      "source_name": "Financial Times",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-21T08:28:50Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-21T10:35:45Z",
-      "updated_at": "2026-12-21T10:35:45Z",
-      "decay_at": "2026-12-22T20:28:50Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -321147,14 +321078,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 544,
+    "total_count": 541,
     "shown_count": 498,
-    "hidden_count": 46,
+    "hidden_count": 43,
     "side_counts": {
       "long": {
-        "total_count": 276,
+        "total_count": 273,
         "shown_count": 250,
-        "hidden_count": 26
+        "hidden_count": 23
       },
       "short": {
         "total_count": 270,
@@ -321164,12 +321095,12 @@
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2989,
+      "evicted_count": 2991,
       "oldest_retained_at": "2026-12-03T04:47:00Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1877,
-          "oldest_retained_at": "2026-12-12T13:38:39Z"
+          "evicted_count": 1879,
+          "oldest_retained_at": "2026-12-12T14:38:42Z"
         },
         "short": {
           "evicted_count": 1116,
@@ -323104,81 +323035,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-0b64a2ce2686",
-        "idea_version": "IDEAV-537436b083591802",
-        "idea_version_started_at": "2026-12-21T10:35:45Z",
-        "ticker": "IMB",
-        "company": "Imperial Brands",
-        "exchange": "LSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company has received a significant £29 billion takeover offer, which provides a floor for the valuation and potential upside if a bidding war ensues or the deal closes at a premium.",
-        "why_now": "The takeover offer was reported on 2026-12-21.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-7ae69120be5f"
-        ],
-        "primary_source_event_id": "EVT-7ae69120be5f",
-        "source_headlines": [
-          "Imperial Brands receives new £29bn takeover offer"
-        ],
-        "source_headline": "Imperial Brands receives new £29bn takeover offer",
-        "source_url": "https://www.ft.com/content/b9e19205-455f-46e2-9b2f-cba288cb5e85?syn-25a6b1a6=1",
-        "source_name": "Financial Times",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-21T08:28:50Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-21T10:35:45Z",
-        "updated_at": "2026-12-21T10:35:45Z",
-        "decay_at": "2026-12-22T20:28:50Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-22T20:28:50Z",
-        "archive_reason": "expired",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-b25d37e5a84d",
         "idea_version": "IDEAV-175c5ca566c06d6b",
         "idea_version_started_at": "2026-12-21T10:35:45Z",
@@ -324445,8 +324301,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-22T06:40:56Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-23T18:47:19Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -324518,8 +324374,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-22T04:12:07Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-23T18:47:19Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -349180,6 +349036,81 @@
         "audit_only": true
       },
       {
+        "idea_id": "IDEA-dc9bf3957802",
+        "idea_version": "IDEAV-ceb3222a64379684",
+        "idea_version_started_at": "2026-12-12T08:41:53Z",
+        "ticker": "ANTH",
+        "company": "Anthropic",
+        "exchange": "NASDAQ",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Anthropic is set to join the Nasdaq 100 index, which will likely lead to increased buying from index-tracking funds.",
+        "why_now": "The index rebalance is scheduled for December 21.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 16,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-edc0fe36930d"
+        ],
+        "primary_source_event_id": "EVT-edc0fe36930d",
+        "source_headlines": [
+          "From record IPO to Nasdaq 100: Anthropic to join tech heavy index on December 21"
+        ],
+        "source_headline": "From record IPO to Nasdaq 100: Anthropic to join tech heavy index on December 21",
+        "source_url": "https://timesofindia.indiatimes.com/business/international-business/from-record-ipo-to-nasdaq-100-anthropic-to-join-tech-heavy-index-on-december-21/articleshow/136675546.cms",
+        "source_name": "The Times of India (Business)",
+        "materiality_max": 87,
+        "newest_source_at": "2026-12-12T08:05:45Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-12T02:25:46Z",
+        "updated_at": "2026-12-12T08:41:53Z",
+        "decay_at": "2026-12-13T20:05:45Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-15T10:51:50Z",
+        "archive_reason": "expired_pruned",
+        "audit_only": true
+      },
+      {
         "idea_id": "IDEA-263619da5fbd",
         "idea_version": "IDEAV-8ea9b05a0b6d2a8c",
         "idea_version_started_at": "2026-12-12T07:52:43Z",
@@ -358219,8 +358150,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3577,
-    "live_count": 43,
+    "surfaced_total": 3578,
+    "live_count": 45,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,

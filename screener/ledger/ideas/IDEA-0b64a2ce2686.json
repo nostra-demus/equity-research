@@ -1,7 +1,7 @@
 {
   "idea_id": "IDEA-0b64a2ce2686",
-  "idea_version": "IDEAV-537436b083591802",
-  "idea_version_started_at": "2026-12-21T10:35:45Z",
+  "idea_version": "IDEAV-d8d95cbe0f69e93e",
+  "idea_version_started_at": "2026-12-23T18:46:57Z",
   "ticker": "IMB",
   "company": "Imperial Brands",
   "exchange": "LSE",
@@ -11,19 +11,19 @@
   "listing_verification_source": null,
   "direction": "long",
   "pair_with": null,
-  "reason": "The company has received a significant £29 billion takeover offer, which provides a floor for the valuation and potential upside if a bidding war ensues or the deal closes at a premium.",
-  "why_now": "The takeover offer was reported on 2026-12-21.",
+  "reason": "The company is the subject of a sweetened $38 billion final takeover bid from Japan Tobacco and Altria, creating a significant premium over current trading levels.",
+  "why_now": "The bid was confirmed as the final offer on 2026-12-23.",
   "conviction": 75,
   "conviction_basis": "pre_edge_proxy",
   "trade_score": 45,
   "trade_score_basis": "event_driven_v3",
   "trade_score_breakdown": {
     "evidence": 14,
-    "impact": 21,
+    "impact": 20,
     "specificity": 7,
     "timing": 10,
     "expression": 0,
-    "corroboration": 0,
+    "corroboration": 7,
     "learning_adjustment": 0
   },
   "trade_readiness": "watch_only",
@@ -32,7 +32,6 @@
     "verified listing",
     "live liquidity",
     "dated catalyst",
-    "independent confirmation",
     "live price, liquidity, and consensus"
   ],
   "learning": {
@@ -49,17 +48,19 @@
   "origin_type": "wire",
   "source_themes": [],
   "source_event_ids": [
-    "EVT-7ae69120be5f"
+    "EVT-3088aaab1610",
+    "EVT-e794c49bc51a"
   ],
-  "primary_source_event_id": "EVT-7ae69120be5f",
+  "primary_source_event_id": "EVT-3088aaab1610",
   "source_headlines": [
-    "Imperial Brands receives new £29bn takeover offer"
+    "Japan Tobacco, Altria sweeten Imperial bid to $38bn in final offer",
+    "Tobacco rivals make fifth and ‘final’ £30bn takeover bid for Imperial Brands"
   ],
-  "source_headline": "Imperial Brands receives new £29bn takeover offer",
-  "source_url": "https://www.ft.com/content/b9e19205-455f-46e2-9b2f-cba288cb5e85?syn-25a6b1a6=1",
-  "source_name": "Financial Times",
+  "source_headline": "Japan Tobacco, Altria sweeten Imperial bid to $38bn in final offer",
+  "source_url": "https://asia.nikkei.com/business/business-deals/japan-tobacco-altria-sweeten-imperial-bid-to-38bn-in-final-offer",
+  "source_name": "Nikkei Asia",
   "materiality_max": 100,
-  "newest_source_at": "2026-12-21T08:28:50Z",
+  "newest_source_at": "2026-12-23T15:54:52Z",
   "prior_coverage": {
     "has_run": false,
     "latest_run": null,
@@ -67,8 +68,8 @@
     "data_pool_present": false
   },
   "surfaced_at": "2026-12-21T10:35:45Z",
-  "updated_at": "2026-12-21T10:35:45Z",
-  "decay_at": "2026-12-22T20:28:50Z",
+  "updated_at": "2026-12-23T18:46:57Z",
+  "decay_at": "2026-12-25T03:54:52Z",
   "status": "live",
   "promoted_signal_id": null
 }
