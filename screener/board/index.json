@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T12:09:37Z",
+  "generated_at": "2026-12-23T12:29:44Z",
   "inbox": [
     {
       "inbox_id": "INB-20261223-512",
@@ -250,6 +250,55 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261223-530",
+      "headline": "Trane Targets $6.75 Billion Acquisition For Data Center Cooling",
+      "headline_en": null,
+      "url": "https://www.fool.com/investing/2026/12/23/trane-targets-675-billion-acquisition-for-data-center-cooling/?source=iedfolrf0000001",
+      "source_name": "The Motley Fool",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T11:58:52Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "Trane announces a $6.75 billion acquisition target for data center cooling, a material capital deployment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Trane announces a $6.75 billion acquisition target for data center cooling, a material capital deployment.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Trane Technologies",
+          "ticker": "TT",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1930,55 +1979,6 @@
           "name": "Vedanta",
           "ticker": null,
           "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-118",
-      "headline": "Sembcorp inks 5-year S$660 million gas sales agreement with Aster Power",
-      "headline_en": null,
-      "url": "https://www.businesstimes.com.sg/companies-markets/sembcorp-inks-5-year-s660-million-gas-sales-agreement-aster-power",
-      "source_name": "The Business Times (Singapore)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T01:36:46Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "Sembcorp signed a significant 5-year gas sales agreement valued at S$660 million with Aster Power.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "Sembcorp signed a significant 5-year gas sales agreement valued at S$660 million with Aster Power.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Sembcorp",
-          "ticker": null,
-          "listing_country": null
         }
       ],
       "size_bucket": "large",
@@ -315113,76 +315113,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-1ff92a65abd3",
-      "idea_version": "IDEAV-6d07163b7b06f2d4",
-      "idea_version_started_at": "2026-12-22T00:42:20Z",
-      "ticker": "GKPRF",
-      "company": "Gatekeeper Systems",
-      "exchange": "OTC Markets",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company reported record FY2026 revenue of $42.6M with 34% growth and positive adjusted EBITDA of $3.9M, signaling strong operational momentum.",
-      "why_now": "The earnings results were released on 2026-12-22.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 69,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 18,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-c2c1844813c6"
-      ],
-      "primary_source_event_id": "EVT-c2c1844813c6",
-      "source_headlines": [
-        "Gatekeeper Reports Record FY2026 Results with $42.6M Revenue, 34% Growth, and $3.9M Adjusted EBITDA | GKPRF Stock News"
-      ],
-      "source_headline": "Gatekeeper Reports Record FY2026 Results with $42.6M Revenue, 34% Growth, and $3.9M Adjusted EBITDA | GKPRF Stock News",
-      "source_url": "https://www.stocktitan.net/news/GKPRF/gatekeeper-reports-record-fy2026-results-with-42-6m-revenue-34-k9in5riwfmql.html",
-      "source_name": "Stock Titan — Latest News",
-      "materiality_max": 54,
-      "newest_source_at": "2026-12-22T00:10:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-22T00:42:20Z",
-      "updated_at": "2026-12-22T00:42:20Z",
-      "decay_at": "2026-12-23T12:10:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-06a43c25cc5b",
       "idea_version": "IDEAV-3b42198c567617a5",
       "idea_version_started_at": "2026-12-22T02:17:29Z",
@@ -315814,76 +315744,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-828c99426cfb",
-      "idea_version": "IDEAV-b1f69326ea012727",
-      "idea_version_started_at": "2026-12-22T01:28:18Z",
-      "ticker": "IRTC",
-      "company": "iRhythm Holdings",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Reaching a preliminary settlement with the DOJ removes a major legal overhang that has pressured the stock's valuation and created uncertainty regarding potential fines.",
-      "why_now": "The settlement was announced on 2026-12-22, providing immediate clarity on the company's regulatory risk profile.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-d7adda3afd90"
-      ],
-      "primary_source_event_id": "EVT-d7adda3afd90",
-      "source_headlines": [
-        "iRhythm Holdings, Inc. Reaches Preliminary Settlement With DOJ"
-      ],
-      "source_headline": "iRhythm Holdings, Inc. Reaches Preliminary Settlement With DOJ",
-      "source_url": "https://www.nasdaq.com/articles/irhythm-holdings-inc-reaches-preliminary-settlement-doj",
-      "source_name": "Nasdaq",
-      "materiality_max": 93,
-      "newest_source_at": "2026-12-22T00:18:47Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-22T01:28:18Z",
-      "updated_at": "2026-12-22T01:28:18Z",
-      "decay_at": "2026-12-23T12:18:47Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-2ca91be61dbc",
       "idea_version": "IDEAV-0ff84665de7a3a6d",
       "idea_version_started_at": "2026-12-23T10:37:22Z",
@@ -316439,77 +316299,6 @@
       "surfaced_at": "2026-12-22T15:05:40Z",
       "updated_at": "2026-12-22T15:05:40Z",
       "decay_at": "2026-12-24T01:59:16Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-666d563d3c2f",
-      "idea_version": "IDEAV-1e28983e937e6cf7",
-      "idea_version_started_at": "2026-12-22T01:28:18Z",
-      "ticker": "SANA",
-      "company": "Sana Biotechnology",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The execution of a $100 million equity financing will cause immediate dilution to existing shareholders, increasing the share count and pressuring earnings per share.",
-      "why_now": "The financing was announced on 2026-12-22, and the market typically reacts to the dilutive impact immediately.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 60,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 18,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-3dcf969aaa23"
-      ],
-      "primary_source_event_id": "EVT-3dcf969aaa23",
-      "source_headlines": [
-        "Sana Biotechnology Announces Execution of $100 Million Equity Financing"
-      ],
-      "source_headline": "Sana Biotechnology Announces Execution of $100 Million Equity Financing",
-      "source_url": "https://www.nasdaq.com/articles/sana-biotechnology-announces-execution-100-million-equity-financing",
-      "source_name": "Nasdaq",
-      "materiality_max": 82,
-      "newest_source_at": "2026-12-22T00:28:45Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-22T01:28:18Z",
-      "updated_at": "2026-12-22T01:28:18Z",
-      "decay_at": "2026-12-23T12:28:45Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -318740,78 +318529,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-79276c19db88",
-      "idea_version": "IDEAV-adf5c697f64a6c9a",
-      "idea_version_started_at": "2026-12-22T00:42:20Z",
-      "ticker": "LLC",
-      "company": "Lendlease",
-      "exchange": "ASX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The departure of the investment chief adds to a series of executive exits, signaling ongoing instability and potential strategic drift within the company.",
-      "why_now": "The departure was reported on 2026-12-22.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 14,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-717f0fe8e6c6"
-      ],
-      "primary_source_event_id": "EVT-717f0fe8e6c6",
-      "source_headlines": [
-        "Lendlease investment chief joins long line of executive departures"
-      ],
-      "source_headline": "Lendlease investment chief joins long line of executive departures",
-      "source_url": "https://www.afr.com/street-talk/lendlease-investment-boss-gone-just-six-months-after-promotion-20261222-p61o5y?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "materiality_max": 87,
-      "newest_source_at": "2026-12-22T00:15:51Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-22T00:42:20Z",
-      "updated_at": "2026-12-22T00:42:20Z",
-      "decay_at": "2026-12-23T12:15:51Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-6b41bf2eef0a",
       "idea_version": "IDEAV-16334d8fb51da607",
       "idea_version_started_at": "2026-12-21T17:12:16Z",
@@ -318879,6 +318596,76 @@
       "surfaced_at": "2026-12-21T17:12:16Z",
       "updated_at": "2026-12-21T17:12:16Z",
       "decay_at": "2026-12-23T01:55:05Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-1ff92a65abd3",
+      "idea_version": "IDEAV-6d07163b7b06f2d4",
+      "idea_version_started_at": "2026-12-22T00:42:20Z",
+      "ticker": "GKPRF",
+      "company": "Gatekeeper Systems",
+      "exchange": "OTC Markets",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company reported record FY2026 revenue of $42.6M with 34% growth and positive adjusted EBITDA of $3.9M, signaling strong operational momentum.",
+      "why_now": "The earnings results were released on 2026-12-22.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 69,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 18,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-c2c1844813c6"
+      ],
+      "primary_source_event_id": "EVT-c2c1844813c6",
+      "source_headlines": [
+        "Gatekeeper Reports Record FY2026 Results with $42.6M Revenue, 34% Growth, and $3.9M Adjusted EBITDA | GKPRF Stock News"
+      ],
+      "source_headline": "Gatekeeper Reports Record FY2026 Results with $42.6M Revenue, 34% Growth, and $3.9M Adjusted EBITDA | GKPRF Stock News",
+      "source_url": "https://www.stocktitan.net/news/GKPRF/gatekeeper-reports-record-fy2026-results-with-42-6m-revenue-34-k9in5riwfmql.html",
+      "source_name": "Stock Titan — Latest News",
+      "materiality_max": 54,
+      "newest_source_at": "2026-12-22T00:10:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-22T00:42:20Z",
+      "updated_at": "2026-12-22T00:42:20Z",
+      "decay_at": "2026-12-23T12:10:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -319446,6 +319233,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-828c99426cfb",
+      "idea_version": "IDEAV-b1f69326ea012727",
+      "idea_version_started_at": "2026-12-22T01:28:18Z",
+      "ticker": "IRTC",
+      "company": "iRhythm Holdings",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Reaching a preliminary settlement with the DOJ removes a major legal overhang that has pressured the stock's valuation and created uncertainty regarding potential fines.",
+      "why_now": "The settlement was announced on 2026-12-22, providing immediate clarity on the company's regulatory risk profile.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-d7adda3afd90"
+      ],
+      "primary_source_event_id": "EVT-d7adda3afd90",
+      "source_headlines": [
+        "iRhythm Holdings, Inc. Reaches Preliminary Settlement With DOJ"
+      ],
+      "source_headline": "iRhythm Holdings, Inc. Reaches Preliminary Settlement With DOJ",
+      "source_url": "https://www.nasdaq.com/articles/irhythm-holdings-inc-reaches-preliminary-settlement-doj",
+      "source_name": "Nasdaq",
+      "materiality_max": 93,
+      "newest_source_at": "2026-12-22T00:18:47Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-22T01:28:18Z",
+      "updated_at": "2026-12-22T01:28:18Z",
+      "decay_at": "2026-12-23T12:18:47Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-860bed412f25",
       "idea_version": "IDEAV-c888d5030d6d0c6e",
       "idea_version_started_at": "2026-12-20T12:54:43Z",
@@ -319722,6 +319579,77 @@
       "surfaced_at": "2026-12-21T14:26:28Z",
       "updated_at": "2026-12-21T14:26:28Z",
       "decay_at": "2026-12-23T00:01:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-666d563d3c2f",
+      "idea_version": "IDEAV-1e28983e937e6cf7",
+      "idea_version_started_at": "2026-12-22T01:28:18Z",
+      "ticker": "SANA",
+      "company": "Sana Biotechnology",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The execution of a $100 million equity financing will cause immediate dilution to existing shareholders, increasing the share count and pressuring earnings per share.",
+      "why_now": "The financing was announced on 2026-12-22, and the market typically reacts to the dilutive impact immediately.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 60,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 18,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-3dcf969aaa23"
+      ],
+      "primary_source_event_id": "EVT-3dcf969aaa23",
+      "source_headlines": [
+        "Sana Biotechnology Announces Execution of $100 Million Equity Financing"
+      ],
+      "source_headline": "Sana Biotechnology Announces Execution of $100 Million Equity Financing",
+      "source_url": "https://www.nasdaq.com/articles/sana-biotechnology-announces-execution-100-million-equity-financing",
+      "source_name": "Nasdaq",
+      "materiality_max": 82,
+      "newest_source_at": "2026-12-22T00:28:45Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-22T01:28:18Z",
+      "updated_at": "2026-12-22T01:28:18Z",
+      "decay_at": "2026-12-23T12:28:45Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -321381,6 +321309,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-79276c19db88",
+      "idea_version": "IDEAV-adf5c697f64a6c9a",
+      "idea_version_started_at": "2026-12-22T00:42:20Z",
+      "ticker": "LLC",
+      "company": "Lendlease",
+      "exchange": "ASX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The departure of the investment chief adds to a series of executive exits, signaling ongoing instability and potential strategic drift within the company.",
+      "why_now": "The departure was reported on 2026-12-22.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 14,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-717f0fe8e6c6"
+      ],
+      "primary_source_event_id": "EVT-717f0fe8e6c6",
+      "source_headlines": [
+        "Lendlease investment chief joins long line of executive departures"
+      ],
+      "source_headline": "Lendlease investment chief joins long line of executive departures",
+      "source_url": "https://www.afr.com/street-talk/lendlease-investment-boss-gone-just-six-months-after-promotion-20261222-p61o5y?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "materiality_max": 87,
+      "newest_source_at": "2026-12-22T00:15:51Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-22T00:42:20Z",
+      "updated_at": "2026-12-22T00:42:20Z",
+      "decay_at": "2026-12-23T12:15:51Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-91212ff3f8b9",
       "idea_version": "IDEAV-ec8b0d923090163e",
       "idea_version_started_at": "2026-12-21T02:52:10Z",
@@ -321536,19 +321536,19 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 537,
+    "total_count": 541,
     "shown_count": 499,
-    "hidden_count": 38,
+    "hidden_count": 42,
     "side_counts": {
       "long": {
-        "total_count": 272,
+        "total_count": 274,
         "shown_count": 250,
-        "hidden_count": 22
+        "hidden_count": 24
       },
       "short": {
-        "total_count": 266,
+        "total_count": 268,
         "shown_count": 250,
-        "hidden_count": 16
+        "hidden_count": 18
       }
     },
     "retention": {
@@ -321567,6 +321567,301 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-666d563d3c2f",
+        "idea_version": "IDEAV-1e28983e937e6cf7",
+        "idea_version_started_at": "2026-12-22T01:28:18Z",
+        "ticker": "SANA",
+        "company": "Sana Biotechnology",
+        "exchange": "NASDAQ",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The execution of a $100 million equity financing will cause immediate dilution to existing shareholders, increasing the share count and pressuring earnings per share.",
+        "why_now": "The financing was announced on 2026-12-22, and the market typically reacts to the dilutive impact immediately.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 60,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 18,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "priced-in risk",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "priced",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-3dcf969aaa23"
+        ],
+        "primary_source_event_id": "EVT-3dcf969aaa23",
+        "source_headlines": [
+          "Sana Biotechnology Announces Execution of $100 Million Equity Financing"
+        ],
+        "source_headline": "Sana Biotechnology Announces Execution of $100 Million Equity Financing",
+        "source_url": "https://www.nasdaq.com/articles/sana-biotechnology-announces-execution-100-million-equity-financing",
+        "source_name": "Nasdaq",
+        "materiality_max": 82,
+        "newest_source_at": "2026-12-22T00:28:45Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-22T01:28:18Z",
+        "updated_at": "2026-12-22T01:28:18Z",
+        "decay_at": "2026-12-23T12:28:45Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-23T12:28:45Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-828c99426cfb",
+        "idea_version": "IDEAV-b1f69326ea012727",
+        "idea_version_started_at": "2026-12-22T01:28:18Z",
+        "ticker": "IRTC",
+        "company": "iRhythm Holdings",
+        "exchange": "NASDAQ",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Reaching a preliminary settlement with the DOJ removes a major legal overhang that has pressured the stock's valuation and created uncertainty regarding potential fines.",
+        "why_now": "The settlement was announced on 2026-12-22, providing immediate clarity on the company's regulatory risk profile.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-d7adda3afd90"
+        ],
+        "primary_source_event_id": "EVT-d7adda3afd90",
+        "source_headlines": [
+          "iRhythm Holdings, Inc. Reaches Preliminary Settlement With DOJ"
+        ],
+        "source_headline": "iRhythm Holdings, Inc. Reaches Preliminary Settlement With DOJ",
+        "source_url": "https://www.nasdaq.com/articles/irhythm-holdings-inc-reaches-preliminary-settlement-doj",
+        "source_name": "Nasdaq",
+        "materiality_max": 93,
+        "newest_source_at": "2026-12-22T00:18:47Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-22T01:28:18Z",
+        "updated_at": "2026-12-22T01:28:18Z",
+        "decay_at": "2026-12-23T12:18:47Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-23T12:18:47Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-79276c19db88",
+        "idea_version": "IDEAV-adf5c697f64a6c9a",
+        "idea_version_started_at": "2026-12-22T00:42:20Z",
+        "ticker": "LLC",
+        "company": "Lendlease",
+        "exchange": "ASX",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The departure of the investment chief adds to a series of executive exits, signaling ongoing instability and potential strategic drift within the company.",
+        "why_now": "The departure was reported on 2026-12-22.",
+        "conviction": 55,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 14,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-717f0fe8e6c6"
+        ],
+        "primary_source_event_id": "EVT-717f0fe8e6c6",
+        "source_headlines": [
+          "Lendlease investment chief joins long line of executive departures"
+        ],
+        "source_headline": "Lendlease investment chief joins long line of executive departures",
+        "source_url": "https://www.afr.com/street-talk/lendlease-investment-boss-gone-just-six-months-after-promotion-20261222-p61o5y?ref=rss&utm_medium=rss&utm_source=rss_feed",
+        "source_name": "Australian Financial Review",
+        "materiality_max": 87,
+        "newest_source_at": "2026-12-22T00:15:51Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-22T00:42:20Z",
+        "updated_at": "2026-12-22T00:42:20Z",
+        "decay_at": "2026-12-23T12:15:51Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-23T12:15:51Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-1ff92a65abd3",
+        "idea_version": "IDEAV-6d07163b7b06f2d4",
+        "idea_version_started_at": "2026-12-22T00:42:20Z",
+        "ticker": "GKPRF",
+        "company": "Gatekeeper Systems",
+        "exchange": "OTC Markets",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company reported record FY2026 revenue of $42.6M with 34% growth and positive adjusted EBITDA of $3.9M, signaling strong operational momentum.",
+        "why_now": "The earnings results were released on 2026-12-22.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 69,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 18,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-c2c1844813c6"
+        ],
+        "primary_source_event_id": "EVT-c2c1844813c6",
+        "source_headlines": [
+          "Gatekeeper Reports Record FY2026 Results with $42.6M Revenue, 34% Growth, and $3.9M Adjusted EBITDA | GKPRF Stock News"
+        ],
+        "source_headline": "Gatekeeper Reports Record FY2026 Results with $42.6M Revenue, 34% Growth, and $3.9M Adjusted EBITDA | GKPRF Stock News",
+        "source_url": "https://www.stocktitan.net/news/GKPRF/gatekeeper-reports-record-fy2026-results-with-42-6m-revenue-34-k9in5riwfmql.html",
+        "source_name": "Stock Titan — Latest News",
+        "materiality_max": 54,
+        "newest_source_at": "2026-12-22T00:10:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-22T00:42:20Z",
+        "updated_at": "2026-12-22T00:42:20Z",
+        "decay_at": "2026-12-23T12:10:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-23T12:10:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-50f379c78b21",
         "idea_version": "IDEAV-58a51edad51524e4",
@@ -349864,79 +350159,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-46fbcfa778af",
-        "idea_version": "IDEAV-68b8110280724141",
-        "idea_version_started_at": "2026-12-12T02:25:46Z",
-        "ticker": "ACHR",
-        "company": "Archer Aviation",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Archer Aviation received GCAA approval in the UAE, a critical regulatory milestone that validates its air taxi technology and opens a new commercial market.",
-        "why_now": "The approval was announced on 2026-12-12, providing a clear catalyst for the company's expansion strategy.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 61,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 15,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-a38bf770c04b"
-        ],
-        "primary_source_event_id": "EVT-a38bf770c04b",
-        "source_headlines": [
-          "UAE air taxis: Archer secures first-of-its-kind GCAA approval"
-        ],
-        "source_headline": "UAE air taxis: Archer secures first-of-its-kind GCAA approval",
-        "source_url": "https://gulfnews.com/business/aviation/uae-air-taxis-archer-secures-first-of-its-kind-gcaa-approval-1.500780817",
-        "source_name": "Gulf News",
-        "materiality_max": 84,
-        "newest_source_at": "2026-12-12T02:05:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-12T02:25:46Z",
-        "updated_at": "2026-12-12T02:25:46Z",
-        "decay_at": "2026-12-13T14:05:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-15T02:11:03Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-24495f8f7491",
         "idea_version": "IDEAV-0b91b5ff9e796419",
         "idea_version_started_at": "2026-12-12T02:51:43Z",
@@ -350009,79 +350231,6 @@
         "feedback": null,
         "stale": true,
         "archived_at": "2026-12-15T02:11:03Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-520c0ad182d3",
-        "idea_version": "IDEAV-44543a56200adfc3",
-        "idea_version_started_at": "2026-12-12T02:00:10Z",
-        "ticker": "HLT",
-        "company": "Hilton Worldwide Holdings Inc.",
-        "exchange": "NASDAQ",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Inclusion in the Nasdaq-100 index forces passive index-tracking funds to buy shares, creating sustained forced buying pressure.",
-        "why_now": "The index rebalance was announced on December 12, 2026, creating immediate positioning flows ahead of implementation.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 61,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 15,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "liquidity_positioning",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-81d8a0847abc"
-        ],
-        "primary_source_event_id": "EVT-81d8a0847abc",
-        "source_headlines": [
-          "Nasdaq Revamps Nasdaq-100 Index, Adds Anthropic, GM, Hilton, Kimberly-Clark, Medline"
-        ],
-        "source_headline": "Nasdaq Revamps Nasdaq-100 Index, Adds Anthropic, GM, Hilton, Kimberly-Clark, Medline",
-        "source_url": "https://www.nasdaq.com/articles/nasdaq-revamps-nasdaq-100-index-adds-anthropic-gm-hilton-kimberly-clark-medline",
-        "source_name": "Nasdaq",
-        "materiality_max": 86,
-        "newest_source_at": "2026-12-12T01:20:30Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-12T02:00:10Z",
-        "updated_at": "2026-12-12T02:00:10Z",
-        "decay_at": "2026-12-13T13:20:30Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-15T01:45:36Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
       },
@@ -358529,159 +358678,12 @@
         "archived_at": "2026-12-06T21:42:46Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-94a8b0bd0ebd",
-        "idea_version": "IDEAV-5a2939e6e8d50d01",
-        "idea_version_started_at": "2026-12-04T10:58:44Z",
-        "ticker": "AI",
-        "company": "C3.ai",
-        "exchange": "NYSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company withdrew its full-year financial forecast, signaling significant uncertainty or deterioration in its business outlook.",
-        "why_now": "The guidance withdrawal was announced on 2026-12-03.",
-        "conviction": 85,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 60,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "priced-in risk",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "priced",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-2539f4d9c60c"
-        ],
-        "primary_source_event_id": "EVT-2539f4d9c60c",
-        "source_headlines": [
-          "C3.ai Stock Plunges 19% After Hours as It Pulls Its Full-Year Forecast"
-        ],
-        "source_headline": "C3.ai Stock Plunges 19% After Hours as It Pulls Its Full-Year Forecast",
-        "source_url": "https://247wallst.com/investing/2026/12/03/c3-ai-stock-plunges-19-after-hours-as-it-pulls-its-full-year-forecast/",
-        "source_name": "24/7 Wall St.",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-03T18:38:29Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-03T11:07:13Z",
-        "updated_at": "2026-12-04T10:58:44Z",
-        "decay_at": "2026-12-05T06:38:29Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-06T18:44:35Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-a64262a5c954",
-        "idea_version": "IDEAV-a94838eb45071902",
-        "idea_version_started_at": "2026-12-03T13:45:12Z",
-        "ticker": "CVX",
-        "company": "Chevron",
-        "exchange": "NYSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company lowered its FY27 capital expenditure guidance, suggesting a more conservative outlook on production growth or project viability.",
-        "why_now": "The guidance update was released on December 3, 2026.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-22a37d2d3cad"
-        ],
-        "primary_source_event_id": "EVT-22a37d2d3cad",
-        "source_headlines": [
-          "Chevron Projects FY27 Capex Of $18.5 Bln -$19.5 Bln, Below Mid-point Of Long-term Guidance Range"
-        ],
-        "source_headline": "Chevron Projects FY27 Capex Of $18.5 Bln -$19.5 Bln, Below Mid-point Of Long-term Guidance Range",
-        "source_url": "https://www.nasdaq.com/articles/chevron-projects-fy27-capex-185-bln-195-bln-below-mid-point-long-term-guidance-range",
-        "source_name": "Nasdaq",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-03T05:29:58Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-03T13:45:12Z",
-        "updated_at": "2026-12-03T13:45:12Z",
-        "decay_at": "2026-12-04T17:29:58Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-06T05:33:51Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3575,
-    "live_count": 56,
+    "live_count": 52,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -358700,9 +358702,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 79505,
-    "news_picked_today": 840,
-    "news_dropped_today": 10473
+    "news_seen_today": 83173,
+    "news_picked_today": 849,
+    "news_dropped_today": 10968
   },
   "book_momentum": {
     "live_count": 8,
