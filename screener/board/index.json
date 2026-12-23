@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T05:04:53Z",
+  "generated_at": "2026-12-23T05:19:26Z",
   "inbox": [
     {
       "inbox_id": "INB-20261223-237",
@@ -1492,6 +1492,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261223-265",
+      "headline": "US Intelligence Finds Restricted Nvidia AI Chips In Iranian Drones Used Against US Military Sites, Exposing Global Smuggling Networks",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/tech/us-intelligence-finds-restricted-nvidia-chips-in-iranian-drones-raising-fresh-concerns-over-semiconductor-smuggling",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-23T04:21:30Z",
+      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
+      "prelim_note": "US intelligence confirmed restricted Nvidia AI chips in Iranian military drones targeting US military sites, exposing export-control violation and triggering regulatory enforcement and license tightening risk for Nvidia.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "US intelligence confirmed restricted Nvidia AI chips in Iranian military drones targeting US military sites, exposing export-control violation and triggering regulatory enforcement and license tightening risk for Nvidia.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "regulatory",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": "NVDA",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261223-222",
       "headline": "RRE: High-Grade Tungsten in Maiden Drilling at Moonlight [price-sensitive]",
       "headline_en": null,
@@ -1927,55 +1977,6 @@
           "name": "SK hynix",
           "ticker": null,
           "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261223-253",
-      "headline": "Tesla sued over 2025 crash that killed US doctor after driver-assistance tech failure",
-      "headline_en": null,
-      "url": "https://www.khaleejtimes.com/business/auto/tesla-sued-2025-crash-us-doctor-killing-driver-assistance-tech-failure",
-      "source_name": "Khaleej Times — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T04:09:38Z",
-      "sweep_file": "screener/inbox/2026-12-23_sweep.json",
-      "prelim_note": "A lawsuit alleging failure of driver-assistance technology poses legal and reputational risk to Tesla.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "A lawsuit alleging failure of driver-assistance technology poses legal and reputational risk to Tesla.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tesla",
-          "ticker": null,
-          "listing_country": "US"
         }
       ],
       "size_bucket": "mega",
@@ -359551,9 +359552,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3194,
-    "news_picked_today": 336,
-    "news_dropped_today": 2190
+    "news_seen_today": 3367,
+    "news_picked_today": 352,
+    "news_dropped_today": 2347
   },
   "book_momentum": {
     "live_count": 8,
