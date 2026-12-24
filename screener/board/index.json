@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T01:41:55Z",
+  "generated_at": "2026-12-24T01:51:49Z",
   "inbox": [
     {
       "inbox_id": "INB-20261224-001",
@@ -43,6 +43,55 @@
           "name": "CIG",
           "ticker": "06166",
           "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261224-104",
+      "headline": "ASX rises; G8 plunges 30pc as Majority Capital exclusivity expires",
+      "headline_en": null,
+      "url": "https://www.afr.com/markets/equity-markets/asx-to-rise-wall-st-higher-as-trading-volume-thins-20261224-p61ol3?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T01:41:55Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "G8 shares plunged 30% following the expiration of exclusivity for a potential acquisition deal.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "G8 shares plunged 30% following the expiration of exclusivity for a potential acquisition deal.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "G8",
+          "ticker": null,
+          "listing_country": "AU"
         }
       ],
       "size_bucket": "unknown",
@@ -1480,6 +1529,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261224-103",
+      "headline": "Exclusive: Banking Corporate Governance Reform Bill, 2026 proposes raising FDI limit in PSU banks to 49%",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/business/exclusive-banking-corporate-governance-reform-bill-2026-proposes-raising-fdi-limit-in-psu-banks-to-49-20059918.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T01:44:44Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "The proposed bill to raise FDI limits in PSU banks to 49% represents a significant regulatory shift for the Indian banking sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 86,
+      "triage_reason": "The proposed bill to raise FDI limits in PSU banks to 49% represents a significant regulatory shift for the Indian banking sector.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261224-041",
       "headline": "Tom Lee defends $188 million Bitmine pay package as shares and ether suffer steep losses",
       "headline_en": null,
@@ -1856,104 +1948,6 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-100",
-      "headline": "Carlsberg India Set to Debut as Liquor Makers Line Up IPOs",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-24/carlsberg-india-set-to-debut-as-liquor-makers-line-up-ipos",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T01:30:00Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "Carlsberg India is preparing for an IPO, signaling a potential capital market entry.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 82,
-      "triage_reason": "Carlsberg India is preparing for an IPO, signaling a potential capital market entry.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Carlsberg India",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-055",
-      "headline": "대우건설, 보령시와 수소연료전지 사업 맞손",
-      "headline_en": "Daewoo E&C joins hands with Boryeong City for hydrogen fuel cell business",
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284584",
-      "source_name": "Business Korea — All Articles (CDN)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T00:14:21Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "Daewoo E&C signed a partnership agreement with Boryeong City for a hydrogen fuel cell project.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 82,
-      "triage_reason": "Daewoo E&C signed a partnership agreement with Boryeong City for a hydrogen fuel cell project.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Daewoo E&C",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -360991,9 +360985,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 523,
-    "news_picked_today": 109,
-    "news_dropped_today": 414
+    "news_seen_today": 559,
+    "news_picked_today": 113,
+    "news_dropped_today": 446
   },
   "book_momentum": {
     "live_count": 8,
