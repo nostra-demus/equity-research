@@ -1,26 +1,26 @@
 {
-  "generated_at": "2026-12-24T09:28:08Z",
+  "generated_at": "2026-12-24T09:44:46Z",
   "inbox": [
     {
-      "inbox_id": "INB-20261224-359",
-      "headline": "HUISHENG INTL (01340): Notification Letter and Change Request Form to Registered Shareholders - Notice of publication of Circular (Very Substantial Acquisition in relation to the acquisition of 100% equity interest in Shanghai Jingguan Intelligent Technology co., Ltd.), Notice of EGM and Proxy Form",
+      "inbox_id": "INB-20261224-371",
+      "headline": "HUISHENG INTL (01340): Notification Letter and Request Form to Non-Registered Holders - Notice of publication of Circular (Very Substantial Acquisition in relation to the acquisition of 100% equity interest in Shanghai Jingguan Intelligent Technology co., Ltd.) and Notice of EGM",
       "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1224/2026122400694.pdf",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1224/2026122400734.pdf",
       "source_name": "HKEXnews (HK Exchange Filing)",
       "input_nature": "exchange_announcement",
-      "found_at": "2026-12-24T09:06:00Z",
+      "found_at": "2026-12-24T09:11:00Z",
       "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "HUISHENG INTL acquiring 100% of Shanghai Jingguan Intelligent Technology classified as 'Very Substantial Acquisition' under HK Listing Rules, triggering material-transaction threshold and requiring EGM approval; deal value undisclosed.",
+      "prelim_note": "Huisheng International announced 100% acquisition of Shanghai Jingguan Intelligent Technology classified as Very Substantial Acquisition under HK rules; deal value not specified.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 100,
-      "triage_reason": "HUISHENG INTL acquiring 100% of Shanghai Jingguan Intelligent Technology classified as 'Very Substantial Acquisition' under HK Listing Rules, triggering material-transaction threshold and requiring EGM approval; deal value undisclosed.",
+      "triage_reason": "Huisheng International announced 100% acquisition of Shanghai Jingguan Intelligent Technology classified as Very Substantial Acquisition under HK rules; deal value not specified.",
       "region": "CN",
       "relevance": "material",
-      "materiality_pre_score": 75,
+      "materiality_pre_score": 70,
       "rank_factors": {
-        "materiality": 75,
+        "materiality": 70,
         "source_tier": 8,
         "scope": 5,
         "event": 9,
@@ -40,9 +40,14 @@
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "HUISHENG INTL",
+          "name": "Huisheng International",
           "ticker": "01340",
           "listing_country": "HK"
+        },
+        {
+          "name": "Shanghai Jingguan Intelligent Technology",
+          "ticker": null,
+          "listing_country": "CN"
         }
       ],
       "size_bucket": "unknown",
@@ -198,6 +203,65 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261224-374",
+      "headline": "Imperial Brands' board backs $38bn takeover bid from Japan Tobacco, Altria",
+      "headline_en": null,
+      "url": "https://asia.nikkei.com/business/business-deals/imperial-brands-board-backs-38bn-takeover-bid-from-japan-tobacco-altria",
+      "source_name": "Nikkei Asia",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T09:40:00Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "Japan Tobacco and Altria announce a $38 billion takeover bid for Imperial Brands, backed by its board, fundamentally changing the company's capital structure and investment thesis.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Japan Tobacco and Altria announce a $38 billion takeover bid for Imperial Brands, backed by its board, fundamentally changing the company's capital structure and investment thesis.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 78,
+      "rank_factors": {
+        "materiality": 78,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 7,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Imperial Brands",
+          "ticker": null,
+          "listing_country": "GB"
+        },
+        {
+          "name": "Japan Tobacco",
+          "ticker": null,
+          "listing_country": "JP"
+        },
+        {
+          "name": "Altria",
+          "ticker": "MO",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1951,55 +2015,6 @@
         {
           "name": "ARC",
           "ticker": "ARC",
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-022",
-      "headline": "CHM: Board and Creditor Negotiations Update",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.CHM?key=2924-03178711-2A1718960",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-24T00:11:10Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "The company is in active negotiations with creditors, indicating potential financial distress.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "The company is in active negotiations with creditors, indicating potential financial distress.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "default_distress",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "CHM",
-          "ticker": null,
           "listing_country": "AU"
         }
       ],
@@ -320108,77 +320123,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-473edc32f908",
-      "idea_version": "IDEAV-939f7e1bfaef14cc",
-      "idea_version_started_at": "2026-12-22T21:54:49Z",
-      "ticker": "COL",
-      "company": "Coles Group",
-      "exchange": "ASX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company issued a 1H27 trading update that provides specific guidance on supermarket performance, allowing for a recalibration of revenue and margin expectations.",
-      "why_now": "The guidance update was released on 2026-12-22 and is currently being digested by the market.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-81cb9b0e9bbb"
-      ],
-      "primary_source_event_id": "EVT-81cb9b0e9bbb",
-      "source_headlines": [
-        "COL: 1H27 Supermarkets Trading and Guidance Update [price-sensitive]"
-      ],
-      "source_headline": "COL: 1H27 Supermarkets Trading and Guidance Update [price-sensitive]",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.COL?key=2924-03178021-3A709665",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-22T21:32:10Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-22T21:54:49Z",
-      "updated_at": "2026-12-22T21:54:49Z",
-      "decay_at": "2026-12-24T09:32:10Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-6a108fe22512",
       "idea_version": "IDEAV-ad4bbfe830368c3e",
       "idea_version_started_at": "2026-12-23T04:26:45Z",
@@ -322526,6 +322470,77 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-473edc32f908",
+      "idea_version": "IDEAV-939f7e1bfaef14cc",
+      "idea_version_started_at": "2026-12-22T21:54:49Z",
+      "ticker": "COL",
+      "company": "Coles Group",
+      "exchange": "ASX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company issued a 1H27 trading update that provides specific guidance on supermarket performance, allowing for a recalibration of revenue and margin expectations.",
+      "why_now": "The guidance update was released on 2026-12-22 and is currently being digested by the market.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-81cb9b0e9bbb"
+      ],
+      "primary_source_event_id": "EVT-81cb9b0e9bbb",
+      "source_headlines": [
+        "COL: 1H27 Supermarkets Trading and Guidance Update [price-sensitive]"
+      ],
+      "source_headline": "COL: 1H27 Supermarkets Trading and Guidance Update [price-sensitive]",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.COL?key=2924-03178021-3A709665",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-22T21:32:10Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-22T21:54:49Z",
+      "updated_at": "2026-12-22T21:54:49Z",
+      "decay_at": "2026-12-24T09:32:10Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-33b530d06c04",
       "idea_version": "IDEAV-bb84e19de7c99479",
       "idea_version_started_at": "2026-12-22T13:57:05Z",
@@ -323754,14 +323769,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 534,
+    "total_count": 535,
     "shown_count": 498,
-    "hidden_count": 36,
+    "hidden_count": 37,
     "side_counts": {
       "long": {
-        "total_count": 267,
+        "total_count": 268,
         "shown_count": 250,
-        "hidden_count": 17
+        "hidden_count": 18
       },
       "short": {
         "total_count": 269,
@@ -323785,6 +323800,80 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-473edc32f908",
+        "idea_version": "IDEAV-939f7e1bfaef14cc",
+        "idea_version_started_at": "2026-12-22T21:54:49Z",
+        "ticker": "COL",
+        "company": "Coles Group",
+        "exchange": "ASX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company issued a 1H27 trading update that provides specific guidance on supermarket performance, allowing for a recalibration of revenue and margin expectations.",
+        "why_now": "The guidance update was released on 2026-12-22 and is currently being digested by the market.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 20,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-81cb9b0e9bbb"
+        ],
+        "primary_source_event_id": "EVT-81cb9b0e9bbb",
+        "source_headlines": [
+          "COL: 1H27 Supermarkets Trading and Guidance Update [price-sensitive]"
+        ],
+        "source_headline": "COL: 1H27 Supermarkets Trading and Guidance Update [price-sensitive]",
+        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.COL?key=2924-03178021-3A709665",
+        "source_name": "ASX (Australia Exchange Filing)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-22T21:32:10Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-22T21:54:49Z",
+        "updated_at": "2026-12-22T21:54:49Z",
+        "decay_at": "2026-12-24T09:32:10Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-24T09:32:10Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-12f13a762bfa",
         "idea_version": "IDEAV-f2f3474504619a20",
@@ -352230,82 +352319,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-da5f6eaf39f7",
-        "idea_version": "IDEAV-87cb0c816b0243c8",
-        "idea_version_started_at": "2026-12-12T08:41:53Z",
-        "ticker": "MERL",
-        "company": "Merlin Entertainments",
-        "exchange": "LSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Lego's parent company is taking full control of Merlin Entertainments, which operates theme parks and attractions.",
-        "why_now": "Lego's parent company has announced its intention to take full control of Merlin Entertainments.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "price and market expectations",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "unknown",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-28e15d9e10c8"
-        ],
-        "primary_source_event_id": "EVT-28e15d9e10c8",
-        "source_headlines": [
-          "Lego lands London Eye with swoop on Merlin......as Danish family takes back control of its theme parks"
-        ],
-        "source_headline": "Lego lands London Eye with swoop on Merlin......as Danish family takes back control of its theme parks",
-        "source_url": "https://www.thisismoney.co.uk/money/markets/article-16364351/Lego-lands-London-Eye-swoop-Merlin-Danish-family-takes-control-theme-parks.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-        "source_name": "This is Money (Daily Mail) — Markets",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-12T08:25:09Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-12T08:41:53Z",
-        "updated_at": "2026-12-12T08:41:53Z",
-        "decay_at": "2026-12-13T20:25:09Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-15T10:51:50Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-263619da5fbd",
         "idea_version": "IDEAV-8ea9b05a0b6d2a8c",
         "idea_version_started_at": "2026-12-12T07:52:43Z",
@@ -360796,7 +360809,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3604,
-    "live_count": 62,
+    "live_count": 61,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -360815,9 +360828,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 52223,
-    "news_picked_today": 507,
-    "news_dropped_today": 8712
+    "news_seen_today": 58783,
+    "news_picked_today": 513,
+    "news_dropped_today": 8874
   },
   "book_momentum": {
     "live_count": 8,
