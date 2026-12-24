@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T23:52:03Z",
+  "generated_at": "2026-12-24T23:54:58Z",
   "inbox": [
     {
       "inbox_id": "INB-20261224-512",
@@ -1154,6 +1154,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261224-590",
+      "headline": "Giant airship company goes into administration",
+      "headline_en": null,
+      "url": "https://www.bbc.co.uk/news/articles/c5n442ll0mgmo?at_medium=RSS&at_campaign=rss",
+      "source_name": "BBC News — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T13:34:28Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "Hybrid Air Vehicles has entered administration, representing a total loss of equity value.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Hybrid Air Vehicles has entered administration, representing a total loss of equity value.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 2,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Hybrid Air Vehicles",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261224-504",
       "headline": "Imperial Brands provisionally backs ‘final’ $38.5-billion Altria, Japan Tobacco takeover bid",
       "headline_en": null,
@@ -1979,55 +2028,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-343",
-      "headline": "Goldman Sachs to Buy Korea’s Top Navigation App for $449 Million",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-24/goldman-sachs-to-buy-korea-s-top-navigation-app-for-449-million",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T07:28:18Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "Goldman Sachs to acquire Korea's top navigation app for a quantified $449 million.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Goldman Sachs to acquire Korea's top navigation app for a quantified $449 million.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Goldman Sachs",
-          "ticker": "GS",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -360625,9 +360625,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 736372,
-    "news_picked_today": 1405,
-    "news_dropped_today": 14702
+    "news_seen_today": 737728,
+    "news_picked_today": 1412,
+    "news_dropped_today": 14719
   },
   "book_momentum": {
     "live_count": 8,
