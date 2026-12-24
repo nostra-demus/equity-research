@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T04:25:14Z",
+  "generated_at": "2026-12-24T04:32:14Z",
   "inbox": [
     {
       "inbox_id": "INB-20261224-001",
@@ -1289,6 +1289,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261224-247",
+      "headline": "Abu Dhabi’s Lunate joins new ownership of Britain’s RAC as investors exit",
+      "headline_en": null,
+      "url": "https://www.arabianbusiness.com/business/abu-dhabis-lunate-joins-new-ownership-of-britains-rac-as-investors-exit",
+      "source_name": "Arabian Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T04:12:56Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "Abu Dhabi's Lunate is joining the ownership of the UK's RAC as existing investors exit, a major cross-border M&A transaction.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "Abu Dhabi's Lunate is joining the ownership of the UK's RAC as existing investors exit, a major cross-border M&A transaction.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Lunate",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "RAC Limited",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261224-227",
       "headline": "AXP: AXP EXITS COLORADO OPERATIONS TO FOCUS ON OKLAHOMA OIL & GAS [price-sensitive]",
       "headline_en": null,
@@ -1622,6 +1676,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261224-228",
+      "headline": "Telecom giant Veon targets rural Pakistan with loss-making Apna bank buyout",
+      "headline_en": null,
+      "url": "https://asia.nikkei.com/business/telecommunication/telecom-giant-veon-targets-rural-pakistan-with-loss-making-apna-bank-buyout",
+      "source_name": "Nikkei Asia",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T04:29:07Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "Veon is acquiring a loss-making bank in Pakistan, which may impact its capital allocation and operational risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "Veon is acquiring a loss-making bank in Pakistan, which may impact its capital allocation and operational risk.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Veon",
+          "ticker": null,
+          "listing_country": "JP"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261224-136",
       "headline": "ART buys into $5bn renewable play with AGL, Morrison",
       "headline_en": null,
@@ -1868,105 +1971,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-088",
-      "headline": "Keystone Realtors shares in focus after Marubeni tie-up, acquisition of full control in Luceat",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/keystone-realtors-share-price-rustomjee-marubeni-tie-up-commercial-residential-real-estate-japan-mmr-impact-20059912.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T01:23:46Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "Keystone Realtors is entering a strategic partnership with Marubeni and acquiring full control of Luceat, which expands its operational footprint.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "Keystone Realtors is entering a strategic partnership with Marubeni and acquiring full control of Luceat, which expands its operational footprint.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna",
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Keystone Realtors",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-029",
-      "headline": "AAR Corp. Files Pro Forma Financial Information Regarding Acquisition of MRO Holdings",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/aar-corp-files-pro-forma-financial-information-regarding-acquisition-mro-holdings",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T23:49:26Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "AAR Corp filed pro forma financials for its acquisition of MRO Holdings, providing transparency on the deal's impact.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "AAR Corp filed pro forma financials for its acquisition of MRO Holdings, providing transparency on the deal's impact.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "AAR Corp",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -361068,9 +361072,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1677,
-    "news_picked_today": 297,
-    "news_dropped_today": 1370
+    "news_seen_today": 1775,
+    "news_picked_today": 318,
+    "news_dropped_today": 1447
   },
   "book_momentum": {
     "live_count": 8,
