@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T21:43:54Z",
+  "generated_at": "2026-12-24T21:45:03Z",
   "inbox": [
     {
       "inbox_id": "INB-20261224-512",
@@ -553,6 +553,55 @@
           "name": "Japan Tobacco",
           "ticker": null,
           "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261224-533",
+      "headline": "South Korean memory giant SK Hynix earmarks $10B for AI expansion",
+      "headline_en": null,
+      "url": "https://www.theregister.com/systems/2026/12/24/south-korean-memory-giant-sk-hynix-earmarks-10b-for-ai-expansion/5318424",
+      "source_name": "The Register",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T18:28:16Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "SK Hynix announced a major $10B capital expenditure for AI capacity expansion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SK Hynix announced a major $10B capital expenditure for AI capacity expansion.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 3,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SK Hynix",
+          "ticker": null,
+          "listing_country": "KR"
         }
       ],
       "size_bucket": "large",
@@ -1993,55 +2042,6 @@
           "name": "SK Hynix",
           "ticker": null,
           "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-304",
-      "headline": "Imperial Brands receives 'best and final' £30bn takeover offer as bid deadline nears",
-      "headline_en": null,
-      "url": "https://www.thisismoney.co.uk/money/markets/article-16391625/Imperial-Brands-receives-best-final-30bn-takeover-offer-bid-deadline-nears.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-      "source_name": "This is Money (Daily Mail) — Markets",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T06:00:52Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "A £30bn takeover offer for Imperial Brands is a major M&A event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "A £30bn takeover offer for Imperial Brands is a major M&A event.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Imperial Brands",
-          "ticker": null,
-          "listing_country": "GB"
         }
       ],
       "size_bucket": "large",
@@ -360854,9 +360854,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 667208,
-    "news_picked_today": 1108,
-    "news_dropped_today": 13871
+    "news_seen_today": 670270,
+    "news_picked_today": 1116,
+    "news_dropped_today": 13887
   },
   "book_momentum": {
     "live_count": 8,
