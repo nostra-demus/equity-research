@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T10:39:26Z",
+  "generated_at": "2026-12-24T10:48:31Z",
   "inbox": [
     {
       "inbox_id": "INB-20261224-371",
@@ -200,6 +200,56 @@
           "name": "CIG",
           "ticker": "06166",
           "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261224-472",
+      "headline": "IRH Global Trading to invest $1.25 billion in Essar Energy Platform",
+      "headline_en": null,
+      "url": "https://gulfnews.com/business/irh-global-trading-to-invest-125-billion-in-essar-energy-platform-1.500794969",
+      "source_name": "Gulf News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T09:55:18Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "IRH Global Trading is investing $1.25 billion into Essar Energy Platform.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "IRH Global Trading is investing $1.25 billion into Essar Energy Platform.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna",
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Essar Energy",
+          "ticker": null,
+          "listing_country": null
         }
       ],
       "size_bucket": "unknown",
@@ -1992,55 +2042,6 @@
           "name": "Anglo American",
           "ticker": null,
           "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-049",
-      "headline": "Fortescue warns of sales cut after agreeing China price deal",
-      "headline_en": null,
-      "url": "https://www.afr.com/companies/mining/fortescue-warns-of-sales-cut-after-agreeing-china-price-deal-20261224-p61omf?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T00:31:22Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "Fortescue warned of a sales cut following a pricing agreement in China, directly impacting revenue expectations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Fortescue warned of a sales cut following a pricing agreement in China, directly impacting revenue expectations.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Fortescue",
-          "ticker": null,
-          "listing_country": "AU"
         }
       ],
       "size_bucket": "large",
@@ -360777,9 +360778,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 64910,
-    "news_picked_today": 642,
-    "news_dropped_today": 9681
+    "news_seen_today": 65364,
+    "news_picked_today": 666,
+    "news_dropped_today": 9801
   },
   "book_momentum": {
     "live_count": 8,
