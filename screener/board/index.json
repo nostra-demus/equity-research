@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T01:37:39Z",
+  "generated_at": "2026-12-24T01:41:55Z",
   "inbox": [
     {
       "inbox_id": "INB-20261224-001",
@@ -51,31 +51,31 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261224-096",
-      "headline": "(URGENT) Supreme Court finalizes 944 bln won in SK Group chief's asset division with ex-wife",
+      "inbox_id": "INB-20261224-102",
+      "headline": "Supreme Court finalizes 944 bln won in SK Group chief's asset division with ex-wife",
       "headline_en": null,
-      "url": "https://en.yna.co.kr/view/AEN20261224002100315",
+      "url": "https://en.yna.co.kr/view/AEN20261224002200315",
       "source_name": "Yonhap News Agency — All News (English)",
       "input_nature": "news_headline",
-      "found_at": "2026-12-24T01:29:40Z",
+      "found_at": "2026-12-24T01:31:27Z",
       "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "The Supreme Court finalized a 944 billion won asset division ruling against the SK Group chief, impacting personal wealth and potential corporate governance stability.",
+      "prelim_note": "The Supreme Court finalized a 944 billion won asset division settlement for the SK Group chief, impacting personal wealth and potentially corporate governance.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 100,
-      "triage_reason": "The Supreme Court finalized a 944 billion won asset division ruling against the SK Group chief, impacting personal wealth and potential corporate governance stability.",
+      "triage_reason": "The Supreme Court finalized a 944 billion won asset division settlement for the SK Group chief, impacting personal wealth and potentially corporate governance.",
       "region": "KR",
       "relevance": "material",
-      "materiality_pre_score": 70,
+      "materiality_pre_score": 75,
       "rank_factors": {
-        "materiality": 70,
+        "materiality": 75,
         "source_tier": 0,
         "scope": 6,
         "event": 6,
         "size": 2,
         "recency": 5,
-        "materiality_label_floor": 15,
+        "materiality_label_floor": 10,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
@@ -1677,6 +1677,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261224-097",
+      "headline": "Evernode to shut down and relaunch after hack, warns against buying EVR",
+      "headline_en": null,
+      "url": "https://cointelegraph.com/news/evernode-to-shut-down-and-relaunch-after-hack-warns-against-buying-evr?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source_name": "Cointelegraph",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T01:28:26Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "Evernode is shutting down and relaunching following a hack, with a warning against purchasing the EVR token.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 83,
+      "triage_reason": "Evernode is shutting down and relaunching following a hack, with a warning against purchasing the EVR token.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Evernode",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261224-071",
       "headline": "Bengal's Chinakuri mine blast: Police arrest all 10 accused, 20 workers still feared trapped",
       "headline_en": null,
@@ -1769,6 +1818,98 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261224-101",
+      "headline": "Takaichi’s record budget allays bond fears while risks remain",
+      "headline_en": null,
+      "url": "https://www.japantimes.co.jp/business/2026/12/24/takaichi-fiscal-health-investors/",
+      "source_name": "The Japan Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T01:34:00Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "Japan's record budget announcement is intended to stabilize bond market concerns.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 82,
+      "triage_reason": "Japan's record budget announcement is intended to stabilize bond market concerns.",
+      "region": "JP",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261224-100",
+      "headline": "Carlsberg India Set to Debut as Liquor Makers Line Up IPOs",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-24/carlsberg-india-set-to-debut-as-liquor-makers-line-up-ipos",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T01:30:00Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "Carlsberg India is preparing for an IPO, signaling a potential capital market entry.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 82,
+      "triage_reason": "Carlsberg India is preparing for an IPO, signaling a potential capital market entry.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Carlsberg India",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261224-055",
       "headline": "대우건설, 보령시와 수소연료전지 사업 맞손",
       "headline_en": "Daewoo E&C joins hands with Boryeong City for hydrogen fuel cell business",
@@ -1813,148 +1954,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-010",
-      "headline": "CONCORD NE (00182): SUPPLEMENTAL ANNOUNCEMENT IN RELATION TO THE DISCLOSEABLE TRANSACTION DISPOSAL OF TARGET COMPANY",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1224/2026122400017.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-23T23:16:00Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "Concord NE issued a supplemental announcement regarding a previously disclosed disposal of a target company.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 81,
-      "triage_reason": "Concord NE issued a supplemental announcement regarding a previously disclosed disposal of a target company.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Concord NE",
-          "ticker": "00182",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-073",
-      "headline": "UAE exits Trump-linked crypto stake ahead of Democrat takeover",
-      "headline_en": null,
-      "url": "https://www.businesstimes.com.sg/companies-markets/uae-exits-trump-linked-crypto-stake-ahead-democrat-takeover",
-      "source_name": "The Business Times (Singapore)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T01:11:18Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "The UAE sovereign wealth fund is divesting a crypto stake linked to Donald Trump, signaling a shift in political-financial alignment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 81,
-      "triage_reason": "The UAE sovereign wealth fund is divesting a crypto stake linked to Donald Trump, signaling a shift in political-financial alignment.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "World Liberty Financial",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-078",
-      "headline": "China Threatens to Retaliate Against US Over Latest Tech Curbs",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-24/china-threatens-to-retaliate-against-us-over-latest-tech-curbs",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T01:02:45Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "Escalating trade tensions and threats of retaliation create significant operational risk for multinational tech firms.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 81,
-      "triage_reason": "Escalating trade tensions and threats of retaliation create significant operational risk for multinational tech firms.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory",
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -360992,9 +360991,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 505,
-    "news_picked_today": 103,
-    "news_dropped_today": 402
+    "news_seen_today": 523,
+    "news_picked_today": 109,
+    "news_dropped_today": 414
   },
   "book_momentum": {
     "live_count": 8,
