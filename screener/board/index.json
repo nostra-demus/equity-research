@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T15:20:18Z",
+  "generated_at": "2026-12-24T15:26:36Z",
   "inbox": [
     {
       "inbox_id": "INB-20261224-512",
@@ -499,6 +499,55 @@
           "name": "TMAP Mobility",
           "ticker": null,
           "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261224-522",
+      "headline": "Masco Corporation Acquires Liquid Nails, Homax And Mulco For $725 Mln",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/masco-corporation-acquires-liquid-nails-homax-and-mulco-725-mln",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T14:23:08Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "Masco Corporation is acquiring Liquid Nails, Homax, and Mulco for $725 million.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Masco Corporation is acquiring Liquid Nails, Homax, and Mulco for $725 million.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Masco Corporation",
+          "ticker": null,
+          "listing_country": "US"
         }
       ],
       "size_bucket": "large",
@@ -1996,55 +2045,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-286",
-      "headline": "Singapore to charge Megaspeed under law for corruption and serious crimes",
-      "headline_en": null,
-      "url": "https://www.businesstimes.com.sg/companies-markets/singapore-charge-megaspeed-under-law-corruption-and-serious-crimes",
-      "source_name": "The Business Times (Singapore)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T04:47:06Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "The company faces formal charges for corruption and serious crimes, which poses a significant legal and operational risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "The company faces formal charges for corruption and serious crimes, which poses a significant legal and operational risk.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Megaspeed",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -360928,9 +360928,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 330408,
-    "news_picked_today": 916,
-    "news_dropped_today": 11351
+    "news_seen_today": 333209,
+    "news_picked_today": 920,
+    "news_dropped_today": 11395
   },
   "book_momentum": {
     "live_count": 8,
