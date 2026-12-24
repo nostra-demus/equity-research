@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T03:12:32Z",
+  "generated_at": "2026-12-24T03:22:43Z",
   "inbox": [
     {
       "inbox_id": "INB-20261224-001",
@@ -46,6 +46,60 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261224-183",
+      "headline": "Abu Dhabi’s XRG adds Woodside’s $30b Browse to Australian gas plans",
+      "headline_en": null,
+      "url": "https://www.afr.com/companies/energy/abu-dhabi-s-xrg-adds-woodside-s-30b-browse-to-australian-gas-plans-20261224-p61oo0?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T03:10:53Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "XRG is pursuing a $30 billion gas project involving Woodside, representing a major capital investment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "XRG is pursuing a $30 billion gas project involving Woodside, representing a major capital investment.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Woodside Energy",
+          "ticker": null,
+          "listing_country": "AU"
+        },
+        {
+          "name": "XRG",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1808,6 +1862,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261224-182",
+      "headline": "Secondary explosions risk after at least 2 killed in chemical plant blast in Shanxi, China",
+      "headline_en": null,
+      "url": "https://www.scmp.com/news/china/politics/article/3379195/secondary-explosions-risk-after-least-2-killed-chemical-plant-blast-shanxi-china",
+      "source_name": "South China Morning Post",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T03:10:30Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "Chemical plant explosion in Shanxi poses operational and safety risk at the facility.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "Chemical plant explosion in Shanxi poses operational and safety risk at the facility.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Unknown Chemical Plant",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261224-125",
       "headline": "Church & Dwight Co., Inc. Announced Departure of Executive Vice President, U.S. Domestic President Charles R. Raup",
       "headline_en": null,
@@ -1852,104 +1955,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-127",
-      "headline": "BRC Group Holdings, Inc. Launches Exchange Offers for Up to $200 million of Senior Notes",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/brc-group-holdings-inc-launches-exchange-offers-200-million-senior-notes",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T01:48:31Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "Company launches exchange offers for $200 million of senior notes.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Company launches exchange offers for $200 million of senior notes.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "debt_credit",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "BRC Group Holdings, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-093",
-      "headline": "Svatantra lists at 2% premium, microfin co valued at Rs 10.4k cr",
-      "headline_en": null,
-      "url": "https://timesofindia.indiatimes.com/business/india-business/svatantra-lists-at-2-premium-microfin-co-valued-at-rs-10-4k-cr/articleshow/137000337.cms",
-      "source_name": "The Times of India (Business)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T01:28:56Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "Svatantra Microfin listed on the exchange with a valuation of Rs 10.4k crore.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Svatantra Microfin listed on the exchange with a valuation of Rs 10.4k crore.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Svatantra Microfin",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -361051,9 +361056,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1026,
-    "news_picked_today": 214,
-    "news_dropped_today": 812
+    "news_seen_today": 1066,
+    "news_picked_today": 221,
+    "news_dropped_today": 845
   },
   "book_momentum": {
     "live_count": 8,
