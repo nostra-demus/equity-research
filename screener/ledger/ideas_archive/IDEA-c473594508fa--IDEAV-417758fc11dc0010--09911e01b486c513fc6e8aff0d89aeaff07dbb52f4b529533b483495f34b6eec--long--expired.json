@@ -1,25 +1,25 @@
 {
   "schema_version": "idea-archive/v1",
-  "archived_at": "2026-12-14T16:04:42Z",
+  "archived_at": "2026-12-24T12:14:04Z",
   "archive_reason": "expired_pruned",
   "snapshot": {
-    "idea_id": "IDEA-a9298e52d892",
-    "idea_version": "IDEAV-d8f61544598ceb56",
-    "idea_version_started_at": "2026-12-11T17:06:38Z",
-    "ticker": "LAES",
-    "company": "SEALSQ Corp",
-    "exchange": "NASDAQ",
+    "idea_id": "IDEA-c473594508fa",
+    "idea_version": "IDEAV-417758fc11dc0010",
+    "idea_version_started_at": "2026-12-21T14:26:28Z",
+    "ticker": "DD",
+    "company": "DuPont de Nemours, Inc.",
+    "exchange": "NYSE",
     "ticker_verified": true,
     "listing_verified": true,
     "liquidity_verified": false,
     "listing_verification_source": "yahoo_symbol_directory",
     "direction": "long",
     "pair_with": null,
-    "reason": "The company provided strong forward-looking guidance, projecting FY2027 revenue between $45 million and $55 million, representing significant growth over the $28.5 million expected for FY2026.",
-    "why_now": "The guidance was released today, December 11, 2026.",
-    "conviction": 70,
+    "reason": "DuPont is acquiring Nelipak for $1.63 billion to expand its high-margin healthcare packaging portfolio.",
+    "why_now": "The acquisition was announced on December 21, 2026.",
+    "conviction": 65,
     "conviction_basis": "pre_edge_proxy",
-    "trade_score": 66,
+    "trade_score": 60,
     "trade_score_basis": "event_driven_v3",
     "trade_score_breakdown": {
       "evidence": 14,
@@ -34,6 +34,7 @@
     "missing_checks": [
       "live liquidity",
       "dated catalyst",
+      "priced-in risk",
       "independent confirmation",
       "live price, liquidity, and consensus"
     ],
@@ -46,31 +47,31 @@
       "basis": "not_enough_outcomes",
       "evidenceIds": []
     },
-    "priced_in": "room",
+    "priced_in": "priced",
     "thesis_type": "company_specific",
     "origin_type": "wire",
     "source_themes": [],
     "source_event_ids": [
-      "EVT-9c0a4e14c91c"
+      "EVT-61d8ca5dbbd5"
     ],
-    "primary_source_event_id": "EVT-9c0a4e14c91c",
+    "primary_source_event_id": "EVT-61d8ca5dbbd5",
     "source_headlines": [
-      "SEALSQ Corp Expects FY2026 Revenue of At Least $28.5 Million and Announces FY2027 Guidance of $45 Million to $55 Million"
+      "DuPont to Acquire Healthcare Packaging Firm Nelipak From Kohlberg for $1.63 Billion"
     ],
-    "source_headline": "SEALSQ Corp Expects FY2026 Revenue of At Least $28.5 Million and Announces FY2027 Guidance of $45 Million to $55 Million",
-    "source_url": "https://www.nasdaq.com/articles/sealsq-corp-expects-fy2026-revenue-least-285-million-and-announces-fy2027-guidance-45",
-    "source_name": "Nasdaq",
+    "source_headline": "DuPont to Acquire Healthcare Packaging Firm Nelipak From Kohlberg for $1.63 Billion",
+    "source_url": "https://www.wsj.com/business/dupont-to-acquire-healthcare-packaging-firm-nelipak-from-kohlberg-for-1-63-billion-be91d272?mod=rss_markets_main",
+    "source_name": "The Wall Street Journal",
     "materiality_max": 100,
-    "newest_source_at": "2026-12-11T15:58:39Z",
+    "newest_source_at": "2026-12-21T12:01:00Z",
     "prior_coverage": {
       "has_run": false,
       "latest_run": null,
       "latest_decision": null,
       "data_pool_present": false
     },
-    "surfaced_at": "2026-12-11T17:06:38Z",
-    "updated_at": "2026-12-11T17:06:38Z",
-    "decay_at": "2026-12-13T03:58:39Z",
+    "surfaced_at": "2026-12-21T14:26:28Z",
+    "updated_at": "2026-12-21T14:26:28Z",
+    "decay_at": "2026-12-23T00:01:00Z",
     "status": "live",
     "promoted_signal_id": null
   }
