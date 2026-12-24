@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T14:36:29Z",
+  "generated_at": "2026-12-24T14:41:00Z",
   "inbox": [
     {
       "inbox_id": "INB-20261224-512",
@@ -507,6 +507,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261224-518",
+      "headline": "Cyient DLM shares up 124% in 2026; firm cuts FY27 growth outlook, lowers margin guidance: What’s behind cautious stance?",
+      "headline_en": null,
+      "url": "https://www.livemint.com/market/stock-market-news/cyient-dlm-shares-up-124-in-2026-firm-cuts-fy27-growth-outlook-lowers-margin-guidance-what-s-behind-cautious-stance-11798118419706.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T14:15:50Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "Cyient DLM cut its FY27 growth outlook and lowered margin guidance.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Cyient DLM cut its FY27 growth outlook and lowered margin guidance.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Cyient DLM",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261224-514",
       "headline": "SEBI plans automatic trading curbs for employees ahead of mergers, fundraises and probes",
       "headline_en": null,
@@ -703,55 +752,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-490",
-      "headline": "Cyient DLM cuts FY27 revenue growth guidance to 20-25%, lowers EBITDA margin outlook",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/business/companies/cyient-dlm-cuts-fy27-revenue-growth-guidance-to-20-25-lowers-ebitda-margin-outlook-20060457.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T12:42:08Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "Cyient DLM cut its FY27 revenue growth guidance to 20-25% and lowered its EBITDA margin outlook.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Cyient DLM cut its FY27 revenue growth guidance to 20-25% and lowered its EBITDA margin outlook.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Cyient DLM",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -360924,9 +360924,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 275737,
-    "news_picked_today": 893,
-    "news_dropped_today": 11158
+    "news_seen_today": 278458,
+    "news_picked_today": 905,
+    "news_dropped_today": 11170
   },
   "book_momentum": {
     "live_count": 8,
