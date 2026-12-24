@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T02:24:43Z",
+  "generated_at": "2026-12-24T02:29:27Z",
   "inbox": [
     {
       "inbox_id": "INB-20261224-001",
@@ -777,6 +777,55 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261224-136",
+      "headline": "ART buys into $5bn renewable play with AGL, Morrison",
+      "headline_en": null,
+      "url": "https://www.afr.com/companies/energy/art-buys-into-5bn-renewable-play-with-agl-morrison-20261224-p61ono?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T02:24:57Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "ART is investing in a 5 billion AUD renewable energy project alongside AGL Energy.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "ART is investing in a 5 billion AUD renewable energy project alongside AGL Energy.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "AGL Energy",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1899,56 +1948,6 @@
       "companies": [
         {
           "name": "Bitmine",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-015",
-      "headline": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use",
-      "headline_en": null,
-      "url": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss",
-      "source_name": "BBC News — World",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T23:54:02Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "SpaceX's restriction of Starlink usage in Ukraine highlights geopolitical and operational risks for the company's satellite services.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "SpaceX's restriction of Starlink usage in Ukraine highlights geopolitical and operational risks for the company's satellite services.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpaceX",
           "ticker": null,
           "listing_country": "US"
         }
@@ -361055,9 +361054,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 747,
-    "news_picked_today": 159,
-    "news_dropped_today": 588
+    "news_seen_today": 799,
+    "news_picked_today": 164,
+    "news_dropped_today": 635
   },
   "book_momentum": {
     "live_count": 8,
