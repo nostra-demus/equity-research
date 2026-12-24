@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T05:14:22Z",
+  "generated_at": "2026-12-24T05:19:19Z",
   "inbox": [
     {
       "inbox_id": "INB-20261224-248",
@@ -204,6 +204,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261224-286",
+      "headline": "Singapore to charge Megaspeed under law for corruption and serious crimes",
+      "headline_en": null,
+      "url": "https://www.businesstimes.com.sg/companies-markets/singapore-charge-megaspeed-under-law-corruption-and-serious-crimes",
+      "source_name": "The Business Times (Singapore)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T04:47:06Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "The company faces formal charges for corruption and serious crimes, which poses a significant legal and operational risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The company faces formal charges for corruption and serious crimes, which poses a significant legal and operational risk.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Megaspeed",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1249,6 +1298,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261224-278",
+      "headline": "HENG TAI (00197): EXTENSION OF LONG STOP DATE IN RELATION TO MAJOR TRANSACTION - PROPOSED AMENDMENT TO THE TERMS AND CONDITIONS OF THE 8% BOND DUE 2026 ISSUED BY CHINA HEALTHWISE HOLDINGS LIMITED",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1224/2026122400299.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-24T05:05:00Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "Major transaction long-stop date extended and 8% bond terms amended; signals deal execution risk or capital structure rework.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "Major transaction long-stop date extended and 8% bond terms amended; signals deal execution risk or capital structure rework.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 58,
+      "rank_factors": {
+        "materiality": 58,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 12,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna",
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Heng Tai",
+          "ticker": "00197",
+          "listing_country": "HK"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261224-032",
       "headline": "SCHEDULE 13D/A - Tether Global Investments Fund, S.I.C.A.F., S.A. (0002025889) (Filed by)",
       "headline_en": null,
@@ -1446,50 +1545,50 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261224-264",
-      "headline": "HENG TAI (00197): (1) MAJOR TRANSACTION PROPOSED AMENDMENT TO THE TERMS AND CONDITIONS OF THE 8% BOND DUE 2026 ISSUED BY CHINA HEALTHWISE HOLDINGS LIMITED; AND (2) NOTICE OF EXTRAORDINARY GENERAL MEETING",
+      "inbox_id": "INB-20261224-279",
+      "headline": "WTM: Change in substantial holding",
       "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1224/2026122400251.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.WTM?key=2924-03178845-6A1362239",
+      "source_name": "ASX (Australia Exchange Filing)",
       "input_nature": "exchange_announcement",
-      "found_at": "2026-12-24T04:46:00Z",
+      "found_at": "2026-12-24T04:59:21Z",
       "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "Heng Tai proposes amending terms of an 8% bond due 2026, indicating potential liquidity or restructuring pressure.",
+      "prelim_note": "Substantial holding (≥5%) disclosed; holder identity, stake size, and intent not specified, but material-event category is confirmed.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 95,
-      "triage_reason": "Heng Tai proposes amending terms of an 8% bond due 2026, indicating potential liquidity or restructuring pressure.",
-      "region": "CN",
+      "triage_reason": "Substantial holding (≥5%) disclosed; holder identity, stake size, and intent not specified, but material-event category is confirmed.",
+      "region": "OTHER",
       "relevance": "material",
-      "materiality_pre_score": 65,
+      "materiality_pre_score": 60,
       "rank_factors": {
-        "materiality": 65,
+        "materiality": 60,
         "source_tier": 8,
         "scope": 6,
-        "event": 7,
-        "size": -1,
+        "event": 6,
+        "size": 0,
         "recency": 5,
-        "materiality_label_floor": 5,
+        "materiality_label_floor": 10,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
         "source_tier_id": "primary_filing",
-        "event_id": "debt_credit",
-        "size_bucket": "small"
+        "event_id": "ownership_activist",
+        "size_bucket": "unknown"
       },
       "event_types": [
-        "debt_credit"
+        "ownership_activist"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Heng Tai",
-          "ticker": "00197",
-          "listing_country": "CN"
+          "name": "WTM",
+          "ticker": "WTM",
+          "listing_country": "AU"
         }
       ],
-      "size_bucket": "small",
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1894,98 +1993,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-202",
-      "headline": "South Korea's 'divorce of the century' closes as court confirms $700m settlement",
-      "headline_en": null,
-      "url": "https://www.bbc.co.uk/news/articles/cmn44v8jndqvo?at_medium=RSS&at_campaign=rss",
-      "source_name": "BBC News — World",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T03:20:17Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "A court confirmed a $700 million divorce settlement involving the chairman of SK Group, potentially impacting corporate control or shareholding structure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "A court confirmed a $700 million divorce settlement involving the chairman of SK Group, potentially impacting corporate control or shareholding structure.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SK Group",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-169",
-      "headline": "Public Sector Bank stocks in focus as Govt proposes raising foreign investment cap to 49%",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/psu-bank-stocks-sbi-bob-boi-bank-of-maharashtra-canara-bank-share-price-fdi-limit-hike-proposal-parliament-20059935.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T02:45:52Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "Government proposal to raise foreign investment cap to 49% in public sector banks is a significant regulatory shift for the sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "Government proposal to raise foreign investment cap to 49% in public sector banks is a significant regulatory shift for the sector.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -361087,9 +361094,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3106,
-    "news_picked_today": 355,
-    "news_dropped_today": 2294
+    "news_seen_today": 3173,
+    "news_picked_today": 367,
+    "news_dropped_today": 2349
   },
   "book_momentum": {
     "live_count": 8,
