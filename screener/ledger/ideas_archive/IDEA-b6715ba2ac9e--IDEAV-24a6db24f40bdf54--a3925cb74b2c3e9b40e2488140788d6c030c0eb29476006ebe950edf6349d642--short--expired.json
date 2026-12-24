@@ -1,0 +1,77 @@
+{
+  "schema_version": "idea-archive/v1",
+  "archived_at": "2026-12-24T16:47:35Z",
+  "archive_reason": "expired_pruned",
+  "snapshot": {
+    "idea_id": "IDEA-b6715ba2ac9e",
+    "idea_version": "IDEAV-24a6db24f40bdf54",
+    "idea_version_started_at": "2026-12-21T17:27:41Z",
+    "ticker": "CRIS",
+    "company": "Curis, Inc.",
+    "exchange": "NASDAQ",
+    "ticker_verified": true,
+    "listing_verified": true,
+    "liquidity_verified": false,
+    "listing_verification_source": "yahoo_symbol_directory",
+    "direction": "short",
+    "pair_with": null,
+    "reason": "The receipt of a delisting notice combined with a formal strategic review indicates significant liquidity pressure and potential equity impairment as the company explores options to address its capital structure.",
+    "why_now": "The company announced the Nasdaq delisting notice on December 21, 2026, triggering immediate concerns regarding its ability to maintain public listing status and ongoing operations.",
+    "conviction": 65,
+    "conviction_basis": "pre_edge_proxy",
+    "trade_score": 64,
+    "trade_score_basis": "event_driven_v3",
+    "trade_score_breakdown": {
+      "evidence": 14,
+      "impact": 18,
+      "specificity": 15,
+      "timing": 10,
+      "expression": 7,
+      "corroboration": 0,
+      "learning_adjustment": 0
+    },
+    "trade_readiness": "needs_data",
+    "missing_checks": [
+      "live liquidity",
+      "dated catalyst",
+      "independent confirmation",
+      "live price, liquidity, and consensus"
+    ],
+    "learning": {
+      "resolved": 0,
+      "positive": 0,
+      "negative": 0,
+      "neutral": 0,
+      "adjustment": 0,
+      "basis": "not_enough_outcomes",
+      "evidenceIds": []
+    },
+    "priced_in": "room",
+    "thesis_type": "balance_sheet_survival",
+    "origin_type": "wire",
+    "source_themes": [],
+    "source_event_ids": [
+      "EVT-099e73d09b32"
+    ],
+    "primary_source_event_id": "EVT-099e73d09b32",
+    "source_headlines": [
+      "Curis, Inc. Receives Nasdaq Delisting Notice and Announces Review of Strategic Alternatives"
+    ],
+    "source_headline": "Curis, Inc. Receives Nasdaq Delisting Notice and Announces Review of Strategic Alternatives",
+    "source_url": "https://www.nasdaq.com/articles/curis-inc-receives-nasdaq-delisting-notice-and-announces-review-strategic-alternatives",
+    "source_name": "Nasdaq",
+    "materiality_max": 100,
+    "newest_source_at": "2026-12-21T16:38:48Z",
+    "prior_coverage": {
+      "has_run": false,
+      "latest_run": null,
+      "latest_decision": null,
+      "data_pool_present": false
+    },
+    "surfaced_at": "2026-12-21T17:27:41Z",
+    "updated_at": "2026-12-21T17:27:41Z",
+    "decay_at": "2026-12-23T04:38:48Z",
+    "status": "live",
+    "promoted_signal_id": null
+  }
+}
