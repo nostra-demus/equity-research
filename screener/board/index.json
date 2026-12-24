@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T10:08:20Z",
+  "generated_at": "2026-12-24T10:20:22Z",
   "inbox": [
     {
       "inbox_id": "INB-20261224-371",
@@ -208,32 +208,32 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261224-374",
-      "headline": "Imperial Brands' board backs $38bn takeover bid from Japan Tobacco, Altria",
+      "inbox_id": "INB-20261224-377",
+      "headline": "Imperial Brands Shares Top FTSE 100 Risers as Altria, Japan Tobacco Takeover Nears",
       "headline_en": null,
-      "url": "https://asia.nikkei.com/business/business-deals/imperial-brands-board-backs-38bn-takeover-bid-from-japan-tobacco-altria",
-      "source_name": "Nikkei Asia",
+      "url": "https://www.wsj.com/business/imperial-brands-signals-support-for-altria-japan-tobaccos-38-5-billion-bid-proposal-2cf83c7e?mod=rss_markets_main",
+      "source_name": "The Wall Street Journal",
       "input_nature": "news_headline",
-      "found_at": "2026-12-24T09:40:00Z",
+      "found_at": "2026-12-24T09:44:00Z",
       "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "Japan Tobacco and Altria announce a $38 billion takeover bid for Imperial Brands, backed by its board, fundamentally changing the company's capital structure and investment thesis.",
+      "prelim_note": "Imperial Brands shares are rising on reports of a potential takeover by Altria and Japan Tobacco.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 100,
-      "triage_reason": "Japan Tobacco and Altria announce a $38 billion takeover bid for Imperial Brands, backed by its board, fundamentally changing the company's capital structure and investment thesis.",
-      "region": "GLOBAL",
+      "triage_reason": "Imperial Brands shares are rising on reports of a potential takeover by Altria and Japan Tobacco.",
+      "region": "GB",
       "relevance": "material",
-      "materiality_pre_score": 78,
+      "materiality_pre_score": 80,
       "rank_factors": {
-        "materiality": 78,
+        "materiality": 80,
         "source_tier": 0,
         "scope": 5,
         "event": 9,
         "size": 2,
         "recency": 5,
-        "materiality_label_floor": 7,
-        "quantified": 6,
+        "materiality_label_floor": 5,
+        "quantified": 0,
         "boost_weight": 1,
         "scope_id": "multi_name",
         "source_tier_id": "news",
@@ -251,14 +251,14 @@
           "listing_country": "GB"
         },
         {
+          "name": "Altria",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
           "name": "Japan Tobacco",
           "ticker": null,
           "listing_country": "JP"
-        },
-        {
-          "name": "Altria",
-          "ticker": "MO",
-          "listing_country": "US"
         }
       ],
       "size_bucket": "large",
@@ -317276,76 +317276,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-1b7dc9255e43",
-      "idea_version": "IDEAV-daa77cbd25128061",
-      "idea_version_started_at": "2026-12-22T22:54:14Z",
-      "ticker": "SHFS",
-      "company": "SHF Holdings, Inc.",
-      "exchange": "OID",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company has received a formal delisting notice and Form 25-NSE filing, signaling an imminent removal from the exchange which typically triggers forced liquidation by institutional holders.",
-      "why_now": "The delisting notice was issued on 2026-12-22, making the stock effectively uninvestable for most institutional mandates immediately.",
-      "conviction": 85,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 66,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-431c78ff28ae"
-      ],
-      "primary_source_event_id": "EVT-431c78ff28ae",
-      "source_headlines": [
-        "SHF Holdings, Inc. Received Notice of Nasdaq Delisting and Form 25-NSE Filing"
-      ],
-      "source_headline": "SHF Holdings, Inc. Received Notice of Nasdaq Delisting and Form 25-NSE Filing",
-      "source_url": "https://www.nasdaq.com/articles/shf-holdings-inc-received-notice-nasdaq-delisting-and-form-25-nse-filing",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-22T22:20:11Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-22T22:54:14Z",
-      "updated_at": "2026-12-22T22:54:14Z",
-      "decay_at": "2026-12-24T10:20:11Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-92caa33bd282",
       "idea_version": "IDEAV-42eb11577ff1bcbc",
       "idea_version_started_at": "2026-12-24T00:32:24Z",
@@ -321055,78 +320985,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-c03b6106117c",
-      "idea_version": "IDEAV-a6cf38536c646e80",
-      "idea_version_started_at": "2026-12-23T00:33:55Z",
-      "ticker": "09929",
-      "company": "YAOPOP",
-      "exchange": "HKEX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The announcement of a new share placement under a general mandate will result in immediate equity dilution for existing shareholders.",
-      "why_now": "The filing was released on December 22, 2026, and the market typically reacts negatively to the supply overhang of new shares.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 15,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-7129e2d2ec58"
-      ],
-      "primary_source_event_id": "EVT-7129e2d2ec58",
-      "source_headlines": [
-        "YAOPOP (09929): PLACING OF NEW SHARES UNDER GENERAL MANDATE"
-      ],
-      "source_headline": "YAOPOP (09929): PLACING OF NEW SHARES UNDER GENERAL MANDATE",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1223/2026122300005.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 87,
-      "newest_source_at": "2026-12-22T22:12:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-23T00:33:55Z",
-      "updated_at": "2026-12-23T00:33:55Z",
-      "decay_at": "2026-12-24T10:12:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-ae06df196f73",
       "idea_version": "IDEAV-acb6d99ea64e5be0",
       "idea_version_started_at": "2026-12-24T00:32:24Z",
@@ -321620,6 +321478,76 @@
       "surfaced_at": "2026-12-19T01:02:58Z",
       "updated_at": "2026-12-21T14:26:28Z",
       "decay_at": "2026-12-22T22:00:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-1b7dc9255e43",
+      "idea_version": "IDEAV-daa77cbd25128061",
+      "idea_version_started_at": "2026-12-22T22:54:14Z",
+      "ticker": "SHFS",
+      "company": "SHF Holdings, Inc.",
+      "exchange": "OID",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company has received a formal delisting notice and Form 25-NSE filing, signaling an imminent removal from the exchange which typically triggers forced liquidation by institutional holders.",
+      "why_now": "The delisting notice was issued on 2026-12-22, making the stock effectively uninvestable for most institutional mandates immediately.",
+      "conviction": 85,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 66,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-431c78ff28ae"
+      ],
+      "primary_source_event_id": "EVT-431c78ff28ae",
+      "source_headlines": [
+        "SHF Holdings, Inc. Received Notice of Nasdaq Delisting and Form 25-NSE Filing"
+      ],
+      "source_headline": "SHF Holdings, Inc. Received Notice of Nasdaq Delisting and Form 25-NSE Filing",
+      "source_url": "https://www.nasdaq.com/articles/shf-holdings-inc-received-notice-nasdaq-delisting-and-form-25-nse-filing",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-22T22:20:11Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-22T22:54:14Z",
+      "updated_at": "2026-12-22T22:54:14Z",
+      "decay_at": "2026-12-24T10:20:11Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -323687,6 +323615,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-c03b6106117c",
+      "idea_version": "IDEAV-a6cf38536c646e80",
+      "idea_version_started_at": "2026-12-23T00:33:55Z",
+      "ticker": "09929",
+      "company": "YAOPOP",
+      "exchange": "HKEX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The announcement of a new share placement under a general mandate will result in immediate equity dilution for existing shareholders.",
+      "why_now": "The filing was released on December 22, 2026, and the market typically reacts negatively to the supply overhang of new shares.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 15,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-7129e2d2ec58"
+      ],
+      "primary_source_event_id": "EVT-7129e2d2ec58",
+      "source_headlines": [
+        "YAOPOP (09929): PLACING OF NEW SHARES UNDER GENERAL MANDATE"
+      ],
+      "source_headline": "YAOPOP (09929): PLACING OF NEW SHARES UNDER GENERAL MANDATE",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1223/2026122300005.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 87,
+      "newest_source_at": "2026-12-22T22:12:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-23T00:33:55Z",
+      "updated_at": "2026-12-23T00:33:55Z",
+      "decay_at": "2026-12-24T10:12:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-79276c19db88",
       "idea_version": "IDEAV-adf5c697f64a6c9a",
       "idea_version_started_at": "2026-12-22T00:42:20Z",
@@ -323769,9 +323769,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 535,
+    "total_count": 537,
     "shown_count": 498,
-    "hidden_count": 37,
+    "hidden_count": 39,
     "side_counts": {
       "long": {
         "total_count": 268,
@@ -323779,9 +323779,9 @@
         "hidden_count": 18
       },
       "short": {
-        "total_count": 269,
+        "total_count": 271,
         "shown_count": 250,
-        "hidden_count": 19
+        "hidden_count": 21
       }
     },
     "retention": {
@@ -323800,6 +323800,154 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-1b7dc9255e43",
+        "idea_version": "IDEAV-daa77cbd25128061",
+        "idea_version_started_at": "2026-12-22T22:54:14Z",
+        "ticker": "SHFS",
+        "company": "SHF Holdings, Inc.",
+        "exchange": "OID",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company has received a formal delisting notice and Form 25-NSE filing, signaling an imminent removal from the exchange which typically triggers forced liquidation by institutional holders.",
+        "why_now": "The delisting notice was issued on 2026-12-22, making the stock effectively uninvestable for most institutional mandates immediately.",
+        "conviction": 85,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 66,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "balance_sheet_survival",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-431c78ff28ae"
+        ],
+        "primary_source_event_id": "EVT-431c78ff28ae",
+        "source_headlines": [
+          "SHF Holdings, Inc. Received Notice of Nasdaq Delisting and Form 25-NSE Filing"
+        ],
+        "source_headline": "SHF Holdings, Inc. Received Notice of Nasdaq Delisting and Form 25-NSE Filing",
+        "source_url": "https://www.nasdaq.com/articles/shf-holdings-inc-received-notice-nasdaq-delisting-and-form-25-nse-filing",
+        "source_name": "Nasdaq",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-22T22:20:11Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-22T22:54:14Z",
+        "updated_at": "2026-12-22T22:54:14Z",
+        "decay_at": "2026-12-24T10:20:11Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-24T10:20:11Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-c03b6106117c",
+        "idea_version": "IDEAV-a6cf38536c646e80",
+        "idea_version_started_at": "2026-12-23T00:33:55Z",
+        "ticker": "09929",
+        "company": "YAOPOP",
+        "exchange": "HKEX",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The announcement of a new share placement under a general mandate will result in immediate equity dilution for existing shareholders.",
+        "why_now": "The filing was released on December 22, 2026, and the market typically reacts negatively to the supply overhang of new shares.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 15,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "priced-in risk",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "priced",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-7129e2d2ec58"
+        ],
+        "primary_source_event_id": "EVT-7129e2d2ec58",
+        "source_headlines": [
+          "YAOPOP (09929): PLACING OF NEW SHARES UNDER GENERAL MANDATE"
+        ],
+        "source_headline": "YAOPOP (09929): PLACING OF NEW SHARES UNDER GENERAL MANDATE",
+        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1223/2026122300005.pdf",
+        "source_name": "HKEXnews (HK Exchange Filing)",
+        "materiality_max": 87,
+        "newest_source_at": "2026-12-22T22:12:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-23T00:33:55Z",
+        "updated_at": "2026-12-23T00:33:55Z",
+        "decay_at": "2026-12-24T10:12:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-24T10:12:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-473edc32f908",
         "idea_version": "IDEAV-939f7e1bfaef14cc",
@@ -360650,166 +360798,12 @@
         "archived_at": "2026-12-08T01:24:55Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-b6a28ae07983",
-        "idea_version": "IDEAV-76e928bd3d90ec4f",
-        "idea_version_started_at": "2026-12-05T02:33:57Z",
-        "ticker": "SMCI",
-        "company": "Super Micro Computer, Inc.",
-        "exchange": "NASDAQ",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "An investigation into Nvidia's ex-sales chief regarding relationships with a Super Micro executive creates immediate contagion risk and scrutiny for Super Micro's governance.",
-        "why_now": "Freshly disclosed on December 5, 2026.",
-        "conviction": 72,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 67,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-245548f0e884"
-        ],
-        "primary_source_event_id": "EVT-245548f0e884",
-        "source_headlines": [
-          "Nvidia is probing its ex-sales chief for his relationship with a Super Micro exec, and delays 10-Q filing due to weaknesses in internal controls"
-        ],
-        "source_headline": "Nvidia is probing its ex-sales chief for his relationship with a Super Micro exec, and delays 10-Q filing due to weaknesses in internal controls",
-        "source_url": "https://fortune.com/2026/12/04/nvidia-investigation-jay-puri-cenly-chen-jensen-alice-super-micro-computer/",
-        "source_name": "Fortune",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-05T00:45:15Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-05T02:33:57Z",
-        "updated_at": "2026-12-05T02:33:57Z",
-        "decay_at": "2026-12-06T12:45:15Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-08T01:04:01Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-a14fb9f18023",
-        "idea_version": "IDEAV-b6527a5e8fb5e73b",
-        "idea_version_started_at": "2026-12-05T02:07:46Z",
-        "ticker": "FTCI",
-        "company": "FTC Solar, Inc.",
-        "exchange": "NASDAQ",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company received a notice of delisting or failure to satisfy a continued listing rule from Nasdaq, indicating significant operational or financial challenges.",
-        "why_now": "The notice was received on December 5, 2026.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 62,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 16,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-081c11c257d9",
-          "EVT-6b859dc987ac",
-          "EVT-b36bc090e04f",
-          "EVT-c509a97d0433",
-          "EVT-f12ca5d01a6a",
-          "EVT-d21ab9c1dcfe"
-        ],
-        "primary_source_event_id": "EVT-081c11c257d9",
-        "source_headlines": [
-          "Faraday Future Intelligent Electric Inc. Receives Nasdaq Delisting Determination and Plans to Request Hearing",
-          "Shuttle Pharmaceuticals Holdings, Inc. Announces Receipt of Nasdaq Noncompliance Letter",
-          "FTC Solar, Inc. Received Notice of Delisting or Failure to Satisfy a Continued Listing Rule or Standard from Nasdaq",
-          "Wetouch Technology Inc. Receives Nasdaq Minimum Bid Price Deficiency Notice"
-        ],
-        "source_headline": "Faraday Future Intelligent Electric Inc. Receives Nasdaq Delisting Determination and Plans to Request Hearing",
-        "source_url": "https://www.nasdaq.com/articles/faraday-future-intelligent-electric-inc-receives-nasdaq-delisting-determination-and-plans",
-        "source_name": "Nasdaq",
-        "materiality_max": 89,
-        "newest_source_at": "2026-12-05T00:39:04Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-05T02:07:46Z",
-        "updated_at": "2026-12-05T02:07:46Z",
-        "decay_at": "2026-12-06T12:39:04Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-08T00:43:41Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3604,
-    "live_count": 61,
+    "live_count": 59,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -360828,9 +360822,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 62742,
-    "news_picked_today": 532,
-    "news_dropped_today": 9191
+    "news_seen_today": 63635,
+    "news_picked_today": 548,
+    "news_dropped_today": 9439
   },
   "book_momentum": {
     "live_count": 8,
