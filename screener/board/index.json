@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T21:31:03Z",
+  "generated_at": "2026-12-24T21:43:54Z",
   "inbox": [
     {
       "inbox_id": "INB-20261224-512",
@@ -497,6 +497,65 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261224-528",
+      "headline": "Imperial likely to back 'final' $38 bn offer from Altria & Japan Tobacco",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/industry/cons-products/tobacco/imperial-likely-to-back-final-38-bn-offer-from-altria-japan-tobacco/articleshow/137025857.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T18:43:03Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "Imperial is expected to support a $38 billion acquisition offer from Altria and Japan Tobacco.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Imperial is expected to support a $38 billion acquisition offer from Altria and Japan Tobacco.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Imperial Brands",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "Altria",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "Japan Tobacco",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1986,55 +2045,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-306",
-      "headline": "Commerce To Be Acquired By Haveli Investments For Around $380 Mln In Cash",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/commerce-be-acquired-haveli-investments-around-380-mln-cash",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T05:43:38Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "Commerce is being acquired by Haveli Investments for $380 million in cash.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Commerce is being acquired by Haveli Investments for $380 million in cash.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 4,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Commerce",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -360844,9 +360854,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 657658,
-    "news_picked_today": 1096,
-    "news_dropped_today": 13811
+    "news_seen_today": 667208,
+    "news_picked_today": 1108,
+    "news_dropped_today": 13871
   },
   "book_momentum": {
     "live_count": 8,
