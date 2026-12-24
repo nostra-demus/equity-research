@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T01:53:39Z",
+  "generated_at": "2026-12-24T02:02:36Z",
   "inbox": [
     {
       "inbox_id": "INB-20261224-001",
@@ -46,6 +46,55 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261224-121",
+      "headline": "HD Hyundai targets 30 ships a year in $100mn Vietnamese expansion",
+      "headline_en": null,
+      "url": "https://asia.nikkei.com/spotlight/supply-chain/hd-hyundai-targets-30-ships-a-year-in-100mn-vietnamese-expansion",
+      "source_name": "Nikkei Asia",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T01:58:55Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "HD Hyundai announced a $100 million expansion in Vietnam to build 30 ships per year.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "HD Hyundai announced a $100 million expansion in Vietnam to build 30 ships per year.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "HD Hyundai",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -937,6 +986,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261224-118",
+      "headline": "Samsung weighs expanding exports amid FTA boost",
+      "headline_en": null,
+      "url": "https://timesofindia.indiatimes.com/business/india-business/samsung-weighs-expanding-exports-amid-fta-boost/articleshow/137000385.cms",
+      "source_name": "The Times of India (Business)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T01:32:03Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "Samsung is considering expanding exports, which implies potential capacity or operational growth.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "Samsung is considering expanding exports, which implies potential capacity or operational growth.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Samsung Electronics",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261224-062",
       "headline": "Gupta administrator seeks $20m from frozen ANZ account",
       "headline_en": null,
@@ -1671,6 +1769,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261224-114",
+      "headline": "Netcapital Inc. Receives Additional Nasdaq Notice Over Delayed October Form 10-Q",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/netcapital-inc-receives-additional-nasdaq-notice-over-delayed-october-form-10-q",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T01:28:27Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "Continued failure to file financial reports increases delisting risk and signals internal control issues.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 84,
+      "triage_reason": "Continued failure to file financial reports increases delisting risk and signals internal control issues.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Netcapital Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261224-079",
       "headline": "Elite Pharmaceuticals, Inc. Announces Director Resignation and Bylaw Amendments",
       "headline_en": null,
@@ -1769,31 +1916,31 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261224-097",
-      "headline": "Evernode to shut down and relaunch after hack, warns against buying EVR",
+      "inbox_id": "INB-20261224-115",
+      "headline": "SpaceX offers new details on why it restricted Starlink in Ukraine",
       "headline_en": null,
-      "url": "https://cointelegraph.com/news/evernode-to-shut-down-and-relaunch-after-hack-warns-against-buying-evr?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source_name": "Cointelegraph",
+      "url": "https://www.cbsnews.com/news/ukraine-starlink-spacex-restriction-explanation/",
+      "source_name": "CBS MoneyWatch",
       "input_nature": "news_headline",
-      "found_at": "2026-12-24T01:28:26Z",
+      "found_at": "2026-12-24T01:50:06Z",
       "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "Evernode is shutting down and relaunching following a hack, with a warning against purchasing the EVR token.",
+      "prelim_note": "Clarification on operational constraints for Starlink in a conflict zone impacts geopolitical risk profile.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 83,
-      "triage_reason": "Evernode is shutting down and relaunching following a hack, with a warning against purchasing the EVR token.",
+      "triage_reason": "Clarification on operational constraints for Starlink in a conflict zone impacts geopolitical risk profile.",
       "region": "GLOBAL",
       "relevance": "material",
-      "materiality_pre_score": 65,
+      "materiality_pre_score": 50,
       "rank_factors": {
-        "materiality": 65,
+        "materiality": 50,
         "source_tier": 0,
         "scope": 6,
         "event": 2,
         "size": 0,
         "recency": 5,
-        "materiality_label_floor": 5,
+        "materiality_label_floor": 20,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
@@ -1807,146 +1954,11 @@
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Evernode",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-071",
-      "headline": "Bengal's Chinakuri mine blast: Police arrest all 10 accused, 20 workers still feared trapped",
-      "headline_en": null,
-      "url": "https://www.deccanherald.com/india/west-bengal/bengals-chinakuri-mine-blast-police-arrest-all-10-accused-20-workers-still-feared-trapped-4265806",
-      "source_name": "Deccan Herald",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T00:50:39Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "A mine blast with 20 workers feared trapped indicates a major operational disaster and potential liability/regulatory shutdown for the facility.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 83,
-      "triage_reason": "A mine blast with 20 workers feared trapped indicates a major operational disaster and potential liability/regulatory shutdown for the facility.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-037",
-      "headline": "Brookfield Renewable Corporation Announces Completion of Corporate Simplification",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/brookfield-renewable-corporation-announces-completion-corporate-simplification",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-23T23:58:45Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "Completion of a corporate simplification is a structural change that can impact share liquidity and governance.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 83,
-      "triage_reason": "Completion of a corporate simplification is a structural change that can impact share liquidity and governance.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Brookfield Renewable Corporation",
+          "name": "SpaceX",
           "ticker": null,
           "listing_country": "US"
         }
       ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-101",
-      "headline": "Takaichi’s record budget allays bond fears while risks remain",
-      "headline_en": null,
-      "url": "https://www.japantimes.co.jp/business/2026/12/24/takaichi-fiscal-health-investors/",
-      "source_name": "The Japan Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T01:34:00Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "Japan's record budget announcement is intended to stabilize bond market concerns.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 82,
-      "triage_reason": "Japan's record budget announcement is intended to stabilize bond market concerns.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -318327,77 +318339,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-714c1b663f0b",
-      "idea_version": "IDEAV-05995f7646083126",
-      "idea_version_started_at": "2026-12-22T15:05:40Z",
-      "ticker": "SIF",
-      "company": "SIFCO Industries, Inc.",
-      "exchange": "NYSE MKT",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company has entered a definitive merger agreement to be acquired for $32.34 per share in cash, providing a clear arbitrage opportunity against the current market price.",
-      "why_now": "The merger agreement was announced on 2026-12-22; the trade is live until the deal closes or breaks.",
-      "conviction": 85,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 60,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-9ac33250aa3f"
-      ],
-      "primary_source_event_id": "EVT-9ac33250aa3f",
-      "source_headlines": [
-        "SIFCO Industries, Inc. Enters Into Merger Agreement to Be Acquired by Affiliates of Arcline Investment Management for $32.34 Per Share in Cash"
-      ],
-      "source_headline": "SIFCO Industries, Inc. Enters Into Merger Agreement to Be Acquired by Affiliates of Arcline Investment Management for $32.34 Per Share in Cash",
-      "source_url": "https://www.nasdaq.com/articles/sifco-industries-inc-enters-merger-agreement-be-acquired-affiliates-arcline-investment",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-22T13:59:16Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-22T15:05:40Z",
-      "updated_at": "2026-12-22T15:05:40Z",
-      "decay_at": "2026-12-24T01:59:16Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-de6df4589447",
       "idea_version": "IDEAV-7bb954b70180ff27",
       "idea_version_started_at": "2026-12-24T01:27:13Z",
@@ -321899,6 +321840,77 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-714c1b663f0b",
+      "idea_version": "IDEAV-05995f7646083126",
+      "idea_version_started_at": "2026-12-22T15:05:40Z",
+      "ticker": "SIF",
+      "company": "SIFCO Industries, Inc.",
+      "exchange": "NYSE MKT",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company has entered a definitive merger agreement to be acquired for $32.34 per share in cash, providing a clear arbitrage opportunity against the current market price.",
+      "why_now": "The merger agreement was announced on 2026-12-22; the trade is live until the deal closes or breaks.",
+      "conviction": 85,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 60,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-9ac33250aa3f"
+      ],
+      "primary_source_event_id": "EVT-9ac33250aa3f",
+      "source_headlines": [
+        "SIFCO Industries, Inc. Enters Into Merger Agreement to Be Acquired by Affiliates of Arcline Investment Management for $32.34 Per Share in Cash"
+      ],
+      "source_headline": "SIFCO Industries, Inc. Enters Into Merger Agreement to Be Acquired by Affiliates of Arcline Investment Management for $32.34 Per Share in Cash",
+      "source_url": "https://www.nasdaq.com/articles/sifco-industries-inc-enters-merger-agreement-be-acquired-affiliates-arcline-investment",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-22T13:59:16Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-22T15:05:40Z",
+      "updated_at": "2026-12-22T15:05:40Z",
+      "decay_at": "2026-12-24T01:59:16Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-3f6ecc465b6a",
       "idea_version": "IDEAV-281365ad60ffe65d",
       "idea_version_started_at": "2026-12-21T23:44:21Z",
@@ -323988,14 +324000,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 541,
+    "total_count": 542,
     "shown_count": 498,
-    "hidden_count": 43,
+    "hidden_count": 44,
     "side_counts": {
       "long": {
-        "total_count": 270,
+        "total_count": 271,
         "shown_count": 250,
-        "hidden_count": 20
+        "hidden_count": 21
       },
       "short": {
         "total_count": 273,
@@ -324019,6 +324031,80 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-714c1b663f0b",
+        "idea_version": "IDEAV-05995f7646083126",
+        "idea_version_started_at": "2026-12-22T15:05:40Z",
+        "ticker": "SIF",
+        "company": "SIFCO Industries, Inc.",
+        "exchange": "NYSE MKT",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company has entered a definitive merger agreement to be acquired for $32.34 per share in cash, providing a clear arbitrage opportunity against the current market price.",
+        "why_now": "The merger agreement was announced on 2026-12-22; the trade is live until the deal closes or breaks.",
+        "conviction": 85,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 60,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "priced-in risk",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "priced",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-9ac33250aa3f"
+        ],
+        "primary_source_event_id": "EVT-9ac33250aa3f",
+        "source_headlines": [
+          "SIFCO Industries, Inc. Enters Into Merger Agreement to Be Acquired by Affiliates of Arcline Investment Management for $32.34 Per Share in Cash"
+        ],
+        "source_headline": "SIFCO Industries, Inc. Enters Into Merger Agreement to Be Acquired by Affiliates of Arcline Investment Management for $32.34 Per Share in Cash",
+        "source_url": "https://www.nasdaq.com/articles/sifco-industries-inc-enters-merger-agreement-be-acquired-affiliates-arcline-investment",
+        "source_name": "Nasdaq",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-22T13:59:16Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-22T15:05:40Z",
+        "updated_at": "2026-12-22T15:05:40Z",
+        "decay_at": "2026-12-24T01:59:16Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-24T01:59:16Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-6c7a211f3786",
         "idea_version": "IDEAV-38be638aa4c19d18",
@@ -352393,79 +352479,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-2bb195a65ac7",
-        "idea_version": "IDEAV-ac328703c63604ed",
-        "idea_version_started_at": "2026-12-12T09:27:44Z",
-        "ticker": "BDX",
-        "company": "Becton, Dickinson and Company",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Becton, Dickinson and Company plans to return capital to shareholders through $4 billion in share buybacks while executing its 2030 growth targets, which directly supports earnings-per-share expansion.",
-        "why_now": "Announced on December 12, 2026, providing an immediate capital allocation catalyst.",
-        "conviction": 72,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-6e8b4a567120"
-        ],
-        "primary_source_event_id": "EVT-6e8b4a567120",
-        "source_headlines": [
-          "Becton, Dickinson and Company Sets 2030 Growth Targets, Plans $4 Billion in Buybacks"
-        ],
-        "source_headline": "Becton, Dickinson and Company Sets 2030 Growth Targets, Plans $4 Billion in Buybacks",
-        "source_url": "https://www.nasdaq.com/articles/becton-dickinson-and-company-sets-2030-growth-targets-plans-4-billion-buybacks",
-        "source_name": "Nasdaq",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-12T08:12:13Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-12T09:27:44Z",
-        "updated_at": "2026-12-12T09:27:44Z",
-        "decay_at": "2026-12-13T20:12:13Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-15T10:51:50Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-263619da5fbd",
         "idea_version": "IDEAV-8ea9b05a0b6d2a8c",
         "idea_version_started_at": "2026-12-12T07:52:43Z",
@@ -361037,7 +361050,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3599,
-    "live_count": 59,
+    "live_count": 58,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -361056,9 +361069,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 559,
-    "news_picked_today": 113,
-    "news_dropped_today": 446
+    "news_seen_today": 636,
+    "news_picked_today": 136,
+    "news_dropped_today": 500
   },
   "book_momentum": {
     "live_count": 8,
