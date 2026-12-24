@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T22:22:29Z",
+  "generated_at": "2026-12-24T22:27:46Z",
   "inbox": [
     {
       "inbox_id": "INB-20261224-512",
@@ -610,6 +610,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261224-536",
+      "headline": "Altria Makes Its “Best and Final” $38 Billion Bid for Imperial Brands",
+      "headline_en": null,
+      "url": "https://247wallst.com/investing/2026/12/24/altria-makes-its-best-and-final-38-billion-bid-for-imperial-brands/",
+      "source_name": "24/7 Wall St.",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T16:57:11Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "Altria has made a definitive $38 billion bid to acquire Imperial Brands, a major consolidation in the tobacco industry.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Altria has made a definitive $38 billion bid to acquire Imperial Brands, a major consolidation in the tobacco industry.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 3,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Altria Group, Inc.",
+          "ticker": "MO",
+          "listing_country": "US"
+        },
+        {
+          "name": "Imperial Brands PLC",
+          "ticker": "IMB",
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261224-523",
       "headline": "‘We Continue to Invest in New Counter-Drone Technologies,’ Says Ondas CEO Eric Brock. ONDS Just Rose 7% on an Army Deal Worth Up to $500 Million",
       "headline_en": null,
@@ -654,6 +708,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261224-555",
+      "headline": "Sarvam AI’s FY26 net loss widens to ₹366 crore as GPU expenses surge 550%",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/companies/sarvam-ais-fy26-net-loss-widens-to-366-crore-as-gpu-expenses-surge-550/article71852877.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T16:32:47Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "Sarvam AI's net loss widening to ₹366 crore with a 550% surge in GPU expenses indicates a significant negative financial development.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Sarvam AI's net loss widening to ₹366 crore with a 550% surge in GPU expenses indicates a significant negative financial development.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 0,
+        "recency": 3,
+        "materiality_label_floor": 15,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Sarvam AI",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1943,105 +2046,6 @@
           "name": "Coupang",
           "ticker": null,
           "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-477",
-      "headline": "Grounded SpiceJet Faces Loss of All Its Boeing Jets Within Weeks",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-24/grounded-spicejet-faces-loss-of-all-its-boeing-jets-within-weeks",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T06:24:38Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "SpiceJet faces the imminent loss of its entire Boeing fleet, which would effectively cease its operations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "SpiceJet faces the imminent loss of its entire Boeing fleet, which would effectively cease its operations.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 3,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "default_distress",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpiceJet",
-          "ticker": "SPICEJET",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-480",
-      "headline": "SK Hynix says it will invest US$10 billion in AI, semiconductors",
-      "headline_en": null,
-      "url": "https://www.businesstimes.com.sg/companies-markets/telcos-media-tech/sk-hynix-says-it-will-invest-us10-billion-ai-semiconductors",
-      "source_name": "The Business Times (Singapore)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T06:16:39Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "SK Hynix's $10 billion investment in AI and semiconductors is a major capital expenditure that will significantly impact the company and the sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "SK Hynix's $10 billion investment in AI and semiconductors is a major capital expenditure that will significantly impact the company and the sector.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 3,
-        "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SK Hynix",
-          "ticker": null,
-          "listing_country": "KR"
         }
       ],
       "size_bucket": "large",
@@ -360854,9 +360858,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 697997,
-    "news_picked_today": 1177,
-    "news_dropped_today": 14090
+    "news_seen_today": 700755,
+    "news_picked_today": 1201,
+    "news_dropped_today": 14162
   },
   "book_momentum": {
     "live_count": 8,
