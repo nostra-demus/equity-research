@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T05:32:27Z",
+  "generated_at": "2026-12-24T06:02:21Z",
   "inbox": [
     {
       "inbox_id": "INB-20261224-248",
@@ -1298,6 +1298,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261224-298",
+      "headline": "Jubilant Ingrevia Shares Rally Nearly 14% After Rs 7,000 Crore Deal",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/markets/jubilant-ingrevia-shares-rally-nearly-14-after-rs-7-000-crore-deal-12506854#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T04:35:44Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "Jubilant Ingrevia completed a ₹7,000-crore deal, confirmed by a 14% stock rally.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "Jubilant Ingrevia completed a ₹7,000-crore deal, confirmed by a 14% stock rally.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 78,
+      "rank_factors": {
+        "materiality": 78,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Jubilant Ingrevia",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261224-278",
       "headline": "HENG TAI (00197): EXTENSION OF LONG STOP DATE IN RELATION TO MAJOR TRANSACTION - PROPOSED AMENDMENT TO THE TERMS AND CONDITIONS OF THE 8% BOND DUE 2026 ISSUED BY CHINA HEALTHWISE HOLDINGS LIMITED",
       "headline_en": null,
@@ -1944,55 +1993,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-204",
-      "headline": "South Korean court upholds SK Group chairman’s divorce settlement, ex-wife to get US$706 million",
-      "headline_en": null,
-      "url": "https://www.businesstimes.com.sg/international/south-korean-court-upholds-sk-group-chairmans-divorce-settlement-ex-wife-get-us706-million",
-      "source_name": "The Business Times (Singapore)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T03:40:09Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "A court upheld a $706 million divorce settlement for the SK Group chairman, which may affect the company's ownership structure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "A court upheld a $706 million divorce settlement for the SK Group chairman, which may affect the company's ownership structure.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SK Group",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -361094,9 +361094,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 4828,
-    "news_picked_today": 368,
-    "news_dropped_today": 2756
+    "news_seen_today": 7297,
+    "news_picked_today": 381,
+    "news_dropped_today": 3990
   },
   "book_momentum": {
     "live_count": 8,
