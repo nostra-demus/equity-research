@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T09:27:00Z",
+  "generated_at": "2026-12-24T09:28:08Z",
   "inbox": [
     {
       "inbox_id": "INB-20261224-359",
@@ -198,6 +198,104 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261224-369",
+      "headline": "Andrada Mining in talks over $322m takeover by Huayou at 70% premium",
+      "headline_en": null,
+      "url": "https://ukinvestormagazine.co.uk/andrada-mining-in-talks-over-322m-takeover-by-huayou-at-70-premium/",
+      "source_name": "UK Investor Magazine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T09:09:31Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "Andrada Mining is in talks for a $322m takeover at a 70% premium.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Andrada Mining is in talks for a $322m takeover at a 70% premium.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Andrada Mining",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261224-368",
+      "headline": "Another FTSE giant rolled up! Rizla maker Imperial Brands backs biggest UK takeover for almost a decade",
+      "headline_en": null,
+      "url": "https://www.thisismoney.co.uk/money/markets/article-16391625/Imperial-Brands-receives-best-final-30bn-takeover-offer-bid-deadline-nears.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+      "source_name": "This is Money (Daily Mail) — Markets",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T09:00:11Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "Imperial Brands is backing a major takeover, marking the largest UK acquisition in nearly a decade.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Imperial Brands is backing a major takeover, marking the largest UK acquisition in nearly a decade.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Imperial Brands",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1906,104 +2004,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-258",
-      "headline": "Knowledge Marine retains 80% FY27 revenue growth guidance, expects ₹3,500 crore order book",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/business/companies/knowledge-marine-share-price-fy27-revenue-growth-guidance-order-book-target-alpha-article-20059982.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T04:36:56Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "The company reaffirmed a strong 80% revenue growth guidance and disclosed a specific order book target of ₹3,500 crore.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "The company reaffirmed a strong 80% revenue growth guidance and disclosed a specific order book target of ₹3,500 crore.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Knowledge Marine",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-298",
-      "headline": "Jubilant Ingrevia Shares Rally Nearly 14% After Rs 7,000 Crore Deal",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/markets/jubilant-ingrevia-shares-rally-nearly-14-after-rs-7-000-crore-deal-12506854#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T04:35:44Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "Jubilant Ingrevia completed a ₹7,000-crore deal, confirmed by a 14% stock rally.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "Jubilant Ingrevia completed a ₹7,000-crore deal, confirmed by a 14% stock rally.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 78,
-      "rank_factors": {
-        "materiality": 78,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Jubilant Ingrevia",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -360815,9 +360815,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 50465,
-    "news_picked_today": 503,
-    "news_dropped_today": 8692
+    "news_seen_today": 52223,
+    "news_picked_today": 507,
+    "news_dropped_today": 8712
   },
   "book_momentum": {
     "live_count": 8,
