@@ -1,6 +1,60 @@
 {
-  "generated_at": "2026-12-24T04:32:35Z",
+  "generated_at": "2026-12-24T04:42:05Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261224-248",
+      "headline": "PIZU HOLDINGS (09893): DISCLOSEABLE TRANSACTION - ACQUISITION OF 70% EQUITY INTEREST IN KEZHOU JIAXIN MINING DEVELOPMENT CO., LTD.",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1224/2026122400191.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-24T04:30:00Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "PIZU HOLDINGS announces acquisition of 70% equity stake in Kezhou Jiaxin Mining, a named M&A transaction disclosed under HK listing rules, meeting materiality thresholds but with deal value not stated in headline.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "PIZU HOLDINGS announces acquisition of 70% equity stake in Kezhou Jiaxin Mining, a named M&A transaction disclosed under HK listing rules, meeting materiality thresholds but with deal value not stated in headline.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 62,
+      "rank_factors": {
+        "materiality": 62,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 8,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "PIZU HOLDINGS",
+          "ticker": "09893",
+          "listing_country": "HK"
+        },
+        {
+          "name": "Kezhou Jiaxin Mining Development Co., Ltd.",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261224-001",
       "headline": "CIG (06166): DISCLOSEABLE TRANSACTION AND CONNECTED TRANSACTION ACQUISITION OF EQUITY INTEREST IN THE TARGET COMPANY",
@@ -1912,60 +1966,6 @@
       "companies": [
         {
           "name": "Citius Pharmaceuticals, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-192",
-      "headline": "Aurora Shareholders Approve Arrangement with Organigram; Election Deadline Set for December 30, 2026",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/aurora-shareholders-approve-arrangement-organigram-election-deadline-set-december-30-2026",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T02:58:33Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "Aurora shareholders approved the arrangement with Organigram.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "Aurora shareholders approved the arrangement with Organigram.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Aurora Cannabis Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Organigram Global Inc.",
           "ticker": null,
           "listing_country": "US"
         }
@@ -361072,9 +361072,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1775,
-    "news_picked_today": 318,
-    "news_dropped_today": 1447
+    "news_seen_today": 2483,
+    "news_picked_today": 319,
+    "news_dropped_today": 1782
   },
   "book_momentum": {
     "live_count": 8,
