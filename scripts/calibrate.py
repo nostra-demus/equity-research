@@ -90,6 +90,7 @@ from ledger_records import load_standing_records  # noqa: E402
 from market_prices import load_feed  # noqa: E402 — optional price feed (EXTERNAL_DATA §7A); absent → graceful fallback
 from provider_calibration import execution_identity as shared_execution_identity  # noqa: E402
 from overdue_checks import forecast_sentence_key, unique_forecast_sentence_targets  # noqa: E402
+from overdue_checks import _br_acknowledged as owns_verdict_change  # noqa: E402 — check BR's ownership rule
 from overdue_checks import _as_due_date as forecast_due_date, review_forecast_links  # noqa: E402 — the SAME
 #   due-date reader and review linkage check AS uses, so "matured" and "still unresolved" mean one thing
 
@@ -520,93 +521,88 @@ def _thesis_type_keys(record):
     return keys or ["untagged"]
 
 
-def match_resolved_forecasts(record, reviews):
-    """Join each review's resolved forecast_results back to its originating forecast_ledger entry to
-    recover (probability, realized, owner_module, forecast_type). Match order: exact prediction TEXT, then
-    an EXPLICIT deliberate reference — a `forecast_index` field or a 'forecast #N' / 'prediction #N' token
-    (1-based into forecast_ledger). NEVER the positional index of the results array: forecast_results is
-    routinely a re-ordered subset, so a positional guess would score a probability against the WRONG
-    prediction (§24 — prefer omission to a mis-scored commission). Finally, legacy text may differ by
-    one terminal sentence period, only when that key is unique across the entire ledger. No other
-    punctuation, wording or financial input is normalized. An unmatchable entry is excluded. Only
-    the LATEST review per run is used (a later review supersedes an earlier read). Returns matched pairs."""
-    ledger = record.get("forecast_ledger", []) or []
-    # Build the text→entry map, but DROP any prediction text carried by more than one ledger row: a
-    # review that repeats that text is ambiguous (which row's probability/module?), and silently
-    # scoring it against the first row is a mis-scored commission (§24 — prefer omission). An ambiguous
-    # text then falls through to _by_reference (an explicit forecast_index / '#N' still resolves), and
-    # is otherwise excluded — never guessed. Eval checks that `prediction` exists, not that it is unique.
+def _ledger_matcher(ledger):
+    """The scoreboard's ONE review-row → ledger join, as a function row → 0-based ledger index or None.
+    Match order: exact prediction TEXT, then an EXPLICIT deliberate reference — a `forecast_index` field or a
+    'forecast #N' / 'prediction #N' token (1-based into forecast_ledger). NEVER the positional index of the
+    results array: forecast_results is routinely a re-ordered subset, so a positional guess would score a
+    probability against the WRONG prediction (§24 — prefer omission to a mis-scored commission). Finally,
+    legacy text may differ by one terminal sentence period, only when that key is unique across the entire
+    ledger. No other punctuation, wording or financial input is normalized."""
+    # DROP any prediction text carried by more than one ledger row: a review that repeats that text is
+    # ambiguous (which row's probability/module?), and silently scoring it against the first row is a
+    # mis-scored commission. An ambiguous text then falls through to the explicit reference, and is
+    # otherwise excluded — never guessed. Eval checks that `prediction` exists, not that it is unique.
     normalized_predictions = [_norm(e.get("prediction")) if isinstance(e, dict) else "" for e in ledger]
-    position = {id(e): i for i, e in enumerate(ledger)}  # identity → 0-based ledger index (resolution coverage)
     text_counts = {}
     for k in normalized_predictions:
         if k:
             text_counts[k] = text_counts.get(k, 0) + 1
+    # Count every ledger row, including invalid probabilities: a second possible identity must not
+    # disappear merely because its probability cannot be scored.
     by_sentence = unique_forecast_sentence_targets(normalized_predictions)
-    by_text = {}
-    for i, k in enumerate(normalized_predictions):
-        if k and text_counts[k] == 1:  # unique text only — duplicates are ambiguous, not first-wins
-            by_text[k] = ledger[i]
+    by_text = {k: i for i, k in enumerate(normalized_predictions) if k and text_counts[k] == 1}
 
     def _by_reference(result):
-        """A DELIBERATE 1-based reference into forecast_ledger, or None. Honours an explicit
-        `forecast_index` field and a 'forecast #N' / 'prediction #N' / '#N' token in the prediction text —
-        an intentional short-hand, distinct from (and never) the results-array position."""
-        idx = result.get("forecast_index")
-        if isinstance(idx, int) and not isinstance(idx, bool) and 1 <= idx <= len(ledger):
-            e = ledger[idx - 1]
-            return e if isinstance(e, dict) else None
-        m = re.search(r"(?:forecast|prediction|fc)\s*#?\s*(\d+)|^#\s*(\d+)$", _norm(result.get("prediction")))
-        if m:
-            n = int(m.group(1) or m.group(2))
-            if 1 <= n <= len(ledger) and isinstance(ledger[n - 1], dict):
-                return ledger[n - 1]
-        return None
+        """A DELIBERATE 1-based reference into forecast_ledger, or None — an intentional short-hand,
+        distinct from (and never) the results-array position."""
+        n = result.get("forecast_index")
+        if not (isinstance(n, int) and not isinstance(n, bool) and 1 <= n <= len(ledger)):
+            m = re.search(r"(?:forecast|prediction|fc)\s*#?\s*(\d+)|^#\s*(\d+)$", _norm(result.get("prediction")))
+            n = int(m.group(1) or m.group(2)) if m else 0
+        return n - 1 if 1 <= n <= len(ledger) and isinstance(ledger[n - 1], dict) else None
 
+    def match(result):
+        key = _norm(result.get("prediction"))
+        if key in by_text:
+            return by_text[key]
+        i = _by_reference(result)
+        return i if i is not None else by_sentence.get(forecast_sentence_key(key))
+    return match
+
+
+def match_resolved_forecasts(record, reviews):
+    """Join each review's resolved forecast_results back to its originating forecast_ledger entry
+    (`_ledger_matcher`) to recover (probability, realized, owner_module, forecast_type). An unmatchable entry
+    is excluded. Only the LATEST review per run is used (a later review supersedes an earlier read — see
+    `disputed_verdicts` for the earlier reads this leaves behind). Returns matched pairs."""
+    ledger = record.get("forecast_ledger", []) or []
+    match = _ledger_matcher(ledger)
     rev = latest_review(reviews)
     if not rev:
         return []
     out = []
     seen = set()  # ledger entries already scored THIS review — a review that repeats the same prediction
                   # / forecast_index must not count one forecast twice toward the Brier N or overweight its
-                  # module/type slice (§ effective-N). Each ledger entry is a fixed object, so id() dedups.
+                  # module/type slice (§ effective-N).
     for r in rev.get("forecast_results", []) or []:
         if not isinstance(r, dict):
             continue
         y = _realized(r.get("status"))
         if y is None:
             continue  # unresolved — excluded
-        norm_pred = _norm(r.get("prediction"))
-        src = by_text.get(norm_pred) or _by_reference(r)
-        if src is None:
-            # Count every ledger row above, including invalid probabilities: a second possible
-            # identity must not disappear merely because its probability cannot be scored.
-            index = by_sentence.get(forecast_sentence_key(norm_pred))
-            src = ledger[index] if index is not None else None
-        if src is None:
+        index = match(r)
+        if index is None:
             continue  # neither text nor an explicit reference matched → not Brier-scorable, never positional-guessed
-        if id(src) in seen:
+        if index in seen:
             continue  # this ledger entry was already resolved by an earlier result row → skip the duplicate
-        seen.add(id(src))
-        prob = _finite_num(src.get("probability"))  # rejects NaN/inf/bool — a NaN prob would defeat the range check
+        seen.add(index)
+        src = ledger[index]
+        # The ledger is ALWAYS on the 0-100 scale (§6/§10); ledger_records.py applies any scale_fix
+        # erratum before we see it. `_scorable_prob` excludes NaN/inf/bool, out-of-range values, and a value
+        # STRICTLY in (0,1): that is a MIS-SCALED fraction that slipped the errata layer (0.8 meaning 80%,
+        # not 0.8%), and silently reading it as 0.8% would 100×-corrupt the Brier score. The valid endpoints
+        # 0 and 100 are degenerate but mathematically scorable, so they are kept.
+        prob = _scorable_prob(src)
         if prob is None:
             continue
-        # The ledger is ALWAYS on the 0-100 scale (§6/§10); ledger_records.py applies any scale_fix
-        # erratum before we see it. A value STRICTLY in (0,1) is a MIS-SCALED fraction that slipped the
-        # errata layer (0.8 meaning 80%, not 0.8%) — excluding it is correct: silently reading it as
-        # 0.8% would 100×-corrupt the Brier score, and guessing its scale duplicates the errata layer and
-        # would misread a legitimate probability of exactly 1 (==1%). Exclude the open interval (0,1) and
-        # out-of-range values, but KEEP the valid endpoints: 0 (==0%, "definitely won't") and 100 (==100%)
-        # are degenerate but mathematically scorable, so they must not be dropped.
-        if (0 < prob < 1) or prob < 0 or prob > 100:
-            continue  # (0,1) mis-scaled fraction, or out of [0,100] → excluded, not mis-scored
         out.append({
-            "prob": prob / 100.0, "realized": int(y),
+            "prob": prob, "realized": int(y),
             "owner_module": _slice_key(src.get("owner_module")),   # always a hashable string (never crashes _slice)
             "forecast_type": _slice_key(src.get("forecast_type")),
             "thesis_type": _thesis_type_keys(record),               # multi-label — see _thesis_type_keys
             "ticker": _norm(record.get("ticker")),                  # for the distinct-ticker slice gate (§ effective-N)
-            "ledger_index": position[id(src)],                      # which ledger row this scored (resolution coverage)
+            "ledger_index": index,                                  # which ledger row this scored (resolution coverage)
         })
     return out
 
@@ -729,6 +725,119 @@ def resolution_coverage_summary(per_record, scored_pairs):
                  "far the Brier could move if those forecasts had settled. Settle them with "
                  "/research:review-decisions (fetch the print into data/<TICKER>/), or mark them expired."),
     }
+
+
+# ── Disputed verdicts (CLAUDE.md §3/§19 — an earlier hit or miss the latest review does not account for) ──
+# The Brier reads only the LATEST review. If an earlier review settled a forecast and a later one either says
+# the opposite or walks it back to "not assessable" / "still open" without saying why the earlier read was
+# wrong, the score silently changes sample: a recorded miss turns into a hit, or leaves the sample as if it
+# had never been settled. On 2026-12-24 EMAAR_2026-07-10 forecast 1 (62%, recorded `falsified`) had left
+# that way, counted only as "not assessable". This block names each one and re-scores the Brier on the
+# earlier verdict. It never picks a winner and never changes `calibration`, the slices, or the haircut.
+
+def disputed_verdicts(record, reviews, pairs):
+    """Per-record. Pure. {"disputed": [...], "unlinked": [...]}.
+
+    disputed — ledger forecasts whose latest read conflicts with an earlier settled verdict that no review
+    has owned with `supersedes_prior_resolution` (check BR's ownership rule). `kind` is `reversed` (latest
+    read is the opposite outcome) or `walked_back` (latest read is unsettled).
+    unlinked — settled review rows that join to NO ledger forecast (paraphrased text, no `forecast_index`).
+    A contradiction inside those rows cannot be detected, so they are named, never guessed at (§24)."""
+    ledger = record.get("forecast_ledger", []) or []
+    ledger = ledger if isinstance(ledger, list) else []
+    match = _ledger_matcher(ledger)
+    scored = {p["ledger_index"] for p in pairs}
+    history, unlinked = {}, []
+    for rev in standing_reviews([r for r in reviews or [] if isinstance(r, dict)]):
+        date = rev.get("review_date") if isinstance(rev.get("review_date"), str) else ""
+        rows = rev.get("forecast_results")
+        read = {}  # ledger index → this review's row; a settled row outranks an unsettled duplicate, as in the pairs
+        for row in rows if isinstance(rows, list) else []:
+            if not isinstance(row, dict):
+                continue
+            i, y = match(row), _realized(row.get("status"))
+            if i is None:
+                if y is not None:
+                    unlinked.append({"review_date": date or None, "status": _norm(row.get("status")),
+                                     "prediction": str(row.get("prediction") or "")[:140]})
+            elif i not in read or (read[i][0] is None and y is not None):
+                read[i] = (y, row)
+        for i, (y, row) in read.items():
+            history.setdefault(i, []).append((y, _norm(row.get("status")) or "unset", date, row))
+
+    disputed = []
+    for i, reads in sorted(history.items()):
+        last = open_ = None  # each (outcome, status, date): the last settled read; the unowned overturned one
+        for y, status, date, row in reads:
+            owned = owns_verdict_change(row)
+            if open_ and (y == open_[0] or (
+                    owned and _realized(row["supersedes_prior_resolution"].get("prior_status")) == open_[0])):
+                open_ = None  # the record came back to that verdict, or a later review says why it was rejected
+            if last and y != last[0]:
+                open_ = None if owned else last
+                if owned:
+                    last = None  # openly withdrawn: a later settlement starts fresh
+            if y is not None:
+                last = (y, status, date)
+        if open_ is None:
+            continue
+        y, status, date, _ = reads[-1]
+        disputed.append({
+            "ledger_index": i, "kind": "walked_back" if y is None else "reversed",
+            "earlier_status": open_[1], "earlier_review_date": open_[2] or None, "earlier_outcome": open_[0],
+            "latest_status": status, "latest_review_date": date or None,
+            "in_brier_sample": i in scored, "prob": _scorable_prob(ledger[i]),
+            "prediction": str(ledger[i].get("prediction") or "")[:140]})
+    return {"disputed": disputed, "unlinked": unlinked}
+
+
+def disputed_verdict_summary(per_record, scored_pairs):
+    """Aggregate `disputed_verdicts` over the SAME population as the gated Brier (list of (ticker, run,
+    read)), plus the Brier with every disputed forecast scored on its earlier verdict instead. Pure."""
+    def _named(key):
+        return [dict(d, ticker=t, run=r) for t, r, c in per_record for d in c[key]]
+    disputed, unlinked = _named("disputed"), _named("unlinked")
+    alternative = None
+    usable = [d for d in disputed if d["prob"] is not None]
+    if scored_pairs and usable:
+        total, n = sum((p["prob"] - p["realized"]) ** 2 for p in scored_pairs), len(scored_pairs)
+        for d in usable:
+            total += (d["prob"] - d["earlier_outcome"]) ** 2
+            if d["in_brier_sample"]:  # swap the scored outcome for the opposite one; otherwise it is an addition
+                total -= (d["prob"] - (1 - d["earlier_outcome"])) ** 2
+            else:
+                n += 1
+        alternative = {"brier": round(total / n, 6), "n": n, "n_disputed_applied": len(usable)}
+    return {
+        "n_disputed": len(disputed),
+        "n_reversed": sum(1 for d in disputed if d["kind"] == "reversed"),
+        "n_walked_back": sum(1 for d in disputed if d["kind"] == "walked_back"),
+        "n_unlinked_settled_rows": len(unlinked),
+        "brier_if_earlier_verdicts_stand": alternative,
+        "disputed": sorted(disputed, key=lambda d: (str(d["ticker"]), str(d["run"]), d["ledger_index"])),
+        "unlinked": sorted(unlinked, key=lambda u: (str(u["ticker"]), str(u["run"]), str(u["review_date"]), u["prediction"])),
+        "note": ("Population = the gated Brier's (provisional runs excluded). The earlier verdict is not assumed "
+                 "right: a disputed forecast is one the record contradicts itself on. Settle it with "
+                 "/research:review-decisions, giving `forecast_index` and `supersedes_prior_resolution`."),
+    }
+
+
+def _disputed_clause(dv):
+    """The disputed-verdict qualifier that travels with every quoted Brier (§3). '' when there is nothing."""
+    dv = dv or {}
+    text = ""
+    if dv.get("n_disputed"):
+        text = (f"{dv['n_disputed']} forecast(s) have an earlier settled verdict that a later review changed without "
+                f"saying why the earlier one was wrong ({dv['n_reversed']} reversed, {dv['n_walked_back']} walked back to unsettled)")
+        alt = dv.get("brier_if_earlier_verdicts_stand")
+        if alt:
+            some = "" if alt["n_disputed_applied"] == dv["n_disputed"] else f" for the {alt['n_disputed_applied']} with a usable probability"
+            text += f"; on the earlier verdicts{some} the Brier would be {alt['brier']} over {alt['n']}"
+        text += ". "
+    if dv.get("n_unlinked_settled_rows"):
+        text += (f"{dv['n_unlinked_settled_rows']} settled review row(s) match no ledger forecast, so a "
+                 "contradiction there cannot be checked. ")
+    return text
 
 
 def _return_finite_num(value):
@@ -1081,6 +1190,7 @@ def build(scope=None, standing=None, today=None, reviews_provider=read_reviews, 
 
     inventory, all_pairs, directional = [], [], []
     resolution_rows = []         # (ticker, run, per-record coverage) — gated population only (see below)
+    disputed_rows = []           # (ticker, run, per-record disputed verdicts) — same gated population
     directional_all = []         # integrity-BLIND directional hits (provisional runs INCLUDED) — the
                                  # all-published-calls comparator that guards against look-ahead survivorship
                                  # (a losing call audited-and-flagged AFTER its outcome must not silently
@@ -1166,6 +1276,7 @@ def build(scope=None, standing=None, today=None, reviews_provider=read_reviews, 
                 all_pairs.append(p)
             resolution_rows.append((tkr, _run_date(run_root),
                                     forecast_resolution_coverage(rec, reviews, pairs, now)))
+            disputed_rows.append((tkr, _run_date(run_root), disputed_verdicts(rec, reviews, pairs)))
             if dh is not None and legacy_lane:
                 directional.append({"ticker": tkr, "hit": dh, "basket": basket,
                                     "review_date": priced_rev.get("review_date") if priced_rev else None,
@@ -1492,6 +1603,8 @@ def build(scope=None, standing=None, today=None, reviews_provider=read_reviews, 
         out["calibration"] = f"insufficient resolved forecasts (N={n_resolved}; floor {MIN_RESOLVED_FORECASTS}) — Brier/reliability withheld"
     out["forecast_resolution"] = resolution_coverage_summary(
         resolution_rows, all_pairs if isinstance(out["calibration"], dict) else [])
+    out["disputed_verdicts"] = disputed_verdict_summary(
+        disputed_rows, all_pairs if isinstance(out["calibration"], dict) else [])
 
     # ── integrity-BLIND calibration (all published calls) — look-ahead / survivorship guard ──
     # Same guard as integrity_blind_hit_rate above, extended to Brier/calibration slices per Codex P1
@@ -1864,6 +1977,7 @@ def _honesty(out):
                  f"{out['calibration']['n']} separately resolved probability forecasts; numeric review-return "
                  "fields do not automatically resolve those statuses. ")
         text += _coverage_sentence(out.get("forecast_resolution"))
+        text += _disputed_clause(out.get("disputed_verdicts"))
     else:
         text += f"Probability-forecast Brier/reliability withheld ({n_res}; floor {MIN_RESOLVED_FORECASTS}). "
     mts = out.get("months_to_significance") or {}
@@ -1963,6 +2077,11 @@ def _verdict(out):
             cov = (f" ({fr['n_matured_scored']} of {fr['n_matured']} matured forecasts scored"
                    + (f"; unscored: {gaps}" if gaps else "") + und + rng + floor + ")")
         parts.append(f"Brier {out['calibration']['brier']}{cov}")
+        dv = out.get("disputed_verdicts") or {}
+        if dv.get("n_disputed"):
+            alt = dv.get("brier_if_earlier_verdicts_stand")
+            parts.append(f"{dv['n_disputed']} disputed verdict(s)"
+                         + (f" (Brier {alt['brier']} on the earlier reads)" if alt else ""))
     if out["selected_minus_rejected_pct"] is not None:
         parts.append(f"legacy checkpoint-label Selected−Rejected proxy {out['selected_minus_rejected_pct']:+.1f}pp")
     return " · ".join(parts) + "."
@@ -2133,6 +2252,29 @@ def render_markdown(out):
                      f"| {u['bucket'].replace('_', ' ')} | {u.get('last_review_date') or '—'} | {pred} |")
     else:
         L.append("_None — every matured ledger forecast in the gated population is in the Brier sample._")
+    L.append("")
+    # A verdict the record contradicts itself on is NAMED: it is a settle-it action, not a statistic (§3/§19).
+    dv = out.get("disputed_verdicts") or {}
+    L.append("## Disputed verdicts (an earlier hit or miss the latest review does not explain)")
+    if dv.get("n_disputed") or dv.get("n_unlinked_settled_rows"):
+        cell = lambda v: " ".join(str(v or "").split()).replace("|", "/")
+        L.append(_disputed_clause(dv).strip())
+        if dv.get("disputed"):
+            L += ["", "| Ticker | Run | # | Prob | Earlier verdict | Latest read | In Brier | Forecast |",
+                  "|---|---|---|---|---|---|---|---|"]
+            for d in dv["disputed"]:
+                pr = f"{d['prob']:.0%}" if d.get("prob") is not None else "—"
+                L.append(f"| {d['ticker']} | {d['run']} | {d['ledger_index'] + 1} | {pr} "
+                         f"| {cell(d['earlier_status'])} ({d['earlier_review_date'] or '—'}) "
+                         f"| {cell(d['latest_status'])} ({d['latest_review_date'] or '—'}) "
+                         f"| {'yes' if d['in_brier_sample'] else 'no'} | {cell(d['prediction'])} |")
+        if dv.get("unlinked"):
+            L += ["", "Settled review rows that match no ledger forecast:", "",
+                  "| Ticker | Run | Review | Status | Row text |", "|---|---|---|---|---|"]
+            for u in dv["unlinked"]:
+                L.append(f"| {u['ticker']} | {u['run']} | {u['review_date'] or '—'} | {cell(u['status'])} | {cell(u['prediction'])} |")
+    else:
+        L.append("_None — no later review silently changed an earlier settled verdict._")
     L.append("")
     L.append("## Inventory")
     L.append("| Ticker | Run | Decision | Basket | Provider cohort | Integrity | Conf | Resolved fc | Dir hit | Latest review |")
