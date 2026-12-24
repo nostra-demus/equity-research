@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T01:22:00Z",
+  "generated_at": "2026-12-24T01:26:20Z",
   "inbox": [
     {
       "inbox_id": "INB-20261224-001",
@@ -51,37 +51,37 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261224-063",
-      "headline": "SK hynix to commit $10b to AI, chip investment fund",
+      "inbox_id": "INB-20261224-087",
+      "headline": "SK Hynix says it will invest US$10 billion in AI, semiconductors",
       "headline_en": null,
-      "url": "https://www.koreaherald.com/article/10979378",
-      "source_name": "The Korea Herald — Business",
+      "url": "https://www.straitstimes.com/business/sk-hynix-says-it-will-invest-us10-billion-in-ai-semiconductors",
+      "source_name": "The Straits Times",
       "input_nature": "news_headline",
-      "found_at": "2026-12-24T00:53:11Z",
+      "found_at": "2026-12-24T01:18:00Z",
       "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "SK Hynix is committing $10 billion to an AI and chip investment fund, representing a major capital expenditure and strategic expansion.",
+      "prelim_note": "SK Hynix announced a major $10 billion investment in AI and semiconductors, representing a significant capacity expansion.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 100,
-      "triage_reason": "SK Hynix is committing $10 billion to an AI and chip investment fund, representing a major capital expenditure and strategic expansion.",
+      "triage_reason": "SK Hynix announced a major $10 billion investment in AI and semiconductors, representing a significant capacity expansion.",
       "region": "KR",
       "relevance": "material",
-      "materiality_pre_score": 80,
+      "materiality_pre_score": 85,
       "rank_factors": {
-        "materiality": 80,
+        "materiality": 85,
         "source_tier": 0,
         "scope": 6,
         "event": 6,
         "size": 2,
         "recency": 5,
-        "materiality_label_floor": 5,
+        "materiality_label_floor": 0,
         "quantified": 6,
         "boost_weight": 1,
         "scope_id": "single_name",
         "source_tier_id": "news",
         "event_id": "capex",
-        "size_bucket": "large"
+        "size_bucket": "mega"
       },
       "event_types": [
         "capex"
@@ -94,7 +94,7 @@
           "listing_country": "KR"
         }
       ],
-      "size_bucket": "large",
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -543,6 +543,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261224-082",
+      "headline": "Avantor, Inc. Enters Agreement to Sell Ritter Business and Records Impairment Charge",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/avantor-inc-enters-agreement-sell-ritter-business-and-records-impairment-charge",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T00:59:04Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "Avantor is divesting a business unit and recording an impairment charge, which directly impacts its balance sheet and asset valuation.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "Avantor is divesting a business unit and recording an impairment charge, which directly impacts its balance sheet and asset valuation.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna",
+        "accounting_restatement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Avantor, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261224-065",
       "headline": "ROG: Yarrow Stimulation Program Mobilising [price-sensitive]",
       "headline_en": null,
@@ -878,6 +928,55 @@
           "name": "Antengene-B",
           "ticker": "06996",
           "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261224-084",
+      "headline": "Beyond Air Announces Closing of Sale of NeuroNOS Stake to UNIVO Pharmaceutical Industries",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/beyond-air-announces-closing-sale-neuronos-stake-univo-pharmaceutical-industries",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T00:49:27Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "Beyond Air is divesting a stake in NeuroNOS, providing a liquidity event for the company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "Beyond Air is divesting a stake in NeuroNOS, providing a liquidity event for the company.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Beyond Air",
+          "ticker": null,
+          "listing_country": "US"
         }
       ],
       "size_bucket": "small",
@@ -1228,6 +1327,55 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261224-079",
+      "headline": "Elite Pharmaceuticals, Inc. Announces Director Resignation and Bylaw Amendments",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/elite-pharmaceuticals-inc-announces-director-resignation-and-bylaw-amendments",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T00:59:03Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "The resignation of a director at Elite Pharmaceuticals is a governance event that may signal internal instability.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 84,
+      "triage_reason": "The resignation of a director at Elite Pharmaceuticals is a governance event that may signal internal instability.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Elite Pharmaceuticals, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1809,153 +1957,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-051",
-      "headline": "EQI: EQIN 31 December 2026 - Distribution Announcement [price-sensitive]",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.EQI?key=2924-03178721-2A1718970",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-24T00:25:30Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "EQI announced a distribution payment to shareholders.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 69,
-      "triage_reason": "EQI announced a distribution payment to shareholders.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "EQI",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-034",
-      "headline": "GFX: Estimated Distribution for 31 December 2026 [price-sensitive]",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.GFX?key=2924-03178715-2A1718965",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-24T00:17:00Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "The company announced an estimated distribution for shareholders, which is a direct cash return event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 69,
-      "triage_reason": "The company announced an estimated distribution for shareholders, which is a direct cash return event.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "GFX",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-035",
-      "headline": "IML: IMLC 31 December 2026 - Distribution Announcement [price-sensitive]",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.IML?key=2924-03178714-2A1718962",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-24T00:15:25Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "The company announced a distribution payment to shareholders.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 69,
-      "triage_reason": "The company announced a distribution payment to shareholders.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "IML",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -360853,9 +360854,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 450,
-    "news_picked_today": 85,
-    "news_dropped_today": 365
+    "news_seen_today": 471,
+    "news_picked_today": 94,
+    "news_dropped_today": 377
   },
   "book_momentum": {
     "live_count": 8,
