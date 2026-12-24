@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-24T13:33:44Z",
+  "generated_at": "2026-12-24T13:41:14Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261224-512",
+      "headline": "JINTAI ENERGY H (02728): SUPPLEMENTAL ANNOUNCEMENT IN RELATION TO DELAY IN PUBLICATION OF ANNUAL RESULTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1224/2026122401333.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-24T13:25:00Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "Jintai Energy announced a delay in the publication of its 2025 annual results, indicating potential accounting or operational issues.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Jintai Energy announced a delay in the publication of its 2025 annual results, indicating potential accounting or operational issues.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 7,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "accounting_restatement",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "accounting_restatement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Jintai Energy",
+          "ticker": "02728",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261224-511",
       "headline": "CHINA VANKE (02202): OVERSEAS REGULATORY ANNOUNCEMENT-Announcement on the Arrangement for Repayment of Principal and Interest during the Grace Period of the Medium-Term Notes in 2022 (Fifth Tranche) of China Vanke Co., Ltd.",
@@ -2001,55 +2050,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-256",
-      "headline": "Abu Dhabi investor makes $1.25bn move into Essar’s UK and India energy businesses",
-      "headline_en": null,
-      "url": "https://www.arabianbusiness.com/business/abu-dhabi-investor-makes-1-25bn-move-into-essars-uk-and-india-energy-businesses",
-      "source_name": "Arabian Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T04:28:37Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "An Abu Dhabi investor is acquiring a stake in Essar's energy businesses for $1.25 billion, representing a major capital injection and strategic partnership.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "An Abu Dhabi investor is acquiring a stake in Essar's energy businesses for $1.25 billion, representing a major capital injection and strategic partnership.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Essar Group",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -319876,78 +319876,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-8deb3fd0ba77",
-      "idea_version": "IDEAV-04842684a89b1ce0",
-      "idea_version_started_at": "2026-12-23T01:59:58Z",
-      "ticker": "U96",
-      "company": "Sembcorp Industries Ltd",
-      "exchange": "SGX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company secured a 5-year gas sales agreement worth S$660 million, providing a stable and significant revenue stream from its energy business.",
-      "why_now": "The contract was announced on 2026-12-23 and is effective immediately.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-b265af669f72"
-      ],
-      "primary_source_event_id": "EVT-b265af669f72",
-      "source_headlines": [
-        "Sembcorp inks 5-year S$660 million gas sales agreement with Aster Power"
-      ],
-      "source_headline": "Sembcorp inks 5-year S$660 million gas sales agreement with Aster Power",
-      "source_url": "https://www.businesstimes.com.sg/companies-markets/sembcorp-inks-5-year-s660-million-gas-sales-agreement-aster-power",
-      "source_name": "The Business Times (Singapore)",
-      "materiality_max": 98,
-      "newest_source_at": "2026-12-23T01:36:46Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-23T01:59:58Z",
-      "updated_at": "2026-12-23T01:59:58Z",
-      "decay_at": "2026-12-24T13:36:46Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-0da2fca1ab9a",
       "idea_version": "IDEAV-d91a3bb1b485b0fe",
       "idea_version_started_at": "2026-12-23T04:03:15Z",
@@ -322932,6 +322860,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-8deb3fd0ba77",
+      "idea_version": "IDEAV-04842684a89b1ce0",
+      "idea_version_started_at": "2026-12-23T01:59:58Z",
+      "ticker": "U96",
+      "company": "Sembcorp Industries Ltd",
+      "exchange": "SGX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company secured a 5-year gas sales agreement worth S$660 million, providing a stable and significant revenue stream from its energy business.",
+      "why_now": "The contract was announced on 2026-12-23 and is effective immediately.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-b265af669f72"
+      ],
+      "primary_source_event_id": "EVT-b265af669f72",
+      "source_headlines": [
+        "Sembcorp inks 5-year S$660 million gas sales agreement with Aster Power"
+      ],
+      "source_headline": "Sembcorp inks 5-year S$660 million gas sales agreement with Aster Power",
+      "source_url": "https://www.businesstimes.com.sg/companies-markets/sembcorp-inks-5-year-s660-million-gas-sales-agreement-aster-power",
+      "source_name": "The Business Times (Singapore)",
+      "materiality_max": 98,
+      "newest_source_at": "2026-12-23T01:36:46Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-23T01:59:58Z",
+      "updated_at": "2026-12-23T01:59:58Z",
+      "decay_at": "2026-12-24T13:36:46Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-20e3c2a189e6",
       "idea_version": "IDEAV-a32c2a1bb38ff20f",
       "idea_version_started_at": "2026-12-22T06:55:34Z",
@@ -323731,14 +323731,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 545,
+    "total_count": 546,
     "shown_count": 498,
-    "hidden_count": 47,
+    "hidden_count": 48,
     "side_counts": {
       "long": {
-        "total_count": 273,
+        "total_count": 274,
         "shown_count": 250,
-        "hidden_count": 23
+        "hidden_count": 24
       },
       "short": {
         "total_count": 274,
@@ -323762,6 +323762,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-8deb3fd0ba77",
+        "idea_version": "IDEAV-04842684a89b1ce0",
+        "idea_version_started_at": "2026-12-23T01:59:58Z",
+        "ticker": "U96",
+        "company": "Sembcorp Industries Ltd",
+        "exchange": "SGX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company secured a 5-year gas sales agreement worth S$660 million, providing a stable and significant revenue stream from its energy business.",
+        "why_now": "The contract was announced on 2026-12-23 and is effective immediately.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-b265af669f72"
+        ],
+        "primary_source_event_id": "EVT-b265af669f72",
+        "source_headlines": [
+          "Sembcorp inks 5-year S$660 million gas sales agreement with Aster Power"
+        ],
+        "source_headline": "Sembcorp inks 5-year S$660 million gas sales agreement with Aster Power",
+        "source_url": "https://www.businesstimes.com.sg/companies-markets/sembcorp-inks-5-year-s660-million-gas-sales-agreement-aster-power",
+        "source_name": "The Business Times (Singapore)",
+        "materiality_max": 98,
+        "newest_source_at": "2026-12-23T01:36:46Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-23T01:59:58Z",
+        "updated_at": "2026-12-23T01:59:58Z",
+        "decay_at": "2026-12-24T13:36:46Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-24T13:36:46Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-41acdf75eb6c",
         "idea_version": "IDEAV-b39bc93303abef01",
@@ -352501,81 +352576,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-f80be30a798e",
-        "idea_version": "IDEAV-ccf3f1c2c9f77bde",
-        "idea_version_started_at": "2026-12-12T17:38:04Z",
-        "ticker": "COVR",
-        "company": "Covertina",
-        "exchange": "EGX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Covertina's acquisition of the VIENNA brand for over EGP 1bn is expected to boost its revenue and market share.",
-        "why_now": "The deal was announced and completed on December 12, 2026.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-01921340c653"
-        ],
-        "primary_source_event_id": "EVT-01921340c653",
-        "source_headlines": [
-          "Covertina acquires VIENNA brand in deal exceeding EGP 1bn"
-        ],
-        "source_headline": "Covertina acquires VIENNA brand in deal exceeding EGP 1bn",
-        "source_url": "https://dailynewsegypt.com/2026/12/12/covertina-acquires-vienna-brand-in-deal-exceeding-egp-1bn/",
-        "source_name": "Daily News Egypt — Business",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-12T17:20:30Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-12T17:38:04Z",
-        "updated_at": "2026-12-12T17:38:04Z",
-        "decay_at": "2026-12-14T05:20:30Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-15T18:17:24Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-6a969ee0dd78",
         "idea_version": "IDEAV-053e35f8a9029365",
         "idea_version_started_at": "2026-12-12T13:41:57Z",
@@ -360769,7 +360769,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3605,
-    "live_count": 50,
+    "live_count": 49,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -360788,9 +360788,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 202988,
-    "news_picked_today": 856,
-    "news_dropped_today": 10835
+    "news_seen_today": 211001,
+    "news_picked_today": 858,
+    "news_dropped_today": 10857
   },
   "book_momentum": {
     "live_count": 8,
