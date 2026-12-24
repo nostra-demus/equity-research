@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T23:01:41Z",
+  "generated_at": "2026-12-24T23:05:09Z",
   "inbox": [
     {
       "inbox_id": "INB-20261224-512",
@@ -857,6 +857,55 @@
           "name": "TMAP Mobility",
           "ticker": null,
           "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261224-564",
+      "headline": "Quest Global Files for $1.2 Billion India IPO Backed by Carlyle Group",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-24/carlyle-backed-quest-global-files-for-1-2-billion-india-ipo",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T15:28:18Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "Quest Global has filed for a $1.2 billion IPO in India, representing a major capital market event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Quest Global has filed for a $1.2 billion IPO in India, representing a major capital market event.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 2,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Quest Global",
+          "ticker": null,
+          "listing_country": "IN"
         }
       ],
       "size_bucket": "large",
@@ -1985,65 +2034,6 @@
         {
           "name": "Japan Tobacco",
           "ticker": "2914",
-          "listing_country": "JP"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-332",
-      "headline": "Imperial Board Minded to Back Takeover by Altria, Japan Tobacco",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-24/imperial-board-minded-to-back-takeover-by-altria-japan-tobacco",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T07:13:29Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "Imperial Brands is considering a takeover bid from Altria and Japan Tobacco.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Imperial Brands is considering a takeover bid from Altria and Japan Tobacco.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 90,
-      "rank_factors": {
-        "materiality": 90,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Imperial Brands",
-          "ticker": null,
-          "listing_country": "GB"
-        },
-        {
-          "name": "Altria Group",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Japan Tobacco",
-          "ticker": null,
           "listing_country": "JP"
         }
       ],
@@ -360857,9 +360847,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 721140,
-    "news_picked_today": 1272,
-    "news_dropped_today": 14355
+    "news_seen_today": 723300,
+    "news_picked_today": 1276,
+    "news_dropped_today": 14375
   },
   "book_momentum": {
     "live_count": 8,
