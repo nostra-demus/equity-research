@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-24T13:30:10Z",
+  "generated_at": "2026-12-24T13:33:44Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261224-511",
+      "headline": "CHINA VANKE (02202): OVERSEAS REGULATORY ANNOUNCEMENT-Announcement on the Arrangement for Repayment of Principal and Interest during the Grace Period of the Medium-Term Notes in 2022 (Fifth Tranche) of China Vanke Co., Ltd.",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1224/2026122401323.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-24T13:19:00Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "China Vanke is managing repayment arrangements during a grace period for medium-term notes, indicating significant liquidity stress.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "China Vanke is managing repayment arrangements during a grace period for medium-term notes, indicating significant liquidity stress.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "China Vanke",
+          "ticker": "02202",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261224-491",
       "headline": "KINGFARPROPERTY (01354): MAJOR TRANSACTION IN RELATION TO THE ACQUISITION OF ENTIRE EQUITY INTEREST IN THE TARGET COMPANY",
@@ -1998,55 +2047,6 @@
           "name": "Essar Group",
           "ticker": null,
           "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-219",
-      "headline": "Portugal’s largest bank hit by cyberattack, disrupting digital banking for 2.6 million customers",
-      "headline_en": null,
-      "url": "https://gulfnews.com/business/banking/portugals-largest-bank-hit-by-cyberattack-disrupting-digital-banking-for-26-million-customers-1.500794616",
-      "source_name": "Gulf News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T03:43:00Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "Portugal's largest bank suffered a major cyberattack disrupting services for 2.6 million customers, posing significant operational and reputational risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Portugal's largest bank suffered a major cyberattack disrupting services for 2.6 million customers, posing significant operational and reputational risk.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "cybersecurity"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Banco Comercial Portugues",
-          "ticker": null,
-          "listing_country": "PT"
         }
       ],
       "size_bucket": "large",
@@ -360788,9 +360788,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 200277,
-    "news_picked_today": 853,
-    "news_dropped_today": 10814
+    "news_seen_today": 202988,
+    "news_picked_today": 856,
+    "news_dropped_today": 10835
   },
   "book_momentum": {
     "live_count": 8,
