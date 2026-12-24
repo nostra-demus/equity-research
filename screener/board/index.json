@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T06:56:34Z",
+  "generated_at": "2026-12-24T07:37:24Z",
   "inbox": [
     {
       "inbox_id": "INB-20261224-248",
@@ -302,6 +302,60 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261224-309",
+      "headline": "Nissan shares surge 15% on Toyota tie-up talks: 5 things to know",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/nissan-shares-surge-15-on-toyota-tie-up-talks-5-things-to-know/slideshow/137003572.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T05:01:03Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "Nissan shares surged 15% following reports of potential tie-up talks with Toyota.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Nissan shares surged 15% following reports of potential tie-up talks with Toyota.",
+      "region": "JP",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nissan Motor Co",
+          "ticker": null,
+          "listing_country": "JP"
+        },
+        {
+          "name": "Toyota Motor Corp",
+          "ticker": null,
+          "listing_country": "JP"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1298,6 +1352,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261224-323",
+      "headline": "ARC: TOV: ARC - Undertaking",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.ARC?key=2924-03178857-2A1719050",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-24T05:29:16Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "An Australian takeover undertaking signals a formal commitment or timing action in an M&A transaction, affecting capital structure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "An Australian takeover undertaking signals a formal commitment or timing action in an M&A transaction, affecting capital structure.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ARC",
+          "ticker": "ARC",
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261224-022",
       "headline": "CHM: Board and Creditor Negotiations Update",
       "headline_en": null,
@@ -1884,114 +1987,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-276",
-      "headline": "Abu Dhabi's IRH to invest $1.25 billion in Essar's energy business",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/business/abu-dhabis-irh-to-invest-usd-1-point-25-billion-in-essars-energy-business-20060034.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T04:34:26Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "Abu Dhabi sovereign fund IRH investing $1.25 billion in Essar's energy business, material to capital structure and growth capacity of a major Indian conglomerate.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "Abu Dhabi sovereign fund IRH investing $1.25 billion in Essar's energy business, material to capital structure and growth capacity of a major Indian conglomerate.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 76,
-      "rank_factors": {
-        "materiality": 76,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Essar",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "IRH",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-247",
-      "headline": "Abu Dhabi’s Lunate joins new ownership of Britain’s RAC as investors exit",
-      "headline_en": null,
-      "url": "https://www.arabianbusiness.com/business/abu-dhabis-lunate-joins-new-ownership-of-britains-rac-as-investors-exit",
-      "source_name": "Arabian Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T04:12:56Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "Abu Dhabi's Lunate is joining the ownership of the UK's RAC as existing investors exit, a major cross-border M&A transaction.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "Abu Dhabi's Lunate is joining the ownership of the UK's RAC as existing investors exit, a major cross-border M&A transaction.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Lunate",
-          "ticker": null,
-          "listing_country": null
-        },
-        {
-          "name": "RAC Limited",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -360877,9 +360872,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 15478,
-    "news_picked_today": 403,
-    "news_dropped_today": 5192
+    "news_seen_today": 21911,
+    "news_picked_today": 432,
+    "news_dropped_today": 6315
   },
   "book_momentum": {
     "live_count": 8,
