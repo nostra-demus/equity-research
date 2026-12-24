@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-24T13:03:16Z",
+  "generated_at": "2026-12-24T13:30:10Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261224-491",
+      "headline": "KINGFARPROPERTY (01354): MAJOR TRANSACTION IN RELATION TO THE ACQUISITION OF ENTIRE EQUITY INTEREST IN THE TARGET COMPANY",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1224/2026122401315.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-24T13:14:00Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "Kingfar Property is acquiring the entire equity interest in a target company, representing a major transaction.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Kingfar Property is acquiring the entire equity interest in a target company, representing a major transaction.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Kingfar Property",
+          "ticker": "01354",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261224-487",
       "headline": "PATEO (02889): MAJOR TRANSACTION - ACQUISITION OF 20% EQUITY INTERESTS IN THE TARGET COMPANY; AND NOTICE OF THE EXTRAORDINARY GENERAL MEETING",
@@ -306,6 +355,217 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261224-495",
+      "headline": "Goldman Sachs to Acquire Controlling Stake in TMAP Mobility for About $442 Million",
+      "headline_en": null,
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284685",
+      "source_name": "Business Korea — All English Articles",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T16:12:26Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "Goldman Sachs is acquiring a controlling stake in TMAP Mobility for $442 million.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Goldman Sachs is acquiring a controlling stake in TMAP Mobility for $442 million.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Goldman Sachs",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "TMAP Mobility",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261224-504",
+      "headline": "Imperial Brands provisionally backs ‘final’ $38.5-billion Altria, Japan Tobacco takeover bid",
+      "headline_en": null,
+      "url": "https://www.theglobeandmail.com/business/article-imperial-brands-provisionally-backs-altria-japan-tobacco-takeover-bid/",
+      "source_name": "The Globe and Mail",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T13:04:31Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "Imperial Brands has backed a $38.5 billion takeover bid from Altria and Japan Tobacco.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Imperial Brands has backed a $38.5 billion takeover bid from Altria and Japan Tobacco.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 90,
+      "rank_factors": {
+        "materiality": 90,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Imperial Brands",
+          "ticker": null,
+          "listing_country": "GB"
+        },
+        {
+          "name": "Altria",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Japan Tobacco",
+          "ticker": null,
+          "listing_country": "JP"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261224-503",
+      "headline": "Ares Fund to Acquire Green Energy Investor XPLR for $1 Billion",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-24/ares-fund-to-acquire-green-energy-investor-xplr-for-1-billion",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T13:04:22Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "Ares Fund is acquiring XPLR for $1 billion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Ares Fund is acquiring XPLR for $1 billion.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Ares Management",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261224-506",
+      "headline": "Imperial Brands Minded to Accept Takeover Bid | The Pulse 12/24/2026",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/videos/2026-12-24/the-pulse-12-24-2026-video",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T13:03:23Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "Imperial Brands is reportedly considering a takeover bid, indicating a potential major M&A event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Imperial Brands is reportedly considering a takeover bid, indicating a potential major M&A event.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Imperial Brands",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261224-490",
       "headline": "Cyient DLM cuts FY27 revenue growth guidance to 20-25%, lowers EBITDA margin outlook",
       "headline_en": null,
@@ -355,74 +615,20 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261224-486",
-      "headline": "Bloomberg: Goldman Sachs To Acquire Controlling Stake In Tmap Mobility",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/bloomberg-goldman-sachs-acquire-controlling-stake-tmap-mobility",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T11:46:59Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "Goldman Sachs is reportedly planning to acquire a controlling stake in Tmap Mobility.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Goldman Sachs is reportedly planning to acquire a controlling stake in Tmap Mobility.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Goldman Sachs",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Tmap Mobility",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-484",
-      "headline": "Tobacco giant Imperial Brands set to leave London in £30bn takeover",
+      "inbox_id": "INB-20261224-509",
+      "headline": "Tobacco giant Imperial Brands set to leave UK stock market in £30bn takeover",
       "headline_en": null,
       "url": "https://www.bbc.co.uk/news/articles/crpddvjpyx50o?at_medium=RSS&at_campaign=rss",
       "source_name": "BBC News — Business",
       "input_nature": "news_headline",
-      "found_at": "2026-12-24T11:22:53Z",
+      "found_at": "2026-12-24T11:59:46Z",
       "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "Imperial Brands is reportedly the target of a £30bn takeover bid.",
+      "prelim_note": "Imperial Brands is set to be acquired in a £30bn takeover, which would result in its delisting from the UK stock market.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 100,
-      "triage_reason": "Imperial Brands is reportedly the target of a £30bn takeover bid.",
+      "triage_reason": "Imperial Brands is set to be acquired in a £30bn takeover, which would result in its delisting from the UK stock market.",
       "region": "GB",
       "relevance": "material",
       "materiality_pre_score": 85,
@@ -432,7 +638,7 @@
         "scope": 5,
         "event": 9,
         "size": 2,
-        "recency": 5,
+        "recency": 4,
         "materiality_label_floor": 0,
         "quantified": 6,
         "boost_weight": 1,
@@ -1844,212 +2050,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-224",
-      "headline": "Commerce.com, Inc. Enters Into Agreement and Plan of Merger With Haveli Investments for $4.15 per Share in Cash",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/commercecom-inc-enters-agreement-and-plan-merger-haveli-investments-415-share-cash",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T03:38:29Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "Commerce.com, Inc. agreed to be acquired by Haveli Investments for $4.15 per share in cash.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Commerce.com, Inc. agreed to be acquired by Haveli Investments for $4.15 per share in cash.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Commerce.com, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-198",
-      "headline": "South Korea’s SK Hynix to invest $10 billion in AI, semiconductors",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/info-tech/south-koreas-sk-hynix-to-invest-10-billion-in-ai-semiconductors/article71851311.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T03:24:54Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "SK Hynix is committing a $10 billion investment into AI and semiconductor capacity expansion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "SK Hynix is committing a $10 billion investment into AI and semiconductor capacity expansion.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SK Hynix",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-183",
-      "headline": "Abu Dhabi’s XRG adds Woodside’s $30b Browse to Australian gas plans",
-      "headline_en": null,
-      "url": "https://www.afr.com/companies/energy/abu-dhabi-s-xrg-adds-woodside-s-30b-browse-to-australian-gas-plans-20261224-p61oo0?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T03:10:53Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "XRG is pursuing a $30 billion gas project involving Woodside, representing a major capital investment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "XRG is pursuing a $30 billion gas project involving Woodside, representing a major capital investment.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Woodside Energy",
-          "ticker": null,
-          "listing_country": "AU"
-        },
-        {
-          "name": "XRG",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-177",
-      "headline": "Nissan shares jump 14% on report of engine tie-up talks with Toyota",
-      "headline_en": null,
-      "url": "https://asia.nikkei.com/business/markets/nissan-shares-jump-14-on-report-of-engine-tie-up-talks-with-toyota",
-      "source_name": "Nikkei Asia",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T03:09:11Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "Nissan shares rose 14% following reports of potential engine partnership talks with Toyota, signaling a major strategic shift.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Nissan shares rose 14% following reports of potential engine partnership talks with Toyota, signaling a major strategic shift.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nissan",
-          "ticker": null,
-          "listing_country": "JP"
-        },
-        {
-          "name": "Toyota",
-          "ticker": null,
-          "listing_country": "JP"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -360788,9 +360788,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 173901,
-    "news_picked_today": 831,
-    "news_dropped_today": 10716
+    "news_seen_today": 200277,
+    "news_picked_today": 853,
+    "news_dropped_today": 10814
   },
   "book_momentum": {
     "live_count": 8,
