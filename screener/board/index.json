@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T23:34:38Z",
+  "generated_at": "2026-12-24T23:38:08Z",
   "inbox": [
     {
       "inbox_id": "INB-20261224-512",
@@ -1061,6 +1061,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261224-589",
+      "headline": "EV Cab Startup Shoffr Shuts Down. Founder Blames Karnataka Tax Change And A Shareholder Battle",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/business/ev-cab-startup-shoffr-shuts-down-founder-blames-karnataka-tax-change-and-a-shareholder-battle-12509275#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T14:08:03Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "EV cab startup Shoffr has shut down due to tax changes and shareholder disputes.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "EV cab startup Shoffr has shut down due to tax changes and shareholder disputes.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 2,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Shoffr",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261224-514",
       "headline": "SEBI plans automatic trading curbs for employees ahead of mergers, fundraises and probes",
       "headline_en": null,
@@ -1979,55 +2028,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-331",
-      "headline": "Imperial Brands board ‘minded’ to back £30bn takeover bid",
-      "headline_en": null,
-      "url": "https://www.ft.com/content/a7a10082-3669-4037-9181-2cedf0919c1b?syn-25a6b1a6=1",
-      "source_name": "Financial Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T07:17:24Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "Imperial Brands board is considering a £30bn takeover bid.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Imperial Brands board is considering a £30bn takeover bid.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 90,
-      "rank_factors": {
-        "materiality": 90,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Imperial Brands",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -360625,9 +360625,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 731118,
-    "news_picked_today": 1351,
-    "news_dropped_today": 14564
+    "news_seen_today": 731978,
+    "news_picked_today": 1380,
+    "news_dropped_today": 14631
   },
   "book_momentum": {
     "live_count": 8,
