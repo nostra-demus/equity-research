@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T14:00:27Z",
+  "generated_at": "2026-12-24T14:03:38Z",
   "inbox": [
     {
       "inbox_id": "INB-20261224-512",
@@ -502,6 +502,50 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261224-514",
+      "headline": "SEBI plans automatic trading curbs for employees ahead of mergers, fundraises and probes",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/sebi-plans-automatic-trading-curbs-for-employees-ahead-of-mergers-fundraises-and-probes-20060518.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T13:45:36Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "SEBI is planning automatic trading curbs for employees ahead of mergers, fundraises, and probes, which could impact deal execution and employee trading.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SEBI is planning automatic trading curbs for employees ahead of mergers, fundraises, and probes, which could impact deal execution and employee trading.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory",
+        "mna"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -2001,55 +2045,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-261",
-      "headline": "Philippine builder Vista Land seeks loan to avert bond default",
-      "headline_en": null,
-      "url": "https://www.businesstimes.com.sg/international/asean/philippine-builder-vista-land-seeks-loan-avert-bond-default",
-      "source_name": "The Business Times (Singapore)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T04:40:39Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "The company is actively seeking a loan to avoid a bond default, signaling severe liquidity stress.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "The company is actively seeking a loan to avoid a bond default, signaling severe liquidity stress.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Vista Land",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -360929,9 +360924,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 227230,
-    "news_picked_today": 861,
-    "news_dropped_today": 10926
+    "news_seen_today": 232626,
+    "news_picked_today": 878,
+    "news_dropped_today": 11005
   },
   "book_momentum": {
     "live_count": 8,
