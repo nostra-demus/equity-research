@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T02:59:08Z",
+  "generated_at": "2026-12-24T03:07:43Z",
   "inbox": [
     {
       "inbox_id": "INB-20261224-001",
@@ -46,6 +46,55 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261224-174",
+      "headline": "SK Hynix says it will invest $10 billion in AI, semiconductors",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/business/sk-hynix-says-it-will-invest-10-billion-in-ai-semiconductors-20059968.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T02:58:33Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "SK Hynix announced a $10 billion investment in AI and semiconductor capacity.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SK Hynix announced a $10 billion investment in AI and semiconductor capacity.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SK Hynix",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1896,55 +1945,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-132",
-      "headline": "Meta smart glasses may face Dutch ban amid privacy backlash",
-      "headline_en": null,
-      "url": "https://www.japantimes.co.jp/business/2026/12/24/tech/meta-glasses-dutch-ban-privacy/",
-      "source_name": "The Japan Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T02:14:00Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "Meta faces a potential ban on its smart glasses in the Netherlands due to privacy concerns, posing a regulatory risk to product distribution.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Meta faces a potential ban on its smart glasses in the Netherlands due to privacy concerns, posing a regulatory risk to product distribution.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Meta Platforms",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -361046,9 +361046,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 955,
-    "news_picked_today": 202,
-    "news_dropped_today": 753
+    "news_seen_today": 1001,
+    "news_picked_today": 210,
+    "news_dropped_today": 791
   },
   "book_momentum": {
     "live_count": 8,
