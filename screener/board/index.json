@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T03:51:37Z",
+  "generated_at": "2026-12-24T04:07:22Z",
   "inbox": [
     {
       "inbox_id": "INB-20261224-001",
@@ -93,6 +93,55 @@
           "name": "Coupang",
           "ticker": null,
           "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261224-219",
+      "headline": "Portugal’s largest bank hit by cyberattack, disrupting digital banking for 2.6 million customers",
+      "headline_en": null,
+      "url": "https://gulfnews.com/business/banking/portugals-largest-bank-hit-by-cyberattack-disrupting-digital-banking-for-26-million-customers-1.500794616",
+      "source_name": "Gulf News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T03:43:00Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "Portugal's largest bank suffered a major cyberattack disrupting services for 2.6 million customers, posing significant operational and reputational risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Portugal's largest bank suffered a major cyberattack disrupting services for 2.6 million customers, posing significant operational and reputational risk.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Banco Comercial Portugues",
+          "ticker": null,
+          "listing_country": "PT"
         }
       ],
       "size_bucket": "large",
@@ -1774,6 +1823,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261224-223",
+      "headline": "Al Jouf Cement’s accumulated losses exceed 20.5% of capital",
+      "headline_en": null,
+      "url": "https://english.mubasher.info/news/21594647/Al-Jouf-Cement-s-accumulated-losses-exceed-20-5-of-capital",
+      "source_name": "Mubasher — Saudi Tadawul (TDWL) News, English",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T03:41:19Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "Al Jouf Cement reported accumulated losses exceeding 20.5% of capital, signaling financial distress.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "Al Jouf Cement reported accumulated losses exceeding 20.5% of capital, signaling financial distress.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Al Jouf Cement",
+          "ticker": null,
+          "listing_country": "SA"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261224-142",
       "headline": "NerdWallet, Inc. Reports Changes in Registrant’s Certifying Accountant",
       "headline_en": null,
@@ -1865,104 +1963,6 @@
           "name": "Hindustan Aeronautics Limited",
           "ticker": "HAL",
           "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-118",
-      "headline": "Samsung weighs expanding exports amid FTA boost",
-      "headline_en": null,
-      "url": "https://timesofindia.indiatimes.com/business/india-business/samsung-weighs-expanding-exports-amid-fta-boost/articleshow/137000385.cms",
-      "source_name": "The Times of India (Business)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T01:32:03Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "Samsung is considering expanding exports, which implies potential capacity or operational growth.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Samsung is considering expanding exports, which implies potential capacity or operational growth.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Samsung Electronics",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-062",
-      "headline": "Gupta administrator seeks $20m from frozen ANZ account",
-      "headline_en": null,
-      "url": "https://www.afr.com/companies/manufacturing/gupta-administrator-seeks-20m-from-frozen-anz-account-20261224-p61omb?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T00:56:13Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "Administrators for Gupta's GFG Alliance are seeking $20 million from a frozen ANZ account, indicating ongoing insolvency-related litigation.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Administrators for Gupta's GFG Alliance are seeking $20 million from a frozen ANZ account, indicating ongoing insolvency-related litigation.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "ANZ",
-          "ticker": null,
-          "listing_country": "AU"
         }
       ],
       "size_bucket": "large",
@@ -361067,9 +361067,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1202,
-    "news_picked_today": 263,
-    "news_dropped_today": 939
+    "news_seen_today": 1273,
+    "news_picked_today": 285,
+    "news_dropped_today": 988
   },
   "book_momentum": {
     "live_count": 8,
