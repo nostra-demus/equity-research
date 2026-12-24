@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T12:15:05Z",
+  "generated_at": "2026-12-24T12:22:42Z",
   "inbox": [
     {
       "inbox_id": "INB-20261224-481",
@@ -252,6 +252,60 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261224-486",
+      "headline": "Bloomberg: Goldman Sachs To Acquire Controlling Stake In Tmap Mobility",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/bloomberg-goldman-sachs-acquire-controlling-stake-tmap-mobility",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T11:46:59Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "Goldman Sachs is reportedly planning to acquire a controlling stake in Tmap Mobility.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Goldman Sachs is reportedly planning to acquire a controlling stake in Tmap Mobility.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Goldman Sachs",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Tmap Mobility",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1996,55 +2050,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-104",
-      "headline": "ASX rises; G8 plunges 30pc as Majority Capital exclusivity expires",
-      "headline_en": null,
-      "url": "https://www.afr.com/markets/equity-markets/asx-to-rise-wall-st-higher-as-trading-volume-thins-20261224-p61ol3?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T01:41:55Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "G8 shares plunged 30% following the expiration of exclusivity for a potential acquisition deal.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "G8 shares plunged 30% following the expiration of exclusivity for a potential acquisition deal.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "G8",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -318350,76 +318355,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-da45ee353b2d",
-      "idea_version": "IDEAV-7f794234bf7437fb",
-      "idea_version_started_at": "2026-12-23T01:14:43Z",
-      "ticker": "ASPN",
-      "company": "Aspen Aerogels, Inc.",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Full repayment of their senior secured credit facility removes debt service burdens and interest expense, improving net margins and balance sheet strength.",
-      "why_now": "Announced on December 23, 2026, marking an immediate reduction in ongoing financial liabilities.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 60,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 14,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-249bf080e4e6"
-      ],
-      "primary_source_event_id": "EVT-249bf080e4e6",
-      "source_headlines": [
-        "Aspen Aerogels, Inc. Repays Senior Secured Credit Facility in Full"
-      ],
-      "source_headline": "Aspen Aerogels, Inc. Repays Senior Secured Credit Facility in Full",
-      "source_url": "https://www.nasdaq.com/articles/aspen-aerogels-inc-repays-senior-secured-credit-facility-full",
-      "source_name": "Nasdaq",
-      "materiality_max": 74,
-      "newest_source_at": "2026-12-23T00:18:57Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-23T01:14:43Z",
-      "updated_at": "2026-12-23T01:14:43Z",
-      "decay_at": "2026-12-24T12:18:57Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-5d3ed2f190d5",
       "idea_version": "IDEAV-391658bd4d741e86",
       "idea_version_started_at": "2026-12-24T01:11:44Z",
@@ -322069,6 +322004,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-da45ee353b2d",
+      "idea_version": "IDEAV-7f794234bf7437fb",
+      "idea_version_started_at": "2026-12-23T01:14:43Z",
+      "ticker": "ASPN",
+      "company": "Aspen Aerogels, Inc.",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Full repayment of their senior secured credit facility removes debt service burdens and interest expense, improving net margins and balance sheet strength.",
+      "why_now": "Announced on December 23, 2026, marking an immediate reduction in ongoing financial liabilities.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 60,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 14,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-249bf080e4e6"
+      ],
+      "primary_source_event_id": "EVT-249bf080e4e6",
+      "source_headlines": [
+        "Aspen Aerogels, Inc. Repays Senior Secured Credit Facility in Full"
+      ],
+      "source_headline": "Aspen Aerogels, Inc. Repays Senior Secured Credit Facility in Full",
+      "source_url": "https://www.nasdaq.com/articles/aspen-aerogels-inc-repays-senior-secured-credit-facility-full",
+      "source_name": "Nasdaq",
+      "materiality_max": 74,
+      "newest_source_at": "2026-12-23T00:18:57Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-23T01:14:43Z",
+      "updated_at": "2026-12-23T01:14:43Z",
+      "decay_at": "2026-12-24T12:18:57Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-6abfdefc0524",
       "idea_version": "IDEAV-90c72759f54a3fc8",
       "idea_version_started_at": "2026-12-22T23:47:48Z",
@@ -323726,14 +323731,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 541,
+    "total_count": 542,
     "shown_count": 498,
-    "hidden_count": 43,
+    "hidden_count": 44,
     "side_counts": {
       "long": {
-        "total_count": 271,
+        "total_count": 272,
         "shown_count": 250,
-        "hidden_count": 21
+        "hidden_count": 22
       },
       "short": {
         "total_count": 272,
@@ -323757,6 +323762,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-da45ee353b2d",
+        "idea_version": "IDEAV-7f794234bf7437fb",
+        "idea_version_started_at": "2026-12-23T01:14:43Z",
+        "ticker": "ASPN",
+        "company": "Aspen Aerogels, Inc.",
+        "exchange": "NYSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Full repayment of their senior secured credit facility removes debt service burdens and interest expense, improving net margins and balance sheet strength.",
+        "why_now": "Announced on December 23, 2026, marking an immediate reduction in ongoing financial liabilities.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 60,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 14,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "balance_sheet_survival",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-249bf080e4e6"
+        ],
+        "primary_source_event_id": "EVT-249bf080e4e6",
+        "source_headlines": [
+          "Aspen Aerogels, Inc. Repays Senior Secured Credit Facility in Full"
+        ],
+        "source_headline": "Aspen Aerogels, Inc. Repays Senior Secured Credit Facility in Full",
+        "source_url": "https://www.nasdaq.com/articles/aspen-aerogels-inc-repays-senior-secured-credit-facility-full",
+        "source_name": "Nasdaq",
+        "materiality_max": 74,
+        "newest_source_at": "2026-12-23T00:18:57Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-23T01:14:43Z",
+        "updated_at": "2026-12-23T01:14:43Z",
+        "decay_at": "2026-12-24T12:18:57Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-24T12:18:57Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-5ba954274621",
         "idea_version": "IDEAV-fcd8561f775d7fad",
@@ -352428,81 +352506,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-ffe38f57d5c6",
-        "idea_version": "IDEAV-abded2c1284849af",
-        "idea_version_started_at": "2026-12-12T13:07:13Z",
-        "ticker": "TITAN",
-        "company": "Titan Company",
-        "exchange": "NSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Titan is raising Rs 2,500 crore via NCDs to secure capital for business expansion, supporting revenue trajectory without immediate equity dilution.",
-        "why_now": "Announced on December 12, 2026, marking an active capital-raising catalyst.",
-        "conviction": 55,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "balance_sheet_survival",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-127761931b51"
-        ],
-        "primary_source_event_id": "EVT-127761931b51",
-        "source_headlines": [
-          "Titan Company to raise Rs 2,500 crore through NCDs"
-        ],
-        "source_headline": "Titan Company to raise Rs 2,500 crore through NCDs",
-        "source_url": "https://economictimes.indiatimes.com/markets/bonds/titan-company-to-raise-rs-2500-crore-through-ncds/articleshow/136680354.cms",
-        "source_name": "The Economic Times",
-        "materiality_max": 95,
-        "newest_source_at": "2026-12-12T12:13:14Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-12T13:07:13Z",
-        "updated_at": "2026-12-12T13:07:13Z",
-        "decay_at": "2026-12-14T00:13:14Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-15T15:28:20Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-263619da5fbd",
         "idea_version": "IDEAV-8ea9b05a0b6d2a8c",
         "idea_version_started_at": "2026-12-12T07:52:43Z",
@@ -360766,7 +360769,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3605,
-    "live_count": 54,
+    "live_count": 53,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -360785,9 +360788,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 132251,
-    "news_picked_today": 788,
-    "news_dropped_today": 10471
+    "news_seen_today": 137467,
+    "news_picked_today": 796,
+    "news_dropped_today": 10511
   },
   "book_momentum": {
     "live_count": 8,
