@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T05:05:27Z",
+  "generated_at": "2026-12-24T05:14:22Z",
   "inbox": [
     {
       "inbox_id": "INB-20261224-248",
@@ -147,6 +147,60 @@
           "name": "Coupang",
           "ticker": null,
           "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261224-277",
+      "headline": "Nissan Jumps on Reports of Honda Merger Talk",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/videos/2026-12-24/nissan-jumps-on-reports-of-honda-merger-talk-video",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T05:05:55Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "Reports of merger talks between Nissan and Honda represent a significant potential consolidation in the automotive sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Reports of merger talks between Nissan and Honda represent a significant potential consolidation in the automotive sector.",
+      "region": "JP",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nissan Motor Co Ltd",
+          "ticker": null,
+          "listing_country": "JP"
+        },
+        {
+          "name": "Honda Motor Co Ltd",
+          "ticker": null,
+          "listing_country": "JP"
         }
       ],
       "size_bucket": "large",
@@ -1908,49 +1962,6 @@
       "launched_signal_id": null,
       "triage_score": 92,
       "triage_reason": "Government proposal to raise foreign investment cap to 49% in public sector banks is a significant regulatory shift for the sector.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-160",
-      "headline": "Govt proposes to raise aggregate foreign investment ceiling limit in PSBs to 49% from 20%",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/business/exclusive-banking-corporate-governance-reform-bill-2026-proposes-raising-fdi-limit-in-psu-banks-to-49-20059918.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T02:35:15Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "Government proposes increasing the foreign investment ceiling in Public Sector Banks from 20% to 49%.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "Government proposes increasing the foreign investment ceiling in Public Sector Banks from 20% to 49%.",
       "region": "IN",
       "relevance": "material",
       "materiality_pre_score": 75,
@@ -361076,9 +361087,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3007,
-    "news_picked_today": 353,
-    "news_dropped_today": 2264
+    "news_seen_today": 3106,
+    "news_picked_today": 355,
+    "news_dropped_today": 2294
   },
   "book_momentum": {
     "live_count": 8,
