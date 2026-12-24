@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-24T08:40:33Z",
+  "generated_at": "2026-12-24T08:44:44Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261224-348",
+      "headline": "IMAGI INT'L (00585): COMPLETION OF MAJOR TRANSACTION IN RELATION TO (1) ACQUISITION OF 67% OF THE ENTIRE ISSUED SHARE CAPITAL IN THE TARGET COMPANY INVOLVING ISSUANCE OF CONSIDERATION SHARES UNDER GENERAL MANDATE AND FORMATION OF JOINT VENTURE COMPANY; AND (2) ISSUANCE OF UNLISTED WARRANTS UNDER SPECIFIC MANDATE",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1224/2026122400556.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-24T08:27:00Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "Imagi International completed a major acquisition of a 67% stake in a target company and formed a joint venture.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Imagi International completed a major acquisition of a 67% stake in a target company and formed a joint venture.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Imagi International",
+          "ticker": "00585",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261224-248",
       "headline": "PIZU HOLDINGS (09893): DISCLOSEABLE TRANSACTION - ACQUISITION OF 70% EQUITY INTEREST IN KEZHOU JIAXIN MINING DEVELOPMENT CO., LTD.",
@@ -105,6 +154,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261224-350",
+      "headline": "Santa rally drives London stock market towards record high; Imperial Brands ‘minded to recommend’ £30bn takeover offer – business live",
+      "headline_en": null,
+      "url": "https://www.theguardian.com/business/live/2026/dec/24/santa-rally-stock-markets-us-china-trade-truce-imperial-brands-takeover-latest-news-updates",
+      "source_name": "The Guardian — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T08:21:37Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "Imperial Brands is considering a £30bn takeover offer, representing a major M&A event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Imperial Brands is considering a £30bn takeover offer, representing a major M&A event.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Imperial Brands",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261224-347",
       "headline": "Imperial Brands ‘minded’ to back £30.2bn takeover bid after five approaches",
       "headline_en": null,
@@ -194,56 +292,6 @@
         {
           "name": "Imperial Brands",
           "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-338",
-      "headline": "US-China trade truce drives Santa stock market rally higher; Imperial Brands ‘minded to recommend’ £30bn takeover offer – business live",
-      "headline_en": null,
-      "url": "https://www.theguardian.com/business/live/2026/dec/24/santa-rally-stock-markets-us-china-trade-truce-imperial-brands-takeover-latest-news-updates",
-      "source_name": "The Guardian — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T07:30:51Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "Imperial Brands is considering a major £30bn takeover offer, and a US-China trade truce is a significant macro event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Imperial Brands is considering a major £30bn takeover offer, and a US-China trade truce is a significant macro event.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna",
-        "macro_sector"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Imperial Brands",
-          "ticker": "IMB",
           "listing_country": "GB"
         }
       ],
@@ -1912,100 +1960,50 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261224-278",
-      "headline": "HENG TAI (00197): EXTENSION OF LONG STOP DATE IN RELATION TO MAJOR TRANSACTION - PROPOSED AMENDMENT TO THE TERMS AND CONDITIONS OF THE 8% BOND DUE 2026 ISSUED BY CHINA HEALTHWISE HOLDINGS LIMITED",
+      "inbox_id": "INB-20261224-357",
+      "headline": "TIAN YUAN GP (06119): QUARTERLY UPDATE ON RESUMPTION PROGRESS AND CONTINUED SUSPENSION OF TRADING",
       "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1224/2026122400299.pdf",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1224/2026122400596.pdf",
       "source_name": "HKEXnews (HK Exchange Filing)",
       "input_nature": "exchange_announcement",
-      "found_at": "2026-12-24T05:05:00Z",
+      "found_at": "2026-12-24T08:32:00Z",
       "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "Major transaction long-stop date extended and 8% bond terms amended; signals deal execution risk or capital structure rework.",
+      "prelim_note": "The company remains suspended from trading with no clear timeline for resumption, indicating ongoing operational or financial distress.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 97,
-      "triage_reason": "Major transaction long-stop date extended and 8% bond terms amended; signals deal execution risk or capital structure rework.",
+      "triage_reason": "The company remains suspended from trading with no clear timeline for resumption, indicating ongoing operational or financial distress.",
       "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 58,
-      "rank_factors": {
-        "materiality": 58,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 12,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna",
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Heng Tai",
-          "ticker": "00197",
-          "listing_country": "HK"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-032",
-      "headline": "SCHEDULE 13D/A - Tether Global Investments Fund, S.I.C.A.F., S.A. (0002025889) (Filed by)",
-      "headline_en": null,
-      "url": "https://www.sec.gov/Archives/edgar/data/2025889/000110465926140695/0001104659-26-140695-index.htm",
-      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-12-24T00:20:48Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "An amended 13D filing indicates a change in ownership stake for Adecoagro S.A.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "An amended 13D filing indicates a change in ownership stake for Adecoagro S.A.",
-      "region": "US",
       "relevance": "material",
       "materiality_pre_score": 55,
       "rank_factors": {
         "materiality": 55,
         "source_tier": 8,
         "scope": 6,
-        "event": 6,
-        "size": 1,
+        "event": 9,
+        "size": -1,
         "recency": 5,
         "materiality_label_floor": 15,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
         "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "mid"
+        "event_id": "default_distress",
+        "size_bucket": "small"
       },
       "event_types": [
-        "ownership_activist"
+        "default_distress"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Adecoagro S.A.",
-          "ticker": null,
-          "listing_country": "US"
+          "name": "TIAN YUAN GP",
+          "ticker": "06119",
+          "listing_country": "CN"
         }
       ],
-      "size_bucket": "mid",
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -360817,9 +360815,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 34835,
-    "news_picked_today": 478,
-    "news_dropped_today": 8141
+    "news_seen_today": 35951,
+    "news_picked_today": 492,
+    "news_dropped_today": 8391
   },
   "book_momentum": {
     "live_count": 8,
