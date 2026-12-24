@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T11:28:05Z",
+  "generated_at": "2026-12-24T11:38:30Z",
   "inbox": [
     {
       "inbox_id": "INB-20261224-371",
@@ -1098,6 +1098,105 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261224-477",
+      "headline": "Grounded SpiceJet Faces Loss of All Its Boeing Jets Within Weeks",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-24/grounded-spicejet-faces-loss-of-all-its-boeing-jets-within-weeks",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T06:24:38Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "SpiceJet faces the imminent loss of its entire Boeing fleet, which would effectively cease its operations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SpiceJet faces the imminent loss of its entire Boeing fleet, which would effectively cease its operations.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 3,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": "SPICEJET",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261224-480",
+      "headline": "SK Hynix says it will invest US$10 billion in AI, semiconductors",
+      "headline_en": null,
+      "url": "https://www.businesstimes.com.sg/companies-markets/telcos-media-tech/sk-hynix-says-it-will-invest-us10-billion-ai-semiconductors",
+      "source_name": "The Business Times (Singapore)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T06:16:39Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "SK Hynix's $10 billion investment in AI and semiconductors is a major capital expenditure that will significantly impact the company and the sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SK Hynix's $10 billion investment in AI and semiconductors is a major capital expenditure that will significantly impact the company and the sector.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 3,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SK Hynix",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261224-304",
       "headline": "Imperial Brands receives 'best and final' £30bn takeover offer as bid deadline nears",
       "headline_en": null,
@@ -1946,105 +2045,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-087",
-      "headline": "SK Hynix says it will invest US$10 billion in AI, semiconductors",
-      "headline_en": null,
-      "url": "https://www.straitstimes.com/business/sk-hynix-says-it-will-invest-us10-billion-in-ai-semiconductors",
-      "source_name": "The Straits Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T01:18:00Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "SK Hynix announced a major $10 billion investment in AI and semiconductors, representing a significant capacity expansion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "SK Hynix announced a major $10 billion investment in AI and semiconductors, representing a significant capacity expansion.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SK Hynix",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-061",
-      "headline": "Chile orders open-ended halt of Anglo’s Los Bronces mine",
-      "headline_en": null,
-      "url": "https://www.mining.com/chile-orders-open-ended-halt-of-anglos-los-bronces-mine/",
-      "source_name": "Mining.com",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T00:44:04Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "Chile has ordered an open-ended halt to operations at Anglo American's Los Bronces mine, representing a major supply shock.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Chile has ordered an open-ended halt to operations at Anglo American's Los Bronces mine, representing a major supply shock.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "regulatory",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Anglo American",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -320509,77 +320509,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-aff3ebe132d7",
-      "idea_version": "IDEAV-2dbf39199878831d",
-      "idea_version_started_at": "2026-12-23T00:33:55Z",
-      "ticker": "02186",
-      "company": "Luye Pharma",
-      "exchange": "HKEX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "FDA positive feedback on the Phase III clinical development of LY03015 for tardive dyskinesia significantly de-risks a key pipeline asset and improves the probability of future commercialization in the U.S. market.",
-      "why_now": "The announcement was made via a voluntary exchange filing on December 22, 2026.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 15,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-3dc1cfe589f5"
-      ],
-      "primary_source_event_id": "EVT-3dc1cfe589f5",
-      "source_headlines": [
-        "LUYE PHARMA (02186): VOLUNTARY ANNOUNCEMENT POSITIVE FEEDBACK RECEIVED FROM THE FDA ON THE U.S. PHASE III CLINICAL DEVELOPMENT OF THE GROUP'S INNOVATIVE DRUG LY03015 (VMAT2 INHIBITOR/SIGMA-1R AGONIST) FOR THE TREATMENT OF TARDIVE DYSKINESIA"
-      ],
-      "source_headline": "LUYE PHARMA (02186): VOLUNTARY ANNOUNCEMENT POSITIVE FEEDBACK RECEIVED FROM THE FDA ON THE U.S. PHASE III CLINICAL DEVELOPMENT OF THE GROUP'S INNOVATIVE DRUG LY03015 (VMAT2 INHIBITOR/SIGMA-1R AGONIST) FOR THE TREATMENT OF TARDIVE DYSKINESIA",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1223/2026122300011.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 90,
-      "newest_source_at": "2026-12-22T23:30:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-23T00:33:55Z",
-      "updated_at": "2026-12-23T00:33:55Z",
-      "decay_at": "2026-12-24T11:30:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-7b653634a999",
       "idea_version": "IDEAV-1f1ad4e61113191d",
       "idea_version_started_at": "2026-12-24T00:52:05Z",
@@ -323356,6 +323285,77 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-aff3ebe132d7",
+      "idea_version": "IDEAV-2dbf39199878831d",
+      "idea_version_started_at": "2026-12-23T00:33:55Z",
+      "ticker": "02186",
+      "company": "Luye Pharma",
+      "exchange": "HKEX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "FDA positive feedback on the Phase III clinical development of LY03015 for tardive dyskinesia significantly de-risks a key pipeline asset and improves the probability of future commercialization in the U.S. market.",
+      "why_now": "The announcement was made via a voluntary exchange filing on December 22, 2026.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 15,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-3dc1cfe589f5"
+      ],
+      "primary_source_event_id": "EVT-3dc1cfe589f5",
+      "source_headlines": [
+        "LUYE PHARMA (02186): VOLUNTARY ANNOUNCEMENT POSITIVE FEEDBACK RECEIVED FROM THE FDA ON THE U.S. PHASE III CLINICAL DEVELOPMENT OF THE GROUP'S INNOVATIVE DRUG LY03015 (VMAT2 INHIBITOR/SIGMA-1R AGONIST) FOR THE TREATMENT OF TARDIVE DYSKINESIA"
+      ],
+      "source_headline": "LUYE PHARMA (02186): VOLUNTARY ANNOUNCEMENT POSITIVE FEEDBACK RECEIVED FROM THE FDA ON THE U.S. PHASE III CLINICAL DEVELOPMENT OF THE GROUP'S INNOVATIVE DRUG LY03015 (VMAT2 INHIBITOR/SIGMA-1R AGONIST) FOR THE TREATMENT OF TARDIVE DYSKINESIA",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1223/2026122300011.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 90,
+      "newest_source_at": "2026-12-22T23:30:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-23T00:33:55Z",
+      "updated_at": "2026-12-23T00:33:55Z",
+      "decay_at": "2026-12-24T11:30:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-37adedae3888",
       "idea_version": "IDEAV-9745651b0b5c01ae",
       "idea_version_started_at": "2026-12-22T03:56:13Z",
@@ -323725,14 +323725,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 540,
+    "total_count": 541,
     "shown_count": 498,
-    "hidden_count": 42,
+    "hidden_count": 43,
     "side_counts": {
       "long": {
-        "total_count": 270,
+        "total_count": 271,
         "shown_count": 250,
-        "hidden_count": 20
+        "hidden_count": 21
       },
       "short": {
         "total_count": 272,
@@ -323756,6 +323756,80 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-aff3ebe132d7",
+        "idea_version": "IDEAV-2dbf39199878831d",
+        "idea_version_started_at": "2026-12-23T00:33:55Z",
+        "ticker": "02186",
+        "company": "Luye Pharma",
+        "exchange": "HKEX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "FDA positive feedback on the Phase III clinical development of LY03015 for tardive dyskinesia significantly de-risks a key pipeline asset and improves the probability of future commercialization in the U.S. market.",
+        "why_now": "The announcement was made via a voluntary exchange filing on December 22, 2026.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 15,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-3dc1cfe589f5"
+        ],
+        "primary_source_event_id": "EVT-3dc1cfe589f5",
+        "source_headlines": [
+          "LUYE PHARMA (02186): VOLUNTARY ANNOUNCEMENT POSITIVE FEEDBACK RECEIVED FROM THE FDA ON THE U.S. PHASE III CLINICAL DEVELOPMENT OF THE GROUP'S INNOVATIVE DRUG LY03015 (VMAT2 INHIBITOR/SIGMA-1R AGONIST) FOR THE TREATMENT OF TARDIVE DYSKINESIA"
+        ],
+        "source_headline": "LUYE PHARMA (02186): VOLUNTARY ANNOUNCEMENT POSITIVE FEEDBACK RECEIVED FROM THE FDA ON THE U.S. PHASE III CLINICAL DEVELOPMENT OF THE GROUP'S INNOVATIVE DRUG LY03015 (VMAT2 INHIBITOR/SIGMA-1R AGONIST) FOR THE TREATMENT OF TARDIVE DYSKINESIA",
+        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1223/2026122300011.pdf",
+        "source_name": "HKEXnews (HK Exchange Filing)",
+        "materiality_max": 90,
+        "newest_source_at": "2026-12-22T23:30:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-23T00:33:55Z",
+        "updated_at": "2026-12-23T00:33:55Z",
+        "decay_at": "2026-12-24T11:30:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-24T11:30:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-52eba9581c57",
         "idea_version": "IDEAV-7ec8551fc36a783e",
@@ -352427,79 +352501,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-90b902d53889",
-        "idea_version": "IDEAV-76cf4c6e6b902007",
-        "idea_version_started_at": "2026-12-12T13:41:57Z",
-        "ticker": "NVDA",
-        "company": "Nvidia",
-        "exchange": "NASDAQ",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The new Vera Rubin platform is projected to generate $40 billion in revenue per gigawatt of power, a 60% increase in capital efficiency over the previous Grace Blackwell generation.",
-        "why_now": "CEO Jensen Huang's specific revenue-per-gigawatt guidance provides a fresh valuation floor for the next product cycle starting late 2025/2026.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 66,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 20,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-41632eb37df6"
-        ],
-        "primary_source_event_id": "EVT-41632eb37df6",
-        "source_headlines": [
-          "Jensen Huang Says Nvidia's Vera Rubin Platform Will Generate $40 Billion in Revenue Per Gigawatt, Up From $25 Billion for Grace Blackwell. What That Means for Nvidia's Growth Runway."
-        ],
-        "source_headline": "Jensen Huang Says Nvidia's Vera Rubin Platform Will Generate $40 Billion in Revenue Per Gigawatt, Up From $25 Billion for Grace Blackwell. What That Means for Nvidia's Growth Runway.",
-        "source_url": "https://www.fool.com/investing/2026/12/12/jensen-huang-says-nvidia-s-next-gen-vera-rubin-platform-will-generate-usd40-billion-in-revenue-per-gigawatt-up-from-usd25-billion-for-grace-blackwell-what-that-means-for-nvidia-s-growth-runway/?source=iedfolrf0000001",
-        "source_name": "The Motley Fool",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-12T12:07:02Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-12T13:41:57Z",
-        "updated_at": "2026-12-12T13:41:57Z",
-        "decay_at": "2026-12-14T00:07:02Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-15T15:28:20Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-263619da5fbd",
         "idea_version": "IDEAV-8ea9b05a0b6d2a8c",
         "idea_version_started_at": "2026-12-12T07:52:43Z",
@@ -360763,7 +360764,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3604,
-    "live_count": 55,
+    "live_count": 54,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -360782,9 +360783,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 83183,
-    "news_picked_today": 740,
-    "news_dropped_today": 10135
+    "news_seen_today": 95960,
+    "news_picked_today": 755,
+    "news_dropped_today": 10264
   },
   "book_momentum": {
     "live_count": 8,
