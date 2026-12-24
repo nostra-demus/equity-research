@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T04:42:20Z",
+  "generated_at": "2026-12-24T04:51:18Z",
   "inbox": [
     {
       "inbox_id": "INB-20261224-248",
@@ -147,6 +147,55 @@
           "name": "Coupang",
           "ticker": null,
           "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261224-256",
+      "headline": "Abu Dhabi investor makes $1.25bn move into Essar’s UK and India energy businesses",
+      "headline_en": null,
+      "url": "https://www.arabianbusiness.com/business/abu-dhabi-investor-makes-1-25bn-move-into-essars-uk-and-india-energy-businesses",
+      "source_name": "Arabian Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T04:28:37Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "An Abu Dhabi investor is acquiring a stake in Essar's energy businesses for $1.25 billion, representing a major capital injection and strategic partnership.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "An Abu Dhabi investor is acquiring a stake in Essar's energy businesses for $1.25 billion, representing a major capital injection and strategic partnership.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Essar Group",
+          "ticker": null,
+          "listing_country": "IN"
         }
       ],
       "size_bucket": "large",
@@ -1919,55 +1968,6 @@
           "name": "ROG",
           "ticker": null,
           "listing_country": null
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-225",
-      "headline": "Citius Pharmaceuticals, Inc. Reports Fiscal Year 2026 Financial Results and Provides Business Update",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/citius-pharmaceuticals-inc-reports-fiscal-year-2026-financial-results-and-provides",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T03:38:28Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "Citius Pharmaceuticals reported fiscal year 2026 financial results.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "Citius Pharmaceuticals reported fiscal year 2026 financial results.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Citius Pharmaceuticals, Inc.",
-          "ticker": null,
-          "listing_country": "US"
         }
       ],
       "size_bucket": "small",
@@ -361072,9 +361072,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2483,
-    "news_picked_today": 319,
-    "news_dropped_today": 1782
+    "news_seen_today": 2855,
+    "news_picked_today": 327,
+    "news_dropped_today": 2146
   },
   "book_momentum": {
     "live_count": 8,
