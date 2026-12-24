@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-24T11:49:15Z",
+  "generated_at": "2026-12-24T12:03:12Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261224-481",
+      "headline": "Opening of Offer to Buy – Acquisition Window (Takeover) of TECHNOJET CONSULTANTS LIMITED",
+      "headline_en": null,
+      "url": "https://www.bseindia.com/downloads/UploadDocs/Notices/20261224-16/20261224-16.pdf",
+      "source_name": "BSE India — Notices (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-24T11:35:13Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "The company is initiating a takeover acquisition window for Technojet Consultants Limited.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The company is initiating a takeover acquisition window for Technojet Consultants Limited.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Technojet Consultants Limited",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261224-371",
       "headline": "HUISHENG INTL (01340): Notification Letter and Request Form to Non-Registered Holders - Notice of publication of Circular (Very Substantial Acquisition in relation to the acquisition of 100% equity interest in Shanghai Jingguan Intelligent Technology co., Ltd.) and Notice of EGM",
@@ -203,6 +252,55 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261224-484",
+      "headline": "Tobacco giant Imperial Brands set to leave London in £30bn takeover",
+      "headline_en": null,
+      "url": "https://www.bbc.co.uk/news/articles/crpddvjpyx50o?at_medium=RSS&at_campaign=rss",
+      "source_name": "BBC News — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T11:22:53Z",
+      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
+      "prelim_note": "Imperial Brands is reportedly the target of a £30bn takeover bid.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Imperial Brands is reportedly the target of a £30bn takeover bid.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Imperial Brands",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1947,104 +2045,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-102",
-      "headline": "Supreme Court finalizes 944 bln won in SK Group chief's asset division with ex-wife",
-      "headline_en": null,
-      "url": "https://en.yna.co.kr/view/AEN20261224002200315",
-      "source_name": "Yonhap News Agency — All News (English)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T01:31:27Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "The Supreme Court finalized a 944 billion won asset division settlement for the SK Group chief, impacting personal wealth and potentially corporate governance.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "The Supreme Court finalized a 944 billion won asset division settlement for the SK Group chief, impacting personal wealth and potentially corporate governance.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SK Group",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261224-092",
-      "headline": "SK Hynix to Begin Next Year With $10 Billion AI Bet",
-      "headline_en": null,
-      "url": "https://www.wsj.com/tech/ai/sk-hynix-to-begin-next-year-with-10-billion-ai-bet-41ec24cd?mod=rss_Technology",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T01:26:00Z",
-      "sweep_file": "screener/inbox/2026-12-24_sweep.json",
-      "prelim_note": "SK Hynix is committing $10 billion to AI-related capital expenditure, signaling a major capacity expansion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "SK Hynix is committing $10 billion to AI-related capital expenditure, signaling a major capacity expansion.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SK Hynix",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -320580,77 +320580,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-5ba954274621",
-      "idea_version": "IDEAV-fcd8561f775d7fad",
-      "idea_version_started_at": "2026-12-23T00:33:55Z",
-      "ticker": "02142",
-      "company": "HBM Holdings",
-      "exchange": "HKEX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The license agreement with AstraZeneca provides immediate non-dilutive capital and validates the company's T-cell engager platform, likely leading to milestone payments and potential royalty streams.",
-      "why_now": "The agreement was formally announced via exchange filing on December 23, 2026.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 16,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-44e21818694e"
-      ],
-      "primary_source_event_id": "EVT-44e21818694e",
-      "source_headlines": [
-        "HBM HOLDINGS-B (02142): VOLUNTARY ANNOUNCEMENT - ENTERING INTO LICENSE AGREEMENT WITH ASTRAZENECA TO ADVANCE NEXT-GENERATION T-CELL ENGAGERS"
-      ],
-      "source_headline": "HBM HOLDINGS-B (02142): VOLUNTARY ANNOUNCEMENT - ENTERING INTO LICENSE AGREEMENT WITH ASTRAZENECA TO ADVANCE NEXT-GENERATION T-CELL ENGAGERS",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1223/2026122300019.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 87,
-      "newest_source_at": "2026-12-23T00:00:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-23T00:33:55Z",
-      "updated_at": "2026-12-23T00:33:55Z",
-      "decay_at": "2026-12-24T12:00:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-ae06df196f73",
       "idea_version": "IDEAV-acb6d99ea64e5be0",
       "idea_version_started_at": "2026-12-24T00:32:24Z",
@@ -323571,6 +323500,77 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-5ba954274621",
+      "idea_version": "IDEAV-fcd8561f775d7fad",
+      "idea_version_started_at": "2026-12-23T00:33:55Z",
+      "ticker": "02142",
+      "company": "HBM Holdings",
+      "exchange": "HKEX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The license agreement with AstraZeneca provides immediate non-dilutive capital and validates the company's T-cell engager platform, likely leading to milestone payments and potential royalty streams.",
+      "why_now": "The agreement was formally announced via exchange filing on December 23, 2026.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 16,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-44e21818694e"
+      ],
+      "primary_source_event_id": "EVT-44e21818694e",
+      "source_headlines": [
+        "HBM HOLDINGS-B (02142): VOLUNTARY ANNOUNCEMENT - ENTERING INTO LICENSE AGREEMENT WITH ASTRAZENECA TO ADVANCE NEXT-GENERATION T-CELL ENGAGERS"
+      ],
+      "source_headline": "HBM HOLDINGS-B (02142): VOLUNTARY ANNOUNCEMENT - ENTERING INTO LICENSE AGREEMENT WITH ASTRAZENECA TO ADVANCE NEXT-GENERATION T-CELL ENGAGERS",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1223/2026122300019.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 87,
+      "newest_source_at": "2026-12-23T00:00:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-23T00:33:55Z",
+      "updated_at": "2026-12-23T00:33:55Z",
+      "decay_at": "2026-12-24T12:00:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-c03b6106117c",
       "idea_version": "IDEAV-a6cf38536c646e80",
       "idea_version_started_at": "2026-12-23T00:33:55Z",
@@ -323725,14 +323725,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 541,
+    "total_count": 542,
     "shown_count": 498,
-    "hidden_count": 43,
+    "hidden_count": 44,
     "side_counts": {
       "long": {
-        "total_count": 271,
+        "total_count": 272,
         "shown_count": 250,
-        "hidden_count": 21
+        "hidden_count": 22
       },
       "short": {
         "total_count": 272,
@@ -323756,6 +323756,80 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-5ba954274621",
+        "idea_version": "IDEAV-fcd8561f775d7fad",
+        "idea_version_started_at": "2026-12-23T00:33:55Z",
+        "ticker": "02142",
+        "company": "HBM Holdings",
+        "exchange": "HKEX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The license agreement with AstraZeneca provides immediate non-dilutive capital and validates the company's T-cell engager platform, likely leading to milestone payments and potential royalty streams.",
+        "why_now": "The agreement was formally announced via exchange filing on December 23, 2026.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 16,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-44e21818694e"
+        ],
+        "primary_source_event_id": "EVT-44e21818694e",
+        "source_headlines": [
+          "HBM HOLDINGS-B (02142): VOLUNTARY ANNOUNCEMENT - ENTERING INTO LICENSE AGREEMENT WITH ASTRAZENECA TO ADVANCE NEXT-GENERATION T-CELL ENGAGERS"
+        ],
+        "source_headline": "HBM HOLDINGS-B (02142): VOLUNTARY ANNOUNCEMENT - ENTERING INTO LICENSE AGREEMENT WITH ASTRAZENECA TO ADVANCE NEXT-GENERATION T-CELL ENGAGERS",
+        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1223/2026122300019.pdf",
+        "source_name": "HKEXnews (HK Exchange Filing)",
+        "materiality_max": 87,
+        "newest_source_at": "2026-12-23T00:00:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-23T00:33:55Z",
+        "updated_at": "2026-12-23T00:33:55Z",
+        "decay_at": "2026-12-24T12:00:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-24T12:00:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-aff3ebe132d7",
         "idea_version": "IDEAV-2dbf39199878831d",
@@ -352428,79 +352502,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-8f220a5a3968",
-        "idea_version": "IDEAV-31938662935d1756",
-        "idea_version_started_at": "2026-12-12T13:07:13Z",
-        "ticker": "APO",
-        "company": "Apollo Global Management",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Management alignment improves as executive compensation is explicitly tied to achieving a $220 share price target while revamping earnings reporting transparency.",
-        "why_now": "Corporate governance action announced on December 12, 2026.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "governance_turnaround",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-9e2444e57eb1"
-        ],
-        "primary_source_event_id": "EVT-9e2444e57eb1",
-        "source_headlines": [
-          "Apollo Global Management Ties Executive Pay to $220 Share Price, Revamps Earnings Reporting"
-        ],
-        "source_headline": "Apollo Global Management Ties Executive Pay to $220 Share Price, Revamps Earnings Reporting",
-        "source_url": "https://www.nasdaq.com/articles/apollo-global-management-ties-executive-pay-220-share-price-revamps-earnings-reporting",
-        "source_name": "Nasdaq",
-        "materiality_max": 93,
-        "newest_source_at": "2026-12-12T12:12:13Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-12T13:07:13Z",
-        "updated_at": "2026-12-12T13:07:13Z",
-        "decay_at": "2026-12-14T00:12:13Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-15T15:28:20Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-263619da5fbd",
         "idea_version": "IDEAV-8ea9b05a0b6d2a8c",
         "idea_version_started_at": "2026-12-12T07:52:43Z",
@@ -360764,7 +360765,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3604,
-    "live_count": 54,
+    "live_count": 53,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -360783,9 +360784,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 106316,
-    "news_picked_today": 765,
-    "news_dropped_today": 10326
+    "news_seen_today": 121798,
+    "news_picked_today": 782,
+    "news_dropped_today": 10429
   },
   "book_momentum": {
     "live_count": 8,
