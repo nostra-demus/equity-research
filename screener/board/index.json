@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T03:43:52Z",
+  "generated_at": "2026-12-25T03:53:12Z",
   "inbox": [
     {
       "inbox_id": "INB-20261225-190",
@@ -745,6 +745,55 @@
       "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-201",
+      "headline": "Bank of India Halts Fund Transfers After Suspected Data Breach",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-25/bank-of-india-halts-fund-transfers-after-suspected-data-breach",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-25T03:43:06Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "Bank of India has halted fund transfers due to a suspected data breach, posing significant operational and reputational risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "Bank of India has halted fund transfers due to a suspected data breach, posing significant operational and reputational risk.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Bank of India",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1888,55 +1937,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-149",
-      "headline": "Balrampur Chini expects strong 2027 as sugar prices hold, bioplastics ramp up",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/business/companies/balrampur-chini-strong-2027-bioplastics-plant-avantika-saraogi-alpha-article-20060243.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T10:32:05Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "Balrampur Chini expects a strong 2027 performance driven by sugar pricing and bioplastics expansion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "Balrampur Chini expects a strong 2027 performance driven by sugar pricing and bioplastics expansion.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 1,
-        "recency": 1,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Balrampur Chini",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -362931,9 +362931,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3205,
-    "news_picked_today": 234,
-    "news_dropped_today": 754
+    "news_seen_today": 3216,
+    "news_picked_today": 237,
+    "news_dropped_today": 762
   },
   "book_momentum": {
     "live_count": 8,
