@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T23:13:14Z",
+  "generated_at": "2026-12-25T23:26:14Z",
   "inbox": [
     {
       "inbox_id": "INB-20261225-231",
@@ -1462,6 +1462,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261225-353",
+      "headline": "Russia launches missile attack on Kyiv after Christmas ceasefire expires",
+      "headline_en": null,
+      "url": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss",
+      "source_name": "BBC News — World",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-25T23:21:36Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "A major military escalation in the ongoing Russia-Ukraine conflict following the expiration of a ceasefire.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "A major military escalation in the ongoing Russia-Ukraine conflict following the expiration of a ceasefire.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261225-344",
       "headline": "Israeli bombardment in Gaza targeted area near church as Christian worshippers gathered",
       "headline_en": null,
@@ -1931,50 +1974,6 @@
       },
       "event_types": [
         "regulatory"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-252",
-      "headline": "Trump set to sign bill seeking AI chip curbs on China: What we know",
-      "headline_en": null,
-      "url": "https://www.aljazeera.com/news/2026/12/25/trump-set-to-sign-bill-seeking-ai-chip-curbs-on-china-what-we-know?traffic_source=rss",
-      "source_name": "Al Jazeera — All news",
-      "input_nature": "geopolitical_event",
-      "found_at": "2026-12-25T08:54:51Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "The US government is implementing new restrictions on AI chip exports to China, which will impact the semiconductor supply chain and trade relations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "The US government is implementing new restrictions on AI chip exports to China, which will impact the semiconductor supply chain and trade relations.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory",
-        "macro_sector"
       ],
       "issuer_linkage": "macro",
       "companies": [],
@@ -320765,78 +320764,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-13f962c9cc6f",
-      "idea_version": "IDEAV-7388fcbcbcef4d90",
-      "idea_version_started_at": "2026-12-25T01:29:17Z",
-      "ticker": "HINDALCO",
-      "company": "Hindalco Industries",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company is expanding its copper production capacity in Gujarat, which will increase its output of high-value copper foil and improve margins in its copper segment.",
-      "why_now": "The announcement of the new smelter project was made on 2026-12-24, signaling immediate capital expenditure plans.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-fe377e371f8c"
-      ],
-      "primary_source_event_id": "EVT-fe377e371f8c",
-      "source_headlines": [
-        "New smelter to copper foil: Hindalco’s next big copper push in Gujarat"
-      ],
-      "source_headline": "New smelter to copper foil: Hindalco’s next big copper push in Gujarat",
-      "source_url": "https://www.thehindubusinessline.com/companies/new-smelter-to-copper-foil-hindalcos-next-big-copper-push-in-gujarat/article71852289.ece",
-      "source_name": "The Hindu BusinessLine",
-      "materiality_max": 90,
-      "newest_source_at": "2026-12-24T11:14:40Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-25T01:29:17Z",
-      "updated_at": "2026-12-25T01:29:17Z",
-      "decay_at": "2026-12-25T23:14:40Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-bf27380de6a0",
       "idea_version": "IDEAV-ad06a2664ca3efa9",
       "idea_version_started_at": "2026-12-25T04:43:40Z",
@@ -324978,6 +324905,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-13f962c9cc6f",
+      "idea_version": "IDEAV-7388fcbcbcef4d90",
+      "idea_version_started_at": "2026-12-25T01:29:17Z",
+      "ticker": "HINDALCO",
+      "company": "Hindalco Industries",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company is expanding its copper production capacity in Gujarat, which will increase its output of high-value copper foil and improve margins in its copper segment.",
+      "why_now": "The announcement of the new smelter project was made on 2026-12-24, signaling immediate capital expenditure plans.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-fe377e371f8c"
+      ],
+      "primary_source_event_id": "EVT-fe377e371f8c",
+      "source_headlines": [
+        "New smelter to copper foil: Hindalco’s next big copper push in Gujarat"
+      ],
+      "source_headline": "New smelter to copper foil: Hindalco’s next big copper push in Gujarat",
+      "source_url": "https://www.thehindubusinessline.com/companies/new-smelter-to-copper-foil-hindalcos-next-big-copper-push-in-gujarat/article71852289.ece",
+      "source_name": "The Hindu BusinessLine",
+      "materiality_max": 90,
+      "newest_source_at": "2026-12-24T11:14:40Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-25T01:29:17Z",
+      "updated_at": "2026-12-25T01:29:17Z",
+      "decay_at": "2026-12-25T23:14:40Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-714ea553d035",
       "idea_version": "IDEAV-d61b7238beee73d0",
       "idea_version_started_at": "2026-12-24T01:52:20Z",
@@ -325634,14 +325633,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 560,
+    "total_count": 561,
     "shown_count": 498,
-    "hidden_count": 62,
+    "hidden_count": 63,
     "side_counts": {
       "long": {
-        "total_count": 296,
+        "total_count": 297,
         "shown_count": 250,
-        "hidden_count": 46
+        "hidden_count": 47
       },
       "short": {
         "total_count": 266,
@@ -325665,6 +325664,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-13f962c9cc6f",
+        "idea_version": "IDEAV-7388fcbcbcef4d90",
+        "idea_version_started_at": "2026-12-25T01:29:17Z",
+        "ticker": "HINDALCO",
+        "company": "Hindalco Industries",
+        "exchange": "NSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company is expanding its copper production capacity in Gujarat, which will increase its output of high-value copper foil and improve margins in its copper segment.",
+        "why_now": "The announcement of the new smelter project was made on 2026-12-24, signaling immediate capital expenditure plans.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-fe377e371f8c"
+        ],
+        "primary_source_event_id": "EVT-fe377e371f8c",
+        "source_headlines": [
+          "New smelter to copper foil: Hindalco’s next big copper push in Gujarat"
+        ],
+        "source_headline": "New smelter to copper foil: Hindalco’s next big copper push in Gujarat",
+        "source_url": "https://www.thehindubusinessline.com/companies/new-smelter-to-copper-foil-hindalcos-next-big-copper-push-in-gujarat/article71852289.ece",
+        "source_name": "The Hindu BusinessLine",
+        "materiality_max": 90,
+        "newest_source_at": "2026-12-24T11:14:40Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-25T01:29:17Z",
+        "updated_at": "2026-12-25T01:29:17Z",
+        "decay_at": "2026-12-25T23:14:40Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-25T23:14:40Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-3ea0e4092448",
         "idea_version": "IDEAV-39cc96bb447b3a49",
@@ -353827,80 +353901,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-7640760947dc",
-        "idea_version": "IDEAV-ba15c6985eea9dbd",
-        "idea_version_started_at": "2026-12-13T23:40:57Z",
-        "ticker": "AS1",
-        "company": "Asara",
-        "exchange": "ASX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Asara has secured a $20 million strategic investment, which is expected to positively impact its capital structure and growth prospects.",
-        "why_now": "The strategic investment was announced on December 13, 2026.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-4950cfbf91fe"
-        ],
-        "primary_source_event_id": "EVT-4950cfbf91fe",
-        "source_headlines": [
-          "AS1: Asara secures $20m strategic investment [price-sensitive]"
-        ],
-        "source_headline": "AS1: Asara secures $20m strategic investment [price-sensitive]",
-        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.AS1?key=2924-03174195-3A708896",
-        "source_name": "ASX (Australia Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-13T22:15:21Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-13T23:40:57Z",
-        "updated_at": "2026-12-13T23:40:57Z",
-        "decay_at": "2026-12-15T10:15:21Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-17T00:50:28Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-ad236d57300e",
         "idea_version": "IDEAV-8cce3389cf07a99a",
         "idea_version_started_at": "2026-12-14T00:07:56Z",
@@ -362685,7 +362685,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3637,
-    "live_count": 33,
+    "live_count": 32,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -362704,9 +362704,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 6488,
+    "news_seen_today": 6490,
     "news_picked_today": 723,
-    "news_dropped_today": 3482
+    "news_dropped_today": 3484
   },
   "book_momentum": {
     "live_count": 8,
