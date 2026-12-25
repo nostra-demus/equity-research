@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T05:14:06Z",
+  "generated_at": "2026-12-25T05:15:11Z",
   "inbox": [
     {
       "inbox_id": "INB-20261225-190",
@@ -320625,78 +320625,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-fae9365a14f8",
-      "idea_version": "IDEAV-f47b26b9b4bf9112",
-      "idea_version_started_at": "2026-12-24T12:13:41Z",
-      "ticker": "SPICEJET",
-      "company": "SpiceJet",
-      "exchange": "BSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The airline faces an imminent loss of its entire Boeing fleet due to financial distress, which would effectively ground its operations and destroy its revenue-generating capacity.",
-      "why_now": "The loss of the fleet is expected to occur within the coming weeks, creating a critical liquidity and operational crisis.",
-      "conviction": 80,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-1a07e39d951f"
-      ],
-      "primary_source_event_id": "EVT-1a07e39d951f",
-      "source_headlines": [
-        "Grounded SpiceJet Faces Loss of All Its Boeing Jets Within Weeks"
-      ],
-      "source_headline": "Grounded SpiceJet Faces Loss of All Its Boeing Jets Within Weeks",
-      "source_url": "https://www.bloomberg.com/news/articles/2026-12-24/grounded-spicejet-faces-loss-of-all-its-boeing-jets-within-weeks",
-      "source_name": "Bloomberg",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-24T06:24:38Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-24T12:13:41Z",
-      "updated_at": "2026-12-24T12:13:41Z",
-      "decay_at": "2026-12-25T18:24:38Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-0a95f9cbd8ef",
       "idea_version": "IDEAV-6491c3b8cbb44b6d",
       "idea_version_started_at": "2026-12-24T06:34:29Z",
@@ -321775,6 +321703,78 @@
       "surfaced_at": "2026-12-24T01:27:13Z",
       "updated_at": "2026-12-24T01:27:13Z",
       "decay_at": "2026-12-25T13:07:40Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-fae9365a14f8",
+      "idea_version": "IDEAV-cbc5a058bf7ffe45",
+      "idea_version_started_at": "2026-12-25T05:14:31Z",
+      "ticker": "SPICEJET",
+      "company": "SpiceJet Ltd",
+      "exchange": "BSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The airline is facing severe operational distress, including the loss of airport office space and a flight suspension extending through December 31, signaling a potential liquidity collapse.",
+      "why_now": "The flight suspension is active and confirmed through December 31, 2026, creating immediate pressure on cash flow and solvency.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-052711bad6ff"
+      ],
+      "primary_source_event_id": "EVT-052711bad6ff",
+      "source_headlines": [
+        "Cash-strapped SpiceJet loses airport offices while flight suspension runs till December 31"
+      ],
+      "source_headline": "Cash-strapped SpiceJet loses airport offices while flight suspension runs till December 31",
+      "source_url": "https://www.businesstoday.in/latest/corporate/story/cash-strapped-spicejet-loses-airport-offices-while-flight-suspension-runs-till-december-31-575652-2026-12-25?utm_source=rssfeed",
+      "source_name": "Business Today",
+      "materiality_max": 94,
+      "newest_source_at": "2026-12-25T04:26:50Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-24T12:13:41Z",
+      "updated_at": "2026-12-25T05:14:31Z",
+      "decay_at": "2026-12-26T16:26:50Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
