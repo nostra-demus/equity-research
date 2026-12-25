@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T13:17:58Z",
+  "generated_at": "2026-12-25T13:26:30Z",
   "inbox": [
     {
       "inbox_id": "INB-20261225-231",
@@ -46,6 +46,56 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-307",
+      "headline": "Why Nvidia’s $70 billion AI spending spree could slow in 2027 after S&P downgrade, chip probe",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/why-nvidia-s-70-billion-ai-spending-spree-could-slow-in-2027-after-s-p-downgrade-chip-probe-11798201874054.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-25T13:17:38Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "Nvidia faces potential capex slowdowns due to a $70 billion spending cap, S&P downgrade, and regulatory chip probes.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Nvidia faces potential capex slowdowns due to a $70 billion spending cap, S&P downgrade, and regulatory chip probes.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1910,55 +1960,6 @@
           "name": "SpiceJet",
           "ticker": null,
           "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-235",
-      "headline": "[TSE]Designation of Securities Under Supervision (Confirmation): Fudo Tetra Corporation",
-      "headline_en": null,
-      "url": "https://www.jpx.co.jp/english/news/1023/20261225-11.html",
-      "source_name": "Japan Exchange Group (JPX) — Market News",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-25T07:40:00Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "Fudo Tetra Corporation has been placed under supervision by the Tokyo Stock Exchange, indicating potential delisting or compliance issues.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "Fudo Tetra Corporation has been placed under supervision by the Tokyo Stock Exchange, indicating potential delisting or compliance issues.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "regulatory",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Fudo Tetra Corporation",
-          "ticker": "1813",
-          "listing_country": "JP"
         }
       ],
       "size_bucket": "small",
@@ -362815,9 +362816,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 5215,
-    "news_picked_today": 503,
-    "news_dropped_today": 2471
+    "news_seen_today": 5256,
+    "news_picked_today": 513,
+    "news_dropped_today": 2502
   },
   "book_momentum": {
     "live_count": 8,
