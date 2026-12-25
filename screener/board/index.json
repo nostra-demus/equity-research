@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T21:27:09Z",
+  "generated_at": "2026-12-25T21:29:00Z",
   "inbox": [
     {
       "inbox_id": "INB-20261225-231",
@@ -319613,6 +319613,78 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-c59cbad8d027",
+      "idea_version": "IDEAV-25e0392ad1af3fbb",
+      "idea_version_started_at": "2026-12-25T21:27:42Z",
+      "ticker": "CPB",
+      "company": "Campbell Soup Company",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A 36% dividend cut signals severe balance sheet stress and a pivot toward debt reduction over shareholder returns, which typically triggers institutional selling and a downward re-rating of the stock's yield-based valuation.",
+      "why_now": "The dividend cut was officially announced on December 25, 2026, and the market will react to this capital allocation shift at the next open.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-f2f193f45f8c"
+      ],
+      "primary_source_event_id": "EVT-f2f193f45f8c",
+      "source_headlines": [
+        "Campbell's Cut Its Dividend by 36% to Pay Down Debt. Is the Stock Worth Buying With the Smaller Payout?"
+      ],
+      "source_headline": "Campbell's Cut Its Dividend by 36% to Pay Down Debt. Is the Stock Worth Buying With the Smaller Payout?",
+      "source_url": "https://www.fool.com/investing/2026/12/25/campbell-s-cut-its-dividend-by-36-to-pay-down-debt-is-the-stock-worth-buying-with-the-smaller-payout/?source=iedfolrf0000001",
+      "source_name": "The Motley Fool",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-25T21:16:02Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-25T21:27:42Z",
+      "updated_at": "2026-12-25T21:27:42Z",
+      "decay_at": "2026-12-27T09:16:02Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-0f1da568cdc5",
       "idea_version": "IDEAV-226e623d5e918cbc",
       "idea_version_started_at": "2026-12-25T16:36:59Z",
@@ -362680,8 +362752,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3636,
-    "live_count": 36,
+    "surfaced_total": 3637,
+    "live_count": 37,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
