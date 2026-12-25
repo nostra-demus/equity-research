@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T11:50:20Z",
+  "generated_at": "2026-12-25T12:06:28Z",
   "inbox": [
     {
       "inbox_id": "INB-20261225-231",
@@ -46,6 +46,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-287",
+      "headline": "ADNOC L&S to buy four giant gas carriers in Dh1.93 billion fleet expansion",
+      "headline_en": null,
+      "url": "https://gulfnews.com/business/energy/adnoc-ls-to-buy-four-giant-gas-carriers-in-dh193-billion-fleet-expansion-1.500796050",
+      "source_name": "Gulf News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-25T11:37:52Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "ADNOC L&S announced a fleet expansion with the acquisition of four gas carriers for Dh1.93 billion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "ADNOC L&S announced a fleet expansion with the acquisition of four gas carriers for Dh1.93 billion.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ADNOC L&S",
+          "ticker": null,
+          "listing_country": "AE"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1907,49 +1956,6 @@
         "macro_sector"
       ],
       "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-127",
-      "headline": "US Treasury finalizes rules for state oversight of stablecoins",
-      "headline_en": null,
-      "url": "https://cointelegraph.com/news/treasurys-genius-act-rule-stablecoin-issuers-10b-state-oversight?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source_name": "Cointelegraph",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T10:56:22Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "US Treasury finalizing rules for state oversight of stablecoins introduces a new regulatory framework that will affect the cryptocurrency sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "US Treasury finalizing rules for state oversight of stablecoins introduces a new regulatory framework that will affect the cryptocurrency sector.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 1,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
@@ -321955,80 +321961,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-ae06df196f73",
-      "idea_version": "IDEAV-acb6d99ea64e5be0",
-      "idea_version_started_at": "2026-12-24T00:32:24Z",
-      "ticker": "EL",
-      "company": "EssilorLuxottica",
-      "exchange": "EURONEXT PARIS",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "EssilorLuxottica signed a definitive agreement to acquire New Look Vision Group, expanding its retail footprint and prescription optical distribution across North America.",
-      "why_now": "The transaction was formally announced on December 24, 2026.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 18,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-7116041ddaf9",
-        "EVT-c35657c16ded"
-      ],
-      "primary_source_event_id": "EVT-7116041ddaf9",
-      "source_headlines": [
-        "EssilorLuxottica signs an agreement to acquire New Look Vision Group in North America",
-        "EssilorLuxottica signs an agreement to acquire New Look Vision Group in North America"
-      ],
-      "source_headline": "EssilorLuxottica signs an agreement to acquire New Look Vision Group in North America",
-      "source_url": "https://www.globenewswire.com/news-release/2026/12/24/3427179/0/en/essilorluxottica-signs-an-agreement-to-acquire-new-look-vision-group-in-north-america.html",
-      "source_name": "GlobeNewswire — News about Public Companies",
-      "materiality_max": 70,
-      "newest_source_at": "2026-12-24T00:00:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-24T00:32:24Z",
-      "updated_at": "2026-12-24T00:32:24Z",
-      "decay_at": "2026-12-25T12:00:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-122daadebfd8",
       "idea_version": "IDEAV-abbd21ea934c630d",
       "idea_version_started_at": "2026-12-25T01:29:17Z",
@@ -325802,6 +325734,80 @@
       "promoted_signal_id": null,
       "feedback": null,
       "stale": true
+    },
+    {
+      "idea_id": "IDEA-ae06df196f73",
+      "idea_version": "IDEAV-acb6d99ea64e5be0",
+      "idea_version_started_at": "2026-12-24T00:32:24Z",
+      "ticker": "EL",
+      "company": "EssilorLuxottica",
+      "exchange": "EURONEXT PARIS",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "EssilorLuxottica signed a definitive agreement to acquire New Look Vision Group, expanding its retail footprint and prescription optical distribution across North America.",
+      "why_now": "The transaction was formally announced on December 24, 2026.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 18,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-7116041ddaf9",
+        "EVT-c35657c16ded"
+      ],
+      "primary_source_event_id": "EVT-7116041ddaf9",
+      "source_headlines": [
+        "EssilorLuxottica signs an agreement to acquire New Look Vision Group in North America",
+        "EssilorLuxottica signs an agreement to acquire New Look Vision Group in North America"
+      ],
+      "source_headline": "EssilorLuxottica signs an agreement to acquire New Look Vision Group in North America",
+      "source_url": "https://www.globenewswire.com/news-release/2026/12/24/3427179/0/en/essilorluxottica-signs-an-agreement-to-acquire-new-look-vision-group-in-north-america.html",
+      "source_name": "GlobeNewswire — News about Public Companies",
+      "materiality_max": 70,
+      "newest_source_at": "2026-12-24T00:00:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-24T00:32:24Z",
+      "updated_at": "2026-12-24T00:32:24Z",
+      "decay_at": "2026-12-25T12:00:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
     }
   ],
   "ideas_archive": {
@@ -325814,14 +325820,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 549,
+    "total_count": 550,
     "shown_count": 498,
-    "hidden_count": 51,
+    "hidden_count": 52,
     "side_counts": {
       "long": {
-        "total_count": 285,
+        "total_count": 286,
         "shown_count": 250,
-        "hidden_count": 35
+        "hidden_count": 36
       },
       "short": {
         "total_count": 266,
@@ -325845,6 +325851,83 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-ae06df196f73",
+        "idea_version": "IDEAV-acb6d99ea64e5be0",
+        "idea_version_started_at": "2026-12-24T00:32:24Z",
+        "ticker": "EL",
+        "company": "EssilorLuxottica",
+        "exchange": "EURONEXT PARIS",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "EssilorLuxottica signed a definitive agreement to acquire New Look Vision Group, expanding its retail footprint and prescription optical distribution across North America.",
+        "why_now": "The transaction was formally announced on December 24, 2026.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 18,
+          "impact": 20,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-7116041ddaf9",
+          "EVT-c35657c16ded"
+        ],
+        "primary_source_event_id": "EVT-7116041ddaf9",
+        "source_headlines": [
+          "EssilorLuxottica signs an agreement to acquire New Look Vision Group in North America",
+          "EssilorLuxottica signs an agreement to acquire New Look Vision Group in North America"
+        ],
+        "source_headline": "EssilorLuxottica signs an agreement to acquire New Look Vision Group in North America",
+        "source_url": "https://www.globenewswire.com/news-release/2026/12/24/3427179/0/en/essilorluxottica-signs-an-agreement-to-acquire-new-look-vision-group-in-north-america.html",
+        "source_name": "GlobeNewswire — News about Public Companies",
+        "materiality_max": 70,
+        "newest_source_at": "2026-12-24T00:00:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-24T00:32:24Z",
+        "updated_at": "2026-12-24T00:32:24Z",
+        "decay_at": "2026-12-25T12:00:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-25T12:00:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-92caa33bd282",
         "idea_version": "IDEAV-42eb11577ff1bcbc",
@@ -354066,80 +354149,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-aff3ebe132d7",
-        "idea_version": "IDEAV-4a4121061fc590a8",
-        "idea_version_started_at": "2026-12-13T10:19:04Z",
-        "ticker": "02186",
-        "company": "Luye Pharma",
-        "exchange": "HKEX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "FDA approval for a six-week maintenance dosing regimen for Erzofri expands the addressable market and improves the competitive profile of the drug in the U.S. schizophrenia treatment segment.",
-        "why_now": "The FDA approval was announced via official filing on 2026-12-13.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 18,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-7bf65ad23375"
-        ],
-        "primary_source_event_id": "EVT-7bf65ad23375",
-        "source_headlines": [
-          "LUYE PHARMA (02186): VOLUNTARY ANNOUNCEMENT U.S. FDA APPROVAL OF SUPPLEMENTAL NEW DRUG APPLICATION FOR ERZOFRI (PALIPERIDONE PALMITATE), EXPANDING MAINTENANCE DOSING OPTIONS WITH A SIX-WEEK REGIMEN FOR ADULTS WITH SCHIZOPHRENIA AND SCHIZOAFFECTIVE DISORDER"
-        ],
-        "source_headline": "LUYE PHARMA (02186): VOLUNTARY ANNOUNCEMENT U.S. FDA APPROVAL OF SUPPLEMENTAL NEW DRUG APPLICATION FOR ERZOFRI (PALIPERIDONE PALMITATE), EXPANDING MAINTENANCE DOSING OPTIONS WITH A SIX-WEEK REGIMEN FOR ADULTS WITH SCHIZOPHRENIA AND SCHIZOAFFECTIVE DISORDER",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1213/2026121300023.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 90,
-        "newest_source_at": "2026-12-13T10:11:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-13T10:19:04Z",
-        "updated_at": "2026-12-13T10:19:04Z",
-        "decay_at": "2026-12-14T22:11:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-16T11:08:01Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-584a9ed7f32a",
         "idea_version": "IDEAV-494414b409d1d2e8",
         "idea_version_started_at": "2026-12-13T10:19:04Z",
@@ -362855,7 +362864,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3634,
-    "live_count": 47,
+    "live_count": 46,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -362874,9 +362883,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 4791,
-    "news_picked_today": 453,
-    "news_dropped_today": 2121
+    "news_seen_today": 4881,
+    "news_picked_today": 462,
+    "news_dropped_today": 2202
   },
   "book_momentum": {
     "live_count": 8,
