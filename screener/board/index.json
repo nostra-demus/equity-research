@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T12:15:31Z",
+  "generated_at": "2026-12-25T12:20:33Z",
   "inbox": [
     {
       "inbox_id": "INB-20261225-231",
@@ -960,6 +960,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261225-292",
+      "headline": "Israeli bombardment in Gaza targeted area near church as Christian worshippers gathered",
+      "headline_en": null,
+      "url": "https://www.middleeasteye.net/news/israel-strikes-hit-gaza-near-church-christians-mark-christmas-eve",
+      "source_name": "Middle East Eye",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-25T11:57:08Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "Escalation of military conflict in Gaza near a civilian site, impacting regional stability.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Escalation of military conflict in Gaza near a civilian site, impacting regional stability.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261225-036",
       "headline": "Oracle Weighs Cutting 41,000 More Jobs To Fund Its AI Bet: Report",
       "headline_en": null,
@@ -1905,55 +1948,6 @@
       "event_types": [
         "cybersecurity",
         "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Bank of India",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-201",
-      "headline": "Bank of India Halts Fund Transfers After Suspected Data Breach",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-25/bank-of-india-halts-fund-transfers-after-suspected-data-breach",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-25T03:43:06Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "Bank of India has halted fund transfers due to a suspected data breach, posing significant operational and reputational risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "Bank of India has halted fund transfers due to a suspected data breach, posing significant operational and reputational risk.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "cybersecurity"
       ],
       "issuer_linkage": "primary",
       "companies": [
@@ -362888,9 +362882,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 4930,
-    "news_picked_today": 466,
-    "news_dropped_today": 2247
+    "news_seen_today": 4952,
+    "news_picked_today": 470,
+    "news_dropped_today": 2265
   },
   "book_momentum": {
     "live_count": 8,
