@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T07:55:39Z",
+  "generated_at": "2026-12-25T08:03:51Z",
   "inbox": [
     {
       "inbox_id": "INB-20261225-231",
@@ -1182,6 +1182,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261225-245",
+      "headline": "Samsung Southwest Asia CEO JB Park, Senior Executives Summoned By DRI In Alleged OLED TV Import Duty Evasion Case: Report",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/samsung-southwest-asia-ceo-jb-park-senior-executives-summoned-by-dri-in-alleged-oled-tv-import-duty-evasion-case-report",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-25T07:20:35Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "Samsung Southwest Asia CEO and executives were summoned by the DRI regarding an alleged import duty evasion case.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "Samsung Southwest Asia CEO and executives were summoned by the DRI regarding an alleged import duty evasion case.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "litigation_enforcement",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Samsung",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261225-210",
       "headline": "Cash-strapped SpiceJet loses airport offices while flight suspension runs till December 31",
       "headline_en": null,
@@ -1787,6 +1837,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261225-249",
+      "headline": "Dutch court bans sales of Meta glasses in the Netherlands over privacy concerns",
+      "headline_en": null,
+      "url": "https://mainichi.jp/english/articles/20261225/p2g/00m/0in/032000c",
+      "source_name": "The Mainichi",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-25T07:57:39Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "A Dutch court has banned the sale of Meta's smart glasses in the Netherlands due to privacy concerns.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "A Dutch court has banned the sale of Meta's smart glasses in the Netherlands due to privacy concerns.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "litigation_enforcement",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Meta",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261225-233",
       "headline": "Zydus Group signs MoU to set up research-focused life sciences university in Gujarat",
       "headline_en": null,
@@ -1831,104 +1931,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-206",
-      "headline": "Chola Finance Raises Rs 5,000 Crore Via QIP, Issues Shares At 1.42% Discount To Floor Price",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/business/chola-finance-qip-company-raises-rs-5-000-crore-through-shares-debentures-12510869#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-25T04:16:25Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "Chola Finance raised 5,000 crore rupees through a qualified institutional placement.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Chola Finance raised 5,000 crore rupees through a qualified institutional placement.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Cholamandalam Investment and Finance Company",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-205",
-      "headline": "Masayoshi Son’s $500 billion data center bet tested by unit IPO pause",
-      "headline_en": null,
-      "url": "https://www.japantimes.co.jp/business/2026/12/25/companies/softbank-data-center-cracks/",
-      "source_name": "The Japan Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-25T03:59:00Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "SoftBank's $500 billion data center investment faces uncertainty due to the pause of a unit IPO, impacting capital strategy.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "SoftBank's $500 billion data center investment faces uncertainty due to the pause of a unit IPO, impacting capital strategy.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SoftBank Group",
-          "ticker": null,
-          "listing_country": "JP"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -319566,76 +319568,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-50f379c78b21",
-      "idea_version": "IDEAV-efdc9544270aad1f",
-      "idea_version_started_at": "2026-12-23T20:06:39Z",
-      "ticker": "NVDA",
-      "company": "NVIDIA Corporation",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Reports of Nvidia chips discovered in Iranian drones targeting US forces expose the company to heightened US export control enforcement, regulatory investigations, and potential severe sanctions.",
-      "why_now": "The investigative report surfaced on December 23, 2026, triggering fresh policy and regulatory risk.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 64,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 18,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "policy_conditional",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-91eddacf88ad"
-      ],
-      "primary_source_event_id": "EVT-91eddacf88ad",
-      "source_headlines": [
-        "Iranian drones targeting US forces in Middle East contained Nvidia chips: Report"
-      ],
-      "source_headline": "Iranian drones targeting US forces in Middle East contained Nvidia chips: Report",
-      "source_url": "https://thehill.com/policy/international/6300015-iranian-drones-used-nvidia-ai-chips/",
-      "source_name": "The Hill — Homenews",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-23T19:56:05Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-15T15:27:47Z",
-      "updated_at": "2026-12-23T20:06:39Z",
-      "decay_at": "2026-12-25T07:56:05Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-c7c3c3693e6e",
       "idea_version": "IDEAV-f8255d03b8aea1e1",
       "idea_version_started_at": "2026-12-25T00:45:05Z",
@@ -323431,6 +323363,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-50f379c78b21",
+      "idea_version": "IDEAV-efdc9544270aad1f",
+      "idea_version_started_at": "2026-12-23T20:06:39Z",
+      "ticker": "NVDA",
+      "company": "NVIDIA Corporation",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Reports of Nvidia chips discovered in Iranian drones targeting US forces expose the company to heightened US export control enforcement, regulatory investigations, and potential severe sanctions.",
+      "why_now": "The investigative report surfaced on December 23, 2026, triggering fresh policy and regulatory risk.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 64,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 18,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "policy_conditional",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-91eddacf88ad"
+      ],
+      "primary_source_event_id": "EVT-91eddacf88ad",
+      "source_headlines": [
+        "Iranian drones targeting US forces in Middle East contained Nvidia chips: Report"
+      ],
+      "source_headline": "Iranian drones targeting US forces in Middle East contained Nvidia chips: Report",
+      "source_url": "https://thehill.com/policy/international/6300015-iranian-drones-used-nvidia-ai-chips/",
+      "source_name": "The Hill — Homenews",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-23T19:56:05Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-15T15:27:47Z",
+      "updated_at": "2026-12-23T20:06:39Z",
+      "decay_at": "2026-12-25T07:56:05Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-baf9e41cf166",
       "idea_version": "IDEAV-e3ca7fe7b0d849d1",
       "idea_version_started_at": "2026-12-23T20:06:39Z",
@@ -325796,9 +325798,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 541,
+    "total_count": 542,
     "shown_count": 498,
-    "hidden_count": 43,
+    "hidden_count": 44,
     "side_counts": {
       "long": {
         "total_count": 277,
@@ -325806,9 +325808,9 @@
         "hidden_count": 27
       },
       "short": {
-        "total_count": 266,
+        "total_count": 267,
         "shown_count": 250,
-        "hidden_count": 16
+        "hidden_count": 17
       }
     },
     "retention": {
@@ -325827,6 +325829,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-50f379c78b21",
+        "idea_version": "IDEAV-efdc9544270aad1f",
+        "idea_version_started_at": "2026-12-23T20:06:39Z",
+        "ticker": "NVDA",
+        "company": "NVIDIA Corporation",
+        "exchange": "NASDAQ",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "Reports of Nvidia chips discovered in Iranian drones targeting US forces expose the company to heightened US export control enforcement, regulatory investigations, and potential severe sanctions.",
+        "why_now": "The investigative report surfaced on December 23, 2026, triggering fresh policy and regulatory risk.",
+        "conviction": 55,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 64,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 18,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "policy_conditional",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-91eddacf88ad"
+        ],
+        "primary_source_event_id": "EVT-91eddacf88ad",
+        "source_headlines": [
+          "Iranian drones targeting US forces in Middle East contained Nvidia chips: Report"
+        ],
+        "source_headline": "Iranian drones targeting US forces in Middle East contained Nvidia chips: Report",
+        "source_url": "https://thehill.com/policy/international/6300015-iranian-drones-used-nvidia-ai-chips/",
+        "source_name": "The Hill — Homenews",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-23T19:56:05Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-15T15:27:47Z",
+        "updated_at": "2026-12-23T20:06:39Z",
+        "decay_at": "2026-12-25T07:56:05Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-25T07:56:05Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-baf9e41cf166",
         "idea_version": "IDEAV-e3ca7fe7b0d849d1",
@@ -362754,86 +362829,12 @@
         "archived_at": "2026-12-09T01:44:21Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-887dbee70f05",
-        "idea_version": "IDEAV-a179074145af6537",
-        "idea_version_started_at": "2026-12-06T00:37:10Z",
-        "ticker": "INTC",
-        "company": "Intel",
-        "exchange": "NASDAQ",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "A successful AI-assisted cyberattack exposing sensitive information at Interac suggests potential vulnerabilities in the broader semiconductor and payment processing sectors, which could impact companies like Intel.",
-        "why_now": "The news of an AI-assisted cyberattack on Interac, reported on December 6, 2026, highlights current cybersecurity risks.",
-        "conviction": 45,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 61,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 15,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "price and market expectations",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "unknown",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-f89228541a1e"
-        ],
-        "primary_source_event_id": "EVT-f89228541a1e",
-        "source_headlines": [
-          "AI-assisted cyberattack exposed ‘personal or sensitive information,’ Interac says"
-        ],
-        "source_headline": "AI-assisted cyberattack exposed ‘personal or sensitive information,’ Interac says",
-        "source_url": "https://www.theglobeandmail.com/business/article-interac-ai-assisted-cyberattack-exposed-personal-or-sensitive/",
-        "source_name": "The Globe and Mail",
-        "materiality_max": 85,
-        "newest_source_at": "2026-12-06T00:21:53Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-06T00:37:10Z",
-        "updated_at": "2026-12-06T00:37:10Z",
-        "decay_at": "2026-12-07T12:21:53Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-09T00:23:20Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3632,
-    "live_count": 55,
+    "live_count": 54,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -362852,9 +362853,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3913,
-    "news_picked_today": 349,
-    "news_dropped_today": 1347
+    "news_seen_today": 3940,
+    "news_picked_today": 358,
+    "news_dropped_today": 1365
   },
   "book_momentum": {
     "live_count": 8,
