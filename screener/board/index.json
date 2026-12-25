@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T04:33:05Z",
+  "generated_at": "2026-12-25T04:43:04Z",
   "inbox": [
     {
       "inbox_id": "INB-20261225-190",
@@ -658,6 +658,49 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-209",
+      "headline": "'Make Our Coal Mines BOOM': Donald Trump Imposes 100% Tariff On Anthracite Coal Imports, Citing National Security",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/world/make-our-coal-mines-boom-donald-trump-imposes-100-tariff-on-anthracite-coal-imports-citing-national-security",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-25T04:06:47Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "Imposition of a 100% tariff on anthracite coal imports represents a significant trade barrier and supply shock.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "Imposition of a 100% tariff on anthracite coal imports represents a significant trade barrier and supply shock.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1883,60 +1926,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-012",
-      "headline": "Singapore to bring criminal charges against Nvidia-linked firm Megaspeed",
-      "headline_en": null,
-      "url": "https://www.deccanherald.com/world/asia/singapore-to-bring-criminal-charges-against-nvidia-linked-firm-megaspeed-4266514",
-      "source_name": "Deccan Herald",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T12:49:39Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "Singapore is bringing criminal charges against a firm linked to Nvidia.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "Singapore is bringing criminal charges against a firm linked to Nvidia.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 6,
-        "size": 2,
-        "recency": 2,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Megaspeed",
-          "ticker": null,
-          "listing_country": "SG"
-        },
-        {
-          "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -362862,9 +362851,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3301,
-    "news_picked_today": 255,
-    "news_dropped_today": 829
+    "news_seen_today": 3323,
+    "news_picked_today": 260,
+    "news_dropped_today": 846
   },
   "book_momentum": {
     "live_count": 8,
