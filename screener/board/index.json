@@ -1,6 +1,56 @@
 {
-  "generated_at": "2026-12-25T01:55:27Z",
+  "generated_at": "2026-12-25T02:03:44Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261225-172",
+      "headline": "Bank of India suspends digital banking services amid cyberattack attempts",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/money-and-banking/bank-of-india-suspends-digital-banking-services-amid-cyberattack-attempts/article71855432.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-25T01:55:27Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "Bank of India has suspended digital banking services due to cyberattack attempts, creating significant operational risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Bank of India has suspended digital banking services due to cyberattack attempts, creating significant operational risk.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "cybersecurity",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Bank of India",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261225-048",
       "headline": "Roblox Strikes $75 Million Texas Settlement, Faces Sweeping Child Safety Overhaul",
@@ -1899,55 +1949,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-145",
-      "headline": "NBCC’s Sarojini Nagar e-auction fetches ₹1,892 crore; top bid crosses ₹1.34 lakh per sq ft",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/news/real-estate/nbccs-sarojini-nagar-e-auction-fetches-1892-crore-top-bid-crosses-134-lakh-per-sq-ft/article71852156.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T10:35:02Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "NBCC secured ₹1,892 crore from an e-auction, representing a significant revenue event for the company.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 83,
-      "triage_reason": "NBCC secured ₹1,892 crore from an e-auction, representing a significant revenue event for the company.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 1,
-        "recency": 1,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "NBCC",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -362942,9 +362943,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2925,
-    "news_picked_today": 183,
-    "news_dropped_today": 525
+    "news_seen_today": 2952,
+    "news_picked_today": 187,
+    "news_dropped_today": 548
   },
   "book_momentum": {
     "live_count": 8,
