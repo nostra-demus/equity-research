@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T01:09:42Z",
+  "generated_at": "2026-12-25T01:11:41Z",
   "inbox": [
     {
       "inbox_id": "INB-20261225-048",
@@ -318875,6 +318875,79 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-301c9958417a",
+      "idea_version": "IDEAV-1349af61b5668a9f",
+      "idea_version_started_at": "2026-12-25T01:10:07Z",
+      "ticker": "META",
+      "company": "Meta Platforms",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The Dutch court-ordered ban on smart glasses sales creates a regulatory precedent that could force costly product modifications or market withdrawals across the EU.",
+      "why_now": "The ruling was issued on 2026-12-24, creating an immediate compliance and revenue risk for the hardware segment.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 72,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 16,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 10,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-08e19d1d34bd",
+        "EVT-efbddb096492",
+        "EVT-fdca04538fb0"
+      ],
+      "primary_source_event_id": "EVT-08e19d1d34bd",
+      "source_headlines": [
+        "Meta Smart Glasses Banned in Netherlands on Privacy Concerns",
+        "Dutch court orders Meta to halt smart glasses sales over privacy fears",
+        "Meta ordered to stop selling smart glasses in the Netherlands"
+      ],
+      "source_headline": "Meta Smart Glasses Banned in Netherlands on Privacy Concerns",
+      "source_url": "https://www.bloomberg.com/news/articles/2026-12-24/meta-smart-glasses-banned-in-netherlands-over-privacy-concerns-my1k4dgu",
+      "source_name": "Bloomberg",
+      "materiality_max": 84,
+      "newest_source_at": "2026-12-24T12:49:18Z",
+      "prior_coverage": {
+        "has_run": true,
+        "latest_run": "analyses/META_2026-08-31",
+        "latest_decision": null,
+        "data_pool_present": true
+      },
+      "surfaced_at": "2026-12-25T01:10:07Z",
+      "updated_at": "2026-12-25T01:10:07Z",
+      "decay_at": "2026-12-26T00:49:18Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-d09bd1ad9f7e",
       "idea_version": "IDEAV-2d33df912ff5ca16",
       "idea_version_started_at": "2026-12-24T17:53:31Z",
@@ -319928,6 +320001,77 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-cc96f996303e",
+      "idea_version": "IDEAV-244c4140f32c480c",
+      "idea_version_started_at": "2026-12-25T01:10:07Z",
+      "ticker": "TM",
+      "company": "Toyota Motor Corporation",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Ten consecutive months of declining sales, exacerbated by a worsening slump in the critical Chinese market, indicates structural headwinds to revenue and operating margins.",
+      "why_now": "The trend was confirmed as of 2026-12-24, showing no signs of near-term recovery in the company's largest growth regions.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 60,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 18,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-8ce1ca01becb"
+      ],
+      "primary_source_event_id": "EVT-8ce1ca01becb",
+      "source_headlines": [
+        "Toyota car sales fall for tenth month as China slump worsens"
+      ],
+      "source_headline": "Toyota car sales fall for tenth month as China slump worsens",
+      "source_url": "https://www.japantimes.co.jp/business/2026/12/24/toyota-sales-fall-tenth-month/",
+      "source_name": "The Japan Times",
+      "materiality_max": 84,
+      "newest_source_at": "2026-12-24T11:49:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-25T01:10:07Z",
+      "updated_at": "2026-12-25T01:10:07Z",
+      "decay_at": "2026-12-25T23:49:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-5d3ed2f190d5",
       "idea_version": "IDEAV-391658bd4d741e86",
       "idea_version_started_at": "2026-12-24T01:11:44Z",
@@ -319992,6 +320136,78 @@
       "surfaced_at": "2026-12-24T01:11:44Z",
       "updated_at": "2026-12-24T01:11:44Z",
       "decay_at": "2026-12-25T12:09:01Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-173a8971db95",
+      "idea_version": "IDEAV-110e2d9d86415aed",
+      "idea_version_started_at": "2026-12-25T01:10:07Z",
+      "ticker": "ADNOCDRILL",
+      "company": "ADNOC Drilling",
+      "exchange": "ADX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The $1.2 billion contract award provides high-visibility, long-term revenue growth and confirms the company's dominant position in Abu Dhabi's oilfield expansion.",
+      "why_now": "The contract was announced on 2026-12-24, providing an immediate catalyst for earnings revisions.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-29f904f88514"
+      ],
+      "primary_source_event_id": "EVT-29f904f88514",
+      "source_headlines": [
+        "ADNOC Drilling wins $1.2 billion contract to expand operations across five Abu Dhabi oilfields"
+      ],
+      "source_headline": "ADNOC Drilling wins $1.2 billion contract to expand operations across five Abu Dhabi oilfields",
+      "source_url": "https://gulfnews.com/business/energy/adnoc-drilling-wins-12-billion-contract-to-expand-operations-across-five-abu-dhabi-oilfields-1.500795051",
+      "source_name": "Gulf News",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-24T10:15:12Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-25T01:10:07Z",
+      "updated_at": "2026-12-25T01:10:07Z",
+      "decay_at": "2026-12-25T22:15:12Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -362482,8 +362698,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3614,
-    "live_count": 43,
+    "surfaced_total": 3617,
+    "live_count": 46,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
