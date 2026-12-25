@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T03:38:46Z",
+  "generated_at": "2026-12-25T03:43:26Z",
   "inbox": [
     {
       "inbox_id": "INB-20261225-190",
@@ -1120,6 +1120,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261225-200",
+      "headline": "Dr Reddy’s CEO Erez Israeli resigns, to step down on March 31, 2027",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/companies/dr-reddys-ceo-erez-israeli-resigns-to-step-down-on-march-31-2027/article71855519.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-25T03:38:17Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "The CEO of Dr. Reddy's Laboratories has announced his resignation, effective March 31, 2027.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "The CEO of Dr. Reddy's Laboratories has announced his resignation, effective March 31, 2027.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "executive_exit",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "executive_exit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Dr. Reddy's Laboratories",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261225-199",
       "headline": "Sebi issues notice to Sundaram-Clayton for breach of norms",
       "headline_en": null,
@@ -1165,55 +1214,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-191",
-      "headline": "Dr Reddy’s CEO Erez Israeli to step down in March 2027; search for successor begins",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/business/companies/dr-reddy-ceo-erez-israeli-to-step-down-march-2027-search-successor-begins-20060629.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-25T03:21:08Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "CEO Erez Israeli will step down in March 2027, initiating a leadership transition.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "CEO Erez Israeli will step down in March 2027, initiating a leadership transition.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "executive_exit",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "executive_exit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Dr. Reddy's Laboratories",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -362931,9 +362931,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3200,
-    "news_picked_today": 233,
-    "news_dropped_today": 750
+    "news_seen_today": 3205,
+    "news_picked_today": 234,
+    "news_dropped_today": 754
   },
   "book_momentum": {
     "live_count": 8,
