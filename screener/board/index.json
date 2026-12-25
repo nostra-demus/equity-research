@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T12:06:28Z",
+  "generated_at": "2026-12-25T12:15:31Z",
   "inbox": [
     {
       "inbox_id": "INB-20261225-231",
@@ -92,6 +92,55 @@
           "name": "ADNOC L&S",
           "ticker": null,
           "listing_country": "AE"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-288",
+      "headline": "SBI Raises ₹10,000 Crore Through 10-Year Infra Bonds At 7.86% Coupon Rate",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/sbi-raises-10000-crore-through-10-year-infra-bonds-at-786-coupon-rate",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-25T11:34:00Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "State Bank of India raised 10,000 crore rupees through 10-year infrastructure bonds at a 7.86% coupon rate.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "State Bank of India raised 10,000 crore rupees through 10-year infrastructure bonds at a 7.86% coupon rate.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "State Bank of India",
+          "ticker": null,
+          "listing_country": "IN"
         }
       ],
       "size_bucket": "large",
@@ -1915,49 +1964,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-167",
-      "headline": "Japan’s Cabinet Approves Record $937 Billion Budget for FY2027",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-25/japan-s-cabinet-approves-record-937-billion-budget-for-fy2027",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-25T00:29:18Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "Japan's cabinet approved a record $937 billion budget for FY2027, representing a major fiscal stimulus.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "Japan's cabinet approved a record $937 billion budget for FY2027, representing a major fiscal stimulus.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -319803,76 +319809,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-5d3ed2f190d5",
-      "idea_version": "IDEAV-391658bd4d741e86",
-      "idea_version_started_at": "2026-12-24T01:11:44Z",
-      "ticker": "LFST",
-      "company": "LifeStance Health Group, Inc.",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The resignation of directors at a company already facing governance scrutiny signals potential instability or internal disagreements, which typically leads to a negative market reaction.",
-      "why_now": "The announcement occurred on 2026-12-24, and the market has not yet fully digested the implications of the board turnover.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 59,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 13,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "governance_turnaround",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-6ca7c07e5bc5"
-      ],
-      "primary_source_event_id": "EVT-6ca7c07e5bc5",
-      "source_headlines": [
-        "LifeStance Health Group, Inc. Announces Director Resignations"
-      ],
-      "source_headline": "LifeStance Health Group, Inc. Announces Director Resignations",
-      "source_url": "https://www.nasdaq.com/articles/lifestance-health-group-inc-announces-director-resignations",
-      "source_name": "Nasdaq",
-      "materiality_max": 87,
-      "newest_source_at": "2026-12-24T00:09:01Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-24T01:11:44Z",
-      "updated_at": "2026-12-24T01:11:44Z",
-      "decay_at": "2026-12-25T12:09:01Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-253b0c795c9e",
       "idea_version": "IDEAV-a8bb554f946b429c",
       "idea_version_started_at": "2026-12-25T09:45:57Z",
@@ -321668,77 +321604,6 @@
       "surfaced_at": "2026-12-25T02:14:41Z",
       "updated_at": "2026-12-25T02:14:41Z",
       "decay_at": "2026-12-26T13:22:13Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-7b653634a999",
-      "idea_version": "IDEAV-1f1ad4e61113191d",
-      "idea_version_started_at": "2026-12-24T00:52:05Z",
-      "ticker": "2105",
-      "company": "Laekna, Inc.",
-      "exchange": "HKEX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Obtaining U.S. FDA IND clearance for drug candidate LAE123 validates the clinical progression pipeline and expands market opportunity into U.S. clinical trials.",
-      "why_now": "Regulatory approval announcement published on December 24, 2026.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 15,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-589ffd27e05e"
-      ],
-      "primary_source_event_id": "EVT-589ffd27e05e",
-      "source_headlines": [
-        "LAEKNA-B (02105): VOLUNTARY ANNOUNCEMENT INVESTIGATIONAL NEW DRUG APPROVAL FOR LAE123 WAS OBTAINED FROM THE U.S. FOOD AND DRUG ADMINISTRATION"
-      ],
-      "source_headline": "LAEKNA-B (02105): VOLUNTARY ANNOUNCEMENT INVESTIGATIONAL NEW DRUG APPROVAL FOR LAE123 WAS OBTAINED FROM THE U.S. FOOD AND DRUG ADMINISTRATION",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1224/2026122400039.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 88,
-      "newest_source_at": "2026-12-24T00:10:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-24T00:52:05Z",
-      "updated_at": "2026-12-24T00:52:05Z",
-      "decay_at": "2026-12-25T12:10:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -323722,6 +323587,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-5d3ed2f190d5",
+      "idea_version": "IDEAV-391658bd4d741e86",
+      "idea_version_started_at": "2026-12-24T01:11:44Z",
+      "ticker": "LFST",
+      "company": "LifeStance Health Group, Inc.",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The resignation of directors at a company already facing governance scrutiny signals potential instability or internal disagreements, which typically leads to a negative market reaction.",
+      "why_now": "The announcement occurred on 2026-12-24, and the market has not yet fully digested the implications of the board turnover.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 59,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 13,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "governance_turnaround",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-6ca7c07e5bc5"
+      ],
+      "primary_source_event_id": "EVT-6ca7c07e5bc5",
+      "source_headlines": [
+        "LifeStance Health Group, Inc. Announces Director Resignations"
+      ],
+      "source_headline": "LifeStance Health Group, Inc. Announces Director Resignations",
+      "source_url": "https://www.nasdaq.com/articles/lifestance-health-group-inc-announces-director-resignations",
+      "source_name": "Nasdaq",
+      "materiality_max": 87,
+      "newest_source_at": "2026-12-24T00:09:01Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-24T01:11:44Z",
+      "updated_at": "2026-12-24T01:11:44Z",
+      "decay_at": "2026-12-25T12:09:01Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-55af6da37991",
       "idea_version": "IDEAV-fb44a9c960a7c3a4",
       "idea_version_started_at": "2026-12-23T23:40:25Z",
@@ -325593,6 +325528,77 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-7b653634a999",
+      "idea_version": "IDEAV-1f1ad4e61113191d",
+      "idea_version_started_at": "2026-12-24T00:52:05Z",
+      "ticker": "2105",
+      "company": "Laekna, Inc.",
+      "exchange": "HKEX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Obtaining U.S. FDA IND clearance for drug candidate LAE123 validates the clinical progression pipeline and expands market opportunity into U.S. clinical trials.",
+      "why_now": "Regulatory approval announcement published on December 24, 2026.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 15,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-589ffd27e05e"
+      ],
+      "primary_source_event_id": "EVT-589ffd27e05e",
+      "source_headlines": [
+        "LAEKNA-B (02105): VOLUNTARY ANNOUNCEMENT INVESTIGATIONAL NEW DRUG APPROVAL FOR LAE123 WAS OBTAINED FROM THE U.S. FOOD AND DRUG ADMINISTRATION"
+      ],
+      "source_headline": "LAEKNA-B (02105): VOLUNTARY ANNOUNCEMENT INVESTIGATIONAL NEW DRUG APPROVAL FOR LAE123 WAS OBTAINED FROM THE U.S. FOOD AND DRUG ADMINISTRATION",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1224/2026122400039.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 88,
+      "newest_source_at": "2026-12-24T00:10:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-24T00:52:05Z",
+      "updated_at": "2026-12-24T00:52:05Z",
+      "decay_at": "2026-12-25T12:10:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-5ba954274621",
       "idea_version": "IDEAV-fcd8561f775d7fad",
       "idea_version_started_at": "2026-12-23T00:33:55Z",
@@ -325820,19 +325826,19 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 550,
+    "total_count": 552,
     "shown_count": 498,
-    "hidden_count": 52,
+    "hidden_count": 54,
     "side_counts": {
       "long": {
-        "total_count": 286,
+        "total_count": 287,
         "shown_count": 250,
-        "hidden_count": 36
+        "hidden_count": 37
       },
       "short": {
-        "total_count": 266,
+        "total_count": 267,
         "shown_count": 250,
-        "hidden_count": 16
+        "hidden_count": 17
       }
     },
     "retention": {
@@ -325851,6 +325857,153 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-7b653634a999",
+        "idea_version": "IDEAV-1f1ad4e61113191d",
+        "idea_version_started_at": "2026-12-24T00:52:05Z",
+        "ticker": "2105",
+        "company": "Laekna, Inc.",
+        "exchange": "HKEX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Obtaining U.S. FDA IND clearance for drug candidate LAE123 validates the clinical progression pipeline and expands market opportunity into U.S. clinical trials.",
+        "why_now": "Regulatory approval announcement published on December 24, 2026.",
+        "conviction": 55,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 15,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-589ffd27e05e"
+        ],
+        "primary_source_event_id": "EVT-589ffd27e05e",
+        "source_headlines": [
+          "LAEKNA-B (02105): VOLUNTARY ANNOUNCEMENT INVESTIGATIONAL NEW DRUG APPROVAL FOR LAE123 WAS OBTAINED FROM THE U.S. FOOD AND DRUG ADMINISTRATION"
+        ],
+        "source_headline": "LAEKNA-B (02105): VOLUNTARY ANNOUNCEMENT INVESTIGATIONAL NEW DRUG APPROVAL FOR LAE123 WAS OBTAINED FROM THE U.S. FOOD AND DRUG ADMINISTRATION",
+        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1224/2026122400039.pdf",
+        "source_name": "HKEXnews (HK Exchange Filing)",
+        "materiality_max": 88,
+        "newest_source_at": "2026-12-24T00:10:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-24T00:52:05Z",
+        "updated_at": "2026-12-24T00:52:05Z",
+        "decay_at": "2026-12-25T12:10:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-25T12:10:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-5d3ed2f190d5",
+        "idea_version": "IDEAV-391658bd4d741e86",
+        "idea_version_started_at": "2026-12-24T01:11:44Z",
+        "ticker": "LFST",
+        "company": "LifeStance Health Group, Inc.",
+        "exchange": "NASDAQ",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The resignation of directors at a company already facing governance scrutiny signals potential instability or internal disagreements, which typically leads to a negative market reaction.",
+        "why_now": "The announcement occurred on 2026-12-24, and the market has not yet fully digested the implications of the board turnover.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 59,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 13,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "governance_turnaround",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-6ca7c07e5bc5"
+        ],
+        "primary_source_event_id": "EVT-6ca7c07e5bc5",
+        "source_headlines": [
+          "LifeStance Health Group, Inc. Announces Director Resignations"
+        ],
+        "source_headline": "LifeStance Health Group, Inc. Announces Director Resignations",
+        "source_url": "https://www.nasdaq.com/articles/lifestance-health-group-inc-announces-director-resignations",
+        "source_name": "Nasdaq",
+        "materiality_max": 87,
+        "newest_source_at": "2026-12-24T00:09:01Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-24T01:11:44Z",
+        "updated_at": "2026-12-24T01:11:44Z",
+        "decay_at": "2026-12-25T12:09:01Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-25T12:09:01Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-ae06df196f73",
         "idea_version": "IDEAV-acb6d99ea64e5be0",
@@ -354076,79 +354229,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-9107e0bd5461",
-        "idea_version": "IDEAV-022c4efaf2f83383",
-        "idea_version_started_at": "2026-12-13T12:07:30Z",
-        "ticker": "NVO",
-        "company": "Novo Nordisk",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Novo Nordisk is investing $23 billion to expand its GLP-1 drug production, which may increase future revenue and market share in the obesity and diabetes treatment market.",
-        "why_now": "The company announced this significant capital expenditure for buildout, indicating immediate action on future capacity.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-32dc440d1b93"
-        ],
-        "primary_source_event_id": "EVT-32dc440d1b93",
-        "source_headlines": [
-          "Novo Nordisk’s $23 billion GLP-1 buildout could help tackle the leading cause of maternal death"
-        ],
-        "source_headline": "Novo Nordisk’s $23 billion GLP-1 buildout could help tackle the leading cause of maternal death",
-        "source_url": "https://fortune.com/2026/12/13/glp-1-autoinjectors-tranexamic-acid-postpartum-hemorrhage/",
-        "source_name": "Fortune",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-13T10:55:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-13T12:07:30Z",
-        "updated_at": "2026-12-13T12:07:30Z",
-        "decay_at": "2026-12-14T22:55:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-16T11:08:01Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-584a9ed7f32a",
         "idea_version": "IDEAV-494414b409d1d2e8",
         "idea_version_started_at": "2026-12-13T10:19:04Z",
@@ -362784,87 +362864,12 @@
         "archived_at": "2026-12-09T01:44:21Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-e2df8bb11a50",
-        "idea_version": "IDEAV-fe471383f1281a47",
-        "idea_version_started_at": "2026-12-06T01:53:32Z",
-        "ticker": "STAN",
-        "company": "Standard Chartered",
-        "exchange": "LSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "A prolonged outage of core online and mobile banking services in a major hub like Singapore creates immediate reputational damage and potential regulatory scrutiny.",
-        "why_now": "The service outage is ongoing as of December 6, 2026.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 44,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 13,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-47d2fa210dbd"
-        ],
-        "primary_source_event_id": "EVT-47d2fa210dbd",
-        "source_headlines": [
-          "Standard Chartered Singapore’s online, mobile banking services remain unavailable on Dec 6"
-        ],
-        "source_headline": "Standard Chartered Singapore’s online, mobile banking services remain unavailable on Dec 6",
-        "source_url": "https://www.businesstimes.com.sg/companies-markets/banking-finance/standard-chartered-singapores-online-mobile-banking-services-remain-unavailable-dec-6",
-        "source_name": "The Business Times (Singapore)",
-        "materiality_max": 87,
-        "newest_source_at": "2026-12-06T01:40:09Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-06T01:53:32Z",
-        "updated_at": "2026-12-06T01:53:32Z",
-        "decay_at": "2026-12-07T13:40:09Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-09T01:44:21Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3634,
-    "live_count": 46,
+    "live_count": 44,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -362883,9 +362888,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 4881,
-    "news_picked_today": 462,
-    "news_dropped_today": 2202
+    "news_seen_today": 4930,
+    "news_picked_today": 466,
+    "news_dropped_today": 2247
   },
   "book_momentum": {
     "live_count": 8,
