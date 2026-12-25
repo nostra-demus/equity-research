@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T16:38:27Z",
+  "generated_at": "2026-12-25T16:46:46Z",
   "inbox": [
     {
       "inbox_id": "INB-20261225-231",
@@ -1315,20 +1315,20 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261225-292",
+      "inbox_id": "INB-20261225-344",
       "headline": "Israeli bombardment in Gaza targeted area near church as Christian worshippers gathered",
       "headline_en": null,
-      "url": "https://www.middleeasteye.net/news/israel-strikes-hit-gaza-near-church-christians-mark-christmas-eve",
+      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-bombardment-gaza-targeted-area-near-church-christian-worshippers",
       "source_name": "Middle East Eye",
       "input_nature": "news_headline",
-      "found_at": "2026-12-25T11:57:08Z",
+      "found_at": "2026-12-25T16:42:47Z",
       "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "Escalation of military conflict in Gaza near a civilian site, impacting regional stability.",
+      "prelim_note": "Escalation of conflict in the Middle East poses significant geopolitical and market risk.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 99,
-      "triage_reason": "Escalation of military conflict in Gaza near a civilian site, impacting regional stability.",
+      "triage_reason": "Escalation of conflict in the Middle East poses significant geopolitical and market risk.",
       "region": "OTHER",
       "relevance": "material",
       "materiality_pre_score": 75,
@@ -320614,78 +320614,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-0a95f9cbd8ef",
-      "idea_version": "IDEAV-6491c3b8cbb44b6d",
-      "idea_version_started_at": "2026-12-24T06:34:29Z",
-      "ticker": "VLL",
-      "company": "Vista Land & Lifescapes",
-      "exchange": "PSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company is actively seeking loans to avoid a bond default, signaling severe liquidity stress and potential equity dilution or insolvency risk.",
-      "why_now": "The distress signal was reported on 2026-12-24, indicating an urgent need for capital to meet immediate obligations.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-e4e702b1ecb8"
-      ],
-      "primary_source_event_id": "EVT-e4e702b1ecb8",
-      "source_headlines": [
-        "Philippine builder Vista Land seeks loan to avert bond default"
-      ],
-      "source_headline": "Philippine builder Vista Land seeks loan to avert bond default",
-      "source_url": "https://www.businesstimes.com.sg/international/asean/philippine-builder-vista-land-seeks-loan-avert-bond-default",
-      "source_name": "The Business Times (Singapore)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-24T04:40:39Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-24T06:34:29Z",
-      "updated_at": "2026-12-24T06:34:29Z",
-      "decay_at": "2026-12-25T16:40:39Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-d14dfb07ecab",
       "idea_version": "IDEAV-a3af7b1674d5edeb",
       "idea_version_started_at": "2026-12-25T00:45:05Z",
@@ -323241,6 +323169,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-0a95f9cbd8ef",
+      "idea_version": "IDEAV-6491c3b8cbb44b6d",
+      "idea_version_started_at": "2026-12-24T06:34:29Z",
+      "ticker": "VLL",
+      "company": "Vista Land & Lifescapes",
+      "exchange": "PSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company is actively seeking loans to avoid a bond default, signaling severe liquidity stress and potential equity dilution or insolvency risk.",
+      "why_now": "The distress signal was reported on 2026-12-24, indicating an urgent need for capital to meet immediate obligations.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-e4e702b1ecb8"
+      ],
+      "primary_source_event_id": "EVT-e4e702b1ecb8",
+      "source_headlines": [
+        "Philippine builder Vista Land seeks loan to avert bond default"
+      ],
+      "source_headline": "Philippine builder Vista Land seeks loan to avert bond default",
+      "source_url": "https://www.businesstimes.com.sg/international/asean/philippine-builder-vista-land-seeks-loan-avert-bond-default",
+      "source_name": "The Business Times (Singapore)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-24T04:40:39Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-24T06:34:29Z",
+      "updated_at": "2026-12-24T06:34:29Z",
+      "decay_at": "2026-12-25T16:40:39Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-225176ccedd1",
       "idea_version": "IDEAV-59c8d1f31f98f622",
       "idea_version_started_at": "2026-12-24T06:14:58Z",
@@ -325628,9 +325628,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 554,
+    "total_count": 555,
     "shown_count": 498,
-    "hidden_count": 56,
+    "hidden_count": 57,
     "side_counts": {
       "long": {
         "total_count": 291,
@@ -325638,9 +325638,9 @@
         "hidden_count": 41
       },
       "short": {
-        "total_count": 265,
+        "total_count": 266,
         "shown_count": 250,
-        "hidden_count": 15
+        "hidden_count": 16
       }
     },
     "retention": {
@@ -325659,6 +325659,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-0a95f9cbd8ef",
+        "idea_version": "IDEAV-6491c3b8cbb44b6d",
+        "idea_version_started_at": "2026-12-24T06:34:29Z",
+        "ticker": "VLL",
+        "company": "Vista Land & Lifescapes",
+        "exchange": "PSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company is actively seeking loans to avoid a bond default, signaling severe liquidity stress and potential equity dilution or insolvency risk.",
+        "why_now": "The distress signal was reported on 2026-12-24, indicating an urgent need for capital to meet immediate obligations.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "balance_sheet_survival",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-e4e702b1ecb8"
+        ],
+        "primary_source_event_id": "EVT-e4e702b1ecb8",
+        "source_headlines": [
+          "Philippine builder Vista Land seeks loan to avert bond default"
+        ],
+        "source_headline": "Philippine builder Vista Land seeks loan to avert bond default",
+        "source_url": "https://www.businesstimes.com.sg/international/asean/philippine-builder-vista-land-seeks-loan-avert-bond-default",
+        "source_name": "The Business Times (Singapore)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-24T04:40:39Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-24T06:34:29Z",
+        "updated_at": "2026-12-24T06:34:29Z",
+        "decay_at": "2026-12-25T16:40:39Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-25T16:40:39Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-4deaa9b529b7",
         "idea_version": "IDEAV-16c997c15550c3da",
@@ -362596,87 +362671,12 @@
         "archived_at": "2026-12-09T03:05:48Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-a6e1554fcac7",
-        "idea_version": "IDEAV-003484bad7abe5dd",
-        "idea_version_started_at": "2026-12-06T02:32:23Z",
-        "ticker": "O39",
-        "company": "Oversea-Chinese Banking Corporation",
-        "exchange": "SGX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "OCBC's decision to block AI agents from transacting creates a friction point for tech-forward users and signals potential regulatory or security-driven limitations on future digital growth.",
-        "why_now": "The bank officially announced the block on AI agents like Muse on December 6, 2024.",
-        "conviction": 45,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 44,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 13,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-e7309fe60588"
-        ],
-        "primary_source_event_id": "EVT-e7309fe60588",
-        "source_headlines": [
-          "OCBC blocks AI agents like Muse from transacting on users’ behalf; other banks discourage use"
-        ],
-        "source_headline": "OCBC blocks AI agents like Muse from transacting on users’ behalf; other banks discourage use",
-        "source_url": "https://www.businesstimes.com.sg/companies-markets/banking-finance/ocbc-blocks-ai-agents-muse-transacting-users-behalf-other-banks-discourage-use",
-        "source_name": "The Business Times (Singapore)",
-        "materiality_max": 67,
-        "newest_source_at": "2026-12-06T02:07:47Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-06T02:32:23Z",
-        "updated_at": "2026-12-06T02:32:23Z",
-        "decay_at": "2026-12-07T14:07:47Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-09T02:20:51Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3636,
-    "live_count": 39,
+    "live_count": 38,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -362695,9 +362695,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 5900,
-    "news_picked_today": 630,
-    "news_dropped_today": 2987
+    "news_seen_today": 5921,
+    "news_picked_today": 637,
+    "news_dropped_today": 3001
   },
   "book_momentum": {
     "live_count": 8,
