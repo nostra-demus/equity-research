@@ -1,29 +1,29 @@
 {
   "schema_version": "idea-archive/v1",
-  "archived_at": "2026-12-15T10:51:50Z",
+  "archived_at": "2026-12-25T23:33:27Z",
   "archive_reason": "expired_pruned",
   "snapshot": {
-    "idea_id": "IDEA-4538dfd050fb",
-    "idea_version": "IDEAV-b60614f3ffd0dfd2",
-    "idea_version_started_at": "2026-12-12T08:41:53Z",
-    "ticker": "HDFCLIFE",
-    "company": "HDFC Life Insurance",
-    "exchange": "NSE",
+    "idea_id": "IDEA-957761963ee6",
+    "idea_version": "IDEAV-5f869a4b90d1ebd4",
+    "idea_version_started_at": "2026-12-22T23:47:48Z",
+    "ticker": "DTR",
+    "company": "DTR",
+    "exchange": "ASX",
     "ticker_verified": false,
     "listing_verified": false,
     "liquidity_verified": false,
     "listing_verification_source": null,
     "direction": "long",
     "pair_with": null,
-    "reason": "HDFC Life Insurance has received regulatory approval for ICICI Prudential Mutual Fund to acquire a stake of up to 9.95% in the company.",
-    "why_now": "The IRDAI has granted approval for the stake acquisition, making the event current.",
-    "conviction": 55,
+    "reason": "DTR has secured a US$250M financing offer and a life-of-mine offtake agreement, which should improve its financial position and revenue streams.",
+    "why_now": "The financing and offtake announcement was made on December 22, 2026.",
+    "conviction": 65,
     "conviction_basis": "pre_edge_proxy",
     "trade_score": 45,
     "trade_score_basis": "event_driven_v3",
     "trade_score_breakdown": {
-      "evidence": 14,
-      "impact": 16,
+      "evidence": 25,
+      "impact": 20,
       "specificity": 7,
       "timing": 10,
       "expression": 0,
@@ -37,7 +37,6 @@
       "live liquidity",
       "dated catalyst",
       "price and market expectations",
-      "independent confirmation",
       "live price, liquidity, and consensus"
     ],
     "learning": {
@@ -54,26 +53,26 @@
     "origin_type": "wire",
     "source_themes": [],
     "source_event_ids": [
-      "EVT-2cb6df2f3bea"
+      "EVT-885a81f6992e"
     ],
-    "primary_source_event_id": "EVT-2cb6df2f3bea",
+    "primary_source_event_id": "EVT-885a81f6992e",
     "source_headlines": [
-      "HDFC Life gets IRDAI nod for ICICI Prudential Mutual Fund to acquire up to 9.95% stake"
+      "DTR: US$250M Financing Offer & Life-of-Mine Offtake [price-sensitive]"
     ],
-    "source_headline": "HDFC Life gets IRDAI nod for ICICI Prudential Mutual Fund to acquire up to 9.95% stake",
-    "source_url": "https://www.cnbctv18.com/market/hdfc-life-share-price-irdai-approval-icici-prudential-mutual-fund-to-acquire-up-to-stake-20053290.htm",
-    "source_name": "CNBC-TV18",
-    "materiality_max": 97,
-    "newest_source_at": "2026-12-12T08:28:16Z",
+    "source_headline": "DTR: US$250M Financing Offer & Life-of-Mine Offtake [price-sensitive]",
+    "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.DTR?key=2924-03178148-2A1718611",
+    "source_name": "ASX (Australia Exchange Filing)",
+    "materiality_max": 100,
+    "newest_source_at": "2026-12-22T22:56:00Z",
     "prior_coverage": {
       "has_run": false,
       "latest_run": null,
       "latest_decision": null,
       "data_pool_present": false
     },
-    "surfaced_at": "2026-12-12T08:41:53Z",
-    "updated_at": "2026-12-12T08:41:53Z",
-    "decay_at": "2026-12-13T20:28:16Z",
+    "surfaced_at": "2026-12-22T23:47:48Z",
+    "updated_at": "2026-12-22T23:47:48Z",
+    "decay_at": "2026-12-24T10:56:00Z",
     "status": "live",
     "promoted_signal_id": null
   }

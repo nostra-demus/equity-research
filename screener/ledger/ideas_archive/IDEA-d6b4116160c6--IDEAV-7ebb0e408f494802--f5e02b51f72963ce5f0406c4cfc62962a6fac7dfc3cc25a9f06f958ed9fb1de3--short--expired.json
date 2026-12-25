@@ -1,0 +1,81 @@
+{
+  "schema_version": "idea-archive/v1",
+  "archived_at": "2026-12-25T23:33:27Z",
+  "archive_reason": "expired_pruned",
+  "snapshot": {
+    "idea_id": "IDEA-d6b4116160c6",
+    "idea_version": "IDEAV-7ebb0e408f494802",
+    "idea_version_started_at": "2026-12-22T23:47:48Z",
+    "ticker": "KBH",
+    "company": "KB Home",
+    "exchange": "NYSE",
+    "ticker_verified": true,
+    "listing_verified": true,
+    "liquidity_verified": false,
+    "listing_verification_source": "yahoo_symbol_directory",
+    "direction": "short",
+    "pair_with": null,
+    "reason": "KB Home reported falling Q4 profits and anticipates a challenging start to 2027 due to high borrowing costs, indicating potential future earnings pressure.",
+    "why_now": "The Q4 earnings report and 2027 outlook were released on December 22, 2026.",
+    "conviction": 65,
+    "conviction_basis": "pre_edge_proxy",
+    "trade_score": 73,
+    "trade_score_basis": "event_driven_v3",
+    "trade_score_breakdown": {
+      "evidence": 14,
+      "impact": 20,
+      "specificity": 15,
+      "timing": 10,
+      "expression": 7,
+      "corroboration": 7,
+      "learning_adjustment": 0
+    },
+    "trade_readiness": "needs_data",
+    "missing_checks": [
+      "live liquidity",
+      "dated catalyst",
+      "price and market expectations",
+      "live price, liquidity, and consensus"
+    ],
+    "learning": {
+      "resolved": 0,
+      "positive": 0,
+      "negative": 0,
+      "neutral": 0,
+      "adjustment": 0,
+      "basis": "not_enough_outcomes",
+      "evidenceIds": []
+    },
+    "priced_in": "unknown",
+    "thesis_type": "macro_conditional",
+    "origin_type": "wire",
+    "source_themes": [],
+    "source_event_ids": [
+      "EVT-34283f3be48c",
+      "EVT-e593610c9aa8",
+      "EVT-e18c9bd4c8d1"
+    ],
+    "primary_source_event_id": "EVT-34283f3be48c",
+    "source_headlines": [
+      "KB Home Q4 Profit Falls",
+      "KB Home Sees Rocky Start to 2027 as Borrowing Costs Stay High",
+      "KB Home Reports Fourth Quarter 2026 Revenues of $1.54 Billion and Diluted Earnings Per Share of $1.07"
+    ],
+    "source_headline": "KB Home Q4 Profit Falls",
+    "source_url": "https://www.nasdaq.com/articles/kb-home-q4-profit-falls",
+    "source_name": "Nasdaq",
+    "materiality_max": 100,
+    "newest_source_at": "2026-12-22T23:19:27Z",
+    "prior_coverage": {
+      "has_run": false,
+      "latest_run": null,
+      "latest_decision": null,
+      "data_pool_present": false
+    },
+    "surfaced_at": "2026-12-22T23:47:48Z",
+    "updated_at": "2026-12-22T23:47:48Z",
+    "decay_at": "2026-12-24T11:19:27Z",
+    "status": "live",
+    "promoted_signal_id": null
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "schema_version": "idea-archive/v1",
+  "archived_at": "2026-12-25T23:33:27Z",
+  "archive_reason": "expired_pruned",
+  "snapshot": {
+    "idea_id": "IDEA-1b7dc9255e43",
+    "idea_version": "IDEAV-daa77cbd25128061",
+    "idea_version_started_at": "2026-12-22T22:54:14Z",
+    "ticker": "SHFS",
+    "company": "SHF Holdings, Inc.",
+    "exchange": "OID",
+    "ticker_verified": true,
+    "listing_verified": true,
+    "liquidity_verified": false,
+    "listing_verification_source": "yahoo_symbol_directory",
+    "direction": "short",
+    "pair_with": null,
+    "reason": "The company has received a formal delisting notice and Form 25-NSE filing, signaling an imminent removal from the exchange which typically triggers forced liquidation by institutional holders.",
+    "why_now": "The delisting notice was issued on 2026-12-22, making the stock effectively uninvestable for most institutional mandates immediately.",
+    "conviction": 85,
+    "conviction_basis": "pre_edge_proxy",
+    "trade_score": 66,
+    "trade_score_basis": "event_driven_v3",
+    "trade_score_breakdown": {
+      "evidence": 14,
+      "impact": 20,
+      "specificity": 15,
+      "timing": 10,
+      "expression": 7,
+      "corroboration": 0,
+      "learning_adjustment": 0
+    },
+    "trade_readiness": "needs_data",
+    "missing_checks": [
+      "live liquidity",
+      "dated catalyst",
+      "independent confirmation",
+      "live price, liquidity, and consensus"
+    ],
+    "learning": {
+      "resolved": 0,
+      "positive": 0,
+      "negative": 0,
+      "neutral": 0,
+      "adjustment": 0,
+      "basis": "not_enough_outcomes",
+      "evidenceIds": []
+    },
+    "priced_in": "room",
+    "thesis_type": "balance_sheet_survival",
+    "origin_type": "wire",
+    "source_themes": [],
+    "source_event_ids": [
+      "EVT-431c78ff28ae"
+    ],
+    "primary_source_event_id": "EVT-431c78ff28ae",
+    "source_headlines": [
+      "SHF Holdings, Inc. Received Notice of Nasdaq Delisting and Form 25-NSE Filing"
+    ],
+    "source_headline": "SHF Holdings, Inc. Received Notice of Nasdaq Delisting and Form 25-NSE Filing",
+    "source_url": "https://www.nasdaq.com/articles/shf-holdings-inc-received-notice-nasdaq-delisting-and-form-25-nse-filing",
+    "source_name": "Nasdaq",
+    "materiality_max": 100,
+    "newest_source_at": "2026-12-22T22:20:11Z",
+    "prior_coverage": {
+      "has_run": false,
+      "latest_run": null,
+      "latest_decision": null,
+      "data_pool_present": false
+    },
+    "surfaced_at": "2026-12-22T22:54:14Z",
+    "updated_at": "2026-12-22T22:54:14Z",
+    "decay_at": "2026-12-24T10:20:11Z",
+    "status": "live",
+    "promoted_signal_id": null
+  }
+}
