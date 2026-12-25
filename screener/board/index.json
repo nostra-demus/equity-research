@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T07:29:08Z",
+  "generated_at": "2026-12-25T07:30:47Z",
   "inbox": [
     {
       "inbox_id": "INB-20261225-231",
@@ -320134,6 +320134,78 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-33b530d06c04",
+      "idea_version": "IDEAV-648c3baffa3ed9b6",
+      "idea_version_started_at": "2026-12-25T07:29:40Z",
+      "ticker": "MARUTI",
+      "company": "Maruti Suzuki India Ltd",
+      "exchange": "NSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A fire at a supplier facility will cause a production shortfall of up to 35,000 units in FY27, directly reducing revenue and operating margins.",
+      "why_now": "The production impact was announced on 2026-12-25, and the market has not yet fully adjusted for the volume loss in the upcoming fiscal year.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-53bf3d257bea"
+      ],
+      "primary_source_event_id": "EVT-53bf3d257bea",
+      "source_headlines": [
+        "Maruti Suzuki sees production impact of up to 35,000 units in FY27 due to fire incident at supplier"
+      ],
+      "source_headline": "Maruti Suzuki sees production impact of up to 35,000 units in FY27 due to fire incident at supplier",
+      "source_url": "https://www.livemint.com/companies/news/maruti-suzuki-sees-production-impact-of-up-to-35-000-units-in-fy27-due-to-fire-incident-at-supplier-11798183106878.html",
+      "source_name": "Mint",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-25T07:21:12Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-22T13:57:05Z",
+      "updated_at": "2026-12-25T07:29:40Z",
+      "decay_at": "2026-12-26T19:21:12Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-d86dc2513e9b",
       "idea_version": "IDEAV-c7249ebf4c9b833f",
       "idea_version_started_at": "2026-12-25T06:45:06Z",
@@ -324643,78 +324715,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-33b530d06c04",
-      "idea_version": "IDEAV-bb84e19de7c99479",
-      "idea_version_started_at": "2026-12-22T13:57:05Z",
-      "ticker": "MARUTI",
-      "company": "Maruti Suzuki India",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A fire at a key supplier facility is expected to reduce production volume by 35,000 vehicles in FY27, directly impacting revenue and margin targets.",
-      "why_now": "The production warning was issued on 2026-12-22, creating an immediate supply chain bottleneck.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-40534dfb6edd"
-      ],
-      "primary_source_event_id": "EVT-40534dfb6edd",
-      "source_headlines": [
-        "Maruti Suzuki warns supplier fire could hit FY27 production by 35,000 cars"
-      ],
-      "source_headline": "Maruti Suzuki warns supplier fire could hit FY27 production by 35,000 cars",
-      "source_url": "https://www.cnbctv18.com/auto/maruti-suzuki-estimates-up-to-35000-unit-production-impact-in-fy27-due-to-supplier-fire-20059046.htm",
-      "source_name": "CNBC-TV18",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-22T13:08:16Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-22T13:57:05Z",
-      "updated_at": "2026-12-22T13:57:05Z",
-      "decay_at": "2026-12-24T01:08:16Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-c8978df6808e",
       "idea_version": "IDEAV-e947ad59d620da95",
       "idea_version_started_at": "2026-12-22T12:57:30Z",
@@ -325873,9 +325873,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 543,
+    "total_count": 542,
     "shown_count": 498,
-    "hidden_count": 45,
+    "hidden_count": 44,
     "side_counts": {
       "long": {
         "total_count": 276,
@@ -325883,9 +325883,9 @@
         "hidden_count": 26
       },
       "short": {
-        "total_count": 269,
+        "total_count": 268,
         "shown_count": 250,
-        "hidden_count": 19
+        "hidden_count": 18
       }
     },
     "retention": {
@@ -328645,81 +328645,6 @@
         "feedback": null,
         "stale": true,
         "archived_at": "2026-12-24T01:21:00Z",
-        "archive_reason": "expired",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-33b530d06c04",
-        "idea_version": "IDEAV-bb84e19de7c99479",
-        "idea_version_started_at": "2026-12-22T13:57:05Z",
-        "ticker": "MARUTI",
-        "company": "Maruti Suzuki India",
-        "exchange": "NSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "A fire at a key supplier facility is expected to reduce production volume by 35,000 vehicles in FY27, directly impacting revenue and margin targets.",
-        "why_now": "The production warning was issued on 2026-12-22, creating an immediate supply chain bottleneck.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-40534dfb6edd"
-        ],
-        "primary_source_event_id": "EVT-40534dfb6edd",
-        "source_headlines": [
-          "Maruti Suzuki warns supplier fire could hit FY27 production by 35,000 cars"
-        ],
-        "source_headline": "Maruti Suzuki warns supplier fire could hit FY27 production by 35,000 cars",
-        "source_url": "https://www.cnbctv18.com/auto/maruti-suzuki-estimates-up-to-35000-unit-production-impact-in-fy27-due-to-supplier-fire-20059046.htm",
-        "source_name": "CNBC-TV18",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-22T13:08:16Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-22T13:57:05Z",
-        "updated_at": "2026-12-22T13:57:05Z",
-        "decay_at": "2026-12-24T01:08:16Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-24T01:08:16Z",
         "archive_reason": "expired",
         "audit_only": true
       },
@@ -362907,12 +362832,88 @@
         "archived_at": "2026-12-09T00:23:20Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-03014f76e3f0",
+        "idea_version": "IDEAV-67e398d58bfba4a8",
+        "idea_version_started_at": "2026-12-05T19:52:57Z",
+        "ticker": "SHT.TO",
+        "company": "Sherritt International",
+        "exchange": "TSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "Sherritt International is receiving a C$50 million lifeline, indicating severe financial distress and a high risk of default due to sanctions.",
+        "why_now": "The company is actively seeking and receiving a lifeline to survive, highlighting an immediate crisis.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "price and market expectations",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "unknown",
+        "thesis_type": "balance_sheet_survival",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-79513cd46e48"
+        ],
+        "primary_source_event_id": "EVT-79513cd46e48",
+        "source_headlines": [
+          "Sherritt Gets C$50 Million Lifeline to Survive Cuba Sanctions"
+        ],
+        "source_headline": "Sherritt Gets C$50 Million Lifeline to Survive Cuba Sanctions",
+        "source_url": "https://www.livemint.com/companies/sherritt-gets-c-50-million-lifeline-to-survive-cuba-sanctions-11796499381573.html",
+        "source_name": "Mint",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-05T19:36:21Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-05T19:52:57Z",
+        "updated_at": "2026-12-05T19:52:57Z",
+        "decay_at": "2026-12-07T07:36:21Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-08T20:44:48Z",
+        "archive_reason": "expired_pruned",
+        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3630,
-    "live_count": 54,
+    "live_count": 55,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
