@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T15:50:57Z",
+  "generated_at": "2026-12-25T16:00:04Z",
   "inbox": [
     {
       "inbox_id": "INB-20261225-231",
@@ -46,6 +46,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-336",
+      "headline": "Forum Markets Lowers Its 2026 Revenue Outlook",
+      "headline_en": null,
+      "url": "https://www.fool.com/earnings/takeaways/2026/12/25/forum-markets-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001",
+      "source_name": "The Motley Fool",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-25T15:47:07Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "Forum Markets has lowered its 2026 revenue outlook, which directly impacts analyst expectations and valuation models.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Forum Markets has lowered its 2026 revenue outlook, which directly impacts analyst expectations and valuation models.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Forum Markets",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1912,49 +1961,6 @@
         "size": 0,
         "recency": 5,
         "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-209",
-      "headline": "'Make Our Coal Mines BOOM': Donald Trump Imposes 100% Tariff On Anthracite Coal Imports, Citing National Security",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/world/make-our-coal-mines-boom-donald-trump-imposes-100-tariff-on-anthracite-coal-imports-citing-national-security",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-25T04:06:47Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "Imposition of a 100% tariff on anthracite coal imports represents a significant trade barrier and supply shock.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Imposition of a 100% tariff on anthracite coal imports represents a significant trade barrier and supply shock.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "policy",
@@ -362617,9 +362623,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 5720,
-    "news_picked_today": 599,
-    "news_dropped_today": 2838
+    "news_seen_today": 5753,
+    "news_picked_today": 600,
+    "news_dropped_today": 2870
   },
   "book_momentum": {
     "live_count": 8,
