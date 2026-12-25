@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T00:25:08Z",
+  "generated_at": "2026-12-25T00:30:27Z",
   "inbox": [
     {
       "inbox_id": "INB-20261225-048",
@@ -47,6 +47,56 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-057",
+      "headline": "Utility sues 14 landowners to force high-voltage power line for Meta's $50 billion Hyperion AI data center",
+      "headline_en": null,
+      "url": "https://www.tomshardware.com/tech-industry/data-centers/utility-sues-14-landowners-to-power-metas-usd50-billion-hyperion-ai-data-center-entergy-initially-offered-farmers-less-than-usd2-000-for-power-lines",
+      "source_name": "Tom's Hardware",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T12:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "Legal action against landowners to secure power for a $50 billion data center project.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Legal action against landowners to secure power for a $50 billion data center project.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 1,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex",
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Meta Platforms",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -140,6 +190,55 @@
       "companies": [
         {
           "name": "Steel Exchange India Limited",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-052",
+      "headline": "Steel Exchange India begins work on ₹5,194-crore steel plant expansion in Andhra Pradesh",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/news/national/steel-exchange-india-begins-work-on-5194-crore-steel-plant-expansion-in-andhra-pradesh/article71852275.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T12:08:11Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "Steel Exchange India announced a 5,194-crore rupee expansion project for a new steel plant.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "Steel Exchange India announced a 5,194-crore rupee expansion project for a new steel plant.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": -1,
+        "recency": 1,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Steel Exchange India",
           "ticker": null,
           "listing_country": "IN"
         }
@@ -492,6 +591,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261225-056",
+      "headline": "Google Bets on AI Chips With Search Revenue Under Pressure",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/newsletters/2026-12-24/google-bets-on-ai-chips-with-search-revenue-under-pressure",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T12:02:01Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "Google is increasing capital expenditure on AI chips due to pressure on search revenue.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 84,
+      "triage_reason": "Google is increasing capital expenditure on AI chips due to pressure on search revenue.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 1,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "earnings_revenue_margin",
+        "product"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Alphabet Inc",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261225-006",
       "headline": "Musk's SpaceX says it restricted satellite speeds in Ukraine over drone warfare",
       "headline_en": null,
@@ -739,6 +888,55 @@
           "name": "KLM",
           "ticker": null,
           "listing_country": "NL"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-053",
+      "headline": "Maharaja Returns Home After 16 Years: Air India To Make Mumbai Its International Hub Alongside Delhi; Flights To 19 New Destinations From CSMIA",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/mumbai/maharaja-returns-home-after-16-years-air-india-to-make-mumbai-its-international-hub-alongside-delhi-flights-to-19-new-destinations-from-csmia",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T12:05:55Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "Air India is expanding its Mumbai hub operations with flights to 19 new destinations, representing a significant operational capacity increase.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 81,
+      "triage_reason": "Air India is expanding its Mumbai hub operations with flights to 19 new destinations, representing a significant operational capacity increase.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 2,
+        "recency": 1,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Air India",
+          "ticker": null,
+          "listing_country": "IN"
         }
       ],
       "size_bucket": "large",
@@ -1316,6 +1514,103 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261225-050",
+      "headline": "Pilots May Switch Airlines In 60 Days, Not 12 Months? Govt Weighs Big Aviation Shake-Up: Report",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/business/pilots-may-switch-airlines-in-60-days-not-12-months-govt-weighs-big-aviation-shake-up-report-12508655#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T12:10:08Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "The Indian government is considering reducing the notice period for airline pilots from 12 months to 60 days, which would increase operational turnover risk for airlines.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 62,
+      "triage_reason": "The Indian government is considering reducing the notice period for airline pilots from 12 months to 60 days, which would increase operational turnover risk for airlines.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 1,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-051",
+      "headline": "‘Ad spend zero, sales zero’: Raghav Chadha flags Zomato, Swiggy fees in Rajya Sabha as quick-commerce bills climb",
+      "headline_en": null,
+      "url": "https://www.livemint.com/news/india/ad-spend-zero-sales-zero-raghav-chadha-flags-zomato-swiggy-fees-in-rajya-sabha-as-quick-commerce-bills-climb-11798111557996.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T12:08:18Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "A member of parliament has raised concerns regarding quick-commerce fees, signaling potential future regulatory scrutiny or legislative pressure on Zomato and Swiggy.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 62,
+      "triage_reason": "A member of parliament has raised concerns regarding quick-commerce fees, signaling potential future regulatory scrutiny or legislative pressure on Zomato and Swiggy.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 4,
+        "size": 2,
+        "recency": 1,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Zomato",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "Swiggy",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261225-024",
       "headline": "SanDisk Faces NAND Price Doubts—Here’s What 2027 Contracts Protect",
       "headline_en": null,
@@ -1636,287 +1931,6 @@
       "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-002",
-      "headline": "Govt picks Sarvam’s Axonwise and 22 others for second Cohort of 23 projects under RDI Scheme",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/economy/govt-picks-sarvams-axonwise-and-22-others-for-second-cohort-of-23-projects-under-rdi-scheme/article71852734.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T12:55:27Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "Government selection of 23 projects under the RDI scheme provides targeted support for the tech sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 53,
-      "triage_reason": "Government selection of 23 projects under the RDI scheme provides targeted support for the tech sector.",
-      "region": "IN",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 45,
-      "rank_factors": {
-        "materiality": 45,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 2,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-007",
-      "headline": "GQG's Big India U-Turn: From Rs 37,000 Crore Bet to Heavy Selling",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/markets/stocks/gqgs-big-india-u-turn-from-rs-37000-crore-bet-to-heavy-selling/videoshow/137016560.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T12:54:00Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "GQG Partners is significantly reducing its India exposure, shifting from a Rs 37,000 crore investment to heavy selling.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 53,
-      "triage_reason": "GQG Partners is significantly reducing its India exposure, shifting from a Rs 37,000 crore investment to heavy selling.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": -26,
-        "event": 6,
-        "size": 1,
-        "recency": 2,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "sector",
-        "source_tier_id": "news",
-        "event_id": "ownership_activist",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [
-        {
-          "name": "GQG Partners",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-020",
-      "headline": "Govt begins consultations on online safety for citizens: IT Minister",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/news/govt-begins-consultations-on-online-safety-for-citizens-it-minister/article71852475.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T12:42:21Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "The Indian government has initiated consultations on online safety, which may lead to new regulatory compliance requirements for tech companies.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 53,
-      "triage_reason": "The Indian government has initiated consultations on online safety, which may lead to new regulatory compliance requirements for tech companies.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 45,
-      "rank_factors": {
-        "materiality": 45,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 2,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-027",
-      "headline": "Gadgets to detect rhenium in gold not reliable; GoldSense not approved by BIS: Govt",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/markets/gold/gadgets-to-detect-rhenium-in-gold-not-reliable-goldsense-not-approved-by-bis-govt/article71852393.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T12:36:38Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "Government rejection of GoldSense technology for detecting rhenium in gold impacts the testing and compliance sector for precious metals.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 53,
-      "triage_reason": "Government rejection of GoldSense technology for detecting rhenium in gold impacts the testing and compliance sector for precious metals.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 45,
-      "rank_factors": {
-        "materiality": 45,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 2,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-010",
-      "headline": "Brad Gerstner Is Buying Nvidia and CoreWeave: “Too Cheap to Ignore”",
-      "headline_en": null,
-      "url": "https://247wallst.com/investing/2026/12/24/brad-gerstner-is-buying-nvidia-and-coreweave-too-cheap-to-ignore/",
-      "source_name": "24/7 Wall St.",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T12:52:23Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "Investor Brad Gerstner is buying Nvidia and CoreWeave, but this is opinion-based commentary rather than a corporate disclosure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 51,
-      "triage_reason": "Investor Brad Gerstner is buying Nvidia and CoreWeave, but this is opinion-based commentary rather than a corporate disclosure.",
-      "region": "US",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 40,
-      "rank_factors": {
-        "materiality": 40,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 2,
-        "size": 2,
-        "recency": 2,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "insider_transaction",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "insider_transaction"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "CoreWeave",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-017",
-      "headline": "Fybros Enters West Bengal’s Fan Market With A Diverse Range Of Cooling Solutions",
-      "headline_en": null,
-      "url": "https://www.outlookbusiness.com/spotlight/news-wire/fybros-enters-west-bengals-fan-market-with-a-diverse-range-of-cooling-solutions",
-      "source_name": "Outlook Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T12:47:48Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "Fybros is expanding its product distribution into the West Bengal fan market.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 47,
-      "triage_reason": "Fybros is expanding its product distribution into the West Bengal fan market.",
-      "region": "IN",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 40,
-      "rank_factors": {
-        "materiality": 40,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 2,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Fybros",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -362545,9 +362559,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1356,
-    "news_picked_today": 52,
-    "news_dropped_today": 92
+    "news_seen_today": 1773,
+    "news_picked_today": 60,
+    "news_dropped_today": 132
   },
   "book_momentum": {
     "live_count": 8,
