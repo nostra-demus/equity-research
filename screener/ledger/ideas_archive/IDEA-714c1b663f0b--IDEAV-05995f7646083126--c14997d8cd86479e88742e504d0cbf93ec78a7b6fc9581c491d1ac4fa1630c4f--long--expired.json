@@ -1,0 +1,78 @@
+{
+  "schema_version": "idea-archive/v1",
+  "archived_at": "2026-12-25T14:13:27Z",
+  "archive_reason": "expired_pruned",
+  "snapshot": {
+    "idea_id": "IDEA-714c1b663f0b",
+    "idea_version": "IDEAV-05995f7646083126",
+    "idea_version_started_at": "2026-12-22T15:05:40Z",
+    "ticker": "SIF",
+    "company": "SIFCO Industries, Inc.",
+    "exchange": "NYSE MKT",
+    "ticker_verified": true,
+    "listing_verified": true,
+    "liquidity_verified": false,
+    "listing_verification_source": "yahoo_symbol_directory",
+    "direction": "long",
+    "pair_with": null,
+    "reason": "The company has entered a definitive merger agreement to be acquired for $32.34 per share in cash, providing a clear arbitrage opportunity against the current market price.",
+    "why_now": "The merger agreement was announced on 2026-12-22; the trade is live until the deal closes or breaks.",
+    "conviction": 85,
+    "conviction_basis": "pre_edge_proxy",
+    "trade_score": 60,
+    "trade_score_basis": "event_driven_v3",
+    "trade_score_breakdown": {
+      "evidence": 14,
+      "impact": 21,
+      "specificity": 15,
+      "timing": 10,
+      "expression": 7,
+      "corroboration": 0,
+      "learning_adjustment": 0
+    },
+    "trade_readiness": "needs_data",
+    "missing_checks": [
+      "live liquidity",
+      "dated catalyst",
+      "priced-in risk",
+      "independent confirmation",
+      "live price, liquidity, and consensus"
+    ],
+    "learning": {
+      "resolved": 0,
+      "positive": 0,
+      "negative": 0,
+      "neutral": 0,
+      "adjustment": 0,
+      "basis": "not_enough_outcomes",
+      "evidenceIds": []
+    },
+    "priced_in": "priced",
+    "thesis_type": "company_specific",
+    "origin_type": "wire",
+    "source_themes": [],
+    "source_event_ids": [
+      "EVT-9ac33250aa3f"
+    ],
+    "primary_source_event_id": "EVT-9ac33250aa3f",
+    "source_headlines": [
+      "SIFCO Industries, Inc. Enters Into Merger Agreement to Be Acquired by Affiliates of Arcline Investment Management for $32.34 Per Share in Cash"
+    ],
+    "source_headline": "SIFCO Industries, Inc. Enters Into Merger Agreement to Be Acquired by Affiliates of Arcline Investment Management for $32.34 Per Share in Cash",
+    "source_url": "https://www.nasdaq.com/articles/sifco-industries-inc-enters-merger-agreement-be-acquired-affiliates-arcline-investment",
+    "source_name": "Nasdaq",
+    "materiality_max": 100,
+    "newest_source_at": "2026-12-22T13:59:16Z",
+    "prior_coverage": {
+      "has_run": false,
+      "latest_run": null,
+      "latest_decision": null,
+      "data_pool_present": false
+    },
+    "surfaced_at": "2026-12-22T15:05:40Z",
+    "updated_at": "2026-12-22T15:05:40Z",
+    "decay_at": "2026-12-24T01:59:16Z",
+    "status": "live",
+    "promoted_signal_id": null
+  }
+}
