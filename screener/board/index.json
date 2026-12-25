@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-25T06:46:30Z",
+  "generated_at": "2026-12-25T06:53:38Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261225-231",
+      "headline": "[TSE]Decision on Delisting, etc.:OOKABE GLASS CO.,LTD.",
+      "headline_en": null,
+      "url": "https://www.jpx.co.jp/english/news/1021/20261225_18.html",
+      "source_name": "Japan Exchange Group (JPX) — Market News",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-25T06:45:00Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "OOKABE GLASS CO.,LTD. is being delisted from the Tokyo Stock Exchange.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "OOKABE GLASS CO.,LTD. is being delisted from the Tokyo Stock Exchange.",
+      "region": "JP",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "OOKABE GLASS CO.,LTD.",
+          "ticker": null,
+          "listing_country": "JP"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261225-224",
       "headline": "Adnoc L&S to buy four very large gas vessels for $525m",
@@ -1885,55 +1934,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-170",
-      "headline": "BYD Fang Cheng Bao surpasses 700,000 cumulative sales as 2026 volume more than doubles",
-      "headline_en": null,
-      "url": "https://cnevpost.com/2026/12/25/byd-fang-cheng-bao-surpasses-700000-cumulative-sales/?ref=rss",
-      "source_name": "CnEVPost",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-25T01:22:13Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "BYD reported cumulative sales of 700,000 units for its Fang Cheng Bao brand and expects 2026 volume to more than double.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "BYD reported cumulative sales of 700,000 units for its Fang Cheng Bao brand and expects 2026 volume to more than double.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "BYD",
-          "ticker": null,
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -321505,78 +321505,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-e8c55fdf66d6",
-      "idea_version": "IDEAV-e8512d0d28d5bd8e",
-      "idea_version_started_at": "2026-12-23T20:06:39Z",
-      "ticker": "AAL",
-      "company": "Anglo American plc",
-      "exchange": "LSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "An open-ended operational halt at its Chilean copper mine directly impacts production volumes and operational cash flows until safety issues are resolved.",
-      "why_now": "The open-ended halt was reported on December 23, 2026, creating active revenue drag.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-7e31ca13b1f5"
-      ],
-      "primary_source_event_id": "EVT-7e31ca13b1f5",
-      "source_headlines": [
-        "Anglo Chile Mine Faces Open-Ended Halt Over Safety Failings"
-      ],
-      "source_headline": "Anglo Chile Mine Faces Open-Ended Halt Over Safety Failings",
-      "source_url": "https://www.bloomberg.com/news/articles/2026-12-23/anglo-s-chile-mine-faces-open-ended-halt-over-safety-failings",
-      "source_name": "Bloomberg",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-23T18:53:05Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-19T14:41:21Z",
-      "updated_at": "2026-12-23T20:06:39Z",
-      "decay_at": "2026-12-25T06:53:05Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-d14dfb07ecab",
       "idea_version": "IDEAV-a3af7b1674d5edeb",
       "idea_version_started_at": "2026-12-25T00:45:05Z",
@@ -324139,6 +324067,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-e8c55fdf66d6",
+      "idea_version": "IDEAV-e8512d0d28d5bd8e",
+      "idea_version_started_at": "2026-12-23T20:06:39Z",
+      "ticker": "AAL",
+      "company": "Anglo American plc",
+      "exchange": "LSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "An open-ended operational halt at its Chilean copper mine directly impacts production volumes and operational cash flows until safety issues are resolved.",
+      "why_now": "The open-ended halt was reported on December 23, 2026, creating active revenue drag.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-7e31ca13b1f5"
+      ],
+      "primary_source_event_id": "EVT-7e31ca13b1f5",
+      "source_headlines": [
+        "Anglo Chile Mine Faces Open-Ended Halt Over Safety Failings"
+      ],
+      "source_headline": "Anglo Chile Mine Faces Open-Ended Halt Over Safety Failings",
+      "source_url": "https://www.bloomberg.com/news/articles/2026-12-23/anglo-s-chile-mine-faces-open-ended-halt-over-safety-failings",
+      "source_name": "Bloomberg",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-23T18:53:05Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-19T14:41:21Z",
+      "updated_at": "2026-12-23T20:06:39Z",
+      "decay_at": "2026-12-25T06:53:05Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-f5f9397fcf16",
       "idea_version": "IDEAV-03de78b0edcf74f1",
       "idea_version_started_at": "2026-12-23T19:05:50Z",
@@ -325873,9 +325873,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 542,
+    "total_count": 543,
     "shown_count": 498,
-    "hidden_count": 44,
+    "hidden_count": 45,
     "side_counts": {
       "long": {
         "total_count": 276,
@@ -325883,9 +325883,9 @@
         "hidden_count": 26
       },
       "short": {
-        "total_count": 268,
+        "total_count": 269,
         "shown_count": 250,
-        "hidden_count": 18
+        "hidden_count": 19
       }
     },
     "retention": {
@@ -325904,6 +325904,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-e8c55fdf66d6",
+        "idea_version": "IDEAV-e8512d0d28d5bd8e",
+        "idea_version_started_at": "2026-12-23T20:06:39Z",
+        "ticker": "AAL",
+        "company": "Anglo American plc",
+        "exchange": "LSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "An open-ended operational halt at its Chilean copper mine directly impacts production volumes and operational cash flows until safety issues are resolved.",
+        "why_now": "The open-ended halt was reported on December 23, 2026, creating active revenue drag.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-7e31ca13b1f5"
+        ],
+        "primary_source_event_id": "EVT-7e31ca13b1f5",
+        "source_headlines": [
+          "Anglo Chile Mine Faces Open-Ended Halt Over Safety Failings"
+        ],
+        "source_headline": "Anglo Chile Mine Faces Open-Ended Halt Over Safety Failings",
+        "source_url": "https://www.bloomberg.com/news/articles/2026-12-23/anglo-s-chile-mine-faces-open-ended-halt-over-safety-failings",
+        "source_name": "Bloomberg",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-23T18:53:05Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-19T14:41:21Z",
+        "updated_at": "2026-12-23T20:06:39Z",
+        "decay_at": "2026-12-25T06:53:05Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-25T06:53:05Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-f5f9397fcf16",
         "idea_version": "IDEAV-03de78b0edcf74f1",
@@ -362832,88 +362907,12 @@
         "archived_at": "2026-12-09T00:23:20Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-03014f76e3f0",
-        "idea_version": "IDEAV-67e398d58bfba4a8",
-        "idea_version_started_at": "2026-12-05T19:52:57Z",
-        "ticker": "SHT.TO",
-        "company": "Sherritt International",
-        "exchange": "TSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "Sherritt International is receiving a C$50 million lifeline, indicating severe financial distress and a high risk of default due to sanctions.",
-        "why_now": "The company is actively seeking and receiving a lifeline to survive, highlighting an immediate crisis.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "price and market expectations",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "unknown",
-        "thesis_type": "balance_sheet_survival",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-79513cd46e48"
-        ],
-        "primary_source_event_id": "EVT-79513cd46e48",
-        "source_headlines": [
-          "Sherritt Gets C$50 Million Lifeline to Survive Cuba Sanctions"
-        ],
-        "source_headline": "Sherritt Gets C$50 Million Lifeline to Survive Cuba Sanctions",
-        "source_url": "https://www.livemint.com/companies/sherritt-gets-c-50-million-lifeline-to-survive-cuba-sanctions-11796499381573.html",
-        "source_name": "Mint",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-05T19:36:21Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-05T19:52:57Z",
-        "updated_at": "2026-12-05T19:52:57Z",
-        "decay_at": "2026-12-07T07:36:21Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-08T20:44:48Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3630,
-    "live_count": 55,
+    "live_count": 54,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -362932,9 +362931,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3655,
-    "news_picked_today": 315,
-    "news_dropped_today": 1123
+    "news_seen_today": 3711,
+    "news_picked_today": 316,
+    "news_dropped_today": 1178
   },
   "book_momentum": {
     "live_count": 8,
