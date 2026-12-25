@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T23:55:00Z",
+  "generated_at": "2026-12-25T23:58:28Z",
   "inbox": [
     {
       "inbox_id": "INB-20261225-231",
@@ -319051,6 +319051,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-50f379c78b21",
+      "idea_version": "IDEAV-d1cf758a21d697ef",
+      "idea_version_started_at": "2026-12-25T23:57:24Z",
+      "ticker": "NVDA",
+      "company": "NVIDIA Corporation",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A presidential commitment to sign legislation curbing China's access to advanced computing chips directly threatens the revenue stream from one of the largest geographic markets for high-end GPUs.",
+      "why_now": "The specific catalyst is the President's public commitment on 2026-12-25 to sign the bill into law, signaling an imminent transition from policy debate to enforcement.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 67,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "policy_conditional",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-ca181f4b506c"
+      ],
+      "primary_source_event_id": "EVT-ca181f4b506c",
+      "source_headlines": [
+        "Trump says he will sign a bill curbing China's access to advanced US computing chips"
+      ],
+      "source_headline": "Trump says he will sign a bill curbing China's access to advanced US computing chips",
+      "source_url": "https://mainichi.jp/english/articles/20261226/p2g/00m/0in/004000c",
+      "source_name": "The Mainichi",
+      "materiality_max": 96,
+      "newest_source_at": "2026-12-25T23:43:33Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-15T15:27:47Z",
+      "updated_at": "2026-12-25T23:57:24Z",
+      "decay_at": "2026-12-27T11:43:33Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-51f801cf0011",
       "idea_version": "IDEAV-f4a75fa2b212fe4b",
       "idea_version_started_at": "2026-12-25T00:45:05Z",
@@ -321681,76 +321751,6 @@
       "surfaced_at": "2026-12-23T01:14:43Z",
       "updated_at": "2026-12-23T01:14:43Z",
       "decay_at": "2026-12-24T12:28:42Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-50f379c78b21",
-      "idea_version": "IDEAV-efdc9544270aad1f",
-      "idea_version_started_at": "2026-12-23T20:06:39Z",
-      "ticker": "NVDA",
-      "company": "NVIDIA Corporation",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Reports of Nvidia chips discovered in Iranian drones targeting US forces expose the company to heightened US export control enforcement, regulatory investigations, and potential severe sanctions.",
-      "why_now": "The investigative report surfaced on December 23, 2026, triggering fresh policy and regulatory risk.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 64,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 18,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "policy_conditional",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-91eddacf88ad"
-      ],
-      "primary_source_event_id": "EVT-91eddacf88ad",
-      "source_headlines": [
-        "Iranian drones targeting US forces in Middle East contained Nvidia chips: Report"
-      ],
-      "source_headline": "Iranian drones targeting US forces in Middle East contained Nvidia chips: Report",
-      "source_url": "https://thehill.com/policy/international/6300015-iranian-drones-used-nvidia-ai-chips/",
-      "source_name": "The Hill — Homenews",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-23T19:56:05Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-15T15:27:47Z",
-      "updated_at": "2026-12-23T20:06:39Z",
-      "decay_at": "2026-12-25T07:56:05Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -325202,9 +325202,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 556,
+    "total_count": 555,
     "shown_count": 498,
-    "hidden_count": 58,
+    "hidden_count": 57,
     "side_counts": {
       "long": {
         "total_count": 294,
@@ -325212,9 +325212,9 @@
         "hidden_count": 44
       },
       "short": {
-        "total_count": 264,
+        "total_count": 263,
         "shown_count": 250,
-        "hidden_count": 14
+        "hidden_count": 13
       }
     },
     "retention": {
@@ -327392,79 +327392,6 @@
         "feedback": null,
         "stale": true,
         "archived_at": "2026-12-25T08:32:19Z",
-        "archive_reason": "expired",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-50f379c78b21",
-        "idea_version": "IDEAV-efdc9544270aad1f",
-        "idea_version_started_at": "2026-12-23T20:06:39Z",
-        "ticker": "NVDA",
-        "company": "NVIDIA Corporation",
-        "exchange": "NASDAQ",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "Reports of Nvidia chips discovered in Iranian drones targeting US forces expose the company to heightened US export control enforcement, regulatory investigations, and potential severe sanctions.",
-        "why_now": "The investigative report surfaced on December 23, 2026, triggering fresh policy and regulatory risk.",
-        "conviction": 55,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 64,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 18,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "policy_conditional",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-91eddacf88ad"
-        ],
-        "primary_source_event_id": "EVT-91eddacf88ad",
-        "source_headlines": [
-          "Iranian drones targeting US forces in Middle East contained Nvidia chips: Report"
-        ],
-        "source_headline": "Iranian drones targeting US forces in Middle East contained Nvidia chips: Report",
-        "source_url": "https://thehill.com/policy/international/6300015-iranian-drones-used-nvidia-ai-chips/",
-        "source_name": "The Hill — Homenews",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-23T19:56:05Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-15T15:27:47Z",
-        "updated_at": "2026-12-23T20:06:39Z",
-        "decay_at": "2026-12-25T07:56:05Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-25T07:56:05Z",
         "archive_reason": "expired",
         "audit_only": true
       },
@@ -362247,12 +362174,87 @@
         "archived_at": "2026-12-09T03:40:56Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-c9b7224cbdda",
+        "idea_version": "IDEAV-2c2deb9caa1dff20",
+        "idea_version_started_at": "2026-12-06T02:47:24Z",
+        "ticker": "MQG",
+        "company": "Macquarie Group",
+        "exchange": "ASX",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "Regulatory hurdles and operational delays in the London airport expansion project threaten the capital expenditure returns and growth outlook for the infrastructure division.",
+        "why_now": "The report on December 6, 2026, highlights a critical, ongoing regulatory impasse that complicates the firm's strategic expansion.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 44,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 13,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-0c20c4084291"
+        ],
+        "primary_source_event_id": "EVT-0c20c4084291",
+        "source_headlines": [
+          "Macquarie’s London airport expansion faces bumpy ride"
+        ],
+        "source_headline": "Macquarie’s London airport expansion faces bumpy ride",
+        "source_url": "https://www.afr.com/world/europe/macquarie-s-london-airport-expansion-faces-bumpy-ride-20261206-p61jd8?ref=rss&utm_medium=rss&utm_source=rss_feed",
+        "source_name": "Australian Financial Review",
+        "materiality_max": 87,
+        "newest_source_at": "2026-12-06T02:33:15Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-06T02:47:24Z",
+        "updated_at": "2026-12-06T02:47:24Z",
+        "decay_at": "2026-12-07T14:33:15Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-09T03:05:48Z",
+        "archive_reason": "expired_pruned",
+        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3637,
-    "live_count": 31,
+    "live_count": 32,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -362271,9 +362273,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 6528,
+    "news_seen_today": 6533,
     "news_picked_today": 726,
-    "news_dropped_today": 3519
+    "news_dropped_today": 3524
   },
   "book_momentum": {
     "live_count": 8,
