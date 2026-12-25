@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Checks AS (forecast-ledger overdue), AW (kill-criteria overdue) and BR (forecast-resolution
-reversal): CLAUDE.md §19 — "a forecast that cannot be checked later is not a forecast" and "the engine
+"""Checks AS (forecast-ledger overdue), AW (kill-criteria overdue), BR (forecast-resolution
+reversal) and BT (a new review settles what it claims to; see its own block below): CLAUDE.md §19 — "a forecast that cannot be checked later is not a forecast" and "the engine
 must be able to learn from being wrong" — §8, which holds a kill criterion to the same discipline ("a
 required test the thesis must survive," not a closing caveat), and §3/§20, which forbid a later review
 silently reversing an earlier confirmed/falsified verdict (a changed verdict is an error to CLASSIFY and
@@ -544,3 +544,142 @@ def eval_aw_kill_criteria_overdue(kill_criteria, today, reviews=None):
             item["last_review"] = {"date": link["review_date"] or None, "status": link["status"]}
         out.append(item)
     return out
+
+# ---- check BT: a new outcome review must actually settle what it claims to (creation-time contract) ---
+# AS, AW, BR and calibrate's `disputed_verdicts` all DETECT a review that settled nothing or rewrote an
+# earlier verdict — after it is filed, when append-only rules mean it can no longer be fixed. Until this
+# check the only thing between a review and `main` was a JSON syntax test. BT runs at the point the author
+# can still correct the file: `scripts/decision_publication_gate.py` applies it to every NEW
+# `analyses/<RUN>/reviews/*_decision_review*.json`, both before the cockpit seals a publication and in
+# commit-run.sh. It reuses the AS/AW joins and BR's ownership rule, so a review that passes is one those
+# readers can read. It tests only what the review asserts about itself; whether a verdict is RIGHT stays
+# with the reviewer and /research:verify-evidence.
+BT_DATE = "2026-12-26"
+BT_FORECAST_STATUS = ("confirmed", "falsified", "expired", "still open", "not assessable")
+BT_FORECAST_SETTLED = ("confirmed", "falsified", "expired")
+BT_KILL_STATUS = KC_SETTLED + ("still open", "not assessable")
+BT_THESIS_STATUS = ("on-track", "at-risk", "confirmed", "broken", "expired")
+# The one filename shape every reader accepts (the cockpit's PUBLISHED_DECISION_REVIEW_BASENAME_RE).
+_BT_BASENAME = re.compile(r"(\d{4}-\d{2}-\d{2})_([A-Za-z0-9-]{1,20})_decision_review(?:_v\d+)?\.json")
+
+def _bt_strict_date(s):
+    return isinstance(s, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", s) is not None and isdate(s)
+
+def _bt_rows(rows, field, index_field, ledger_texts, row_text, statuses, issues):
+    """Shared row contract for `forecast_results` / `kill_criteria_results`: exactly one object per ledger
+    entry, joined by its explicit 1-based index, with a known status and evidence. Returns {0-based: row}."""
+    n = len(ledger_texts)
+    if rows is None and not n:
+        return {}
+    if not isinstance(rows, list):
+        issues.append(f"{field} must be an array with one row per entry in the decision record ({n})")
+        return {}
+    out = {}
+    for pos, row in enumerate(rows):
+        at = f"{field}[{pos}]"
+        if not isinstance(row, dict):
+            issues.append(f"{at} is not an object")
+            continue
+        idx = row.get(index_field)
+        if isinstance(idx, float) and idx.is_integer():
+            idx = int(idx)  # the same integral-float tolerance as the AS/AW joins
+        if not isinstance(idx, int) or isinstance(idx, bool) or not 1 <= idx <= n:
+            issues.append(f"{at} has {index_field}={idx!r}; it must be the entry's 1-based position (1..{n})")
+            continue
+        i = idx - 1
+        if i in out:
+            issues.append(f"{at} repeats {index_field} {idx}")
+            continue
+        out[i] = row
+        text = _review_norm(row_text(row))
+        other = [j for j, t in enumerate(ledger_texts) if t and t == text]
+        if other and i not in other:
+            issues.append(f"{at} has {index_field} {idx} but its text is entry {other[0] + 1}'s — "
+                          f"it would settle the wrong entry")
+        if _review_norm(row.get("status")) not in statuses:
+            issues.append(f"{at} has status {row.get('status')!r}; use one of {', '.join(statuses)}")
+        if not isinstance(row.get("evidence"), str) or not any(c.isalnum() for c in row["evidence"]):
+            issues.append(f"{at} has no evidence")
+    missing = [i + 1 for i in range(n) if i not in out]
+    if missing:
+        issues.append(f"{field} has no valid row for {index_field} {', '.join(map(str, missing))} — "
+                      f"an entry left out stays unsettled")
+    return out
+
+def _bt_earlier_verdicts(forecast_ledger, reviews, basename, date, window):
+    """{ledger index: (settled status, review_date)} still standing from the reviews filed BEFORE this one.
+    An earlier `_vN` of this same review is what it corrects, not an earlier verdict. A verdict that a
+    review openly withdrew (BR's ownership rule) no longer stands."""
+    n, by_text, by_sentence = _sentence_indexes(forecast_ledger)
+    order = lambda r: (str(r.get("review_date") or ""), _review_version(r.get("_basename")),
+                       str(r.get("_basename") or ""))
+    me = (date, _review_version(basename), basename)
+    standing = {}
+    for r in sorted((r for r in reviews if isinstance(r, dict)), key=order):
+        key = (str(r.get("review_date") or ""), _review_norm(r.get("review_window")))
+        if order(r) < me and key != (date, _review_norm(window)):
+            standing[key] = r
+    out = {}
+    for r in sorted(standing.values(), key=order):
+        rows = r.get("forecast_results")
+        for row in rows if isinstance(rows, list) else []:
+            i = _forecast_row_target(row, n, by_text, by_sentence)
+            if i is None:
+                continue
+            st = _review_norm(row.get("status"))
+            if st in BT_FORECAST_SETTLED:
+                out[i] = (st, str(r.get("review_date") or ""))
+            elif _br_acknowledged(row):
+                out.pop(i, None)
+    return out
+
+def eval_bt_review_settlement(record, review, basename, earlier_reviews):
+    """Check BT. Returns None when the review predates the contract (by its filename date), else a list of
+    violations (empty = the review settles what it says it settles). Pure — no clock, no I/O.
+    `earlier_reviews` is the run's filed reviews (`load_run_reviews`); this file, if present, is ignored."""
+    m = _BT_BASENAME.fullmatch(basename)
+    if m and _bt_strict_date(m.group(1)) and m.group(1) < BT_DATE:
+        return None
+    if not isinstance(review, dict):
+        return ["the review is not a JSON object"]
+    if not isinstance(record, dict):
+        return ["the run's decision_record.json is not a JSON object"]
+    issues = []
+    date, window = review.get("review_date"), review.get("review_window")
+    if not m or not _bt_strict_date(m.group(1)):
+        issues.append(f"file name {basename!r} must be <YYYY-MM-DD>_<window>_decision_review[_vN].json")
+    elif date != m.group(1) or window != m.group(2):
+        issues.append(f"review_date/review_window {date!r}/{window!r} do not match the file name "
+                      f"({m.group(1)}/{m.group(2)})")
+    thesis = _review_norm(review.get("thesis_status"))
+    if thesis not in BT_THESIS_STATUS:
+        issues.append(f"thesis_status {review.get('thesis_status')!r} is not one of {', '.join(BT_THESIS_STATUS)}")
+
+    ledger = record.get("forecast_ledger")
+    ledger = ledger if isinstance(ledger, list) else []
+    rows = _bt_rows(review.get("forecast_results"), "forecast_results", "forecast_index",
+                    [_review_norm(e.get("prediction")) if isinstance(e, dict) else "" for e in ledger],
+                    lambda r: r.get("prediction"), BT_FORECAST_STATUS, issues)
+    earlier = _bt_earlier_verdicts(ledger, earlier_reviews or [], basename, str(date or ""), window)
+    for i, row in sorted(rows.items()):
+        as_of = row.get("as_of")
+        if not _bt_strict_date(as_of) or (_bt_strict_date(date) and as_of > date):
+            issues.append(f"forecast {i + 1} has as_of {as_of!r}; it must be a YYYY-MM-DD date on or before the review")
+        st, prior = _review_norm(row.get("status")), earlier.get(i)
+        if prior and st != prior[0] and not (
+                _br_acknowledged(row)
+                and _review_norm(row["supersedes_prior_resolution"].get("prior_status")) == prior[0]):
+            issues.append(f"forecast {i + 1} was settled '{prior[0]}' by the {prior[1] or 'undated'} review and is now "
+                          f"'{st}' — carry the earlier verdict forward, or add supersedes_prior_resolution with "
+                          f"prior_status '{prior[0]}' and the reason that read was wrong")
+
+    criteria = record.get("kill_criteria")
+    criteria = criteria if isinstance(criteria, list) else []
+    kills = _bt_rows(review.get("kill_criteria_results"), "kill_criteria_results", "criterion_index",
+                     [_review_norm(_kc_criterion_text(e)) for e in criteria],
+                     _kc_criterion_text, BT_KILL_STATUS, issues)
+    fired = [i + 1 for i, r in sorted(kills.items()) if _review_norm(r.get("status")) == "triggered"]
+    if fired and thesis not in KC_TRIGGERED_ACTED:
+        issues.append(f"kill criterion {', '.join(map(str, fired))} is 'triggered' but thesis_status is "
+                      f"'{thesis or 'unset'}' — a fired kill criterion means broken or at-risk")
+    return issues

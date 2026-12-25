@@ -15,7 +15,7 @@ One definition for publication and deterministic prewrite admission:
 
 The research data-needs gate judges a top-level ``analyses/<RUN>/decision_record.json``, and
 only when this publication would actually change it. The exact path shape excludes module outputs,
-reviews, calibration files, and the commodity swarm's records (``commodity/runs/**`` has its own
+calibration files, and the commodity swarm's records (``commodity/runs/**`` has its own
 pre-archive validator and orb roster and is deliberately not routed through this gate). A record
 this publication would not change (the same bytes as ``HEAD``'s regular 100644 entry) is never
 regraded: history is immutable, and today's live orb roster must not retro-fail a decision that was
@@ -26,6 +26,12 @@ repository as the working directory (eval.py resolves the live ``.claude/agents`
 it). The verdict therefore depends on the record's bytes AND on the checked-out program: a deploy
 that renames an orb can change it for the same bytes. (eval.py also reads today's date, but only to
 require the v2 contract from 2026-08-14 on; that date has passed, so it can no longer flip a verdict.)
+
+A new research outcome review (``analyses/<RUN>/reviews/*_decision_review*.json``) is judged by check
+BT (``overdue_checks.eval_bt_review_settlement``) against the run's own decision record and the reviews
+already filed beside it. Reviews are append-only, so this is the last point at which one that settles
+nothing, settles the wrong entry, or silently rewrites an earlier verdict can still be corrected. The
+name match is as broad as the glob the readers use, so a misnamed review is refused, not skipped.
 
 Swarm JSON admission is additive. A trusted SWARM.md may declare ``publication_schemas`` entries
 ``run:<artifact pattern>=<schema file>`` or ``ledger:<artifact pattern>=<schema file>`` beneath its
@@ -65,6 +71,8 @@ from execution_provenance import ProvenanceError, discover_swarm_contracts, read
 # `[[ "$STAGED_PATH" =~ ^analyses/[^/]+/decision_record\.json$ ]]`. A byte-level full match is total, so
 # selection itself can never fail on an oddly encoded path the way a decode step could.
 TERMINAL_DECISION_PATH = re.compile(rb"analyses/[^/]+/decision_record\.json")
+
+RESEARCH_REVIEW_PATH = re.compile(rb"(analyses/[^/]+)/reviews/([^/]*_decision_review[^/]*\.json)")
 
 
 class GateError(RuntimeError):
@@ -273,6 +281,29 @@ def is_terminal_decision_path(relative: bytes) -> bool:
     return TERMINAL_DECISION_PATH.fullmatch(relative) is not None
 
 
+def review_issues(repo: pathlib.Path, relative: bytes, review_file: str) -> list[str]:
+    """Check BT on one new outcome review's exact bytes. Empty = publishable."""
+    # Imported here: only a review needs it, and every other publication must not depend on it.
+    from overdue_checks import eval_bt_review_settlement, load_run_reviews
+    run_root, basename = (os.fsdecode(part) for part in RESEARCH_REVIEW_PATH.fullmatch(relative).groups())
+    try:
+        record = json.loads(read_beneath(repo, f"{run_root}/decision_record.json"))
+        review = json.loads(pathlib.Path(review_file).read_bytes())
+    except (OSError, ValueError, RecursionError) as error:
+        return [f"review or decision record is not readable JSON: {error}"]
+    earlier = [row for row in load_run_reviews(repo / run_root) if row.get("_basename") != basename]
+    return eval_bt_review_settlement(record, review, basename, earlier) or []
+
+
+def report_review(relative: bytes, issues: list[str]) -> int:
+    if not issues:
+        return 0
+    print(f"DECISION-PUBLICATION-GATE: FAIL — check BT rejected outcome review {os.fsdecode(relative)}",
+          file=sys.stderr)
+    sys.stderr.write("".join(f"  - {issue}\n" for issue in issues))
+    return 1
+
+
 def nul_fields(raw: bytes) -> list[bytes]:
     """Split NUL-separated fields, accepting either a NUL separator or a NUL terminator."""
     if raw.endswith(b"\0"):
@@ -403,7 +434,8 @@ def select(raw: bytes, repo: pathlib.Path | None = None) -> bytes:
     # field that has no terminator.
     bindings = schema_bindings(repo) if repo is not None else []
     return b"".join(field + b"\0" for field in nul_fields(raw)
-                    if is_terminal_decision_path(field) or binding_for(field, bindings))
+                    if is_terminal_decision_path(field) or RESEARCH_REVIEW_PATH.fullmatch(field)
+                    or binding_for(field, bindings))
 
 
 def check(repo: pathlib.Path, record: str, publication_path: str | None = None) -> int:
@@ -417,6 +449,8 @@ def check(repo: pathlib.Path, record: str, publication_path: str | None = None) 
                 sys.stderr.write("\n".join(errors) + "\n")
                 return 1
             return 0
+        if RESEARCH_REVIEW_PATH.fullmatch(relative):
+            return report_review(relative, review_issues(repo, relative, record))
         if not is_terminal_decision_path(relative):
             raise GateError(f"no declared validator for publication path: {publication_path}")
     # Output is inherited, not captured: commit-run.sh's stdout/stderr stay byte-for-byte what the
@@ -444,13 +478,20 @@ def records(repo: pathlib.Path, raw: bytes, schema_only: bool = False) -> int:
     bindings = schema_bindings(repo)
     checked = 0
     schema_checked = 0
+    reviews_checked = 0
     for relative, frozen in pairs:
         binding = binding_for(relative, bindings)
         if schema_only and binding is None:
             raise GateError(f"no declared publication schema for {os.fsdecode(relative)}")
-        if binding is None and not is_terminal_decision_path(relative):
+        is_review = RESEARCH_REVIEW_PATH.fullmatch(relative) is not None
+        if binding is None and not is_review and not is_terminal_decision_path(relative):
             continue
         if not schema_only and not differs_from_head(repo, relative, frozen):
+            continue
+        if is_review:
+            reviews_checked += 1
+            if report_review(relative, review_issues(repo, relative, frozen)):
+                return 1
             continue
         checked += 1
         if binding is not None:
@@ -475,7 +516,7 @@ def records(repo: pathlib.Path, raw: bytes, schema_only: bool = False) -> int:
         print(f"DECISION-PUBLICATION-GATE: PASS — {checked} declared schema artifact(s) validated")
     else:
         print(f"DECISION-PUBLICATION-GATE: PASS — {checked - schema_checked} new terminal decision record(s) validated; "
-              f"{schema_checked} declared schema artifact(s) validated")
+              f"{schema_checked} declared schema artifact(s) validated; {reviews_checked} outcome review(s) validated")
     return 0
 
 
@@ -488,7 +529,7 @@ def parse_args() -> argparse.Namespace:
         "--select", action="store_true",
         help="stdin: NUL-separated repository paths; stdout: the gated ones, NUL-terminated, in order",
     )
-    mode.add_argument("--check", metavar="RECORD", help="judge one decision record's bytes")
+    mode.add_argument("--check", metavar="RECORD", help="judge one decision record's (or, with --publication-path, one outcome review's) bytes")
     mode.add_argument("--schema-contract", metavar="RUN_ROOT", help="describe trusted schema-bearing run artifacts as JSON")
     parser.add_argument("--schema-swarm", help="trusted parent swarm for an execution-scoped schema contract")
     parser.add_argument("--schema-kind", help="trusted execution kind; supplied with --schema-swarm and --schema-unit")
