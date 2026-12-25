@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-25T05:45:27Z",
+  "generated_at": "2026-12-25T05:55:34Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261225-224",
+      "headline": "Adnoc L&S to buy four very large gas vessels for $525m",
+      "headline_en": null,
+      "url": "https://www.thenationalnews.com/business/energy/2026/12/25/adnoc-ls-to-buy-four-very-large-gas-vessels-for-525m/",
+      "source_name": "The National — All News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-25T05:45:55Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "Adnoc L&S is acquiring four gas vessels for $525m, representing a significant capital expenditure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Adnoc L&S is acquiring four gas vessels for $525m, representing a significant capital expenditure.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Adnoc L&S",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261225-218",
       "headline": "Imperial Brands Says It's Ready to Agree to a Takeover",
@@ -1880,55 +1929,6 @@
           "name": "SBI Life Insurance",
           "ticker": null,
           "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-088",
-      "headline": "Davidoff maker warms to fifth offer from Marlboro owner and partner. Here’s what changed their minds.",
-      "headline_en": null,
-      "url": "https://www.marketwatch.com/story/davidoff-maker-warms-to-fifth-offer-from-marlboro-owner-and-partner-heres-what-changed-their-minds-4d42a5ed?mod=mw_rss_topstories",
-      "source_name": "MarketWatch",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T11:42:00Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "The maker of Davidoff is considering a fifth acquisition offer from the owner of Marlboro, indicating potential M&A activity.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "The maker of Davidoff is considering a fifth acquisition offer from the owner of Marlboro, indicating potential M&A activity.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 1,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Philip Morris International",
-          "ticker": null,
-          "listing_country": "US"
         }
       ],
       "size_bucket": "large",
@@ -362857,9 +362857,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3478,
-    "news_picked_today": 289,
-    "news_dropped_today": 972
+    "news_seen_today": 3508,
+    "news_picked_today": 293,
+    "news_dropped_today": 998
   },
   "book_momentum": {
     "live_count": 8,
