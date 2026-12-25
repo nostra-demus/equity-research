@@ -1,6 +1,153 @@
 {
-  "generated_at": "2026-12-25T03:30:56Z",
+  "generated_at": "2026-12-25T06:54:01Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261225-231",
+      "headline": "[TSE]Decision on Delisting, etc.:OOKABE GLASS CO.,LTD.",
+      "headline_en": null,
+      "url": "https://www.jpx.co.jp/english/news/1021/20261225_18.html",
+      "source_name": "Japan Exchange Group (JPX) — Market News",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-25T06:45:00Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "OOKABE GLASS CO.,LTD. is being delisted from the Tokyo Stock Exchange.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "OOKABE GLASS CO.,LTD. is being delisted from the Tokyo Stock Exchange.",
+      "region": "JP",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "OOKABE GLASS CO.,LTD.",
+          "ticker": null,
+          "listing_country": "JP"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-224",
+      "headline": "Adnoc L&S to buy four very large gas vessels for $525m",
+      "headline_en": null,
+      "url": "https://www.thenationalnews.com/business/energy/2026/12/25/adnoc-ls-to-buy-four-very-large-gas-vessels-for-525m/",
+      "source_name": "The National — All News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-25T05:45:55Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "Adnoc L&S is acquiring four gas vessels for $525m, representing a significant capital expenditure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Adnoc L&S is acquiring four gas vessels for $525m, representing a significant capital expenditure.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Adnoc L&S",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-218",
+      "headline": "Imperial Brands Says It's Ready to Agree to a Takeover",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/business/imperial-brands-says-its-ready-to-agree-to-a-takeover-12510942#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-25T04:42:14Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "Imperial Brands has signaled readiness for a takeover, which is a significant M&A development.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Imperial Brands has signaled readiness for a takeover, which is a significant M&A development.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Imperial Brands",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261225-190",
       "headline": "Japan’s SMFG wants to double stake in Yes Bank to over 51%, infuse up to ₹40,000 crore: Report",
@@ -663,6 +810,191 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261225-227",
+      "headline": "Adnoc L&S to acquire 4 LPG-carrying tankers worth around Dh1.9 million",
+      "headline_en": null,
+      "url": "https://www.khaleejtimes.com/business/adnoc-ls-to-acquire-four-lpg-carrying-tankers",
+      "source_name": "Khaleej Times — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-25T06:18:02Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "Adnoc L&S is acquiring 4 LPG tankers, representing a capital investment in fleet expansion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "Adnoc L&S is acquiring 4 LPG tankers, representing a capital investment in fleet expansion.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna",
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Adnoc L&S",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-223",
+      "headline": "SBI raises ₹10,000 crore through 10-year infrastructure bonds at 7.86% coupon",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/sbi-raises-rs-10000-crore-via-10-year-infrastructure-bonds-7-86-pc-coupon-20060671.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-25T05:36:28Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "SBI raised 10,000 crore rupees in infrastructure bonds at a 7.86% coupon.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "SBI raised 10,000 crore rupees in infrastructure bonds at a 7.86% coupon.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "State Bank of India",
+          "ticker": "SBIN",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-217",
+      "headline": "Turkey begins process of relinquishing ownership of Russia's S-400 systems",
+      "headline_en": null,
+      "url": "https://www.thenationalnews.com/news/mena/2026/12/25/turkey-begins-process-of-relinquishing-ownership-of-russias-s-400-systems/",
+      "source_name": "The National — All News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-25T05:13:40Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "Turkey beginning the process to relinquish Russian S-400 systems is a major geopolitical shift with significant defense and diplomatic implications.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "Turkey beginning the process to relinquish Russian S-400 systems is a major geopolitical shift with significant defense and diplomatic implications.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-209",
+      "headline": "'Make Our Coal Mines BOOM': Donald Trump Imposes 100% Tariff On Anthracite Coal Imports, Citing National Security",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/world/make-our-coal-mines-boom-donald-trump-imposes-100-tariff-on-anthracite-coal-imports-citing-national-security",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-25T04:06:47Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "Imposition of a 100% tariff on anthracite coal imports represents a significant trade barrier and supply shock.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "Imposition of a 100% tariff on anthracite coal imports represents a significant trade barrier and supply shock.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261225-196",
       "headline": "Trump Tariffs: US President Announces 100% Coal Import Duty",
       "headline_en": null,
@@ -745,6 +1077,204 @@
       "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-210",
+      "headline": "Cash-strapped SpiceJet loses airport offices while flight suspension runs till December 31",
+      "headline_en": null,
+      "url": "https://www.businesstoday.in/latest/corporate/story/cash-strapped-spicejet-loses-airport-offices-while-flight-suspension-runs-till-december-31-575652-2026-12-25?utm_source=rssfeed",
+      "source_name": "Business Today",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-25T04:26:50Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "SpiceJet is facing operational shutdowns and loss of office space, indicating severe financial distress.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "SpiceJet is facing operational shutdowns and loss of office space, indicating severe financial distress.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-230",
+      "headline": "Greaves Cotton targets ₹5,000 crore ‘core’ revenue by 2030 with 16-18% annual growth",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/companies/greaves-cotton-targets-5000-crore-core-revenue-by-2030-with-16-18-annual-growth/article71855750.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-25T06:32:46Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "Greaves Cotton has set a specific revenue target of 5000 crore by 2030 with a clear annual growth guidance of 16-18%.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "Greaves Cotton has set a specific revenue target of 5000 crore by 2030 with a clear annual growth guidance of 16-18%.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Greaves Cotton",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-226",
+      "headline": "Bank Of India Suspends Digital Banking Services After Suspected Cyberattack",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/bank-of-india-suspends-digital-banking-services-after-suspected-cyberattack",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-25T05:30:26Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "Bank of India suspended digital banking services following a suspected cyberattack.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "Bank of India suspended digital banking services following a suspected cyberattack.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "cybersecurity",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Bank of India",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-201",
+      "headline": "Bank of India Halts Fund Transfers After Suspected Data Breach",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-25/bank-of-india-halts-fund-transfers-after-suspected-data-breach",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-25T03:43:06Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "Bank of India has halted fund transfers due to a suspected data breach, posing significant operational and reputational risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "Bank of India has halted fund transfers due to a suspected data breach, posing significant operational and reputational risk.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Bank of India",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -861,6 +1391,49 @@
         "size": 0,
         "recency": 1,
         "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-213",
+      "headline": "Here's what's in the China chip curbs bill Trump will sign",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/info-tech/heres-whats-in-the-china-chip-curbs-bill-trump-will-sign/article71855596.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-25T05:14:13Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "New US chip curbs on China represent a major regulatory shift affecting the global semiconductor supply chain.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "New US chip curbs on China represent a major regulatory shift affecting the global semiconductor supply chain.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "policy",
@@ -1022,6 +1595,104 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261225-206",
+      "headline": "Chola Finance Raises Rs 5,000 Crore Via QIP, Issues Shares At 1.42% Discount To Floor Price",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/business/chola-finance-qip-company-raises-rs-5-000-crore-through-shares-debentures-12510869#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-25T04:16:25Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "Chola Finance raised 5,000 crore rupees through a qualified institutional placement.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "Chola Finance raised 5,000 crore rupees through a qualified institutional placement.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Cholamandalam Investment and Finance Company",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-205",
+      "headline": "Masayoshi Son’s $500 billion data center bet tested by unit IPO pause",
+      "headline_en": null,
+      "url": "https://www.japantimes.co.jp/business/2026/12/25/companies/softbank-data-center-cracks/",
+      "source_name": "The Japan Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-25T03:59:00Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "SoftBank's $500 billion data center investment faces uncertainty due to the pause of a unit IPO, impacting capital strategy.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "SoftBank's $500 billion data center investment faces uncertainty due to the pause of a unit IPO, impacting capital strategy.",
+      "region": "JP",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SoftBank Group",
+          "ticker": null,
+          "listing_country": "JP"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261225-165",
       "headline": "Indian tax agency summonses Samsung’s South-west Asia CEO and others, sources say",
       "headline_en": null,
@@ -1120,21 +1791,21 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261225-191",
-      "headline": "Dr Reddy’s CEO Erez Israeli to step down in March 2027; search for successor begins",
+      "inbox_id": "INB-20261225-220",
+      "headline": "Toyota Car Sales Fall For Tenth Month as China Slump Worsens",
       "headline_en": null,
-      "url": "https://www.cnbctv18.com/business/companies/dr-reddy-ceo-erez-israeli-to-step-down-march-2027-search-successor-begins-20060629.htm",
-      "source_name": "CNBC-TV18",
+      "url": "https://www.ndtvprofit.com/business/toyota-car-sales-fall-for-tenth-month-as-china-slump-worsens-12510958#publisher=newsstand",
+      "source_name": "NDTV Profit",
       "input_nature": "news_headline",
-      "found_at": "2026-12-25T03:21:08Z",
+      "found_at": "2026-12-25T04:48:08Z",
       "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "CEO Erez Israeli will step down in March 2027, initiating a leadership transition.",
+      "prelim_note": "Toyota reported a tenth consecutive month of sales declines in China, indicating a significant operational headwind.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 88,
-      "triage_reason": "CEO Erez Israeli will step down in March 2027, initiating a leadership transition.",
-      "region": "IN",
+      "triage_reason": "Toyota reported a tenth consecutive month of sales declines in China, indicating a significant operational headwind.",
+      "region": "JP",
       "relevance": "material",
       "materiality_pre_score": 65,
       "rank_factors": {
@@ -1145,6 +1816,55 @@
         "size": 2,
         "recency": 5,
         "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Toyota",
+          "ticker": null,
+          "listing_country": "JP"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-200",
+      "headline": "Dr Reddy’s CEO Erez Israeli resigns, to step down on March 31, 2027",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/companies/dr-reddys-ceo-erez-israeli-resigns-to-step-down-on-march-31-2027/article71855519.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-25T03:38:17Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "The CEO of Dr. Reddy's Laboratories has announced his resignation, effective March 31, 2027.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "The CEO of Dr. Reddy's Laboratories has announced his resignation, effective March 31, 2027.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
@@ -1169,773 +1889,51 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261225-170",
-      "headline": "BYD Fang Cheng Bao surpasses 700,000 cumulative sales as 2026 volume more than doubles",
+      "inbox_id": "INB-20261225-199",
+      "headline": "Sebi issues notice to Sundaram-Clayton for breach of norms",
       "headline_en": null,
-      "url": "https://cnevpost.com/2026/12/25/byd-fang-cheng-bao-surpasses-700000-cumulative-sales/?ref=rss",
-      "source_name": "CnEVPost",
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/sebi-issues-notice-to-sundaram-clayton-for-breach-of-norms/articleshow/137031647.cms",
+      "source_name": "The Economic Times",
       "input_nature": "news_headline",
-      "found_at": "2026-12-25T01:22:13Z",
+      "found_at": "2026-12-25T03:21:48Z",
       "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "BYD reported cumulative sales of 700,000 units for its Fang Cheng Bao brand and expects 2026 volume to more than double.",
+      "prelim_note": "Sebi issued a notice to Sundaram-Clayton for a breach of norms, indicating potential regulatory risk.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 88,
-      "triage_reason": "BYD reported cumulative sales of 700,000 units for its Fang Cheng Bao brand and expects 2026 volume to more than double.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "BYD",
-          "ticker": null,
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-198",
-      "headline": "Trump directs review into offshoring of US jobs through GCCs; cites Kroger's Bengaluru plans",
-      "headline_en": null,
-      "url": "https://www.deccanherald.com/world/us/trump-directs-review-into-offshoring-of-us-jobs-through-gccs-cites-krogers-bengaluru-plans-4267124",
-      "source_name": "Deccan Herald",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-25T03:02:02Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "A government review into offshoring jobs specifically citing Kroger's plans increases regulatory and operational risk for the company.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "A government review into offshoring jobs specifically citing Kroger's plans increases regulatory and operational risk for the company.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Kroger",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-180",
-      "headline": "SBI Life Flags Suspected Cyberattack On Internet-Facing Application, Says Customer Services Continue Normally",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/business/sbi-life-flags-suspected-cyberattack-on-internet-facing-application-says-customer-services-continue-normally-12510666#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-25T02:22:06Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "SBI Life Insurance reported a suspected cyberattack on an internet-facing application.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "SBI Life Insurance reported a suspected cyberattack on an internet-facing application.",
+      "triage_reason": "Sebi issued a notice to Sundaram-Clayton for a breach of norms, indicating potential regulatory risk.",
       "region": "IN",
       "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "cybersecurity"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SBI Life Insurance",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-088",
-      "headline": "Davidoff maker warms to fifth offer from Marlboro owner and partner. Here’s what changed their minds.",
-      "headline_en": null,
-      "url": "https://www.marketwatch.com/story/davidoff-maker-warms-to-fifth-offer-from-marlboro-owner-and-partner-heres-what-changed-their-minds-4d42a5ed?mod=mw_rss_topstories",
-      "source_name": "MarketWatch",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T11:42:00Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "The maker of Davidoff is considering a fifth acquisition offer from the owner of Marlboro, indicating potential M&A activity.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "The maker of Davidoff is considering a fifth acquisition offer from the owner of Marlboro, indicating potential M&A activity.",
-      "region": "GLOBAL",
-      "relevance": "material",
       "materiality_pre_score": 60,
       "rank_factors": {
         "materiality": 60,
         "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 1,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Philip Morris International",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-113",
-      "headline": "Sports Streamer DAZN Expects $6.3 Billion in 2026 Revenue",
-      "headline_en": null,
-      "url": "https://www.wsj.com/business/earnings/sports-streamer-dazn-expects-6-3-billion-in-2026-revenue-b1ffc59e?mod=pls_whats_news_us_business_f",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T11:02:00Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "DAZN provided a specific revenue forecast of $6.3 billion for 2026.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "DAZN provided a specific revenue forecast of $6.3 billion for 2026.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
         "scope": 6,
-        "event": 5,
-        "size": 0,
-        "recency": 1,
-        "materiality_label_floor": 0,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
         "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "DAZN",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-147",
-      "headline": "Uniper Completes Sale of OPAL Pipeline Stake to Hy24",
-      "headline_en": null,
-      "url": "https://www.rigzone.com/news/uniper_completes_sale_of_opal_pipeline_stake_to_hy24-24-dec-2026-185397-article/?rss=true",
-      "source_name": "Rigzone",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T10:33:48Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "Uniper completed the sale of its stake in the OPAL pipeline to Hy24, a strategic asset disposal.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Uniper completed the sale of its stake in the OPAL pipeline to Hy24, a strategic asset disposal.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 1,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Uniper",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-193",
-      "headline": "US-China tech war escalates as Trump prepares to sign bill tightening AI chip exports to Beijing",
-      "headline_en": null,
-      "url": "https://www.livemint.com/news/us-news/uschina-tech-war-escalates-as-trump-prepares-to-sign-bill-tightening-ai-chip-exports-to-beijing-11798168589123.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-25T03:21:40Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "Escalating US-China tech restrictions on AI chips create significant regulatory and supply chain risk for the semiconductor sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 86,
-      "triage_reason": "Escalating US-China tech restrictions on AI chips create significant regulatory and supply chain risk for the semiconductor sector.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-174",
-      "headline": "Trump announces 100% tariff on anthracite coal imports",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/markets/commodities/trump-announces-100-tariff-on-anthracite-coal-imports/article71855434.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-25T02:02:14Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "The US government announced a 100% tariff on anthracite coal imports, which will impact trade costs and supply chains for this commodity.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 86,
-      "triage_reason": "The US government announced a 100% tariff on anthracite coal imports, which will impact trade costs and supply chains for this commodity.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mid"
       },
       "event_types": [
         "regulatory",
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-166",
-      "headline": "Trump signs documents imposing 100 percent tariff on anthracite coal",
-      "headline_en": null,
-      "url": "https://thehill.com/policy/energy-environment/6301977-trump-signs-anthracite-coal-tariffs/",
-      "source_name": "The Hill — Homenews",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-25T00:38:42Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "The imposition of a 100 percent tariff on anthracite coal represents a significant trade barrier affecting the coal sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 86,
-      "triage_reason": "The imposition of a 100 percent tariff on anthracite coal represents a significant trade barrier affecting the coal sector.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-001",
-      "headline": "CSB Bank detects unauthorised transactions in customer accounts following suspected cyber incident",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/technology/csb-bank-detects-unauthorised-transactions-in-customer-accounts-following-suspected-cyber-incident-20060480.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T12:55:28Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "CSB Bank confirmed a cyber incident involving unauthorized transactions, posing operational and reputational risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 86,
-      "triage_reason": "CSB Bank confirmed a cyber incident involving unauthorized transactions, posing operational and reputational risk.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 2,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "cybersecurity"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "CSB Bank",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-192",
-      "headline": "IndiGo extends Riyadh flight suspension until January 15; Dammam services to resume on January 7",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/economy/logistics/indigo-extends-riyadh-flight-suspension-until-january-15-dammam-services-to-resume-on-january-7/article71855498.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-25T03:17:07Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "IndiGo is extending flight suspensions to Riyadh, impacting operational capacity and revenue for the route.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "IndiGo is extending flight suspensions to Riyadh, impacting operational capacity and revenue for the route.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "IndiGo",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-012",
-      "headline": "Singapore to bring criminal charges against Nvidia-linked firm Megaspeed",
-      "headline_en": null,
-      "url": "https://www.deccanherald.com/world/asia/singapore-to-bring-criminal-charges-against-nvidia-linked-firm-megaspeed-4266514",
-      "source_name": "Deccan Herald",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T12:49:39Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "Singapore is bringing criminal charges against a firm linked to Nvidia.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "Singapore is bringing criminal charges against a firm linked to Nvidia.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 6,
-        "size": 2,
-        "recency": 2,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
         "litigation_enforcement"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Megaspeed",
-          "ticker": null,
-          "listing_country": "SG"
-        },
-        {
-          "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-097",
-      "headline": "Oracle’s Billion-Dollar AI Bet Puts Jobs On The Line, Over 41,000 Employees Face Layoff Risk",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/oracles-billion-dollar-ai-bet-puts-jobs-on-the-line-over-41000-employees-face-layoff-risk",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T11:23:11Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "Oracle disclosed 41,000 employees face layoff risk (approximately 30% of workforce), a major restructuring affecting cost structure, severance costs, and operating margins.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "Oracle disclosed 41,000 employees face layoff risk (approximately 30% of workforce), a major restructuring affecting cost structure, severance costs, and operating margins.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 72,
-      "rank_factors": {
-        "materiality": 72,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 1,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "restructuring_layoffs",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "restructuring_layoffs"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Oracle",
-          "ticker": "ORCL",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-106",
-      "headline": "'There's no easy way to say this...': EV cab startup Shoffr shuts down operations amid cash crunch",
-      "headline_en": null,
-      "url": "https://www.businesstoday.in/latest/corporate/story/ev-cab-startup-shoffr-shuts-down-operations-in-delhi-bengaluru-amid-cash-crunch-funding-woes-575559-2026-12-24?utm_source=rssfeed",
-      "source_name": "Business Today",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T11:14:01Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "Shoffr is shutting down operations due to a cash crunch.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "Shoffr is shutting down operations due to a cash crunch.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 1,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Shoffr",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-149",
-      "headline": "Balrampur Chini expects strong 2027 as sugar prices hold, bioplastics ramp up",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/business/companies/balrampur-chini-strong-2027-bioplastics-plant-avantika-saraogi-alpha-article-20060243.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T10:32:05Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "Balrampur Chini expects a strong 2027 performance driven by sugar pricing and bioplastics expansion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "Balrampur Chini expects a strong 2027 performance driven by sugar pricing and bioplastics expansion.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 1,
-        "recency": 1,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Balrampur Chini",
+          "name": "Sundaram-Clayton",
           "ticker": null,
           "listing_country": "IN"
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-013",
-      "headline": "Dutch court orders Meta to halt smart glasses sales over privacy fears",
-      "headline_en": null,
-      "url": "https://www.scmp.com/news/world/europe/article/3379285/dutch-court-orders-meta-halt-smart-glasses-sales-over-privacy-fears",
-      "source_name": "South China Morning Post",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T12:49:18Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "A Dutch court ordered Meta to halt sales of smart glasses due to privacy concerns.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 84,
-      "triage_reason": "A Dutch court ordered Meta to halt sales of smart glasses due to privacy concerns.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 2,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Meta",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -319152,76 +319150,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-80e3804c8c99",
-      "idea_version": "IDEAV-92390a951010d183",
-      "idea_version_started_at": "2026-12-23T19:05:50Z",
-      "ticker": "CHDN",
-      "company": "Churchill Downs Incorporated",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The $940 million divestiture of two casino assets improves the company's balance sheet and allows for capital reallocation toward higher-growth core racing and gaming segments.",
-      "why_now": "The divestiture agreement was announced on 2026-12-23.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 67,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-4f6f79372798"
-      ],
-      "primary_source_event_id": "EVT-4f6f79372798",
-      "source_headlines": [
-        "Churchill Downs Incorporated Announces Agreements to Sell Terre Haute Casino Resort and del Lago Resort & Casino to Clairvest Group Inc. for $940 Million"
-      ],
-      "source_headline": "Churchill Downs Incorporated Announces Agreements to Sell Terre Haute Casino Resort and del Lago Resort & Casino to Clairvest Group Inc. for $940 Million",
-      "source_url": "https://www.nasdaq.com/articles/churchill-downs-incorporated-announces-agreements-sell-terre-haute-casino-resort-and-del",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-23T18:08:38Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-23T19:05:50Z",
-      "updated_at": "2026-12-23T19:05:50Z",
-      "decay_at": "2026-12-25T06:08:38Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-51f801cf0011",
       "idea_version": "IDEAV-f4a75fa2b212fe4b",
       "idea_version_started_at": "2026-12-25T00:45:05Z",
@@ -319497,6 +319425,76 @@
       "surfaced_at": "2026-12-23T21:07:12Z",
       "updated_at": "2026-12-23T21:07:12Z",
       "decay_at": "2026-12-25T08:44:53Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-5eb15a15516d",
+      "idea_version": "IDEAV-9c851680fcd922e1",
+      "idea_version_started_at": "2026-12-25T06:45:06Z",
+      "ticker": "GREAVESCOT.NS",
+      "company": "Greaves Cotton",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Greaves Cotton has set a target of ₹5,000 crore core revenue by 2030, implying an annual growth rate of 16-18%.",
+      "why_now": "The company announced its long-term revenue targets today.",
+      "conviction": 50,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-1113d0cb8054"
+      ],
+      "primary_source_event_id": "EVT-1113d0cb8054",
+      "source_headlines": [
+        "Greaves Cotton targets ₹5,000 crore ‘core’ revenue by 2030 with 16-18% annual growth"
+      ],
+      "source_headline": "Greaves Cotton targets ₹5,000 crore ‘core’ revenue by 2030 with 16-18% annual growth",
+      "source_url": "https://www.thehindubusinessline.com/companies/greaves-cotton-targets-5000-crore-core-revenue-by-2030-with-16-18-annual-growth/article71855750.ece",
+      "source_name": "The Hindu BusinessLine",
+      "materiality_max": 92,
+      "newest_source_at": "2026-12-25T06:32:46Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-25T06:45:06Z",
+      "updated_at": "2026-12-25T06:45:06Z",
+      "decay_at": "2026-12-26T18:32:46Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -319925,6 +319923,77 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-cc96f996303e",
+      "idea_version": "IDEAV-545e7f27607b2336",
+      "idea_version_started_at": "2026-12-25T05:34:26Z",
+      "ticker": "TM",
+      "company": "Toyota Motor Corp",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Toyota is experiencing a sustained decline in sales volume due to a worsening slump in the Chinese market, which directly pressures revenue and operating margins.",
+      "why_now": "The report on December 25, 2026, confirms a tenth consecutive month of sales declines, indicating a structural rather than transitory issue.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 60,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 16,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-26b4c8838629"
+      ],
+      "primary_source_event_id": "EVT-26b4c8838629",
+      "source_headlines": [
+        "Toyota Car Sales Fall For Tenth Month as China Slump Worsens"
+      ],
+      "source_headline": "Toyota Car Sales Fall For Tenth Month as China Slump Worsens",
+      "source_url": "https://www.ndtvprofit.com/business/toyota-car-sales-fall-for-tenth-month-as-china-slump-worsens-12510958#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "materiality_max": 88,
+      "newest_source_at": "2026-12-25T04:48:08Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-25T01:10:07Z",
+      "updated_at": "2026-12-25T05:34:26Z",
+      "decay_at": "2026-12-26T16:48:08Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-de6df4589447",
       "idea_version": "IDEAV-7bb954b70180ff27",
       "idea_version_started_at": "2026-12-24T01:27:13Z",
@@ -319995,77 +320064,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-cc96f996303e",
-      "idea_version": "IDEAV-244c4140f32c480c",
-      "idea_version_started_at": "2026-12-25T01:10:07Z",
-      "ticker": "TM",
-      "company": "Toyota Motor Corporation",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Ten consecutive months of declining sales, exacerbated by a worsening slump in the critical Chinese market, indicates structural headwinds to revenue and operating margins.",
-      "why_now": "The trend was confirmed as of 2026-12-24, showing no signs of near-term recovery in the company's largest growth regions.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 60,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 18,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-8ce1ca01becb"
-      ],
-      "primary_source_event_id": "EVT-8ce1ca01becb",
-      "source_headlines": [
-        "Toyota car sales fall for tenth month as China slump worsens"
-      ],
-      "source_headline": "Toyota car sales fall for tenth month as China slump worsens",
-      "source_url": "https://www.japantimes.co.jp/business/2026/12/24/toyota-sales-fall-tenth-month/",
-      "source_name": "The Japan Times",
-      "materiality_max": 84,
-      "newest_source_at": "2026-12-24T11:49:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-25T01:10:07Z",
-      "updated_at": "2026-12-25T01:10:07Z",
-      "decay_at": "2026-12-25T23:49:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-5d3ed2f190d5",
       "idea_version": "IDEAV-391658bd4d741e86",
       "idea_version_started_at": "2026-12-24T01:11:44Z",
@@ -320130,6 +320128,79 @@
       "surfaced_at": "2026-12-24T01:11:44Z",
       "updated_at": "2026-12-24T01:11:44Z",
       "decay_at": "2026-12-25T12:09:01Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-d86dc2513e9b",
+      "idea_version": "IDEAV-c7249ebf4c9b833f",
+      "idea_version_started_at": "2026-12-25T06:45:06Z",
+      "ticker": "ADNOCLIF",
+      "company": "Adnoc L&S",
+      "exchange": null,
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Adnoc L&S is buying four large gas vessels for $525 million, which will expand its fleet and capacity.",
+      "why_now": "The acquisition was announced today.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 7,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-90319f610ee8",
+        "EVT-babc8540e854"
+      ],
+      "primary_source_event_id": "EVT-90319f610ee8",
+      "source_headlines": [
+        "Adnoc L&S to buy four very large gas vessels for $525m",
+        "Adnoc L&S to acquire 4 LPG-carrying tankers worth around Dh1.9 million"
+      ],
+      "source_headline": "Adnoc L&S to buy four very large gas vessels for $525m",
+      "source_url": "https://www.thenationalnews.com/business/energy/2026/12/25/adnoc-ls-to-buy-four-very-large-gas-vessels-for-525m/",
+      "source_name": "The National — All News",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-25T06:18:02Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-25T06:45:06Z",
+      "updated_at": "2026-12-25T06:45:06Z",
+      "decay_at": "2026-12-26T18:18:02Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -320633,78 +320704,6 @@
       "surfaced_at": "2026-12-23T04:26:45Z",
       "updated_at": "2026-12-24T12:13:41Z",
       "decay_at": "2026-12-25T18:16:39Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-fae9365a14f8",
-      "idea_version": "IDEAV-f47b26b9b4bf9112",
-      "idea_version_started_at": "2026-12-24T12:13:41Z",
-      "ticker": "SPICEJET",
-      "company": "SpiceJet",
-      "exchange": "BSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The airline faces an imminent loss of its entire Boeing fleet due to financial distress, which would effectively ground its operations and destroy its revenue-generating capacity.",
-      "why_now": "The loss of the fleet is expected to occur within the coming weeks, creating a critical liquidity and operational crisis.",
-      "conviction": 80,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-1a07e39d951f"
-      ],
-      "primary_source_event_id": "EVT-1a07e39d951f",
-      "source_headlines": [
-        "Grounded SpiceJet Faces Loss of All Its Boeing Jets Within Weeks"
-      ],
-      "source_headline": "Grounded SpiceJet Faces Loss of All Its Boeing Jets Within Weeks",
-      "source_url": "https://www.bloomberg.com/news/articles/2026-12-24/grounded-spicejet-faces-loss-of-all-its-boeing-jets-within-weeks",
-      "source_name": "Bloomberg",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-24T06:24:38Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-24T12:13:41Z",
-      "updated_at": "2026-12-24T12:13:41Z",
-      "decay_at": "2026-12-25T18:24:38Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -321506,151 +321505,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-e8c55fdf66d6",
-      "idea_version": "IDEAV-e8512d0d28d5bd8e",
-      "idea_version_started_at": "2026-12-23T20:06:39Z",
-      "ticker": "AAL",
-      "company": "Anglo American plc",
-      "exchange": "LSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "An open-ended operational halt at its Chilean copper mine directly impacts production volumes and operational cash flows until safety issues are resolved.",
-      "why_now": "The open-ended halt was reported on December 23, 2026, creating active revenue drag.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-7e31ca13b1f5"
-      ],
-      "primary_source_event_id": "EVT-7e31ca13b1f5",
-      "source_headlines": [
-        "Anglo Chile Mine Faces Open-Ended Halt Over Safety Failings"
-      ],
-      "source_headline": "Anglo Chile Mine Faces Open-Ended Halt Over Safety Failings",
-      "source_url": "https://www.bloomberg.com/news/articles/2026-12-23/anglo-s-chile-mine-faces-open-ended-halt-over-safety-failings",
-      "source_name": "Bloomberg",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-23T18:53:05Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-19T14:41:21Z",
-      "updated_at": "2026-12-23T20:06:39Z",
-      "decay_at": "2026-12-25T06:53:05Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-f5f9397fcf16",
-      "idea_version": "IDEAV-03de78b0edcf74f1",
-      "idea_version_started_at": "2026-12-23T19:05:50Z",
-      "ticker": "DIB",
-      "company": "Dubai Islamic Bank",
-      "exchange": "DFM",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Emirates NBD is acquiring a 51.4% majority stake in Dubai Islamic Bank, which typically triggers a premium for minority shareholders in regional banking consolidation.",
-      "why_now": "The acquisition agreement was officially announced on 2026-12-23.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 7,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-f4bd76b90a93",
-        "EVT-0612491650dc"
-      ],
-      "primary_source_event_id": "EVT-f4bd76b90a93",
-      "source_headlines": [
-        "Emirates NBD to acquire ICD’s entire stake in Dubai Islamic Bank",
-        "Emirates NBD signs deal to acquire 51.4% majority stake in Dubai Islamic Bank"
-      ],
-      "source_headline": "Emirates NBD to acquire ICD’s entire stake in Dubai Islamic Bank",
-      "source_url": "https://www.arnnewscentre.ae/news/business/emirates-nbd-to-acquire-icds-entire-stake-in-dubai-islamic-bank/",
-      "source_name": "ARN News Centre — Business",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-23T18:20:15Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-23T19:05:50Z",
-      "updated_at": "2026-12-23T19:05:50Z",
-      "decay_at": "2026-12-25T06:20:15Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-d14dfb07ecab",
       "idea_version": "IDEAV-a3af7b1674d5edeb",
       "idea_version_started_at": "2026-12-25T00:45:05Z",
@@ -321795,6 +321649,150 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-fae9365a14f8",
+      "idea_version": "IDEAV-cbc5a058bf7ffe45",
+      "idea_version_started_at": "2026-12-25T05:14:31Z",
+      "ticker": "SPICEJET",
+      "company": "SpiceJet Ltd",
+      "exchange": "BSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The airline is facing severe operational distress, including the loss of airport office space and a flight suspension extending through December 31, signaling a potential liquidity collapse.",
+      "why_now": "The flight suspension is active and confirmed through December 31, 2026, creating immediate pressure on cash flow and solvency.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-052711bad6ff"
+      ],
+      "primary_source_event_id": "EVT-052711bad6ff",
+      "source_headlines": [
+        "Cash-strapped SpiceJet loses airport offices while flight suspension runs till December 31"
+      ],
+      "source_headline": "Cash-strapped SpiceJet loses airport offices while flight suspension runs till December 31",
+      "source_url": "https://www.businesstoday.in/latest/corporate/story/cash-strapped-spicejet-loses-airport-offices-while-flight-suspension-runs-till-december-31-575652-2026-12-25?utm_source=rssfeed",
+      "source_name": "Business Today",
+      "materiality_max": 94,
+      "newest_source_at": "2026-12-25T04:26:50Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-24T12:13:41Z",
+      "updated_at": "2026-12-25T05:14:31Z",
+      "decay_at": "2026-12-26T16:26:50Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-1bddbe8343f3",
+      "idea_version": "IDEAV-3809c11362a5ff88",
+      "idea_version_started_at": "2026-12-25T03:53:47Z",
+      "ticker": "BANKINDIA",
+      "company": "Bank of India",
+      "exchange": "BSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A critical cybersecurity breach involving halted fund transfers creates immediate operational risk and potential regulatory penalties that will weigh on investor sentiment.",
+      "why_now": "The breach was reported on 2026-12-25, and the suspension of fund transfers is a live, ongoing operational disruption.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-4a13b5bee649"
+      ],
+      "primary_source_event_id": "EVT-4a13b5bee649",
+      "source_headlines": [
+        "Bank of India Halts Fund Transfers After Suspected Data Breach"
+      ],
+      "source_headline": "Bank of India Halts Fund Transfers After Suspected Data Breach",
+      "source_url": "https://www.bloomberg.com/news/articles/2026-12-25/bank-of-india-halts-fund-transfers-after-suspected-data-breach",
+      "source_name": "Bloomberg",
+      "materiality_max": 92,
+      "newest_source_at": "2026-12-25T03:43:06Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-25T03:53:47Z",
+      "updated_at": "2026-12-25T03:53:47Z",
+      "decay_at": "2026-12-26T15:43:06Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-13f962c9cc6f",
       "idea_version": "IDEAV-7388fcbcbcef4d90",
       "idea_version_started_at": "2026-12-25T01:29:17Z",
@@ -321932,6 +321930,151 @@
       "surfaced_at": "2026-12-24T01:52:20Z",
       "updated_at": "2026-12-24T01:52:20Z",
       "decay_at": "2026-12-25T12:56:45Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-bf27380de6a0",
+      "idea_version": "IDEAV-ad06a2664ca3efa9",
+      "idea_version_started_at": "2026-12-25T04:43:40Z",
+      "ticker": "CHOLAFIN",
+      "company": "Cholamandalam Investment and Finance Company",
+      "exchange": "NSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company is diluting existing shareholders by raising Rs 5,000 crore via a Qualified Institutional Placement (QIP), which increases the share count and exerts downward pressure on earnings per share.",
+      "why_now": "The QIP issuance was confirmed on 2026-12-25, and the market typically reacts to the dilution impact immediately following the pricing announcement.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 16,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-bd23c6d04225"
+      ],
+      "primary_source_event_id": "EVT-bd23c6d04225",
+      "source_headlines": [
+        "Chola Finance Raises Rs 5,000 Crore Via QIP, Issues Shares At 1.42% Discount To Floor Price"
+      ],
+      "source_headline": "Chola Finance Raises Rs 5,000 Crore Via QIP, Issues Shares At 1.42% Discount To Floor Price",
+      "source_url": "https://www.ndtvprofit.com/business/chola-finance-qip-company-raises-rs-5-000-crore-through-shares-debentures-12510869#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "materiality_max": 89,
+      "newest_source_at": "2026-12-25T04:16:25Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-25T04:43:40Z",
+      "updated_at": "2026-12-25T04:43:40Z",
+      "decay_at": "2026-12-26T16:16:25Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-92e83afd6cf7",
+      "idea_version": "IDEAV-7d273de5b160450b",
+      "idea_version_started_at": "2026-12-25T03:53:47Z",
+      "ticker": "DRREDDY",
+      "company": "Dr. Reddy's Laboratories",
+      "exchange": "BSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The sudden resignation of a long-standing CEO creates significant leadership uncertainty and potential strategic drift for the company.",
+      "why_now": "The resignation was announced on 2026-12-25, with the executive stepping down on 2027-03-31.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 15,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-29e80383b698"
+      ],
+      "primary_source_event_id": "EVT-29e80383b698",
+      "source_headlines": [
+        "Dr Reddy’s CEO Erez Israeli resigns, to step down on March 31, 2027"
+      ],
+      "source_headline": "Dr Reddy’s CEO Erez Israeli resigns, to step down on March 31, 2027",
+      "source_url": "https://www.thehindubusinessline.com/companies/dr-reddys-ceo-erez-israeli-resigns-to-step-down-on-march-31-2027/article71855519.ece",
+      "source_name": "The Hindu BusinessLine",
+      "materiality_max": 88,
+      "newest_source_at": "2026-12-25T03:38:17Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-25T03:53:47Z",
+      "updated_at": "2026-12-25T03:53:47Z",
+      "decay_at": "2026-12-26T15:38:17Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -322802,6 +322945,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-80e3804c8c99",
+      "idea_version": "IDEAV-92390a951010d183",
+      "idea_version_started_at": "2026-12-23T19:05:50Z",
+      "ticker": "CHDN",
+      "company": "Churchill Downs Incorporated",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The $940 million divestiture of two casino assets improves the company's balance sheet and allows for capital reallocation toward higher-growth core racing and gaming segments.",
+      "why_now": "The divestiture agreement was announced on 2026-12-23.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 67,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-4f6f79372798"
+      ],
+      "primary_source_event_id": "EVT-4f6f79372798",
+      "source_headlines": [
+        "Churchill Downs Incorporated Announces Agreements to Sell Terre Haute Casino Resort and del Lago Resort & Casino to Clairvest Group Inc. for $940 Million"
+      ],
+      "source_headline": "Churchill Downs Incorporated Announces Agreements to Sell Terre Haute Casino Resort and del Lago Resort & Casino to Clairvest Group Inc. for $940 Million",
+      "source_url": "https://www.nasdaq.com/articles/churchill-downs-incorporated-announces-agreements-sell-terre-haute-casino-resort-and-del",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-23T18:08:38Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-23T19:05:50Z",
+      "updated_at": "2026-12-23T19:05:50Z",
+      "decay_at": "2026-12-25T06:08:38Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-35ef91f58a9d",
       "idea_version": "IDEAV-71a0ce44c6ed64b5",
       "idea_version_started_at": "2026-12-23T18:46:57Z",
@@ -323217,76 +323430,6 @@
       "surfaced_at": "2026-12-23T04:26:45Z",
       "updated_at": "2026-12-23T04:26:45Z",
       "decay_at": "2026-12-24T15:56:08Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-6550debe78cf",
-      "idea_version": "IDEAV-9c6e48ed172505cb",
-      "idea_version_started_at": "2026-12-22T04:43:26Z",
-      "ticker": "SANA",
-      "company": "Sana Biotechnology",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company secured FDA clearance to initiate clinical testing for its type 1 diabetes treatment, a major de-risking event for its pipeline.",
-      "why_now": "The FDA approval was announced on 2026-12-22, providing a clear catalyst for the stock.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-ae91801d3b53"
-      ],
-      "primary_source_event_id": "EVT-ae91801d3b53",
-      "source_headlines": [
-        "Seattle biotech Sana raises $100M, gets FDA go-ahead to test one-time treatment for type 1 diabetes"
-      ],
-      "source_headline": "Seattle biotech Sana raises $100M, gets FDA go-ahead to test one-time treatment for type 1 diabetes",
-      "source_url": "https://www.geekwire.com/2026/seattle-biotech-sana-raises-100m-gets-fda-go-ahead-to-test-one-time-treatment-for-type-1-diabetes/",
-      "source_name": "GeekWire",
-      "materiality_max": 95,
-      "newest_source_at": "2026-12-22T04:02:09Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-22T04:43:26Z",
-      "updated_at": "2026-12-22T04:43:26Z",
-      "decay_at": "2026-12-23T16:02:09Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -323918,6 +324061,151 @@
       "surfaced_at": "2026-12-23T01:14:43Z",
       "updated_at": "2026-12-23T01:14:43Z",
       "decay_at": "2026-12-24T12:18:57Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-e8c55fdf66d6",
+      "idea_version": "IDEAV-e8512d0d28d5bd8e",
+      "idea_version_started_at": "2026-12-23T20:06:39Z",
+      "ticker": "AAL",
+      "company": "Anglo American plc",
+      "exchange": "LSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "An open-ended operational halt at its Chilean copper mine directly impacts production volumes and operational cash flows until safety issues are resolved.",
+      "why_now": "The open-ended halt was reported on December 23, 2026, creating active revenue drag.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-7e31ca13b1f5"
+      ],
+      "primary_source_event_id": "EVT-7e31ca13b1f5",
+      "source_headlines": [
+        "Anglo Chile Mine Faces Open-Ended Halt Over Safety Failings"
+      ],
+      "source_headline": "Anglo Chile Mine Faces Open-Ended Halt Over Safety Failings",
+      "source_url": "https://www.bloomberg.com/news/articles/2026-12-23/anglo-s-chile-mine-faces-open-ended-halt-over-safety-failings",
+      "source_name": "Bloomberg",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-23T18:53:05Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-19T14:41:21Z",
+      "updated_at": "2026-12-23T20:06:39Z",
+      "decay_at": "2026-12-25T06:53:05Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-f5f9397fcf16",
+      "idea_version": "IDEAV-03de78b0edcf74f1",
+      "idea_version_started_at": "2026-12-23T19:05:50Z",
+      "ticker": "DIB",
+      "company": "Dubai Islamic Bank",
+      "exchange": "DFM",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Emirates NBD is acquiring a 51.4% majority stake in Dubai Islamic Bank, which typically triggers a premium for minority shareholders in regional banking consolidation.",
+      "why_now": "The acquisition agreement was officially announced on 2026-12-23.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 7,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-f4bd76b90a93",
+        "EVT-0612491650dc"
+      ],
+      "primary_source_event_id": "EVT-f4bd76b90a93",
+      "source_headlines": [
+        "Emirates NBD to acquire ICD’s entire stake in Dubai Islamic Bank",
+        "Emirates NBD signs deal to acquire 51.4% majority stake in Dubai Islamic Bank"
+      ],
+      "source_headline": "Emirates NBD to acquire ICD’s entire stake in Dubai Islamic Bank",
+      "source_url": "https://www.arnnewscentre.ae/news/business/emirates-nbd-to-acquire-icds-entire-stake-in-dubai-islamic-bank/",
+      "source_name": "ARN News Centre — Business",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-23T18:20:15Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-23T19:05:50Z",
+      "updated_at": "2026-12-23T19:05:50Z",
+      "decay_at": "2026-12-25T06:20:15Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -324713,148 +325001,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-ce4d9a3cbd38",
-      "idea_version": "IDEAV-36552384c8d488a6",
-      "idea_version_started_at": "2026-12-22T06:55:34Z",
-      "ticker": "8697",
-      "company": "Japan Exchange Group",
-      "exchange": "TSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The acquisition of Tokyo Tanshi expands JPX's footprint in the short-term money market, diversifying its revenue streams beyond traditional equity trading.",
-      "why_now": "The official announcement was released on 2026-12-22.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-5ef8116d5174"
-      ],
-      "primary_source_event_id": "EVT-5ef8116d5174",
-      "source_headlines": [
-        "[JPX]JPX to Acquire Shares in Tokyo Tanshi"
-      ],
-      "source_headline": "[JPX]JPX to Acquire Shares in Tokyo Tanshi",
-      "source_url": "https://www.jpx.co.jp/english/corporate/news/news-releases/0060/20261222-02.html",
-      "source_name": "Japan Exchange Group (JPX) — News Release",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-22T06:30:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-22T06:55:34Z",
-      "updated_at": "2026-12-22T06:55:34Z",
-      "decay_at": "2026-12-23T18:30:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-dd4083c8c42e",
-      "idea_version": "IDEAV-9ff089d92e66af7b",
-      "idea_version_started_at": "2026-12-22T04:20:14Z",
-      "ticker": "02273",
-      "company": "Gushengtang Holdings",
-      "exchange": "HKEX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The acquisition of 100% equity interests in target companies will expand the firm's footprint in the traditional Chinese medicine clinic market and is expected to be accretive to revenue.",
-      "why_now": "The voluntary announcement of the completed acquisition was filed on 2026-12-22.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-fd9ecdb3f2fd"
-      ],
-      "primary_source_event_id": "EVT-fd9ecdb3f2fd",
-      "source_headlines": [
-        "GUSHENGTANG (02273): VOLUNTARY ANNOUNCEMENT ACQUISITIONS OF 100% EQUITY INTERESTS IN THE TARGET COMPANIES"
-      ],
-      "source_headline": "GUSHENGTANG (02273): VOLUNTARY ANNOUNCEMENT ACQUISITIONS OF 100% EQUITY INTERESTS IN THE TARGET COMPANIES",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1222/2026122200203.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-22T04:07:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-22T04:20:14Z",
-      "updated_at": "2026-12-22T04:20:14Z",
-      "decay_at": "2026-12-23T16:07:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-6a108fe22512",
       "idea_version": "IDEAV-ad4bbfe830368c3e",
       "idea_version_started_at": "2026-12-23T04:26:45Z",
@@ -325431,151 +325577,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-20e3c2a189e6",
-      "idea_version": "IDEAV-a32c2a1bb38ff20f",
-      "idea_version_started_at": "2026-12-22T06:55:34Z",
-      "ticker": "IIFLSEC",
-      "company": "IIFL Finance",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A ₹9,292 crore tax penalty creates a significant liquidity and balance sheet risk, threatening the company's capital adequacy ratios.",
-      "why_now": "The stock is currently reacting to the ongoing penalty row as of 2026-12-22.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 18,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-81ce5ec07b34"
-      ],
-      "primary_source_event_id": "EVT-81ce5ec07b34",
-      "source_headlines": [
-        "IIFL Finance Shares Fall For Second Straight Day Amid ₹9,292 Crore Tax Penalty Row Over Gold Loan Repayments"
-      ],
-      "source_headline": "IIFL Finance Shares Fall For Second Straight Day Amid ₹9,292 Crore Tax Penalty Row Over Gold Loan Repayments",
-      "source_url": "https://www.freepressjournal.in/business/iifl-finance-shares-fall-for-second-straight-day-amid-9292-crore-tax-penalty-row-over-gold-loan-repayments",
-      "source_name": "Free Press Journal",
-      "materiality_max": 93,
-      "newest_source_at": "2026-12-22T05:18:52Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-22T06:55:34Z",
-      "updated_at": "2026-12-22T06:55:34Z",
-      "decay_at": "2026-12-23T17:18:52Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-889682dac10c",
-      "idea_version": "IDEAV-f62f64e2ca89a115",
-      "idea_version_started_at": "2026-12-22T04:43:26Z",
-      "ticker": "IIFL",
-      "company": "IIFL Finance",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A massive Rs 9,292 crore tax demand creates significant balance sheet uncertainty and potential liquidity strain for the lender.",
-      "why_now": "The tax demand was reported on 2026-12-22, creating immediate downside pressure as investors assess the impact on capital adequacy.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-9c8b6699692c"
-      ],
-      "primary_source_event_id": "EVT-9c8b6699692c",
-      "source_headlines": [
-        "IIFL Finance’s Rs 9,292 crore tax demand a balance sheet risk? Motilal Oswal decodes the impact"
-      ],
-      "source_headline": "IIFL Finance’s Rs 9,292 crore tax demand a balance sheet risk? Motilal Oswal decodes the impact",
-      "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/iifl-finances-rs-9292-crore-tax-demand-a-balance-sheet-risk-motilal-oswal-decodes-the-impact/articleshow/136939004.cms",
-      "source_name": "The Economic Times",
-      "materiality_max": 93,
-      "newest_source_at": "2026-12-22T04:17:51Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-21T12:07:32Z",
-      "updated_at": "2026-12-22T04:43:26Z",
-      "decay_at": "2026-12-23T16:17:51Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-214f30319a8f",
       "idea_version": "IDEAV-f8e3a70ea4a76d44",
       "idea_version_started_at": "2026-12-23T06:16:39Z",
@@ -325872,37 +325873,261 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 545,
+    "total_count": 543,
     "shown_count": 498,
-    "hidden_count": 47,
+    "hidden_count": 45,
     "side_counts": {
       "long": {
-        "total_count": 277,
+        "total_count": 276,
         "shown_count": 250,
-        "hidden_count": 27
+        "hidden_count": 26
       },
       "short": {
-        "total_count": 270,
+        "total_count": 269,
         "shown_count": 250,
-        "hidden_count": 20
+        "hidden_count": 19
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 3027,
-      "oldest_retained_at": "2026-12-05T09:49:49Z",
+      "evicted_count": 3032,
+      "oldest_retained_at": "2026-12-05T20:21:12Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1899,
-          "oldest_retained_at": "2026-12-13T18:55:29Z"
+          "evicted_count": 1902,
+          "oldest_retained_at": "2026-12-13T20:05:45Z"
         },
         "short": {
-          "evicted_count": 1132,
-          "oldest_retained_at": "2026-12-05T09:49:49Z"
+          "evicted_count": 1134,
+          "oldest_retained_at": "2026-12-05T20:21:12Z"
         }
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-e8c55fdf66d6",
+        "idea_version": "IDEAV-e8512d0d28d5bd8e",
+        "idea_version_started_at": "2026-12-23T20:06:39Z",
+        "ticker": "AAL",
+        "company": "Anglo American plc",
+        "exchange": "LSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "An open-ended operational halt at its Chilean copper mine directly impacts production volumes and operational cash flows until safety issues are resolved.",
+        "why_now": "The open-ended halt was reported on December 23, 2026, creating active revenue drag.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-7e31ca13b1f5"
+        ],
+        "primary_source_event_id": "EVT-7e31ca13b1f5",
+        "source_headlines": [
+          "Anglo Chile Mine Faces Open-Ended Halt Over Safety Failings"
+        ],
+        "source_headline": "Anglo Chile Mine Faces Open-Ended Halt Over Safety Failings",
+        "source_url": "https://www.bloomberg.com/news/articles/2026-12-23/anglo-s-chile-mine-faces-open-ended-halt-over-safety-failings",
+        "source_name": "Bloomberg",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-23T18:53:05Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-19T14:41:21Z",
+        "updated_at": "2026-12-23T20:06:39Z",
+        "decay_at": "2026-12-25T06:53:05Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-25T06:53:05Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-f5f9397fcf16",
+        "idea_version": "IDEAV-03de78b0edcf74f1",
+        "idea_version_started_at": "2026-12-23T19:05:50Z",
+        "ticker": "DIB",
+        "company": "Dubai Islamic Bank",
+        "exchange": "DFM",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Emirates NBD is acquiring a 51.4% majority stake in Dubai Islamic Bank, which typically triggers a premium for minority shareholders in regional banking consolidation.",
+        "why_now": "The acquisition agreement was officially announced on 2026-12-23.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 7,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-f4bd76b90a93",
+          "EVT-0612491650dc"
+        ],
+        "primary_source_event_id": "EVT-f4bd76b90a93",
+        "source_headlines": [
+          "Emirates NBD to acquire ICD’s entire stake in Dubai Islamic Bank",
+          "Emirates NBD signs deal to acquire 51.4% majority stake in Dubai Islamic Bank"
+        ],
+        "source_headline": "Emirates NBD to acquire ICD’s entire stake in Dubai Islamic Bank",
+        "source_url": "https://www.arnnewscentre.ae/news/business/emirates-nbd-to-acquire-icds-entire-stake-in-dubai-islamic-bank/",
+        "source_name": "ARN News Centre — Business",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-23T18:20:15Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-23T19:05:50Z",
+        "updated_at": "2026-12-23T19:05:50Z",
+        "decay_at": "2026-12-25T06:20:15Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-25T06:20:15Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-80e3804c8c99",
+        "idea_version": "IDEAV-92390a951010d183",
+        "idea_version_started_at": "2026-12-23T19:05:50Z",
+        "ticker": "CHDN",
+        "company": "Churchill Downs Incorporated",
+        "exchange": "NASDAQ",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The $940 million divestiture of two casino assets improves the company's balance sheet and allows for capital reallocation toward higher-growth core racing and gaming segments.",
+        "why_now": "The divestiture agreement was announced on 2026-12-23.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 67,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-4f6f79372798"
+        ],
+        "primary_source_event_id": "EVT-4f6f79372798",
+        "source_headlines": [
+          "Churchill Downs Incorporated Announces Agreements to Sell Terre Haute Casino Resort and del Lago Resort & Casino to Clairvest Group Inc. for $940 Million"
+        ],
+        "source_headline": "Churchill Downs Incorporated Announces Agreements to Sell Terre Haute Casino Resort and del Lago Resort & Casino to Clairvest Group Inc. for $940 Million",
+        "source_url": "https://www.nasdaq.com/articles/churchill-downs-incorporated-announces-agreements-sell-terre-haute-casino-resort-and-del",
+        "source_name": "Nasdaq",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-23T18:08:38Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-23T19:05:50Z",
+        "updated_at": "2026-12-23T19:05:50Z",
+        "decay_at": "2026-12-25T06:08:38Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-25T06:08:38Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-35ef91f58a9d",
         "idea_version": "IDEAV-71a0ce44c6ed64b5",
@@ -329089,8 +329314,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-23T18:30:00Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-25T06:45:28Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -329165,8 +329390,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-23T17:18:52Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-25T05:34:39Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -329240,8 +329465,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-23T16:17:51Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-25T04:19:53Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -329314,8 +329539,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-23T16:07:00Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-25T04:19:53Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -329387,8 +329612,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-23T16:02:09Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-25T04:19:53Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -354502,79 +354727,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-c7c67a3816f9",
-        "idea_version": "IDEAV-18df92b72f9a46b6",
-        "idea_version_started_at": "2026-12-13T05:46:14Z",
-        "ticker": "INSM",
-        "company": "Insmed",
-        "exchange": "NASDAQ",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Sanofi is explicitly pivoting its growth strategy toward a partnership or reliance on Insmed's R&D to diversify revenue away from Dupixent.",
-        "why_now": "Strategic pivot and partnership focus announced December 13, 2026.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 62,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 16,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-11c4716d4632"
-        ],
-        "primary_source_event_id": "EVT-11c4716d4632",
-        "source_headlines": [
-          "Sanofi Bets on Insmed and R&D Reset to Drive Growth Beyond Dupixent"
-        ],
-        "source_headline": "Sanofi Bets on Insmed and R&D Reset to Drive Growth Beyond Dupixent",
-        "source_url": "https://www.nasdaq.com/articles/sanofi-bets-insmed-and-rd-reset-drive-growth-beyond-dupixent",
-        "source_name": "Nasdaq",
-        "materiality_max": 87,
-        "newest_source_at": "2026-12-13T05:12:11Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-13T05:46:14Z",
-        "updated_at": "2026-12-13T05:46:14Z",
-        "decay_at": "2026-12-14T17:12:11Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-16T06:57:42Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-b0b475f9cb2a",
         "idea_version": "IDEAV-d34106519be782c7",
         "idea_version_started_at": "2026-12-13T05:46:14Z",
@@ -354641,81 +354793,6 @@
         "surfaced_at": "2026-12-13T05:46:14Z",
         "updated_at": "2026-12-13T05:46:14Z",
         "decay_at": "2026-12-14T17:00:07Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-16T05:37:53Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-22cd265aac6e",
-        "idea_version": "IDEAV-1a9c65efae801609",
-        "idea_version_started_at": "2026-12-13T05:46:14Z",
-        "ticker": "STO",
-        "company": "Santos",
-        "exchange": "ASX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Billionaire Kerry Stokes has signaled openness to acquiring Santos assets through Beach Energy, providing a potential floor or premium for asset valuations.",
-        "why_now": "Public confirmation of interest in asset deals on December 13, 2026.",
-        "conviction": 55,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 15,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-0f7d97197286"
-        ],
-        "primary_source_event_id": "EVT-0f7d97197286",
-        "source_headlines": [
-          "Billionaire Stokes open to Santos asset deals through Beach Energy"
-        ],
-        "source_headline": "Billionaire Stokes open to Santos asset deals through Beach Energy",
-        "source_url": "https://www.afr.com/companies/energy/billionaire-stokes-open-to-santos-asset-deals-through-beach-energy-20261213-p61kzv?ref=rss&utm_medium=rss&utm_source=rss_feed",
-        "source_name": "Australian Financial Review",
-        "materiality_max": 90,
-        "newest_source_at": "2026-12-13T05:00:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-13T05:46:14Z",
-        "updated_at": "2026-12-13T05:46:14Z",
-        "decay_at": "2026-12-14T17:00:00Z",
         "status": "expired",
         "promoted_signal_id": null,
         "feedback": null,
@@ -362830,88 +362907,12 @@
         "archived_at": "2026-12-09T00:23:20Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-03014f76e3f0",
-        "idea_version": "IDEAV-67e398d58bfba4a8",
-        "idea_version_started_at": "2026-12-05T19:52:57Z",
-        "ticker": "SHT.TO",
-        "company": "Sherritt International",
-        "exchange": "TSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "Sherritt International is receiving a C$50 million lifeline, indicating severe financial distress and a high risk of default due to sanctions.",
-        "why_now": "The company is actively seeking and receiving a lifeline to survive, highlighting an immediate crisis.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "price and market expectations",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "unknown",
-        "thesis_type": "balance_sheet_survival",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-79513cd46e48"
-        ],
-        "primary_source_event_id": "EVT-79513cd46e48",
-        "source_headlines": [
-          "Sherritt Gets C$50 Million Lifeline to Survive Cuba Sanctions"
-        ],
-        "source_headline": "Sherritt Gets C$50 Million Lifeline to Survive Cuba Sanctions",
-        "source_url": "https://www.livemint.com/companies/sherritt-gets-c-50-million-lifeline-to-survive-cuba-sanctions-11796499381573.html",
-        "source_name": "Mint",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-05T19:36:21Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-05T19:52:57Z",
-        "updated_at": "2026-12-05T19:52:57Z",
-        "decay_at": "2026-12-07T07:36:21Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-08T20:44:48Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3625,
-    "live_count": 52,
+    "surfaced_total": 3630,
+    "live_count": 54,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -362930,9 +362931,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3179,
-    "news_picked_today": 230,
-    "news_dropped_today": 732
+    "news_seen_today": 3711,
+    "news_picked_today": 316,
+    "news_dropped_today": 1178
   },
   "book_momentum": {
     "live_count": 8,
