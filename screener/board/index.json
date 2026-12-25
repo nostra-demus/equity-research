@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T05:36:43Z",
+  "generated_at": "2026-12-25T05:44:39Z",
   "inbox": [
     {
       "inbox_id": "INB-20261225-218",
@@ -707,6 +707,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-223",
+      "headline": "SBI raises ₹10,000 crore through 10-year infrastructure bonds at 7.86% coupon",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/sbi-raises-rs-10000-crore-via-10-year-infrastructure-bonds-7-86-pc-coupon-20060671.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-25T05:36:28Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "SBI raised 10,000 crore rupees in infrastructure bonds at a 7.86% coupon.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "SBI raised 10,000 crore rupees in infrastructure bonds at a 7.86% coupon.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "State Bank of India",
+          "ticker": "SBIN",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1883,55 +1932,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-113",
-      "headline": "Sports Streamer DAZN Expects $6.3 Billion in 2026 Revenue",
-      "headline_en": null,
-      "url": "https://www.wsj.com/business/earnings/sports-streamer-dazn-expects-6-3-billion-in-2026-revenue-b1ffc59e?mod=pls_whats_news_us_business_f",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T11:02:00Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "DAZN provided a specific revenue forecast of $6.3 billion for 2026.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "DAZN provided a specific revenue forecast of $6.3 billion for 2026.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 0,
-        "recency": 1,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "DAZN",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -362857,9 +362857,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3434,
-    "news_picked_today": 284,
-    "news_dropped_today": 933
+    "news_seen_today": 3478,
+    "news_picked_today": 289,
+    "news_dropped_today": 972
   },
   "book_momentum": {
     "live_count": 8,
