@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T00:47:03Z",
+  "generated_at": "2026-12-25T00:52:40Z",
   "inbox": [
     {
       "inbox_id": "INB-20261225-048",
@@ -352,6 +352,191 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261225-127",
+      "headline": "US Treasury finalizes rules for state oversight of stablecoins",
+      "headline_en": null,
+      "url": "https://cointelegraph.com/news/treasurys-genius-act-rule-stablecoin-issuers-10b-state-oversight?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source_name": "Cointelegraph",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T10:56:22Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "US Treasury finalizing rules for state oversight of stablecoins introduces a new regulatory framework that will affect the cryptocurrency sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "US Treasury finalizing rules for state oversight of stablecoins introduces a new regulatory framework that will affect the cryptocurrency sector.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 1,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-132",
+      "headline": "India Imposes Five-Year Anti-Dumping Duties On Mobile Covers, PCB Tools From China",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/india-imposes-five-year-anti-dumping-duties-on-mobile-covers-pcb-tools-from-china",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T10:52:39Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "India imposing five-year anti-dumping duties on mobile covers and PCB tools from China will directly impact trade flows and the profitability of affected companies.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "India imposing five-year anti-dumping duties on mobile covers and PCB tools from China will directly impact trade flows and the profitability of affected companies.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 1,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-105",
+      "headline": "New smelter to copper foil: Hindalco’s next big copper push in Gujarat",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/companies/new-smelter-to-copper-foil-hindalcos-next-big-copper-push-in-gujarat/article71852289.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T11:14:40Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "Hindalco is expanding its copper production capacity with a new smelter in Gujarat.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "Hindalco is expanding its copper production capacity with a new smelter in Gujarat.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 1,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Hindalco Industries",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-111",
+      "headline": "SpiceJet faces repossession of all six Boeing aircraft as financial, regulatory troubles mount",
+      "headline_en": null,
+      "url": "https://www.businesstoday.in/latest/corporate/story/spicejet-faces-repossession-of-all-six-boeing-aircraft-as-financial-regulatory-troubles-mount-575558-2026-12-24?utm_source=rssfeed",
+      "source_name": "Business Today",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T11:07:18Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "SpiceJet faces the potential loss of its entire fleet of six Boeing aircraft due to financial and regulatory issues.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "SpiceJet faces the potential loss of its entire fleet of six Boeing aircraft due to financial and regulatory issues.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 1,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261225-072",
       "headline": "DAMAC awards Dh15.8 billion in construction contracts in 2026",
       "headline_en": null,
@@ -442,6 +627,104 @@
           "name": "Philip Morris International",
           "ticker": null,
           "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-113",
+      "headline": "Sports Streamer DAZN Expects $6.3 Billion in 2026 Revenue",
+      "headline_en": null,
+      "url": "https://www.wsj.com/business/earnings/sports-streamer-dazn-expects-6-3-billion-in-2026-revenue-b1ffc59e?mod=pls_whats_news_us_business_f",
+      "source_name": "The Wall Street Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T11:02:00Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "DAZN provided a specific revenue forecast of $6.3 billion for 2026.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "DAZN provided a specific revenue forecast of $6.3 billion for 2026.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 0,
+        "recency": 1,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "DAZN",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-147",
+      "headline": "Uniper Completes Sale of OPAL Pipeline Stake to Hy24",
+      "headline_en": null,
+      "url": "https://www.rigzone.com/news/uniper_completes_sale_of_opal_pipeline_stake_to_hy24-24-dec-2026-185397-article/?rss=true",
+      "source_name": "Rigzone",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T10:33:48Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "Uniper completed the sale of its stake in the OPAL pipeline to Hy24, a strategic asset disposal.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Uniper completed the sale of its stake in the OPAL pipeline to Hy24, a strategic asset disposal.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 1,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Uniper",
+          "ticker": null,
+          "listing_country": null
         }
       ],
       "size_bucket": "large",
@@ -597,6 +880,104 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-106",
+      "headline": "'There's no easy way to say this...': EV cab startup Shoffr shuts down operations amid cash crunch",
+      "headline_en": null,
+      "url": "https://www.businesstoday.in/latest/corporate/story/ev-cab-startup-shoffr-shuts-down-operations-in-delhi-bengaluru-amid-cash-crunch-funding-woes-575559-2026-12-24?utm_source=rssfeed",
+      "source_name": "Business Today",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T11:14:01Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "Shoffr is shutting down operations due to a cash crunch.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 85,
+      "triage_reason": "Shoffr is shutting down operations due to a cash crunch.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 1,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Shoffr",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-149",
+      "headline": "Balrampur Chini expects strong 2027 as sugar prices hold, bioplastics ramp up",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/business/companies/balrampur-chini-strong-2027-bioplastics-plant-avantika-saraogi-alpha-article-20060243.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T10:32:05Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "Balrampur Chini expects a strong 2027 performance driven by sugar pricing and bioplastics expansion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 85,
+      "triage_reason": "Balrampur Chini expects a strong 2027 performance driven by sugar pricing and bioplastics expansion.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 1,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Balrampur Chini",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -940,6 +1321,164 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261225-103",
+      "headline": "Former Nvidia Partner Megaspeed Faces Criminal Charges in Singapore",
+      "headline_en": null,
+      "url": "https://www.wsj.com/world/asia/former-nvidia-partner-megaspeed-faces-criminal-charges-in-singapore-28112c09?mod=rss_worldnews",
+      "source_name": "The Wall Street Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T11:19:00Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "Criminal charges against a former Nvidia partner for potential export violations can impact Nvidia's supply chain and regulatory risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 84,
+      "triage_reason": "Criminal charges against a former Nvidia partner for potential export violations can impact Nvidia's supply chain and regulatory risk.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 62,
+      "rank_factors": {
+        "materiality": 62,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 6,
+        "size": 2,
+        "recency": 1,
+        "materiality_label_floor": 8,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "secondary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": "NVDA",
+          "listing_country": "US"
+        },
+        {
+          "name": "Megaspeed",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-116",
+      "headline": "AIM movers: Bid approach for Andrada Mining and Victoria loss increases",
+      "headline_en": null,
+      "url": "https://ukinvestormagazine.co.uk/aim-movers-bid-approach-for-andrada-mining-and-victoria-loss-increases/",
+      "source_name": "UK Investor Magazine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T11:01:20Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "Andrada Mining received a bid approach while Victoria reported increased losses.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 84,
+      "triage_reason": "Andrada Mining received a bid approach while Victoria reported increased losses.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 1,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna",
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Andrada Mining",
+          "ticker": null,
+          "listing_country": "GB"
+        },
+        {
+          "name": "Victoria",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-143",
+      "headline": "Puravankara launches 39-storey residential project in South Bengaluru",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/news/real-estate/puravankara-launches-39-storey-residential-project-in-south-bengaluru/article71852379.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T10:39:32Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "Puravankara launched a new 39-storey residential project in Bengaluru, indicating expansion of its real estate portfolio.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 84,
+      "triage_reason": "Puravankara launched a new 39-storey residential project in Bengaluru, indicating expansion of its real estate portfolio.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 1,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Puravankara",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261225-084",
       "headline": "Maharashtra Bill Could Let Tata Trust Pick Trustees By Majority, But RBI May Have A Say",
       "headline_en": null,
@@ -1032,6 +1571,147 @@
           "listing_country": null
         }
       ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-126",
+      "headline": "Megaport in talks to supply $140m worth of AI infrastructure through Latitude.sh",
+      "headline_en": null,
+      "url": "https://www.datacenterdynamics.com/en/news/megaport-in-talks-to-supply-140m-worth-of-ai-infrastructure-through-latitudesh/",
+      "source_name": "DataCenterDynamics",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T10:57:00Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "Megaport is in talks to supply $140m worth of AI infrastructure, indicating a significant deal that could impact its revenue and operations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 83,
+      "triage_reason": "Megaport is in talks to supply $140m worth of AI infrastructure, indicating a significant deal that could impact its revenue and operations.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 1,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Megaport",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-145",
+      "headline": "NBCC’s Sarojini Nagar e-auction fetches ₹1,892 crore; top bid crosses ₹1.34 lakh per sq ft",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/news/real-estate/nbccs-sarojini-nagar-e-auction-fetches-1892-crore-top-bid-crosses-134-lakh-per-sq-ft/article71852156.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T10:35:02Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "NBCC secured ₹1,892 crore from an e-auction, representing a significant revenue event for the company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 83,
+      "triage_reason": "NBCC secured ₹1,892 crore from an e-auction, representing a significant revenue event for the company.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 1,
+        "recency": 1,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "NBCC",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-151",
+      "headline": "Big Short’s Michael Burry Places a Bet on British Housing Market",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-24/big-short-s-michael-burry-places-a-bet-on-british-housing-market",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T10:32:04Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "Michael Burry's investment firm has taken a position in the British housing market, signaling a macro-thematic bet.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 83,
+      "triage_reason": "Michael Burry's investment firm has taken a position in the British housing market, signaling a macro-thematic bet.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 1,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "ownership_activist",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -1234,727 +1914,55 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261225-003",
-      "headline": "Air India to make Mumbai a major international hub, add 18 destinations",
+      "inbox_id": "INB-20261225-135",
+      "headline": "Pace Digitek Wins Rs 367-Crore Battery Storage Project From G R Infra",
       "headline_en": null,
-      "url": "https://www.deccanherald.com/business/air-india-to-make-mumbai-a-major-international-hub-add-18-destinations-4266521",
-      "source_name": "Deccan Herald",
+      "url": "https://www.ndtvprofit.com/business/pace-digitek-wins-rs-367-crore-battery-storage-project-from-gr-infra-12507753#publisher=newsstand",
+      "source_name": "NDTV Profit",
       "input_nature": "news_headline",
-      "found_at": "2026-12-24T12:56:31Z",
+      "found_at": "2026-12-24T10:51:42Z",
       "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "Air India is expanding its hub operations in Mumbai with 18 new destinations, signaling a major capacity and network growth strategy.",
+      "prelim_note": "Pace Digitek winning a Rs 367-crore battery storage project indicates a significant new contract that will boost revenue and operational activity.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
-      "triage_score": 81,
-      "triage_reason": "Air India is expanding its hub operations in Mumbai with 18 new destinations, signaling a major capacity and network growth strategy.",
+      "triage_score": 82,
+      "triage_reason": "Pace Digitek winning a Rs 367-crore battery storage project indicates a significant new contract that will boost revenue and operational activity.",
       "region": "IN",
       "relevance": "material",
       "materiality_pre_score": 60,
       "rank_factors": {
         "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 1,
-        "recency": 2,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Air India",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-009",
-      "headline": "Saudi Arabia flight cancellations: Indigo, Cathay Pacific and KLM extend suspensions",
-      "headline_en": null,
-      "url": "https://www.thenationalnews.com/travel/2026/12/24/saudi-arabia-flight-cancellations-riyadh-dammam/",
-      "source_name": "The National — All News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T12:52:13Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "Multiple airlines (Indigo, Cathay Pacific, KLM) are extending flight suspensions in Saudi Arabia, impacting regional travel and logistics.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 81,
-      "triage_reason": "Multiple airlines (Indigo, Cathay Pacific, KLM) are extending flight suspensions in Saudi Arabia, impacting regional travel and logistics.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
         "source_tier": 0,
         "scope": 5,
-        "event": 2,
-        "size": 2,
-        "recency": 2,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "secondary",
-      "companies": [
-        {
-          "name": "Indigo",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "Cathay Pacific",
-          "ticker": null,
-          "listing_country": "HK"
-        },
-        {
-          "name": "KLM",
-          "ticker": null,
-          "listing_country": "NL"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-053",
-      "headline": "Maharaja Returns Home After 16 Years: Air India To Make Mumbai Its International Hub Alongside Delhi; Flights To 19 New Destinations From CSMIA",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/mumbai/maharaja-returns-home-after-16-years-air-india-to-make-mumbai-its-international-hub-alongside-delhi-flights-to-19-new-destinations-from-csmia",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T12:05:55Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "Air India is expanding its Mumbai hub operations with flights to 19 new destinations, representing a significant operational capacity increase.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 81,
-      "triage_reason": "Air India is expanding its Mumbai hub operations with flights to 19 new destinations, representing a significant operational capacity increase.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 2,
-        "recency": 1,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Air India",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-090",
-      "headline": "SpaceX says it imposed satellite speed restrictions in Ukraine over drone warfare use",
-      "headline_en": null,
-      "url": "https://www.theglobeandmail.com/world/article-spacex-ukraine-starlink-satellite-speed-restrictions-drone/",
-      "source_name": "The Globe and Mail",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T11:37:33Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "SpaceX confirms satellite speed restrictions in Ukraine imposed to limit drone warfare use, constraining Starlink's service capability and commercial viability in conflict zones.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 81,
-      "triage_reason": "SpaceX confirms satellite speed restrictions in Ukraine imposed to limit drone warfare use, constraining Starlink's service capability and commercial viability in conflict zones.",
-      "region": "US",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 52,
-      "rank_factors": {
-        "materiality": 52,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 1,
-        "materiality_label_floor": 18,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "operations",
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpaceX",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-040",
-      "headline": "Russia’s largest bank Sberbank rolls out crypto trading",
-      "headline_en": null,
-      "url": "https://cointelegraph.com/news/russia-sberbank-bitcoin-trading-live?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source_name": "Cointelegraph",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T12:24:16Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "Sberbank entering the crypto trading space represents a significant operational expansion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 80,
-      "triage_reason": "Sberbank entering the crypto trading space represents a significant operational expansion.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 2,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "product"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Sberbank",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-032",
-      "headline": "Madras High Court quashes tax demands on Tamilnad Mercantile Bank and Karur Vysya Bank",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/money-and-banking/madras-high-court-quashes-138-cr-tax-demand-on-tamilnad-mercantile-bank/article71851817.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T12:30:54Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "The Madras High Court quashed tax demands against Tamilnad Mercantile Bank and Karur Vysya Bank.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 79,
-      "triage_reason": "The Madras High Court quashed tax demands against Tamilnad Mercantile Bank and Karur Vysya Bank.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 2,
         "event": 6,
-        "size": -1,
-        "recency": 2,
+        "size": 0,
+        "recency": 1,
         "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tamilnad Mercantile Bank",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "Karur Vysya Bank",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-067",
-      "headline": "Divorce of the century: South Korea court orders tycoon to pay $706 million in alimony",
-      "headline_en": null,
-      "url": "https://gulfnews.com/world/asia/divorce-of-the-century-south-korea-court-orders-tycoon-to-pay-706-million-in-alimony-1.500795168",
-      "source_name": "Gulf News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T11:54:35Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "A South Korean court ordered a tycoon to pay $706 million in alimony, a significant personal capital event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 79,
-      "triage_reason": "A South Korean court ordered a tycoon to pay $706 million in alimony, a significant personal capital event.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 1,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SK Group",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-092",
-      "headline": "Delhi DTC Bus Accident: Fresh CCTV Footage Shows Speeding Electric Bus Ramming Into Vehicles, Pedestrians In Sangam Vihar; 8 Dead, 36 Injured | VIDEO",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/india/delhi-dtc-bus-accident-fresh-cctv-footage-shows-speeding-electric-bus-ramming-into-vehicles-pedestrians-in-sangam-vihar-8-dead-36-injured-video",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T11:32:46Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "A major bus accident involving 8 deaths and 36 injuries in Delhi highlights operational and safety risks for public transport infrastructure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 79,
-      "triage_reason": "A major bus accident involving 8 deaths and 36 injuries in Delhi highlights operational and safety risks for public transport infrastructure.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 0,
-        "recency": 1,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Delhi Transport Corporation",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-094",
-      "headline": "Video: Plane returns to Indonesian airport shortly after takeoff due to cabin fire",
-      "headline_en": null,
-      "url": "https://www.khaleejtimes.com/business/aviation/fire-smoke-indonestian-pelita-air-plane-returns-airport",
-      "source_name": "Khaleej Times — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T11:31:32Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "A cabin fire on a commercial flight is a significant operational and safety incident.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 79,
-      "triage_reason": "A cabin fire on a commercial flight is a significant operational and safety incident.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 0,
-        "recency": 1,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-021",
-      "headline": "Sector privado de Cuba teme ser el nuevo blanco de sanciones de Trump",
-      "headline_en": "Cuba's private sector fears being the new target of Trump's sanctions",
-      "url": "https://www.bloomberg.com/news/articles/2026-12-24/sector-privado-de-cuba-teme-ser-el-nuevo-blanco-de-sanciones-de-trump",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T12:40:33Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "Concerns regarding potential new US sanctions on Cuba's private sector create operational and regulatory risk for businesses operating in the region.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 78,
-      "triage_reason": "Concerns regarding potential new US sanctions on Cuba's private sector create operational and regulatory risk for businesses operating in the region.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 2,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-035",
-      "headline": "Export control loophole lets Chinese firms rent AI GPUs inside the US",
-      "headline_en": null,
-      "url": "https://www.tomshardware.com/tech-industry/policy/export-control-loophole-lets-chinese-firms-rent-ai-gpus-inside-the-us-ex-white-house-official-warns-northern-virginia-could-become-a-chinese-ai-hub",
-      "source_name": "Tom's Hardware",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T12:30:00Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "Reports indicate Chinese firms are bypassing export controls to access AI GPUs in the US.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 78,
-      "triage_reason": "Reports indicate Chinese firms are bypassing export controls to access AI GPUs in the US.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 2,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-026",
-      "headline": "Krystal Integrated Services Consortium Bags ₹176.63 Crore Orders, Maharashtra Sewage Infrastructure Gets A Boost",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/krystal-integrated-services-consortium-bags-17663-crore-orders-maharashtra-sewage-infrastructure-gets-a-boost",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T12:38:35Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "Krystal Integrated Services secured orders worth ₹176.63 crore, directly impacting revenue expectations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 77,
-      "triage_reason": "Krystal Integrated Services secured orders worth ₹176.63 crore, directly impacting revenue expectations.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 2,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Krystal Integrated Services",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-076",
-      "headline": "New e-commerce rules from January 1: Discounts, sponsored listings and dark patterns under stricter scrutiny",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/economy/new-e-commerce-rules-from-january-1-discounts-sponsored-listings-and-dark-patterns-under-stricter-scrutiny/article71852435.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T11:49:37Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "New e-commerce rules in India will impose stricter scrutiny on discounts and listings starting January 1.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 77,
-      "triage_reason": "New e-commerce rules in India will impose stricter scrutiny on discounts and listings starting January 1.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 1,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-086",
-      "headline": "Lok Sabha passes three GST amendment bills; arrest powers, prosecution threshold and tax notices in focus",
-      "headline_en": null,
-      "url": "https://www.businesstoday.in/latest/economy/story/lok-sabha-passes-three-gst-amendment-bills-arrest-powers-prosecution-threshold-and-tax-notices-in-focus-575574-2026-12-24?utm_source=rssfeed",
-      "source_name": "Business Today",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T11:44:10Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "The passage of GST amendment bills in India introduces stricter arrest powers and lower prosecution thresholds, increasing regulatory risk for businesses.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 77,
-      "triage_reason": "The passage of GST amendment bills in India introduces stricter arrest powers and lower prosecution thresholds, increasing regulatory risk for businesses.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 1,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-083",
-      "headline": "Knowledge Net enters into agreement with Alinma Bank’s subsidiary",
-      "headline_en": null,
-      "url": "https://english.mubasher.info/news/21594761/Knowledge-Net-enters-into-agreement-with-Alinma-Bank-s-subsidiary",
-      "source_name": "Mubasher — Saudi Tadawul (TDWL) News, English",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T11:47:40Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "Knowledge Net has entered into a commercial agreement with a subsidiary of Alinma Bank, likely impacting revenue.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 75,
-      "triage_reason": "Knowledge Net has entered into a commercial agreement with a subsidiary of Alinma Bank, likely impacting revenue.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 0,
-        "size": -1,
-        "recency": 1,
-        "materiality_label_floor": 15,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "multi_name",
         "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "small"
+        "event_id": "capex",
+        "size_bucket": "unknown"
       },
       "event_types": [
-        "commercial"
+        "capex"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Knowledge Net",
+          "name": "Pace Digitek",
           "ticker": null,
-          "listing_country": "SA"
+          "listing_country": "IN"
         },
         {
-          "name": "Alinma Bank",
+          "name": "G R Infra",
           "ticker": null,
-          "listing_country": "SA"
+          "listing_country": "IN"
         }
       ],
-      "size_bucket": "small",
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -362515,9 +362523,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2457,
-    "news_picked_today": 103,
-    "news_dropped_today": 257
+    "news_seen_today": 2727,
+    "news_picked_today": 156,
+    "news_dropped_today": 372
   },
   "book_momentum": {
     "live_count": 8,
