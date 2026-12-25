@@ -1069,7 +1069,9 @@ def test_non_terminal_outputs_and_commodity_archive_bypass_creation_gate():
         _, agent, env = setup_stale_local_main_scenario(tmp)
         paths = [
             "analyses/MODULE_2099-01-01/business-model/01_unit-economics.json",
-            "analyses/MODULE_2099-01-01/reviews/2099-02-01_decision_review.json",
+            # Outcome reviews ARE gated, by check BT: see
+            # test_outcome_review_gate_agrees_before_sealing_and_at_commit.
+            "analyses/MODULE_2099-01-01/reviews/2099-02-01_90d_memo_delta.md",
             "analyses/performance/2099-01-01_calibration_summary.json",
             # Commodity owns a separate pre-archive validator and live orb roster. Neither its mutable
             # projection nor its immutable archive may be falsely sent through the research validator.
@@ -1089,7 +1091,7 @@ def test_non_terminal_outputs_and_commodity_archive_bypass_creation_gate():
             run(["git", "cat-file", "-e", f"HEAD:{relative}"], cwd=agent, env=env, check_rc=False).returncode == 0
             for relative in paths
         )
-        check("module/review/calibration/commodity outputs are unaffected by the research creation gate",
+        check("module/memo-delta/calibration/commodity outputs are unaffected by the research creation gate",
               result.returncode == 0 and all_committed,
               f"rc={result.returncode} stdout={result.stdout!r} stderr={result.stderr!r}")
         check("non-terminal outputs do not launch prewrite validation",
@@ -1353,6 +1355,64 @@ EXIT_5_SITES = {
     "§4a supersession-integrity prewrite rejected staged correction sidecar": (1, "never-sealed"),
     "cannot read selected correction sidecars": (1, "never-sealed"),
 }
+
+
+def test_outcome_review_gate_agrees_before_sealing_and_at_commit():
+    """Check BT (DECISION_LEDGER.md §8): a filed review can never be edited, so one that settles nothing must
+    be refused before it is sealed, and by commit-run.sh on the same bytes."""
+    run_root = "analyses/TICK_2026-06-01"
+    record = {"forecast_ledger": [{"prediction": "Revenue beats"}], "kill_criteria": [{"condition": "Covenant breached"}]}
+    filed = {"review_date": "2026-10-01", "review_window": "90d", "thesis_status": "on-track",
+             "forecast_results": [{"prediction": "Revenue beats", "status": "falsified", "evidence": "[10-Q]", "as_of": "2026-10-01"}]}
+
+    def review(**changes):
+        value = {"review_date": "2099-01-01", "review_window": "180d", "thesis_status": "on-track",
+                 "forecast_results": [{"forecast_index": 1, "status": "falsified", "evidence": "[10-Q, p.4]", "as_of": "2098-12-31"}],
+                 "kill_criteria_results": [{"criterion_index": 1, "status": "not triggered", "evidence": "[10-Q, p.9]"}]}
+        value.update(changes)
+        return json.dumps(value).encode() + b"\n"
+
+    name = f"{run_root}/reviews/2099-01-01_180d_decision_review.json"
+    flipped = [{"forecast_index": 1, "status": "confirmed", "evidence": "[10-Q, p.4]", "as_of": "2098-12-31"}]
+    old_name = f"{run_root}/reviews/2026-10-01_90d_decision_review.json"
+    scenarios = [  # (name, files, refusal text or None, reviews the pre-seal gate must report)
+        ("a complete review publishes", {name: review()}, None, 1),
+        ("a review that drops the kill criteria is refused", {name: review(kill_criteria_results=[])}, "criterion_index 1", None),
+        ("a review that silently flips a filed verdict is refused", {name: review(forecast_results=flipped)}, "settled 'falsified'", None),
+        ("a review that is not JSON is refused", {name: b"{ nope\n"}, "not readable JSON", None),
+        ("a review whose run has no decision record is refused",
+         {name.replace("TICK", "NONE"): review()}, "decision_record.json", None),
+        ("a misnamed review is refused, not skipped",
+         {f"{run_root}/reviews/2099-01-01_decision_review.json": review()}, "file name", None),
+        ("an unchanged filed review is never regraded",
+         {old_name: json.dumps(filed).encode(), f"{run_root}/reviews/2099-01-01_180d_memo_delta.md": b"delta\n"}, None, 0),
+        ("commodity reviews keep their own validator",
+         {"commodity/runs/GOLD/reviews/2099-01-01_90d_decision_review.json": b"{}\n"}, None, 0),
+    ]
+    for label, files, refusal, judged in scenarios:
+        with tempfile.TemporaryDirectory(prefix="commit-run-test-review-gate-") as tmp:
+            _, agent, env = setup_stale_local_main_scenario(tmp)
+            install_prewrite_fixture(agent)
+            write_json(agent, f"{run_root}/decision_record.json", record)
+            write_text(agent, old_name, json.dumps(filed))
+            run(["git", "add", run_root], cwd=agent, env=env)
+            run(["git", "commit", "-q", "-m", "fixture: run with a filed review"], cwd=agent, env=env)
+            manifest, paths, pairs = make_protected_snapshot(tmp, "protected-snapshot", files)
+            preseal = run_gate(["--repo", agent, "--records"], pairs)
+            snapshot_env = no_push_env(env)
+            snapshot_env["NOSTRA_SUPERVISOR_SNAPSHOT_MANIFEST"] = manifest
+            before = run(["git", "rev-parse", "HEAD"], cwd=agent, env=env).stdout
+            committed = run(["bash", COMMIT_RUN, f"test: {label}", "--", *paths], cwd=agent, env=snapshot_env, check_rc=False)
+            after = run(["git", "rev-parse", "HEAD"], cwd=agent, env=env).stdout
+            if refusal is None:
+                ok = (preseal.returncode == 0 and committed.returncode == 0 and before != after
+                      and f"{judged} outcome review(s) validated" in preseal.stdout.decode())
+            else:
+                ok = (preseal.returncode != 0 and refusal in preseal.stderr.decode()
+                      and committed.returncode == 5 and refusal in committed.stderr and before == after)
+            check(f"pre-seal and commit-run.sh agree: {label}", ok,
+                  f"preseal rc={preseal.returncode} {preseal.stdout!r} {preseal.stderr!r}; "
+                  f"commit-run rc={committed.returncode} {committed.stderr!r}")
 
 
 def test_every_exit_5_has_a_decision_about_sealed_receipts():
@@ -2438,6 +2498,7 @@ if __name__ == "__main__":
     test_valid_correction_sidecar_commits()
     test_corrections_gate_passes_through_sidecars_with_no_supersession_claim()
     test_commit_run_refuses_when_the_corrections_gate_script_cannot_run()
+    test_outcome_review_gate_agrees_before_sealing_and_at_commit()
     test_every_exit_5_has_a_decision_about_sealed_receipts()
     test_preseal_decision_gate_reaches_commit_runs_verdict_on_the_same_frozen_bytes()
     test_preseal_decision_gate_fails_closed()

@@ -2098,7 +2098,7 @@ try {
 
   // A tracked decision review refreshes calibration deterministically only after its data publication
   // succeeds; no second model turn is involved.
-  const reviewRelative = `${root}/reviews/2099-01-01_decision_review.json`
+  const reviewRelative = `${root}/reviews/2099-01-01_90d_decision_review.json`
   const reviewAbsolute = path.join(REPO_ROOT, reviewRelative)
   fs.mkdirSync(path.dirname(reviewAbsolute), { recursive: true })
   const reviewRun = createRun({
@@ -2109,7 +2109,12 @@ try {
   })
   reviewRun.publicationToken = 'review-supervisor-capability'
   beginExecutionAttempt(reviewRun)
-  fs.writeFileSync(reviewAbsolute, '{"verdict":"fixture"}\n')
+  // The shared gate also judges new outcome reviews (check BT). This run's record has no forecasts or kill
+  // criteria, so a complete review is only its own identity and status.
+  const reviewFixture = (date: string, fields: Record<string, unknown> = {}): string => JSON.stringify({
+    review_date: date, review_window: '90d', thesis_status: 'on-track', forecast_results: [], ...fields,
+  }) + '\n'
+  fs.writeFileSync(reviewAbsolute, reviewFixture('2099-01-01'))
   await assert.rejects(supervisePublication(reviewRun.runId, reviewRun.publicationToken, {
     phase: 'commit', pathspecs: [`${root}/reviews/*_decision_review.json`],
   }), /wildcard review commits are forbidden/)
@@ -2141,7 +2146,35 @@ try {
     finishRun(reviewRun, 'done')
   }
 
-  const mismatchRelative = `${root}/reviews/2099-01-02_decision_review.json`
+  // A row that joins to no ledger forecast settles nothing: refused before anything is sealed or committed.
+  const unsettledRelative = `${root}/reviews/2099-01-03_90d_decision_review.json`
+  const unsettledRun = createRun({
+    kind: 'review', ticker: 'ZZPROVSUP', provider: 'claude', executionProfile: profile,
+    profileKey: profile.key, model: 'sonnet', reasoningLevel: 'default', prompt: '', user: 'test',
+    userVia: 'local', runRoot: root, willCommitToMain: true,
+    writeTargetsAbs: [path.dirname(path.join(REPO_ROOT, unsettledRelative))], coveredModules: [], readDepsAbs: [],
+    closeWatcher: undefined, expected: new Map(),
+  })
+  unsettledRun.publicationToken = 'unsettled-supervisor-capability'
+  beginExecutionAttempt(unsettledRun)
+  fs.writeFileSync(path.join(REPO_ROOT, unsettledRelative), reviewFixture('2099-01-03', {
+    forecast_results: [{ prediction: 'paraphrased forecast', status: 'confirmed', evidence: 'fixture' }],
+  }))
+  let unsettledCommits = 0
+  const unsettledCommitter = __setSupervisorCommitter(async () => { unsettledCommits++; return `COMMIT_SHA=${'5'.repeat(40)}` })
+  try {
+    await assert.rejects(supervisePublication(unsettledRun.runId, unsettledRun.publicationToken, {
+      phase: 'commit', message: 'unsettled review', pathspecs: [unsettledRelative],
+    }), /refused before its frozen snapshot was sealed[\s\S]*check BT rejected outcome review[\s\S]*forecast_index/)
+    assert.equal(unsettledCommits, 0, 'a review the gate refuses never reaches the committer')
+    assert.notEqual(unsettledRun.publicationCompleted, true)
+  } finally {
+    __setSupervisorCommitter(unsettledCommitter)
+    finishRun(unsettledRun, 'error')
+    fs.rmSync(path.join(REPO_ROOT, unsettledRelative), { force: true })
+  }
+
+  const mismatchRelative = `${root}/reviews/2099-01-02_90d_decision_review.json`
   const mismatchRun = createRun({
     kind: 'review', ticker: 'ZZPROVSUP', provider: 'claude', executionProfile: profile,
     profileKey: profile.key, model: 'sonnet', reasoningLevel: 'default', prompt: '', user: 'test',
@@ -2151,7 +2184,7 @@ try {
   })
   mismatchRun.publicationToken = 'mismatch-supervisor-capability'
   beginExecutionAttempt(mismatchRun)
-  fs.writeFileSync(path.join(REPO_ROOT, mismatchRelative), '{"verdict":"mismatch fixture"}\n')
+  fs.writeFileSync(path.join(REPO_ROOT, mismatchRelative), reviewFixture('2099-01-02'))
   await assert.rejects(supervisePublication(mismatchRun.runId, mismatchRun.publicationToken, {
     phase: 'commit', pathspecs: [reviewRelative],
   }), /append-only and cannot overwrite/)

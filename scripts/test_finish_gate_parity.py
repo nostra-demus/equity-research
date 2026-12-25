@@ -113,6 +113,11 @@ RETROSPECTIVE_ONLY = {
         "which a freshly-finishing /research:full run never has (it has none at publish), so it cannot "
         "run in the per-thesis finish gate; it fires at review time over the data stream, advisory by "
         "construction (never fatal), like AS/AW. The forward fix is the review-decisions authoring rule.",
+    "eval_bt_review_settlement":
+        "DECISION_LEDGER.md §8 outcome-review contract — live at the publication gate "
+        "(scripts/decision_publication_gate.py: the review command's Step 12, the cockpit before it "
+        "seals, and commit-run.sh). A review is filed weeks after the thesis is published, so it has "
+        "no place in the per-thesis finish gate.",
     "eval_bs_audit_drift":
         "CLAUDE.md §3 re-audit consistency check — live in the audit commands themselves "
         "(pre-mortem.md / expectations-gap.md run `research_audit_outcome.py --drift` on the report "

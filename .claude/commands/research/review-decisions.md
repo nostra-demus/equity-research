@@ -407,7 +407,19 @@ Write the file to the Step-4 output path with the Write tool (or a Bash heredoc 
 python3 -m json.tool "<review_file>" >/tmp/review_check.json && echo "OK valid JSON" || echo "FAIL invalid JSON"
 ```
 
-If validation fails, fix the content and rewrite before continuing. Do not commit an invalid review file.
+Then check that the review settles what it says it settles (check **BT**). It joins the file to this run's `decision_record.json` and to the reviews already filed:
+
+```bash
+python3 scripts/decision_publication_gate.py --repo . --check "<review_file>" --publication-path "<review_file>" && echo "OK review settles"
+```
+
+`<review_file>` is the repo-relative Step-4 path. The check refuses a review that:
+- leaves a forecast or kill criterion without its own row, or repeats, mis-indexes or mislabels one (`forecast_index` / `criterion_index` start at 1);
+- uses a `status` outside the listed words. Put nuance ("not triggered for the first pair; later pairs open") in `evidence`, and pick the word that is true of the criterion as a whole;
+- changes a forecast an earlier review settled without `supersedes_prior_resolution` naming that verdict;
+- records a `triggered` kill criterion under a thesis that is not `broken` or `at-risk`.
+
+If either check fails, fix the file you just wrote and run both again before continuing. Correct the row from the evidence. Never pick a status, add a `reason`, or drop a row only to make the check pass: if a fact is missing, `not assessable` with what is missing is a valid row. The same check runs again when the review is published, where a refusal discards the whole run's publication and can no longer be corrected in place.
 
 ## 13. Write the memo delta markdown
 

@@ -21,6 +21,7 @@ from overdue_checks import (
     load_run_reviews as _load_run_reviews,
     eval_aw_kill_criteria_overdue as _overdue_aw_kill_criteria_overdue,
     eval_br_forecast_resolution_reversal,
+    eval_bt_review_settlement,
     forecast_reversals_open,
 )
 scope = (sys.argv[1] if len(sys.argv)>1 else "").strip() or "all"
@@ -3618,6 +3619,60 @@ if scope=="selftest":
         print(("  [ok] " if ok else "  [BAD] ")+f"BS {_k} -> {got!r} (want {_want!r})")
         if not ok: bad+=1
 
+    # ---- check BT: a new outcome review must settle what it claims to, before it is filed ----
+    _btR={"forecast_ledger":[{"prediction":"Rev beats"},{"prediction":"Margin holds"}],
+          "kill_criteria":[{"condition":"Covenant breached"},"Auditor resigns"]}
+    def _btF(i,st,**k): return dict({"forecast_index":i,"status":st,"evidence":"[Q3 10-Q, p.4]","as_of":"2027-01-09"},**k)
+    def _btK(i,st,**k): return dict({"criterion_index":i,"status":st,"evidence":"[Q3 10-Q, p.9]"},**k)
+    def _btV(f=None,k=None,**x):
+        return dict({"review_date":"2027-01-10","review_window":"90d","thesis_status":"on-track",
+                     "forecast_results":[_btF(1,"confirmed"),_btF(2,"still open")] if f is None else f,
+                     "kill_criteria_results":[_btK(1,"not triggered"),_btK(2,"still open")] if k is None else k},**x)
+    def _btP(date,st,win="30d",base=None,**k):  # an earlier filed review that read forecast 1 as `st`
+        return {"review_date":date,"review_window":win,"_basename":base or f"{date}_{win}_decision_review.json",
+                "forecast_results":[dict({"forecast_index":1,"status":st},**k)]}
+    _btN="2027-01-10_90d_decision_review.json"
+    _btS=lambda p,reason="the 30d review read an unaudited figure": {"supersedes_prior_resolution":{"prior_status":p,"reason":reason}}
+    btcases=[  # (name, record, review, basename, earlier reviews, wanted substrings; [] = clean, None = exempt)
+        ("complete",_btR,_btV(),_btN,[],[]),
+        ("before the contract",_btR,{},"2026-12-25_90d_decision_review.json",[],None),
+        ("no ledger, no criteria",{},{"review_date":"2027-01-10","review_window":"90d","thesis_status":"broken"},_btN,[],[]),
+        ("unindexed row (AMZN_2026-07-10 #2)",_btR,_btV(f=[_btF(1,"confirmed"),{"prediction":"margins roughly hold","status":"falsified","evidence":"e1"}]),_btN,[],["forecast_index=None","no valid row for forecast_index 2"]),
+        ("zero-based index",_btR,_btV(f=[_btF(0,"confirmed"),_btF(1,"still open")]),_btN,[],["forecast_index=0","no valid row for forecast_index 2"]),
+        ("bool index",_btR,_btV(f=[_btF(True,"confirmed"),_btF(2,"still open")]),_btN,[],["forecast_index=True"]),
+        ("swapped index",_btR,_btV(f=[_btF(1,"confirmed",prediction="MARGIN  holds"),_btF(2,"still open")]),_btN,[],["text is entry 2's"]),
+        ("own text, own index",_btR,_btV(f=[_btF(1.0,"Confirmed",prediction="rev beats"),_btF(2,"still open")]),_btN,[],[]),
+        ("repeated index",_btR,_btV(f=[_btF(1,"confirmed"),_btF(1,"falsified"),_btF(2,"still open")]),_btN,[],["repeats forecast_index 1"]),
+        ("invented status",_btR,_btV(f=[_btF(1,"mostly confirmed"),_btF(2,"still open")]),_btN,[],["status 'mostly confirmed'"]),
+        ("no evidence",_btR,_btV(f=[_btF(1,"confirmed",evidence=" - "),_btF(2,"still open")]),_btN,[],["forecast_results[0] has no evidence"]),
+        ("evidence from the future",_btR,_btV(f=[_btF(1,"confirmed",as_of="2027-02-01"),_btF(2,"still open")]),_btN,[],["as_of '2027-02-01'"]),
+        ("kill criteria not recorded",_btR,_btV(kill_criteria_results=None),_btN,[],["kill_criteria_results must be an array"]),
+        ("kill criterion left out",_btR,_btV(k=[_btK(1,"not triggered")]),_btN,[],["no valid row for criterion_index 2"]),
+        ("kill status in prose (NU_2026-09-01 #3)",_btR,_btV(k=[_btK(1,"not triggered for Q3/Q4 pair; later pairs open"),_btK(2,"still open")]),_btN,[],["not triggered for Q3/Q4 pair"]),
+        ("fired under an intact thesis",_btR,_btV(k=[_btK(1,"triggered"),_btK(2,"still open")]),_btN,[],["kill criterion 1 is 'triggered'"]),
+        ("fired and acted on",_btR,_btV(k=[_btK(1,"triggered"),_btK(2,"still open")],thesis_status="At-Risk"),_btN,[],[]),
+        ("walk-back (EMAAR_2026-07-10 #1)",_btR,_btV(f=[_btF(1,"not assessable"),_btF(2,"still open")]),_btN,[_btP("2026-10-01","falsified")],["settled 'falsified' by the 2026-10-01 review"]),
+        ("walk-back stays owed through a later unsettled read",_btR,_btV(f=[_btF(1,"not assessable"),_btF(2,"still open")]),_btN,[_btP("2026-10-01","falsified"),_btP("2026-11-01","not assessable","ad-hoc")],["settled 'falsified' by the 2026-10-01 review"]),
+        ("walk-back owned",_btR,_btV(f=[_btF(1,"not assessable",**_btS("falsified")),_btF(2,"still open")]),_btN,[_btP("2026-10-01","falsified")],[]),
+        ("reversal (NHY_2026-07-19 #4)",_btR,_btV(),_btN,[_btP("2026-10-01","falsified")],["now 'confirmed'"]),
+        ("reversal owned, wrong prior_status",_btR,_btV(f=[_btF(1,"confirmed",**_btS("expired")),_btF(2,"still open")]),_btN,[_btP("2026-10-01","falsified")],["prior_status 'falsified'"]),
+        ("reversal with an empty reason",_btR,_btV(f=[_btF(1,"confirmed",**_btS("falsified","  ")),_btF(2,"still open")]),_btN,[_btP("2026-10-01","falsified")],["now 'confirmed'"]),
+        ("verdict carried forward",_btR,_btV(),_btN,[_btP("2026-10-01","confirmed")],[]),
+        ("an openly withdrawn verdict no longer stands",_btR,_btV(),_btN,[_btP("2026-10-01","falsified"),_btP("2026-11-01","still open","ad-hoc",**_btS("falsified"))],[]),
+        ("a later review is not an earlier verdict",_btR,_btV(),_btN,[_btP("2027-03-01","falsified")],[]),
+        ("_v2 corrects its own _v1",_btR,_btV(),"2027-01-10_90d_decision_review_v2.json",[_btP("2027-01-10","falsified","90d")],[]),
+        ("file name disagrees with the review",_btR,_btV(review_date="2027-01-09"),_btN,[],["do not match the file name"]),
+        ("a misnamed file is not exempt",_btR,_btV(),"final_decision_review.json",[],["file name"]),
+        ("unknown thesis status",_btR,_btV(thesis_status="fine"),_btN,[],["thesis_status 'fine'"]),
+        ("malformed",_btR,_btV(f=["x"],k={}),_btN,["junk",{"forecast_results":5}],["forecast_results[0] is not an object","kill_criteria_results must be an array"]),
+        ("not an object",_btR,[],_btN,[],["not a JSON object"]),
+    ]
+    for _nm,_rec,_rv,_bn,_er,_want in btcases:
+        got=eval_bt_review_settlement(_rec,_rv,_bn,_er); j="\n".join(got or [])
+        ok=(got is None) if _want is None else got is not None and bool(got)==bool(_want) and all(w in j for w in _want)
+        print(("  [ok] " if ok else "  [BAD] ")+f"BT {_nm} -> {got!r} (want {_want!r})")
+        if not ok: bad+=1
+
     # ---- check AW: a kill criterion whose own monitor event ELAPSED and was never checked (advisory) ----
     _aw_open      = {"criterion":"c1","monitor":"FY2026 results release (~March 2027)"}
     _aw_iso       = {"criterion":"c2","monitor":"resolves 2026-07-22"}
@@ -5856,6 +5911,14 @@ for drp in runs:
         retro.append({"check":"BS_audit_drift","status":"ADVISORY","detail":"; ".join(_bsr),
                       "note":"treat the later score as carrying re-audit noise, not new evidence (CLAUDE.md §3); "
                              "informational only, does not affect pass/gate_eligible/suite_pass"})
+    # BT: a filed review that does not settle what it claims to. ADVISORY here: the blocking control is
+    # decision_publication_gate.py, before the review is published; this names one that got in another way.
+    _btv=_load_run_reviews(run)
+    _btr=[f"{_r['_basename']}: {_i}" for _r in _btv for _i in eval_bt_review_settlement(d,_r,_r["_basename"],_btv) or []]
+    if _btr:
+        retro.append({"check":"BT_review_settlement","status":"ADVISORY","detail":"; ".join(_btr),
+                      "note":"file a corrected _vN review (DECISION_LEDGER.md §8; filed reviews are append-only); "
+                             "informational only, does not affect pass/gate_eligible/suite_pass"})
     # AW: kill criteria whose own named monitor event has ELAPSED and that no outcome review dated on/after
     # that event has settled in kill_criteria_results[]. Advisory by construction — same reason as AS:
     # overdue-ness is the calendar, not a defect in the run.
@@ -6009,6 +6072,10 @@ for _bs_path in (".claude/commands/research/pre-mortem.md", ".claude/commands/re
     FRAMEWORK_CONTRACTS.setdefault(_bs_path, []).extend(["check BS", "change_from_prior", "--drift"])
 FRAMEWORK_CONTRACTS[".claude/commands/research/full.md"] += ["check BS", "--drift"]
 FRAMEWORK_CONTRACTS.setdefault("scripts/research_audit_outcome.py", []).extend(["eval_bs_audit_drift", "audit_pairs", "SCORED"])
+# Check BT: the contract is only as good as its three call sites; losing one re-opens silent, uncorrectable reviews.
+FRAMEWORK_CONTRACTS[".claude/commands/research/review-decisions.md"] += ["check **BT**", 'decision_publication_gate.py --repo . --check "<review_file>" --publication-path']
+FRAMEWORK_CONTRACTS["frameworks/DECISION_LEDGER.md"] += ["check BT"]
+FRAMEWORK_CONTRACTS.setdefault("scripts/decision_publication_gate.py", []).extend(["eval_bt_review_settlement", "RESEARCH_REVIEW_PATH"])
 # Check AW × reviews: a kill criterion is settled only by a review's kill_criteria_results[] row — the
 # authoring rule, the schema field, and the live tracker's review read-back must not silently disappear.
 FRAMEWORK_CONTRACTS[".claude/commands/research/review-decisions.md"] += ["kill_criteria_results", "criterion_index", "A `triggered` row binds `thesis_status`"]
