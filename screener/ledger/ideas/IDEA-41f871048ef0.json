@@ -1,0 +1,73 @@
+{
+  "idea_id": "IDEA-41f871048ef0",
+  "idea_version": "IDEAV-3d08bfe829696386",
+  "idea_version_started_at": "2026-12-25T00:45:05Z",
+  "ticker": "ORCL",
+  "company": "Oracle",
+  "exchange": "NYSE",
+  "ticker_verified": true,
+  "listing_verified": true,
+  "liquidity_verified": false,
+  "listing_verification_source": "yahoo_symbol_directory",
+  "direction": "short",
+  "pair_with": null,
+  "reason": "Massive restructuring involving 41,000 potential layoffs suggests significant operational disruption and execution risk in the company's pivot to AI.",
+  "why_now": "Reports of the scale of the restructuring surfaced on 2026-12-24.",
+  "conviction": 60,
+  "conviction_basis": "pre_edge_proxy",
+  "trade_score": 72,
+  "trade_score_basis": "event_driven_v3",
+  "trade_score_breakdown": {
+    "evidence": 14,
+    "impact": 19,
+    "specificity": 15,
+    "timing": 10,
+    "expression": 7,
+    "corroboration": 7,
+    "learning_adjustment": 0
+  },
+  "trade_readiness": "needs_data",
+  "missing_checks": [
+    "live liquidity",
+    "dated catalyst",
+    "live price, liquidity, and consensus"
+  ],
+  "learning": {
+    "resolved": 0,
+    "positive": 0,
+    "negative": 0,
+    "neutral": 0,
+    "adjustment": 0,
+    "basis": "not_enough_outcomes",
+    "evidenceIds": []
+  },
+  "priced_in": "room",
+  "thesis_type": "company_specific",
+  "origin_type": "wire",
+  "source_themes": [],
+  "source_event_ids": [
+    "EVT-abdd5a7f9341",
+    "EVT-a3cd6adc89e2"
+  ],
+  "primary_source_event_id": "EVT-abdd5a7f9341",
+  "source_headlines": [
+    "Oracle Weighs Cutting 41,000 More Jobs To Fund Its AI Bet: Report",
+    "Oracle’s Billion-Dollar AI Bet Puts Jobs On The Line, Over 41,000 Employees Face Layoff Risk"
+  ],
+  "source_headline": "Oracle Weighs Cutting 41,000 More Jobs To Fund Its AI Bet: Report",
+  "source_url": "https://www.ndtvprofit.com/business/oracle-weighs-cutting-41-000-more-jobs-to-fund-its-ai-bet-report-12508755#publisher=newsstand",
+  "source_name": "NDTV Profit",
+  "materiality_max": 99,
+  "newest_source_at": "2026-12-24T12:28:29Z",
+  "prior_coverage": {
+    "has_run": true,
+    "latest_run": "analyses/ORCL_2026-08-14",
+    "latest_decision": "Watchlist",
+    "data_pool_present": true
+  },
+  "surfaced_at": "2026-12-25T00:45:05Z",
+  "updated_at": "2026-12-25T00:45:05Z",
+  "decay_at": "2026-12-26T00:28:29Z",
+  "status": "live",
+  "promoted_signal_id": null
+}
