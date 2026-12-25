@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T12:35:36Z",
+  "generated_at": "2026-12-25T12:56:37Z",
   "inbox": [
     {
       "inbox_id": "INB-20261225-231",
@@ -46,6 +46,65 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-305",
+      "headline": "Bharat Forge, BEML And Data Patterns Selected As L1 Bidder For India's Indigenous 5th-Generation AMCA Fighter Jet Programme",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/bharat-forge-beml-and-data-patterns-selected-as-l1-bidder-for-indias-indigenous-5th-generation-amca-fighter-jet-programme",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-25T11:48:46Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "Selection for a major indigenous fighter jet program represents significant new business and technological advancement for the selected companies.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Selection for a major indigenous fighter jet program represents significant new business and technological advancement for the selected companies.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 6,
+        "size": 0,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [
+        {
+          "name": "Bharat Forge",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "BEML",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "Data Patterns",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1302,6 +1361,50 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261225-299",
+      "headline": "Trump to sign sweeping AI chip and tool export bill despite economic warnings — calls it unnecessary as China threatens ‘resolute countermeasures’",
+      "headline_en": null,
+      "url": "https://www.tomshardware.com/tech-industry/policy/trump-to-sign-sweeping-ai-chip-and-tool-export-bill-despite-economic-warnings-calls-it-unnecessary-as-china-threatens-resolute-countermeasures",
+      "source_name": "Tom's Hardware",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-25T12:37:27Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "A sweeping US export bill on AI chips and tools significantly impacts the global semiconductor supply chain and revenue for major chipmakers.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "A sweeping US export bill on AI chips and tools significantly impacts the global semiconductor supply chain and revenue for major chipmakers.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory",
+        "macro_sector"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261225-285",
       "headline": "Israel restricted Gaza aid for months in breach of Trump ceasefire deal, military data shows",
       "headline_en": null,
@@ -1859,105 +1962,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-230",
-      "headline": "Greaves Cotton targets ₹5,000 crore ‘core’ revenue by 2030 with 16-18% annual growth",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/companies/greaves-cotton-targets-5000-crore-core-revenue-by-2030-with-16-18-annual-growth/article71855750.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-25T06:32:46Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "Greaves Cotton has set a specific revenue target of 5000 crore by 2030 with a clear annual growth guidance of 16-18%.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "Greaves Cotton has set a specific revenue target of 5000 crore by 2030 with a clear annual growth guidance of 16-18%.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Greaves Cotton",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-226",
-      "headline": "Bank Of India Suspends Digital Banking Services After Suspected Cyberattack",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/bank-of-india-suspends-digital-banking-services-after-suspected-cyberattack",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-25T05:30:26Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "Bank of India suspended digital banking services following a suspected cyberattack.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "Bank of India suspended digital banking services following a suspected cyberattack.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "cybersecurity",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Bank of India",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -319733,76 +319737,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-de6df4589447",
-      "idea_version": "IDEAV-7bb954b70180ff27",
-      "idea_version_started_at": "2026-12-24T01:27:13Z",
-      "ticker": "XAIR",
-      "company": "Beyond Air",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The divestiture of the NeuroNOS stake provides a non-dilutive cash infusion, improving the company's balance sheet and allowing focus on core respiratory assets.",
-      "why_now": "The sale closing was announced today, December 24, 2026.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 60,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 14,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-ceb1fc607cce"
-      ],
-      "primary_source_event_id": "EVT-ceb1fc607cce",
-      "source_headlines": [
-        "Beyond Air Announces Closing of Sale of NeuroNOS Stake to UNIVO Pharmaceutical Industries"
-      ],
-      "source_headline": "Beyond Air Announces Closing of Sale of NeuroNOS Stake to UNIVO Pharmaceutical Industries",
-      "source_url": "https://www.nasdaq.com/articles/beyond-air-announces-closing-sale-neuronos-stake-univo-pharmaceutical-industries",
-      "source_name": "Nasdaq",
-      "materiality_max": 88,
-      "newest_source_at": "2026-12-24T00:49:27Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-24T01:27:13Z",
-      "updated_at": "2026-12-24T01:27:13Z",
-      "decay_at": "2026-12-25T12:49:27Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-253b0c795c9e",
       "idea_version": "IDEAV-a8bb554f946b429c",
       "idea_version_started_at": "2026-12-25T09:45:57Z",
@@ -323439,6 +323373,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-de6df4589447",
+      "idea_version": "IDEAV-7bb954b70180ff27",
+      "idea_version_started_at": "2026-12-24T01:27:13Z",
+      "ticker": "XAIR",
+      "company": "Beyond Air",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The divestiture of the NeuroNOS stake provides a non-dilutive cash infusion, improving the company's balance sheet and allowing focus on core respiratory assets.",
+      "why_now": "The sale closing was announced today, December 24, 2026.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 60,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 14,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-ceb1fc607cce"
+      ],
+      "primary_source_event_id": "EVT-ceb1fc607cce",
+      "source_headlines": [
+        "Beyond Air Announces Closing of Sale of NeuroNOS Stake to UNIVO Pharmaceutical Industries"
+      ],
+      "source_headline": "Beyond Air Announces Closing of Sale of NeuroNOS Stake to UNIVO Pharmaceutical Industries",
+      "source_url": "https://www.nasdaq.com/articles/beyond-air-announces-closing-sale-neuronos-stake-univo-pharmaceutical-industries",
+      "source_name": "Nasdaq",
+      "materiality_max": 88,
+      "newest_source_at": "2026-12-24T00:49:27Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-24T01:27:13Z",
+      "updated_at": "2026-12-24T01:27:13Z",
+      "decay_at": "2026-12-25T12:49:27Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-da45ee353b2d",
       "idea_version": "IDEAV-7f794234bf7437fb",
       "idea_version_started_at": "2026-12-23T01:14:43Z",
@@ -325678,14 +325682,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 551,
+    "total_count": 552,
     "shown_count": 498,
-    "hidden_count": 53,
+    "hidden_count": 54,
     "side_counts": {
       "long": {
-        "total_count": 286,
+        "total_count": 287,
         "shown_count": 250,
-        "hidden_count": 36
+        "hidden_count": 37
       },
       "short": {
         "total_count": 267,
@@ -325709,6 +325713,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-de6df4589447",
+        "idea_version": "IDEAV-7bb954b70180ff27",
+        "idea_version_started_at": "2026-12-24T01:27:13Z",
+        "ticker": "XAIR",
+        "company": "Beyond Air",
+        "exchange": "NASDAQ",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The divestiture of the NeuroNOS stake provides a non-dilutive cash infusion, improving the company's balance sheet and allowing focus on core respiratory assets.",
+        "why_now": "The sale closing was announced today, December 24, 2026.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 60,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 14,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-ceb1fc607cce"
+        ],
+        "primary_source_event_id": "EVT-ceb1fc607cce",
+        "source_headlines": [
+          "Beyond Air Announces Closing of Sale of NeuroNOS Stake to UNIVO Pharmaceutical Industries"
+        ],
+        "source_headline": "Beyond Air Announces Closing of Sale of NeuroNOS Stake to UNIVO Pharmaceutical Industries",
+        "source_url": "https://www.nasdaq.com/articles/beyond-air-announces-closing-sale-neuronos-stake-univo-pharmaceutical-industries",
+        "source_name": "Nasdaq",
+        "materiality_max": 88,
+        "newest_source_at": "2026-12-24T00:49:27Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-24T01:27:13Z",
+        "updated_at": "2026-12-24T01:27:13Z",
+        "decay_at": "2026-12-25T12:49:27Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-25T12:49:27Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-72da7b95bc96",
         "idea_version": "IDEAV-006130a0ffb869a2",
@@ -354083,79 +354160,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-11151772060a",
-        "idea_version": "IDEAV-63e69ebc12f2f257",
-        "idea_version_started_at": "2026-12-13T12:07:30Z",
-        "ticker": "HE",
-        "company": "Hawaiian Electric",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Hawaiian Electric secured a $3 billion Department of Energy infrastructure loan, which will improve its capital structure and fund necessary grid modernization.",
-        "why_now": "The loan was just announced, providing immediate financial relief and a clear catalyst for improved financial health.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-d3f288de2385"
-        ],
-        "primary_source_event_id": "EVT-d3f288de2385",
-        "source_headlines": [
-          "Hawaiian Electric Gets Up To $3B DOE Infrastructure Loan"
-        ],
-        "source_headline": "Hawaiian Electric Gets Up To $3B DOE Infrastructure Loan",
-        "source_url": "https://www.rigzone.com/news/hawaiian_electric_gets_up_to_3b_doe_infrastructure_loan-13-dec-2026-185294-article/?rss=true",
-        "source_name": "Rigzone",
-        "materiality_max": 92,
-        "newest_source_at": "2026-12-13T11:00:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-13T12:07:30Z",
-        "updated_at": "2026-12-13T12:07:30Z",
-        "decay_at": "2026-12-14T23:00:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-16T11:08:01Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-584a9ed7f32a",
         "idea_version": "IDEAV-494414b409d1d2e8",
         "idea_version_started_at": "2026-12-13T10:19:04Z",
@@ -362720,7 +362724,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3634,
-    "live_count": 43,
+    "live_count": 42,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -362739,9 +362743,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 5013,
-    "news_picked_today": 480,
-    "news_dropped_today": 2316
+    "news_seen_today": 5099,
+    "news_picked_today": 493,
+    "news_dropped_today": 2389
   },
   "book_momentum": {
     "live_count": 8,
