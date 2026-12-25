@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T06:21:07Z",
+  "generated_at": "2026-12-25T06:28:24Z",
   "inbox": [
     {
       "inbox_id": "INB-20261225-224",
@@ -756,6 +756,56 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-227",
+      "headline": "Adnoc L&S to acquire 4 LPG-carrying tankers worth around Dh1.9 million",
+      "headline_en": null,
+      "url": "https://www.khaleejtimes.com/business/adnoc-ls-to-acquire-four-lpg-carrying-tankers",
+      "source_name": "Khaleej Times — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-25T06:18:02Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "Adnoc L&S is acquiring 4 LPG tankers, representing a capital investment in fleet expansion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "Adnoc L&S is acquiring 4 LPG tankers, representing a capital investment in fleet expansion.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna",
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Adnoc L&S",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1884,55 +1934,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-198",
-      "headline": "Trump directs review into offshoring of US jobs through GCCs; cites Kroger's Bengaluru plans",
-      "headline_en": null,
-      "url": "https://www.deccanherald.com/world/us/trump-directs-review-into-offshoring-of-us-jobs-through-gccs-cites-krogers-bengaluru-plans-4267124",
-      "source_name": "Deccan Herald",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-25T03:02:02Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "A government review into offshoring jobs specifically citing Kroger's plans increases regulatory and operational risk for the company.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "A government review into offshoring jobs specifically citing Kroger's plans increases regulatory and operational risk for the company.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Kroger",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -362859,9 +362860,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3588,
-    "news_picked_today": 302,
-    "news_dropped_today": 1069
+    "news_seen_today": 3614,
+    "news_picked_today": 309,
+    "news_dropped_today": 1088
   },
   "book_momentum": {
     "live_count": 8,
