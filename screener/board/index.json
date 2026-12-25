@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T02:03:44Z",
+  "generated_at": "2026-12-25T02:17:12Z",
   "inbox": [
     {
       "inbox_id": "INB-20261225-172",
@@ -625,6 +625,50 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261225-178",
+      "headline": "Trump says he will sign a bill curbing China's access to advanced US computing chips",
+      "headline_en": null,
+      "url": "https://www.koreaherald.com/article/10980280",
+      "source_name": "The Korea Herald — All News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-25T02:04:01Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "The US plans to curb China's access to advanced computing chips, which will significantly impact the semiconductor supply chain and tech sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "The US plans to curb China's access to advanced computing chips, which will significantly impact the semiconductor supply chain and tech sector.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory",
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261225-105",
       "headline": "New smelter to copper foil: Hindalco’s next big copper push in Gujarat",
       "headline_en": null,
@@ -1013,6 +1057,50 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-174",
+      "headline": "Trump announces 100% tariff on anthracite coal imports",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/markets/commodities/trump-announces-100-tariff-on-anthracite-coal-imports/article71855434.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-25T02:02:14Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "The US government announced a 100% tariff on anthracite coal imports, which will impact trade costs and supply chains for this commodity.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 86,
+      "triage_reason": "The US government announced a 100% tariff on anthracite coal imports, which will impact trade costs and supply chains for this commodity.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory",
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1851,104 +1939,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-096",
-      "headline": "The FCC is retroactively banning ‘DJI white-label’ products",
-      "headline_en": null,
-      "url": "https://www.theverge.com/gadgets/1062644/fcc-dji-white-label-ban",
-      "source_name": "The Verge",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T11:27:03Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "FCC enforcement action retroactively banning DJI white-label products directly restricts revenue and market access for a named company.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 83,
-      "triage_reason": "FCC enforcement action retroactively banning DJI white-label products directly restricts revenue and market access for a named company.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 72,
-      "rank_factors": {
-        "materiality": 72,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 1,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "DJI",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-126",
-      "headline": "Megaport in talks to supply $140m worth of AI infrastructure through Latitude.sh",
-      "headline_en": null,
-      "url": "https://www.datacenterdynamics.com/en/news/megaport-in-talks-to-supply-140m-worth-of-ai-infrastructure-through-latitudesh/",
-      "source_name": "DataCenterDynamics",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T10:57:00Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "Megaport is in talks to supply $140m worth of AI infrastructure, indicating a significant deal that could impact its revenue and operations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 83,
-      "triage_reason": "Megaport is in talks to supply $140m worth of AI infrastructure, indicating a significant deal that could impact its revenue and operations.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 1,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Megaport",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -320219,6 +320209,78 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-79956aa0268d",
+      "idea_version": "IDEAV-6c3f761235e521d9",
+      "idea_version_started_at": "2026-12-25T02:14:41Z",
+      "ticker": "BOI",
+      "company": "Bank of India",
+      "exchange": "NSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The bank is suspending digital banking services due to cyberattack attempts, which could lead to operational disruptions, financial losses, and reputational damage.",
+      "why_now": "The cyberattack attempts are an immediate operational threat, requiring urgent action and potentially impacting current services.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-30c1fec45540"
+      ],
+      "primary_source_event_id": "EVT-30c1fec45540",
+      "source_headlines": [
+        "Bank of India suspends digital banking services amid cyberattack attempts"
+      ],
+      "source_headline": "Bank of India suspends digital banking services amid cyberattack attempts",
+      "source_url": "https://www.thehindubusinessline.com/money-and-banking/bank-of-india-suspends-digital-banking-services-amid-cyberattack-attempts/article71855432.ece",
+      "source_name": "The Hindu BusinessLine",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-25T01:55:27Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-25T02:14:41Z",
+      "updated_at": "2026-12-25T02:14:41Z",
+      "decay_at": "2026-12-26T13:55:27Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-173a8971db95",
       "idea_version": "IDEAV-110e2d9d86415aed",
       "idea_version_started_at": "2026-12-25T01:10:07Z",
@@ -321949,6 +322011,78 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-b233a671a3eb",
+      "idea_version": "IDEAV-f0cbe071b5041c3e",
+      "idea_version_started_at": "2026-12-25T02:14:41Z",
+      "ticker": "BYDDF",
+      "company": "BYD Company",
+      "exchange": "OTC",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "BYD's Fang Cheng Bao brand has surpassed 700,000 cumulative sales, and its 2026 volume has more than doubled, indicating strong commercial success and market demand for its vehicles.",
+      "why_now": "The sales milestone and volume growth are current performance indicators, suggesting ongoing momentum.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-6d7022d4b3df"
+      ],
+      "primary_source_event_id": "EVT-6d7022d4b3df",
+      "source_headlines": [
+        "BYD Fang Cheng Bao surpasses 700,000 cumulative sales as 2026 volume more than doubles"
+      ],
+      "source_headline": "BYD Fang Cheng Bao surpasses 700,000 cumulative sales as 2026 volume more than doubles",
+      "source_url": "https://cnevpost.com/2026/12/25/byd-fang-cheng-bao-surpasses-700000-cumulative-sales/?ref=rss",
+      "source_name": "CnEVPost",
+      "materiality_max": 88,
+      "newest_source_at": "2026-12-25T01:22:13Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-25T02:14:41Z",
+      "updated_at": "2026-12-25T02:14:41Z",
+      "decay_at": "2026-12-26T13:22:13Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-7b653634a999",
       "idea_version": "IDEAV-1f1ad4e61113191d",
       "idea_version_started_at": "2026-12-24T00:52:05Z",
@@ -322014,6 +322148,78 @@
       "surfaced_at": "2026-12-24T00:52:05Z",
       "updated_at": "2026-12-24T00:52:05Z",
       "decay_at": "2026-12-25T12:10:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-9acaba7f84f9",
+      "idea_version": "IDEAV-b5ae7e6873a18d4f",
+      "idea_version_started_at": "2026-12-25T02:14:41Z",
+      "ticker": "ARCH",
+      "company": "Arch Resources, Inc.",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The announcement of a 100% tariff on anthracite coal imports could significantly increase the cost of these imports for countries that rely on them, potentially boosting demand for domestic producers like Arch Resources.",
+      "why_now": "The tariff announcement is a new policy development with immediate implications for international trade and commodity pricing.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "commodity_conditional",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-5800ad4b4ab6"
+      ],
+      "primary_source_event_id": "EVT-5800ad4b4ab6",
+      "source_headlines": [
+        "Trump announces 100% tariff on anthracite coal imports"
+      ],
+      "source_headline": "Trump announces 100% tariff on anthracite coal imports",
+      "source_url": "https://www.thehindubusinessline.com/markets/commodities/trump-announces-100-tariff-on-anthracite-coal-imports/article71855434.ece",
+      "source_name": "The Hindu BusinessLine",
+      "materiality_max": 86,
+      "newest_source_at": "2026-12-25T02:02:14Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-25T02:14:41Z",
+      "updated_at": "2026-12-25T02:14:41Z",
+      "decay_at": "2026-12-26T14:02:14Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -322304,6 +322510,78 @@
       "surfaced_at": "2026-12-25T01:29:17Z",
       "updated_at": "2026-12-25T01:29:17Z",
       "decay_at": "2026-12-25T22:32:05Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-3ea0e4092448",
+      "idea_version": "IDEAV-39cc96bb447b3a49",
+      "idea_version_started_at": "2026-12-25T02:14:41Z",
+      "ticker": "PURAVANKARA",
+      "company": "Puravankara",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company is launching a new residential project, indicating expansion and potential future revenue growth.",
+      "why_now": "The launch of the project is a current event, signaling immediate business development.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 44,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 13,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-fe1b844e762c"
+      ],
+      "primary_source_event_id": "EVT-fe1b844e762c",
+      "source_headlines": [
+        "Puravankara launches 39-storey residential project in South Bengaluru"
+      ],
+      "source_headline": "Puravankara launches 39-storey residential project in South Bengaluru",
+      "source_url": "https://www.thehindubusinessline.com/news/real-estate/puravankara-launches-39-storey-residential-project-in-south-bengaluru/article71852379.ece",
+      "source_name": "The Hindu BusinessLine",
+      "materiality_max": 84,
+      "newest_source_at": "2026-12-24T10:39:32Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-25T02:14:41Z",
+      "updated_at": "2026-12-25T02:14:41Z",
+      "decay_at": "2026-12-25T22:39:32Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -362923,8 +363201,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3621,
-    "live_count": 49,
+    "surfaced_total": 3625,
+    "live_count": 53,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -362943,9 +363221,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2952,
-    "news_picked_today": 187,
-    "news_dropped_today": 548
+    "news_seen_today": 2981,
+    "news_picked_today": 194,
+    "news_dropped_today": 570
   },
   "book_momentum": {
     "live_count": 8,
