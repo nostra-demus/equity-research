@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T11:05:06Z",
+  "generated_at": "2026-12-25T11:20:09Z",
   "inbox": [
     {
       "inbox_id": "INB-20261225-231",
@@ -46,6 +46,60 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-278",
+      "headline": "Aditya Birla Group completes Sprng Energy acquisition from Shell: Inside the ₹17,200 cr deal; what did leadership say?",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/aditya-birla-group-completes-sprng-energy-acquisition-from-shell-inside-the-17-200-cr-deal-what-did-leadership-say-11798194802230.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-25T11:06:56Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "Aditya Birla Group completed a major acquisition of Sprng Energy from Shell for ₹17,200 crore.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Aditya Birla Group completed a major acquisition of Sprng Energy from Shell for ₹17,200 crore.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Aditya Birla Group",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "Shell",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1107,6 +1161,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261225-285",
+      "headline": "Israel restricted Gaza aid for months in breach of Trump ceasefire deal, military data shows",
+      "headline_en": null,
+      "url": "https://www.middleeasteye.net/news/israel-restricted-gaza-aid-months-breach-trump-ceasefire-deal-military-data-shows",
+      "source_name": "Middle East Eye",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-25T11:15:38Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "Reports indicate a breach of a ceasefire deal regarding aid restrictions, signaling a potential escalation in geopolitical and humanitarian risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "Reports indicate a breach of a ceasefire deal regarding aid restrictions, signaling a potential escalation in geopolitical and humanitarian risk.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261225-252",
       "headline": "Trump set to sign bill seeking AI chip curbs on China: What we know",
       "headline_en": null,
@@ -1853,92 +1950,6 @@
         "regulatory"
       ],
       "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-132",
-      "headline": "India Imposes Five-Year Anti-Dumping Duties On Mobile Covers, PCB Tools From China",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/india-imposes-five-year-anti-dumping-duties-on-mobile-covers-pcb-tools-from-china",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T10:52:39Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "India imposing five-year anti-dumping duties on mobile covers and PCB tools from China will directly impact trade flows and the profitability of affected companies.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "India imposing five-year anti-dumping duties on mobile covers and PCB tools from China will directly impact trade flows and the profitability of affected companies.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 1,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-244",
-      "headline": "'They Better Behave': Trump Issues Christmas Day Warning To Iran Days After Ruling Out Immediate Strike",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/world/they-better-behave-trump-issues-christmas-day-warning-to-iran-days-after-ruling-out-immediate-strike-12511219#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-25T06:18:10Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "Geopolitical tensions between the U.S. and Iran have escalated following a direct warning from the U.S. President.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "Geopolitical tensions between the U.S. and Iran have escalated following a direct warning from the U.S. President.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
@@ -319154,77 +319165,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-6ef3d9cacc63",
-      "idea_version": "IDEAV-4109789804d4086d",
-      "idea_version_started_at": "2026-12-23T23:40:25Z",
-      "ticker": "000660.KS",
-      "company": "SK hynix",
-      "exchange": "Korea",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "SK hynix is investing $10 billion in AI and semiconductor funds, indicating significant capital allocation towards growth areas.",
-      "why_now": "The investment is a current announcement, suggesting immediate strategic deployment of capital.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 66,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-527267a6930e"
-      ],
-      "primary_source_event_id": "EVT-527267a6930e",
-      "source_headlines": [
-        "SK hynix to invest US$10 bln in AI, semiconductor fund"
-      ],
-      "source_headline": "SK hynix to invest US$10 bln in AI, semiconductor fund",
-      "source_url": "https://en.yna.co.kr/view/AEN20261224000800320",
-      "source_name": "Yonhap News Agency — All News (English)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-23T23:17:27Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-23T23:40:25Z",
-      "updated_at": "2026-12-23T23:40:25Z",
-      "decay_at": "2026-12-25T11:17:27Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-52eba9581c57",
       "idea_version": "IDEAV-d41eb3305a927732",
       "idea_version_started_at": "2026-12-25T09:45:57Z",
@@ -322657,6 +322597,77 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-6ef3d9cacc63",
+      "idea_version": "IDEAV-4109789804d4086d",
+      "idea_version_started_at": "2026-12-23T23:40:25Z",
+      "ticker": "000660.KS",
+      "company": "SK hynix",
+      "exchange": "Korea",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "SK hynix is investing $10 billion in AI and semiconductor funds, indicating significant capital allocation towards growth areas.",
+      "why_now": "The investment is a current announcement, suggesting immediate strategic deployment of capital.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 66,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-527267a6930e"
+      ],
+      "primary_source_event_id": "EVT-527267a6930e",
+      "source_headlines": [
+        "SK hynix to invest US$10 bln in AI, semiconductor fund"
+      ],
+      "source_headline": "SK hynix to invest US$10 bln in AI, semiconductor fund",
+      "source_url": "https://en.yna.co.kr/view/AEN20261224000800320",
+      "source_name": "Yonhap News Agency — All News (English)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-23T23:17:27Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-23T23:40:25Z",
+      "updated_at": "2026-12-23T23:40:25Z",
+      "decay_at": "2026-12-25T11:17:27Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-1b7dc9255e43",
       "idea_version": "IDEAV-daa77cbd25128061",
       "idea_version_started_at": "2026-12-22T22:54:14Z",
@@ -325803,14 +325814,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 546,
+    "total_count": 547,
     "shown_count": 498,
-    "hidden_count": 48,
+    "hidden_count": 49,
     "side_counts": {
       "long": {
-        "total_count": 283,
+        "total_count": 284,
         "shown_count": 250,
-        "hidden_count": 33
+        "hidden_count": 34
       },
       "short": {
         "total_count": 265,
@@ -325834,6 +325845,80 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-6ef3d9cacc63",
+        "idea_version": "IDEAV-4109789804d4086d",
+        "idea_version_started_at": "2026-12-23T23:40:25Z",
+        "ticker": "000660.KS",
+        "company": "SK hynix",
+        "exchange": "Korea",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "SK hynix is investing $10 billion in AI and semiconductor funds, indicating significant capital allocation towards growth areas.",
+        "why_now": "The investment is a current announcement, suggesting immediate strategic deployment of capital.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 66,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "price and market expectations",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "unknown",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-527267a6930e"
+        ],
+        "primary_source_event_id": "EVT-527267a6930e",
+        "source_headlines": [
+          "SK hynix to invest US$10 bln in AI, semiconductor fund"
+        ],
+        "source_headline": "SK hynix to invest US$10 bln in AI, semiconductor fund",
+        "source_url": "https://en.yna.co.kr/view/AEN20261224000800320",
+        "source_name": "Yonhap News Agency — All News (English)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-23T23:17:27Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-23T23:40:25Z",
+        "updated_at": "2026-12-23T23:40:25Z",
+        "decay_at": "2026-12-25T11:17:27Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-25T11:17:27Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-e11a5e2fc0e2",
         "idea_version": "IDEAV-c6e0912d1c893099",
@@ -354132,81 +354217,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-c8420ee509fd",
-        "idea_version": "IDEAV-b6eea974f5611545",
-        "idea_version_started_at": "2026-12-13T10:01:23Z",
-        "ticker": "EMAAR",
-        "company": "Emaar Properties",
-        "exchange": "DFM",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The record $109.9bn Dubai budget prioritizes infrastructure and economic growth, which directly benefits the city's largest real estate developer through increased project demand and urban development activity.",
-        "why_now": "The budget was officially approved on 2026-12-13, signaling immediate fiscal support for the construction and real estate sectors.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 20,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "macro_conditional",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-53027a6ea7c8"
-        ],
-        "primary_source_event_id": "EVT-53027a6ea7c8",
-        "source_headlines": [
-          "Dubai approves record $109.9bn budget as infrastructure and economic growth take priority"
-        ],
-        "source_headline": "Dubai approves record $109.9bn budget as infrastructure and economic growth take priority",
-        "source_url": "https://www.arabianbusiness.com/finance/economy/dubai-approves-record-budget",
-        "source_name": "Arabian Business",
-        "materiality_max": 92,
-        "newest_source_at": "2026-12-13T09:48:54Z",
-        "prior_coverage": {
-          "has_run": true,
-          "latest_run": "analyses/EMAAR_2026-07-10",
-          "latest_decision": "Watchlist",
-          "data_pool_present": true
-        },
-        "surfaced_at": "2026-12-13T10:01:23Z",
-        "updated_at": "2026-12-13T10:01:23Z",
-        "decay_at": "2026-12-14T21:48:54Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-16T11:08:01Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-d768a5d808d7",
         "idea_version": "IDEAV-14067c8efc0702e5",
         "idea_version_started_at": "2026-12-13T09:39:01Z",
@@ -362846,7 +362856,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3634,
-    "live_count": 50,
+    "live_count": 49,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -362865,9 +362875,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 4639,
-    "news_picked_today": 427,
-    "news_dropped_today": 1995
+    "news_seen_today": 4676,
+    "news_picked_today": 436,
+    "news_dropped_today": 2023
   },
   "book_momentum": {
     "live_count": 8,
