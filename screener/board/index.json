@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T04:28:05Z",
+  "generated_at": "2026-12-25T04:33:05Z",
   "inbox": [
     {
       "inbox_id": "INB-20261225-190",
@@ -1071,6 +1071,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261225-206",
+      "headline": "Chola Finance Raises Rs 5,000 Crore Via QIP, Issues Shares At 1.42% Discount To Floor Price",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/business/chola-finance-qip-company-raises-rs-5-000-crore-through-shares-debentures-12510869#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-25T04:16:25Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "Chola Finance raised 5,000 crore rupees through a qualified institutional placement.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "Chola Finance raised 5,000 crore rupees through a qualified institutional placement.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Cholamandalam Investment and Finance Company",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261225-205",
       "headline": "Masayoshi Son’s $500 billion data center bet tested by unit IPO pause",
       "headline_en": null,
@@ -1884,55 +1933,6 @@
         {
           "name": "Nvidia",
           "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-097",
-      "headline": "Oracle’s Billion-Dollar AI Bet Puts Jobs On The Line, Over 41,000 Employees Face Layoff Risk",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/oracles-billion-dollar-ai-bet-puts-jobs-on-the-line-over-41000-employees-face-layoff-risk",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T11:23:11Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "Oracle disclosed 41,000 employees face layoff risk (approximately 30% of workforce), a major restructuring affecting cost structure, severance costs, and operating margins.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "Oracle disclosed 41,000 employees face layoff risk (approximately 30% of workforce), a major restructuring affecting cost structure, severance costs, and operating margins.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 72,
-      "rank_factors": {
-        "materiality": 72,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 1,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "restructuring_layoffs",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "restructuring_layoffs"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Oracle",
-          "ticker": "ORCL",
           "listing_country": "US"
         }
       ],
@@ -362862,9 +362862,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3285,
-    "news_picked_today": 253,
-    "news_dropped_today": 815
+    "news_seen_today": 3301,
+    "news_picked_today": 255,
+    "news_dropped_today": 829
   },
   "book_momentum": {
     "live_count": 8,
