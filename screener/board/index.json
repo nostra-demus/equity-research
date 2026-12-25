@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T00:35:14Z",
+  "generated_at": "2026-12-25T00:43:53Z",
   "inbox": [
     {
       "inbox_id": "INB-20261225-048",
@@ -97,6 +97,55 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-093",
+      "headline": "Commerce.com Heads for Wall Street Exit in $380 Million Cash Deal",
+      "headline_en": null,
+      "url": "https://www.benzinga.com/m-a/26/12/64427074/commerce-com-heads-for-wall-street-exit-in-380-million-cash-deal",
+      "source_name": "Benzinga",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T11:30:55Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "Commerce.com is being acquired in a $380 million cash deal, representing a significant exit event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Commerce.com is being acquired in a $380 million cash deal, representing a significant exit event.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 1,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Commerce.com",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -200,6 +249,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261225-089",
+      "headline": "AstraZeneca to take $374M hit as Ionis withdraws from Wainua pact",
+      "headline_en": null,
+      "url": "https://endpoints.news/astrazeneca-to-take-374m-hit-as-ionis-withdraws-from-wainua-pact/",
+      "source_name": "Endpoints News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T11:42:29Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "AstraZeneca will record a $374M charge due to Ionis Pharmaceuticals withdrawing from their Wainua partnership.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "AstraZeneca will record a $374M charge due to Ionis Pharmaceuticals withdrawing from their Wainua partnership.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 5,
+        "size": 2,
+        "recency": 1,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "AstraZeneca",
+          "ticker": null,
+          "listing_country": "GB"
+        },
+        {
+          "name": "Ionis Pharmaceuticals",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261225-052",
       "headline": "Steel Exchange India begins work on ₹5,194-crore steel plant expansion in Andhra Pradesh",
       "headline_en": null,
@@ -293,6 +396,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-088",
+      "headline": "Davidoff maker warms to fifth offer from Marlboro owner and partner. Here’s what changed their minds.",
+      "headline_en": null,
+      "url": "https://www.marketwatch.com/story/davidoff-maker-warms-to-fifth-offer-from-marlboro-owner-and-partner-heres-what-changed-their-minds-4d42a5ed?mod=mw_rss_topstories",
+      "source_name": "MarketWatch",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T11:42:00Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "The maker of Davidoff is considering a fifth acquisition offer from the owner of Marlboro, indicating potential M&A activity.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "The maker of Davidoff is considering a fifth acquisition offer from the owner of Marlboro, indicating potential M&A activity.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 1,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Philip Morris International",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -392,6 +544,55 @@
         {
           "name": "Nvidia",
           "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-097",
+      "headline": "Oracle’s Billion-Dollar AI Bet Puts Jobs On The Line, Over 41,000 Employees Face Layoff Risk",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/oracles-billion-dollar-ai-bet-puts-jobs-on-the-line-over-41000-employees-face-layoff-risk",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T11:23:11Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "Oracle disclosed 41,000 employees face layoff risk (approximately 30% of workforce), a major restructuring affecting cost structure, severance costs, and operating margins.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 85,
+      "triage_reason": "Oracle disclosed 41,000 employees face layoff risk (approximately 30% of workforce), a major restructuring affecting cost structure, severance costs, and operating margins.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 1,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "restructuring_layoffs",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "restructuring_layoffs"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Oracle",
+          "ticker": "ORCL",
           "listing_country": "US"
         }
       ],
@@ -739,6 +940,104 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261225-084",
+      "headline": "Maharashtra Bill Could Let Tata Trust Pick Trustees By Majority, But RBI May Have A Say",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/business/maharashtra-bill-could-let-tata-trust-pick-trustees-by-majority-but-rbi-may-have-a-say-12508634#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T11:46:11Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "Proposed legislation regarding Tata Trust governance and potential RBI oversight could impact the structure of the conglomerate.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 83,
+      "triage_reason": "Proposed legislation regarding Tata Trust governance and potential RBI oversight could impact the structure of the conglomerate.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 1,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tata Trust",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-096",
+      "headline": "The FCC is retroactively banning ‘DJI white-label’ products",
+      "headline_en": null,
+      "url": "https://www.theverge.com/gadgets/1062644/fcc-dji-white-label-ban",
+      "source_name": "The Verge",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T11:27:03Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "FCC enforcement action retroactively banning DJI white-label products directly restricts revenue and market access for a named company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 83,
+      "triage_reason": "FCC enforcement action retroactively banning DJI white-label products directly restricts revenue and market access for a named company.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 1,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "DJI",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261225-006",
       "headline": "Musk's SpaceX says it restricted satellite speeds in Ukraine over drone warfare",
       "headline_en": null,
@@ -878,6 +1177,55 @@
           "name": "Azizi Developments",
           "ticker": null,
           "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-098",
+      "headline": "Sundaram-Clayton’s non-executive director quits, flags business impact of differences between Venu Srinivasan and Lakshmi Venu",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/companies/sundaram-claytons-non-executive-director-quits-flags-business-impact-of-differences-between-venu-srinivasan-and-lakshmi-venu/article71852403.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T11:21:28Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "Non-executive director departed and explicitly flagged business impact from shareholder conflicts between senior founders, signaling governance instability.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 82,
+      "triage_reason": "Non-executive director departed and explicitly flagged business impact from shareholder conflicts between senior founders, signaling governance instability.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 58,
+      "rank_factors": {
+        "materiality": 58,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 0,
+        "recency": 1,
+        "materiality_label_floor": 12,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "executive_exit",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "executive_exit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Sundaram-Clayton",
+          "ticker": null,
+          "listing_country": "IN"
         }
       ],
       "size_bucket": "unknown",
@@ -1043,6 +1391,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261225-090",
+      "headline": "SpaceX says it imposed satellite speed restrictions in Ukraine over drone warfare use",
+      "headline_en": null,
+      "url": "https://www.theglobeandmail.com/world/article-spacex-ukraine-starlink-satellite-speed-restrictions-drone/",
+      "source_name": "The Globe and Mail",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T11:37:33Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "SpaceX confirms satellite speed restrictions in Ukraine imposed to limit drone warfare use, constraining Starlink's service capability and commercial viability in conflict zones.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 81,
+      "triage_reason": "SpaceX confirms satellite speed restrictions in Ukraine imposed to limit drone warfare use, constraining Starlink's service capability and commercial viability in conflict zones.",
+      "region": "US",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 52,
+      "rank_factors": {
+        "materiality": 52,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 1,
+        "materiality_label_floor": 18,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "operations",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpaceX",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261225-040",
       "headline": "Russia’s largest bank Sberbank rolls out crypto trading",
       "headline_en": null,
@@ -1190,6 +1588,98 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-092",
+      "headline": "Delhi DTC Bus Accident: Fresh CCTV Footage Shows Speeding Electric Bus Ramming Into Vehicles, Pedestrians In Sangam Vihar; 8 Dead, 36 Injured | VIDEO",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/india/delhi-dtc-bus-accident-fresh-cctv-footage-shows-speeding-electric-bus-ramming-into-vehicles-pedestrians-in-sangam-vihar-8-dead-36-injured-video",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T11:32:46Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "A major bus accident involving 8 deaths and 36 injuries in Delhi highlights operational and safety risks for public transport infrastructure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 79,
+      "triage_reason": "A major bus accident involving 8 deaths and 36 injuries in Delhi highlights operational and safety risks for public transport infrastructure.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 0,
+        "recency": 1,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Delhi Transport Corporation",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-094",
+      "headline": "Video: Plane returns to Indonesian airport shortly after takeoff due to cabin fire",
+      "headline_en": null,
+      "url": "https://www.khaleejtimes.com/business/aviation/fire-smoke-indonestian-pelita-air-plane-returns-airport",
+      "source_name": "Khaleej Times — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-24T11:31:32Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "A cabin fire on a commercial flight is a significant operational and safety incident.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 79,
+      "triage_reason": "A cabin fire on a commercial flight is a significant operational and safety incident.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 0,
+        "recency": 1,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1373,211 +1863,33 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261225-073",
-      "headline": "'Rahul Gandhi Sabko Traitor Bolte Hain...' Union Minister Amit Shah Targets LoP After Performing Bhoomi Pujan Of Telecom Manufacturing Zone In Gwalior | VIDEO",
+      "inbox_id": "INB-20261225-086",
+      "headline": "Lok Sabha passes three GST amendment bills; arrest powers, prosecution threshold and tax notices in focus",
       "headline_en": null,
-      "url": "https://www.freepressjournal.in/bhopal/rahul-gandhi-sabko-traitor-bolte-hain-union-minister-amit-shah-targets-lop-after-performing-bhoomi-pujan-of-telecom-manufacturing-zone-in-gwalior-video",
-      "source_name": "Free Press Journal",
+      "url": "https://www.businesstoday.in/latest/economy/story/lok-sabha-passes-three-gst-amendment-bills-arrest-powers-prosecution-threshold-and-tax-notices-in-focus-575574-2026-12-24?utm_source=rssfeed",
+      "source_name": "Business Today",
       "input_nature": "news_headline",
-      "found_at": "2026-12-24T11:50:10Z",
+      "found_at": "2026-12-24T11:44:10Z",
       "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "A new telecom manufacturing zone is being established in Gwalior, India.",
+      "prelim_note": "The passage of GST amendment bills in India introduces stricter arrest powers and lower prosecution thresholds, increasing regulatory risk for businesses.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
-      "triage_score": 73,
-      "triage_reason": "A new telecom manufacturing zone is being established in Gwalior, India.",
+      "triage_score": 77,
+      "triage_reason": "The passage of GST amendment bills in India introduces stricter arrest powers and lower prosecution thresholds, increasing regulatory risk for businesses.",
       "region": "IN",
       "relevance": "material",
-      "materiality_pre_score": 60,
+      "materiality_pre_score": 65,
       "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 1,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-079",
-      "headline": "China’s central bank, securities watchdog vow coordination to stabilise stock market",
-      "headline_en": null,
-      "url": "https://www.scmp.com/business/banking-finance/article/3379283/chinas-central-bank-securities-watchdog-vow-coordination-stabilise-stock-market",
-      "source_name": "South China Morning Post",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T11:49:37Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "China's central bank and securities watchdog have pledged coordination to stabilize the stock market.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 73,
-      "triage_reason": "China's central bank and securities watchdog have pledged coordination to stabilize the stock market.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
+        "materiality": 65,
         "source_tier": 0,
         "scope": 2,
-        "event": 0,
+        "event": 4,
         "size": 0,
         "recency": 1,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-015",
-      "headline": "Poundland bidder Xyra joins race for Poundstretcher",
-      "headline_en": null,
-      "url": "https://www.cityam.com/poundland-bidder-xyra-joins-race-for-poundstretcher/",
-      "source_name": "City A.M.",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T12:49:08Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "Xyra has joined the race to acquire Poundstretcher.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 71,
-      "triage_reason": "Xyra has joined the race to acquire Poundstretcher.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
-        "recency": 2,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Poundstretcher",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-022",
-      "headline": "Two Indian crew missing, three injured after projectile strikes oil tanker off Oman",
-      "headline_en": null,
-      "url": "https://gulfnews.com/world/gulf/oman/two-indian-crew-missing-three-injured-after-projectile-strikes-oil-tanker-off-oman-1.500795222",
-      "source_name": "Gulf News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T12:39:54Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "A projectile strike on an oil tanker off Oman represents a supply chain and security risk to global energy shipping.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 67,
-      "triage_reason": "A projectile strike on an oil tanker off Oman represents a supply chain and security risk to global energy shipping.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": -22,
-        "event": 2,
-        "size": 0,
-        "recency": 2,
         "materiality_label_floor": 5,
         "quantified": 0,
         "boost_weight": 1,
-        "scope_id": "commodity",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "secondary",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-078",
-      "headline": "Safe Harbour Stays, AI Policy Next: Vaishnaw’s Big Message To Tech Platforms",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/technology/safe-harbour-stays-ai-policy-next-vaishnaw-s-big-message-to-tech-platforms-12508620#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T11:49:55Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "The Indian government is signaling upcoming AI policy changes and maintaining safe harbor provisions for tech platforms.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 67,
-      "triage_reason": "The Indian government is signaling upcoming AI policy changes and maintaining safe harbor provisions for tech platforms.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 1,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
         "scope_id": "policy",
         "source_tier_id": "news",
         "event_id": "regulatory",
@@ -1585,49 +1897,6 @@
       },
       "event_types": [
         "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-060",
-      "headline": "Core inflation in Japan’s capital accelerates, cements case for more BOJ hikes",
-      "headline_en": null,
-      "url": "https://www.straitstimes.com/business/core-inflation-in-japans-capital-accelerates-cements-case-for-more-boj-hikes",
-      "source_name": "The Straits Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-25T00:18:00Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "BOJ core inflation acceleration in Tokyo signals higher near-term rate-hike probability, affecting equity cost-of-capital repricing; no confirmed decision stated.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 65,
-      "triage_reason": "BOJ core inflation acceleration in Tokyo signals higher near-term rate-hike probability, affecting equity cost-of-capital repricing; no confirmed decision stated.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 58,
-      "rank_factors": {
-        "materiality": 58,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
       ],
       "issuer_linkage": "macro",
       "companies": [],
@@ -1637,289 +1906,55 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261225-080",
-      "headline": "Ambrane apologizes for power bank labelling lapses, gets back BIS registration",
+      "inbox_id": "INB-20261225-083",
+      "headline": "Knowledge Net enters into agreement with Alinma Bank’s subsidiary",
       "headline_en": null,
-      "url": "https://www.livemint.com/industry/ambrane-apologizes-power-bank-labelling-lapses-gets-back-bis-registration-typographical-error-power-ratings-11798100915988.html",
-      "source_name": "Mint",
+      "url": "https://english.mubasher.info/news/21594761/Knowledge-Net-enters-into-agreement-with-Alinma-Bank-s-subsidiary",
+      "source_name": "Mubasher — Saudi Tadawul (TDWL) News, English",
       "input_nature": "news_headline",
-      "found_at": "2026-12-24T11:48:18Z",
+      "found_at": "2026-12-24T11:47:40Z",
       "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "Ambrane regained its BIS registration after apologizing for labeling lapses.",
+      "prelim_note": "Knowledge Net has entered into a commercial agreement with a subsidiary of Alinma Bank, likely impacting revenue.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
-      "triage_score": 65,
-      "triage_reason": "Ambrane regained its BIS registration after apologizing for labeling lapses.",
-      "region": "IN",
+      "triage_score": 75,
+      "triage_reason": "Knowledge Net has entered into a commercial agreement with a subsidiary of Alinma Bank, likely impacting revenue.",
+      "region": "OTHER",
       "relevance": "material",
       "materiality_pre_score": 55,
       "rank_factors": {
         "materiality": 55,
         "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 1,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Ambrane",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-034",
-      "headline": "Anthropic Adds Trump’s “Super Intelligence” to Its IPO Filing After an SEC Letter",
-      "headline_en": null,
-      "url": "https://247wallst.com/investing/2026/12/24/anthropic-adds-trumps-super-intelligence-to-its-ipo-filing-after-an-sec-letter/",
-      "source_name": "24/7 Wall St.",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T12:32:42Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "Anthropic updated its IPO filing following an SEC inquiry regarding its AI technology.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 64,
-      "triage_reason": "Anthropic updated its IPO filing following an SEC inquiry regarding its AI technology.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 2,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Anthropic",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-049",
-      "headline": "UAE condemns hostile Iranian attack targeting Qatar LNG tanker",
-      "headline_en": null,
-      "url": "https://www.khaleejtimes.com/uae/uae-condemns-iranian-attack-qatar-lng-tanker-al-shamal-arabian-gulf",
-      "source_name": "Khaleej Times — UAE",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T12:10:55Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "A hostile attack on a Qatar LNG tanker by Iran represents a major geopolitical escalation and a potential supply shock to energy markets.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 64,
-      "triage_reason": "A hostile attack on a Qatar LNG tanker by Iran represents a major geopolitical escalation and a potential supply shock to energy markets.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": -22,
-        "event": 0,
-        "size": 0,
-        "recency": 1,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "commodity",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-068",
-      "headline": "First Avenue exits investment in SAR 70m total sale agreement",
-      "headline_en": null,
-      "url": "https://english.mubasher.info/news/21594767/First-Avenue-exits-investment-in-SAR-70m-total-sale-agreement",
-      "source_name": "Mubasher — Saudi Tadawul (TDWL) News, English",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T11:53:07Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "First Avenue exited an investment in a SAR 70 million total sale agreement.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 64,
-      "triage_reason": "First Avenue exited an investment in a SAR 70 million total sale agreement.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
         "scope": 5,
-        "event": 9,
+        "event": 0,
         "size": -1,
         "recency": 1,
-        "materiality_label_floor": 0,
+        "materiality_label_floor": 15,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "multi_name",
         "source_tier_id": "news",
-        "event_id": "mna",
+        "event_id": null,
         "size_bucket": "small"
       },
       "event_types": [
-        "mna"
+        "commercial"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "First Avenue",
+          "name": "Knowledge Net",
+          "ticker": null,
+          "listing_country": "SA"
+        },
+        {
+          "name": "Alinma Bank",
           "ticker": null,
           "listing_country": "SA"
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-014",
-      "headline": "IndiGo extends suspension of Riyadh flights till Jan 15 next year",
-      "headline_en": null,
-      "url": "https://www.deccanherald.com/india/indigo-extends-suspension-of-riyadh-flights-till-jan-15-next-year-4266470",
-      "source_name": "Deccan Herald",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T12:48:39Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "IndiGo extended the suspension of flights to Riyadh until January 15.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 62,
-      "triage_reason": "IndiGo extended the suspension of flights to Riyadh until January 15.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 2,
-        "recency": 2,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "IndiGo",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-029",
-      "headline": "Adani Airports Will Not Shift Flights From Mumbai Airport To NMIA; Terminal 1 To Be Redeveloped In Phases, Says CM Devendra Fadnavis | VIDEO",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/mumbai/adani-airports-will-not-shift-flights-from-mumbai-airport-to-nmia-terminal-1-to-be-redeveloped-in-phases-says-cm-devendra-fadnavis-video",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T12:37:45Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "Adani Airports confirmed that Mumbai Airport operations will remain unchanged and Terminal 1 redevelopment will be phased.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 62,
-      "triage_reason": "Adani Airports confirmed that Mumbai Airport operations will remain unchanged and Terminal 1 redevelopment will be phased.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 2,
-        "recency": 2,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Adani Enterprises",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -362548,9 +362583,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2142,
-    "news_picked_today": 83,
-    "news_dropped_today": 181
+    "news_seen_today": 2457,
+    "news_picked_today": 103,
+    "news_dropped_today": 257
   },
   "book_momentum": {
     "live_count": 8,
