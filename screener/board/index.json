@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T04:43:04Z",
+  "generated_at": "2026-12-25T04:44:53Z",
   "inbox": [
     {
       "inbox_id": "INB-20261225-190",
@@ -322000,6 +322000,79 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-bf27380de6a0",
+      "idea_version": "IDEAV-ad06a2664ca3efa9",
+      "idea_version_started_at": "2026-12-25T04:43:40Z",
+      "ticker": "CHOLAFIN",
+      "company": "Cholamandalam Investment and Finance Company",
+      "exchange": "NSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company is diluting existing shareholders by raising Rs 5,000 crore via a Qualified Institutional Placement (QIP), which increases the share count and exerts downward pressure on earnings per share.",
+      "why_now": "The QIP issuance was confirmed on 2026-12-25, and the market typically reacts to the dilution impact immediately following the pricing announcement.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 16,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-bd23c6d04225"
+      ],
+      "primary_source_event_id": "EVT-bd23c6d04225",
+      "source_headlines": [
+        "Chola Finance Raises Rs 5,000 Crore Via QIP, Issues Shares At 1.42% Discount To Floor Price"
+      ],
+      "source_headline": "Chola Finance Raises Rs 5,000 Crore Via QIP, Issues Shares At 1.42% Discount To Floor Price",
+      "source_url": "https://www.ndtvprofit.com/business/chola-finance-qip-company-raises-rs-5-000-crore-through-shares-debentures-12510869#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "materiality_max": 89,
+      "newest_source_at": "2026-12-25T04:16:25Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-25T04:43:40Z",
+      "updated_at": "2026-12-25T04:43:40Z",
+      "decay_at": "2026-12-26T16:16:25Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-92e83afd6cf7",
       "idea_version": "IDEAV-7d273de5b160450b",
       "idea_version_started_at": "2026-12-25T03:53:47Z",
@@ -362831,8 +362904,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3627,
-    "live_count": 54,
+    "surfaced_total": 3628,
+    "live_count": 55,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
