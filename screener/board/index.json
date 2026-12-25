@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T01:19:18Z",
+  "generated_at": "2026-12-25T01:28:39Z",
   "inbox": [
     {
       "inbox_id": "INB-20261225-048",
@@ -767,6 +767,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-170",
+      "headline": "BYD Fang Cheng Bao surpasses 700,000 cumulative sales as 2026 volume more than doubles",
+      "headline_en": null,
+      "url": "https://cnevpost.com/2026/12/25/byd-fang-cheng-bao-surpasses-700000-cumulative-sales/?ref=rss",
+      "source_name": "CnEVPost",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-25T01:22:13Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "BYD reported cumulative sales of 700,000 units for its Fang Cheng Bao brand and expects 2026 volume to more than double.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "BYD reported cumulative sales of 700,000 units for its Fang Cheng Bao brand and expects 2026 volume to more than double.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "BYD",
+          "ticker": null,
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1899,49 +1948,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-151",
-      "headline": "Big Short’s Michael Burry Places a Bet on British Housing Market",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-24/big-short-s-michael-burry-places-a-bet-on-british-housing-market",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T10:32:04Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "Michael Burry's investment firm has taken a position in the British housing market, signaling a macro-thematic bet.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 83,
-      "triage_reason": "Michael Burry's investment firm has taken a position in the British housing market, signaling a macro-thematic bet.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 1,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "ownership_activist",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -362720,9 +362726,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2850,
-    "news_picked_today": 176,
-    "news_dropped_today": 459
+    "news_seen_today": 2877,
+    "news_picked_today": 178,
+    "news_dropped_today": 484
   },
   "book_momentum": {
     "live_count": 8,
