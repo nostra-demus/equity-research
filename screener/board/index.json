@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T08:39:34Z",
+  "generated_at": "2026-12-25T08:41:38Z",
   "inbox": [
     {
       "inbox_id": "INB-20261225-231",
@@ -318869,79 +318869,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-301c9958417a",
-      "idea_version": "IDEAV-1349af61b5668a9f",
-      "idea_version_started_at": "2026-12-25T01:10:07Z",
-      "ticker": "META",
-      "company": "Meta Platforms",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The Dutch court-ordered ban on smart glasses sales creates a regulatory precedent that could force costly product modifications or market withdrawals across the EU.",
-      "why_now": "The ruling was issued on 2026-12-24, creating an immediate compliance and revenue risk for the hardware segment.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 72,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 16,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 10,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-08e19d1d34bd",
-        "EVT-efbddb096492",
-        "EVT-fdca04538fb0"
-      ],
-      "primary_source_event_id": "EVT-08e19d1d34bd",
-      "source_headlines": [
-        "Meta Smart Glasses Banned in Netherlands on Privacy Concerns",
-        "Dutch court orders Meta to halt smart glasses sales over privacy fears",
-        "Meta ordered to stop selling smart glasses in the Netherlands"
-      ],
-      "source_headline": "Meta Smart Glasses Banned in Netherlands on Privacy Concerns",
-      "source_url": "https://www.bloomberg.com/news/articles/2026-12-24/meta-smart-glasses-banned-in-netherlands-over-privacy-concerns-my1k4dgu",
-      "source_name": "Bloomberg",
-      "materiality_max": 84,
-      "newest_source_at": "2026-12-24T12:49:18Z",
-      "prior_coverage": {
-        "has_run": true,
-        "latest_run": "analyses/META_2026-08-31",
-        "latest_decision": null,
-        "data_pool_present": true
-      },
-      "surfaced_at": "2026-12-25T01:10:07Z",
-      "updated_at": "2026-12-25T01:10:07Z",
-      "decay_at": "2026-12-26T00:49:18Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-d09bd1ad9f7e",
       "idea_version": "IDEAV-2d33df912ff5ca16",
       "idea_version_started_at": "2026-12-24T17:53:31Z",
@@ -319637,6 +319564,76 @@
       "surfaced_at": "2026-12-25T00:45:05Z",
       "updated_at": "2026-12-25T00:45:05Z",
       "decay_at": "2026-12-25T23:42:29Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-301c9958417a",
+      "idea_version": "IDEAV-e89d8776ecf5128b",
+      "idea_version_started_at": "2026-12-25T08:40:21Z",
+      "ticker": "META",
+      "company": "Meta Platforms, Inc.",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A Dutch court ban on Meta smart glasses sales sets an adverse regulatory and privacy enforcement precedent within the European Union.",
+      "why_now": "Court ruling published on December 25, 2026, enforcing an immediate regional sales ban.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 62,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 16,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "policy_conditional",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-6d4df87cc30a"
+      ],
+      "primary_source_event_id": "EVT-6d4df87cc30a",
+      "source_headlines": [
+        "Dutch court bans sales of Meta glasses in the Netherlands over privacy concerns"
+      ],
+      "source_headline": "Dutch court bans sales of Meta glasses in the Netherlands over privacy concerns",
+      "source_url": "https://mainichi.jp/english/articles/20261225/p2g/00m/0in/032000c",
+      "source_name": "The Mainichi",
+      "materiality_max": 89,
+      "newest_source_at": "2026-12-25T07:57:39Z",
+      "prior_coverage": {
+        "has_run": true,
+        "latest_run": "analyses/META_2026-08-31",
+        "latest_decision": null,
+        "data_pool_present": true
+      },
+      "surfaced_at": "2026-12-25T01:10:07Z",
+      "updated_at": "2026-12-25T08:40:21Z",
+      "decay_at": "2026-12-26T19:57:39Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -324859,78 +324856,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-dbfdf833612b",
-      "idea_version": "IDEAV-ccb545d48648b609",
-      "idea_version_started_at": "2026-12-22T12:02:49Z",
-      "ticker": "RKT",
-      "company": "Reckitt Benckiser Group",
-      "exchange": "LSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company lowered its revenue outlook due to weakening sales in China, which represents a significant headwind for its consumer health and hygiene segments.",
-      "why_now": "The guidance update was released today, December 22, 2026.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-ce9902128e7c"
-      ],
-      "primary_source_event_id": "EVT-ce9902128e7c",
-      "source_headlines": [
-        "Reckitt updates revenue outlook as China sales weaken"
-      ],
-      "source_headline": "Reckitt updates revenue outlook as China sales weaken",
-      "source_url": "https://ukinvestormagazine.co.uk/reckitt-updates-revenue-outlook-as-china-sales-weaken/",
-      "source_name": "UK Investor Magazine",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-22T08:20:44Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-22T12:02:49Z",
-      "updated_at": "2026-12-22T12:02:49Z",
-      "decay_at": "2026-12-23T20:20:44Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-6a108fe22512",
       "idea_version": "IDEAV-ad4bbfe830368c3e",
       "idea_version_started_at": "2026-12-23T04:26:45Z",
@@ -325803,9 +325728,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 543,
+    "total_count": 542,
     "shown_count": 498,
-    "hidden_count": 45,
+    "hidden_count": 44,
     "side_counts": {
       "long": {
         "total_count": 278,
@@ -325813,23 +325738,23 @@
         "hidden_count": 28
       },
       "short": {
-        "total_count": 267,
+        "total_count": 266,
         "shown_count": 250,
-        "hidden_count": 17
+        "hidden_count": 16
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 3035,
-      "oldest_retained_at": "2026-12-06T10:28:53Z",
+      "evicted_count": 3036,
+      "oldest_retained_at": "2026-12-06T11:10:03Z",
       "side_counts": {
         "long": {
           "evicted_count": 1902,
           "oldest_retained_at": "2026-12-13T20:05:45Z"
         },
         "short": {
-          "evicted_count": 1137,
-          "oldest_retained_at": "2026-12-06T10:28:53Z"
+          "evicted_count": 1138,
+          "oldest_retained_at": "2026-12-06T11:10:03Z"
         }
       }
     },
@@ -329166,8 +329091,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-23T20:20:44Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-25T08:40:35Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
