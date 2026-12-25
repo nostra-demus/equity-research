@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T01:11:41Z",
+  "generated_at": "2026-12-25T01:19:18Z",
   "inbox": [
     {
       "inbox_id": "INB-20261225-048",
@@ -321585,78 +321585,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-409903d96751",
-      "idea_version": "IDEAV-1e81b8c8166ad785",
-      "idea_version_started_at": "2026-12-23T14:52:55Z",
-      "ticker": "01053",
-      "company": "Chongqing Iron & Steel",
-      "exchange": "HKEX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company faces a high risk of delisting as its A-share price has fallen below the RMB1 threshold, triggering a formal risk warning.",
-      "why_now": "The risk warning was filed today, December 23, 2026.",
-      "conviction": 80,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-a075e93b7a55"
-      ],
-      "primary_source_event_id": "EVT-a075e93b7a55",
-      "source_headlines": [
-        "CHONGQING IRON (01053): FIRST RISK WARNING ANNOUNCEMENT IN RELATION TO THE POSSIBLE TERMINATION OF LISTING OF THE COMPANY'S A SHARES DUE TO SHARE PRICE BELOW RMB1"
-      ],
-      "source_headline": "CHONGQING IRON (01053): FIRST RISK WARNING ANNOUNCEMENT IN RELATION TO THE POSSIBLE TERMINATION OF LISTING OF THE COMPANY'S A SHARES DUE TO SHARE PRICE BELOW RMB1",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1223/2026122301237.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-23T13:14:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-23T14:52:55Z",
-      "updated_at": "2026-12-23T14:52:55Z",
-      "decay_at": "2026-12-25T01:14:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-d14dfb07ecab",
       "idea_version": "IDEAV-a3af7b1674d5edeb",
       "idea_version_started_at": "2026-12-25T00:45:05Z",
@@ -323562,6 +323490,78 @@
       "surfaced_at": "2026-12-23T01:14:43Z",
       "updated_at": "2026-12-23T01:14:43Z",
       "decay_at": "2026-12-24T12:18:57Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-409903d96751",
+      "idea_version": "IDEAV-1e81b8c8166ad785",
+      "idea_version_started_at": "2026-12-23T14:52:55Z",
+      "ticker": "01053",
+      "company": "Chongqing Iron & Steel",
+      "exchange": "HKEX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company faces a high risk of delisting as its A-share price has fallen below the RMB1 threshold, triggering a formal risk warning.",
+      "why_now": "The risk warning was filed today, December 23, 2026.",
+      "conviction": 80,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-a075e93b7a55"
+      ],
+      "primary_source_event_id": "EVT-a075e93b7a55",
+      "source_headlines": [
+        "CHONGQING IRON (01053): FIRST RISK WARNING ANNOUNCEMENT IN RELATION TO THE POSSIBLE TERMINATION OF LISTING OF THE COMPANY'S A SHARES DUE TO SHARE PRICE BELOW RMB1"
+      ],
+      "source_headline": "CHONGQING IRON (01053): FIRST RISK WARNING ANNOUNCEMENT IN RELATION TO THE POSSIBLE TERMINATION OF LISTING OF THE COMPANY'S A SHARES DUE TO SHARE PRICE BELOW RMB1",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1223/2026122301237.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-23T13:14:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-23T14:52:55Z",
+      "updated_at": "2026-12-23T14:52:55Z",
+      "decay_at": "2026-12-25T01:14:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -325660,9 +325660,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 549,
+    "total_count": 550,
     "shown_count": 498,
-    "hidden_count": 51,
+    "hidden_count": 52,
     "side_counts": {
       "long": {
         "total_count": 279,
@@ -325670,9 +325670,9 @@
         "hidden_count": 29
       },
       "short": {
-        "total_count": 272,
+        "total_count": 273,
         "shown_count": 250,
-        "hidden_count": 22
+        "hidden_count": 23
       }
     },
     "retention": {
@@ -325691,6 +325691,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-409903d96751",
+        "idea_version": "IDEAV-1e81b8c8166ad785",
+        "idea_version_started_at": "2026-12-23T14:52:55Z",
+        "ticker": "01053",
+        "company": "Chongqing Iron & Steel",
+        "exchange": "HKEX",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company faces a high risk of delisting as its A-share price has fallen below the RMB1 threshold, triggering a formal risk warning.",
+        "why_now": "The risk warning was filed today, December 23, 2026.",
+        "conviction": 80,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 21,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "priced-in risk",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "priced",
+        "thesis_type": "balance_sheet_survival",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-a075e93b7a55"
+        ],
+        "primary_source_event_id": "EVT-a075e93b7a55",
+        "source_headlines": [
+          "CHONGQING IRON (01053): FIRST RISK WARNING ANNOUNCEMENT IN RELATION TO THE POSSIBLE TERMINATION OF LISTING OF THE COMPANY'S A SHARES DUE TO SHARE PRICE BELOW RMB1"
+        ],
+        "source_headline": "CHONGQING IRON (01053): FIRST RISK WARNING ANNOUNCEMENT IN RELATION TO THE POSSIBLE TERMINATION OF LISTING OF THE COMPANY'S A SHARES DUE TO SHARE PRICE BELOW RMB1",
+        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1223/2026122301237.pdf",
+        "source_name": "HKEXnews (HK Exchange Filing)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-23T13:14:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-23T14:52:55Z",
+        "updated_at": "2026-12-23T14:52:55Z",
+        "decay_at": "2026-12-25T01:14:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-25T01:14:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-b5aed9a29a78",
         "idea_version": "IDEAV-d980781a7dde74d6",
@@ -362621,85 +362696,12 @@
         "archived_at": "2026-12-08T20:44:48Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-1599e03dbe83",
-        "idea_version": "IDEAV-d22a9287002dbebb",
-        "idea_version_started_at": "2026-12-05T14:28:37Z",
-        "ticker": "ACHR",
-        "company": "Archer Aviation",
-        "exchange": "NYSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "Laying off 20% of its workforce immediately after closing a deal with Boeing signals severe underlying cost distress and execution hurdles for the eVTOL developer.",
-        "why_now": "Workforce reduction reported on December 5, 2026, just days after the Boeing transaction closed.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-f30c02575cc1"
-        ],
-        "primary_source_event_id": "EVT-f30c02575cc1",
-        "source_headlines": [
-          "Archer Aviation Is Laying Off 20% of Its Workforce Days After Closing Its Boeing Deal"
-        ],
-        "source_headline": "Archer Aviation Is Laying Off 20% of Its Workforce Days After Closing Its Boeing Deal",
-        "source_url": "https://247wallst.com/investing/2026/12/05/archer-aviation-is-laying-off-20-of-its-workforce-days-after-closing-its-boeing-deal/",
-        "source_name": "24/7 Wall St.",
-        "materiality_max": 99,
-        "newest_source_at": "2026-12-05T14:13:02Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-05T14:28:37Z",
-        "updated_at": "2026-12-05T14:28:37Z",
-        "decay_at": "2026-12-07T02:13:02Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-08T20:44:48Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3617,
-    "live_count": 46,
+    "live_count": 45,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -362718,7 +362720,7 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2834,
+    "news_seen_today": 2850,
     "news_picked_today": 176,
     "news_dropped_today": 459
   },
