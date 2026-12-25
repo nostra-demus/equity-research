@@ -1842,6 +1842,93 @@ def test_forecast_resolution_coverage():
           f"a row only the superseded _v1 carried does not set the bucket (got {out6['forecast_resolution']['unscored']})")
 
 
+def test_disputed_verdicts():
+    # CLAUDE.md §3/§19 — the Brier reads only the latest review, so an earlier miss that a later review
+    # flips or walks back leaves no trace in the score. The scoreboard must name it and re-score it.
+    own = {"prior_status": "falsified", "reason": "the first read used a 2023 filing for a 2026 event"}
+
+    def run(*reads, prob=60, pred="p"):
+        """One forecast, one review per read; a read is a status or (status, supersedes_prior_resolution)."""
+        reviews = []
+        for m, rd in enumerate(reads, start=1):
+            st, sup = rd if isinstance(rd, tuple) else (rd, None)
+            row = {"prediction": "p", "status": st}
+            if sup:
+                row["supersedes_prior_resolution"] = sup
+            reviews.append({"review_date": f"2026-0{m}-01", "review_window": "ad-hoc", "forecast_results": [row]})
+        rec = {"ticker": "T", "forecast_ledger": [{"prediction": pred, "probability": prob}]}
+        return C.disputed_verdicts(rec, reviews, C.match_resolved_forecasts(rec, reviews))
+
+    for reads, want in [
+        (("falsified",), None),
+        (("still open", "falsified"), None),
+        (("falsified", "falsified"), None),
+        (("falsified", "confirmed"), ("reversed", "falsified")),
+        (("confirmed", "falsified"), ("reversed", "confirmed")),
+        (("falsified", "not assessable"), ("walked_back", "falsified")),
+        (("falsified", "not assessable", "still open"), ("walked_back", "falsified")),
+        (("confirmed", "expired"), ("reversed", "confirmed")),           # expired scores as a miss
+        (("falsified", "expired"), None),                                # same outcome, no conflict
+        (("falsified", "not assessable", "falsified"), None),            # the record came back to it
+        (("falsified", ("not assessable", own)), None),                  # openly withdrawn
+        (("falsified", ("still open", own), "confirmed"), None),         # ...and later settled afresh
+        (("falsified", ("confirmed", own)), None),
+        (("falsified", ("confirmed", {"reason": "  "})), ("reversed", "falsified")),
+        (("falsified", "confirmed", "confirmed"), ("reversed", "falsified")),  # repeating it is not owning it
+        (("falsified", "confirmed", ("confirmed", own)), None),          # a later review settles the silence
+        (("falsified", "confirmed", ("confirmed", dict(own, prior_status="confirmed"))), ("reversed", "falsified")),
+        (("confirmed", "falsified", "confirmed"), ("reversed", "falsified")),
+    ]:
+        got = run(*reads)["disputed"]
+        kind = (got[0]["kind"], got[0]["earlier_status"]) if got else None
+        check(kind == want and len(got) <= 1, f"{[r if isinstance(r, str) else r[0] + '+owned' for r in reads]} → {want} (got {kind})")
+
+    para = run("falsified", "still open", pred="something else")
+    check(not para["disputed"] and [u["status"] for u in para["unlinked"]] == ["falsified"],
+          "a settled row that joins to no forecast is named as unlinked, never guessed; an open one is not listed")
+    rec = {"forecast_ledger": [{"prediction": "p", "probability": 60}]}
+    v1 = {"review_date": "2026-01-01", "review_window": "30d", "forecast_results": [{"prediction": "p", "status": "falsified"}]}
+    v2 = dict(v1, forecast_results=[{"prediction": "p", "status": "confirmed"}])
+    check(C.disputed_verdicts(rec, [v1, v2], []) == {"disputed": [], "unlinked": []},
+          "a same-day correction replaces its earlier version, so it is not a dispute")
+    junk = {"review_date": ["x"], "review_window": "30d", "forecast_results": [5, {"status": ["confirmed"]}, {"forecast_index": 9, "status": "confirmed"}]}
+    check(len(C.disputed_verdicts(rec, ["junk", junk, {"forecast_results": "no"}], [])["unlinked"]) == 1,
+          "malformed reviews and rows never crash")
+
+    # End to end: 10 confirmed at 60% → 10 × 0.16 = 1.6. R0 was a miss first (scored now), and R1 carries a
+    # second forecast (80%) that was a miss and is now "not assessable" (out of the sample).
+    standing, by_run = [], {}
+    for i in range(10):
+        rr = f"analyses/R{i}_2026-06-01"
+        ledger = [{"prediction": f"p{i}", "probability": 60}] + ([{"prediction": "w", "probability": 80}] if i == 1 else [])
+        early = [{"prediction": "p0", "status": "falsified"}] if i == 0 else [{"prediction": "w", "status": "falsified"}] if i == 1 else []
+        late = [{"prediction": f"p{i}", "status": "confirmed"}] + ([{"prediction": "w", "status": "not assessable"}] if i == 1 else [])
+        standing.append({"run_root": rr, "record": {"ticker": f"R{i}", "decision": "Watchlist",
+                         "decision_date": "2026-06-01", "basket": "Watchlist", "forecast_ledger": ledger}})
+        by_run[rr] = [{"review_date": "2026-07-01", "review_window": "30d", "forecast_results": early},
+                      {"review_date": "2026-09-01", "review_window": "90d", "forecast_results": late}]
+    build = lambda st: C.build(standing=st, today="2026-09-18", reviews_provider=lambda r: by_run[r])
+    out = build(standing)
+    dv = out["disputed_verdicts"]
+    check(out["calibration"]["brier"] == 0.16 and out["calibration"]["n"] == 10, "the Brier itself never moves")
+    check((dv["n_disputed"], dv["n_reversed"], dv["n_walked_back"]) == (2, 1, 1), f"one of each kind (got {dv})")
+    # R0 swaps 0.4² for 0.6²; R1's forecast is added at 0.8² → (1.6 − 0.16 + 0.36 + 0.64) / 11
+    check(dv["brier_if_earlier_verdicts_stand"] == {"brier": round(2.44 / 11, 6), "n": 11, "n_disputed_applied": 2},
+          f"alternative Brier pinned to hand arithmetic (got {dv['brier_if_earlier_verdicts_stand']})")
+    check("2 disputed verdict(s) (Brier 0.221818 on the earlier reads)" in out["verdict"]
+          and "the Brier would be 0.221818 over 11" in out["honesty_statement"], "the caveat travels with the quoted Brier")
+    md = C.render_markdown(dict(out))
+    check("| R1 | 2026-06-01 | 2 | 80% | falsified (2026-07-01) | not assessable (2026-09-01) | no | w |" in md,
+          "markdown names the disputed forecast")
+    few = build(standing[:3])
+    check(few["disputed_verdicts"]["n_disputed"] == 2 and few["disputed_verdicts"]["brier_if_earlier_verdicts_stand"] is None
+          and "the Brier would be" not in C.render_markdown(dict(few)), "a withheld Brier gets no alternative; counts stay")
+    standing[1]["integrity"] = {"status": "provisional", "verdict": "Material issues"}
+    check(build(standing)["disputed_verdicts"]["n_walked_back"] == 0, "provisional runs stay out, as they do for the Brier")
+    clean = build(standing[2:])
+    check("_None — no later review silently changed" in C.render_markdown(dict(clean)), "a clean record says so")
+
+
 def test_resolution_markdown_newline_prediction_stays_one_row():
     # GFM table rule (CommonMark GFM §Tables): a table row is a SINGLE line; a literal newline in a
     # free-text cell splits the row and breaks the table. Regression for the gemini-code-assist finding on
@@ -1937,7 +2024,7 @@ def main():
                test_reported_return_identity_basis_finite_and_rounding,
                test_reported_return_earliest_tracking_anchor,
                test_reported_return_changes_preserve_forecast_calibration,
-               test_forecast_resolution_coverage,
+               test_forecast_resolution_coverage, test_disputed_verdicts,
                test_resolution_markdown_newline_prediction_stays_one_row,
                test_resolution_coverage_sort_mixed_run_key_no_crash):
         print(f"[{fn.__name__}]")
