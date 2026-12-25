@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T08:15:31Z",
+  "generated_at": "2026-12-25T08:23:52Z",
   "inbox": [
     {
       "inbox_id": "INB-20261225-231",
@@ -1182,6 +1182,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261225-251",
+      "headline": "TCS, TPG step up data centre bet with fresh ₹850 crore investment",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/tcs-tpg-step-up-ai-data-centre-investment-india-it-services-company-hcl-tech-11798173168872.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-25T08:10:04Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "TCS and TPG are investing ₹850 crore in a new data center project.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "TCS and TPG are investing ₹850 crore in a new data center project.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tata Consultancy Services",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "TPG",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261225-245",
       "headline": "Samsung Southwest Asia CEO JB Park, Senior Executives Summoned By DRI In Alleged OLED TV Import Duty Evasion Case: Report",
       "headline_en": null,
@@ -1882,55 +1936,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-233",
-      "headline": "Zydus Group signs MoU to set up research-focused life sciences university in Gujarat",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/news/education/zydus-group-signs-mou-to-set-up-research-focused-life-sciences-university-in-gujarat/article71855744.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-25T07:16:22Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "Zydus Group signed an MoU to establish a research-focused life sciences university in Gujarat.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Zydus Group signed an MoU to establish a research-focused life sciences university in Gujarat.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Zydus Group",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -362853,9 +362858,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3968,
-    "news_picked_today": 363,
-    "news_dropped_today": 1388
+    "news_seen_today": 3999,
+    "news_picked_today": 366,
+    "news_dropped_today": 1416
   },
   "book_momentum": {
     "live_count": 8,
