@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-25T02:52:50Z",
+  "generated_at": "2026-12-25T03:02:12Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261225-185",
+      "headline": "Altria Just Made a ‘Best and Final’ $40 Billion Offer for a British Rival. A 70-Year-Old Bought 2,000 Shares the Day Before the FDA’s 2017 Nicotine Shock, and It Took Almost Nine Years to Get His Price Back",
+      "headline_en": null,
+      "url": "https://247wallst.com/investing/2026/12/24/altria-just-made-a-best-and-final-40-billion-offer-for-a-british-rival-a-70-year-old-bought-2000-shares-the-day-before-the-fdas-2017-nicotine-shock-and-it-took-almost-nine-years-to-get-his-p/",
+      "source_name": "24/7 Wall St.",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-25T02:47:00Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "Altria has made a $40 billion acquisition offer for a British rival.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Altria has made a $40 billion acquisition offer for a British rival.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Altria",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261225-172",
       "headline": "Bank of India suspends digital banking services amid cyberattack attempts",
@@ -1886,60 +1935,6 @@
           "name": "Toyota",
           "ticker": null,
           "listing_country": "JP"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-103",
-      "headline": "Former Nvidia Partner Megaspeed Faces Criminal Charges in Singapore",
-      "headline_en": null,
-      "url": "https://www.wsj.com/world/asia/former-nvidia-partner-megaspeed-faces-criminal-charges-in-singapore-28112c09?mod=rss_worldnews",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T11:19:00Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "Criminal charges against a former Nvidia partner for potential export violations can impact Nvidia's supply chain and regulatory risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 84,
-      "triage_reason": "Criminal charges against a former Nvidia partner for potential export violations can impact Nvidia's supply chain and regulatory risk.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 62,
-      "rank_factors": {
-        "materiality": 62,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 6,
-        "size": 2,
-        "recency": 1,
-        "materiality_label_floor": 8,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "secondary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": "NVDA",
-          "listing_country": "US"
-        },
-        {
-          "name": "Megaspeed",
-          "ticker": null,
-          "listing_country": null
         }
       ],
       "size_bucket": "mega",
@@ -363155,9 +363150,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3071,
-    "news_picked_today": 210,
-    "news_dropped_today": 644
+    "news_seen_today": 3097,
+    "news_picked_today": 214,
+    "news_dropped_today": 666
   },
   "book_momentum": {
     "live_count": 8,
