@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-25T05:23:49Z",
+  "generated_at": "2026-12-25T05:33:53Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261225-218",
+      "headline": "Imperial Brands Says It's Ready to Agree to a Takeover",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/business/imperial-brands-says-its-ready-to-agree-to-a-takeover-12510942#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-25T04:42:14Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "Imperial Brands has signaled readiness for a takeover, which is a significant M&A development.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Imperial Brands has signaled readiness for a takeover, which is a significant M&A development.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Imperial Brands",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261225-190",
       "headline": "Japan’s SMFG wants to double stake in Yes Bank to over 51%, infuse up to ₹40,000 crore: Report",
@@ -1446,6 +1495,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261225-220",
+      "headline": "Toyota Car Sales Fall For Tenth Month as China Slump Worsens",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/business/toyota-car-sales-fall-for-tenth-month-as-china-slump-worsens-12510958#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-25T04:48:08Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "Toyota reported a tenth consecutive month of sales declines in China, indicating a significant operational headwind.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "Toyota reported a tenth consecutive month of sales declines in China, indicating a significant operational headwind.",
+      "region": "JP",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Toyota",
+          "ticker": null,
+          "listing_country": "JP"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261225-200",
       "headline": "Dr Reddy’s CEO Erez Israeli resigns, to step down on March 31, 2027",
       "headline_en": null,
@@ -1589,6 +1687,55 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-222",
+      "headline": "Singapore files charges against Megaspeed, deepening firm’s woes amid Jensen Huang affair",
+      "headline_en": null,
+      "url": "https://www.scmp.com/tech/tech-war/article/3379312/singapore-files-charges-against-megaspeed-deepening-firms-woes-amid-jensen-huang-affair",
+      "source_name": "South China Morning Post",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-25T05:30:06Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "Singapore has filed charges against Megaspeed, creating significant legal and operational risk for the firm.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Singapore has filed charges against Megaspeed, creating significant legal and operational risk for the firm.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Megaspeed",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1784,142 +1931,6 @@
           "listing_country": null
         }
       ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-147",
-      "headline": "Uniper Completes Sale of OPAL Pipeline Stake to Hy24",
-      "headline_en": null,
-      "url": "https://www.rigzone.com/news/uniper_completes_sale_of_opal_pipeline_stake_to_hy24-24-dec-2026-185397-article/?rss=true",
-      "source_name": "Rigzone",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T10:33:48Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "Uniper completed the sale of its stake in the OPAL pipeline to Hy24, a strategic asset disposal.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Uniper completed the sale of its stake in the OPAL pipeline to Hy24, a strategic asset disposal.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 1,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Uniper",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-211",
-      "headline": "China accuses US of ‘weaponising’ trade as Trump to sign chip export bill",
-      "headline_en": null,
-      "url": "https://www.aljazeera.com/news/2026/12/25/china-accuses-us-of-weaponising-trade-as-trump-to-sign-chip-export-bill?traffic_source=rss",
-      "source_name": "Al Jazeera — All news",
-      "input_nature": "geopolitical_event",
-      "found_at": "2026-12-25T04:52:42Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "The US is set to sign a chip export bill, which China characterizes as weaponizing trade, signaling further escalation in tech-related trade restrictions.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 86,
-      "triage_reason": "The US is set to sign a chip export bill, which China characterizes as weaponizing trade, signaling further escalation in tech-related trade restrictions.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory",
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-193",
-      "headline": "US-China tech war escalates as Trump prepares to sign bill tightening AI chip exports to Beijing",
-      "headline_en": null,
-      "url": "https://www.livemint.com/news/us-news/uschina-tech-war-escalates-as-trump-prepares-to-sign-bill-tightening-ai-chip-exports-to-beijing-11798168589123.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-25T03:21:40Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "Escalating US-China tech restrictions on AI chips create significant regulatory and supply chain risk for the semiconductor sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 86,
-      "triage_reason": "Escalating US-China tech restrictions on AI chips create significant regulatory and supply chain risk for the semiconductor sector.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -362919,9 +362930,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3405,
-    "news_picked_today": 275,
-    "news_dropped_today": 913
+    "news_seen_today": 3434,
+    "news_picked_today": 284,
+    "news_dropped_today": 933
   },
   "book_momentum": {
     "live_count": 8,
