@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T23:44:07Z",
+  "generated_at": "2026-12-25T23:55:00Z",
   "inbox": [
     {
       "inbox_id": "INB-20261225-231",
@@ -1896,6 +1896,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261225-354",
+      "headline": "Trump says he will sign a bill curbing China's access to advanced US computing chips",
+      "headline_en": null,
+      "url": "https://mainichi.jp/english/articles/20261226/p2g/00m/0in/004000c",
+      "source_name": "The Mainichi",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-25T23:43:33Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "The US government plans to restrict China's access to advanced computing chips, which will negatively impact the semiconductor sector and cross-border trade.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "The US government plans to restrict China's access to advanced computing chips, which will negatively impact the semiconductor sector and cross-border trade.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261225-299",
       "headline": "Trump to sign sweeping AI chip and tool export bill despite economic warnings — calls it unnecessary as China threatens ‘resolute countermeasures’",
       "headline_en": null,
@@ -1933,49 +1976,6 @@
         "macro_sector"
       ],
       "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-285",
-      "headline": "Israel restricted Gaza aid for months in breach of Trump ceasefire deal, military data shows",
-      "headline_en": null,
-      "url": "https://www.middleeasteye.net/news/israel-restricted-gaza-aid-months-breach-trump-ceasefire-deal-military-data-shows",
-      "source_name": "Middle East Eye",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-25T11:15:38Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "Reports indicate a breach of a ceasefire deal regarding aid restrictions, signaling a potential escalation in geopolitical and humanitarian risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Reports indicate a breach of a ceasefire deal regarding aid restrictions, signaling a potential escalation in geopolitical and humanitarian risk.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
@@ -362271,9 +362271,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 6520,
-    "news_picked_today": 725,
-    "news_dropped_today": 3512
+    "news_seen_today": 6528,
+    "news_picked_today": 726,
+    "news_dropped_today": 3519
   },
   "book_momentum": {
     "live_count": 8,
