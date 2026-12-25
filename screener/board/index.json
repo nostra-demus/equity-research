@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T10:56:20Z",
+  "generated_at": "2026-12-25T11:05:06Z",
   "inbox": [
     {
       "inbox_id": "INB-20261225-231",
@@ -95,6 +95,56 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261225-276",
+      "headline": "IRH to Invest $1.25B in Essar Energy Business",
+      "headline_en": null,
+      "url": "https://www.rigzone.com/news/wire/irh_to_invest_125b_in_essar_energy_business-25-dec-2026-185389-article/?rss=true",
+      "source_name": "Rigzone",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-25T10:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "IRH is investing $1.25 billion into Essar Energy, a significant capital injection and strategic partnership.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "IRH is investing $1.25 billion into Essar Energy, a significant capital injection and strategic partnership.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex",
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Essar Energy",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1886,50 +1936,6 @@
         "size_bucket": "unknown"
       },
       "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-178",
-      "headline": "Trump says he will sign a bill curbing China's access to advanced US computing chips",
-      "headline_en": null,
-      "url": "https://www.koreaherald.com/article/10980280",
-      "source_name": "The Korea Herald — All News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-25T02:04:01Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "The US plans to curb China's access to advanced computing chips, which will significantly impact the semiconductor supply chain and tech sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "The US plans to curb China's access to advanced computing chips, which will significantly impact the semiconductor supply chain and tech sector.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory",
         "macro_sector"
       ],
       "issuer_linkage": "macro",
@@ -321144,151 +321150,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-55af6da37991",
-      "idea_version": "IDEAV-fb44a9c960a7c3a4",
-      "idea_version_started_at": "2026-12-23T23:40:25Z",
-      "ticker": "AGL",
-      "company": "AGL Energy",
-      "exchange": "ASX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "AGL Energy is establishing a $5 billion renewables platform with ART, indicating a significant strategic move into renewable energy assets.",
-      "why_now": "The establishment of the platform is a current event, as reported by the Australian Financial Review.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-5ffad2ea43f4"
-      ],
-      "primary_source_event_id": "EVT-5ffad2ea43f4",
-      "source_headlines": [
-        "ASX rises; ART and AGL establish $5b renewables platform"
-      ],
-      "source_headline": "ASX rises; ART and AGL establish $5b renewables platform",
-      "source_url": "https://www.afr.com/markets/equity-markets/asx-to-rise-wall-st-higher-as-trading-volume-thins-20261224-p61ol3?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-23T23:04:08Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-23T23:40:25Z",
-      "updated_at": "2026-12-23T23:40:25Z",
-      "decay_at": "2026-12-25T11:04:08Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-e11a5e2fc0e2",
-      "idea_version": "IDEAV-c6e0912d1c893099",
-      "idea_version_started_at": "2026-12-23T23:40:25Z",
-      "ticker": "PBL",
-      "company": "PBL",
-      "exchange": "ASX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "PBL is acquiring a 70% interest in the Saraya Uranium Project, which is a material development for the company.",
-      "why_now": "The acquisition is a current event, as indicated by the filing date.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-3a017e446639"
-      ],
-      "primary_source_event_id": "EVT-3a017e446639",
-      "source_headlines": [
-        "PBL: Option to Acquire 70% Interest in Saraya Uranium Project [price-sensitive]"
-      ],
-      "source_headline": "PBL: Option to Acquire 70% Interest in Saraya Uranium Project [price-sensitive]",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.PBL?key=2924-03178679-6A1362164",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-23T23:04:35Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-23T23:40:25Z",
-      "updated_at": "2026-12-23T23:40:25Z",
-      "decay_at": "2026-12-25T11:04:35Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-d14dfb07ecab",
       "idea_version": "IDEAV-a3af7b1674d5edeb",
       "idea_version_started_at": "2026-12-25T00:45:05Z",
@@ -323918,6 +323779,151 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-55af6da37991",
+      "idea_version": "IDEAV-fb44a9c960a7c3a4",
+      "idea_version_started_at": "2026-12-23T23:40:25Z",
+      "ticker": "AGL",
+      "company": "AGL Energy",
+      "exchange": "ASX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "AGL Energy is establishing a $5 billion renewables platform with ART, indicating a significant strategic move into renewable energy assets.",
+      "why_now": "The establishment of the platform is a current event, as reported by the Australian Financial Review.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-5ffad2ea43f4"
+      ],
+      "primary_source_event_id": "EVT-5ffad2ea43f4",
+      "source_headlines": [
+        "ASX rises; ART and AGL establish $5b renewables platform"
+      ],
+      "source_headline": "ASX rises; ART and AGL establish $5b renewables platform",
+      "source_url": "https://www.afr.com/markets/equity-markets/asx-to-rise-wall-st-higher-as-trading-volume-thins-20261224-p61ol3?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-23T23:04:08Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-23T23:40:25Z",
+      "updated_at": "2026-12-23T23:40:25Z",
+      "decay_at": "2026-12-25T11:04:08Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-e11a5e2fc0e2",
+      "idea_version": "IDEAV-c6e0912d1c893099",
+      "idea_version_started_at": "2026-12-23T23:40:25Z",
+      "ticker": "PBL",
+      "company": "PBL",
+      "exchange": "ASX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "PBL is acquiring a 70% interest in the Saraya Uranium Project, which is a material development for the company.",
+      "why_now": "The acquisition is a current event, as indicated by the filing date.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-3a017e446639"
+      ],
+      "primary_source_event_id": "EVT-3a017e446639",
+      "source_headlines": [
+        "PBL: Option to Acquire 70% Interest in Saraya Uranium Project [price-sensitive]"
+      ],
+      "source_headline": "PBL: Option to Acquire 70% Interest in Saraya Uranium Project [price-sensitive]",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.PBL?key=2924-03178679-6A1362164",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-23T23:04:35Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-23T23:40:25Z",
+      "updated_at": "2026-12-23T23:40:25Z",
+      "decay_at": "2026-12-25T11:04:35Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-38954dfca804",
       "idea_version": "IDEAV-ce70f9a32bdaa39e",
       "idea_version_started_at": "2026-12-23T23:16:18Z",
@@ -325797,14 +325803,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 544,
+    "total_count": 546,
     "shown_count": 498,
-    "hidden_count": 46,
+    "hidden_count": 48,
     "side_counts": {
       "long": {
-        "total_count": 281,
+        "total_count": 283,
         "shown_count": 250,
-        "hidden_count": 31
+        "hidden_count": 33
       },
       "short": {
         "total_count": 265,
@@ -325828,6 +325834,157 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-e11a5e2fc0e2",
+        "idea_version": "IDEAV-c6e0912d1c893099",
+        "idea_version_started_at": "2026-12-23T23:40:25Z",
+        "ticker": "PBL",
+        "company": "PBL",
+        "exchange": "ASX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "PBL is acquiring a 70% interest in the Saraya Uranium Project, which is a material development for the company.",
+        "why_now": "The acquisition is a current event, as indicated by the filing date.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "price and market expectations",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "unknown",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-3a017e446639"
+        ],
+        "primary_source_event_id": "EVT-3a017e446639",
+        "source_headlines": [
+          "PBL: Option to Acquire 70% Interest in Saraya Uranium Project [price-sensitive]"
+        ],
+        "source_headline": "PBL: Option to Acquire 70% Interest in Saraya Uranium Project [price-sensitive]",
+        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.PBL?key=2924-03178679-6A1362164",
+        "source_name": "ASX (Australia Exchange Filing)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-23T23:04:35Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-23T23:40:25Z",
+        "updated_at": "2026-12-23T23:40:25Z",
+        "decay_at": "2026-12-25T11:04:35Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-25T11:04:35Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-55af6da37991",
+        "idea_version": "IDEAV-fb44a9c960a7c3a4",
+        "idea_version_started_at": "2026-12-23T23:40:25Z",
+        "ticker": "AGL",
+        "company": "AGL Energy",
+        "exchange": "ASX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "AGL Energy is establishing a $5 billion renewables platform with ART, indicating a significant strategic move into renewable energy assets.",
+        "why_now": "The establishment of the platform is a current event, as reported by the Australian Financial Review.",
+        "conviction": 55,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "price and market expectations",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "unknown",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-5ffad2ea43f4"
+        ],
+        "primary_source_event_id": "EVT-5ffad2ea43f4",
+        "source_headlines": [
+          "ASX rises; ART and AGL establish $5b renewables platform"
+        ],
+        "source_headline": "ASX rises; ART and AGL establish $5b renewables platform",
+        "source_url": "https://www.afr.com/markets/equity-markets/asx-to-rise-wall-st-higher-as-trading-volume-thins-20261224-p61ol3?ref=rss&utm_medium=rss&utm_source=rss_feed",
+        "source_name": "Australian Financial Review",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-23T23:04:08Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-23T23:40:25Z",
+        "updated_at": "2026-12-23T23:40:25Z",
+        "decay_at": "2026-12-25T11:04:08Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-25T11:04:08Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-38954dfca804",
         "idea_version": "IDEAV-ce70f9a32bdaa39e",
@@ -354125,154 +354282,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-d7401520fc77",
-        "idea_version": "IDEAV-5f8c44a4f3bde98f",
-        "idea_version_started_at": "2026-12-13T09:22:37Z",
-        "ticker": "4222.SR",
-        "company": "Riyad Bank",
-        "exchange": "Tadawul",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Kingdom Holding is signing an initial pact to buy a 17% stake in Riyad Bank for $3.8 billion, indicating strong investor interest and potential future strategic alignment.",
-        "why_now": "The pact was signed today, marking a significant development in the ownership structure of Riyad Bank.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-bbd4ddb7eead"
-        ],
-        "primary_source_event_id": "EVT-bbd4ddb7eead",
-        "source_headlines": [
-          "Saudi's Kingdom Holding signs initial pact to buy 17% of Riyad bank from PIF for $3.8bn"
-        ],
-        "source_headline": "Saudi's Kingdom Holding signs initial pact to buy 17% of Riyad bank from PIF for $3.8bn",
-        "source_url": "https://www.thenationalnews.com/business/banking/2026/12/13/saudis-kingdom-holding-signs-initial-pact-to-buy-17-of-riyad-bank-from-pif-for-38bn/",
-        "source_name": "The National — All News",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-13T09:12:32Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-13T09:22:37Z",
-        "updated_at": "2026-12-13T09:22:37Z",
-        "decay_at": "2026-12-14T21:12:32Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-16T11:08:01Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-3203c548efea",
-        "idea_version": "IDEAV-ff1064d4d1b264a6",
-        "idea_version_started_at": "2026-12-13T09:39:01Z",
-        "ticker": "KEY",
-        "company": "KeyCorp",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "KeyCorp has raised its 2027 return target driven by stronger-than-expected deposit growth, signaling improved net interest margin potential and capital efficiency.",
-        "why_now": "The guidance update was released on December 13, 2026.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-9eb633268af8"
-        ],
-        "primary_source_event_id": "EVT-9eb633268af8",
-        "source_headlines": [
-          "KeyCorp Raises 2027 Return Target as Deposits Exceed Expectations"
-        ],
-        "source_headline": "KeyCorp Raises 2027 Return Target as Deposits Exceed Expectations",
-        "source_url": "https://www.nasdaq.com/articles/keycorp-raises-2027-return-target-deposits-exceed-expectations",
-        "source_name": "Nasdaq",
-        "materiality_max": 95,
-        "newest_source_at": "2026-12-13T09:12:06Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-13T09:39:01Z",
-        "updated_at": "2026-12-13T09:39:01Z",
-        "decay_at": "2026-12-14T21:12:06Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-16T11:08:01Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-45bf21610355",
         "idea_version": "IDEAV-42c48de34d3c8214",
         "idea_version_started_at": "2026-12-13T09:22:37Z",
@@ -362837,7 +362846,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3634,
-    "live_count": 52,
+    "live_count": 50,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -362856,9 +362865,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 4600,
-    "news_picked_today": 420,
-    "news_dropped_today": 1963
+    "news_seen_today": 4639,
+    "news_picked_today": 427,
+    "news_dropped_today": 1995
   },
   "book_momentum": {
     "live_count": 8,
