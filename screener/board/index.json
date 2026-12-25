@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T05:03:47Z",
+  "generated_at": "2026-12-25T05:14:06Z",
   "inbox": [
     {
       "inbox_id": "INB-20261225-190",
@@ -1753,6 +1753,50 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261225-211",
+      "headline": "China accuses US of ‘weaponising’ trade as Trump to sign chip export bill",
+      "headline_en": null,
+      "url": "https://www.aljazeera.com/news/2026/12/25/china-accuses-us-of-weaponising-trade-as-trump-to-sign-chip-export-bill?traffic_source=rss",
+      "source_name": "Al Jazeera — All news",
+      "input_nature": "geopolitical_event",
+      "found_at": "2026-12-25T04:52:42Z",
+      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
+      "prelim_note": "The US is set to sign a chip export bill, which China characterizes as weaponizing trade, signaling further escalation in tech-related trade restrictions.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 86,
+      "triage_reason": "The US is set to sign a chip export bill, which China characterizes as weaponizing trade, signaling further escalation in tech-related trade restrictions.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory",
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261225-193",
       "headline": "US-China tech war escalates as Trump prepares to sign bill tightening AI chip exports to Beijing",
       "headline_en": null,
@@ -1878,55 +1922,6 @@
       "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261225-001",
-      "headline": "CSB Bank detects unauthorised transactions in customer accounts following suspected cyber incident",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/technology/csb-bank-detects-unauthorised-transactions-in-customer-accounts-following-suspected-cyber-incident-20060480.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-24T12:55:28Z",
-      "sweep_file": "screener/inbox/2026-12-25_sweep.json",
-      "prelim_note": "CSB Bank confirmed a cyber incident involving unauthorized transactions, posing operational and reputational risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 86,
-      "triage_reason": "CSB Bank confirmed a cyber incident involving unauthorized transactions, posing operational and reputational risk.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 2,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "cybersecurity"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "CSB Bank",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -362925,9 +362920,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3351,
-    "news_picked_today": 267,
-    "news_dropped_today": 867
+    "news_seen_today": 3381,
+    "news_picked_today": 269,
+    "news_dropped_today": 895
   },
   "book_momentum": {
     "live_count": 8,
