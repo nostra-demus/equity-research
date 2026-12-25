@@ -1,23 +1,23 @@
 {
   "schema_version": "idea-archive/v1",
-  "archived_at": "2026-12-06T05:33:51Z",
+  "archived_at": "2026-12-25T02:39:57Z",
   "archive_reason": "expired_pruned",
   "snapshot": {
-    "idea_id": "IDEA-a64262a5c954",
-    "idea_version": "IDEAV-a94838eb45071902",
-    "idea_version_started_at": "2026-12-03T13:45:12Z",
-    "ticker": "CVX",
-    "company": "Chevron",
-    "exchange": "NYSE",
+    "idea_id": "IDEA-7ee47714cf50",
+    "idea_version": "IDEAV-d3b8c6453e3f3e7f",
+    "idea_version_started_at": "2026-12-22T03:08:48Z",
+    "ticker": "6758.T",
+    "company": "Sony Group Corporation",
+    "exchange": "Tokyo Stock Exchange",
     "ticker_verified": true,
     "listing_verified": true,
     "liquidity_verified": false,
     "listing_verification_source": "yahoo_symbol_directory",
-    "direction": "short",
-    "pair_with": null,
-    "reason": "The company lowered its FY27 capital expenditure guidance, suggesting a more conservative outlook on production growth or project viability.",
-    "why_now": "The guidance update was released on December 3, 2026.",
-    "conviction": 60,
+    "direction": "pair",
+    "pair_with": "7740.T",
+    "reason": "Sony terminates acquisition of Tamron, avoiding integration risk and cost in volatile markets while Tamron loses the deal premium and faces re-rating as a standalone lens maker.",
+    "why_now": "Deal termination announced December 22, 2026 per Japan Times report.",
+    "conviction": 62,
     "conviction_basis": "pre_edge_proxy",
     "trade_score": 65,
     "trade_score_basis": "event_driven_v3",
@@ -47,30 +47,30 @@
       "evidenceIds": []
     },
     "priced_in": "room",
-    "thesis_type": "company_specific",
+    "thesis_type": "pair_trade",
     "origin_type": "wire",
     "source_themes": [],
     "source_event_ids": [
-      "EVT-22a37d2d3cad"
+      "EVT-938c591decea"
     ],
-    "primary_source_event_id": "EVT-22a37d2d3cad",
+    "primary_source_event_id": "EVT-938c591decea",
     "source_headlines": [
-      "Chevron Projects FY27 Capex Of $18.5 Bln -$19.5 Bln, Below Mid-point Of Long-term Guidance Range"
+      "Sony scuttles takeover of lens-maker Tamron in volatile market"
     ],
-    "source_headline": "Chevron Projects FY27 Capex Of $18.5 Bln -$19.5 Bln, Below Mid-point Of Long-term Guidance Range",
-    "source_url": "https://www.nasdaq.com/articles/chevron-projects-fy27-capex-185-bln-195-bln-below-mid-point-long-term-guidance-range",
-    "source_name": "Nasdaq",
-    "materiality_max": 100,
-    "newest_source_at": "2026-12-03T05:29:58Z",
+    "source_headline": "Sony scuttles takeover of lens-maker Tamron in volatile market",
+    "source_url": "https://www.japantimes.co.jp/business/2026/12/22/companies/sony-tamron-takeover-abandon/",
+    "source_name": "The Japan Times",
+    "materiality_max": 96,
+    "newest_source_at": "2026-12-22T02:25:00Z",
     "prior_coverage": {
       "has_run": false,
       "latest_run": null,
       "latest_decision": null,
       "data_pool_present": false
     },
-    "surfaced_at": "2026-12-03T13:45:12Z",
-    "updated_at": "2026-12-03T13:45:12Z",
-    "decay_at": "2026-12-04T17:29:58Z",
+    "surfaced_at": "2026-12-22T03:08:48Z",
+    "updated_at": "2026-12-22T03:08:48Z",
+    "decay_at": "2026-12-23T14:25:00Z",
     "status": "live",
     "promoted_signal_id": null
   }
