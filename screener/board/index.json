@@ -1,6 +1,49 @@
 {
-  "generated_at": "2026-12-26T00:55:57Z",
+  "generated_at": "2026-12-26T01:04:46Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261226-011",
+      "headline": "Airstrike hits fuel vessel at Yemen’s Ras Isa port, military sources say",
+      "headline_en": null,
+      "url": "https://www.deccanherald.com/world/west-asia/airstrike-hits-fuel-vessel-at-yemens-ras-isa-port-military-sources-say-4267954",
+      "source_name": "Deccan Herald",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-26T00:35:10Z",
+      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
+      "prelim_note": "An airstrike on a fuel vessel at a major port represents a potential supply shock to energy logistics in the region.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "An airstrike on a fuel vessel at a major port represents a potential supply shock to energy logistics in the region.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261226-004",
       "headline": "Iran war live: Air strike hits vessel at Yemen’s Houthi-run Ras Isa port",
@@ -279,6 +322,49 @@
         "regulatory"
       ],
       "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261226-012",
+      "headline": "Israeli soldier faces war crimes complaint in Argentina over southern Lebanon devastation",
+      "headline_en": null,
+      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-soldier-faces-war-crimes-complaint-argentina-over-southern",
+      "source_name": "Middle East Eye",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-26T01:00:46Z",
+      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
+      "prelim_note": "Legal action against military personnel for war crimes is a geopolitical development that may impact diplomatic relations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 51,
+      "triage_reason": "Legal action against military personnel for war crimes is a geopolitical development that may impact diplomatic relations.",
+      "region": "OTHER",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
@@ -362524,7 +362610,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6497,
+    "inbox_unconsumed": 6499,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -362533,9 +362619,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 63,
-    "news_picked_today": 10,
-    "news_dropped_today": 53
+    "news_seen_today": 75,
+    "news_picked_today": 12,
+    "news_dropped_today": 63
   },
   "book_momentum": {
     "live_count": 8,
