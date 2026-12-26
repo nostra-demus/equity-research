@@ -1,6 +1,92 @@
 {
-  "generated_at": "2026-12-26T01:45:29Z",
+  "generated_at": "2026-12-26T01:54:14Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261226-019",
+      "headline": "Kyiv Comes Under Ballistic Missile Attack After Christmas Truce",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-26/kyiv-comes-under-ballistic-missile-attack-after-christmas-truce",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-26T01:32:40Z",
+      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
+      "prelim_note": "A ballistic missile attack on Kyiv after a truce is a major geopolitical escalation.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "A ballistic missile attack on Kyiv after a truce is a major geopolitical escalation.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261226-018",
+      "headline": "Russian missile attack hits Kyiv after Christmas truce ends, says mayor",
+      "headline_en": null,
+      "url": "https://www.aljazeera.com/news/2026/12/26/russian-missile-attack-hits-kyiv-after-christmas-truce-ends-says-mayor?traffic_source=rss",
+      "source_name": "Al Jazeera — All news",
+      "input_nature": "geopolitical_event",
+      "found_at": "2026-12-26T01:27:27Z",
+      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
+      "prelim_note": "A missile attack on Kyiv following the end of a truce represents a significant escalation in the ongoing geopolitical conflict.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "A missile attack on Kyiv following the end of a truce represents a significant escalation in the ongoing geopolitical conflict.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261226-011",
       "headline": "Airstrike hits fuel vessel at Yemen’s Ras Isa port, military sources say",
@@ -83,6 +169,60 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261226-017",
+      "headline": "Honda weighs acquiring small stake in Nissan",
+      "headline_en": null,
+      "url": "https://mainichi.jp/english/articles/20261226/p2g/00m/0bu/005000c",
+      "source_name": "The Mainichi",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-26T01:45:11Z",
+      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
+      "prelim_note": "Honda is considering acquiring a stake in Nissan, which would represent a significant strategic shift in the Japanese automotive sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "Honda is considering acquiring a stake in Nissan, which would represent a significant strategic shift in the Japanese automotive sector.",
+      "region": "JP",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Honda Motor Co.",
+          "ticker": null,
+          "listing_country": "JP"
+        },
+        {
+          "name": "Nissan Motor Co.",
+          "ticker": null,
+          "listing_country": "JP"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -362854,7 +362994,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6503,
+    "inbox_unconsumed": 6506,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -362863,9 +363003,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 118,
-    "news_picked_today": 16,
-    "news_dropped_today": 102
+    "news_seen_today": 135,
+    "news_picked_today": 19,
+    "news_dropped_today": 116
   },
   "book_momentum": {
     "live_count": 8,
