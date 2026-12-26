@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-26T07:26:02Z",
+  "generated_at": "2026-12-26T07:33:40Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261226-097",
+      "headline": "Coinbase Suffers Suspected $86 Million Crypto Heist, Software Glitch Opens Door To Hackers",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/coinbase-suffers-suspected-86-million-crypto-heist-software-glitch-opens-door-to-hackers",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-26T06:50:00Z",
+      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
+      "prelim_note": "A suspected $86 million crypto heist represents a major operational and financial risk event for the company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "A suspected $86 million crypto heist represents a major operational and financial risk event for the company.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Coinbase",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261226-043",
       "headline": "Honda replaces CEO following US$2.6 billion loss on electric cars",
@@ -1859,49 +1908,6 @@
         "regulatory"
       ],
       "issuer_linkage": "primary",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261226-013",
-      "headline": "Govt Proposes Interoperability, Portability In Messaging Apps, Verification Of Online Accounts",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/business/govt-proposes-interoperability-portability-in-messaging-apps-verification-of-online-accounts-12513045#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-26T01:03:16Z",
-      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
-      "prelim_note": "Government proposal for interoperability and mandatory verification in messaging apps introduces significant operational and compliance costs for tech platforms.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 81,
-      "triage_reason": "Government proposal for interoperability and mandatory verification in messaging apps introduces significant operational and compliance costs for tech platforms.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
@@ -363530,9 +363536,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1021,
-    "news_picked_today": 126,
-    "news_dropped_today": 895
+    "news_seen_today": 1047,
+    "news_picked_today": 130,
+    "news_dropped_today": 917
   },
   "book_momentum": {
     "live_count": 8,
