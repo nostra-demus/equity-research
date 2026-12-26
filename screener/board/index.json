@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T11:40:21Z",
+  "generated_at": "2026-12-26T12:01:26Z",
   "inbox": [
     {
       "inbox_id": "INB-20261226-128",
@@ -990,6 +990,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261226-159",
+      "headline": "Pakistan shuts down Al Jazeera operations over Barrick mine attack coverage",
+      "headline_en": null,
+      "url": "https://www.al-monitor.com/originals/2026/12/pakistan-shuts-down-al-jazeera-operations-over-barrick-mine-attack-coverage",
+      "source_name": "Al-Monitor",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-26T11:46:26Z",
+      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
+      "prelim_note": "Pakistan shuts down Al Jazeera operations following coverage of an attack on a Barrick Gold mine, impacting media operations and signaling mining site risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "Pakistan shuts down Al Jazeera operations following coverage of an attack on a Barrick Gold mine, impacting media operations and signaling mining site risk.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "litigation_enforcement",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Barrick Gold",
+          "ticker": "GOLD",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261226-093",
       "headline": "SpiceJet crisis: Why cash-trapped airline has been asked to vacate office space at some airports — What we know so far",
       "headline_en": null,
@@ -1875,56 +1925,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261226-003",
-      "headline": "Crashes on a Louisiana road have grown by 3,000% since Meta data center construction",
-      "headline_en": null,
-      "url": "https://www.npr.org/2026/12/25/nx-s1-6080333/crashes-on-a-louisiana-road-have-grown-by-3-000-since-meta-data-center-construction",
-      "source_name": "NPR — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-26T00:01:13Z",
-      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
-      "prelim_note": "Meta's data center construction is linked to a 3,000% increase in traffic accidents, creating potential legal and operational risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Meta's data center construction is linked to a 3,000% increase in traffic accidents, creating potential legal and operational risk.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "regulatory",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Meta Platforms",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -363842,9 +363842,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1787,
-    "news_picked_today": 228,
-    "news_dropped_today": 1506
+    "news_seen_today": 1829,
+    "news_picked_today": 237,
+    "news_dropped_today": 1539
   },
   "book_momentum": {
     "live_count": 8,
