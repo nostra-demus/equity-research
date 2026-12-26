@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T11:30:54Z",
+  "generated_at": "2026-12-26T11:38:55Z",
   "inbox": [
     {
       "inbox_id": "INB-20261226-128",
@@ -794,6 +794,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261226-150",
+      "headline": "Skyroot Aerospace Breaks Ground On ₹400 Crore Rocket Manufacturing Campus In Andhra Pradesh, Targets Production Of 40 Rockets Annually",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/skyroot-aerospace-breaks-ground-on-400-crore-rocket-manufacturing-campus-in-andhra-pradesh-targets-production-of-40-rockets-annually",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-26T10:47:00Z",
+      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
+      "prelim_note": "Skyroot Aerospace broke ground on a ₹400 crore rocket manufacturing campus in Andhra Pradesh.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "Skyroot Aerospace broke ground on a ₹400 crore rocket manufacturing campus in Andhra Pradesh.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Skyroot Aerospace",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261226-054",
       "headline": "Andhra CM N Chandrababu Naidu inaugurates Bengaluru-based Ethereal's ₹578 crore rocket testing facility | Details",
       "headline_en": null,
@@ -1280,6 +1329,55 @@
           "name": "Berkshire Hathaway",
           "ticker": "BRK.B",
           "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261226-148",
+      "headline": "SoftBank hits pause on SB Energy IPO as Masayoshi Son’s $500 billion AI dream runs into a funding hurdle",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/why-masayoshi-sons-500-billion-data-center-bet-is-getting-tested-by-unit-ipo-pause-11798280842896.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-26T11:36:50Z",
+      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
+      "prelim_note": "SoftBank paused the SB Energy IPO as funding hurdles hit its $500 billion AI plan.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "SoftBank paused the SB Energy IPO as funding hurdles hit its $500 billion AI plan.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SoftBank Group Corp",
+          "ticker": null,
+          "listing_country": "JP"
         }
       ],
       "size_bucket": "mega",
@@ -1827,111 +1925,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261226-130",
-      "headline": "Kirloskar Industries arm suspends operations of Hiriyur plant in Karnataka",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/kirloskar-industries-arm-suspends-operations-of-hiriyur-plant-in-karnataka-20060956.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-26T10:27:13Z",
-      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
-      "prelim_note": "Kirloskar Industries subsidiary is suspending operations at its Hiriyur plant, impacting production capacity.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 86,
-      "triage_reason": "Kirloskar Industries subsidiary is suspending operations at its Hiriyur plant, impacting production capacity.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "restructuring_layoffs",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "restructuring_layoffs",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Kirloskar Industries",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261226-118",
-      "headline": "Infosys, TCS H-1B Visa Registrations Plunge Over 90% After US Imposes $100,000 Fee, Despite Sharp Rise In FY26 Approvals",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/infosys-tcs-h-1b-visa-registrations-plunge-over-90-after-us-imposes-100000-fee-despite-sharp-rise-in-fy26-approvals",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-26T08:53:18Z",
-      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
-      "prelim_note": "A 90% drop in H-1B visa registrations for major IT firms due to a $100,000 fee represents a significant operational and cost headwind.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 86,
-      "triage_reason": "A 90% drop in H-1B visa registrations for major IT firms due to a $100,000 fee represents a significant operational and cost headwind.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "regulatory",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Infosys",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "TCS",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -363849,9 +363842,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1763,
-    "news_picked_today": 222,
-    "news_dropped_today": 1488
+    "news_seen_today": 1787,
+    "news_picked_today": 228,
+    "news_dropped_today": 1506
   },
   "book_momentum": {
     "live_count": 8,
