@@ -208,8 +208,8 @@ const cleanExit = { exitCode: 0 }
     'final_thesis.md', 'memo.md', 'audit_dossier.md', 'decision_record.json',
   ].map((name) => path.join(REPO_ROOT, run.runRoot!, name))
   const absolute = path.join(REPO_ROOT, run.runRoot!)
-  assert.ok(!providerWritablePaths(run).includes(absolute),
-    'the initial master rerun retains its admitted exact-path write scope')
+  assert.deepEqual(providerWritablePaths(run), [absolute],
+    'the first master process can already finish the publication contract; Claude never gets a continuation')
   run.automaticContinuationCount = 1
   assert.deepEqual(providerWritablePaths(run), [absolute],
     'the same-run continuation can finish every publication artifact inside its exact saved root')

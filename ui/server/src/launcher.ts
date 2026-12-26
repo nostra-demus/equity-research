@@ -1706,14 +1706,12 @@ export function providerWritablePaths(run: RunState): string[] {
     return [...new Set(run.writeTargetsAbs.map((value) => path.resolve(value)))]
   }
   if (run.kind === 'rerun') {
-    // A master continuation must finish the whole publication contract in this one already-admitted
-    // saved root: projection/admission files, terminal memos, and completion-marker removal are not all
-    // knowable as fixed filenames at admission. Keep the initial rerun narrow; widen only a replacement
-    // Codex process that retains the same run id, root, frozen inputs, and provider profile.
-    if (run.module === 'master' && (run.automaticContinuationCount ?? 0) > 0) return [root]
-    const moduleRoots = run.coveredModules.map((module) => path.join(root, module))
-    const rootFiles = run.writeTargetsAbs.filter((value) => path.dirname(path.resolve(value)) === root)
-    return [...new Set([...moduleRoots, ...rootFiles.map((value) => path.resolve(value))])]
+    // A rerun always ends by rewriting the decision, so its command must also create append-only audit
+    // versions, idea admission, metadata, deferred module memos and the intake receipt, and remove completion
+    // markers. Those names are not knowable at admission. Granting only the declared files made every Claude
+    // terminal step unfinishable (TTWO_2026-11-19), because only Codex gets a widened continuation process.
+    // providerProtectedWritePaths keeps finished work the rerun does not own read-only.
+    return [root]
   }
   // Sweep, handoff, conviction, track, parity, and master synthesis declare every shared/root output
   // explicitly at admission. Do not widen a single file into its parent shared history directory.
@@ -1744,6 +1742,33 @@ function providerProtectedWritePaths(run: RunState): string[] {
   // research/full/rerun/module providers must never rewrite the outcome history retained in their root.
   if (run.runRoot && run.kind !== 'review') {
     protectedPaths.add(path.resolve(REPO_ROOT, run.runRoot, 'reviews'))
+  }
+  // A rerun may write its run root, but not work it does not own. A scoped rerun keeps every module outside
+  // its cascade read-only. The master target writes memos and bounded synthesis repairs in every module, so
+  // there it is each finished specialist report (NN_*.md, except the 99 synthesis) that stays read-only.
+  if (run.kind === 'rerun' && run.runRoot) {
+    const root = path.resolve(REPO_ROOT, run.runRoot)
+    const master = run.module === 'master'
+    if (!master) {
+      for (const { name } of buildSwarmGraph(run.swarmId || RESEARCH_SWARM_ID).modules) {
+        if (!run.coveredModules.includes(name)) protectedPaths.add(path.join(root, name))
+      }
+    }
+    // Read the saved folders too: a removed module may no longer be named by today's graph.
+    let entries: fs.Dirent[] = []
+    try { entries = fs.readdirSync(root, { withFileTypes: true }) } catch { /* an unreadable root fails launch separately */ }
+    for (const entry of entries) {
+      if (!entry.isDirectory() || run.coveredModules.includes(entry.name)) continue
+      const folder = path.join(root, entry.name)
+      let names: string[]
+      // Cannot tell what an unreadable folder holds: keep it read-only and keep scanning.
+      try { names = fs.readdirSync(folder) } catch { protectedPaths.add(folder); continue }
+      if (master) {
+        for (const name of names) {
+          if (/^\d{2}_.*\.md$/.test(name) && !name.startsWith('99_')) protectedPaths.add(path.join(folder, name))
+        }
+      } else if (names.some((name) => /^99_.*-synthesis\.md$/.test(name))) protectedPaths.add(folder)
+    }
   }
   // A screener thesis becomes immutable only when the supervisor derives it from the fresh run-local
   // thesis and stamps it. Provider children may author the run-local record, but never the shared ledger
