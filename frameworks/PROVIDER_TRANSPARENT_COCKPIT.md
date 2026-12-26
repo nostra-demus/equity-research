@@ -87,6 +87,12 @@ Model choice is part of the same provider-transparent contract, not a second lau
   chain lane with the hold lifted, under the run's frozen profile. A transient publication failure (push,
   network, a lost remote race, a validator that never ran) keeps `publication_failed` and keeps
   auto-resuming. The rule is identical under every provider; `test/publication-refusal-resume.test.ts` pins it.
+- **A step's write scope must let it finish its own contract on the first process, under every provider.**
+  A rerun, including the terminal master step of a Full or Continue chain, rewrites the decision and must then
+  write audit versions, admission, metadata and its receipt in the run root. Its scope is therefore the exact
+  run root on the first attempt; it may not depend on a later continuation process, which only Codex has.
+  Module folders outside a scoped rerun's cascade, outcome reviews, decision archives, frozen evidence and
+  reused paid outputs stay read-only. `test/continue-output-protection.test.ts` pins both halves.
 - A saved partial does not expire at midnight. For each subject, the newest unfinished run remains available
   as **Complete old run** until a newer completed run supersedes it. The ordinary cockpit presents that next
   to **Run full**, so the user always chooses between explicitly completing saved work and requesting the
