@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T05:16:25Z",
+  "generated_at": "2026-12-26T05:24:40Z",
   "inbox": [
     {
       "inbox_id": "INB-20261226-043",
@@ -1110,6 +1110,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261226-074",
+      "headline": "Bank Of Maharashtra Cyberattack: Police Freeze Rs 20 Crore, Probe Spreads To 12 States",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/india/bank-of-maharashtra-cyberattack-police-freeze-rs-20-crore-probe-spreads-to-12-states-12513882#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-26T04:45:04Z",
+      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
+      "prelim_note": "Bank of Maharashtra is facing a cyberattack involving Rs 20 crore in frozen funds and a multi-state police investigation.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 84,
+      "triage_reason": "Bank of Maharashtra is facing a cyberattack involving Rs 20 crore in frozen funds and a multi-state police investigation.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "cybersecurity",
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Bank of Maharashtra",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261226-037",
       "headline": "Train services on Keisei Oshiage Line partially resume after derailment",
       "headline_en": null,
@@ -1282,6 +1332,49 @@
         "size": 0,
         "recency": 5,
         "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261226-078",
+      "headline": "Cabinet Approves Revamped Model Bilateral Investment Treaty To Boost Foreign Investment",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/business/cabinet-approves-revamped-model-bilateral-investment-treaty-to-boost-foreign-investment-12513900#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-26T04:51:24Z",
+      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
+      "prelim_note": "Government policy change to boost foreign investment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 81,
+      "triage_reason": "Government policy change to boost foreign investment.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 20,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "policy",
@@ -1788,104 +1881,6 @@
         {
           "name": "Eli Lilly",
           "ticker": "LLY",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261226-070",
-      "headline": "Karur Vysya Bank's DLite mobile app restored after brief suspension; Here's why app was paused",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/karur-vysya-bank-share-price-dlite-mobile-app-restored-after-brief-suspension-heres-why-app-was-paused-cyber-incident-ips-20060875.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-26T05:00:03Z",
-      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
-      "prelim_note": "Karur Vysya Bank's mobile app experienced a brief suspension and was subsequently restored.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 64,
-      "triage_reason": "Karur Vysya Bank's mobile app experienced a brief suspension and was subsequently restored.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Karur Vysya Bank",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261226-036",
-      "headline": "The Premium Card War Is Coming With a Steep Price Tag for American Express",
-      "headline_en": null,
-      "url": "https://www.hindustantimes.com/business/the-premium-card-war-is-coming-with-a-steep-price-tag-for-american-express-101798216616147.html",
-      "source_name": "Hindustan Times (Business)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-26T02:30:03Z",
-      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
-      "prelim_note": "American Express faces increased competition in the premium card segment, potentially impacting margins.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 63,
-      "triage_reason": "American Express faces increased competition in the premium card segment, potentially impacting margins.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "American Express",
-          "ticker": null,
           "listing_country": "US"
         }
       ],
@@ -363654,9 +363649,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 541,
-    "news_picked_today": 75,
-    "news_dropped_today": 466
+    "news_seen_today": 563,
+    "news_picked_today": 82,
+    "news_dropped_today": 481
   },
   "book_momentum": {
     "live_count": 8,
