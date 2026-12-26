@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T04:09:39Z",
+  "generated_at": "2026-12-26T04:11:14Z",
   "inbox": [
     {
       "inbox_id": "INB-20261226-043",
@@ -321368,6 +321368,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-5dc59772f97e",
+      "idea_version": "IDEAV-c4c211ab51d6f3a8",
+      "idea_version_started_at": "2026-12-26T04:10:09Z",
+      "ticker": "COIN",
+      "company": "Coinbase Global, Inc.",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A significant cybersecurity breach involving $86 million in siphoned assets creates immediate reputational risk and potential regulatory scrutiny regarding platform security protocols.",
+      "why_now": "The incident was reported on 2026-12-26, and the market is currently digesting the impact of the exploit on user trust and potential liability.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 62,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 16,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-f9b9ac5f3460"
+      ],
+      "primary_source_event_id": "EVT-f9b9ac5f3460",
+      "source_headlines": [
+        "Coinbase ‘exploited’, ‘$86 million’ siphoned off, but chief says 'small amount' taken: Here's what happened"
+      ],
+      "source_headline": "Coinbase ‘exploited’, ‘$86 million’ siphoned off, but chief says 'small amount' taken: Here's what happened",
+      "source_url": "https://www.livemint.com/companies/coinbase-exploited-86-million-siphoned-off-but-chief-says-small-amount-taken-heres-what-happened-11798255982359.html",
+      "source_name": "Mint",
+      "materiality_max": 87,
+      "newest_source_at": "2026-12-26T03:54:32Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-26T04:10:09Z",
+      "updated_at": "2026-12-26T04:10:09Z",
+      "decay_at": "2026-12-27T15:54:32Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-cc96f996303e",
       "idea_version": "IDEAV-545e7f27607b2336",
       "idea_version_started_at": "2026-12-25T05:34:26Z",
@@ -323718,77 +323788,6 @@
       "surfaced_at": "2026-12-23T07:51:59Z",
       "updated_at": "2026-12-23T07:51:59Z",
       "decay_at": "2026-12-24T17:30:24Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-be9e8ceba9c6",
-      "idea_version": "IDEAV-337f1c218de96e6d",
-      "idea_version_started_at": "2026-12-23T04:26:45Z",
-      "ticker": "SAP",
-      "company": "SAP SE",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "SAP is acquiring Pigment for $3 billion, which is expected to transform its business planning and decision-making capabilities.",
-      "why_now": "The acquisition was announced today.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-95a1a33e254d"
-      ],
-      "primary_source_event_id": "EVT-95a1a33e254d",
-      "source_headlines": [
-        "Why is SAP betting $3 billion on Pigment? How the deal could transform business planning and decision-making"
-      ],
-      "source_headline": "Why is SAP betting $3 billion on Pigment? How the deal could transform business planning and decision-making",
-      "source_url": "https://www.livemint.com/companies/news/why-is-sap-betting-3-billion-on-pigment-how-the-deal-could-transform-business-planning-and-decisionmaking-11797997685951.html",
-      "source_name": "Mint",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-23T03:56:08Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-23T04:26:45Z",
-      "updated_at": "2026-12-23T04:26:45Z",
-      "decay_at": "2026-12-24T15:56:08Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -326746,14 +326745,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 550,
+    "total_count": 549,
     "shown_count": 498,
-    "hidden_count": 52,
+    "hidden_count": 51,
     "side_counts": {
       "long": {
-        "total_count": 286,
+        "total_count": 285,
         "shown_count": 250,
-        "hidden_count": 36
+        "hidden_count": 35
       },
       "short": {
         "total_count": 266,
@@ -326763,12 +326762,12 @@
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 3062,
+      "evicted_count": 3063,
       "oldest_retained_at": "2026-12-06T21:33:44Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1918,
-          "oldest_retained_at": "2026-12-14T14:12:09Z"
+          "evicted_count": 1919,
+          "oldest_retained_at": "2026-12-14T14:28:40Z"
         },
         "short": {
           "evicted_count": 1148,
@@ -330643,8 +330642,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-24T15:56:08Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-26T04:10:23Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -363785,8 +363784,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3645,
-    "live_count": 32,
+    "surfaced_total": 3646,
+    "live_count": 33,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
