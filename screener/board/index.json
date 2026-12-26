@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T22:36:17Z",
+  "generated_at": "2026-12-26T22:51:47Z",
   "inbox": [
     {
       "inbox_id": "INB-20261226-222",
@@ -1138,6 +1138,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261226-225",
+      "headline": "Kuwait Introduces Sweeping New Income Tax Rules",
+      "headline_en": null,
+      "url": "https://www.arabtimesonline.com/news/kuwait-introduces-sweeping-new-income-tax-rules/",
+      "source_name": "Arab Times Kuwait — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-26T22:29:00Z",
+      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
+      "prelim_note": "The introduction of sweeping new income tax rules in Kuwait represents a major change in the fiscal and regulatory environment for businesses operating in the country.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "The introduction of sweeping new income tax rules in Kuwait represents a major change in the fiscal and regulatory environment for businesses operating in the country.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261226-167",
       "headline": "Voyager Technologies Awarded $160 Million For Lunar Lander Mission",
       "headline_en": null,
@@ -1831,56 +1874,6 @@
       "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261226-213",
-      "headline": "MP's Nepanagar NEPA Mill Employees Await Salaries For 23 Months, Demand Clearance Of Dues And Regular Production",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/indore/mps-nepanagar-nepa-mill-employees-await-salaries-for-23-months-demand-clearance-of-dues-and-regular-production",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-26T18:30:00Z",
-      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
-      "prelim_note": "Employees at NEPA Mill have not been paid for 23 months, indicating severe financial distress.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Employees at NEPA Mill have not been paid for 23 months, indicating severe financial distress.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "default_distress",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "NEPA Mill",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
