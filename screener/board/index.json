@@ -1,6 +1,56 @@
 {
-  "generated_at": "2026-12-26T18:00:39Z",
+  "generated_at": "2026-12-26T18:06:52Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261226-204",
+      "headline": "DRDO asks Bharat Forge-led consortium to form SPV for ₹15,000 crore AMCA fighter prototype project",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/drdo-asks-bharat-forge-led-consortium-to-form-spv-for-15-000-crore-amca-fighter-prototype-project-11798306826447.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-26T17:57:42Z",
+      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
+      "prelim_note": "Bharat Forge is leading a consortium for a major ₹15,000 crore defense project, representing a significant capital and revenue opportunity.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Bharat Forge is leading a consortium for a major ₹15,000 crore defense project, representing a significant capital and revenue opportunity.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex",
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Bharat Forge",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261226-191",
       "headline": "DoorDash Needs $13 Billion in Cash for Instacart. It Has $6 Billion",
@@ -1856,56 +1906,6 @@
           "name": "GLP",
           "ticker": null,
           "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261226-048",
-      "headline": "Tata Trusts Seek To Expand Court Challenge In Tata Sons Governance Battle",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/business/tata-trusts-seeks-to-expand-court-challenge-in-tata-sons-governance-battle-12513692#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-26T03:25:51Z",
-      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
-      "prelim_note": "Escalation in the Tata Sons governance battle increases management and structural risk for the conglomerate.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Escalation in the Tata Sons governance battle increases management and structural risk for the conglomerate.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "management",
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tata Sons",
-          "ticker": null,
-          "listing_country": "IN"
         }
       ],
       "size_bucket": "large",
@@ -363962,9 +363962,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2779,
-    "news_picked_today": 402,
-    "news_dropped_today": 2301
+    "news_seen_today": 2788,
+    "news_picked_today": 403,
+    "news_dropped_today": 2309
   },
   "book_momentum": {
     "live_count": 8,
