@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T17:17:40Z",
+  "generated_at": "2026-12-26T17:19:25Z",
   "inbox": [
     {
       "inbox_id": "INB-20261226-191",
@@ -320892,6 +320892,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-acf746e0f13b",
+      "idea_version": "IDEAV-8c81c197bd497c3f",
+      "idea_version_started_at": "2026-12-26T17:18:10Z",
+      "ticker": "DASH",
+      "company": "DoorDash",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company faces a significant capital shortfall to fund a potential $13 billion acquisition of Instacart, given its current cash position of only $6 billion, which would likely necessitate dilutive equity issuance or high-cost debt.",
+      "why_now": "The report highlights the immediate financing gap relative to the rumored acquisition cost.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-706fe0296443"
+      ],
+      "primary_source_event_id": "EVT-706fe0296443",
+      "source_headlines": [
+        "DoorDash Needs $13 Billion in Cash for Instacart. It Has $6 Billion"
+      ],
+      "source_headline": "DoorDash Needs $13 Billion in Cash for Instacart. It Has $6 Billion",
+      "source_url": "https://247wallst.com/investing/2026/12/26/doordash-needs-13-billion-in-cash-for-instacart-it-has-6-billion/",
+      "source_name": "24/7 Wall St.",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-26T16:12:40Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-26T17:18:10Z",
+      "updated_at": "2026-12-26T17:18:10Z",
+      "decay_at": "2026-12-28T04:12:40Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-52eba9581c57",
       "idea_version": "IDEAV-d41eb3305a927732",
       "idea_version_started_at": "2026-12-25T09:45:57Z",
@@ -321307,6 +321377,76 @@
       "surfaced_at": "2026-12-26T02:09:40Z",
       "updated_at": "2026-12-26T02:09:40Z",
       "decay_at": "2026-12-27T13:45:11Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-e21382d6e31f",
+      "idea_version": "IDEAV-1b945e6da9ba87e0",
+      "idea_version_started_at": "2026-12-26T17:18:10Z",
+      "ticker": "HOOD",
+      "company": "Robinhood Markets",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The Supreme Court is set to review the legality of the company's $173 million betting business, creating significant regulatory risk to a high-growth revenue stream.",
+      "why_now": "The Supreme Court is scheduled to take up the case on January 8, 2027.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 62,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 16,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "policy_conditional",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-cfd8e95648fc"
+      ],
+      "primary_source_event_id": "EVT-cfd8e95648fc",
+      "source_headlines": [
+        "The Supreme Court Could Take Up Robinhood’s $173 Million Betting Business on Jan. 8"
+      ],
+      "source_headline": "The Supreme Court Could Take Up Robinhood’s $173 Million Betting Business on Jan. 8",
+      "source_url": "https://247wallst.com/investing/2026/12/26/the-supreme-court-could-take-up-robinhoods-173-million-betting-business-on-jan-8/",
+      "source_name": "24/7 Wall St.",
+      "materiality_max": 89,
+      "newest_source_at": "2026-12-26T16:57:37Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-26T17:18:10Z",
+      "updated_at": "2026-12-26T17:18:10Z",
+      "decay_at": "2026-12-28T04:57:37Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -363802,8 +363942,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3655,
-    "live_count": 34,
+    "surfaced_total": 3657,
+    "live_count": 36,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
