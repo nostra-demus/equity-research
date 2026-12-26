@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T08:31:20Z",
+  "generated_at": "2026-12-26T08:39:03Z",
   "inbox": [
     {
       "inbox_id": "INB-20261226-097",
@@ -1304,6 +1304,61 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261226-108",
+      "headline": "Infosys, TCS new H-1B approvals jump in FY26, but registrations plunge over 90%",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/economy/infosys-tcs-new-h-1b-approvals-jump-in-fy26-but-registrations-plunge-over-90-20060942.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-26T08:25:20Z",
+      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
+      "prelim_note": "H-1B visa registration data provides insight into the operational capacity and cost structure for major IT services firms like Infosys and TCS.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 86,
+      "triage_reason": "H-1B visa registration data provides insight into the operational capacity and cost structure for major IT services firms like Infosys and TCS.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "regulatory",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Infosys",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "TCS",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261226-072",
       "headline": "Israeli defence minister seeks probe into Netanyahu's last-minute Iran attack order",
       "headline_en": null,
@@ -1646,60 +1701,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261226-104",
-      "headline": "Infosys, TCS new H-1B approvals jump in FY26, but registrations plunge over 90%",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/info-tech/infosys-tcs-new-h-1b-approvals-jump-in-fy26-but-registrations-plunge-over-90/article71858633.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-26T07:59:11Z",
-      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
-      "prelim_note": "Infosys and TCS report H-1B visa approvals jumping while registrations plunged over 90 percent.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 83,
-      "triage_reason": "Infosys and TCS report H-1B visa approvals jumping while registrations plunged over 90 percent.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [
-        {
-          "name": "Infosys",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "Tata Consultancy Services",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -363776,9 +363777,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1176,
-    "news_picked_today": 145,
-    "news_dropped_today": 1031
+    "news_seen_today": 1196,
+    "news_picked_today": 149,
+    "news_dropped_today": 1047
   },
   "book_momentum": {
     "live_count": 8,
