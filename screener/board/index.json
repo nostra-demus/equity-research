@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T10:20:27Z",
+  "generated_at": "2026-12-26T10:35:39Z",
   "inbox": [
     {
       "inbox_id": "INB-20261226-128",
@@ -403,6 +403,55 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261226-131",
+      "headline": "Quest Global Files Papers For ₹10,766 Crore IPO, Debt Reduction & Expansion Take Centre Stage",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/quest-global-files-papers-for-10766-crore-ipo-debt-reduction-expansion-take-centre-stage",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-26T10:03:27Z",
+      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
+      "prelim_note": "Quest Global has filed for a major IPO valued at 10,766 crore rupees to fund debt reduction and expansion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "Quest Global has filed for a major IPO valued at 10,766 crore rupees to fund debt reduction and expansion.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Quest Global",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1056,6 +1105,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261226-129",
+      "headline": "Dr. Reddy's CEO Erez Israeli To Step Down After 9 Years; Who Will Succeed Him?",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/business/dr-reddys-ceo-erez-israeli-to-step-down-after-9-years-who-will-succeed-him-12514812#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-26T10:24:40Z",
+      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
+      "prelim_note": "CEO Erez Israeli is stepping down after 9 years, representing a significant leadership transition for the company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "CEO Erez Israeli is stepping down after 9 years, representing a significant leadership transition for the company.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "executive_exit",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "executive_exit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Dr. Reddy's Laboratories",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261226-112",
       "headline": "MapMyIndia accuses WhatsApp of preference to Google, Apple maps",
       "headline_en": null,
@@ -1551,6 +1649,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261226-130",
+      "headline": "Kirloskar Industries arm suspends operations of Hiriyur plant in Karnataka",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/kirloskar-industries-arm-suspends-operations-of-hiriyur-plant-in-karnataka-20060956.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-26T10:27:13Z",
+      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
+      "prelim_note": "Kirloskar Industries subsidiary is suspending operations at its Hiriyur plant, impacting production capacity.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 86,
+      "triage_reason": "Kirloskar Industries subsidiary is suspending operations at its Hiriyur plant, impacting production capacity.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "restructuring_layoffs",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "restructuring_layoffs",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Kirloskar Industries",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261226-118",
       "headline": "Infosys, TCS H-1B Visa Registrations Plunge Over 90% After US Imposes $100,000 Fee, Despite Sharp Rise In FY26 Approvals",
       "headline_en": null,
@@ -1806,154 +1954,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261226-094",
-      "headline": "Al Jazeera network banned from operating in Pakistan",
-      "headline_en": null,
-      "url": "https://www.bbc.co.uk/news/articles/cqz00rxr929lo?at_medium=RSS&at_campaign=rss",
-      "source_name": "BBC News — World",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-26T07:05:51Z",
-      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
-      "prelim_note": "Al Jazeera network has been banned from operating in Pakistan, impacting its regional media operations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "Al Jazeera network has been banned from operating in Pakistan, impacting its regional media operations.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Al Jazeera",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261226-106",
-      "headline": "Karur Vysya Bank Restores Mobile Banking Services After Suspected Cybersecurity Incident, Says No Material Impact Reported",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/karur-vysya-bank-restores-mobile-banking-services-after-suspected-cybersecurity-incident-says-no-material-impact-reported",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-26T07:19:38Z",
-      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
-      "prelim_note": "Karur Vysya Bank restores mobile banking after a suspected cybersecurity incident.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 84,
-      "triage_reason": "Karur Vysya Bank restores mobile banking after a suspected cybersecurity incident.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "cybersecurity"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Karur Vysya Bank",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261226-074",
-      "headline": "Bank Of Maharashtra Cyberattack: Police Freeze Rs 20 Crore, Probe Spreads To 12 States",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/india/bank-of-maharashtra-cyberattack-police-freeze-rs-20-crore-probe-spreads-to-12-states-12513882#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-26T04:45:04Z",
-      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
-      "prelim_note": "Bank of Maharashtra is facing a cyberattack involving Rs 20 crore in frozen funds and a multi-state police investigation.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 84,
-      "triage_reason": "Bank of Maharashtra is facing a cyberattack involving Rs 20 crore in frozen funds and a multi-state police investigation.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "cybersecurity",
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Bank of Maharashtra",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -363727,9 +363727,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1557,
-    "news_picked_today": 195,
-    "news_dropped_today": 1309
+    "news_seen_today": 1598,
+    "news_picked_today": 200,
+    "news_dropped_today": 1345
   },
   "book_momentum": {
     "live_count": 8,
