@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T05:29:37Z",
+  "generated_at": "2026-12-26T05:41:04Z",
   "inbox": [
     {
       "inbox_id": "INB-20261226-043",
@@ -1662,6 +1662,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261226-080",
+      "headline": "'We Will Turn America's AI Centres Into Ashes': Iran Threatens US AI Infrastructure And Middle East Oil Supplies If Trump Resumes Strikes | Video",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/tech/we-will-turn-americas-ai-centres-into-ashes-iran-threatens-us-ai-infrastructure-and-middle-east-oil-supplies-if-trump-resumes-strikes-video",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-26T05:05:00Z",
+      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
+      "prelim_note": "A direct threat from Iran to target US AI infrastructure and Middle East oil supplies represents a significant geopolitical escalation risk to global energy and tech markets.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 68,
+      "triage_reason": "A direct threat from Iran to target US AI infrastructure and Middle East oil supplies represents a significant geopolitical escalation risk to global energy and tech markets.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": -22,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "commodity",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261226-065",
       "headline": "India Eyes Lower Fiscal Deficit Of 4-4.1% In FY28, EY Warns Of Eighth Pay Commission Spending Pressure",
       "headline_en": null,
@@ -1835,56 +1878,6 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261226-016",
-      "headline": "Health ministry orders Mounjaro package insert update",
-      "headline_en": null,
-      "url": "https://www.japantimes.co.jp/news/2026/12/26/japan/science-health/health-ministry-mounjaro-insert-update/",
-      "source_name": "The Japan Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-25T23:37:00Z",
-      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
-      "prelim_note": "The Japanese health ministry has ordered a package insert update for Mounjaro, indicating a regulatory change regarding product safety labeling.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 66,
-      "triage_reason": "The Japanese health ministry has ordered a package insert update for Mounjaro, indicating a regulatory change regarding product safety labeling.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "regulatory",
-        "product"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Eli Lilly",
-          "ticker": "LLY",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -363649,9 +363642,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 575,
-    "news_picked_today": 85,
-    "news_dropped_today": 490
+    "news_seen_today": 609,
+    "news_picked_today": 89,
+    "news_dropped_today": 520
   },
   "book_momentum": {
     "live_count": 8,
