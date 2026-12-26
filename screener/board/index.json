@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T04:11:14Z",
+  "generated_at": "2026-12-26T04:25:46Z",
   "inbox": [
     {
       "inbox_id": "INB-20261226-043",
@@ -962,6 +962,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261226-064",
+      "headline": "Chinakuri mine blast: Rescue operations enter 13th day; dewatering underway",
+      "headline_en": null,
+      "url": "https://www.deccanherald.com/india/west-bengal/chinakuri-mine-blast-rescue-operations-enter-13th-day-dewatering-underway-4267972",
+      "source_name": "Deccan Herald",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-26T04:03:19Z",
+      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
+      "prelim_note": "A mine blast and ongoing rescue operations represent a significant operational disruption and safety risk at the Chinakuri mine site.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 83,
+      "triage_reason": "A mine blast and ongoing rescue operations represent a significant operational disruption and safety risk at the Chinakuri mine site.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Chinakuri Mine",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261226-001",
       "headline": "Lucid sends Elon Musk a 35,000-car message",
       "headline_en": null,
@@ -1807,69 +1856,20 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261226-020",
-      "headline": "Allegiant Air exits major market",
+      "inbox_id": "INB-20261226-063",
+      "headline": "Budget 2027: Will Cigarettes, Alcohol Cost More? What's Next For Sin Taxes",
       "headline_en": null,
-      "url": "https://www.thestreet.com/travel/allegiant-air-exits-major-market",
-      "source_name": "TheStreet",
+      "url": "https://www.ndtvprofit.com/business/budget-2027-will-cigarettes-alcohol-cost-more-whats-next-for-sin-taxes-12506750#publisher=newsstand",
+      "source_name": "NDTV Profit",
       "input_nature": "news_headline",
-      "found_at": "2026-12-26T02:02:23Z",
+      "found_at": "2026-12-26T03:36:26Z",
       "sweep_file": "screener/inbox/2026-12-26_sweep.json",
-      "prelim_note": "Allegiant Air exiting a major market impacts its operational footprint and route capacity.",
+      "prelim_note": "Speculation on tax changes for sin goods in the upcoming budget could impact margins for tobacco and alcohol sectors.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
-      "triage_score": 57,
-      "triage_reason": "Allegiant Air exiting a major market impacts its operational footprint and route capacity.",
-      "region": "US",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 45,
-      "rank_factors": {
-        "materiality": 45,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Allegiant Air",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261226-057",
-      "headline": "MeitY AI paper silent on liability & weak on enforcement: Experts",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/markets/stocks/news/meity-ai-paper-silent-on-liability-weak-on-enforcement-experts/articleshow/137052684.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-26T03:36:09Z",
-      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
-      "prelim_note": "Expert criticism of India's MeitY AI paper suggests potential for future regulatory uncertainty in the tech sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 56,
-      "triage_reason": "Expert criticism of India's MeitY AI paper suggests potential for future regulatory uncertainty in the tech sector.",
+      "triage_score": 58,
+      "triage_reason": "Speculation on tax changes for sin goods in the upcoming budget could impact margins for tobacco and alcohol sectors.",
       "region": "IN",
       "relevance": "relevant_non_material",
       "materiality_pre_score": 45,
@@ -1878,7 +1878,7 @@
         "source_tier": 0,
         "scope": 2,
         "event": 4,
-        "size": 0,
+        "size": 2,
         "recency": 5,
         "materiality_label_floor": 0,
         "quantified": 0,
@@ -1886,14 +1886,21 @@
         "scope_id": "policy",
         "source_tier_id": "news",
         "event_id": "regulatory",
-        "size_bucket": "unknown"
+        "size_bucket": "large"
       },
       "event_types": [
-        "regulatory"
+        "regulatory",
+        "macro_sector"
       ],
       "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
+      "companies": [
+        {
+          "name": "ITC Limited",
+          "ticker": "ITC",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -363804,9 +363811,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 411,
-    "news_picked_today": 61,
-    "news_dropped_today": 350
+    "news_seen_today": 446,
+    "news_picked_today": 64,
+    "news_dropped_today": 382
   },
   "book_momentum": {
     "live_count": 8,
