@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T03:08:22Z",
+  "generated_at": "2026-12-26T03:18:19Z",
   "inbox": [
     {
       "inbox_id": "INB-20261226-024",
@@ -996,6 +996,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261226-040",
+      "headline": "Neogen Chemicals eyes strong earnings growth on battery chemicals push",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/neogen-bets-on-battery-chemical-business-for-growth-but-valuation-runs-hot/articleshow/137052089.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-26T02:44:58Z",
+      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
+      "prelim_note": "Management expressed optimism regarding future earnings growth driven by battery chemicals.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 62,
+      "triage_reason": "Management expressed optimism regarding future earnings growth driven by battery chemicals.",
+      "region": "IN",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Neogen Chemicals",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261226-027",
       "headline": "China's Central Bank Flags Bond-Market Risks After Yields Slide",
       "headline_en": null,
@@ -1033,6 +1082,55 @@
       ],
       "issuer_linkage": "macro",
       "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261226-041",
+      "headline": "US Markets: Could slowing down AI make Anthropic billions? Why its 2027 safety bet could be a major business opportunity",
+      "headline_en": null,
+      "url": "https://www.livemint.com/market/stock-market-news/us-markets-could-slowing-down-ai-make-anthropic-billions-why-its-2027-safety-bet-could-be-a-major-business-opportunity-11798251440932.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-26T03:11:16Z",
+      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
+      "prelim_note": "Speculation regarding the long-term business model and revenue potential of Anthropic's AI safety strategy.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 61,
+      "triage_reason": "Speculation regarding the long-term business model and revenue potential of Anthropic's AI safety strategy.",
+      "region": "US",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "strategic_review",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "strategic_review"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Anthropic",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -1121,6 +1219,55 @@
       "companies": [
         {
           "name": "Neogen Chemicals",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261226-042",
+      "headline": "MFIs need regulatory relief to weather climate shocks: Satin Creditcare Chairman",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/mfis-need-regulatory-relief-to-weather-climate-shocks-satin-creditcare-chairman/articleshow/137052237.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-26T02:51:17Z",
+      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
+      "prelim_note": "Chairman of Satin Creditcare calls for regulatory support to mitigate climate-related financial risks.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 59,
+      "triage_reason": "Chairman of Satin Creditcare calls for regulatory support to mitigate climate-related financial risks.",
+      "region": "IN",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 35,
+      "rank_factors": {
+        "materiality": 35,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Satin Creditcare",
           "ticker": null,
           "listing_country": "IN"
         }
@@ -1689,92 +1836,6 @@
         "event": 0,
         "size": 0,
         "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "macro",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261226-009",
-      "headline": "Russian missiles target Kyiv after Christmas truce ends",
-      "headline_en": null,
-      "url": "https://www.japantimes.co.jp/news/2026/12/26/world/russian-missiles-urkaine-christmas-truce-ends/",
-      "source_name": "The Japan Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-26T00:28:00Z",
-      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
-      "prelim_note": "Russian missile strikes on Kyiv following the end of a truce represent a significant geopolitical escalation.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 47,
-      "triage_reason": "Russian missile strikes on Kyiv following the end of a truce represent a significant geopolitical escalation.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": -43,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "macro",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261226-025",
-      "headline": "Finland reports new suspected Russian plane violation after protest over downed missile",
-      "headline_en": null,
-      "url": "https://www.japantimes.co.jp/news/2026/12/26/world/finland-russian-plane-violation/",
-      "source_name": "The Japan Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-26T00:31:00Z",
-      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
-      "prelim_note": "A suspected Russian airspace violation in Finland following a missile incident indicates a significant geopolitical escalation in the region.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 46,
-      "triage_reason": "A suspected Russian airspace violation in Finland following a missile incident indicates a significant geopolitical escalation in the region.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": -43,
-        "event": 0,
-        "size": 0,
-        "recency": 4,
         "materiality_label_floor": 10,
         "quantified": 0,
         "boost_weight": 1,
@@ -363979,7 +364040,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6526,
+    "inbox_unconsumed": 6527,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -363988,9 +364049,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 294,
-    "news_picked_today": 39,
-    "news_dropped_today": 255
+    "news_seen_today": 306,
+    "news_picked_today": 42,
+    "news_dropped_today": 264
   },
   "book_momentum": {
     "live_count": 8,
