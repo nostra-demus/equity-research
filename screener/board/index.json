@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T06:34:55Z",
+  "generated_at": "2026-12-26T06:39:54Z",
   "inbox": [
     {
       "inbox_id": "INB-20261226-043",
@@ -409,6 +409,56 @@
       "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261226-092",
+      "headline": "Tata Sons Power Struggle Reaches Crucial Stage, Bombay HC To Hear Tata Trusts’ Pleas On January 11",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/tata-sons-power-struggle-reaches-crucial-stage-bombay-hc-to-hear-tata-trusts-pleas-on-january-11",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-26T05:53:21Z",
+      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
+      "prelim_note": "The ongoing power struggle at Tata Sons is a significant governance event, with the Bombay High Court set to hear pleas on January 11.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "The ongoing power struggle at Tata Sons is a significant governance event, with the Bombay High Court set to hear pleas on January 11.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "litigation_enforcement",
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tata Sons",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1848,55 +1898,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261226-086",
-      "headline": "Transline Technologies IPO opens soon: Key dates, price band, review, other news as AI company cash flow turns positive",
-      "headline_en": null,
-      "url": "https://www.livemint.com/market/ipo/transline-technologies-ipo-opens-soon-key-dates-price-band-review-other-news-as-ai-company-cash-flow-turns-positive-11798262533274.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-26T05:51:55Z",
-      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
-      "prelim_note": "Transline Technologies is launching an IPO, representing a significant capital event for the company.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 80,
-      "triage_reason": "Transline Technologies is launching an IPO, representing a significant capital event for the company.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Transline Technologies",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -363521,9 +363522,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 786,
-    "news_picked_today": 108,
-    "news_dropped_today": 678
+    "news_seen_today": 818,
+    "news_picked_today": 111,
+    "news_dropped_today": 707
   },
   "book_momentum": {
     "live_count": 8,
