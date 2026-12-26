@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-26T10:06:23Z",
+  "generated_at": "2026-12-26T10:10:30Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261226-128",
+      "headline": "Coinbase Confirms Christmas Day Exploit; Over $80 Million Drained From Largest US Crypto Exchange",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/business/coinbase-confirms-christmas-day-exploit-over-80-million-drained-from-largest-us-crypto-exchange-12514542#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-26T08:55:16Z",
+      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
+      "prelim_note": "A confirmed $80 million exploit at a major exchange is a material cybersecurity event impacting cash flow and operational risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "A confirmed $80 million exploit at a major exchange is a material cybersecurity event impacting cash flow and operational risk.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Coinbase",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261226-097",
       "headline": "Coinbase Suffers Suspected $86 Million Crypto Heist, Software Glitch Opens Door To Hackers",
@@ -1902,55 +1951,6 @@
           "name": "Bank of Maharashtra",
           "ticker": null,
           "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261226-037",
-      "headline": "Train services on Keisei Oshiage Line partially resume after derailment",
-      "headline_en": null,
-      "url": "https://mainichi.jp/english/articles/20261226/p2g/00m/0na/006000c",
-      "source_name": "The Mainichi",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-26T02:51:11Z",
-      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
-      "prelim_note": "Keisei Electric Railway experienced a train derailment, causing service disruptions.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 84,
-      "triage_reason": "Keisei Electric Railway experienced a train derailment, causing service disruptions.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Keisei Electric Railway",
-          "ticker": null,
-          "listing_country": "JP"
         }
       ],
       "size_bucket": "mid",
@@ -363727,9 +363727,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1489,
-    "news_picked_today": 183,
-    "news_dropped_today": 1253
+    "news_seen_today": 1539,
+    "news_picked_today": 191,
+    "news_dropped_today": 1295
   },
   "book_momentum": {
     "live_count": 8,
