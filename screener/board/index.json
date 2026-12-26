@@ -1,6 +1,99 @@
 {
-  "generated_at": "2026-12-26T00:10:07Z",
+  "generated_at": "2026-12-26T00:14:01Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261226-004",
+      "headline": "Iran war live: Air strike hits vessel at Yemen’s Houthi-run Ras Isa port",
+      "headline_en": null,
+      "url": "https://www.aljazeera.com/news/liveblog/2026/12/26/iran-war-live-air-strike-hits-vessel-at-yemens-houthi-run-ras-isa-port?traffic_source=rss",
+      "source_name": "Al Jazeera — All news",
+      "input_nature": "geopolitical_event",
+      "found_at": "2026-12-26T00:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
+      "prelim_note": "An air strike on a vessel at a Yemeni port represents a geopolitical escalation in a critical maritime trade route.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "An air strike on a vessel at a Yemeni port represents a geopolitical escalation in a critical maritime trade route.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261226-003",
+      "headline": "Crashes on a Louisiana road have grown by 3,000% since Meta data center construction",
+      "headline_en": null,
+      "url": "https://www.npr.org/2026/12/25/nx-s1-6080333/crashes-on-a-louisiana-road-have-grown-by-3-000-since-meta-data-center-construction",
+      "source_name": "NPR — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-26T00:01:13Z",
+      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
+      "prelim_note": "Meta's data center construction is linked to a 3,000% increase in traffic accidents, creating potential legal and operational risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Meta's data center construction is linked to a 3,000% increase in traffic accidents, creating potential legal and operational risk.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "regulatory",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Meta Platforms",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261226-002",
       "headline": "Everton risk breaking law unless they ditch unlicensed sponsor Stake",
@@ -96,6 +189,49 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261226-005",
+      "headline": "UK to Ban Unlicensed Gambling Firms From Sporting Sponsorship",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-26/uk-to-ban-unlicensed-gambling-firms-from-sporting-sponsorship",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-26T00:01:00Z",
+      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
+      "prelim_note": "The UK government is banning unlicensed gambling firms from sports sponsorships, impacting marketing channels for the sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 81,
+      "triage_reason": "The UK government is banning unlicensed gambling firms from sports sponsorships, impacting marketing channels for the sector.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -319220,76 +319356,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-51f801cf0011",
-      "idea_version": "IDEAV-f4a75fa2b212fe4b",
-      "idea_version_started_at": "2026-12-25T00:45:05Z",
-      "ticker": "RBLX",
-      "company": "Roblox",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The $75 million settlement and mandated child safety overhaul will likely increase operating expenses and restrict product monetization features.",
-      "why_now": "The settlement was announced on 2026-12-24, creating immediate regulatory overhang.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 66,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-52e36d30e184"
-      ],
-      "primary_source_event_id": "EVT-52e36d30e184",
-      "source_headlines": [
-        "Roblox Strikes $75 Million Texas Settlement, Faces Sweeping Child Safety Overhaul"
-      ],
-      "source_headline": "Roblox Strikes $75 Million Texas Settlement, Faces Sweeping Child Safety Overhaul",
-      "source_url": "https://www.benzinga.com/news/legal/26/12/64427410/roblox-strikes-75-million-texas-settlement-faces-sweeping-child-safety-overhaul",
-      "source_name": "Benzinga",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-24T12:13:16Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-22T00:42:20Z",
-      "updated_at": "2026-12-25T00:45:05Z",
-      "decay_at": "2026-12-26T00:13:16Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-52eba9581c57",
       "idea_version": "IDEAV-d41eb3305a927732",
       "idea_version_started_at": "2026-12-25T09:45:57Z",
@@ -321428,6 +321494,76 @@
       "surfaced_at": "2026-12-23T18:46:57Z",
       "updated_at": "2026-12-23T18:46:57Z",
       "decay_at": "2026-12-25T03:03:54Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-51f801cf0011",
+      "idea_version": "IDEAV-f4a75fa2b212fe4b",
+      "idea_version_started_at": "2026-12-25T00:45:05Z",
+      "ticker": "RBLX",
+      "company": "Roblox",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The $75 million settlement and mandated child safety overhaul will likely increase operating expenses and restrict product monetization features.",
+      "why_now": "The settlement was announced on 2026-12-24, creating immediate regulatory overhang.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 66,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-52e36d30e184"
+      ],
+      "primary_source_event_id": "EVT-52e36d30e184",
+      "source_headlines": [
+        "Roblox Strikes $75 Million Texas Settlement, Faces Sweeping Child Safety Overhaul"
+      ],
+      "source_headline": "Roblox Strikes $75 Million Texas Settlement, Faces Sweeping Child Safety Overhaul",
+      "source_url": "https://www.benzinga.com/news/legal/26/12/64427410/roblox-strikes-75-million-texas-settlement-faces-sweeping-child-safety-overhaul",
+      "source_name": "Benzinga",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-24T12:13:16Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-22T00:42:20Z",
+      "updated_at": "2026-12-25T00:45:05Z",
+      "decay_at": "2026-12-26T00:13:16Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -325301,9 +325437,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 555,
+    "total_count": 556,
     "shown_count": 498,
-    "hidden_count": 57,
+    "hidden_count": 58,
     "side_counts": {
       "long": {
         "total_count": 294,
@@ -325311,9 +325447,9 @@
         "hidden_count": 44
       },
       "short": {
-        "total_count": 263,
+        "total_count": 264,
         "shown_count": 250,
-        "hidden_count": 13
+        "hidden_count": 14
       }
     },
     "retention": {
@@ -325332,6 +325468,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-51f801cf0011",
+        "idea_version": "IDEAV-f4a75fa2b212fe4b",
+        "idea_version_started_at": "2026-12-25T00:45:05Z",
+        "ticker": "RBLX",
+        "company": "Roblox",
+        "exchange": "NYSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The $75 million settlement and mandated child safety overhaul will likely increase operating expenses and restrict product monetization features.",
+        "why_now": "The settlement was announced on 2026-12-24, creating immediate regulatory overhang.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 66,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-52e36d30e184"
+        ],
+        "primary_source_event_id": "EVT-52e36d30e184",
+        "source_headlines": [
+          "Roblox Strikes $75 Million Texas Settlement, Faces Sweeping Child Safety Overhaul"
+        ],
+        "source_headline": "Roblox Strikes $75 Million Texas Settlement, Faces Sweeping Child Safety Overhaul",
+        "source_url": "https://www.benzinga.com/news/legal/26/12/64427410/roblox-strikes-75-million-texas-settlement-faces-sweeping-child-safety-overhaul",
+        "source_name": "Benzinga",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-24T12:13:16Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-22T00:42:20Z",
+        "updated_at": "2026-12-25T00:45:05Z",
+        "decay_at": "2026-12-26T00:13:16Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-26T00:13:16Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-c7c3c3693e6e",
         "idea_version": "IDEAV-f8255d03b8aea1e1",
@@ -362273,87 +362482,12 @@
         "archived_at": "2026-12-09T03:40:56Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-c9b7224cbdda",
-        "idea_version": "IDEAV-2c2deb9caa1dff20",
-        "idea_version_started_at": "2026-12-06T02:47:24Z",
-        "ticker": "MQG",
-        "company": "Macquarie Group",
-        "exchange": "ASX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "Regulatory hurdles and operational delays in the London airport expansion project threaten the capital expenditure returns and growth outlook for the infrastructure division.",
-        "why_now": "The report on December 6, 2026, highlights a critical, ongoing regulatory impasse that complicates the firm's strategic expansion.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 44,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 13,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-0c20c4084291"
-        ],
-        "primary_source_event_id": "EVT-0c20c4084291",
-        "source_headlines": [
-          "Macquarie’s London airport expansion faces bumpy ride"
-        ],
-        "source_headline": "Macquarie’s London airport expansion faces bumpy ride",
-        "source_url": "https://www.afr.com/world/europe/macquarie-s-london-airport-expansion-faces-bumpy-ride-20261206-p61jd8?ref=rss&utm_medium=rss&utm_source=rss_feed",
-        "source_name": "Australian Financial Review",
-        "materiality_max": 87,
-        "newest_source_at": "2026-12-06T02:33:15Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-06T02:47:24Z",
-        "updated_at": "2026-12-06T02:47:24Z",
-        "decay_at": "2026-12-07T14:33:15Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-09T03:05:48Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3637,
-    "live_count": 32,
+    "live_count": 31,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -362363,7 +362497,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6489,
+    "inbox_unconsumed": 6492,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -362372,9 +362506,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 13,
-    "news_picked_today": 2,
-    "news_dropped_today": 11
+    "news_seen_today": 21,
+    "news_picked_today": 5,
+    "news_dropped_today": 16
   },
   "book_momentum": {
     "live_count": 8,
