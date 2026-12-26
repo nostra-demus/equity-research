@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T14:16:14Z",
+  "generated_at": "2026-12-26T14:19:05Z",
   "inbox": [
     {
       "inbox_id": "INB-20261226-128",
@@ -145,6 +145,49 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261226-176",
+      "headline": "One killed and 16 injured in air strike on Sanaa",
+      "headline_en": null,
+      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/one-killed-and-16-injured-air-strike-sanaa",
+      "source_name": "Middle East Eye",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-26T14:16:34Z",
+      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
+      "prelim_note": "An air strike in Sanaa indicates a military conflict escalation in the Middle East, impacting regional stability and energy/shipping risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "An air strike in Sanaa indicates a military conflict escalation in the Middle East, impacting regional stability and energy/shipping risk.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1873,65 +1916,6 @@
       "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261226-032",
-      "headline": "Bombay HC crackdown on 100 entities selling fake Purplle cosmetics on Amazon, Flipkart, Meesho — what's the case?",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/bombay-hc-crackdown-on-100-entities-selling-fake-purplle-cosmetics-on-amazon-flipkart-meesho-whats-the-case-11798251516789.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-26T02:43:55Z",
-      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
-      "prelim_note": "A court crackdown on counterfeit goods sold on major e-commerce platforms creates regulatory and operational risk for the platforms involved.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "A court crackdown on counterfeit goods sold on major e-commerce platforms creates regulatory and operational risk for the platforms involved.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "secondary",
-      "companies": [
-        {
-          "name": "Amazon",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Flipkart",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "Meesho",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -363916,9 +363900,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2220,
-    "news_picked_today": 301,
-    "news_dropped_today": 1843
+    "news_seen_today": 2226,
+    "news_picked_today": 304,
+    "news_dropped_today": 1846
   },
   "book_momentum": {
     "live_count": 8,
