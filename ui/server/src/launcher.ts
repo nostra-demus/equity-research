@@ -1710,7 +1710,7 @@ export function providerWritablePaths(run: RunState): string[] {
     // versions, idea admission, metadata, deferred module memos and the intake receipt, and remove completion
     // markers. Those names are not knowable at admission. Granting only the declared files made every Claude
     // terminal step unfinishable (TTWO_2026-11-19), because only Codex gets a widened continuation process.
-    // providerProtectedWritePaths keeps modules outside the rerun's cascade read-only.
+    // providerProtectedWritePaths keeps finished work the rerun does not own read-only.
     return [root]
   }
   // Sweep, handoff, conviction, track, parity, and master synthesis declare every shared/root output
@@ -1743,23 +1743,31 @@ function providerProtectedWritePaths(run: RunState): string[] {
   if (run.runRoot && run.kind !== 'review') {
     protectedPaths.add(path.resolve(REPO_ROOT, run.runRoot, 'reviews'))
   }
-  // A scoped rerun owns its cascade and the run-root decision files, not its sibling modules. The master
-  // target is the exception: it writes deferred memos and bounded synthesis repairs in every module folder.
-  if (run.kind === 'rerun' && run.runRoot && run.module !== 'master') {
+  // A rerun may write its run root, but not work it does not own. A scoped rerun keeps every module outside
+  // its cascade read-only. The master target writes memos and bounded synthesis repairs in every module, so
+  // there it is each finished specialist report (NN_*.md, except the 99 synthesis) that stays read-only.
+  if (run.kind === 'rerun' && run.runRoot) {
     const root = path.resolve(REPO_ROOT, run.runRoot)
-    const siblings = new Set(buildSwarmGraph(run.swarmId || RESEARCH_SWARM_ID).modules.map((module) => module.name))
-    // A removed module may still have a saved folder that today's graph no longer names.
-    try {
-      for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
-        if (!entry.isDirectory()) continue
-        try {
-          if (fs.readdirSync(path.join(root, entry.name))
-            .some((name) => /^99_.*-synthesis\.md$/.test(name))) siblings.add(entry.name)
-        } catch { siblings.add(entry.name) } // cannot tell what it holds: keep it read-only, keep scanning
+    const master = run.module === 'master'
+    if (!master) {
+      for (const { name } of buildSwarmGraph(run.swarmId || RESEARCH_SWARM_ID).modules) {
+        if (!run.coveredModules.includes(name)) protectedPaths.add(path.join(root, name))
       }
-    } catch { /* an unreadable root fails launch separately; the graph-level denies still hold */ }
-    for (const sibling of siblings) {
-      if (!run.coveredModules.includes(sibling)) protectedPaths.add(path.join(root, sibling))
+    }
+    // Read the saved folders too: a removed module may no longer be named by today's graph.
+    let entries: fs.Dirent[] = []
+    try { entries = fs.readdirSync(root, { withFileTypes: true }) } catch { /* an unreadable root fails launch separately */ }
+    for (const entry of entries) {
+      if (!entry.isDirectory() || run.coveredModules.includes(entry.name)) continue
+      const folder = path.join(root, entry.name)
+      let names: string[]
+      // Cannot tell what an unreadable folder holds: keep it read-only and keep scanning.
+      try { names = fs.readdirSync(folder) } catch { protectedPaths.add(folder); continue }
+      if (master) {
+        for (const name of names) {
+          if (/^\d{2}_.*\.md$/.test(name) && !name.startsWith('99_')) protectedPaths.add(path.join(folder, name))
+        }
+      } else if (names.some((name) => /^99_.*-synthesis\.md$/.test(name))) protectedPaths.add(folder)
     }
   }
   // A screener thesis becomes immutable only when the supervisor derives it from the fresh run-local

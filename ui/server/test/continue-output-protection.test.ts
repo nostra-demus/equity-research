@@ -81,6 +81,10 @@ try {
     const retired = path.join(rerunRoot, 'zz-retired-module')
     fs.mkdirSync(retired, { recursive: true })
     fs.writeFileSync(path.join(retired, '99_zz-retired-module-synthesis.md'), 'saved\n')
+    fs.mkdirSync(path.join(rerunRoot, 'earnings'))
+    for (const name of ['01_historical-financials.md', '99_earnings-synthesis.md']) {
+      fs.writeFileSync(path.join(rerunRoot, 'earnings', name), 'paid work\n')
+    }
     // An uninspectable folder must stay read-only and must not end the scan before later siblings.
     const unreadable = path.join(rerunRoot, 'aa-unreadable')
     fs.mkdirSync(unreadable)
@@ -135,10 +139,14 @@ try {
         return writableUnder(provider, run)
       }
       const master = rerun('master', [])
-      for (const file of [...publicationFiles, 'earnings/earnings_memo.md']) {
+      for (const file of [...publicationFiles, 'earnings/earnings_memo.md', 'earnings/earnings_dossier.md',
+        'earnings/99_earnings-synthesis.md']) {
         assert.ok(master(file), `${provider}: the first master process can write ${file}`)
       }
-      assert.ok(!master('reviews/2099-01-01_decision_review.json'), `${provider}: outcome history stays read-only`)
+      for (const file of ['earnings/01_historical-financials.md', 'aa-unreadable/x.md',
+        'reviews/2099-01-01_decision_review.json']) {
+        assert.ok(!master(file), `${provider}: the master process cannot rewrite ${file}`)
+      }
 
       const scoped = rerun('valuation', ['valuation', 'catalyst'])
       for (const file of [...publicationFiles, 'valuation/99_valuation-synthesis.md']) {
