@@ -1,6 +1,105 @@
 {
-  "generated_at": "2026-12-26T00:05:44Z",
+  "generated_at": "2026-12-26T00:09:19Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261226-002",
+      "headline": "Everton risk breaking law unless they ditch unlicensed sponsor Stake",
+      "headline_en": null,
+      "url": "https://www.cityam.com/everton-risk-breaking-law-unless-they-ditch-unlicensed-sponsor-stake/",
+      "source_name": "City A.M.",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-26T00:02:00Z",
+      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
+      "prelim_note": "Everton FC faces potential legal and regulatory risk regarding its sponsorship agreement with Stake.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 86,
+      "triage_reason": "Everton FC faces potential legal and regulatory risk regarding its sponsorship agreement with Stake.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "regulatory",
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Everton FC",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261226-001",
+      "headline": "Lucid sends Elon Musk a 35,000-car message",
+      "headline_en": null,
+      "url": "https://www.thestreet.com/automotive/lucid-scaling-robotaxi-faster-sends-elon-musk-tesla-message",
+      "source_name": "TheStreet",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-26T00:03:00Z",
+      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
+      "prelim_note": "Lucid Group is highlighting a production milestone of 35,000 vehicles, signaling operational progress.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 82,
+      "triage_reason": "Lucid Group is highlighting a production milestone of 35,000 vehicles, signaling operational progress.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Lucid Group",
+          "ticker": "LCID",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261225-231",
       "headline": "[TSE]Decision on Delisting, etc.:OOKABE GLASS CO.,LTD.",
@@ -362264,7 +362363,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6487,
+    "inbox_unconsumed": 6489,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -362273,9 +362372,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 0,
-    "news_picked_today": 0,
-    "news_dropped_today": 0
+    "news_seen_today": 13,
+    "news_picked_today": 2,
+    "news_dropped_today": 11
   },
   "book_momentum": {
     "live_count": 8,
