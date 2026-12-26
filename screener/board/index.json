@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T02:30:57Z",
+  "generated_at": "2026-12-26T02:44:28Z",
   "inbox": [
     {
       "inbox_id": "INB-20261226-024",
@@ -830,6 +830,49 @@
       },
       "event_types": [
         "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261226-030",
+      "headline": "Forschungssicherheit: Bundesregierung sieht Sicherheitsrisiko bei chinesischen Gastforschern",
+      "headline_en": "Research security: Federal government sees security risk in Chinese visiting researchers",
+      "url": "https://www.handelsblatt.com/politik/deutschland/wissenschaftsspionage-bund-sieht-sicherheitsrisiko-bei-chinesischen-gastforschern/100280252.html",
+      "source_name": "Handelsblatt",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-26T02:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
+      "prelim_note": "The German government has identified security risks regarding Chinese researchers, which may lead to tighter regulatory restrictions on academic and industrial collaboration.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 61,
+      "triage_reason": "The German government has identified security risks regarding Chinese researchers, which may lead to tighter regulatory restrictions on academic and industrial collaboration.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
       ],
       "issuer_linkage": "macro",
       "companies": [],
@@ -363515,7 +363558,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6516,
+    "inbox_unconsumed": 6517,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -363524,9 +363567,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 208,
-    "news_picked_today": 29,
-    "news_dropped_today": 179
+    "news_seen_today": 243,
+    "news_picked_today": 30,
+    "news_dropped_today": 213
   },
   "book_momentum": {
     "live_count": 8,
