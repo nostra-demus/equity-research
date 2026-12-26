@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-26T21:56:52Z",
+  "generated_at": "2026-12-26T22:11:47Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261226-222",
+      "headline": "Turkiye’s MKE targets major leap with $1.5 bn investments in 2027",
+      "headline_en": null,
+      "url": "https://www.qatar-tribune.com/article/271511/business/turkiyes-mke-targets-major-leap-with-15-bn-investments-in-2027",
+      "source_name": "Qatar Tribune — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-26T21:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
+      "prelim_note": "The company announced a specific $1.5 billion capital expenditure plan for 2027.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The company announced a specific $1.5 billion capital expenditure plan for 2027.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "MKE",
+          "ticker": null,
+          "listing_country": "TR"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261226-204",
       "headline": "DRDO asks Bharat Forge-led consortium to form SPV for ₹15,000 crore AMCA fighter prototype project",
@@ -1832,55 +1881,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261226-200",
-      "headline": "The Supreme Court Could Take Up Robinhood’s $173 Million Betting Business on Jan. 8",
-      "headline_en": null,
-      "url": "https://247wallst.com/investing/2026/12/26/the-supreme-court-could-take-up-robinhoods-173-million-betting-business-on-jan-8/",
-      "source_name": "24/7 Wall St.",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-26T16:57:37Z",
-      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
-      "prelim_note": "The Supreme Court may review a $173 million business segment for Robinhood, creating significant legal risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "The Supreme Court may review a $173 million business segment for Robinhood, creating significant legal risk.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Robinhood",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -363362,9 +363362,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3090,
-    "news_picked_today": 455,
-    "news_dropped_today": 2559
+    "news_seen_today": 3130,
+    "news_picked_today": 463,
+    "news_dropped_today": 2591
   },
   "book_momentum": {
     "live_count": 8,
