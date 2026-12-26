@@ -1751,8 +1751,11 @@ function providerProtectedWritePaths(run: RunState): string[] {
     // A removed module may still have a saved folder that today's graph no longer names.
     try {
       for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
-        if (entry.isDirectory() && fs.readdirSync(path.join(root, entry.name))
-          .some((name) => /^99_.*-synthesis\.md$/.test(name))) siblings.add(entry.name)
+        if (!entry.isDirectory()) continue
+        try {
+          if (fs.readdirSync(path.join(root, entry.name))
+            .some((name) => /^99_.*-synthesis\.md$/.test(name))) siblings.add(entry.name)
+        } catch { siblings.add(entry.name) } // cannot tell what it holds: keep it read-only, keep scanning
       }
     } catch { /* an unreadable root fails launch separately; the graph-level denies still hold */ }
     for (const sibling of siblings) {

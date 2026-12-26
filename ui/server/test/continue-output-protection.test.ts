@@ -81,6 +81,14 @@ try {
     const retired = path.join(rerunRoot, 'zz-retired-module')
     fs.mkdirSync(retired, { recursive: true })
     fs.writeFileSync(path.join(retired, '99_zz-retired-module-synthesis.md'), 'saved\n')
+    // An uninspectable folder must stay read-only and must not end the scan before later siblings.
+    const unreadable = path.join(rerunRoot, 'aa-unreadable')
+    fs.mkdirSync(unreadable)
+    const realReaddir = fs.readdirSync
+    fs.readdirSync = ((target: fs.PathLike, ...rest: unknown[]) => {
+      if (String(target) === unreadable) throw Object.assign(new Error('EACCES'), { code: 'EACCES' })
+      return (realReaddir as (...args: unknown[]) => unknown)(target, ...rest)
+    }) as typeof fs.readdirSync
     const publicationFiles = [
       'verification_report.json', 'verification_report_v2.json', 'pre_mortem.json', 'pre_mortem_v3.json',
       'expectations_gap_v2.json', 'idea_projection_manifest.json', 'idea_3_6m.json', 'idea_admission.json',
@@ -137,6 +145,7 @@ try {
         assert.ok(scoped(file), `${provider}: a valuation rerun can write ${file}`)
       }
       for (const file of ['earnings/99_earnings-synthesis.md', 'zz-retired-module/99_zz-retired-module-synthesis.md',
+        'aa-unreadable/x.md',
         'reviews/2099-01-01_decision_review.json']) {
         assert.ok(!scoped(file), `${provider}: a valuation rerun cannot write ${file}`)
       }
@@ -150,6 +159,7 @@ try {
         assert.ok(!commodity(file), `${provider}: a commodity rerun cannot write ${file}`)
       }
     }
+    fs.readdirSync = realReaddir
   }
 
   for (const kind of ['full', 'module'] as const) {
