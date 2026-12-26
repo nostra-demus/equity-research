@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T16:47:58Z",
+  "generated_at": "2026-12-26T16:48:19Z",
   "inbox": [
     {
       "inbox_id": "INB-20261226-191",
@@ -321529,77 +321529,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-cc96f996303e",
-      "idea_version": "IDEAV-545e7f27607b2336",
-      "idea_version_started_at": "2026-12-25T05:34:26Z",
-      "ticker": "TM",
-      "company": "Toyota Motor Corp",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Toyota is experiencing a sustained decline in sales volume due to a worsening slump in the Chinese market, which directly pressures revenue and operating margins.",
-      "why_now": "The report on December 25, 2026, confirms a tenth consecutive month of sales declines, indicating a structural rather than transitory issue.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 60,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 16,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-26b4c8838629"
-      ],
-      "primary_source_event_id": "EVT-26b4c8838629",
-      "source_headlines": [
-        "Toyota Car Sales Fall For Tenth Month as China Slump Worsens"
-      ],
-      "source_headline": "Toyota Car Sales Fall For Tenth Month as China Slump Worsens",
-      "source_url": "https://www.ndtvprofit.com/business/toyota-car-sales-fall-for-tenth-month-as-china-slump-worsens-12510958#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "materiality_max": 88,
-      "newest_source_at": "2026-12-25T04:48:08Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-25T01:10:07Z",
-      "updated_at": "2026-12-25T05:34:26Z",
-      "decay_at": "2026-12-26T16:48:08Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-58d3e0cadc2a",
       "idea_version": "IDEAV-633dddba1a08c717",
       "idea_version_started_at": "2026-12-26T09:56:23Z",
@@ -324162,6 +324091,77 @@
       "surfaced_at": "2026-12-24T08:18:17Z",
       "updated_at": "2026-12-24T08:18:17Z",
       "decay_at": "2026-12-25T14:58:32Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-cc96f996303e",
+      "idea_version": "IDEAV-545e7f27607b2336",
+      "idea_version_started_at": "2026-12-25T05:34:26Z",
+      "ticker": "TM",
+      "company": "Toyota Motor Corp",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Toyota is experiencing a sustained decline in sales volume due to a worsening slump in the Chinese market, which directly pressures revenue and operating margins.",
+      "why_now": "The report on December 25, 2026, confirms a tenth consecutive month of sales declines, indicating a structural rather than transitory issue.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 60,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 16,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-26b4c8838629"
+      ],
+      "primary_source_event_id": "EVT-26b4c8838629",
+      "source_headlines": [
+        "Toyota Car Sales Fall For Tenth Month as China Slump Worsens"
+      ],
+      "source_headline": "Toyota Car Sales Fall For Tenth Month as China Slump Worsens",
+      "source_url": "https://www.ndtvprofit.com/business/toyota-car-sales-fall-for-tenth-month-as-china-slump-worsens-12510958#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "materiality_max": 88,
+      "newest_source_at": "2026-12-25T04:48:08Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-25T01:10:07Z",
+      "updated_at": "2026-12-25T05:34:26Z",
+      "decay_at": "2026-12-26T16:48:08Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -326770,9 +326770,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 547,
+    "total_count": 548,
     "shown_count": 498,
-    "hidden_count": 49,
+    "hidden_count": 50,
     "side_counts": {
       "long": {
         "total_count": 283,
@@ -326780,9 +326780,9 @@
         "hidden_count": 33
       },
       "short": {
-        "total_count": 266,
+        "total_count": 267,
         "shown_count": 250,
-        "hidden_count": 16
+        "hidden_count": 17
       }
     },
     "retention": {
@@ -326801,6 +326801,80 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-cc96f996303e",
+        "idea_version": "IDEAV-545e7f27607b2336",
+        "idea_version_started_at": "2026-12-25T05:34:26Z",
+        "ticker": "TM",
+        "company": "Toyota Motor Corp",
+        "exchange": "NYSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "Toyota is experiencing a sustained decline in sales volume due to a worsening slump in the Chinese market, which directly pressures revenue and operating margins.",
+        "why_now": "The report on December 25, 2026, confirms a tenth consecutive month of sales declines, indicating a structural rather than transitory issue.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 60,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 16,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "priced-in risk",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "priced",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-26b4c8838629"
+        ],
+        "primary_source_event_id": "EVT-26b4c8838629",
+        "source_headlines": [
+          "Toyota Car Sales Fall For Tenth Month as China Slump Worsens"
+        ],
+        "source_headline": "Toyota Car Sales Fall For Tenth Month as China Slump Worsens",
+        "source_url": "https://www.ndtvprofit.com/business/toyota-car-sales-fall-for-tenth-month-as-china-slump-worsens-12510958#publisher=newsstand",
+        "source_name": "NDTV Profit",
+        "materiality_max": 88,
+        "newest_source_at": "2026-12-25T04:48:08Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-25T01:10:07Z",
+        "updated_at": "2026-12-25T05:34:26Z",
+        "decay_at": "2026-12-26T16:48:08Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-26T16:48:08Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-bf27380de6a0",
         "idea_version": "IDEAV-ad06a2664ca3efa9",
@@ -363730,87 +363804,12 @@
         "archived_at": "2026-12-10T01:28:38Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-a1ee99dc56e5",
-        "idea_version": "IDEAV-a960539dc9ddab5f",
-        "idea_version_started_at": "2026-12-07T04:40:21Z",
-        "ticker": "MTS",
-        "company": "Metcash Limited",
-        "exchange": "ASX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "Operating cost pressures severely impacted profitability, overriding revenue contributions from tobacco sales and compressing net margins.",
-        "why_now": "Earnings results detailing the profit slump were released on December 6, 2026.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-23b75a701019"
-        ],
-        "primary_source_event_id": "EVT-23b75a701019",
-        "source_headlines": [
-          "Metcash profit slumps on cost pressures as tobacco sales rebound"
-        ],
-        "source_headline": "Metcash profit slumps on cost pressures as tobacco sales rebound",
-        "source_url": "https://www.afr.com/companies/retail/metcash-profit-slumps-on-cost-pressures-as-tobacco-sales-rebound-20261207-p61kbb?ref=rss&utm_medium=rss&utm_source=rss_feed",
-        "source_name": "Australian Financial Review",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-06T23:51:39Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-07T04:40:21Z",
-        "updated_at": "2026-12-07T04:40:21Z",
-        "decay_at": "2026-12-08T11:51:39Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-10T00:25:45Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3655,
-    "live_count": 35,
+    "live_count": 34,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
