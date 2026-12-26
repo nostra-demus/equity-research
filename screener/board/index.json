@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T01:29:10Z",
+  "generated_at": "2026-12-26T01:45:09Z",
   "inbox": [
     {
       "inbox_id": "INB-20261226-011",
@@ -320275,6 +320275,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-c9801a91aa3d",
+      "idea_version": "IDEAV-42bf96b93921eecb",
+      "idea_version_started_at": "2026-12-26T01:44:17Z",
+      "ticker": "LLY",
+      "company": "Eli Lilly and Company",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The Japanese health ministry's order to update the package insert for Mounjaro signals increased regulatory scrutiny and potential safety warnings that could dampen physician adoption and patient sentiment.",
+      "why_now": "The regulatory order was issued on December 25, 2026, and will likely lead to immediate revisions in marketing and prescribing information in the Japanese market.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 59,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 13,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-f47597871d93"
+      ],
+      "primary_source_event_id": "EVT-f47597871d93",
+      "source_headlines": [
+        "Health ministry orders Mounjaro package insert update"
+      ],
+      "source_headline": "Health ministry orders Mounjaro package insert update",
+      "source_url": "https://www.japantimes.co.jp/news/2026/12/26/japan/science-health/health-ministry-mounjaro-insert-update/",
+      "source_name": "The Japan Times",
+      "materiality_max": 66,
+      "newest_source_at": "2026-12-25T23:37:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-26T01:44:17Z",
+      "updated_at": "2026-12-26T01:44:17Z",
+      "decay_at": "2026-12-27T11:37:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-c59cbad8d027",
       "idea_version": "IDEAV-fa66b4e5758a14e8",
       "idea_version_started_at": "2026-12-25T22:11:02Z",
@@ -324855,78 +324925,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-8deb3fd0ba77",
-      "idea_version": "IDEAV-04842684a89b1ce0",
-      "idea_version_started_at": "2026-12-23T01:59:58Z",
-      "ticker": "U96",
-      "company": "Sembcorp Industries Ltd",
-      "exchange": "SGX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company secured a 5-year gas sales agreement worth S$660 million, providing a stable and significant revenue stream from its energy business.",
-      "why_now": "The contract was announced on 2026-12-23 and is effective immediately.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-b265af669f72"
-      ],
-      "primary_source_event_id": "EVT-b265af669f72",
-      "source_headlines": [
-        "Sembcorp inks 5-year S$660 million gas sales agreement with Aster Power"
-      ],
-      "source_headline": "Sembcorp inks 5-year S$660 million gas sales agreement with Aster Power",
-      "source_url": "https://www.businesstimes.com.sg/companies-markets/sembcorp-inks-5-year-s660-million-gas-sales-agreement-aster-power",
-      "source_name": "The Business Times (Singapore)",
-      "materiality_max": 98,
-      "newest_source_at": "2026-12-23T01:36:46Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-23T01:59:58Z",
-      "updated_at": "2026-12-23T01:59:58Z",
-      "decay_at": "2026-12-24T13:36:46Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-0da2fca1ab9a",
       "idea_version": "IDEAV-d91a3bb1b485b0fe",
       "idea_version_started_at": "2026-12-23T04:03:15Z",
@@ -325800,14 +325798,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 556,
+    "total_count": 555,
     "shown_count": 498,
-    "hidden_count": 58,
+    "hidden_count": 57,
     "side_counts": {
       "long": {
-        "total_count": 292,
+        "total_count": 291,
         "shown_count": 250,
-        "hidden_count": 42
+        "hidden_count": 41
       },
       "short": {
         "total_count": 266,
@@ -325817,12 +325815,12 @@
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 3054,
+      "evicted_count": 3055,
       "oldest_retained_at": "2026-12-06T13:58:32Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1911,
-          "oldest_retained_at": "2026-12-14T02:12:11Z"
+          "evicted_count": 1912,
+          "oldest_retained_at": "2026-12-14T05:20:30Z"
         },
         "short": {
           "evicted_count": 1147,
@@ -330145,8 +330143,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-24T13:36:46Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-26T01:44:30Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -362845,8 +362843,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3640,
-    "live_count": 29,
+    "surfaced_total": 3641,
+    "live_count": 30,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -362865,9 +362863,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 106,
+    "news_seen_today": 118,
     "news_picked_today": 16,
-    "news_dropped_today": 90
+    "news_dropped_today": 102
   },
   "book_momentum": {
     "live_count": 8,
