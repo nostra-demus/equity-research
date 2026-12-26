@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T00:44:42Z",
+  "generated_at": "2026-12-26T00:54:12Z",
   "inbox": [
     {
       "inbox_id": "INB-20261226-004",
@@ -40,6 +40,55 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261226-010",
+      "headline": "Warren Buffett’s successor sends a $357 billion signal",
+      "headline_en": null,
+      "url": "https://www.thestreet.com/investing/warren-buffetts-successor-sends-a-357-billion-signal",
+      "source_name": "TheStreet",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-26T00:47:00Z",
+      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
+      "prelim_note": "Berkshire Hathaway's leadership is signaling a major capital allocation strategy involving a $357 billion figure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "Berkshire Hathaway's leadership is signaling a major capital allocation strategy involving a $357 billion figure.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Berkshire Hathaway",
+          "ticker": "BRK.B",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -320754,79 +320803,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-d14dfb07ecab",
-      "idea_version": "IDEAV-a3af7b1674d5edeb",
-      "idea_version_started_at": "2026-12-25T00:45:05Z",
-      "ticker": "SEIL",
-      "company": "Steel Exchange India",
-      "exchange": "BSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company is tripling its production capacity to 1.5 MTPA following a major capital expenditure project, which should drive long-term revenue growth.",
-      "why_now": "The foundation stone for the expansion was laid on 2026-12-24.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 7,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-84c8e12edb96",
-        "EVT-2f15334ab9c2"
-      ],
-      "primary_source_event_id": "EVT-84c8e12edb96",
-      "source_headlines": [
-        "Steel Exchange India Limited: Andhra Pradesh CM Shri N. Chandrababu Naidu Lays Foundation Stone For Rs 5,194 Crore Expansion, Tripling Capacity To 1.5 MTPA",
-        "Steel Exchange India begins work on ₹5,194-crore steel plant expansion in Andhra Pradesh"
-      ],
-      "source_headline": "Steel Exchange India Limited: Andhra Pradesh CM Shri N. Chandrababu Naidu Lays Foundation Stone For Rs 5,194 Crore Expansion, Tripling Capacity To 1.5 MTPA",
-      "source_url": "https://www.outlookbusiness.com/spotlight/news-wire/steel-exchange-india-limited-andhra-pradesh-cm-shri-n-chandrababu-naidu-lays-foundation-stone-for-rs-5194-crore-expansion-tripling-capacity-to-15-mtpa",
-      "source_name": "Outlook Business",
-      "materiality_max": 98,
-      "newest_source_at": "2026-12-24T12:51:32Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-25T00:45:05Z",
-      "updated_at": "2026-12-25T00:45:05Z",
-      "decay_at": "2026-12-26T00:51:32Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-fae9365a14f8",
       "idea_version": "IDEAV-cbc5a058bf7ffe45",
       "idea_version_started_at": "2026-12-25T05:14:31Z",
@@ -324323,6 +324299,79 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-d14dfb07ecab",
+      "idea_version": "IDEAV-a3af7b1674d5edeb",
+      "idea_version_started_at": "2026-12-25T00:45:05Z",
+      "ticker": "SEIL",
+      "company": "Steel Exchange India",
+      "exchange": "BSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company is tripling its production capacity to 1.5 MTPA following a major capital expenditure project, which should drive long-term revenue growth.",
+      "why_now": "The foundation stone for the expansion was laid on 2026-12-24.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 7,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-84c8e12edb96",
+        "EVT-2f15334ab9c2"
+      ],
+      "primary_source_event_id": "EVT-84c8e12edb96",
+      "source_headlines": [
+        "Steel Exchange India Limited: Andhra Pradesh CM Shri N. Chandrababu Naidu Lays Foundation Stone For Rs 5,194 Crore Expansion, Tripling Capacity To 1.5 MTPA",
+        "Steel Exchange India begins work on ₹5,194-crore steel plant expansion in Andhra Pradesh"
+      ],
+      "source_headline": "Steel Exchange India Limited: Andhra Pradesh CM Shri N. Chandrababu Naidu Lays Foundation Stone For Rs 5,194 Crore Expansion, Tripling Capacity To 1.5 MTPA",
+      "source_url": "https://www.outlookbusiness.com/spotlight/news-wire/steel-exchange-india-limited-andhra-pradesh-cm-shri-n-chandrababu-naidu-lays-foundation-stone-for-rs-5194-crore-expansion-tripling-capacity-to-15-mtpa",
+      "source_name": "Outlook Business",
+      "materiality_max": 98,
+      "newest_source_at": "2026-12-24T12:51:32Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-25T00:45:05Z",
+      "updated_at": "2026-12-25T00:45:05Z",
+      "decay_at": "2026-12-26T00:51:32Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-3c061905fff4",
       "idea_version": "IDEAV-673ac1d4bf1bced8",
       "idea_version_started_at": "2026-12-23T04:26:45Z",
@@ -325413,14 +325462,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 553,
+    "total_count": 554,
     "shown_count": 498,
-    "hidden_count": 55,
+    "hidden_count": 56,
     "side_counts": {
       "long": {
-        "total_count": 291,
+        "total_count": 292,
         "shown_count": 250,
-        "hidden_count": 41
+        "hidden_count": 42
       },
       "short": {
         "total_count": 264,
@@ -325444,6 +325493,82 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-d14dfb07ecab",
+        "idea_version": "IDEAV-a3af7b1674d5edeb",
+        "idea_version_started_at": "2026-12-25T00:45:05Z",
+        "ticker": "SEIL",
+        "company": "Steel Exchange India",
+        "exchange": "BSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company is tripling its production capacity to 1.5 MTPA following a major capital expenditure project, which should drive long-term revenue growth.",
+        "why_now": "The foundation stone for the expansion was laid on 2026-12-24.",
+        "conviction": 55,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 7,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-84c8e12edb96",
+          "EVT-2f15334ab9c2"
+        ],
+        "primary_source_event_id": "EVT-84c8e12edb96",
+        "source_headlines": [
+          "Steel Exchange India Limited: Andhra Pradesh CM Shri N. Chandrababu Naidu Lays Foundation Stone For Rs 5,194 Crore Expansion, Tripling Capacity To 1.5 MTPA",
+          "Steel Exchange India begins work on ₹5,194-crore steel plant expansion in Andhra Pradesh"
+        ],
+        "source_headline": "Steel Exchange India Limited: Andhra Pradesh CM Shri N. Chandrababu Naidu Lays Foundation Stone For Rs 5,194 Crore Expansion, Tripling Capacity To 1.5 MTPA",
+        "source_url": "https://www.outlookbusiness.com/spotlight/news-wire/steel-exchange-india-limited-andhra-pradesh-cm-shri-n-chandrababu-naidu-lays-foundation-stone-for-rs-5194-crore-expansion-tripling-capacity-to-15-mtpa",
+        "source_name": "Outlook Business",
+        "materiality_max": 98,
+        "newest_source_at": "2026-12-24T12:51:32Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-25T00:45:05Z",
+        "updated_at": "2026-12-25T00:45:05Z",
+        "decay_at": "2026-12-26T00:51:32Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-26T00:51:32Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-41f871048ef0",
         "idea_version": "IDEAV-3d08bfe829696386",
@@ -353377,81 +353502,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-ab9b382b87c1",
-        "idea_version": "IDEAV-415acedee34f457a",
-        "idea_version_started_at": "2026-12-14T00:07:56Z",
-        "ticker": "06666",
-        "company": "Evergrande Property Services Group Limited",
-        "exchange": "HKEX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Goldman Sachs has issued a composite document for an unconditional mandatory cash offer for all remaining shares, setting a firm valuation floor for equity holders.",
-        "why_now": "The composite offer document was formally filed on HKEX on December 13, 2026.",
-        "conviction": 72,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "priced-in risk",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "priced",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-d5a33fd8599b"
-        ],
-        "primary_source_event_id": "EVT-d5a33fd8599b",
-        "source_headlines": [
-          "EVERG SERVICES (06666): COMPOSITE OFFER AND RESPONSE DOCUMENT - UNCONDITIONAL MANDATORY CASH OFFER BY GOLDMAN SACHS FOR AND ON BEHALF OF THE OFFEROR FOR ALL THE ISSUED SHARES OF THE COMPANY (OTHER THAN THOSE ALREADY OWNED OR AGREED TO BE ACQUIRED BY THE OFFEROR AND THE OFFEROR CONCERT PARTIES)"
-        ],
-        "source_headline": "EVERG SERVICES (06666): COMPOSITE OFFER AND RESPONSE DOCUMENT - UNCONDITIONAL MANDATORY CASH OFFER BY GOLDMAN SACHS FOR AND ON BEHALF OF THE OFFEROR FOR ALL THE ISSUED SHARES OF THE COMPANY (OTHER THAN THOSE ALREADY OWNED OR AGREED TO BE ACQUIRED BY THE OFFEROR AND THE OFFEROR CONCERT PARTIES)",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1214/2026121400041.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-13T23:58:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-14T00:07:56Z",
-        "updated_at": "2026-12-14T00:07:56Z",
-        "decay_at": "2026-12-15T11:58:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-17T00:50:28Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-233cdad20081",
         "idea_version": "IDEAV-eeb708275caaaddb",
         "idea_version_started_at": "2026-12-13T23:11:10Z",
@@ -362462,7 +362512,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3638,
-    "live_count": 31,
+    "live_count": 30,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -362472,7 +362522,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6496,
+    "inbox_unconsumed": 6497,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -362481,9 +362531,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 54,
-    "news_picked_today": 9,
-    "news_dropped_today": 45
+    "news_seen_today": 63,
+    "news_picked_today": 10,
+    "news_dropped_today": 53
   },
   "book_momentum": {
     "live_count": 8,
