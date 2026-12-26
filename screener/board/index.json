@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T18:52:21Z",
+  "generated_at": "2026-12-26T19:00:34Z",
   "inbox": [
     {
       "inbox_id": "INB-20261226-204",
@@ -249,6 +249,49 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261226-211",
+      "headline": "US Navy ship spotted off Cuba as fears of military strike mount",
+      "headline_en": null,
+      "url": "https://www.defensenews.com/news/2026/12/26/us-navy-ship-spotted-off-cuba-as-fears-of-military-strike-mount/",
+      "source_name": "Defense News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-26T18:58:15Z",
+      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
+      "prelim_note": "Reports of a potential military strike involving US and Cuban forces represent a significant geopolitical escalation risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Reports of a potential military strike involving US and Cuban forces represent a significant geopolitical escalation risk.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1852,56 +1895,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261226-092",
-      "headline": "Tata Sons Power Struggle Reaches Crucial Stage, Bombay HC To Hear Tata Trusts’ Pleas On January 11",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/tata-sons-power-struggle-reaches-crucial-stage-bombay-hc-to-hear-tata-trusts-pleas-on-january-11",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-26T05:53:21Z",
-      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
-      "prelim_note": "The ongoing power struggle at Tata Sons is a significant governance event, with the Bombay High Court set to hear pleas on January 11.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "The ongoing power struggle at Tata Sons is a significant governance event, with the Bombay High Court set to hear pleas on January 11.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "litigation_enforcement",
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tata Sons",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -363816,9 +363809,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2860,
-    "news_picked_today": 418,
-    "news_dropped_today": 2366
+    "news_seen_today": 2868,
+    "news_picked_today": 420,
+    "news_dropped_today": 2372
   },
   "book_momentum": {
     "live_count": 8,
