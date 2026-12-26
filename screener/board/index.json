@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T07:33:40Z",
+  "generated_at": "2026-12-26T07:38:33Z",
   "inbox": [
     {
       "inbox_id": "INB-20261226-097",
@@ -805,6 +805,55 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261226-098",
+      "headline": "Who is Erez Israeli? Meet Dr. Reddy’s CEO who is stepping down after nearly nine years; here's why he resigned",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/people/who-is-erez-israeli-meet-dr-reddy-s-ceo-who-is-stepping-down-after-nearly-nine-years-heres-why-he-resigned-11798269512043.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-26T07:28:11Z",
+      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
+      "prelim_note": "The CEO of Dr. Reddy's is stepping down after nine years, representing a significant leadership change.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "The CEO of Dr. Reddy's is stepping down after nine years, representing a significant leadership change.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "executive_exit",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "executive_exit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Dr. Reddy's Laboratories",
+          "ticker": "DRREDDY",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1867,49 +1916,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261226-038",
-      "headline": "Syria's Assad-era deputy defence minister, son arrested",
-      "headline_en": null,
-      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/syrias-assad-era-deputy-defence-minister-son-arrested",
-      "source_name": "Middle East Eye",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-26T02:51:45Z",
-      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
-      "prelim_note": "The arrest of high-ranking officials in Syria signals political instability and potential regime-related risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 81,
-      "triage_reason": "The arrest of high-ranking officials in Syria signals political instability and potential regime-related risk.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -363536,9 +363542,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1047,
-    "news_picked_today": 130,
-    "news_dropped_today": 917
+    "news_seen_today": 1054,
+    "news_picked_today": 131,
+    "news_dropped_today": 923
   },
   "book_momentum": {
     "live_count": 8,
