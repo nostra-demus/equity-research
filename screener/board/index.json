@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T01:09:10Z",
+  "generated_at": "2026-12-26T01:19:05Z",
   "inbox": [
     {
       "inbox_id": "INB-20261226-011",
@@ -281,6 +281,49 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261226-013",
+      "headline": "Govt Proposes Interoperability, Portability In Messaging Apps, Verification Of Online Accounts",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/business/govt-proposes-interoperability-portability-in-messaging-apps-verification-of-online-accounts-12513045#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-26T01:03:16Z",
+      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
+      "prelim_note": "Government proposal for interoperability and mandatory verification in messaging apps introduces significant operational and compliance costs for tech platforms.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 81,
+      "triage_reason": "Government proposal for interoperability and mandatory verification in messaging apps introduces significant operational and compliance costs for tech platforms.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -320747,77 +320790,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-947c379538bb",
-      "idea_version": "IDEAV-5b41760e44e2d92b",
-      "idea_version_started_at": "2026-12-24T13:58:24Z",
-      "ticker": "02202",
-      "company": "China Vanke",
-      "exchange": "HKEX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company is utilizing a grace period for the repayment of principal and interest on its medium-term notes, indicating severe liquidity constraints and default risk.",
-      "why_now": "The announcement regarding the repayment arrangement was filed on 2026-12-24, confirming active financial distress.",
-      "conviction": 80,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-f0be942551be"
-      ],
-      "primary_source_event_id": "EVT-f0be942551be",
-      "source_headlines": [
-        "CHINA VANKE (02202): OVERSEAS REGULATORY ANNOUNCEMENT-Announcement on the Arrangement for Repayment of Principal and Interest during the Grace Period of the Medium-Term Notes in 2022 (Fifth Tranche) of China Vanke Co., Ltd."
-      ],
-      "source_headline": "CHINA VANKE (02202): OVERSEAS REGULATORY ANNOUNCEMENT-Announcement on the Arrangement for Repayment of Principal and Interest during the Grace Period of the Medium-Term Notes in 2022 (Fifth Tranche) of China Vanke Co., Ltd.",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1224/2026122401323.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-24T13:19:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-24T13:58:24Z",
-      "updated_at": "2026-12-24T13:58:24Z",
-      "decay_at": "2026-12-26T01:19:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-f2ade67c0c06",
       "idea_version": "IDEAV-2eb6edb59f16a3c3",
       "idea_version_started_at": "2026-12-24T13:58:24Z",
@@ -323009,6 +322981,77 @@
       "surfaced_at": "2026-12-25T01:10:07Z",
       "updated_at": "2026-12-25T01:10:07Z",
       "decay_at": "2026-12-25T22:15:12Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-947c379538bb",
+      "idea_version": "IDEAV-5b41760e44e2d92b",
+      "idea_version_started_at": "2026-12-24T13:58:24Z",
+      "ticker": "02202",
+      "company": "China Vanke",
+      "exchange": "HKEX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company is utilizing a grace period for the repayment of principal and interest on its medium-term notes, indicating severe liquidity constraints and default risk.",
+      "why_now": "The announcement regarding the repayment arrangement was filed on 2026-12-24, confirming active financial distress.",
+      "conviction": 80,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-f0be942551be"
+      ],
+      "primary_source_event_id": "EVT-f0be942551be",
+      "source_headlines": [
+        "CHINA VANKE (02202): OVERSEAS REGULATORY ANNOUNCEMENT-Announcement on the Arrangement for Repayment of Principal and Interest during the Grace Period of the Medium-Term Notes in 2022 (Fifth Tranche) of China Vanke Co., Ltd."
+      ],
+      "source_headline": "CHINA VANKE (02202): OVERSEAS REGULATORY ANNOUNCEMENT-Announcement on the Arrangement for Repayment of Principal and Interest during the Grace Period of the Medium-Term Notes in 2022 (Fifth Tranche) of China Vanke Co., Ltd.",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1224/2026122401323.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-24T13:19:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-24T13:58:24Z",
+      "updated_at": "2026-12-24T13:58:24Z",
+      "decay_at": "2026-12-26T01:19:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -325550,9 +325593,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 554,
+    "total_count": 555,
     "shown_count": 498,
-    "hidden_count": 56,
+    "hidden_count": 57,
     "side_counts": {
       "long": {
         "total_count": 292,
@@ -325560,9 +325603,9 @@
         "hidden_count": 42
       },
       "short": {
-        "total_count": 264,
+        "total_count": 265,
         "shown_count": 250,
-        "hidden_count": 14
+        "hidden_count": 15
       }
     },
     "retention": {
@@ -325581,6 +325624,80 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-947c379538bb",
+        "idea_version": "IDEAV-5b41760e44e2d92b",
+        "idea_version_started_at": "2026-12-24T13:58:24Z",
+        "ticker": "02202",
+        "company": "China Vanke",
+        "exchange": "HKEX",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company is utilizing a grace period for the repayment of principal and interest on its medium-term notes, indicating severe liquidity constraints and default risk.",
+        "why_now": "The announcement regarding the repayment arrangement was filed on 2026-12-24, confirming active financial distress.",
+        "conviction": 80,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "balance_sheet_survival",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-f0be942551be"
+        ],
+        "primary_source_event_id": "EVT-f0be942551be",
+        "source_headlines": [
+          "CHINA VANKE (02202): OVERSEAS REGULATORY ANNOUNCEMENT-Announcement on the Arrangement for Repayment of Principal and Interest during the Grace Period of the Medium-Term Notes in 2022 (Fifth Tranche) of China Vanke Co., Ltd."
+        ],
+        "source_headline": "CHINA VANKE (02202): OVERSEAS REGULATORY ANNOUNCEMENT-Announcement on the Arrangement for Repayment of Principal and Interest during the Grace Period of the Medium-Term Notes in 2022 (Fifth Tranche) of China Vanke Co., Ltd.",
+        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1224/2026122401323.pdf",
+        "source_name": "HKEXnews (HK Exchange Filing)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-24T13:19:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-24T13:58:24Z",
+        "updated_at": "2026-12-24T13:58:24Z",
+        "decay_at": "2026-12-26T01:19:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-26T01:19:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-464baaf96dfd",
         "idea_version": "IDEAV-7224d5c32e72fb81",
@@ -362519,88 +362636,12 @@
         "archived_at": "2026-12-09T11:15:10Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-14e8a146693a",
-        "idea_version": "IDEAV-42b56ac02dc7da99",
-        "idea_version_started_at": "2026-12-06T05:17:33Z",
-        "ticker": "005930",
-        "company": "Samsung Electronics",
-        "exchange": "KRX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "Threats of 300% tariffs on imported chips create extreme margin pressure and supply chain disruption for South Korean memory manufacturers exporting to the US.",
-        "why_now": "Fresh tariff threats on December 6, 2026, increase geopolitical risk premiums for Korean tech majors immediately.",
-        "conviction": 55,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 16,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "price and market expectations",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "unknown",
-        "thesis_type": "policy_conditional",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-f355bbaebfb4"
-        ],
-        "primary_source_event_id": "EVT-f355bbaebfb4",
-        "source_headlines": [
-          "Trump’s 300% tariff threat piles pressure on Samsung, SK hynix"
-        ],
-        "source_headline": "Trump’s 300% tariff threat piles pressure on Samsung, SK hynix",
-        "source_url": "https://www.koreaherald.com/article/10960400",
-        "source_name": "The Korea Herald — Business",
-        "materiality_max": 79,
-        "newest_source_at": "2026-12-06T04:45:44Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-06T05:17:33Z",
-        "updated_at": "2026-12-06T05:17:33Z",
-        "decay_at": "2026-12-07T16:45:44Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-09T05:15:11Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3639,
-    "live_count": 30,
+    "live_count": 29,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -362610,7 +362651,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6499,
+    "inbox_unconsumed": 6500,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -362619,9 +362660,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 80,
-    "news_picked_today": 12,
-    "news_dropped_today": 68
+    "news_seen_today": 97,
+    "news_picked_today": 13,
+    "news_dropped_today": 84
   },
   "book_momentum": {
     "live_count": 8,
