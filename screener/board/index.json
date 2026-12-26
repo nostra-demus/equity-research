@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T00:15:38Z",
+  "generated_at": "2026-12-26T00:29:13Z",
   "inbox": [
     {
       "inbox_id": "INB-20261226-004",
@@ -232,6 +232,55 @@
       "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261226-006",
+      "headline": "Boxing Day sales to top $1b; explosions rock Kyiv; Electrolux goes offline",
+      "headline_en": null,
+      "url": "https://www.afr.com/politics/federal/boxing-day-sales-australia-v-new-zealand-cricket-test-at-the-mcg-and-the-sydney-to-hobart-starts-after-wild-weather-20261226-p61ot5?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-25T22:26:57Z",
+      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
+      "prelim_note": "Military escalation in Kyiv represents a significant geopolitical shock with potential global market implications.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 48,
+      "triage_reason": "Military escalation in Kyiv represents a significant geopolitical shock with potential global market implications.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "macro",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [
+        {
+          "name": "Electrolux",
+          "ticker": null,
+          "listing_country": "SE"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -319075,77 +319124,6 @@
   "handoffs": [],
   "ideas": [
     {
-      "idea_id": "IDEA-41f871048ef0",
-      "idea_version": "IDEAV-3d08bfe829696386",
-      "idea_version_started_at": "2026-12-25T00:45:05Z",
-      "ticker": "ORCL",
-      "company": "Oracle",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Massive restructuring involving 41,000 potential layoffs suggests significant operational disruption and execution risk in the company's pivot to AI.",
-      "why_now": "Reports of the scale of the restructuring surfaced on 2026-12-24.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 72,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 7,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-abdd5a7f9341",
-        "EVT-a3cd6adc89e2"
-      ],
-      "primary_source_event_id": "EVT-abdd5a7f9341",
-      "source_headlines": [
-        "Oracle Weighs Cutting 41,000 More Jobs To Fund Its AI Bet: Report",
-        "Oracle’s Billion-Dollar AI Bet Puts Jobs On The Line, Over 41,000 Employees Face Layoff Risk"
-      ],
-      "source_headline": "Oracle Weighs Cutting 41,000 More Jobs To Fund Its AI Bet: Report",
-      "source_url": "https://www.ndtvprofit.com/business/oracle-weighs-cutting-41-000-more-jobs-to-fund-its-ai-bet-report-12508755#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "materiality_max": 99,
-      "newest_source_at": "2026-12-24T12:28:29Z",
-      "prior_coverage": {
-        "has_run": true,
-        "latest_run": "analyses/ORCL_2026-08-14",
-        "latest_decision": "Watchlist",
-        "data_pool_present": true
-      },
-      "surfaced_at": "2026-12-25T00:45:05Z",
-      "updated_at": "2026-12-25T00:45:05Z",
-      "decay_at": "2026-12-26T00:28:29Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-d09bd1ad9f7e",
       "idea_version": "IDEAV-2d33df912ff5ca16",
       "idea_version_started_at": "2026-12-24T17:53:31Z",
@@ -321361,6 +321339,77 @@
       "promoted_signal_id": null,
       "feedback": null,
       "stale": false
+    },
+    {
+      "idea_id": "IDEA-41f871048ef0",
+      "idea_version": "IDEAV-3d08bfe829696386",
+      "idea_version_started_at": "2026-12-25T00:45:05Z",
+      "ticker": "ORCL",
+      "company": "Oracle",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Massive restructuring involving 41,000 potential layoffs suggests significant operational disruption and execution risk in the company's pivot to AI.",
+      "why_now": "Reports of the scale of the restructuring surfaced on 2026-12-24.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 72,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 7,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-abdd5a7f9341",
+        "EVT-a3cd6adc89e2"
+      ],
+      "primary_source_event_id": "EVT-abdd5a7f9341",
+      "source_headlines": [
+        "Oracle Weighs Cutting 41,000 More Jobs To Fund Its AI Bet: Report",
+        "Oracle’s Billion-Dollar AI Bet Puts Jobs On The Line, Over 41,000 Employees Face Layoff Risk"
+      ],
+      "source_headline": "Oracle Weighs Cutting 41,000 More Jobs To Fund Its AI Bet: Report",
+      "source_url": "https://www.ndtvprofit.com/business/oracle-weighs-cutting-41-000-more-jobs-to-fund-its-ai-bet-report-12508755#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "materiality_max": 99,
+      "newest_source_at": "2026-12-24T12:28:29Z",
+      "prior_coverage": {
+        "has_run": true,
+        "latest_run": "analyses/ORCL_2026-08-14",
+        "latest_decision": "Watchlist",
+        "data_pool_present": true
+      },
+      "surfaced_at": "2026-12-25T00:45:05Z",
+      "updated_at": "2026-12-25T00:45:05Z",
+      "decay_at": "2026-12-26T00:28:29Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
     },
     {
       "idea_id": "IDEA-d1fa2d7388b9",
@@ -325439,9 +325488,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 555,
+    "total_count": 556,
     "shown_count": 498,
-    "hidden_count": 57,
+    "hidden_count": 58,
     "side_counts": {
       "long": {
         "total_count": 293,
@@ -325449,9 +325498,9 @@
         "hidden_count": 43
       },
       "short": {
-        "total_count": 264,
+        "total_count": 265,
         "shown_count": 250,
-        "hidden_count": 14
+        "hidden_count": 15
       }
     },
     "retention": {
@@ -325470,6 +325519,80 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-41f871048ef0",
+        "idea_version": "IDEAV-3d08bfe829696386",
+        "idea_version_started_at": "2026-12-25T00:45:05Z",
+        "ticker": "ORCL",
+        "company": "Oracle",
+        "exchange": "NYSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "Massive restructuring involving 41,000 potential layoffs suggests significant operational disruption and execution risk in the company's pivot to AI.",
+        "why_now": "Reports of the scale of the restructuring surfaced on 2026-12-24.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 72,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 7,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-abdd5a7f9341",
+          "EVT-a3cd6adc89e2"
+        ],
+        "primary_source_event_id": "EVT-abdd5a7f9341",
+        "source_headlines": [
+          "Oracle Weighs Cutting 41,000 More Jobs To Fund Its AI Bet: Report",
+          "Oracle’s Billion-Dollar AI Bet Puts Jobs On The Line, Over 41,000 Employees Face Layoff Risk"
+        ],
+        "source_headline": "Oracle Weighs Cutting 41,000 More Jobs To Fund Its AI Bet: Report",
+        "source_url": "https://www.ndtvprofit.com/business/oracle-weighs-cutting-41-000-more-jobs-to-fund-its-ai-bet-report-12508755#publisher=newsstand",
+        "source_name": "NDTV Profit",
+        "materiality_max": 99,
+        "newest_source_at": "2026-12-24T12:28:29Z",
+        "prior_coverage": {
+          "has_run": true,
+          "latest_run": "analyses/ORCL_2026-08-14",
+          "latest_decision": "Watchlist",
+          "data_pool_present": true
+        },
+        "surfaced_at": "2026-12-25T00:45:05Z",
+        "updated_at": "2026-12-25T00:45:05Z",
+        "decay_at": "2026-12-26T00:28:29Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-26T00:28:29Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-51f801cf0011",
         "idea_version": "IDEAV-f4a75fa2b212fe4b",
@@ -362409,87 +362532,12 @@
         "archived_at": "2026-12-09T04:22:20Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-279942e1dba3",
-        "idea_version": "IDEAV-40376d9a2d0f1b14",
-        "idea_version_started_at": "2026-12-06T04:02:28Z",
-        "ticker": "HDFCBANK",
-        "company": "HDFC Bank",
-        "exchange": "NSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "A 50 bps repo rate hike by the RBI increases the cost of funds and puts downward pressure on net interest margins for large retail lenders.",
-        "why_now": "The rate hike announcement occurred on 2026-12-06, creating an immediate repricing event for banking sector assets.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 20,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "macro_conditional",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-a539b538a808"
-        ],
-        "primary_source_event_id": "EVT-a539b538a808",
-        "source_headlines": [
-          "Car Loan, Personal Loan EMIs To Rise? How The RBI's 50 Bps Repo Rate Hike Affects Borrowers"
-        ],
-        "source_headline": "Car Loan, Personal Loan EMIs To Rise? How The RBI's 50 Bps Repo Rate Hike Affects Borrowers",
-        "source_url": "https://www.ndtvprofit.com/personal-finance/car-loan-personal-loan-emis-to-rise-how-the-rbi-s-50-bps-repo-rate-hike-affects-borrowers-12416442#publisher=newsstand",
-        "source_name": "NDTV Profit",
-        "materiality_max": 92,
-        "newest_source_at": "2026-12-06T03:30:54Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-06T04:02:28Z",
-        "updated_at": "2026-12-06T04:02:28Z",
-        "decay_at": "2026-12-07T15:30:54Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-09T03:40:56Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3638,
-    "live_count": 32,
+    "live_count": 31,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -362499,7 +362547,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6492,
+    "inbox_unconsumed": 6493,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
