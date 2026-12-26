@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T19:00:34Z",
+  "generated_at": "2026-12-26T19:10:44Z",
   "inbox": [
     {
       "inbox_id": "INB-20261226-204",
@@ -1701,6 +1701,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261226-213",
+      "headline": "MP's Nepanagar NEPA Mill Employees Await Salaries For 23 Months, Demand Clearance Of Dues And Regular Production",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/indore/mps-nepanagar-nepa-mill-employees-await-salaries-for-23-months-demand-clearance-of-dues-and-regular-production",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-26T18:30:00Z",
+      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
+      "prelim_note": "Employees at NEPA Mill have not been paid for 23 months, indicating severe financial distress.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "Employees at NEPA Mill have not been paid for 23 months, indicating severe financial distress.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "NEPA Mill",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261226-200",
       "headline": "The Supreme Court Could Take Up Robinhood’s $173 Million Betting Business on Jan. 8",
       "headline_en": null,
@@ -1845,56 +1895,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261226-093",
-      "headline": "SpiceJet crisis: Why cash-trapped airline has been asked to vacate office space at some airports — What we know so far",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/spicejet-crisis-why-cash-trapped-airline-has-been-asked-to-vacate-office-space-at-some-airports-what-we-know-so-far-11798266986202.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-26T06:56:28Z",
-      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
-      "prelim_note": "SpiceJet is facing operational disruptions and potential eviction from airport facilities due to severe cash flow constraints.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "SpiceJet is facing operational disruptions and potential eviction from airport facilities due to severe cash flow constraints.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "default_distress",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpiceJet",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -363809,9 +363809,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2868,
-    "news_picked_today": 420,
-    "news_dropped_today": 2372
+    "news_seen_today": 2887,
+    "news_picked_today": 424,
+    "news_dropped_today": 2387
   },
   "book_momentum": {
     "live_count": 8,
