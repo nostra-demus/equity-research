@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T16:36:34Z",
+  "generated_at": "2026-12-26T16:46:33Z",
   "inbox": [
     {
       "inbox_id": "INB-20261226-191",
@@ -199,6 +199,49 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261226-193",
+      "headline": "Houthi drone strike reportedly kills seven at school in Yemeni city of Taiz",
+      "headline_en": null,
+      "url": "https://www.theguardian.com/world/2026/dec/26/houthi-drone-strike-reportedly-kills-seven-at-school-in-yemeni-city-of-taiz",
+      "source_name": "The Guardian — World news",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-26T16:23:08Z",
+      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
+      "prelim_note": "A lethal drone strike by Houthi forces represents a significant escalation in regional conflict.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "A lethal drone strike by Houthi forces represents a significant escalation in regional conflict.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1868,55 +1911,6 @@
         {
           "name": "Berkshire Hathaway",
           "ticker": "BRK.B",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261226-189",
-      "headline": "Oracle's tempting stock price hides $5 billion question",
-      "headline_en": null,
-      "url": "https://www.thestreet.com/investing/stocks/oracles-tempting-stock-price-hides-5-billion-question",
-      "source_name": "TheStreet",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-26T16:09:13Z",
-      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
-      "prelim_note": "Oracle faces scrutiny over a $5 billion financial question that could impact investor perception of its valuation.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Oracle faces scrutiny over a $5 billion financial question that could impact investor perception of its valuation.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Oracle",
-          "ticker": null,
           "listing_country": "US"
         }
       ],
@@ -363835,9 +363829,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2586,
-    "news_picked_today": 366,
-    "news_dropped_today": 2144
+    "news_seen_today": 2603,
+    "news_picked_today": 370,
+    "news_dropped_today": 2157
   },
   "book_momentum": {
     "live_count": 8,
