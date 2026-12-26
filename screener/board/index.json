@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T02:11:22Z",
+  "generated_at": "2026-12-26T02:19:06Z",
   "inbox": [
     {
       "inbox_id": "INB-20261226-024",
@@ -409,6 +409,56 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261226-026",
+      "headline": "Staff: SpiceJet promoter & family may leave India",
+      "headline_en": null,
+      "url": "https://timesofindia.indiatimes.com/business/india-business/staff-spicejet-promoter-family-may-leave-india/articleshow/137051584.cms",
+      "source_name": "The Times of India (Business)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-26T01:56:36Z",
+      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
+      "prelim_note": "Reports suggest the promoter and family of SpiceJet may leave India, raising significant governance and continuity concerns for the airline.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 86,
+      "triage_reason": "Reports suggest the promoter and family of SpiceJet may leave India, raising significant governance and continuity concerns for the airline.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "ownership_activist",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "management",
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -321623,78 +321673,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-1df676774ae8",
-      "idea_version": "IDEAV-f9054032eb89e97a",
-      "idea_version_started_at": "2026-12-24T15:18:59Z",
-      "ticker": "CYIENTDLM",
-      "company": "Cyient DLM",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company has formally lowered its FY27 growth outlook and margin guidance, signaling a deterioration in operational performance after a period of significant share price appreciation.",
-      "why_now": "The guidance cut was reported on December 24, 2026.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-a71804e5abb4"
-      ],
-      "primary_source_event_id": "EVT-a71804e5abb4",
-      "source_headlines": [
-        "Cyient DLM shares up 124% in 2026; firm cuts FY27 growth outlook, lowers margin guidance: What’s behind cautious stance?"
-      ],
-      "source_headline": "Cyient DLM shares up 124% in 2026; firm cuts FY27 growth outlook, lowers margin guidance: What’s behind cautious stance?",
-      "source_url": "https://www.livemint.com/market/stock-market-news/cyient-dlm-shares-up-124-in-2026-firm-cuts-fy27-growth-outlook-lowers-margin-guidance-what-s-behind-cautious-stance-11798118419706.html",
-      "source_name": "Mint",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-24T14:15:50Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-24T13:58:24Z",
-      "updated_at": "2026-12-24T15:18:59Z",
-      "decay_at": "2026-12-26T02:15:50Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-fae9365a14f8",
       "idea_version": "IDEAV-cbc5a058bf7ffe45",
       "idea_version_started_at": "2026-12-25T05:14:31Z",
@@ -323675,6 +323653,78 @@
       "surfaced_at": "2026-12-25T01:10:07Z",
       "updated_at": "2026-12-25T01:10:07Z",
       "decay_at": "2026-12-25T22:15:12Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-1df676774ae8",
+      "idea_version": "IDEAV-f9054032eb89e97a",
+      "idea_version_started_at": "2026-12-24T15:18:59Z",
+      "ticker": "CYIENTDLM",
+      "company": "Cyient DLM",
+      "exchange": "NSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company has formally lowered its FY27 growth outlook and margin guidance, signaling a deterioration in operational performance after a period of significant share price appreciation.",
+      "why_now": "The guidance cut was reported on December 24, 2026.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-a71804e5abb4"
+      ],
+      "primary_source_event_id": "EVT-a71804e5abb4",
+      "source_headlines": [
+        "Cyient DLM shares up 124% in 2026; firm cuts FY27 growth outlook, lowers margin guidance: What’s behind cautious stance?"
+      ],
+      "source_headline": "Cyient DLM shares up 124% in 2026; firm cuts FY27 growth outlook, lowers margin guidance: What’s behind cautious stance?",
+      "source_url": "https://www.livemint.com/market/stock-market-news/cyient-dlm-shares-up-124-in-2026-firm-cuts-fy27-growth-outlook-lowers-margin-guidance-what-s-behind-cautious-stance-11798118419706.html",
+      "source_name": "Mint",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-24T14:15:50Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-24T13:58:24Z",
+      "updated_at": "2026-12-24T15:18:59Z",
+      "decay_at": "2026-12-26T02:15:50Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -326286,9 +326336,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 553,
+    "total_count": 554,
     "shown_count": 498,
-    "hidden_count": 55,
+    "hidden_count": 56,
     "side_counts": {
       "long": {
         "total_count": 290,
@@ -326296,9 +326346,9 @@
         "hidden_count": 40
       },
       "short": {
-        "total_count": 265,
+        "total_count": 266,
         "shown_count": 250,
-        "hidden_count": 15
+        "hidden_count": 16
       }
     },
     "retention": {
@@ -326317,6 +326367,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-1df676774ae8",
+        "idea_version": "IDEAV-f9054032eb89e97a",
+        "idea_version_started_at": "2026-12-24T15:18:59Z",
+        "ticker": "CYIENTDLM",
+        "company": "Cyient DLM",
+        "exchange": "NSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company has formally lowered its FY27 growth outlook and margin guidance, signaling a deterioration in operational performance after a period of significant share price appreciation.",
+        "why_now": "The guidance cut was reported on December 24, 2026.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-a71804e5abb4"
+        ],
+        "primary_source_event_id": "EVT-a71804e5abb4",
+        "source_headlines": [
+          "Cyient DLM shares up 124% in 2026; firm cuts FY27 growth outlook, lowers margin guidance: What’s behind cautious stance?"
+        ],
+        "source_headline": "Cyient DLM shares up 124% in 2026; firm cuts FY27 growth outlook, lowers margin guidance: What’s behind cautious stance?",
+        "source_url": "https://www.livemint.com/market/stock-market-news/cyient-dlm-shares-up-124-in-2026-firm-cuts-fy27-growth-outlook-lowers-margin-guidance-what-s-behind-cautious-stance-11798118419706.html",
+        "source_name": "Mint",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-24T14:15:50Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-24T13:58:24Z",
+        "updated_at": "2026-12-24T15:18:59Z",
+        "decay_at": "2026-12-26T02:15:50Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-26T02:15:50Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-f2ade67c0c06",
         "idea_version": "IDEAV-2eb6edb59f16a3c3",
@@ -363249,90 +363374,12 @@
         "archived_at": "2026-12-09T20:46:43Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-c1d83a3b1521",
-        "idea_version": "IDEAV-3a9664854575f49d",
-        "idea_version_started_at": "2026-12-06T19:38:28Z",
-        "ticker": "SPJT",
-        "company": "SpiceJet Ltd",
-        "exchange": "NSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "Auditors have raised significant doubts about the airline's survival and flagged uncertainties in its revival plans, alongside a substantial FY26 loss.",
-        "why_now": "Auditor concerns and the FY26 loss were reported on December 6, 2026.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 20,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 10,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-7866d0e78717",
-          "EVT-d0279c003030",
-          "EVT-eb66e4b61450"
-        ],
-        "primary_source_event_id": "EVT-7866d0e78717",
-        "source_headlines": [
-          "SpiceJet's survival plans run into auditor doubts",
-          "SpiceJet posts ₹1,843-crore FY26 loss; auditors flag revival uncertainties",
-          "India's SpiceJet auditors flag 'significant doubt' over airline's survival"
-        ],
-        "source_headline": "SpiceJet's survival plans run into auditor doubts",
-        "source_url": "https://www.livemint.com/companies/spicejet-budget-airline-fundraising-earnings-auditor-doubts-11796551747654.html",
-        "source_name": "Mint",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-06T13:42:53Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-06T19:38:28Z",
-        "updated_at": "2026-12-06T19:38:28Z",
-        "decay_at": "2026-12-08T01:42:53Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-09T15:14:18Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3644,
-    "live_count": 33,
+    "live_count": 32,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -363342,7 +363389,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6512,
+    "inbox_unconsumed": 6513,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -363351,9 +363398,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 170,
-    "news_picked_today": 25,
-    "news_dropped_today": 145
+    "news_seen_today": 187,
+    "news_picked_today": 26,
+    "news_dropped_today": 161
   },
   "book_momentum": {
     "live_count": 8,
