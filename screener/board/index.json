@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T03:47:14Z",
+  "generated_at": "2026-12-26T03:54:33Z",
   "inbox": [
     {
       "inbox_id": "INB-20261226-043",
@@ -262,6 +262,55 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261226-054",
+      "headline": "Andhra CM N Chandrababu Naidu inaugurates Bengaluru-based Ethereal's ₹578 crore rocket testing facility | Details",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/andhra-cm-n-chandrababu-naidu-inaugurates-bengaluru-based-ethereals-rs-578-crore-rocket-testing-facility-details-11798255527817.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-26T03:39:27Z",
+      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
+      "prelim_note": "Ethereal is investing 578 crore rupees in a new rocket testing facility in Bengaluru.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "Ethereal is investing 578 crore rupees in a new rocket testing facility in Bengaluru.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Ethereal",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1672,6 +1721,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261226-055",
+      "headline": "Saudi Arabia extends tourist visa stay to 90 days, eases rules for GCC residents",
+      "headline_en": null,
+      "url": "https://gulfnews.com/world/gulf/saudi/saudi-arabia-extends-tourist-visa-stay-to-90-days-eases-rules-for-gcc-residents-1.500796435",
+      "source_name": "Gulf News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-26T03:22:41Z",
+      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
+      "prelim_note": "Saudi Arabia is easing visa rules to boost tourism, which may impact the regional hospitality sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 56,
+      "triage_reason": "Saudi Arabia is easing visa rules to boost tourism, which may impact the regional hospitality sector.",
+      "region": "OTHER",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 45,
+      "rank_factors": {
+        "materiality": 45,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261226-050",
       "headline": "Eetha Box Office Collection Day 22: With 100% Jump, Shraddha Kapoor's Film Crosses Rs 175 Crore Mark",
       "headline_en": null,
@@ -1796,104 +1888,6 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261226-007",
-      "headline": "OpenAI missed a warning from its own system",
-      "headline_en": null,
-      "url": "https://www.thestreet.com/technology/openai-missed-warning-own-system",
-      "source_name": "TheStreet",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-26T00:33:00Z",
-      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
-      "prelim_note": "Internal operational warning at OpenAI is not a material financial event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 51,
-      "triage_reason": "Internal operational warning at OpenAI is not a material financial event.",
-      "region": "US",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 40,
-      "rank_factors": {
-        "materiality": 40,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "product"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "OpenAI",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261226-006",
-      "headline": "Boxing Day sales to top $1b; explosions rock Kyiv; Electrolux goes offline",
-      "headline_en": null,
-      "url": "https://www.afr.com/politics/federal/boxing-day-sales-australia-v-new-zealand-cricket-test-at-the-mcg-and-the-sydney-to-hobart-starts-after-wild-weather-20261226-p61ot5?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-25T22:26:57Z",
-      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
-      "prelim_note": "Military escalation in Kyiv represents a significant geopolitical shock with potential global market implications.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 48,
-      "triage_reason": "Military escalation in Kyiv represents a significant geopolitical shock with potential global market implications.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": -43,
-        "event": 0,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "macro",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [
-        {
-          "name": "Electrolux",
-          "ticker": null,
-          "listing_country": "SE"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -363805,9 +363799,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 362,
-    "news_picked_today": 52,
-    "news_dropped_today": 310
+    "news_seen_today": 377,
+    "news_picked_today": 55,
+    "news_dropped_today": 322
   },
   "book_momentum": {
     "live_count": 8,
