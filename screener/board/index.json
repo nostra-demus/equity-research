@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T13:25:01Z",
+  "generated_at": "2026-12-26T13:45:34Z",
   "inbox": [
     {
       "inbox_id": "INB-20261226-128",
@@ -731,6 +731,60 @@
         {
           "name": "Meta Platforms",
           "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261226-170",
+      "headline": "Costco and Nordstrom supplier files for Chapter 11 bankruptcy",
+      "headline_en": null,
+      "url": "https://www.thestreet.com/retail/costco-and-nordstrom-supplier-savvy-cie-files-for-chapter-11-bankruptcy",
+      "source_name": "TheStreet",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-26T13:33:00Z",
+      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
+      "prelim_note": "A supplier to major retailers Costco and Nordstrom has filed for Chapter 11 bankruptcy.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 93,
+      "triage_reason": "A supplier to major retailers Costco and Nordstrom has filed for Chapter 11 bankruptcy.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [
+        {
+          "name": "Costco Wholesale Corporation",
+          "ticker": "COST",
+          "listing_country": "US"
+        },
+        {
+          "name": "Nordstrom, Inc.",
+          "ticker": "JWN",
           "listing_country": "US"
         }
       ],
@@ -1878,55 +1932,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261226-121",
-      "headline": "Nexi Says Cyber Incident Affected About 42,000 Transactions",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-26/nexi-says-cyber-incident-affected-about-42-000-transactions",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-26T09:10:18Z",
-      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
-      "prelim_note": "Nexi reported a cyber incident impacting approximately 42,000 transactions.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Nexi reported a cyber incident impacting approximately 42,000 transactions.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "cybersecurity"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nexi",
-          "ticker": null,
-          "listing_country": "IT"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -363845,9 +363850,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2104,
-    "news_picked_today": 279,
-    "news_dropped_today": 1749
+    "news_seen_today": 2152,
+    "news_picked_today": 288,
+    "news_dropped_today": 1788
   },
   "book_momentum": {
     "live_count": 8,
