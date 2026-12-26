@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T15:56:18Z",
+  "generated_at": "2026-12-26T16:22:17Z",
   "inbox": [
     {
       "inbox_id": "INB-20261226-128",
@@ -1823,6 +1823,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261226-189",
+      "headline": "Oracle's tempting stock price hides $5 billion question",
+      "headline_en": null,
+      "url": "https://www.thestreet.com/investing/stocks/oracles-tempting-stock-price-hides-5-billion-question",
+      "source_name": "TheStreet",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-26T16:09:13Z",
+      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
+      "prelim_note": "Oracle faces scrutiny over a $5 billion financial question that could impact investor perception of its valuation.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "Oracle faces scrutiny over a $5 billion financial question that could impact investor perception of its valuation.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Oracle",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261226-148",
       "headline": "SoftBank hits pause on SB Energy IPO as Masayoshi Son’s $500 billion AI dream runs into a funding hurdle",
       "headline_en": null,
@@ -1867,55 +1916,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261226-129",
-      "headline": "Dr. Reddy's CEO Erez Israeli To Step Down After 9 Years; Who Will Succeed Him?",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/business/dr-reddys-ceo-erez-israeli-to-step-down-after-9-years-who-will-succeed-him-12514812#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-26T10:24:40Z",
-      "sweep_file": "screener/inbox/2026-12-26_sweep.json",
-      "prelim_note": "CEO Erez Israeli is stepping down after 9 years, representing a significant leadership transition for the company.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "CEO Erez Israeli is stepping down after 9 years, representing a significant leadership transition for the company.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "executive_exit",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "executive_exit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Dr. Reddy's Laboratories",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -322820,79 +322820,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-bf27380de6a0",
-      "idea_version": "IDEAV-ad06a2664ca3efa9",
-      "idea_version_started_at": "2026-12-25T04:43:40Z",
-      "ticker": "CHOLAFIN",
-      "company": "Cholamandalam Investment and Finance Company",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company is diluting existing shareholders by raising Rs 5,000 crore via a Qualified Institutional Placement (QIP), which increases the share count and exerts downward pressure on earnings per share.",
-      "why_now": "The QIP issuance was confirmed on 2026-12-25, and the market typically reacts to the dilution impact immediately following the pricing announcement.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 16,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-bd23c6d04225"
-      ],
-      "primary_source_event_id": "EVT-bd23c6d04225",
-      "source_headlines": [
-        "Chola Finance Raises Rs 5,000 Crore Via QIP, Issues Shares At 1.42% Discount To Floor Price"
-      ],
-      "source_headline": "Chola Finance Raises Rs 5,000 Crore Via QIP, Issues Shares At 1.42% Discount To Floor Price",
-      "source_url": "https://www.ndtvprofit.com/business/chola-finance-qip-company-raises-rs-5-000-crore-through-shares-debentures-12510869#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "materiality_max": 89,
-      "newest_source_at": "2026-12-25T04:16:25Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-25T04:43:40Z",
-      "updated_at": "2026-12-25T04:43:40Z",
-      "decay_at": "2026-12-26T16:16:25Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-92e83afd6cf7",
       "idea_version": "IDEAV-6881661764ee458e",
       "idea_version_started_at": "2026-12-26T07:49:58Z",
@@ -326184,6 +326111,79 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-bf27380de6a0",
+      "idea_version": "IDEAV-ad06a2664ca3efa9",
+      "idea_version_started_at": "2026-12-25T04:43:40Z",
+      "ticker": "CHOLAFIN",
+      "company": "Cholamandalam Investment and Finance Company",
+      "exchange": "NSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company is diluting existing shareholders by raising Rs 5,000 crore via a Qualified Institutional Placement (QIP), which increases the share count and exerts downward pressure on earnings per share.",
+      "why_now": "The QIP issuance was confirmed on 2026-12-25, and the market typically reacts to the dilution impact immediately following the pricing announcement.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 16,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-bd23c6d04225"
+      ],
+      "primary_source_event_id": "EVT-bd23c6d04225",
+      "source_headlines": [
+        "Chola Finance Raises Rs 5,000 Crore Via QIP, Issues Shares At 1.42% Discount To Floor Price"
+      ],
+      "source_headline": "Chola Finance Raises Rs 5,000 Crore Via QIP, Issues Shares At 1.42% Discount To Floor Price",
+      "source_url": "https://www.ndtvprofit.com/business/chola-finance-qip-company-raises-rs-5-000-crore-through-shares-debentures-12510869#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "materiality_max": 89,
+      "newest_source_at": "2026-12-25T04:16:25Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-25T04:43:40Z",
+      "updated_at": "2026-12-25T04:43:40Z",
+      "decay_at": "2026-12-26T16:16:25Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-b233a671a3eb",
       "idea_version": "IDEAV-f0cbe071b5041c3e",
       "idea_version_started_at": "2026-12-25T02:14:41Z",
@@ -326771,9 +326771,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 546,
+    "total_count": 547,
     "shown_count": 498,
-    "hidden_count": 48,
+    "hidden_count": 49,
     "side_counts": {
       "long": {
         "total_count": 283,
@@ -326781,9 +326781,9 @@
         "hidden_count": 33
       },
       "short": {
-        "total_count": 265,
+        "total_count": 266,
         "shown_count": 250,
-        "hidden_count": 15
+        "hidden_count": 16
       }
     },
     "retention": {
@@ -326802,6 +326802,82 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-bf27380de6a0",
+        "idea_version": "IDEAV-ad06a2664ca3efa9",
+        "idea_version_started_at": "2026-12-25T04:43:40Z",
+        "ticker": "CHOLAFIN",
+        "company": "Cholamandalam Investment and Finance Company",
+        "exchange": "NSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company is diluting existing shareholders by raising Rs 5,000 crore via a Qualified Institutional Placement (QIP), which increases the share count and exerts downward pressure on earnings per share.",
+        "why_now": "The QIP issuance was confirmed on 2026-12-25, and the market typically reacts to the dilution impact immediately following the pricing announcement.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 16,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "priced-in risk",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "priced",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-bd23c6d04225"
+        ],
+        "primary_source_event_id": "EVT-bd23c6d04225",
+        "source_headlines": [
+          "Chola Finance Raises Rs 5,000 Crore Via QIP, Issues Shares At 1.42% Discount To Floor Price"
+        ],
+        "source_headline": "Chola Finance Raises Rs 5,000 Crore Via QIP, Issues Shares At 1.42% Discount To Floor Price",
+        "source_url": "https://www.ndtvprofit.com/business/chola-finance-qip-company-raises-rs-5-000-crore-through-shares-debentures-12510869#publisher=newsstand",
+        "source_name": "NDTV Profit",
+        "materiality_max": 89,
+        "newest_source_at": "2026-12-25T04:16:25Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-25T04:43:40Z",
+        "updated_at": "2026-12-25T04:43:40Z",
+        "decay_at": "2026-12-26T16:16:25Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-26T16:16:25Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-1bddbe8343f3",
         "idea_version": "IDEAV-3809c11362a5ff88",
@@ -363730,87 +363806,12 @@
         "archived_at": "2026-12-10T00:25:45Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-7aec883d8fe6",
-        "idea_version": "IDEAV-16a3779b9501540a",
-        "idea_version_started_at": "2026-12-07T00:07:24Z",
-        "ticker": "INA",
-        "company": "Ingenia Communities Group",
-        "exchange": "ASX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The collapse of the Warburg Pincus takeover bid removes the acquisition premium from the share price, likely leading to a significant downward re-rating.",
-        "why_now": "The news of the deal termination broke on 2026-12-06, making this an immediate catalyst for price adjustment.",
-        "conviction": 85,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-3c7f5e39720f"
-        ],
-        "primary_source_event_id": "EVT-3c7f5e39720f",
-        "source_headlines": [
-          "Ingenia Shares Sink as Warburg Pincus Drops Takeover Plan"
-        ],
-        "source_headline": "Ingenia Shares Sink as Warburg Pincus Drops Takeover Plan",
-        "source_url": "https://www.bloomberg.com/news/articles/2026-12-06/warburg-pincus-drops-out-of-ingenia-takeover-as-avid-bid-remains",
-        "source_name": "Bloomberg",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-06T22:46:08Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-07T00:07:24Z",
-        "updated_at": "2026-12-07T00:07:24Z",
-        "decay_at": "2026-12-08T10:46:08Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-09T23:42:32Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3655,
-    "live_count": 36,
+    "live_count": 35,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -363829,9 +363830,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2474,
-    "news_picked_today": 348,
-    "news_dropped_today": 2050
+    "news_seen_today": 2548,
+    "news_picked_today": 360,
+    "news_dropped_today": 2112
   },
   "book_momentum": {
     "live_count": 8,
