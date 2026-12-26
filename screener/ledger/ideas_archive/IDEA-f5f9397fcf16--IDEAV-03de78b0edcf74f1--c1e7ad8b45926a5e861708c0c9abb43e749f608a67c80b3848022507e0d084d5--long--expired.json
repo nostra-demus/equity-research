@@ -1,33 +1,33 @@
 {
   "schema_version": "idea-archive/v1",
-  "archived_at": "2026-12-16T05:37:53Z",
+  "archived_at": "2026-12-26T18:26:41Z",
   "archive_reason": "expired_pruned",
   "snapshot": {
-    "idea_id": "IDEA-22cd265aac6e",
-    "idea_version": "IDEAV-1a9c65efae801609",
-    "idea_version_started_at": "2026-12-13T05:46:14Z",
-    "ticker": "STO",
-    "company": "Santos",
-    "exchange": "ASX",
+    "idea_id": "IDEA-f5f9397fcf16",
+    "idea_version": "IDEAV-03de78b0edcf74f1",
+    "idea_version_started_at": "2026-12-23T19:05:50Z",
+    "ticker": "DIB",
+    "company": "Dubai Islamic Bank",
+    "exchange": "DFM",
     "ticker_verified": false,
     "listing_verified": false,
     "liquidity_verified": false,
     "listing_verification_source": null,
     "direction": "long",
     "pair_with": null,
-    "reason": "Billionaire Kerry Stokes has signaled openness to acquiring Santos assets through Beach Energy, providing a potential floor or premium for asset valuations.",
-    "why_now": "Public confirmation of interest in asset deals on December 13, 2026.",
-    "conviction": 55,
+    "reason": "Emirates NBD is acquiring a 51.4% majority stake in Dubai Islamic Bank, which typically triggers a premium for minority shareholders in regional banking consolidation.",
+    "why_now": "The acquisition agreement was officially announced on 2026-12-23.",
+    "conviction": 75,
     "conviction_basis": "pre_edge_proxy",
     "trade_score": 45,
     "trade_score_basis": "event_driven_v3",
     "trade_score_breakdown": {
       "evidence": 14,
-      "impact": 15,
+      "impact": 21,
       "specificity": 7,
       "timing": 10,
       "expression": 0,
-      "corroboration": 0,
+      "corroboration": 7,
       "learning_adjustment": 0
     },
     "trade_readiness": "watch_only",
@@ -36,7 +36,6 @@
       "verified listing",
       "live liquidity",
       "dated catalyst",
-      "independent confirmation",
       "live price, liquidity, and consensus"
     ],
     "learning": {
@@ -53,26 +52,28 @@
     "origin_type": "wire",
     "source_themes": [],
     "source_event_ids": [
-      "EVT-0f7d97197286"
+      "EVT-f4bd76b90a93",
+      "EVT-0612491650dc"
     ],
-    "primary_source_event_id": "EVT-0f7d97197286",
+    "primary_source_event_id": "EVT-f4bd76b90a93",
     "source_headlines": [
-      "Billionaire Stokes open to Santos asset deals through Beach Energy"
+      "Emirates NBD to acquire ICD’s entire stake in Dubai Islamic Bank",
+      "Emirates NBD signs deal to acquire 51.4% majority stake in Dubai Islamic Bank"
     ],
-    "source_headline": "Billionaire Stokes open to Santos asset deals through Beach Energy",
-    "source_url": "https://www.afr.com/companies/energy/billionaire-stokes-open-to-santos-asset-deals-through-beach-energy-20261213-p61kzv?ref=rss&utm_medium=rss&utm_source=rss_feed",
-    "source_name": "Australian Financial Review",
-    "materiality_max": 90,
-    "newest_source_at": "2026-12-13T05:00:00Z",
+    "source_headline": "Emirates NBD to acquire ICD’s entire stake in Dubai Islamic Bank",
+    "source_url": "https://www.arnnewscentre.ae/news/business/emirates-nbd-to-acquire-icds-entire-stake-in-dubai-islamic-bank/",
+    "source_name": "ARN News Centre — Business",
+    "materiality_max": 100,
+    "newest_source_at": "2026-12-23T18:20:15Z",
     "prior_coverage": {
       "has_run": false,
       "latest_run": null,
       "latest_decision": null,
       "data_pool_present": false
     },
-    "surfaced_at": "2026-12-13T05:46:14Z",
-    "updated_at": "2026-12-13T05:46:14Z",
-    "decay_at": "2026-12-14T17:00:00Z",
+    "surfaced_at": "2026-12-23T19:05:50Z",
+    "updated_at": "2026-12-23T19:05:50Z",
+    "decay_at": "2026-12-25T06:20:15Z",
     "status": "live",
     "promoted_signal_id": null
   }
