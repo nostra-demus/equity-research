@@ -73,6 +73,103 @@ try {
   fs.rmSync(fixtureRoot, { recursive: true, force: true })
   fs.mkdirSync(fixtureRoot, { recursive: true })
 
+  // A rerun rewrites the decision, so its FIRST process must be able to finish the publication contract in
+  // .claude/commands/research/rerun.md Steps 9A-9D under either provider. TTWO_2026-11-19 (Claude) completed
+  // all seven modules and the thesis, then lost the run because these files were read-only.
+  {
+    const rerunRoot = path.join(fixtureRoot, 'rerun')
+    const retired = path.join(rerunRoot, 'zz-retired-module')
+    fs.mkdirSync(retired, { recursive: true })
+    fs.writeFileSync(path.join(retired, '99_zz-retired-module-synthesis.md'), 'saved\n')
+    fs.mkdirSync(path.join(rerunRoot, 'earnings'))
+    for (const name of ['01_historical-financials.md', '99_earnings-synthesis.md']) {
+      fs.writeFileSync(path.join(rerunRoot, 'earnings', name), 'paid work\n')
+    }
+    // An uninspectable folder must stay read-only and must not end the scan before later siblings.
+    const unreadable = path.join(rerunRoot, 'aa-unreadable')
+    fs.mkdirSync(unreadable)
+    const realReaddir = fs.readdirSync
+    fs.readdirSync = ((target: fs.PathLike, ...rest: unknown[]) => {
+      if (String(target) === unreadable) throw Object.assign(new Error('EACCES'), { code: 'EACCES' })
+      return (realReaddir as (...args: unknown[]) => unknown)(target, ...rest)
+    }) as typeof fs.readdirSync
+    const publicationFiles = [
+      'verification_report.json', 'verification_report_v2.json', 'pre_mortem.json', 'pre_mortem_v3.json',
+      'expectations_gap_v2.json', 'idea_projection_manifest.json', 'idea_3_6m.json', 'idea_admission.json',
+      'RUN_METADATA.md', 'RUN_FAILURE.md', '.requires_idea_publication', '.defer_module_memos',
+      'final_thesis.md', 'decision_record.json', 'intake/receipt.json',
+    ]
+    const within = (candidate: string, roots: readonly string[]) => roots.some((root) => (
+      candidate === root || candidate.startsWith(`${root}${path.sep}`)))
+    const writableUnder = (provider: RunProvider, run: RunState): ((relative: string) => boolean) => {
+      const protection = providerProtectionPathsForTest(run)
+      if (provider === 'claude') {
+        const { allowWrite, denyWrite } = (claudeSandboxSettings(providerContext(run, protection)) as any)
+          .sandbox.filesystem
+        return (relative) => {
+          const candidate = path.join(rerunRoot, relative)
+          return within(candidate, allowWrite) && !within(candidate, denyWrite)
+        }
+      }
+      const config = codexSandboxConfig({
+        repoRoot: REPO_ROOT, dataRoot: DATA_DIR,
+        leaseAuthPath: path.join(fixtureRoot, 'codex-lease', 'auth.json'),
+        sourceAuthPath: path.join(fixtureRoot, 'codex-source', 'auth.json'),
+        writablePaths: providerWritablePaths(run), protectedWritePaths: protection.protectedWritePaths,
+        protectedReadPaths: protection.protectedReadPaths, readOnlyCapabilityPaths: [],
+      })
+      // Codex resolves the most specific entry, so walk up to the first ancestor the config names.
+      return (relative) => {
+        for (let at = path.join(rerunRoot, relative); at !== path.dirname(at); at = path.dirname(at)) {
+          const access = ['write', 'read', 'deny', 'none']
+            .find((value) => config.includes(`${JSON.stringify(at)} = "${value}"`))
+          if (access) return access === 'write'
+        }
+        return false
+      }
+    }
+    for (const provider of ['claude', 'codex'] as const) {
+      const rerun = (module: string, coveredModules: string[], swarmId = 'research') => {
+        const run = buildRun(provider, 'full', path.relative(REPO_ROOT, rerunRoot), new Map())
+        Object.assign(run, {
+          kind: 'rerun', module, coveredModules, swarmId,
+          writeTargetsAbs: ['final_thesis.md', 'memo.md', 'audit_dossier.md', 'decision_record.json']
+            .map((name) => path.join(rerunRoot, name)),
+        })
+        return writableUnder(provider, run)
+      }
+      const master = rerun('master', [])
+      for (const file of [...publicationFiles, 'earnings/earnings_memo.md', 'earnings/earnings_dossier.md',
+        'earnings/99_earnings-synthesis.md']) {
+        assert.ok(master(file), `${provider}: the first master process can write ${file}`)
+      }
+      for (const file of ['earnings/01_historical-financials.md', 'aa-unreadable/x.md',
+        'reviews/2099-01-01_decision_review.json']) {
+        assert.ok(!master(file), `${provider}: the master process cannot rewrite ${file}`)
+      }
+
+      const scoped = rerun('valuation', ['valuation', 'catalyst'])
+      for (const file of [...publicationFiles, 'valuation/99_valuation-synthesis.md']) {
+        assert.ok(scoped(file), `${provider}: a valuation rerun can write ${file}`)
+      }
+      for (const file of ['earnings/99_earnings-synthesis.md', 'zz-retired-module/99_zz-retired-module-synthesis.md',
+        'aa-unreadable/x.md',
+        'reviews/2099-01-01_decision_review.json']) {
+        assert.ok(!scoped(file), `${provider}: a valuation rerun cannot write ${file}`)
+      }
+
+      // Commodity has no master orb, so not even a Codex continuation used to reach these files.
+      const commodity = rerun('supply-demand', ['supply-demand', 'commodity-thesis'], 'commodity')
+      for (const file of ['decision_record.json', 'pre_mortem_v2.json', 'commodity-thesis/99_commodity-thesis-synthesis.md']) {
+        assert.ok(commodity(file), `${provider}: a commodity rerun can write ${file}`)
+      }
+      for (const file of ['market-structure/99_market-structure-synthesis.md', 'decisions/x/decision_record.json']) {
+        assert.ok(!commodity(file), `${provider}: a commodity rerun cannot write ${file}`)
+      }
+    }
+    fs.readdirSync = realReaddir
+  }
+
   for (const kind of ['full', 'module'] as const) {
     const caseRoot = path.join(fixtureRoot, kind)
     const runRoot = path.relative(REPO_ROOT, caseRoot)
