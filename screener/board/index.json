@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T12:55:44Z",
+  "generated_at": "2026-12-27T12:56:54Z",
   "inbox": [
     {
       "inbox_id": "INB-20261227-188",
@@ -95,6 +95,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261227-210",
+      "headline": "Nama Chemicals’ JANA to face financial reorganization hearing",
+      "headline_en": null,
+      "url": "https://english.mubasher.info/news/21595109/Nama-Chemicals-JANA-to-face-financial-reorganization-hearing",
+      "source_name": "Mubasher — Saudi Tadawul (TDWL) News, English",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T11:26:23Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "Nama Chemicals subsidiary JANA faces a financial reorganization hearing, indicating severe distress.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Nama Chemicals subsidiary JANA faces a financial reorganization hearing, indicating severe distress.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nama Chemicals",
+          "ticker": null,
+          "listing_country": "SA"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1911,56 +1960,6 @@
       "issuer_linkage": "primary",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261227-017",
-      "headline": "SK하이닉스, 차세대 HBM4E 8단 양산 돌입",
-      "headline_en": "SK Hynix begins mass production of next-generation HBM4E 8-layer",
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284696",
-      "source_name": "Business Korea — All Articles (CDN)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-27T00:28:25Z",
-      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
-      "prelim_note": "SK Hynix has commenced mass production of its next-generation HBM4E 8-layer memory, a critical product for AI infrastructure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "SK Hynix has commenced mass production of its next-generation HBM4E 8-layer memory, a critical product for AI infrastructure.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "product",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SK Hynix",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -365171,9 +365170,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1414,
-    "news_picked_today": 294,
-    "news_dropped_today": 1072
+    "news_seen_today": 1485,
+    "news_picked_today": 308,
+    "news_dropped_today": 1129
   },
   "book_momentum": {
     "live_count": 8,
