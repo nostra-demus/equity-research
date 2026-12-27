@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T07:46:10Z",
+  "generated_at": "2026-12-27T07:54:19Z",
   "inbox": [
     {
       "inbox_id": "INB-20261227-111",
@@ -46,6 +46,60 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261227-131",
+      "headline": "‎SAIC appoints advisor to explore 19.38% stake acquisition in Masar Alnumou",
+      "headline_en": null,
+      "url": "https://www.argaam.com/en/article/articledetail/id/1963773",
+      "source_name": "Argaam — Main News (English)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T10:47:00Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "SAIC is exploring a 19.38% stake acquisition in Masar Alnumou, indicating a significant potential capital investment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SAIC is exploring a 19.38% stake acquisition in Masar Alnumou, indicating a significant potential capital investment.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SAIC",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "Masar Alnumou",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1029,6 +1083,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261227-132",
+      "headline": "Coinbase Christmas Day hack: Crypto exchange says hackers exploited platform bug to steal corporate funds",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/business/coinbase-christmas-day-hack-crypto-exchange-says-hackers-exploited-platform-bug-to-steal-corporate-funds-20061059.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T07:48:42Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "Coinbase confirmed a hack resulting in the theft of corporate funds, posing a material operational and financial risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Coinbase confirmed a hack resulting in the theft of corporate funds, posing a material operational and financial risk.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Coinbase",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261227-124",
       "headline": "Electrolux cyberattack may have exposed credit card details of 18,000 Australian customers",
       "headline_en": null,
@@ -1843,104 +1946,6 @@
       ],
       "issuer_linkage": "primary",
       "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261227-016",
-      "headline": "KB금융, 생산적금융 25조원 공급… 연간 목표 153% 조기 달성",
-      "headline_en": "KB Financial Group supplies 25 trillion won in productive financing... achieving 153% of annual target early",
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284699",
-      "source_name": "Business Korea — All Articles (CDN)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-27T00:39:34Z",
-      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
-      "prelim_note": "KB Financial Group achieved 153% of its annual target for productive financing, totaling 25 trillion KRW.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 83,
-      "triage_reason": "KB Financial Group achieved 153% of its annual target for productive financing, totaling 25 trillion KRW.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "KB Financial Group",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261227-003",
-      "headline": "Lebanese airline cancels more than 30 flights due to Hezbollah sit-in",
-      "headline_en": null,
-      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/lebanese-airline-cancels-more-30-flights-due-hezbollah-sit",
-      "source_name": "Middle East Eye",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-27T00:10:51Z",
-      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
-      "prelim_note": "Middle East Airlines is canceling over 30 flights due to civil unrest, disrupting operations and regional connectivity.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 83,
-      "triage_reason": "Middle East Airlines is canceling over 30 flights due to civil unrest, disrupting operations and regional connectivity.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Middle East Airlines",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -364513,9 +364518,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 771,
-    "news_picked_today": 155,
-    "news_dropped_today": 592
+    "news_seen_today": 783,
+    "news_picked_today": 158,
+    "news_dropped_today": 601
   },
   "book_momentum": {
     "live_count": 8,
