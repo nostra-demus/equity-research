@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T00:58:45Z",
+  "generated_at": "2026-12-27T01:01:44Z",
   "inbox": [
     {
       "inbox_id": "INB-20261227-007",
@@ -89,6 +89,56 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261227-017",
+      "headline": "SK하이닉스, 차세대 HBM4E 8단 양산 돌입",
+      "headline_en": "SK Hynix begins mass production of next-generation HBM4E 8-layer",
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284696",
+      "source_name": "Business Korea — All Articles (CDN)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T00:28:25Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "SK Hynix has commenced mass production of its next-generation HBM4E 8-layer memory, a critical product for AI infrastructure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "SK Hynix has commenced mass production of its next-generation HBM4E 8-layer memory, a critical product for AI infrastructure.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "product",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SK Hynix",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -230,6 +280,55 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261227-016",
+      "headline": "KB금융, 생산적금융 25조원 공급… 연간 목표 153% 조기 달성",
+      "headline_en": "KB Financial Group supplies 25 trillion won in productive financing... achieving 153% of annual target early",
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284699",
+      "source_name": "Business Korea — All Articles (CDN)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T00:39:34Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "KB Financial Group achieved 153% of its annual target for productive financing, totaling 25 trillion KRW.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 83,
+      "triage_reason": "KB Financial Group achieved 153% of its annual target for productive financing, totaling 25 trillion KRW.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "KB Financial Group",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -363377,7 +363476,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6542,
+    "inbox_unconsumed": 6544,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
