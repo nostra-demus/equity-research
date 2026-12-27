@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T09:07:44Z",
+  "generated_at": "2026-12-27T09:12:38Z",
   "inbox": [
     {
       "inbox_id": "INB-20261227-111",
@@ -579,6 +579,61 @@
           "name": "Olectra Greentech",
           "ticker": null,
           "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261227-149",
+      "headline": "‎ARDCO, Al Akaria explore potential merger or acquisition",
+      "headline_en": null,
+      "url": "https://www.argaam.com/en/article/articledetail/id/1963794",
+      "source_name": "Argaam — Company Disclosures (English)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T13:07:00Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "ARDCO and Al Akaria are officially exploring a potential merger or acquisition, a major corporate action for both entities.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "ARDCO and Al Akaria are officially exploring a potential merger or acquisition, a major corporate action for both entities.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna",
+        "strategic_review"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Arriyadh Development Co",
+          "ticker": "4150",
+          "listing_country": "SA"
+        },
+        {
+          "name": "Al Akaria",
+          "ticker": "4020",
+          "listing_country": "SA"
         }
       ],
       "size_bucket": "mid",
@@ -1888,60 +1943,6 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261227-053",
-      "headline": "IT giants Infosys, TCS see over 90% fall in new H-1B registrations after Trump imposed $100,000 fee — what data reveals",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/it-giants-infosys-tcs-see-over-90-fall-in-new-h-1b-registrations-after-trump-imposed-100-000-fee-what-data-reveal-11798338518450.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-27T03:00:06Z",
-      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
-      "prelim_note": "A 90% drop in H-1B registrations due to a $100,000 fee significantly impacts the operational cost structure and talent acquisition for major IT firms.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 86,
-      "triage_reason": "A 90% drop in H-1B registrations due to a $100,000 fee significantly impacts the operational cost structure and talent acquisition for major IT firms.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Infosys",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "TCS",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -364804,9 +364805,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 918,
-    "news_picked_today": 187,
-    "news_dropped_today": 707
+    "news_seen_today": 928,
+    "news_picked_today": 189,
+    "news_dropped_today": 715
   },
   "book_momentum": {
     "live_count": 8,
