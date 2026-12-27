@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T14:17:54Z",
+  "generated_at": "2026-12-27T14:30:29Z",
   "inbox": [
     {
       "inbox_id": "INB-20261227-188",
@@ -1482,6 +1482,57 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261227-225",
+      "headline": "Mercedes-Benz CEO wants business model overhaul as China sales plunge 31%: What’s driving the change?",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/mercedesbenz-ceo-wants-business-model-overhaul-as-china-sales-plunge-31-per-cent-what-s-driving-the-change-11798378544657.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T14:21:30Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "Mercedes-Benz CEO plans a business model overhaul following a significant 31% plunge in China sales.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "Mercedes-Benz CEO plans a business model overhaul following a significant 31% plunge in China sales.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "management",
+        "operations",
+        "macro_sector"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Mercedes-Benz Group AG",
+          "ticker": "MBG",
+          "listing_country": "DE"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261227-043",
       "headline": "Cred gets RBI approval to acquire 100% stake in NBFC Newtap Finance; here's what it means",
       "headline_en": null,
@@ -1920,56 +1971,6 @@
           "name": "Junshi Biosciences",
           "ticker": "01877",
           "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261227-217",
-      "headline": "YES Bank board to weigh fundraise amid SMFG stake buyout reports",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/yes-bank-share-price-board-fundraise-december-30-smfg-takeover-nikkei-report-20061125.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-27T13:34:11Z",
-      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
-      "prelim_note": "YES Bank board is considering a fundraise alongside reports of a potential stake buyout.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "YES Bank board is considering a fundraise alongside reports of a potential stake buyout.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "capital_actions",
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "YES Bank",
-          "ticker": null,
-          "listing_country": "IN"
         }
       ],
       "size_bucket": "mid",
@@ -365186,9 +365187,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1725,
-    "news_picked_today": 360,
-    "news_dropped_today": 1317
+    "news_seen_today": 1758,
+    "news_picked_today": 366,
+    "news_dropped_today": 1344
   },
   "book_momentum": {
     "live_count": 8,
