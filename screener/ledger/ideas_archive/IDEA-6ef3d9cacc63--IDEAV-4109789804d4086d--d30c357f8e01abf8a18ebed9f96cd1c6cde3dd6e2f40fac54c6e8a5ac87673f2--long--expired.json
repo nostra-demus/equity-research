@@ -1,29 +1,29 @@
 {
   "schema_version": "idea-archive/v1",
-  "archived_at": "2026-12-16T11:08:01Z",
+  "archived_at": "2026-12-27T00:06:12Z",
   "archive_reason": "expired_pruned",
   "snapshot": {
-    "idea_id": "IDEA-3830e5036df7",
-    "idea_version": "IDEAV-9b868a1b5fce4d1c",
-    "idea_version_started_at": "2026-12-13T09:22:37Z",
-    "ticker": "AZN",
-    "company": "AstraZeneca",
-    "exchange": "NYSE",
+    "idea_id": "IDEA-6ef3d9cacc63",
+    "idea_version": "IDEAV-4109789804d4086d",
+    "idea_version_started_at": "2026-12-23T23:40:25Z",
+    "ticker": "000660.KS",
+    "company": "SK hynix",
+    "exchange": "Korea",
     "ticker_verified": true,
     "listing_verified": true,
     "liquidity_verified": false,
     "listing_verification_source": "yahoo_symbol_directory",
     "direction": "long",
     "pair_with": null,
-    "reason": "AstraZeneca is preparing a multi-billion takeover of Rhythm Pharmaceuticals, which would expand its drug portfolio.",
-    "why_now": "The news indicates an imminent acquisition, with the deal size suggesting it is nearing completion.",
-    "conviction": 70,
+    "reason": "SK hynix is investing $10 billion in AI and semiconductor funds, indicating significant capital allocation towards growth areas.",
+    "why_now": "The investment is a current announcement, suggesting immediate strategic deployment of capital.",
+    "conviction": 65,
     "conviction_basis": "pre_edge_proxy",
-    "trade_score": 67,
+    "trade_score": 66,
     "trade_score_basis": "event_driven_v3",
     "trade_score_breakdown": {
       "evidence": 14,
-      "impact": 21,
+      "impact": 20,
       "specificity": 15,
       "timing": 10,
       "expression": 7,
@@ -34,6 +34,7 @@
     "missing_checks": [
       "live liquidity",
       "dated catalyst",
+      "price and market expectations",
       "independent confirmation",
       "live price, liquidity, and consensus"
     ],
@@ -46,31 +47,31 @@
       "basis": "not_enough_outcomes",
       "evidenceIds": []
     },
-    "priced_in": "room",
+    "priced_in": "unknown",
     "thesis_type": "company_specific",
     "origin_type": "wire",
     "source_themes": [],
     "source_event_ids": [
-      "EVT-3b8a0f97d85a"
+      "EVT-527267a6930e"
     ],
-    "primary_source_event_id": "EVT-3b8a0f97d85a",
+    "primary_source_event_id": "EVT-527267a6930e",
     "source_headlines": [
-      "Pharma: AstraZeneca prepares multi-billion takeover of Rhythm Pharmaceuticals"
+      "SK hynix to invest US$10 bln in AI, semiconductor fund"
     ],
-    "source_headline": "Pharma: AstraZeneca bereitet Milliarden-Übernahme von Rhythm Pharmaceuticals vor",
-    "source_url": "https://www.handelsblatt.com/unternehmen/industrie/pharma-astrazeneca-bereitet-milliarden-uebernahme-von-rhythm-vor/100277361.html",
-    "source_name": "Handelsblatt",
+    "source_headline": "SK hynix to invest US$10 bln in AI, semiconductor fund",
+    "source_url": "https://en.yna.co.kr/view/AEN20261224000800320",
+    "source_name": "Yonhap News Agency — All News (English)",
     "materiality_max": 100,
-    "newest_source_at": "2026-12-13T08:22:57Z",
+    "newest_source_at": "2026-12-23T23:17:27Z",
     "prior_coverage": {
       "has_run": false,
       "latest_run": null,
       "latest_decision": null,
       "data_pool_present": false
     },
-    "surfaced_at": "2026-12-13T09:22:37Z",
-    "updated_at": "2026-12-13T09:22:37Z",
-    "decay_at": "2026-12-14T20:22:57Z",
+    "surfaced_at": "2026-12-23T23:40:25Z",
+    "updated_at": "2026-12-23T23:40:25Z",
+    "decay_at": "2026-12-25T11:17:27Z",
     "status": "live",
     "promoted_signal_id": null
   }
