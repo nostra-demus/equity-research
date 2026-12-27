@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T05:53:44Z",
+  "generated_at": "2026-12-27T06:03:44Z",
   "inbox": [
     {
       "inbox_id": "INB-20261227-091",
@@ -1112,6 +1112,65 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261227-101",
+      "headline": "Saudi Arabia flight cancellations: Etihad, Indigo and KLM extend suspensions",
+      "headline_en": null,
+      "url": "https://www.thenationalnews.com/travel/2026/12/27/saudi-arabia-flight-cancellations-riyadh-dammam/",
+      "source_name": "The National — All News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T05:49:13Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "Multiple airlines have extended flight cancellations to Saudi Arabia, indicating a significant operational disruption in regional travel.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 84,
+      "triage_reason": "Multiple airlines have extended flight cancellations to Saudi Arabia, indicating a significant operational disruption in regional travel.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "secondary",
+      "companies": [
+        {
+          "name": "Etihad Airways",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "IndiGo",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "KLM",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261227-013",
       "headline": "Israeli military says soldier taken hostage on Oct. 7 likely killed by Israeli airstrike",
       "headline_en": null,
@@ -1853,60 +1912,6 @@
       "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261227-071",
-      "headline": "Merger News: Tata Steel receives NCLT order copy approving Neelachal Ispat merger with itself",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/merger-news-tata-steel-receives-nclt-order-copy-approving-neelachal-ispat-merger-with-itself-11798341247023.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-27T03:23:29Z",
-      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
-      "prelim_note": "Tata Steel received NCLT approval for the merger of Neelachal Ispat, finalizing a corporate restructuring.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 63,
-      "triage_reason": "Tata Steel received NCLT approval for the merger of Neelachal Ispat, finalizing a corporate restructuring.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": -22,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "commodity",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tata Steel",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "Neelachal Ispat",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -364407,9 +364412,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 551,
-    "news_picked_today": 105,
-    "news_dropped_today": 422
+    "news_seen_today": 567,
+    "news_picked_today": 106,
+    "news_dropped_today": 437
   },
   "book_momentum": {
     "live_count": 8,
