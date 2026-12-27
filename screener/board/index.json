@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T07:59:19Z",
+  "generated_at": "2026-12-27T08:07:51Z",
   "inbox": [
     {
       "inbox_id": "INB-20261227-111",
@@ -1083,6 +1083,99 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261227-136",
+      "headline": "‎AOL subsidiary signs SAR238.1M lease for Dammam educational complex",
+      "headline_en": null,
+      "url": "https://www.argaam.com/en/article/articledetail/id/1963777",
+      "source_name": "Argaam — Main News (English)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T11:04:00Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "AOL subsidiary signed a SAR238.1 million lease for a Dammam educational complex.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "AOL subsidiary signed a SAR238.1 million lease for a Dammam educational complex.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "commercial",
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261227-134",
+      "headline": "Electrolux says cyberattack on Australian online stores may impact 18,000 customers",
+      "headline_en": null,
+      "url": "https://www.businesstimes.com.sg/companies-markets/consumer-healthcare/electrolux-says-cyberattack-australian-online-stores-may-impact-18000-customers",
+      "source_name": "The Business Times (Singapore)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T07:57:18Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "Electrolux reported a cyberattack on Australian online stores potentially impacting 18,000 customers.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Electrolux reported a cyberattack on Australian online stores potentially impacting 18,000 customers.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Electrolux",
+          "ticker": null,
+          "listing_country": "SE"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261227-132",
       "headline": "Coinbase Christmas Day hack: Crypto exchange says hackers exploited platform bug to steal corporate funds",
       "headline_en": null,
@@ -1860,93 +1953,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261227-013",
-      "headline": "Israeli military says soldier taken hostage on Oct. 7 likely killed by Israeli airstrike",
-      "headline_en": null,
-      "url": "https://thehill.com/policy/international/6302850-idf-investigation-soldier-killed/",
-      "source_name": "The Hill — Homenews",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-27T00:23:35Z",
-      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
-      "prelim_note": "Confirmation of a hostage death via friendly fire is a significant escalation in the ongoing regional conflict.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 84,
-      "triage_reason": "Confirmation of a hostage death via friendly fire is a significant escalation in the ongoing regional conflict.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 9,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "geopolitical",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261227-034",
-      "headline": "MP SEIAA Chairman Seeks Suspension Of IAS Officer Harshal Pancholi Over Alleged Fabrication Of Documents, Environmental Clearance Irregularities",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/bhopal/mp-seiaa-chairman-seeks-suspension-of-ias-officer-harshal-pancholi-over-alleged-fabrication-of-documents-environmental-clearance-irregularities",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-27T01:30:00Z",
-      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
-      "prelim_note": "The request to suspend a senior official over alleged document fabrication and environmental clearance irregularities suggests significant regulatory risk for projects in the region.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 83,
-      "triage_reason": "The request to suspend a senior official over alleged document fabrication and environmental clearance irregularities suggests significant regulatory risk for projects in the region.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory",
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -364518,9 +364524,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 798,
-    "news_picked_today": 159,
-    "news_dropped_today": 615
+    "news_seen_today": 811,
+    "news_picked_today": 164,
+    "news_dropped_today": 623
   },
   "book_momentum": {
     "live_count": 8,
