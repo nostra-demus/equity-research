@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T22:54:26Z",
+  "generated_at": "2026-12-27T23:08:46Z",
   "inbox": [
     {
       "inbox_id": "INB-20261227-188",
@@ -1358,6 +1358,61 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261227-259",
+      "headline": "Rocket Lab Just Closed Its $8 Billion Iridium Deal. Here's What the Combined Company Earns -- and What I'd Pay for the Stock.",
+      "headline_en": null,
+      "url": "https://www.fool.com/investing/2026/12/27/rocket-lab-just-closed-its-8-billion-iridium-deal-heres-what-the-combined-company-earns-and-what-id-pay-for-the-stock/?source=iedfolrf0000001",
+      "source_name": "The Motley Fool",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T23:00:02Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "Rocket Lab completed an $8 billion deal with Iridium.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "Rocket Lab completed an $8 billion deal with Iridium.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna",
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Rocket Lab USA, Inc.",
+          "ticker": "RKLB",
+          "listing_country": "US"
+        },
+        {
+          "name": "Iridium Communications Inc.",
+          "ticker": "IRDM",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261227-149",
       "headline": "‎ARDCO, Al Akaria explore potential merger or acquisition",
       "headline_en": null,
@@ -1902,60 +1957,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261227-043",
-      "headline": "Cred gets RBI approval to acquire 100% stake in NBFC Newtap Finance; here's what it means",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/cred-gets-rbi-approval-to-acquire-100-stake-in-nbfc-newtap-finance-heres-what-it-means-11798338211842.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-27T02:41:22Z",
-      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
-      "prelim_note": "Cred received regulatory approval to acquire 100% of NBFC Newtap Finance, expanding its financial services footprint.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "Cred received regulatory approval to acquire 100% of NBFC Newtap Finance, expanding its financial services footprint.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Cred",
-          "ticker": null,
-          "listing_country": null
-        },
-        {
-          "name": "Newtap Finance",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -365313,9 +365314,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2850,
-    "news_picked_today": 596,
-    "news_dropped_today": 2206
+    "news_seen_today": 2871,
+    "news_picked_today": 599,
+    "news_dropped_today": 2224
   },
   "book_momentum": {
     "live_count": 8,
