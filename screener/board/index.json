@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T01:02:09Z",
+  "generated_at": "2026-12-27T01:06:49Z",
   "inbox": [
     {
       "inbox_id": "INB-20261227-007",
@@ -237,6 +237,55 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261227-020",
+      "headline": "SK hynix begins mass production of HBM4E",
+      "headline_en": null,
+      "url": "https://en.yna.co.kr/view/AEN20261227000500320",
+      "source_name": "Yonhap News Agency — All News (English)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T00:56:37Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "SK hynix has commenced mass production of HBM4E, a critical high-bandwidth memory component for AI hardware.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 85,
+      "triage_reason": "SK hynix has commenced mass production of HBM4E, a critical high-bandwidth memory component for AI hardware.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SK hynix",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -518,6 +567,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261227-019",
+      "headline": "Samsung Display to unveil world's fastest OLED monitor panel at CES 2027",
+      "headline_en": null,
+      "url": "https://en.yna.co.kr/view/AEN20261227000600320",
+      "source_name": "Yonhap News Agency — All News (English)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T00:56:59Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "Samsung Display is showcasing a new OLED panel at CES, which is a routine product announcement.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 53,
+      "triage_reason": "Samsung Display is showcasing a new OLED panel at CES, which is a routine product announcement.",
+      "region": "KR",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "product"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Samsung Display",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261227-009",
       "headline": "PCT Investors Have Opportunity to Lead PureCycle Technologies, Inc. Securities Fraud Lawsuit",
       "headline_en": null,
@@ -562,6 +660,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261227-018",
+      "headline": "10-day battery, fat-burning technology, AI trainer: Meet Oppo's feature-packed smartwatch",
+      "headline_en": null,
+      "url": "https://www.businesstoday.in/latest/photo/10-day-battery-fat-burning-technology-ai-trainer-meet-oppos-feature-packed-smartwatch-575487-2026-12-27?utm_source=rssfeed",
+      "source_name": "Business Today",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T01:00:10Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "Oppo is launching a new smartwatch with AI features, which is a routine product update.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 51,
+      "triage_reason": "Oppo is launching a new smartwatch with AI features, which is a routine product update.",
+      "region": "IN",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "product"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Oppo",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -363476,7 +363623,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6544,
+    "inbox_unconsumed": 6547,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -363485,9 +363632,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 71,
-    "news_picked_today": 17,
-    "news_dropped_today": 54
+    "news_seen_today": 86,
+    "news_picked_today": 20,
+    "news_dropped_today": 66
   },
   "book_momentum": {
     "live_count": 8,
