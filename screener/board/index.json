@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T00:32:41Z",
+  "generated_at": "2026-12-27T00:36:53Z",
   "inbox": [
     {
       "inbox_id": "INB-20261227-007",
@@ -228,6 +228,49 @@
         "capex"
       ],
       "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261227-008",
+      "headline": "Eisenkot stands ground as Israel protests turns violent again",
+      "headline_en": null,
+      "url": "https://www.afr.com/world/middle-east/eisenkot-stands-ground-as-israel-protests-turns-violent-again-20261227-p61ow4?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T00:32:28Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "Escalation of civil unrest and political instability in Israel represents a significant geopolitical risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 47,
+      "triage_reason": "Escalation of civil unrest and political instability in Israel represents a significant geopolitical risk.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "macro",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
@@ -363015,7 +363058,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6534,
+    "inbox_unconsumed": 6535,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -363024,9 +363067,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 26,
-    "news_picked_today": 7,
-    "news_dropped_today": 19
+    "news_seen_today": 31,
+    "news_picked_today": 8,
+    "news_dropped_today": 23
   },
   "book_momentum": {
     "live_count": 8,
