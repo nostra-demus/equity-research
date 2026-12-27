@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T08:18:02Z",
+  "generated_at": "2026-12-27T08:46:29Z",
   "inbox": [
     {
       "inbox_id": "INB-20261227-111",
@@ -538,6 +538,109 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261227-143",
+      "headline": "Olectra Greentech Bags ₹800 Crore Order, 700 Electric Buses To Power Bengaluru’s Green Mobility",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/olectra-greentech-bags-800-crore-order-700-electric-buses-to-power-bengalurus-green-mobility",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T07:57:32Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "Olectra Greentech secured a significant order worth 800 crore rupees for 700 electric buses.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "Olectra Greentech secured a significant order worth 800 crore rupees for 700 electric buses.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Olectra Greentech",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261227-137",
+      "headline": "‎ARDCO, Al Akaria in early merger talks",
+      "headline_en": null,
+      "url": "https://www.argaam.com/en/article/articledetail/id/1963769",
+      "source_name": "Argaam — Main News (English)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T10:10:00Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "ARDCO and Al Akaria are in early merger talks.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "ARDCO and Al Akaria are in early merger talks.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ARDCO",
+          "ticker": null,
+          "listing_country": "SA"
+        },
+        {
+          "name": "Al Akaria",
+          "ticker": null,
+          "listing_country": "SA"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261227-044",
       "headline": "SK Hynix Starts Mass Output of HBM4E Early Amid Samsung Rivalry",
       "headline_en": null,
@@ -729,60 +832,6 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261227-118",
-      "headline": "‎Saudi developers ARDCO, Al Akaria in early merger talks",
-      "headline_en": null,
-      "url": "https://www.argaam.com/en/article/articledetail/id/1963769",
-      "source_name": "Argaam — Main News (English)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-27T10:10:00Z",
-      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
-      "prelim_note": "Saudi developers ARDCO and Al Akaria are in early merger talks, which could lead to a consolidation event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "Saudi developers ARDCO and Al Akaria are in early merger talks, which could lead to a consolidation event.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "ARDCO",
-          "ticker": null,
-          "listing_country": "SA"
-        },
-        {
-          "name": "Al Akaria",
-          "ticker": null,
-          "listing_country": "SA"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1075,6 +1124,55 @@
           "name": "Samsung Electronics",
           "ticker": null,
           "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261227-140",
+      "headline": "Godrej Properties' home sales in Delhi-NCR outpace Mumbai, cross ₹40,000 crore since April 2020",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/business/godrej-properties-delhi-ncr-home-sales-40000-crore-mumbai-market-20061067.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T08:40:44Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "Godrej Properties reported cumulative home sales exceeding ₹40,000 crore since April 2020.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "Godrej Properties reported cumulative home sales exceeding ₹40,000 crore since April 2020.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Godrej Properties",
+          "ticker": null,
+          "listing_country": "IN"
         }
       ],
       "size_bucket": "large",
@@ -1844,115 +1942,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261227-062",
-      "headline": "BESCOM reports LockBit ransomware attack on application server",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/news/national/bescom-reports-lockbit-ransomware-attack-on-application-server/article71861292.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-27T04:08:57Z",
-      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
-      "prelim_note": "BESCOM, Bengaluru's main power utility, confirmed a LockBit ransomware attack on its application server, risking operational disruption, data breach, recovery costs, and regulatory sanction.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "BESCOM, Bengaluru's main power utility, confirmed a LockBit ransomware attack on its application server, risking operational disruption, data breach, recovery costs, and regulatory sanction.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "cybersecurity",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "BESCOM",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261227-101",
-      "headline": "Saudi Arabia flight cancellations: Etihad, Indigo and KLM extend suspensions",
-      "headline_en": null,
-      "url": "https://www.thenationalnews.com/travel/2026/12/27/saudi-arabia-flight-cancellations-riyadh-dammam/",
-      "source_name": "The National — All News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-27T05:49:13Z",
-      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
-      "prelim_note": "Multiple airlines have extended flight cancellations to Saudi Arabia, indicating a significant operational disruption in regional travel.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 84,
-      "triage_reason": "Multiple airlines have extended flight cancellations to Saudi Arabia, indicating a significant operational disruption in regional travel.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 2,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "secondary",
-      "companies": [
-        {
-          "name": "Etihad Airways",
-          "ticker": null,
-          "listing_country": null
-        },
-        {
-          "name": "IndiGo",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "KLM",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -364815,9 +364804,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 822,
-    "news_picked_today": 166,
-    "news_dropped_today": 632
+    "news_seen_today": 866,
+    "news_picked_today": 175,
+    "news_dropped_today": 667
   },
   "book_momentum": {
     "live_count": 8,
