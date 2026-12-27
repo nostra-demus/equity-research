@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T14:45:40Z",
+  "generated_at": "2026-12-27T14:57:43Z",
   "inbox": [
     {
       "inbox_id": "INB-20261227-188",
@@ -95,6 +95,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261227-226",
+      "headline": "‎Al Rajhi REIT to acquire two Jeddah properties for SAR193 M",
+      "headline_en": null,
+      "url": "https://www.argaam.com/en/article/articledetail/id/1963879",
+      "source_name": "Argaam — Main News (English)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T17:52:00Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "Al Rajhi REIT is acquiring two properties for SAR 193 million.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Al Rajhi REIT is acquiring two properties for SAR 193 million.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Al Rajhi REIT",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1921,55 +1970,6 @@
         {
           "name": "Keymed Biosciences",
           "ticker": "02162",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261227-174",
-      "headline": "JUNSHI BIO (01877): VOLUNTARY ANNOUNCEMENT - JS217 FOR INJECTION RECEIVED THE ACCEPTANCE NOTICE FOR THE INVESTIGATIONAL NEW DRUG APPLICATION",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1227/2026122700119.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-27T10:38:00Z",
-      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
-      "prelim_note": "Company received acceptance notice for an investigational new drug application, a positive regulatory milestone.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "Company received acceptance notice for an investigational new drug application, a positive regulatory milestone.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "product"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Junshi Biosciences",
-          "ticker": "01877",
           "listing_country": "CN"
         }
       ],
@@ -365187,9 +365187,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1795,
-    "news_picked_today": 374,
-    "news_dropped_today": 1373
+    "news_seen_today": 1843,
+    "news_picked_today": 382,
+    "news_dropped_today": 1413
   },
   "book_momentum": {
     "live_count": 8,
