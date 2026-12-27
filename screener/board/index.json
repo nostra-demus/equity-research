@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T07:44:40Z",
+  "generated_at": "2026-12-27T07:45:36Z",
   "inbox": [
     {
       "inbox_id": "INB-20261227-111",
@@ -324577,6 +324577,78 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-382f408522e8",
+      "idea_version": "IDEAV-176813f42b80d723",
+      "idea_version_started_at": "2026-12-27T07:45:02Z",
+      "ticker": "ELUX",
+      "company": "Electrolux",
+      "exchange": "STO",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A significant cybersecurity breach involving customer financial data creates immediate reputational risk and potential regulatory fines, which typically weigh on margins and consumer trust.",
+      "why_now": "The breach was reported on 2026-12-27, making the impact on near-term operations and potential litigation costs live.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 15,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-ab70a78767da"
+      ],
+      "primary_source_event_id": "EVT-ab70a78767da",
+      "source_headlines": [
+        "Electrolux cyberattack may have exposed credit card details of 18,000 Australian customers"
+      ],
+      "source_headline": "Electrolux cyberattack may have exposed credit card details of 18,000 Australian customers",
+      "source_url": "https://www.emirates247.com/technology/electrolux-cyberattack-may-have-exposed-credit-card-details-of-18000-australian-customers/9276",
+      "source_name": "Emirates 24|7 — Flash News (general)",
+      "materiality_max": 87,
+      "newest_source_at": "2026-12-27T07:18:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-27T07:45:02Z",
+      "updated_at": "2026-12-27T07:45:02Z",
+      "decay_at": "2026-12-28T19:18:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-e100dccf2bd5",
       "idea_version": "IDEAV-3e8b8ee34f3426b2",
       "idea_version_started_at": "2026-12-27T02:28:09Z",
@@ -364421,8 +364493,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3664,
-    "live_count": 35,
+    "surfaced_total": 3665,
+    "live_count": 36,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
