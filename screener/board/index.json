@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T04:44:28Z",
+  "generated_at": "2026-12-27T04:53:40Z",
   "inbox": [
     {
       "inbox_id": "INB-20261227-072",
@@ -1734,6 +1734,65 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261227-081",
+      "headline": "Amazon, Google, Infosys get most H-1B visa approvals in FY 2026: NFAP",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/info-tech/amazon-google-infosys-get-most-h-1b-visa-approvals-in-fy-2026-nfap/article71861298.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T04:43:02Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "The report provides data on H-1B visa approvals for major tech companies, which is a routine regulatory update.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 58,
+      "triage_reason": "The report provides data on H-1B visa approvals for major tech companies, which is a routine regulatory update.",
+      "region": "US",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [
+        {
+          "name": "Amazon",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "Alphabet",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "Infosys",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261227-029",
       "headline": "US Markets: Nvidia stock has fallen 27% in 2026, but Wall Street sees 69% upside | Why are 40 analysts still bullish?",
       "headline_en": null,
@@ -1886,49 +1945,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261227-025",
-      "headline": "Takaichi sticks to proactive fiscal policy ahead of LDP presidential race",
-      "headline_en": null,
-      "url": "https://www.japantimes.co.jp/business/2026/12/27/economy/japan-pm-takaichi-fiscal-policy/",
-      "source_name": "The Japan Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-27T01:33:00Z",
-      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
-      "prelim_note": "Sanae Takaichi's commitment to proactive fiscal policy signals potential shifts in Japanese economic strategy.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 57,
-      "triage_reason": "Sanae Takaichi's commitment to proactive fiscal policy signals potential shifts in Japanese economic strategy.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -364429,9 +364445,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 440,
-    "news_picked_today": 83,
-    "news_dropped_today": 333
+    "news_seen_today": 451,
+    "news_picked_today": 85,
+    "news_dropped_today": 342
   },
   "book_momentum": {
     "live_count": 8,
