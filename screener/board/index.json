@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-27T11:41:16Z",
+  "generated_at": "2026-12-27T12:02:29Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261227-188",
+      "headline": "CHONGQING IRON (01053): RISK WARNING ANNOUNCEMENT IN RELATION TO THE POSSIBLE TERMINATION OF LISTING OF THE COMPANY'S A SHARES DUE TO SHARE PRICE BELOW RMB1",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1227/2026122700171.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-27T11:40:00Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "Chongqing Iron faces a risk of delisting because its A-share price has fallen below RMB1.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Chongqing Iron faces a risk of delisting because its A-share price has fallen below RMB1.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Chongqing Iron",
+          "ticker": "01053",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261227-169",
       "headline": "ZHEJIANGEXPRESS (00576): PROGRESS ON DISCLOSEABLE TRANSACTION AND CONNECTED TRANSACTION - ABSORPTION AND MERGER OF OCEANKING DEVELOPMENT THROUGH SHARE SWAP AND ISSUANCE OF A SHARES UNDER SPECIFIC MANDATE",
@@ -1388,6 +1437,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261227-186",
+      "headline": "CHONGQING IRON (01053): ANNOUNCEMENT IN RELATION TO PROPOSAL ON THE REPURCHASE OF A SHARES OF THE COMPANY THROUGH CENTRALISED PRICE BIDDING",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1227/2026122700177.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-27T11:56:00Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "Chongqing Iron is proposing a share repurchase of its A shares.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "Chongqing Iron is proposing a share repurchase of its A shares.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 0,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": null,
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Chongqing Iron",
+          "ticker": "01053",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261227-177",
       "headline": "KEYMED BIO-B (02162): VOLUNTARY ANNOUNCEMENT - NATIONAL MEDICAL PRODUCTS ADMINISTRATION APPROVES THE NEW INDICATION MARKETING APPLICATION FOR STAPOKIBART FOR THE TREATMENT OF PRURIGO NODULARIS",
       "headline_en": null,
@@ -1868,110 +1966,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261227-022",
-      "headline": "SK Hynix starts HBM4E chip production as Samsung rivalry intensifies",
-      "headline_en": null,
-      "url": "https://www.straitstimes.com/business/sk-hynix-starts-hbm4e-chip-production-as-samsung-rivalry-intensifies",
-      "source_name": "The Straits Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-27T01:23:00Z",
-      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
-      "prelim_note": "SK Hynix has commenced production of HBM4E, a critical high-bandwidth memory component for AI applications, signaling a competitive advancement.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "SK Hynix has commenced production of HBM4E, a critical high-bandwidth memory component for AI applications, signaling a competitive advancement.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 2,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "product",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SK Hynix",
-          "ticker": null,
-          "listing_country": "KR"
-        },
-        {
-          "name": "Samsung Electronics",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261227-163",
-      "headline": "KINTOR PHARMA-B (09939): VOLUNTARY ANNOUNCEMENT - ACCEPTANCE OF NEW DRUG APPLICATION OF KX-826 TINCTURE 1.0% FOR THE TREATMENT OF MALE ADULT AGA IN CHINA",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1227/2026122700029.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-27T10:10:00Z",
-      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
-      "prelim_note": "Kintor Pharma received acceptance of its NDA for KX-826, a key pipeline asset for androgenetic alopecia.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Kintor Pharma received acceptance of its NDA for KX-826, a key pipeline asset for androgenetic alopecia.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "product"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Kintor Pharmaceutical",
-          "ticker": "09939",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -322765,76 +322759,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-50f379c78b21",
-      "idea_version": "IDEAV-d1cf758a21d697ef",
-      "idea_version_started_at": "2026-12-25T23:57:24Z",
-      "ticker": "NVDA",
-      "company": "NVIDIA Corporation",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A presidential commitment to sign legislation curbing China's access to advanced computing chips directly threatens the revenue stream from one of the largest geographic markets for high-end GPUs.",
-      "why_now": "The specific catalyst is the President's public commitment on 2026-12-25 to sign the bill into law, signaling an imminent transition from policy debate to enforcement.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 67,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "policy_conditional",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-ca181f4b506c"
-      ],
-      "primary_source_event_id": "EVT-ca181f4b506c",
-      "source_headlines": [
-        "Trump says he will sign a bill curbing China's access to advanced US computing chips"
-      ],
-      "source_headline": "Trump says he will sign a bill curbing China's access to advanced US computing chips",
-      "source_url": "https://mainichi.jp/english/articles/20261226/p2g/00m/0in/004000c",
-      "source_name": "The Mainichi",
-      "materiality_max": 96,
-      "newest_source_at": "2026-12-25T23:43:33Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-15T15:27:47Z",
-      "updated_at": "2026-12-25T23:57:24Z",
-      "decay_at": "2026-12-27T11:43:33Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-b6a28ae07983",
       "idea_version": "IDEAV-64ea35ed2b51d1bf",
       "idea_version_started_at": "2026-12-26T14:15:00Z",
@@ -325690,79 +325614,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-56bdb2cb09e0",
-      "idea_version": "IDEAV-e746f2bc192af120",
-      "idea_version_started_at": "2026-12-26T00:14:30Z",
-      "ticker": "STK",
-      "company": "Stake.com",
-      "exchange": null,
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The UK government's move to ban unlicensed gambling firms from sports sponsorships forces a loss of critical marketing channels for Stake, impacting its user acquisition and brand visibility in a key market.",
-      "why_now": "The regulatory crackdown is live as of December 26, 2026, with specific pressure mounting on Everton FC to terminate their existing partnership.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 14,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 7,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "policy_conditional",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-0d800dd9db8b",
-        "EVT-fca891885d1e"
-      ],
-      "primary_source_event_id": "EVT-0d800dd9db8b",
-      "source_headlines": [
-        "Everton risk breaking law unless they ditch unlicensed sponsor Stake",
-        "UK to Ban Unlicensed Gambling Firms From Sporting Sponsorship"
-      ],
-      "source_headline": "Everton risk breaking law unless they ditch unlicensed sponsor Stake",
-      "source_url": "https://www.cityam.com/everton-risk-breaking-law-unless-they-ditch-unlicensed-sponsor-stake/",
-      "source_name": "City A.M.",
-      "materiality_max": 86,
-      "newest_source_at": "2026-12-26T00:02:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-26T00:14:30Z",
-      "updated_at": "2026-12-26T00:14:30Z",
-      "decay_at": "2026-12-27T12:02:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-4e13044da814",
       "idea_version": "IDEAV-28b4ca1df86a3947",
       "idea_version_started_at": "2026-12-26T05:45:09Z",
@@ -326187,6 +326038,76 @@
       "surfaced_at": "2026-12-24T15:57:27Z",
       "updated_at": "2026-12-24T15:57:27Z",
       "decay_at": "2026-12-26T02:23:08Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-50f379c78b21",
+      "idea_version": "IDEAV-d1cf758a21d697ef",
+      "idea_version_started_at": "2026-12-25T23:57:24Z",
+      "ticker": "NVDA",
+      "company": "NVIDIA Corporation",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A presidential commitment to sign legislation curbing China's access to advanced computing chips directly threatens the revenue stream from one of the largest geographic markets for high-end GPUs.",
+      "why_now": "The specific catalyst is the President's public commitment on 2026-12-25 to sign the bill into law, signaling an imminent transition from policy debate to enforcement.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 67,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "policy_conditional",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-ca181f4b506c"
+      ],
+      "primary_source_event_id": "EVT-ca181f4b506c",
+      "source_headlines": [
+        "Trump says he will sign a bill curbing China's access to advanced US computing chips"
+      ],
+      "source_headline": "Trump says he will sign a bill curbing China's access to advanced US computing chips",
+      "source_url": "https://mainichi.jp/english/articles/20261226/p2g/00m/0in/004000c",
+      "source_name": "The Mainichi",
+      "materiality_max": 96,
+      "newest_source_at": "2026-12-25T23:43:33Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-15T15:27:47Z",
+      "updated_at": "2026-12-25T23:57:24Z",
+      "decay_at": "2026-12-27T11:43:33Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -327981,6 +327902,79 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-56bdb2cb09e0",
+      "idea_version": "IDEAV-e746f2bc192af120",
+      "idea_version_started_at": "2026-12-26T00:14:30Z",
+      "ticker": "STK",
+      "company": "Stake.com",
+      "exchange": null,
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The UK government's move to ban unlicensed gambling firms from sports sponsorships forces a loss of critical marketing channels for Stake, impacting its user acquisition and brand visibility in a key market.",
+      "why_now": "The regulatory crackdown is live as of December 26, 2026, with specific pressure mounting on Everton FC to terminate their existing partnership.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 14,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 7,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "policy_conditional",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-0d800dd9db8b",
+        "EVT-fca891885d1e"
+      ],
+      "primary_source_event_id": "EVT-0d800dd9db8b",
+      "source_headlines": [
+        "Everton risk breaking law unless they ditch unlicensed sponsor Stake",
+        "UK to Ban Unlicensed Gambling Firms From Sporting Sponsorship"
+      ],
+      "source_headline": "Everton risk breaking law unless they ditch unlicensed sponsor Stake",
+      "source_url": "https://www.cityam.com/everton-risk-breaking-law-unless-they-ditch-unlicensed-sponsor-stake/",
+      "source_name": "City A.M.",
+      "materiality_max": 86,
+      "newest_source_at": "2026-12-26T00:02:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-26T00:14:30Z",
+      "updated_at": "2026-12-26T00:14:30Z",
+      "decay_at": "2026-12-27T12:02:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-9acaba7f84f9",
       "idea_version": "IDEAV-b5ae7e6873a18d4f",
       "idea_version_started_at": "2026-12-25T02:14:41Z",
@@ -328135,9 +328129,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 527,
+    "total_count": 529,
     "shown_count": 498,
-    "hidden_count": 29,
+    "hidden_count": 31,
     "side_counts": {
       "long": {
         "total_count": 264,
@@ -328145,9 +328139,9 @@
         "hidden_count": 14
       },
       "short": {
-        "total_count": 265,
+        "total_count": 267,
         "shown_count": 250,
-        "hidden_count": 15
+        "hidden_count": 17
       }
     },
     "retention": {
@@ -328166,6 +328160,155 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-56bdb2cb09e0",
+        "idea_version": "IDEAV-e746f2bc192af120",
+        "idea_version_started_at": "2026-12-26T00:14:30Z",
+        "ticker": "STK",
+        "company": "Stake.com",
+        "exchange": null,
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The UK government's move to ban unlicensed gambling firms from sports sponsorships forces a loss of critical marketing channels for Stake, impacting its user acquisition and brand visibility in a key market.",
+        "why_now": "The regulatory crackdown is live as of December 26, 2026, with specific pressure mounting on Everton FC to terminate their existing partnership.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 14,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 7,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "policy_conditional",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-0d800dd9db8b",
+          "EVT-fca891885d1e"
+        ],
+        "primary_source_event_id": "EVT-0d800dd9db8b",
+        "source_headlines": [
+          "Everton risk breaking law unless they ditch unlicensed sponsor Stake",
+          "UK to Ban Unlicensed Gambling Firms From Sporting Sponsorship"
+        ],
+        "source_headline": "Everton risk breaking law unless they ditch unlicensed sponsor Stake",
+        "source_url": "https://www.cityam.com/everton-risk-breaking-law-unless-they-ditch-unlicensed-sponsor-stake/",
+        "source_name": "City A.M.",
+        "materiality_max": 86,
+        "newest_source_at": "2026-12-26T00:02:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-26T00:14:30Z",
+        "updated_at": "2026-12-26T00:14:30Z",
+        "decay_at": "2026-12-27T12:02:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-27T12:02:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-50f379c78b21",
+        "idea_version": "IDEAV-d1cf758a21d697ef",
+        "idea_version_started_at": "2026-12-25T23:57:24Z",
+        "ticker": "NVDA",
+        "company": "NVIDIA Corporation",
+        "exchange": "NASDAQ",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "A presidential commitment to sign legislation curbing China's access to advanced computing chips directly threatens the revenue stream from one of the largest geographic markets for high-end GPUs.",
+        "why_now": "The specific catalyst is the President's public commitment on 2026-12-25 to sign the bill into law, signaling an imminent transition from policy debate to enforcement.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 67,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "policy_conditional",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-ca181f4b506c"
+        ],
+        "primary_source_event_id": "EVT-ca181f4b506c",
+        "source_headlines": [
+          "Trump says he will sign a bill curbing China's access to advanced US computing chips"
+        ],
+        "source_headline": "Trump says he will sign a bill curbing China's access to advanced US computing chips",
+        "source_url": "https://mainichi.jp/english/articles/20261226/p2g/00m/0in/004000c",
+        "source_name": "The Mainichi",
+        "materiality_max": 96,
+        "newest_source_at": "2026-12-25T23:43:33Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-15T15:27:47Z",
+        "updated_at": "2026-12-25T23:57:24Z",
+        "decay_at": "2026-12-27T11:43:33Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-27T11:43:33Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-c9801a91aa3d",
         "idea_version": "IDEAV-42bf96b93921eecb",
@@ -365012,165 +365155,12 @@
         "archived_at": "2026-12-10T03:22:01Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-1fc35a818da5",
-        "idea_version": "IDEAV-3286eade776d1be1",
-        "idea_version_started_at": "2026-12-07T03:20:22Z",
-        "ticker": "SHJ",
-        "company": "SJH",
-        "exchange": "ASX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The Chief Financial Officer of SHJ has resigned, which can signal internal issues or a lack of confidence in the company's future prospects.",
-        "why_now": "The CFO resignation was announced today via an exchange filing.",
-        "conviction": 45,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 16,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "price and market expectations",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "unknown",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-8baa22ee76ff"
-        ],
-        "primary_source_event_id": "EVT-8baa22ee76ff",
-        "source_headlines": [
-          "SHJ: Chief Financial Officer resignation"
-        ],
-        "source_headline": "SHJ: Chief Financial Officer resignation",
-        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.SHJ?key=2924-03171654-2A1715555",
-        "source_name": "ASX (Australia Exchange Filing)",
-        "materiality_max": 94,
-        "newest_source_at": "2026-12-07T02:21:16Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-07T03:20:22Z",
-        "updated_at": "2026-12-07T03:20:22Z",
-        "decay_at": "2026-12-08T14:21:16Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-10T03:22:01Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-5bf48bf9cdb1",
-        "idea_version": "IDEAV-07d00433cd06c659",
-        "idea_version_started_at": "2026-12-07T02:03:44Z",
-        "ticker": "LGES",
-        "company": "LG Energy Solution",
-        "exchange": "KRX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "LG Energy Solution has halted global production due to a cyberattack, directly impacting operations and revenue.",
-        "why_now": "The cyberattack and subsequent production halt were reported today.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 23,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 10,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-52328b56c857",
-          "EVT-b73d1bd9ffd8",
-          "EVT-cd79faaa372c"
-        ],
-        "primary_source_event_id": "EVT-b73d1bd9ffd8",
-        "source_headlines": [
-          "LG Energy Halts Global Production After Cyberattack; Shares Drop",
-          "Woolworths’ customer data for sale on hacking forum; Warburg quits $3b race for Ingenia; Goldman’s 13 Buffett-like ASX picks",
-          "Battery maker LG Energy Solution suspends plants globally over cyberattack"
-        ],
-        "source_headline": "LG Energy Halts Global Production After Cyberattack; Shares Drop",
-        "source_url": "https://www.bloomberg.com/news/articles/2026-12-07/lg-energy-halts-all-global-output-after-cyberattack-shares-drop",
-        "source_name": "Bloomberg",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-07T01:53:55Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-06T10:42:29Z",
-        "updated_at": "2026-12-07T02:03:44Z",
-        "decay_at": "2026-12-08T13:53:55Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-10T03:22:01Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3678,
-    "live_count": 47,
+    "live_count": 45,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -365189,9 +365179,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1301,
-    "news_picked_today": 267,
-    "news_dropped_today": 986
+    "news_seen_today": 1346,
+    "news_picked_today": 277,
+    "news_dropped_today": 1021
   },
   "book_momentum": {
     "live_count": 8,
