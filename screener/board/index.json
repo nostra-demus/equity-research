@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T10:17:27Z",
+  "generated_at": "2026-12-27T10:27:44Z",
   "inbox": [
     {
       "inbox_id": "INB-20261227-111",
@@ -1330,6 +1330,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261227-168",
+      "headline": "‎KEC signs SAR342M deals for Islamic World District",
+      "headline_en": null,
+      "url": "https://www.argaam.com/en/article/articledetail/id/1963813",
+      "source_name": "Argaam — Main News (English)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T13:16:00Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "KEC signing SAR342M deals indicates new business and revenue, which can impact its financial performance.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "KEC signing SAR342M deals indicates new business and revenue, which can impact its financial performance.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "KEC",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261227-026",
       "headline": "Tata Trusts seeks amendment to suits against Tata Sons, says report: Here's what it wants now",
       "headline_en": null,
@@ -1908,55 +1957,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261227-079",
-      "headline": "Bunnings warns all online customers they may have been affected in cyber-attack",
-      "headline_en": null,
-      "url": "https://www.theguardian.com/australia-news/2026/dec/27/electrolux-online-payments-restored-on-australian-websites-after-malicious-script-discovered-in-cyber-attack",
-      "source_name": "The Guardian — World news",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-27T04:26:39Z",
-      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
-      "prelim_note": "Bunnings, a major retailer, has confirmed a cyber-attack potentially impacting its entire online customer base, posing operational and reputational risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Bunnings, a major retailer, has confirmed a cyber-attack potentially impacting its entire online customer base, posing operational and reputational risk.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "cybersecurity"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Bunnings",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -365106,9 +365106,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1068,
-    "news_picked_today": 216,
-    "news_dropped_today": 828
+    "news_seen_today": 1096,
+    "news_picked_today": 221,
+    "news_dropped_today": 851
   },
   "book_momentum": {
     "live_count": 8,
