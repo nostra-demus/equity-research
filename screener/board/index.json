@@ -1,6 +1,98 @@
 {
-  "generated_at": "2026-12-26T23:41:42Z",
+  "generated_at": "2026-12-27T00:05:32Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261227-002",
+      "headline": "Can Pax Silica survive the loss of its architect Jacob Helberg?",
+      "headline_en": null,
+      "url": "https://www.businesstimes.com.sg/international/can-pax-silica-survive-loss-its-architect-jacob-helberg",
+      "source_name": "The Business Times (Singapore)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T00:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "The departure of a key architect/leader from a specialized firm like Pax Silica poses operational and strategic continuity risks.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 86,
+      "triage_reason": "The departure of a key architect/leader from a specialized firm like Pax Silica poses operational and strategic continuity risks.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "executive_exit",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "executive_exit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Pax Silica",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261227-001",
+      "headline": "Inside The U.S. Oil Play Unlocking Iraq’s 12 Million Bpd Megafield Reset",
+      "headline_en": null,
+      "url": "https://oilprice.com/Energy/Crude-Oil/Inside-The-US-Oil-Play-Unlocking-Iraqs-12-Million-Bpd-Megafield-Reset.html",
+      "source_name": "OilPrice.com",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T00:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "The development of a 12 million barrel per day capacity field in Iraq represents a significant potential shift in global oil supply dynamics.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 59,
+      "triage_reason": "The development of a 12 million barrel per day capacity field in Iraq represents a significant potential shift in global oil supply dynamics.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": -22,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "commodity",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261226-222",
       "headline": "Turkiye’s MKE targets major leap with $1.5 bn investments in 2027",
@@ -321917,78 +322009,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-985b365ebada",
-      "idea_version": "IDEAV-f6e637da2af00208",
-      "idea_version_started_at": "2026-12-25T12:57:55Z",
-      "ticker": "BHARATFORG",
-      "company": "Bharat Forge",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Selection as an L1 bidder for the AMCA fighter jet program provides long-term revenue visibility and secures a critical role in India's indigenous defense manufacturing pipeline.",
-      "why_now": "The L1 bidder status was confirmed on 2026-12-25, marking a definitive step toward contract finalization.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-36421426a46a"
-      ],
-      "primary_source_event_id": "EVT-36421426a46a",
-      "source_headlines": [
-        "Bharat Forge, BEML And Data Patterns Selected As L1 Bidder For India's Indigenous 5th-Generation AMCA Fighter Jet Programme"
-      ],
-      "source_headline": "Bharat Forge, BEML And Data Patterns Selected As L1 Bidder For India's Indigenous 5th-Generation AMCA Fighter Jet Programme",
-      "source_url": "https://www.freepressjournal.in/business/bharat-forge-beml-and-data-patterns-selected-as-l1-bidder-for-indias-indigenous-5th-generation-amca-fighter-jet-programme",
-      "source_name": "Free Press Journal",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-25T11:48:46Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-25T12:57:55Z",
-      "updated_at": "2026-12-25T12:57:55Z",
-      "decay_at": "2026-12-26T23:48:46Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-c4bc869b3add",
       "idea_version": "IDEAV-d11409a6da87f051",
       "idea_version_started_at": "2026-12-26T11:17:50Z",
@@ -323831,6 +323851,78 @@
       "surfaced_at": "2026-12-24T01:11:44Z",
       "updated_at": "2026-12-24T01:11:44Z",
       "decay_at": "2026-12-25T12:09:01Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-985b365ebada",
+      "idea_version": "IDEAV-f6e637da2af00208",
+      "idea_version_started_at": "2026-12-25T12:57:55Z",
+      "ticker": "BHARATFORG",
+      "company": "Bharat Forge",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Selection as an L1 bidder for the AMCA fighter jet program provides long-term revenue visibility and secures a critical role in India's indigenous defense manufacturing pipeline.",
+      "why_now": "The L1 bidder status was confirmed on 2026-12-25, marking a definitive step toward contract finalization.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-36421426a46a"
+      ],
+      "primary_source_event_id": "EVT-36421426a46a",
+      "source_headlines": [
+        "Bharat Forge, BEML And Data Patterns Selected As L1 Bidder For India's Indigenous 5th-Generation AMCA Fighter Jet Programme"
+      ],
+      "source_headline": "Bharat Forge, BEML And Data Patterns Selected As L1 Bidder For India's Indigenous 5th-Generation AMCA Fighter Jet Programme",
+      "source_url": "https://www.freepressjournal.in/business/bharat-forge-beml-and-data-patterns-selected-as-l1-bidder-for-indias-indigenous-5th-generation-amca-fighter-jet-programme",
+      "source_name": "Free Press Journal",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-25T11:48:46Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-25T12:57:55Z",
+      "updated_at": "2026-12-25T12:57:55Z",
+      "decay_at": "2026-12-26T23:48:46Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -326227,14 +326319,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 547,
+    "total_count": 548,
     "shown_count": 498,
-    "hidden_count": 49,
+    "hidden_count": 50,
     "side_counts": {
       "long": {
-        "total_count": 282,
+        "total_count": 283,
         "shown_count": 250,
-        "hidden_count": 32
+        "hidden_count": 33
       },
       "short": {
         "total_count": 267,
@@ -326258,6 +326350,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-985b365ebada",
+        "idea_version": "IDEAV-f6e637da2af00208",
+        "idea_version_started_at": "2026-12-25T12:57:55Z",
+        "ticker": "BHARATFORG",
+        "company": "Bharat Forge",
+        "exchange": "NSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Selection as an L1 bidder for the AMCA fighter jet program provides long-term revenue visibility and secures a critical role in India's indigenous defense manufacturing pipeline.",
+        "why_now": "The L1 bidder status was confirmed on 2026-12-25, marking a definitive step toward contract finalization.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-36421426a46a"
+        ],
+        "primary_source_event_id": "EVT-36421426a46a",
+        "source_headlines": [
+          "Bharat Forge, BEML And Data Patterns Selected As L1 Bidder For India's Indigenous 5th-Generation AMCA Fighter Jet Programme"
+        ],
+        "source_headline": "Bharat Forge, BEML And Data Patterns Selected As L1 Bidder For India's Indigenous 5th-Generation AMCA Fighter Jet Programme",
+        "source_url": "https://www.freepressjournal.in/business/bharat-forge-beml-and-data-patterns-selected-as-l1-bidder-for-indias-indigenous-5th-generation-amca-fighter-jet-programme",
+        "source_name": "Free Press Journal",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-25T11:48:46Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-25T12:57:55Z",
+        "updated_at": "2026-12-25T12:57:55Z",
+        "decay_at": "2026-12-26T23:48:46Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-26T23:48:46Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-912638ba3112",
         "idea_version": "IDEAV-9f7d4743e8018282",
@@ -354408,84 +354575,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-8c5441866850",
-        "idea_version": "IDEAV-7e0fded1c7a989f2",
-        "idea_version_started_at": "2026-12-14T11:30:25Z",
-        "ticker": "SQZ",
-        "company": "Serica Energy",
-        "exchange": "LSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Serica Energy is acquiring BP's North Sea business for $3.6 billion, a transformative deal that significantly expands its production base and reserves in the region.",
-        "why_now": "The acquisition agreement was announced on 2026-12-14.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 10,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-07fd1250f713",
-          "EVT-2c91eeffa7c3",
-          "EVT-46f840e52e48"
-        ],
-        "primary_source_event_id": "EVT-07fd1250f713",
-        "source_headlines": [
-          "BP Sells North Sea Business to Serica for $3.6 Billion",
-          "BP announces $3.6bn deal to exit North Sea after more than 60 years",
-          "BP agrees $3.6 billion deal to end more than 60 years of North Sea production"
-        ],
-        "source_headline": "BP Sells North Sea Business to Serica for $3.6 Billion",
-        "source_url": "https://www.bloomberg.com/news/videos/2026-12-14/bp-sells-north-sea-business-to-serica-for-3-6-billion-video",
-        "source_name": "Bloomberg",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-14T09:17:30Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-14T11:30:25Z",
-        "updated_at": "2026-12-14T11:30:25Z",
-        "decay_at": "2026-12-15T21:17:30Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-17T10:04:37Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-fb1be7425d7d",
         "idea_version": "IDEAV-edc242e9e16b2298",
         "idea_version_started_at": "2026-12-14T11:05:05Z",
@@ -363263,7 +363352,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3657,
-    "live_count": 28,
+    "live_count": 27,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -363273,7 +363362,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6527,
+    "inbox_unconsumed": 6529,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -363282,9 +363371,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3229,
-    "news_picked_today": 489,
-    "news_dropped_today": 2664
+    "news_seen_today": 7,
+    "news_picked_today": 2,
+    "news_dropped_today": 5
   },
   "book_momentum": {
     "live_count": 8,
