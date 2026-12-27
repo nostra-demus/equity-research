@@ -1,6 +1,61 @@
 {
-  "generated_at": "2026-12-27T05:23:38Z",
+  "generated_at": "2026-12-27T05:34:37Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261227-091",
+      "headline": "SK hynix starts HBM4E mass production early in race with Samsung",
+      "headline_en": null,
+      "url": "https://www.koreaherald.com/article/10980908",
+      "source_name": "The Korea Herald — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T05:29:04Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "SK Hynix has initiated early mass production of HBM4E, a critical high-growth AI memory component, providing a competitive advantage over Samsung.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "SK Hynix has initiated early mass production of HBM4E, a critical high-growth AI memory component, providing a competitive advantage over Samsung.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "product",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SK Hynix",
+          "ticker": null,
+          "listing_country": "KR"
+        },
+        {
+          "name": "Samsung",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261227-088",
       "headline": "Hezbollah's top military commander killed in Israeli air strike",
@@ -371,56 +426,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261227-040",
-      "headline": "SK hynix begins mass production of HBM4E",
-      "headline_en": null,
-      "url": "https://www.koreaherald.com/article/10980844",
-      "source_name": "The Korea Herald — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-27T02:33:55Z",
-      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
-      "prelim_note": "SK Hynix has commenced mass production of HBM4E, a critical high-bandwidth memory product for AI applications.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "SK Hynix has commenced mass production of HBM4E, a critical high-bandwidth memory product for AI applications.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "product",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SK Hynix",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -364332,9 +364337,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 515,
-    "news_picked_today": 96,
-    "news_dropped_today": 395
+    "news_seen_today": 534,
+    "news_picked_today": 99,
+    "news_dropped_today": 411
   },
   "book_momentum": {
     "live_count": 8,
