@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T12:13:39Z",
+  "generated_at": "2026-12-27T12:22:37Z",
   "inbox": [
     {
       "inbox_id": "INB-20261227-188",
@@ -1082,6 +1082,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261227-196",
+      "headline": "AI Memory Race Heats Up as SK Hynix Starts HBM4E Output Early",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/ai-memory-race-heats-up-as-sk-hynix-starts-hbm4e-output-early-11798373791743.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T12:16:31Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "SK Hynix is accelerating production of HBM4E, a critical component for AI hardware, indicating a competitive advantage in the high-growth AI memory market.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "SK Hynix is accelerating production of HBM4E, a critical component for AI hardware, indicating a competitive advantage in the high-growth AI memory market.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "product",
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SK Hynix",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261227-044",
       "headline": "SK Hynix Starts Mass Output of HBM4E Early Amid Samsung Rivalry",
       "headline_en": null,
@@ -1911,55 +1961,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261227-168",
-      "headline": "‎KEC signs SAR342M deals for Islamic World District",
-      "headline_en": null,
-      "url": "https://www.argaam.com/en/article/articledetail/id/1963813",
-      "source_name": "Argaam — Main News (English)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-27T13:16:00Z",
-      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
-      "prelim_note": "KEC signing SAR342M deals indicates new business and revenue, which can impact its financial performance.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "KEC signing SAR342M deals indicates new business and revenue, which can impact its financial performance.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "KEC",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -365173,9 +365174,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1379,
-    "news_picked_today": 284,
-    "news_dropped_today": 1047
+    "news_seen_today": 1391,
+    "news_picked_today": 288,
+    "news_dropped_today": 1055
   },
   "book_momentum": {
     "live_count": 8,
