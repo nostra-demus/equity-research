@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T04:55:34Z",
+  "generated_at": "2026-12-27T05:03:46Z",
   "inbox": [
     {
       "inbox_id": "INB-20261227-072",
@@ -679,6 +679,49 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261227-083",
+      "headline": "Trump’s latest crackdown is a body blow to China’s AI campaign",
+      "headline_en": null,
+      "url": "https://www.afr.com/world/asia/trump-s-latest-crackdown-is-a-body-blow-to-china-s-ai-campaign-20261227-p61otv?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T05:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "New US trade restrictions on AI technology represent a major geopolitical and operational headwind for China's tech sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 86,
+      "triage_reason": "New US trade restrictions on AI technology represent a major geopolitical and operational headwind for China's tech sector.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1556,6 +1599,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261227-084",
+      "headline": "BSE Revises Price Bands Of 38 Stocks From December 28, Check Which Shares Face New Circuit Limits",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/bse-revises-price-bands-of-38-stocks-from-december-28-check-which-shares-face-new-circuit-limits",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T04:39:48Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "The BSE is adjusting circuit limits for 38 stocks, which impacts liquidity and trading volatility for those specific equities.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 61,
+      "triage_reason": "The BSE is adjusting circuit limits for 38 stocks, which impacts liquidity and trading volatility for those specific equities.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261227-078",
       "headline": "Japan defence chief Koizumi in a tight spot over soldier’s alleged fatal assault",
       "headline_en": null,
@@ -1837,114 +1923,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261227-080",
-      "headline": "Not a criminal case under Section 420: NoBroker wins cheating lawsuit against property broker; here's what happened",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/not-a-criminal-case-under-section-420-nobroker-wins-cheating-lawsuit-against-property-broker-heres-what-happened-11798345921649.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-27T04:37:30Z",
-      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
-      "prelim_note": "NoBroker won a legal dispute regarding cheating allegations, removing a potential legal risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 57,
-      "triage_reason": "NoBroker won a legal dispute regarding cheating allegations, removing a potential legal risk.",
-      "region": "IN",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 40,
-      "rank_factors": {
-        "materiality": 40,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "NoBroker",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261227-052",
-      "headline": "Micron, SK hynix, Sandisk: After a 2026-27 rally, why memory stocks could face a tough year in 2028",
-      "headline_en": null,
-      "url": "https://www.livemint.com/market/stock-market-news/micron-sk-hynix-sandisk-after-a-2026-27-rally-why-memory-stocks-could-face-a-tough-year-in-2028-11798336474312.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-27T03:06:18Z",
-      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
-      "prelim_note": "Analysis suggests potential headwinds for the memory chip sector in 2028 following a period of growth.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 57,
-      "triage_reason": "Analysis suggests potential headwinds for the memory chip sector in 2028 following a period of growth.",
-      "region": "GLOBAL",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 40,
-      "rank_factors": {
-        "materiality": 40,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [
-        {
-          "name": "Micron",
-          "ticker": null,
-          "listing_country": null
-        },
-        {
-          "name": "SK hynix",
-          "ticker": null,
-          "listing_country": null
-        },
-        {
-          "name": "Sandisk",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -364445,9 +364423,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 451,
-    "news_picked_today": 85,
-    "news_dropped_today": 342
+    "news_seen_today": 478,
+    "news_picked_today": 91,
+    "news_dropped_today": 363
   },
   "book_momentum": {
     "live_count": 8,
