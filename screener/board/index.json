@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T01:24:11Z",
+  "generated_at": "2026-12-27T01:32:01Z",
   "inbox": [
     {
       "inbox_id": "INB-20261227-007",
@@ -134,6 +134,61 @@
       "companies": [
         {
           "name": "SK Hynix",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261227-022",
+      "headline": "SK Hynix starts HBM4E chip production as Samsung rivalry intensifies",
+      "headline_en": null,
+      "url": "https://www.straitstimes.com/business/sk-hynix-starts-hbm4e-chip-production-as-samsung-rivalry-intensifies",
+      "source_name": "The Straits Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T01:23:00Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "SK Hynix has commenced production of HBM4E, a critical high-bandwidth memory component for AI applications, signaling a competitive advancement.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "SK Hynix has commenced production of HBM4E, a critical high-bandwidth memory component for AI applications, signaling a competitive advancement.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "product",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SK Hynix",
+          "ticker": null,
+          "listing_country": "KR"
+        },
+        {
+          "name": "Samsung Electronics",
           "ticker": null,
           "listing_country": "KR"
         }
@@ -363531,7 +363586,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6548,
+    "inbox_unconsumed": 6549,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -363540,9 +363595,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 109,
-    "news_picked_today": 21,
-    "news_dropped_today": 88
+    "news_seen_today": 118,
+    "news_picked_today": 22,
+    "news_dropped_today": 96
   },
   "book_momentum": {
     "live_count": 8,
