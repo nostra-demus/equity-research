@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T23:33:25Z",
+  "generated_at": "2026-12-27T23:35:46Z",
   "inbox": [
     {
       "inbox_id": "INB-20261227-188",
@@ -323308,6 +323308,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-8fe210bcc026",
+      "idea_version": "IDEAV-2d40d41f58044af1",
+      "idea_version_started_at": "2026-12-27T23:33:55Z",
+      "ticker": "SVNDY",
+      "company": "Seven & i Holdings",
+      "exchange": "OTC Markets",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company is undergoing a massive restructuring involving significant store closures, which signals underlying operational distress and a contraction in their core retail footprint.",
+      "why_now": "The announcement of the store closure plan is a live, critical event as of December 27, 2026, indicating immediate pressure on the company's revenue and operational efficiency.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-ff566e2e2c91"
+      ],
+      "primary_source_event_id": "EVT-ff566e2e2c91",
+      "source_headlines": [
+        "7-Eleven's massive store closure plan won't stop there"
+      ],
+      "source_headline": "7-Eleven's massive store closure plan won't stop there",
+      "source_url": "https://www.thestreet.com/retail/7-elevens-massive-store-closure-plan-wont-stop-there",
+      "source_name": "TheStreet",
+      "materiality_max": 92,
+      "newest_source_at": "2026-12-27T23:17:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-27T23:33:55Z",
+      "updated_at": "2026-12-27T23:33:55Z",
+      "decay_at": "2026-12-29T11:17:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-eb3a7fca0a16",
       "idea_version": "IDEAV-4cdf40424e8cb76e",
       "idea_version_started_at": "2026-12-27T16:28:56Z",
@@ -365362,8 +365432,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3691,
-    "live_count": 44,
+    "surfaced_total": 3692,
+    "live_count": 45,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
