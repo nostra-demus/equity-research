@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-27T06:14:25Z",
+  "generated_at": "2026-12-27T06:19:07Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261227-103",
+      "headline": "‎Cenomi Centers: Westfield Riyadh opens tomorrow, annual operating profit to exceed SAR500M",
+      "headline_en": null,
+      "url": "https://www.argaam.com/en/article/articledetail/id/1963754",
+      "source_name": "Argaam — Main News (English)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T09:13:00Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "Cenomi Centers expects annual operating profit to exceed SAR 500M following the opening of Westfield Riyadh.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Cenomi Centers expects annual operating profit to exceed SAR 500M following the opening of Westfield Riyadh.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Cenomi Centers",
+          "ticker": null,
+          "listing_country": "SA"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261227-091",
       "headline": "SK hynix starts HBM4E mass production early in race with Samsung",
@@ -1869,55 +1918,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261227-073",
-      "headline": "SpaceX's AI expansion faces a $1 trillion hurdle | Can Elon Musk pull it off? Key challenges and potential payoffs",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/people/spacexs-ai-expansion-faces-a-1-trillion-hurdle-can-elon-musk-pull-it-off-key-challenges-and-potential-payoffs-11798341102814.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-27T03:50:47Z",
-      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
-      "prelim_note": "Analysis of long-term infrastructure and capital challenges for SpaceX's AI expansion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 64,
-      "triage_reason": "Analysis of long-term infrastructure and capital challenges for SpaceX's AI expansion.",
-      "region": "US",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 40,
-      "rank_factors": {
-        "materiality": 40,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpaceX",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -364417,9 +364417,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 601,
-    "news_picked_today": 113,
-    "news_dropped_today": 464
+    "news_seen_today": 612,
+    "news_picked_today": 114,
+    "news_dropped_today": 474
   },
   "book_momentum": {
     "live_count": 8,
