@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T06:05:23Z",
+  "generated_at": "2026-12-27T06:13:57Z",
   "inbox": [
     {
       "inbox_id": "INB-20261227-091",
@@ -1632,6 +1632,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261227-102",
+      "headline": "Why can't WhatsApp users share Mappls locations directly? MapmyIndia seeks Centre's intervention",
+      "headline_en": null,
+      "url": "https://www.livemint.com/news/india/why-cant-whatsapp-users-share-mappls-locations-directly-mapmyindia-seeks-centres-intervention-11798349836662.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T06:09:19Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "MapmyIndia is seeking government intervention against WhatsApp, which could impact its competitive positioning and operational environment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 69,
+      "triage_reason": "MapmyIndia is seeking government intervention against WhatsApp, which could impact its competitive positioning and operational environment.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "MapmyIndia",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261227-063",
       "headline": "Hong Kong’s Livi Bank suspends FPS transfers on app after detecting ‘unusual activity’",
       "headline_en": null,
@@ -1869,49 +1918,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261227-076",
-      "headline": "Housing sales fall 8% across top 9 cities as affordability pressures weigh on buyers; Delhi-NCR sees sharpest decline",
-      "headline_en": null,
-      "url": "https://www.livemint.com/industry/real-estate/housing-sales-fall-8-across-top-9-cities-as-affordability-pressures-weigh-on-buyers-delhi-ncr-sees-sharpest-decline-11798341124838.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-27T03:24:02Z",
-      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
-      "prelim_note": "Housing sales in India fell 8% across top 9 cities, signaling a slowdown in the real estate sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 64,
-      "triage_reason": "Housing sales in India fell 8% across top 9 cities, signaling a slowdown in the real estate sector.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": -10,
-        "event": 0,
-        "size": 0,
-        "recency": 4,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "generic_media",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -364411,9 +364417,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 588,
-    "news_picked_today": 110,
-    "news_dropped_today": 454
+    "news_seen_today": 601,
+    "news_picked_today": 113,
+    "news_dropped_today": 464
   },
   "book_momentum": {
     "live_count": 8,
