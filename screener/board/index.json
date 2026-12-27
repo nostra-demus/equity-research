@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T23:19:07Z",
+  "generated_at": "2026-12-27T23:23:23Z",
   "inbox": [
     {
       "inbox_id": "INB-20261227-188",
@@ -1819,6 +1819,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261227-260",
+      "headline": "7-Eleven's massive store closure plan won't stop there",
+      "headline_en": null,
+      "url": "https://www.thestreet.com/retail/7-elevens-massive-store-closure-plan-wont-stop-there",
+      "source_name": "TheStreet",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T23:17:00Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "7-Eleven announced a massive store closure plan, affecting its retail operations and footprint.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "7-Eleven announced a massive store closure plan, affecting its retail operations and footprint.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "restructuring_layoffs",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "restructuring_layoffs"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "7-Eleven",
+          "ticker": null,
+          "listing_country": "JP"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261227-241",
       "headline": "Vodafone data breach: Mobile phone giant says some customer information accessed in cyber attack",
       "headline_en": null,
@@ -1906,57 +1955,6 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261227-225",
-      "headline": "Mercedes-Benz CEO wants business model overhaul as China sales plunge 31%: What’s driving the change?",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/mercedesbenz-ceo-wants-business-model-overhaul-as-china-sales-plunge-31-per-cent-what-s-driving-the-change-11798378544657.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-27T14:21:30Z",
-      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
-      "prelim_note": "Mercedes-Benz CEO plans a business model overhaul following a significant 31% plunge in China sales.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "Mercedes-Benz CEO plans a business model overhaul following a significant 31% plunge in China sales.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "management",
-        "operations",
-        "macro_sector"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Mercedes-Benz Group AG",
-          "ticker": "MBG",
-          "listing_country": "DE"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -365384,9 +365382,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2890,
-    "news_picked_today": 602,
-    "news_dropped_today": 2240
+    "news_seen_today": 2895,
+    "news_picked_today": 604,
+    "news_dropped_today": 2243
   },
   "book_momentum": {
     "live_count": 8,
