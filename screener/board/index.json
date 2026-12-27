@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T00:06:49Z",
+  "generated_at": "2026-12-27T00:15:42Z",
   "inbox": [
     {
       "inbox_id": "INB-20261227-002",
@@ -41,6 +41,55 @@
       "companies": [
         {
           "name": "Pax Silica",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261227-003",
+      "headline": "Lebanese airline cancels more than 30 flights due to Hezbollah sit-in",
+      "headline_en": null,
+      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/lebanese-airline-cancels-more-30-flights-due-hezbollah-sit",
+      "source_name": "Middle East Eye",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T00:10:51Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "Middle East Airlines is canceling over 30 flights due to civil unrest, disrupting operations and regional connectivity.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 83,
+      "triage_reason": "Middle East Airlines is canceling over 30 flights due to civil unrest, disrupting operations and regional connectivity.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Middle East Airlines",
           "ticker": null,
           "listing_country": null
         }
@@ -362931,7 +362980,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6529,
+    "inbox_unconsumed": 6530,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -362940,9 +362989,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 7,
-    "news_picked_today": 2,
-    "news_dropped_today": 5
+    "news_seen_today": 19,
+    "news_picked_today": 3,
+    "news_dropped_today": 16
   },
   "book_momentum": {
     "live_count": 8,
