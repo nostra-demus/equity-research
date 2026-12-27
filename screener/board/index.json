@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T11:31:17Z",
+  "generated_at": "2026-12-27T11:35:42Z",
   "inbox": [
     {
       "inbox_id": "INB-20261227-169",
@@ -933,6 +933,55 @@
           "name": "Al Akaria",
           "ticker": null,
           "listing_country": "SA"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261227-185",
+      "headline": "LINKLOGIS-W (09959): ANNOUNCEMENT PURSUANT TO RULES 13.51(2)(h) AND 13.51B(2) OF THE LISTING RULES",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1227/2026122700169.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-27T11:31:00Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "The company announced a change in director information regarding legal or regulatory proceedings, which can impact management credibility.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "The company announced a change in director information regarding legal or regulatory proceedings, which can impact management credibility.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 4,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "management",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Linklogis Inc.",
+          "ticker": "09959",
+          "listing_country": "CN"
         }
       ],
       "size_bucket": "mid",
@@ -1923,55 +1972,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261227-140",
-      "headline": "Godrej Properties' home sales in Delhi-NCR outpace Mumbai, cross ₹40,000 crore since April 2020",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/business/godrej-properties-delhi-ncr-home-sales-40000-crore-mumbai-market-20061067.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-27T08:40:44Z",
-      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
-      "prelim_note": "Godrej Properties reported cumulative home sales exceeding ₹40,000 crore since April 2020.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Godrej Properties reported cumulative home sales exceeding ₹40,000 crore since April 2020.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Godrej Properties",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -365191,9 +365191,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1274,
-    "news_picked_today": 256,
-    "news_dropped_today": 970
+    "news_seen_today": 1282,
+    "news_picked_today": 259,
+    "news_dropped_today": 975
   },
   "book_momentum": {
     "live_count": 8,
