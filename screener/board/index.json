@@ -1,6 +1,109 @@
 {
-  "generated_at": "2026-12-27T06:44:19Z",
+  "generated_at": "2026-12-27T07:03:57Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261227-111",
+      "headline": "‎stc expands regional footprint with $575M acquisition of Jordan’s Umniah",
+      "headline_en": null,
+      "url": "https://www.argaam.com/en/article/articledetail/id/1963765",
+      "source_name": "Argaam — Company Disclosures (English)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T10:50:00Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "stc is acquiring Umniah for $575M to expand its regional footprint.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "stc is acquiring Umniah for $575M to expand its regional footprint.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "stc",
+          "ticker": null,
+          "listing_country": "SA"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261227-117",
+      "headline": "‎stc buys 96% of Jordan’s Umniah Telecom in $575M deal",
+      "headline_en": null,
+      "url": "https://www.argaam.com/en/article/articledetail/id/1963765",
+      "source_name": "Argaam — Main News (English)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T09:50:00Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "Saudi Telecom Company (stc) is acquiring a 96% stake in Jordan's Umniah Telecom for $575 million.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Saudi Telecom Company (stc) is acquiring a 96% stake in Jordan's Umniah Telecom for $575 million.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Saudi Telecom Company",
+          "ticker": null,
+          "listing_country": "SA"
+        },
+        {
+          "name": "Umniah Telecom",
+          "ticker": null,
+          "listing_country": "JO"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261227-103",
       "headline": "‎Cenomi Centers: Westfield Riyadh opens tomorrow, annual operating profit to exceed SAR500M",
@@ -726,6 +829,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261227-113",
+      "headline": "KPMG approves funding package for Australian business amid audit scandal",
+      "headline_en": null,
+      "url": "https://www.businesstimes.com.sg/companies-markets/kpmg-approves-funding-package-australian-business-amid-audit-scandal",
+      "source_name": "The Business Times (Singapore)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T06:56:25Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "KPMG is providing a funding package to its Australian unit amid an ongoing audit scandal, indicating potential financial or legal strain.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "KPMG is providing a funding package to its Australian unit amid an ongoing audit scandal, indicating potential financial or legal strain.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "KPMG",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1562,6 +1714,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261227-116",
+      "headline": "Hasina will be 'arrested immediately' if she returns: Bangladesh chief prosecutor",
+      "headline_en": null,
+      "url": "https://www.khaleejtimes.com/world/asia/bangladesh-chief-prosecutor-says-hasina-immediate-arrest-return",
+      "source_name": "Khaleej Times — Top / General",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T06:47:04Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "The threat of immediate arrest for the former Prime Minister signals ongoing political instability in Bangladesh, increasing country risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 81,
+      "triage_reason": "The threat of immediate arrest for the former Prime Minister signals ongoing political instability in Bangladesh, increasing country risk.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261227-092",
       "headline": "Eternal records ₹500 crore-plus order value on Christmas, one crore customers transact across platforms",
       "headline_en": null,
@@ -1732,190 +1927,6 @@
       },
       "event_types": [
         "regulatory"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261227-107",
-      "headline": "‎Armah signs SAR136.1M contract to develop, operate sports club in Riyadh",
-      "headline_en": null,
-      "url": "https://www.argaam.com/en/article/articledetail/id/1963760",
-      "source_name": "Argaam — Main News (English)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-27T09:24:00Z",
-      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
-      "prelim_note": "Armah secured a SAR 136.1 million contract for a sports club development in Riyadh.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 80,
-      "triage_reason": "Armah secured a SAR 136.1 million contract for a sports club development in Riyadh.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Armah",
-          "ticker": null,
-          "listing_country": "SA"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261227-108",
-      "headline": "‎Banan signs $20.4M mixed-use development deal in Riyadh",
-      "headline_en": null,
-      "url": "https://www.argaam.com/en/article/articledetail/id/1963757",
-      "source_name": "Argaam — Main News (English)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-27T09:19:00Z",
-      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
-      "prelim_note": "Banan signed a $20.4 million mixed-use development deal in Riyadh.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 80,
-      "triage_reason": "Banan signed a $20.4 million mixed-use development deal in Riyadh.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Banan",
-          "ticker": null,
-          "listing_country": "SA"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261227-110",
-      "headline": "Serbia votes in presidential election in wake of deadly factory blasts",
-      "headline_en": null,
-      "url": "https://japantoday.com/category/world/serbia-votes-in-presidential-election-in-the-wake-of-deadly-factory-blasts",
-      "source_name": "Japan Today",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-27T06:36:37Z",
-      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
-      "prelim_note": "Presidential election in Serbia occurring amidst industrial safety concerns and factory explosions.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 77,
-      "triage_reason": "Presidential election in Serbia occurring amidst industrial safety concerns and factory explosions.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261227-089",
-      "headline": "New ECB president faces ‘baptism of fire’ over public debt and inflation",
-      "headline_en": null,
-      "url": "https://www.ft.com/content/b309b210-a415-445e-aaf2-13923d47ec46?syn-25a6b1a6=1",
-      "source_name": "Financial Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-27T05:00:20Z",
-      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
-      "prelim_note": "The new ECB president faces significant challenges regarding public debt and inflation management, which are critical to Eurozone monetary policy.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 77,
-      "triage_reason": "The new ECB president faces significant challenges regarding public debt and inflation management, which are critical to Eurozone monetary policy.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
       ],
       "issuer_linkage": "macro",
       "companies": [],
@@ -364419,9 +364430,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 667,
-    "news_picked_today": 124,
-    "news_dropped_today": 519
+    "news_seen_today": 697,
+    "news_picked_today": 132,
+    "news_dropped_today": 541
   },
   "book_momentum": {
     "live_count": 8,
