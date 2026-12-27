@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T06:38:56Z",
+  "generated_at": "2026-12-27T06:43:56Z",
   "inbox": [
     {
       "inbox_id": "INB-20261227-103",
@@ -970,6 +970,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261227-109",
+      "headline": "Pune Couple Arrested In ₹92.54-Crore Bank Of Maharashtra Cyber Fraud Case",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/pune/pune-couple-arrested-in-9254-crore-bank-of-maharashtra-cyber-fraud-case",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T06:07:55Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "Bank of Maharashtra reported a cyber fraud incident involving 92.54 crore rupees.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 86,
+      "triage_reason": "Bank of Maharashtra reported a cyber fraud incident involving 92.54 crore rupees.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Bank of Maharashtra",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261227-097",
       "headline": "First arrest in Bank of Maharashtra's ₹92 crore cyber fraud case; couple held in Pune, cash and bank cards seized",
       "headline_en": null,
@@ -1790,6 +1839,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261227-110",
+      "headline": "Serbia votes in presidential election in wake of deadly factory blasts",
+      "headline_en": null,
+      "url": "https://japantoday.com/category/world/serbia-votes-in-presidential-election-in-the-wake-of-deadly-factory-blasts",
+      "source_name": "Japan Today",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T06:36:37Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "Presidential election in Serbia occurring amidst industrial safety concerns and factory explosions.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 77,
+      "triage_reason": "Presidential election in Serbia occurring amidst industrial safety concerns and factory explosions.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261227-089",
       "headline": "New ECB president faces ‘baptism of fire’ over public debt and inflation",
       "headline_en": null,
@@ -1828,105 +1920,6 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261227-102",
-      "headline": "Why can't WhatsApp users share Mappls locations directly? MapmyIndia seeks Centre's intervention",
-      "headline_en": null,
-      "url": "https://www.livemint.com/news/india/why-cant-whatsapp-users-share-mappls-locations-directly-mapmyindia-seeks-centres-intervention-11798349836662.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-27T06:09:19Z",
-      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
-      "prelim_note": "MapmyIndia is seeking government intervention against WhatsApp, which could impact its competitive positioning and operational environment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 69,
-      "triage_reason": "MapmyIndia is seeking government intervention against WhatsApp, which could impact its competitive positioning and operational environment.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "MapmyIndia",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261227-063",
-      "headline": "Hong Kong’s Livi Bank suspends FPS transfers on app after detecting ‘unusual activity’",
-      "headline_en": null,
-      "url": "https://www.scmp.com/news/hong-kong/society/article/3379431/hong-kongs-livi-bank-suspends-fps-transfers-app-after-detecting-unusual-activity",
-      "source_name": "South China Morning Post",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-27T03:46:10Z",
-      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
-      "prelim_note": "Livi Bank suspended FPS transfers on its mobile app after detecting unusual activity, indicating a security or fraud incident affecting customer access to a critical payment function.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 69,
-      "triage_reason": "Livi Bank suspended FPS transfers on its mobile app after detecting unusual activity, indicating a security or fraud incident affecting customer access to a critical payment function.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "cybersecurity",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Livi Bank",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
