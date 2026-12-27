@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T01:43:11Z",
+  "generated_at": "2026-12-27T01:52:02Z",
   "inbox": [
     {
       "inbox_id": "INB-20261227-007",
@@ -136,6 +136,55 @@
           "name": "SK Hynix",
           "ticker": null,
           "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261227-026",
+      "headline": "Tata Trusts seeks amendment to suits against Tata Sons, says report: Here's what it wants now",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/tata-trusts-seeks-amendment-to-suits-against-tata-sons-says-report-heres-what-it-wants-now-11798334955320.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T01:37:54Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "Ongoing legal disputes involving Tata Trusts and Tata Sons create governance uncertainty for the conglomerate.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "Ongoing legal disputes involving Tata Trusts and Tata Sons create governance uncertainty for the conglomerate.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tata Sons",
+          "ticker": null,
+          "listing_country": null
         }
       ],
       "size_bucket": "large",
@@ -897,6 +946,49 @@
         "macro_sector"
       ],
       "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261227-027",
+      "headline": "Warship spotted off Cuba, tanker planes land in Florida: Is US preparing for military action against the island nation?",
+      "headline_en": null,
+      "url": "https://www.livemint.com/news/us-news/warship-spotted-off-cuba-tanker-planes-land-in-florida-is-us-preparing-for-military-action-against-the-island-nation-11798335016933.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T01:43:51Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "Speculation regarding potential US military action against Cuba represents a significant geopolitical escalation risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 47,
+      "triage_reason": "Speculation regarding potential US military action against Cuba represents a significant geopolitical escalation risk.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "macro",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
@@ -363721,7 +363813,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6552,
+    "inbox_unconsumed": 6554,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -363730,9 +363822,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 132,
-    "news_picked_today": 25,
-    "news_dropped_today": 107
+    "news_seen_today": 152,
+    "news_picked_today": 27,
+    "news_dropped_today": 125
   },
   "book_momentum": {
     "live_count": 8,
