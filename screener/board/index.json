@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T07:15:58Z",
+  "generated_at": "2026-12-27T07:24:13Z",
   "inbox": [
     {
       "inbox_id": "INB-20261227-111",
@@ -642,6 +642,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261227-122",
+      "headline": "Embraer's 2027 Outlook: Record Backlog Drives Sustained Revenue Visibility",
+      "headline_en": null,
+      "url": "https://www.fool.com/coverage/moneyball/2026/12/27/embraer-s-2027-outlook-record-backlog-drives-sustained-revenue-visibility/?source=iedfolrf0000001",
+      "source_name": "The Motley Fool",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T07:09:09Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "Embraer reported a record backlog, providing visibility for sustained revenue growth through 2027.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "Embraer reported a record backlog, providing visibility for sustained revenue growth through 2027.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Embraer",
+          "ticker": null,
+          "listing_country": "BR"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261227-085",
       "headline": "Oracle's AI growth is strong, but can it overcome rising debt and negative cash flow?",
       "headline_en": null,
@@ -880,6 +929,55 @@
           "name": "Samsung Electronics",
           "ticker": null,
           "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261227-124",
+      "headline": "Electrolux cyberattack may have exposed credit card details of 18,000 Australian customers",
+      "headline_en": null,
+      "url": "https://www.emirates247.com/technology/electrolux-cyberattack-may-have-exposed-credit-card-details-of-18000-australian-customers/9276",
+      "source_name": "Emirates 24|7 — Flash News (general)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T07:18:00Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "Electrolux suffered a cyberattack potentially exposing the credit card data of 18,000 customers, creating legal and reputational risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Electrolux suffered a cyberattack potentially exposing the credit card data of 18,000 customers, creating legal and reputational risk.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Electrolux",
+          "ticker": null,
+          "listing_country": "SE"
         }
       ],
       "size_bucket": "large",
@@ -1854,93 +1952,6 @@
           "listing_country": null
         }
       ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261227-086",
-      "headline": "Russia suspected of GPS spoofing on over 2,300 British Airline flights, raising aviation safety concerns",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/world/russia-suspected-of-gps-spoofing-on-over-2300-british-airline-flights-raising-aviation-safety-concerns-20061044.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-27T05:04:32Z",
-      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
-      "prelim_note": "Suspected GPS spoofing on over 2,300 flights poses a significant operational and safety risk to the aviation sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 81,
-      "triage_reason": "Suspected GPS spoofing on over 2,300 flights poses a significant operational and safety risk to the aviation sector.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory",
-        "operations"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261227-094",
-      "headline": "‘Rome did not want this’: how Italy’s banking plan backfired",
-      "headline_en": null,
-      "url": "https://www.ft.com/content/62fbc01d-3731-4501-a279-90d833a1917b?syn-25a6b1a6=1",
-      "source_name": "Financial Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-27T05:00:11Z",
-      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
-      "prelim_note": "Italy's banking plan has faced setbacks, potentially impacting the financial sector's regulatory and operational outlook.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 81,
-      "triage_reason": "Italy's banking plan has faced setbacks, potentially impacting the financial sector's regulatory and operational outlook.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -364441,9 +364452,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 712,
-    "news_picked_today": 135,
-    "news_dropped_today": 553
+    "news_seen_today": 730,
+    "news_picked_today": 143,
+    "news_dropped_today": 563
   },
   "book_momentum": {
     "live_count": 8,
