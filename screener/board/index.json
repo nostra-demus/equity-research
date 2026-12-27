@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T10:42:09Z",
+  "generated_at": "2026-12-27T10:54:51Z",
   "inbox": [
     {
       "inbox_id": "INB-20261227-169",
@@ -448,6 +448,49 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261227-172",
+      "headline": "Israel kills Hezbollah chief of staff Bilal Abu Issa in air strike near Beirut",
+      "headline_en": null,
+      "url": "https://www.middleeasteye.net/news/israel-kills-hezbollah-chief-staff-bilal-abu-issa-airstrike-near-beirut",
+      "source_name": "Middle East Eye",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T10:43:07Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "Targeted airstrike by Israel kills Hezbollah chief of staff near Beirut, a military escalation that increases geopolitical risk premium, affects defense spending expectations, and alters operational risk for Middle East-exposed corporates.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Targeted airstrike by Israel kills Hezbollah chief of staff near Beirut, a military escalation that increases geopolitical risk premium, affects defense spending expectations, and alters operational risk for Middle East-exposed corporates.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1905,55 +1948,6 @@
           "name": "Electrolux",
           "ticker": null,
           "listing_country": "SE"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261227-132",
-      "headline": "Coinbase Christmas Day hack: Crypto exchange says hackers exploited platform bug to steal corporate funds",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/business/coinbase-christmas-day-hack-crypto-exchange-says-hackers-exploited-platform-bug-to-steal-corporate-funds-20061059.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-27T07:48:42Z",
-      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
-      "prelim_note": "Coinbase confirmed a hack resulting in the theft of corporate funds, posing a material operational and financial risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Coinbase confirmed a hack resulting in the theft of corporate funds, posing a material operational and financial risk.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "cybersecurity"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Coinbase",
-          "ticker": null,
-          "listing_country": "US"
         }
       ],
       "size_bucket": "large",
@@ -365248,9 +365242,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1132,
-    "news_picked_today": 230,
-    "news_dropped_today": 878
+    "news_seen_today": 1167,
+    "news_picked_today": 231,
+    "news_dropped_today": 888
   },
   "book_momentum": {
     "live_count": 8,
