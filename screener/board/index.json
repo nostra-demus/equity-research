@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T12:27:29Z",
+  "generated_at": "2026-12-27T12:28:56Z",
   "inbox": [
     {
       "inbox_id": "INB-20261227-188",
@@ -323807,6 +323807,80 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-409903d96751",
+      "idea_version": "IDEAV-5d738a6822aae1f6",
+      "idea_version_started_at": "2026-12-27T12:27:57Z",
+      "ticker": "01053",
+      "company": "Chongqing Iron & Steel",
+      "exchange": "HKEX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company faces a high risk of delisting due to its share price falling below the RMB1 threshold, which typically triggers forced liquidation or severe volatility.",
+      "why_now": "The risk warning was issued on 2026-12-27; the repurchase proposal is a reactive measure that may not prevent the delisting risk.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-b416ea4eafe6",
+        "EVT-bd2782e204aa"
+      ],
+      "primary_source_event_id": "EVT-b416ea4eafe6",
+      "source_headlines": [
+        "CHONGQING IRON (01053): RISK WARNING ANNOUNCEMENT IN RELATION TO THE POSSIBLE TERMINATION OF LISTING OF THE COMPANY'S A SHARES DUE TO SHARE PRICE BELOW RMB1",
+        "CHONGQING IRON (01053): ANNOUNCEMENT IN RELATION TO PROPOSAL ON THE REPURCHASE OF A SHARES OF THE COMPANY THROUGH CENTRALISED PRICE BIDDING"
+      ],
+      "source_headline": "CHONGQING IRON (01053): RISK WARNING ANNOUNCEMENT IN RELATION TO THE POSSIBLE TERMINATION OF LISTING OF THE COMPANY'S A SHARES DUE TO SHARE PRICE BELOW RMB1",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1227/2026122700171.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-27T11:56:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-27T12:27:57Z",
+      "updated_at": "2026-12-27T12:27:57Z",
+      "decay_at": "2026-12-28T23:56:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-76d3103c0dfd",
       "idea_version": "IDEAV-5f4994c8016246fa",
       "idea_version_started_at": "2026-12-27T10:55:19Z",
@@ -324738,6 +324812,77 @@
       "surfaced_at": "2026-12-27T10:28:52Z",
       "updated_at": "2026-12-27T10:28:52Z",
       "decay_at": "2026-12-28T22:13:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-db94e4fc0730",
+      "idea_version": "IDEAV-6678578c73b4f229",
+      "idea_version_started_at": "2026-12-27T12:27:57Z",
+      "ticker": "02162",
+      "company": "Keymed Biosciences",
+      "exchange": "HKEX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "NMPA approval for Stapokibart in prurigo nodularis expands the company's addressable market and validates its core pipeline.",
+      "why_now": "The regulatory approval was announced via official filing on 2026-12-27.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 15,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-e2197b7db761"
+      ],
+      "primary_source_event_id": "EVT-e2197b7db761",
+      "source_headlines": [
+        "KEYMED BIO-B (02162): VOLUNTARY ANNOUNCEMENT - NATIONAL MEDICAL PRODUCTS ADMINISTRATION APPROVES THE NEW INDICATION MARKETING APPLICATION FOR STAPOKIBART FOR THE TREATMENT OF PRURIGO NODULARIS"
+      ],
+      "source_headline": "KEYMED BIO-B (02162): VOLUNTARY ANNOUNCEMENT - NATIONAL MEDICAL PRODUCTS ADMINISTRATION APPROVES THE NEW INDICATION MARKETING APPLICATION FOR STAPOKIBART FOR THE TREATMENT OF PRURIGO NODULARIS",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1227/2026122700133.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 90,
+      "newest_source_at": "2026-12-27T10:44:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-27T12:27:57Z",
+      "updated_at": "2026-12-27T12:27:57Z",
+      "decay_at": "2026-12-28T22:44:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -326319,76 +326464,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-c7c3c3693e6e",
-      "idea_version": "IDEAV-f8255d03b8aea1e1",
-      "idea_version_started_at": "2026-12-25T00:45:05Z",
-      "ticker": "AZN",
-      "company": "AstraZeneca",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The withdrawal of Ionis from the Wainua partnership forces AstraZeneca to absorb a $374 million financial hit and potentially re-evaluate the drug's commercial path.",
-      "why_now": "The announcement occurred on 2026-12-24.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 64,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 18,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-44c793d4c757"
-      ],
-      "primary_source_event_id": "EVT-44c793d4c757",
-      "source_headlines": [
-        "AstraZeneca to take $374M hit as Ionis withdraws from Wainua pact"
-      ],
-      "source_headline": "AstraZeneca to take $374M hit as Ionis withdraws from Wainua pact",
-      "source_url": "https://endpoints.news/astrazeneca-to-take-374m-hit-as-ionis-withdraws-from-wainua-pact/",
-      "source_name": "Endpoints News",
-      "materiality_max": 98,
-      "newest_source_at": "2026-12-24T11:42:29Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-25T00:45:05Z",
-      "updated_at": "2026-12-25T00:45:05Z",
-      "decay_at": "2026-12-25T23:42:29Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-301c9958417a",
       "idea_version": "IDEAV-e89d8776ecf5128b",
       "idea_version_started_at": "2026-12-25T08:40:21Z",
@@ -327680,78 +327755,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-13f962c9cc6f",
-      "idea_version": "IDEAV-7388fcbcbcef4d90",
-      "idea_version_started_at": "2026-12-25T01:29:17Z",
-      "ticker": "HINDALCO",
-      "company": "Hindalco Industries",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company is expanding its copper production capacity in Gujarat, which will increase its output of high-value copper foil and improve margins in its copper segment.",
-      "why_now": "The announcement of the new smelter project was made on 2026-12-24, signaling immediate capital expenditure plans.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-fe377e371f8c"
-      ],
-      "primary_source_event_id": "EVT-fe377e371f8c",
-      "source_headlines": [
-        "New smelter to copper foil: Hindalco’s next big copper push in Gujarat"
-      ],
-      "source_headline": "New smelter to copper foil: Hindalco’s next big copper push in Gujarat",
-      "source_url": "https://www.thehindubusinessline.com/companies/new-smelter-to-copper-foil-hindalcos-next-big-copper-push-in-gujarat/article71852289.ece",
-      "source_name": "The Hindu BusinessLine",
-      "materiality_max": 90,
-      "newest_source_at": "2026-12-24T11:14:40Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-25T01:29:17Z",
-      "updated_at": "2026-12-25T01:29:17Z",
-      "decay_at": "2026-12-25T23:14:40Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-bf27380de6a0",
       "idea_version": "IDEAV-ad06a2664ca3efa9",
       "idea_version_started_at": "2026-12-25T04:43:40Z",
@@ -328124,33 +328127,33 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 529,
+    "total_count": 527,
     "shown_count": 498,
-    "hidden_count": 31,
+    "hidden_count": 29,
     "side_counts": {
       "long": {
-        "total_count": 264,
+        "total_count": 263,
         "shown_count": 250,
-        "hidden_count": 14
+        "hidden_count": 13
       },
       "short": {
-        "total_count": 267,
+        "total_count": 266,
         "shown_count": 250,
-        "hidden_count": 17
+        "hidden_count": 16
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 3103,
-      "oldest_retained_at": "2026-12-07T14:07:47Z",
+      "evicted_count": 3105,
+      "oldest_retained_at": "2026-12-07T14:33:15Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1950,
-          "oldest_retained_at": "2026-12-15T10:05:00Z"
+          "evicted_count": 1951,
+          "oldest_retained_at": "2026-12-15T10:15:21Z"
         },
         "short": {
-          "evicted_count": 1157,
-          "oldest_retained_at": "2026-12-07T14:07:47Z"
+          "evicted_count": 1158,
+          "oldest_retained_at": "2026-12-07T14:33:15Z"
         }
       }
     },
@@ -330384,8 +330387,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-25T23:42:29Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-27T12:28:19Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -330459,8 +330462,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-25T23:14:40Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-27T12:28:19Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -365154,8 +365157,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3678,
-    "live_count": 45,
+    "surfaced_total": 3680,
+    "live_count": 47,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
