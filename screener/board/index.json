@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T13:53:45Z",
+  "generated_at": "2026-12-27T14:07:29Z",
   "inbox": [
     {
       "inbox_id": "INB-20261227-188",
@@ -1383,6 +1383,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261227-224",
+      "headline": "Nvidia plans to become a frontier model company, will rent out AI hardware and monitor chips for decades — Jensen Huang eyes massive recurring revenue while rivaling top customers",
+      "headline_en": null,
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-plans-to-become-a-frontier-model-company-will-rent-out-ai-hardware-and-monitor-chips-for-decades-jensen-huang-eyes-massive-recurring-revenue-while-rivaling-top-customers",
+      "source_name": "Tom's Hardware",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T14:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
+      "prelim_note": "Nvidia plans to expand into a frontier model company and rent out AI hardware for recurring revenue.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 93,
+      "triage_reason": "Nvidia plans to expand into a frontier model company and rent out AI hardware for recurring revenue.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "strategic_review",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "strategic_review",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261227-175",
       "headline": "HEARTCARE-B (06609): VOLUNTARY ANNOUNCEMENT - ACCEPTANCE ON COUNSELLING FROM SHANGHAI SECURITIES REGULATORY BUREAU REGARDING THE PROPOSED ISSUE OF A SHARES AND LISTING ON THE SCI-TECH INNOVATION BOARD OF THE SHANGHAI STOCK EXCHANGE",
       "headline_en": null,
@@ -1920,55 +1970,6 @@
           "name": "YES Bank",
           "ticker": null,
           "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261227-156",
-      "headline": "‎AMAK logs SAR3.8 M negotiated deal",
-      "headline_en": null,
-      "url": "https://www.argaam.com/en/article/articledetail/id/1963808",
-      "source_name": "Argaam — Main News (English)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-27T12:48:00Z",
-      "sweep_file": "screener/inbox/2026-12-27_sweep.json",
-      "prelim_note": "Al Masane Al Kobra Mining Co. (AMAK) executed a negotiated deal worth SAR 3.8 million.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "Al Masane Al Kobra Mining Co. (AMAK) executed a negotiated deal worth SAR 3.8 million.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Al Masane Al Kobra Mining Co.",
-          "ticker": null,
-          "listing_country": null
         }
       ],
       "size_bucket": "mid",
@@ -323535,148 +323536,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-7c6921220f81",
-      "idea_version": "IDEAV-405169439e015e6f",
-      "idea_version_started_at": "2026-12-26T02:09:40Z",
-      "ticker": "AVGO",
-      "company": "Broadcom Inc.",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Michael Burry has reportedly sold his stake in Nvidia and bought Broadcom, suggesting a preference for Broadcom's prospects over Nvidia's.",
-      "why_now": "This is based on reported portfolio changes by Michael Burry in 2027.",
-      "conviction": 50,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 57,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 11,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "pair_trade",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-fc3d8de632d3"
-      ],
-      "primary_source_event_id": "EVT-fc3d8de632d3",
-      "source_headlines": [
-        "US Markets: Michael Burry dumps Nvidia for Broadcom in 2027; Why JPMorgan, Bernstein and Jefferies see upside"
-      ],
-      "source_headline": "US Markets: Michael Burry dumps Nvidia for Broadcom in 2027; Why JPMorgan, Bernstein and Jefferies see upside",
-      "source_url": "https://www.livemint.com/market/stock-market-news/us-markets-michael-burry-dumps-nvidia-for-broadcom-in-2027-why-jpmorgan-bernstein-and-jefferies-see-upside-11798248141171.html",
-      "source_name": "Mint",
-      "materiality_max": 63,
-      "newest_source_at": "2026-12-26T01:59:53Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-26T02:09:40Z",
-      "updated_at": "2026-12-26T02:09:40Z",
-      "decay_at": "2026-12-27T13:59:53Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-4c9fa5ff615c",
-      "idea_version": "IDEAV-80975185d6fba6c3",
-      "idea_version_started_at": "2026-12-26T02:09:40Z",
-      "ticker": "ALGT",
-      "company": "Allegiant Travel Company",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Allegiant Air is exiting a major market, which is likely to negatively impact its revenue and profitability.",
-      "why_now": "The news of the market exit is current as of December 26, 2026.",
-      "conviction": 45,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 57,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 11,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-aa7b64c31731"
-      ],
-      "primary_source_event_id": "EVT-aa7b64c31731",
-      "source_headlines": [
-        "Allegiant Air exits major market"
-      ],
-      "source_headline": "Allegiant Air exits major market",
-      "source_url": "https://www.thestreet.com/travel/allegiant-air-exits-major-market",
-      "source_name": "TheStreet",
-      "materiality_max": 57,
-      "newest_source_at": "2026-12-26T02:02:23Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-26T02:09:40Z",
-      "updated_at": "2026-12-26T02:09:40Z",
-      "decay_at": "2026-12-27T14:02:23Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-87cbb3009f6f",
       "idea_version": "IDEAV-caecd615d34c356f",
       "idea_version_started_at": "2026-12-27T13:26:33Z",
@@ -326904,6 +326763,148 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-7c6921220f81",
+      "idea_version": "IDEAV-405169439e015e6f",
+      "idea_version_started_at": "2026-12-26T02:09:40Z",
+      "ticker": "AVGO",
+      "company": "Broadcom Inc.",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Michael Burry has reportedly sold his stake in Nvidia and bought Broadcom, suggesting a preference for Broadcom's prospects over Nvidia's.",
+      "why_now": "This is based on reported portfolio changes by Michael Burry in 2027.",
+      "conviction": 50,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 57,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 11,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "pair_trade",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-fc3d8de632d3"
+      ],
+      "primary_source_event_id": "EVT-fc3d8de632d3",
+      "source_headlines": [
+        "US Markets: Michael Burry dumps Nvidia for Broadcom in 2027; Why JPMorgan, Bernstein and Jefferies see upside"
+      ],
+      "source_headline": "US Markets: Michael Burry dumps Nvidia for Broadcom in 2027; Why JPMorgan, Bernstein and Jefferies see upside",
+      "source_url": "https://www.livemint.com/market/stock-market-news/us-markets-michael-burry-dumps-nvidia-for-broadcom-in-2027-why-jpmorgan-bernstein-and-jefferies-see-upside-11798248141171.html",
+      "source_name": "Mint",
+      "materiality_max": 63,
+      "newest_source_at": "2026-12-26T01:59:53Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-26T02:09:40Z",
+      "updated_at": "2026-12-26T02:09:40Z",
+      "decay_at": "2026-12-27T13:59:53Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-4c9fa5ff615c",
+      "idea_version": "IDEAV-80975185d6fba6c3",
+      "idea_version_started_at": "2026-12-26T02:09:40Z",
+      "ticker": "ALGT",
+      "company": "Allegiant Travel Company",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Allegiant Air is exiting a major market, which is likely to negatively impact its revenue and profitability.",
+      "why_now": "The news of the market exit is current as of December 26, 2026.",
+      "conviction": 45,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 57,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 11,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-aa7b64c31731"
+      ],
+      "primary_source_event_id": "EVT-aa7b64c31731",
+      "source_headlines": [
+        "Allegiant Air exits major market"
+      ],
+      "source_headline": "Allegiant Air exits major market",
+      "source_url": "https://www.thestreet.com/travel/allegiant-air-exits-major-market",
+      "source_name": "TheStreet",
+      "materiality_max": 57,
+      "newest_source_at": "2026-12-26T02:02:23Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-26T02:09:40Z",
+      "updated_at": "2026-12-26T02:09:40Z",
+      "decay_at": "2026-12-27T14:02:23Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-c59cbad8d027",
       "idea_version": "IDEAV-fa66b4e5758a14e8",
       "idea_version_started_at": "2026-12-25T22:11:02Z",
@@ -328141,19 +328142,19 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 526,
+    "total_count": 528,
     "shown_count": 498,
-    "hidden_count": 28,
+    "hidden_count": 30,
     "side_counts": {
       "long": {
-        "total_count": 265,
+        "total_count": 266,
         "shown_count": 250,
-        "hidden_count": 15
+        "hidden_count": 16
       },
       "short": {
-        "total_count": 263,
+        "total_count": 264,
         "shown_count": 250,
-        "hidden_count": 13
+        "hidden_count": 14
       }
     },
     "retention": {
@@ -328172,6 +328173,154 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-4c9fa5ff615c",
+        "idea_version": "IDEAV-80975185d6fba6c3",
+        "idea_version_started_at": "2026-12-26T02:09:40Z",
+        "ticker": "ALGT",
+        "company": "Allegiant Travel Company",
+        "exchange": "NASDAQ",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "Allegiant Air is exiting a major market, which is likely to negatively impact its revenue and profitability.",
+        "why_now": "The news of the market exit is current as of December 26, 2026.",
+        "conviction": 45,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 57,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 11,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "price and market expectations",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "unknown",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-aa7b64c31731"
+        ],
+        "primary_source_event_id": "EVT-aa7b64c31731",
+        "source_headlines": [
+          "Allegiant Air exits major market"
+        ],
+        "source_headline": "Allegiant Air exits major market",
+        "source_url": "https://www.thestreet.com/travel/allegiant-air-exits-major-market",
+        "source_name": "TheStreet",
+        "materiality_max": 57,
+        "newest_source_at": "2026-12-26T02:02:23Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-26T02:09:40Z",
+        "updated_at": "2026-12-26T02:09:40Z",
+        "decay_at": "2026-12-27T14:02:23Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-27T14:02:23Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-7c6921220f81",
+        "idea_version": "IDEAV-405169439e015e6f",
+        "idea_version_started_at": "2026-12-26T02:09:40Z",
+        "ticker": "AVGO",
+        "company": "Broadcom Inc.",
+        "exchange": "NASDAQ",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Michael Burry has reportedly sold his stake in Nvidia and bought Broadcom, suggesting a preference for Broadcom's prospects over Nvidia's.",
+        "why_now": "This is based on reported portfolio changes by Michael Burry in 2027.",
+        "conviction": 50,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 57,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 11,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "price and market expectations",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "unknown",
+        "thesis_type": "pair_trade",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-fc3d8de632d3"
+        ],
+        "primary_source_event_id": "EVT-fc3d8de632d3",
+        "source_headlines": [
+          "US Markets: Michael Burry dumps Nvidia for Broadcom in 2027; Why JPMorgan, Bernstein and Jefferies see upside"
+        ],
+        "source_headline": "US Markets: Michael Burry dumps Nvidia for Broadcom in 2027; Why JPMorgan, Bernstein and Jefferies see upside",
+        "source_url": "https://www.livemint.com/market/stock-market-news/us-markets-michael-burry-dumps-nvidia-for-broadcom-in-2027-why-jpmorgan-bernstein-and-jefferies-see-upside-11798248141171.html",
+        "source_name": "Mint",
+        "materiality_max": 63,
+        "newest_source_at": "2026-12-26T01:59:53Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-26T02:09:40Z",
+        "updated_at": "2026-12-26T02:09:40Z",
+        "decay_at": "2026-12-27T13:59:53Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-27T13:59:53Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-9a15ea504d7b",
         "idea_version": "IDEAV-19f24bb86ad51d65",
@@ -356393,80 +356542,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-ab211b817901",
-        "idea_version": "IDEAV-69df056f4d802b3c",
-        "idea_version_started_at": "2026-12-14T15:13:32Z",
-        "ticker": "NFLX",
-        "company": "Netflix",
-        "exchange": "NASDAQ",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Netflix is pivoting aggressively into live sports by outbidding traditional broadcasters with a $4 billion deal for World Cup rights, signaling a major shift in its content acquisition and monetization strategy.",
-        "why_now": "Reports of the successful $4 billion outbid surfaced on December 14, 2026.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "price and market expectations",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "unknown",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-21c3f7a52442"
-        ],
-        "primary_source_event_id": "EVT-21c3f7a52442",
-        "source_headlines": [
-          "Netflix Makes $4 Billion World Cup Power Play, Outbids Amazon and Fox: Report"
-        ],
-        "source_headline": "Netflix Makes $4 Billion World Cup Power Play, Outbids Amazon and Fox: Report",
-        "source_url": "https://www.benzinga.com/news/sports/26/12/64108956/netflix-makes-4-billion-world-cup-power-play-outbids-amazon-and-fox-report",
-        "source_name": "Benzinga",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-14T10:51:55Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-12T21:33:26Z",
-        "updated_at": "2026-12-14T15:13:32Z",
-        "decay_at": "2026-12-15T22:51:55Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-17T11:49:30Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-9b0b11cfb258",
         "idea_version": "IDEAV-0836a3b49759ef7a",
         "idea_version_started_at": "2026-12-14T11:56:58Z",
@@ -365087,87 +365162,12 @@
         "archived_at": "2026-12-10T04:25:01Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-661a368ec8c5",
-        "idea_version": "IDEAV-ebd281843a511961",
-        "idea_version_started_at": "2026-12-07T04:04:19Z",
-        "ticker": "9984",
-        "company": "SoftBank Group",
-        "exchange": "TSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "Credit risk reaching 15-year highs due to exposure concerns regarding OpenAI suggests a potential re-rating of the company's massive debt load and investment valuation.",
-        "why_now": "Credit default swaps or risk metrics spiked to 2009 levels on December 7, 2026, indicating a live deterioration in market confidence.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 16,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "balance_sheet_survival",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-8e65a254465c"
-        ],
-        "primary_source_event_id": "EVT-8e65a254465c",
-        "source_headlines": [
-          "SoftBank credit risk hits highest since 2009 on OpenAI concerns"
-        ],
-        "source_headline": "SoftBank credit risk hits highest since 2009 on OpenAI concerns",
-        "source_url": "https://www.japantimes.co.jp/business/2026/12/07/companies/softbank-credit-risk-highest/",
-        "source_name": "The Japan Times",
-        "materiality_max": 90,
-        "newest_source_at": "2026-12-07T03:16:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-07T02:25:12Z",
-        "updated_at": "2026-12-07T04:04:19Z",
-        "decay_at": "2026-12-08T15:16:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-10T03:22:01Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3684,
-    "live_count": 48,
+    "live_count": 46,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -365186,9 +365186,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1639,
-    "news_picked_today": 341,
-    "news_dropped_today": 1250
+    "news_seen_today": 1681,
+    "news_picked_today": 354,
+    "news_dropped_today": 1279
   },
   "book_momentum": {
     "live_count": 8,
