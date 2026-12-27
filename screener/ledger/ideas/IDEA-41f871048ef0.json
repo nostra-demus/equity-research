@@ -1,7 +1,7 @@
 {
   "idea_id": "IDEA-41f871048ef0",
-  "idea_version": "IDEAV-3d08bfe829696386",
-  "idea_version_started_at": "2026-12-25T00:45:05Z",
+  "idea_version": "IDEAV-2b937cd4f8c2452a",
+  "idea_version_started_at": "2026-12-27T05:14:17Z",
   "ticker": "ORCL",
   "company": "Oracle",
   "exchange": "NYSE",
@@ -11,25 +11,26 @@
   "listing_verification_source": "yahoo_symbol_directory",
   "direction": "short",
   "pair_with": null,
-  "reason": "Massive restructuring involving 41,000 potential layoffs suggests significant operational disruption and execution risk in the company's pivot to AI.",
-  "why_now": "Reports of the scale of the restructuring surfaced on 2026-12-24.",
+  "reason": "The company faces significant financial pressure from rising debt levels and negative cash flow, which may constrain its ability to fund aggressive AI infrastructure expansion.",
+  "why_now": "The market is currently re-evaluating the sustainability of Oracle's AI-driven growth narrative in light of its deteriorating balance sheet as of December 27, 2026.",
   "conviction": 60,
   "conviction_basis": "pre_edge_proxy",
-  "trade_score": 72,
+  "trade_score": 62,
   "trade_score_basis": "event_driven_v3",
   "trade_score_breakdown": {
     "evidence": 14,
-    "impact": 19,
+    "impact": 16,
     "specificity": 15,
     "timing": 10,
     "expression": 7,
-    "corroboration": 7,
+    "corroboration": 0,
     "learning_adjustment": 0
   },
   "trade_readiness": "needs_data",
   "missing_checks": [
     "live liquidity",
     "dated catalyst",
+    "independent confirmation",
     "live price, liquidity, and consensus"
   ],
   "learning": {
@@ -42,23 +43,21 @@
     "evidenceIds": []
   },
   "priced_in": "room",
-  "thesis_type": "company_specific",
+  "thesis_type": "balance_sheet_survival",
   "origin_type": "wire",
   "source_themes": [],
   "source_event_ids": [
-    "EVT-abdd5a7f9341",
-    "EVT-a3cd6adc89e2"
+    "EVT-e0f50cd8ab31"
   ],
-  "primary_source_event_id": "EVT-abdd5a7f9341",
+  "primary_source_event_id": "EVT-e0f50cd8ab31",
   "source_headlines": [
-    "Oracle Weighs Cutting 41,000 More Jobs To Fund Its AI Bet: Report",
-    "Oracle’s Billion-Dollar AI Bet Puts Jobs On The Line, Over 41,000 Employees Face Layoff Risk"
+    "Oracle's AI growth is strong, but can it overcome rising debt and negative cash flow?"
   ],
-  "source_headline": "Oracle Weighs Cutting 41,000 More Jobs To Fund Its AI Bet: Report",
-  "source_url": "https://www.ndtvprofit.com/business/oracle-weighs-cutting-41-000-more-jobs-to-fund-its-ai-bet-report-12508755#publisher=newsstand",
-  "source_name": "NDTV Profit",
-  "materiality_max": 99,
-  "newest_source_at": "2026-12-24T12:28:29Z",
+  "source_headline": "Oracle's AI growth is strong, but can it overcome rising debt and negative cash flow?",
+  "source_url": "https://www.livemint.com/companies/news/oracles-ai-growth-is-strong-but-can-it-overcome-rising-debt-and-negative-cash-flow-11798344227707.html",
+  "source_name": "Mint",
+  "materiality_max": 90,
+  "newest_source_at": "2026-12-27T05:04:29Z",
   "prior_coverage": {
     "has_run": true,
     "latest_run": "analyses/ORCL_2026-08-14",
@@ -66,8 +65,8 @@
     "data_pool_present": true
   },
   "surfaced_at": "2026-12-25T00:45:05Z",
-  "updated_at": "2026-12-25T00:45:05Z",
-  "decay_at": "2026-12-26T00:28:29Z",
+  "updated_at": "2026-12-27T05:14:17Z",
+  "decay_at": "2026-12-28T17:04:29Z",
   "status": "live",
   "promoted_signal_id": null
 }
