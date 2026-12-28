@@ -5,8 +5,9 @@ name: Main code current
 # rule counts research data too, which the engine publishes straight to `main` every few minutes, so it kept
 # restarting finished checks. scripts/ops/main-code-current.py explains how the answer is worked out.
 #
-# It is asked when a pull request's CI ends, and again for every open pull request when code lands on `main`.
-# Both events run the copy of the script that is on `main`, never a pull request's own files.
+# It is asked when a pull request's CI ends, again for every open pull request when code lands on `main`, and
+# every 15 minutes to repair anything a failed or missed run left wrong. Every event runs the copy of the
+# script that is on `main`, never a pull request's own files.
 on:
   workflow_run:
     workflows: ["CI"]
@@ -19,7 +20,9 @@ on:
       - "screener/**"
       - "commodity/**"
       - "watchlist/**"
-  # By hand: answer for every open pull request now, for example after changing this check.
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  # By hand: answer for every open pull request now.
   workflow_dispatch:
 
 permissions:
@@ -48,10 +51,6 @@ jobs:
           HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
         run: python3 scripts/ops/main-code-current.py --head "$HEAD_SHA"
 
-      - name: Every open pull request this code leaves behind
-        if: github.event_name == 'push'
-        run: python3 scripts/ops/main-code-current.py --open-pulls
-
       - name: Every open pull request
-        if: github.event_name == 'workflow_dispatch'
-        run: python3 scripts/ops/main-code-current.py --open-pulls --post-current
+        if: github.event_name != 'workflow_run'
+        run: python3 scripts/ops/main-code-current.py --open-pulls
