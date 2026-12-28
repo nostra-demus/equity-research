@@ -37,7 +37,9 @@ def _checked_string(value: str) -> str:
 
 
 def _string(value: str) -> str:
-    return json.dumps(_checked_string(value), ensure_ascii=False, separators=(",", ":"))
+    # What ``json.dumps(value, ensure_ascii=False)`` calls for a string, without building an encoder
+    # object each time. Every canonical hash goes through here once per key and once per string.
+    return json.encoder.encode_basestring(_checked_string(value))
 
 
 def _utf16_sort_key(value: str) -> bytes:

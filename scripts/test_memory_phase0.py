@@ -609,9 +609,11 @@ def check_ci_clean_checkout_order() -> None:
     check(workflow.count(memory_step) == 1, "CI must run exactly one permanent-memory gate")
     check(workflow.count(eval_step) == 1, "CI must run exactly one report-writing eval harness")
     if memory_step in workflow and eval_step in workflow:
+        # The memory gate runs in the background, so being listed first is not enough: CI must also wait for it.
+        between = workflow[workflow.index(memory_step) : workflow.index(eval_step)]
         check(
-            workflow.index(memory_step) < workflow.index(eval_step),
-            "CI permanent-memory gate must run before eval.py writes an untracked report",
+            "\n      - wait-all:\n" in between,
+            "CI permanent-memory gate must have ended before eval.py writes an untracked report",
         )
 
 

@@ -36,6 +36,7 @@ import json
 import re
 import subprocess
 import uuid
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path, PurePosixPath
@@ -731,8 +732,9 @@ def _git_json_receipts(
         wanted = set(batch)
         try:
             result = subprocess.run(
+                # Rename detection would diff file contents to pair paths this walk never reports.
                 [
-                    "git", "log", "--format=REC%x00%H%x00%cI%x00", "--name-only", "-z",
+                    "git", "log", "--no-renames", "--format=REC%x00%H%x00%cI%x00", "--name-only", "-z",
                     "--", *batch,
                 ],
                 cwd=repo_root, check=False, capture_output=True, timeout=30,
@@ -832,11 +834,14 @@ def _repository_git_snapshot(
             json_paths.append(relative)
         elif spec is not None and spec.format == "ndjson":
             ndjson_paths.append(relative)
-    json_receipts = _git_json_receipts(root, json_paths)
-    line_commits = {
-        relative: _git_line_commits(root_text, relative)
-        for relative in ndjson_paths
-    }
+    # Independent read-only Git walks, so the wall time is the longest one and not their sum.
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        pending_receipts = pool.submit(_git_json_receipts, root, json_paths)
+        line_commits = dict(zip(
+            ndjson_paths,
+            pool.map(lambda relative: _git_line_commits(root_text, relative), ndjson_paths),
+        ))
+        json_receipts = pending_receipts.result()
     commit_times = _git_commit_times(
         root,
         (commit for mapping in line_commits.values() for commit in mapping.values()),
