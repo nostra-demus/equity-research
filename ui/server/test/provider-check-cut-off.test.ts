@@ -28,6 +28,7 @@ const cutOffNext = (count: number) => fs.writeFileSync(cutOffs, String(count))
 
 const { claudeProviderAdapter, detectClaudeFlags } = await import('../src/providers/claude')
 const { createCodexProbeCoordinator } = await import('../src/providers/codex')
+const { defaultClaudeCliRunner } = await import('../src/news/triage/claude-cli')
 const { checkInconclusive } = await import('../src/providers/inconclusive')
 const check = () => claudeProviderAdapter.getAvailability({ refresh: true })
 
@@ -44,6 +45,12 @@ try {
   // ---- Claude: its options are never guessed, and a failed read is not remembered ----
   cutOffNext(2)
   await assert.rejects(detectClaudeFlags(), /did not finish in time/)
+  cutOffNext(2)
+  const triage = await defaultClaudeCliRunner('system', 'user', { model: 'haiku' })
+  assert.deepEqual([triage.requestDispatched, triage.costUsd, triage.costUsdKnown], [false, 0, true],
+    'news triage did not start, so it must not be charged for')
+  cutOffNext(2)
+  assert.equal(await claudeProviderAdapter.checkUsage(), null, 'a usage read that could not start is no answer')
   cutOffNext(0)
   const flags = await detectClaudeFlags()
   assert.ok(flags.has('--tools') && flags.has('--settings'), 'the next run reads the real options')

@@ -1076,11 +1076,11 @@ function classifyExit(context: ProviderExitContext): ProviderExitClassification 
 }
 
 async function checkUsage(): Promise<CreditPreflight | null> {
-  const flags = await detectClaudeFlags()
-  const args: string[] = ['--print', 'ok', '--output-format', 'stream-json', '--verbose', '--model', 'haiku']
-  args.push('--tools', '')
-  if (flags.has('--max-turns')) args.push('--max-turns', '1')
   try {
+    const flags = await detectClaudeFlags()
+    const args: string[] = ['--print', 'ok', '--output-format', 'stream-json', '--verbose', '--model', 'haiku']
+    args.push('--tools', '')
+    if (flags.has('--max-turns')) args.push('--max-turns', '1')
     const child = execa(CLAUDE_BIN, args, {
       cwd: REPO_ROOT, env: claudeChildEnv(process.env), extendEnv: false, reject: false, timeout: 30_000,
     })

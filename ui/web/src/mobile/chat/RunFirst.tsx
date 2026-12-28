@@ -4,7 +4,7 @@
 //   module      → the SAME paid launch the desktop button fires: POST /api/launch, immediately, with
 //                 no confirm dialog — that IS the desktop behavior (LaunchConfirm gates only full runs
 //                 and reruns). The button says plainly that it starts a paid engine run.
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { api } from '../../lib/api'
 import { freezeProviderLaunch, launchProviderReceiptMatches, providerLaunchBlockedReason, type ProviderStatus, type ProvidersRead, type RunProvider } from '../../lib/provider'
 import { isLaunchHealthBlocked, recheckLaunchProvider, useStore } from '../../lib/store'
@@ -24,6 +24,10 @@ export function RunFirst({ swarm, subject, scope, module, isFlow, staticMode, pr
 }) {
   const [pending, setPending] = useState(false)
   const [note, setNote] = useState<string | null>(null)
+  // MobileApp gives every subject, scope and provider its own copy of this screen, so "still on screen" means
+  // "still what the user chose".
+  const onScreen = useRef(false)
+  useEffect(() => { onScreen.current = true; return () => { onScreen.current = false } }, [])
   const health = useStore((s) => s.health)
   const profileKey = useStore((s) => s.runProfileKeys[provider])
   const launchHealthProblem = isLaunchHealthBlocked(health)
@@ -41,6 +45,7 @@ export function RunFirst({ swarm, subject, scope, module, isFlow, staticMode, pr
       let catalogState = providerCatalogState
       if (providerProblem) {
         const refusal = await recheckLaunchProvider(useStore.getState, provider)
+        if (!onScreen.current) return
         if (refusal) throw new Error(refusal.msg)
         ;({ [provider]: status, catalogState } = useStore.getState().providers)
       }

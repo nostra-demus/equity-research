@@ -215,7 +215,7 @@ export function MobileApp() {
           <SnapshotHeader snap={snap} onTap={() => setSheet('subject')} />
           {target?.swarm === 'research' && <PrivateMemos ticker={target.subject} />}
           {target && !present ? (
-            <RunFirst swarm={target.swarm} subject={target.subject} scope={target.scope === 'wire' ? 'run' : target.scope} module={target.module} isFlow={swarm?.layout === 'flow'} staticMode={staticMode} provider={provider} providerStatus={providers[provider]} providerCatalogState={providers.catalogState} />
+            <RunFirst key={[target.swarm, target.subject, target.scope, target.module, provider].join('/')} swarm={target.swarm} subject={target.subject} scope={target.scope === 'wire' ? 'run' : target.scope} module={target.module} isFlow={swarm?.layout === 'flow'} staticMode={staticMode} provider={provider} providerStatus={providers[provider]} providerCatalogState={providers.catalogState} />
           ) : (
             <Thread chat={chat} starters={target ? SUGGESTIONS[target.scope] : undefined} onStarter={(q) => chat.send(q)} />
           )}
