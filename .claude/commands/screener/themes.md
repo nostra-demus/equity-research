@@ -49,7 +49,7 @@ Follow THEME_BOARD.md §2–§7. In short:
 
 - Group views into 12 to 24 themes. A theme is a change in the world that several sources describe, not a ticker and not a news story.
 - Every view names its source, its document, a stance (`supports` / `challenges` / `mixed`) and a claim that keeps the source's numbers and hedges (CLAUDE.md §3). Look for the sources that disagree and include them — a theme with no dissent listed must really have none.
-- Set `consensus` by the rule, never by feel: three sources or fewer → `emerging`; four or more with any `challenges` or `mixed` view → `contested`; otherwise `consensus`.
+- Set `consensus` by the rule, never by feel: three public-market sources or fewer → `emerging`; four or more with any `challenges` or `mixed` view from a source of any kind → `contested`; otherwise `consensus`. Venture capital firms never add to the count (they invest in private companies), but their pushback still counts.
 - **Sectors and sub-sectors: every theme names at least one that gains and at least one that loses**, each with the GICS sector, the sub-sector in plain words, and the mechanism. A row the sources state is `basis: source` with its `source_refs`; a row that is the engine's own reasoning is `basis: inference` and is shown to the reader as "our inference" (CLAUDE.md §3).
 - Companies appear only where a source names them, with the source's reason. Never add a company from your own knowledge. A ticker needs its exchange.
 - `what_would_change_it`: one to eight observable things that would weaken or end the theme (CLAUDE.md §8).

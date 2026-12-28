@@ -447,11 +447,12 @@ export const CATEGORY_LABEL: Record<ThemeCategory, string> = {
 
 export const CONSENSUS_LABEL: Record<ConsensusLabel, string> = { consensus: 'Agreed', contested: 'Disputed', emerging: 'Early' }
 
-/** What each label means, in the words of the derivation rule (THEME_BOARD.md §3). */
+/** What each label means, in the words of the derivation rule (THEME_BOARD.md §3). Venture capital firms
+ *  invest in private companies, so they never add to the count; their pushback still counts. */
 export const CONSENSUS_MEANING: Record<ConsensusLabel, string> = {
-  consensus: 'Four or more sources describe it and none of those read disagrees.',
-  contested: 'Four or more sources describe it and at least one disagrees or is in two minds.',
-  emerging: 'Three sources or fewer describe it so far.',
+  consensus: 'Four or more public-market sources describe it and no source read disagrees.',
+  contested: 'Four or more public-market sources describe it and at least one source disagrees or is in two minds.',
+  emerging: 'Three public-market sources or fewer describe it so far. Venture capital firms do not add to the count.',
 }
 
 export const HYPE_PHASE_LABEL: Record<HypePhase, string> = {
@@ -470,19 +471,25 @@ export const TIME_TO_PLATEAU_LABEL: Record<TimeToPlateau, string> = {
   not_stated: 'not stated',
 }
 
-export interface ThemeTally { sources: number; supports: number; challenges: number; mixed: number }
+export interface ThemeTally { sources: number; publicMarket: number; venture: number; supports: number; challenges: number; mixed: number }
 
 /** How many distinct sources speak to a theme, and how they lean. A source with several views counts once,
- *  under its least favourable stance (challenges > mixed > supports), so dissent is never averaged away. */
-export function themeTally(theme: InvestorTheme): ThemeTally {
+ *  under its least favourable stance (challenges > mixed > supports), so dissent is never averaged away.
+ *  Venture capital firms are counted apart from public-market sources (they do not add to the label). */
+export function themeTally(theme: Pick<InvestorTheme, 'views'>, sources: readonly Pick<ThemeSource, 'source_id' | 'kind'>[]): ThemeTally {
   const rank: Record<ViewStance, number> = { supports: 0, mixed: 1, challenges: 2 }
   const worst = new Map<string, ViewStance>()
   for (const v of theme.views) {
     const prev = worst.get(v.source_id)
     if (!prev || rank[v.stance] > rank[prev]) worst.set(v.source_id, v.stance)
   }
-  const tally: ThemeTally = { sources: worst.size, supports: 0, challenges: 0, mixed: 0 }
-  for (const stance of worst.values()) tally[stance] += 1
+  const venture = new Set(sources.filter((s) => !isPublicMarketKind(s.kind)).map((s) => s.source_id))
+  const tally: ThemeTally = { sources: worst.size, publicMarket: 0, venture: 0, supports: 0, challenges: 0, mixed: 0 }
+  for (const [id, stance] of worst) {
+    tally[stance] += 1
+    if (venture.has(id)) tally.venture += 1
+    else tally.publicMarket += 1
+  }
   return tally
 }
 

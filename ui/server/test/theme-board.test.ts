@@ -204,7 +204,9 @@ check('reading helpers: a source counts once under its least favourable stance; 
     { source_id: 'a', stance: 'supports' }, { source_id: 'a', stance: 'challenges' }, { source_id: 'b', stance: 'supports' },
     { source_id: 'c', stance: 'mixed' }, { source_id: 'c', stance: 'supports' }, { source_id: 'd', stance: 'supports' },
   ] } as unknown as shared.InvestorTheme
-  assert.deepEqual(shared.themeTally(theme), { sources: 4, supports: 2, challenges: 1, mixed: 1 })
+  const kinds = [{ source_id: 'a', kind: 'asset_manager' }, { source_id: 'b', kind: 'sell_side' }, { source_id: 'c', kind: 'venture_capital' }, { source_id: 'd', kind: 'venture_capital' }] as const
+  assert.deepEqual(shared.themeTally(theme, kinds), { sources: 4, publicMarket: 2, venture: 2, supports: 2, challenges: 1, mixed: 1 })
+  assert.deepEqual(shared.themeTally(theme, []), { sources: 4, publicMarket: 4, venture: 0, supports: 2, challenges: 1, mixed: 1 }, 'an unknown source is never silently treated as venture')
   assert.equal(shared.formatLooseDate('2026-12-08'), '8 Dec 2026')
   assert.equal(shared.formatLooseDate('2026-12'), 'Dec 2026')
   assert.equal(shared.formatLooseDate('2026'), '2026')
