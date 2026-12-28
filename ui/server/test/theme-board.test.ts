@@ -9,6 +9,8 @@
 //   3. the value lists in ui/shared/theme-board.ts are identical to the JSON Schema's enums, so the two
 //      gates (Python at publish time, TypeScript at serve time) cannot drift apart silently;
 //   4. the frozen fixture passes, and each kind of damage the screen could not survive is refused;
+//   4b. on blank text the publish gate (Python) is at least as strict as the serve gate (this contract),
+//      so a board that publishes cannot then be refused whole by the screen for an empty field;
 //   5. the reader answers missing / invalid / ok honestly, never falls back to another file, and refuses
 //      a link that leaves the store folder.
 // CI reads only the frozen fixture (frameworks/screener/fixtures/theme_board.json), never the live board.
@@ -186,6 +188,43 @@ check('each kind of damage the screen could not survive is refused', () => {
   const flood = fixture()
   flood.themes = Array.from({ length: 200 }, () => ({}))
   assert.ok(errorsOf(flood).length <= 40, 'the error list is bounded however broken the file is')
+})
+
+check('blank text: whatever the serve gate refuses, the publish gate refuses first', () => {
+  // The Python validator decides what is published; this contract decides what is shown, and it refuses
+  // the WHOLE board on one bad field. So a blank the validator lets through would take every theme off
+  // the screen. Blank every text (and null) field of the fixture in turn and hold the two gates to that order.
+  const leaves: (string | number)[][] = []
+  const seen = new Set<string>()
+  const walk = (node: unknown, at: (string | number)[]) => {
+    if (Array.isArray(node)) node.slice(0, 2).forEach((v, i) => walk(v, [...at, i]))
+    else if (node && typeof node === 'object') for (const [k, v] of Object.entries(node)) walk(v, [...at, k])
+    else if (typeof node === 'string' || node === null) {
+      const shape = at.map((k) => (typeof k === 'number' ? '#' : k)).join('.')
+      if (!seen.has(shape)) { seen.add(shape); leaves.push(at) }
+    }
+  }
+  walk(fixture(), [])
+  const refusedAtServe: { where: string; board: unknown }[] = []
+  for (const at of leaves) for (const blank of ['', '   ']) {
+    const b = fixture()
+    let parent: any = b
+    for (const k of at.slice(0, -1)) parent = parent[k]
+    parent[at[at.length - 1]] = blank
+    if (errorsOf(b).length) refusedAtServe.push({ where: `${at.join('.')} = ${JSON.stringify(blank)}`, board: b })
+  }
+  assert.ok(refusedAtServe.some((c) => c.where.endsWith('ticker = ""')), 'an empty ticker is refused at serve time (null is the only "no ticker")')
+  assert.ok(refusedAtServe.length >= 20, `only ${refusedAtServe.length} blank fields were refused at serve time; the walk is not reaching the board`)
+  const dir = tmp('theme-gates-')
+  const file = path.join(dir, 'candidates.json')
+  fs.writeFileSync(file, JSON.stringify(refusedAtServe.map((c) => c.board)))
+  const probe = 'import json, sys\nsys.path.insert(0, sys.argv[1])\nimport validate_theme_board as v\nregistry = v.load_json(v.REGISTRY_PATH)\n'
+    + 'print(json.dumps([bool(v.validate_board(board, registry)) for board in json.load(open(sys.argv[2], encoding="utf-8"))]))\n'
+  const r = spawnSync('python3', ['-B', '-c', probe, path.join(repoRoot, 'scripts'), file], { encoding: 'utf8' })
+  assert.equal(r.status, 0, `the publish validator could not be run: ${r.stderr}`)
+  const refusedAtPublish: boolean[] = JSON.parse(r.stdout)
+  const leaked = refusedAtServe.filter((_, i) => !refusedAtPublish[i]).map((c) => c.where)
+  assert.deepEqual(leaked, [], 'the publish validator accepts a board the screen would refuse whole')
 })
 
 check('extra keys from a newer writer are ignored, not fatal and not passed through', () => {

@@ -26,7 +26,7 @@ The root `CLAUDE.md` applies in full. Where this file is stricter, this file win
    - `unreachable` — the page would not load this run.
    - `no_recent_outlook` — nothing covering the coming 6 to 12 months was found.
    A source that was not `read` supports nothing. It stays listed so the reader can see it was tried. Never fill the gap from memory.
-5. **Recent material only.** A document cited by a view must have been published within 400 days of the board's `as_of` date. An older note cannot speak for the coming year (§20 stale data).
+5. **Recent material only.** A document cited by a view must have been published within 400 days of the board's `as_of` date. An older note cannot speak for the coming year (§20 stale data). A date given only as a year or a month is read as its first day, the conservative reading (§4), so record the month, and the day where the document shows it; a bare year is accepted only while the whole year still fits inside the limit.
 6. **Date everything.** Each document carries `published` (as precise as the document states, never more) and `retrieved`.
 7. **Venture capital is labelled as such.** A venture firm (`kind: venture_capital`) invests in private companies and writes about where technology is going, often years ahead of public markets. Its views are useful for spotting a theme early and are shown under their own label. They do not count as evidence of how public-market investors are positioned, so they never add to the source count behind a theme's `consensus` label (section 3). Their pushback still counts: a venture firm that disagrees makes a widely held theme `contested`.
 
@@ -64,7 +64,7 @@ Every theme names **at least one group that gains and one that loses** (`side: b
 
 ## 5. Companies — only the ones the sources name
 
-`companies` lists companies **a read source itself named** in connection with the theme, with what it said. The board never adds a company of its own: turning a theme into a list of stocks is the next step of the screener, with its own evidence rules (`SWARM.md` §5). A ticker is given only with its exchange. `side: mixed` is for a company a source cites on both sides or as a caution.
+`companies` lists companies **a read source itself named** in connection with the theme, with what it said. The board never adds a company of its own: turning a theme into a list of stocks is the next step of the screener, with its own evidence rules (`SWARM.md` §5). A ticker is given only with its exchange; a company with no listing carries `null` for both. No text field anywhere on the board may be blank (absent information is `null` or a missing key): the server and the browser re-check the board and refuse it whole on a blank required field, so the validator refuses blank text first. `side: mixed` is for a company a source cites on both sides or as a caution.
 
 ## 6. What would change it
 

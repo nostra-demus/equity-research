@@ -73,19 +73,9 @@ def load_json(path: str):
         return json.load(handle)
 
 
-def loose_date_end(value: str) -> datetime.date:
-    """The LAST day a YYYY / YYYY-MM / YYYY-MM-DD stamp can mean (used for 'not older than')."""
-    parts = [int(p) for p in value.split("-")]
-    if len(parts) == 1:
-        return datetime.date(parts[0], 12, 31)
-    if len(parts) == 2:
-        first_next = datetime.date(parts[0] + (parts[1] == 12), parts[1] % 12 + 1, 1)
-        return first_next - datetime.timedelta(days=1)
-    return datetime.date(parts[0], parts[1], parts[2])
-
-
 def loose_date_start(value: str) -> datetime.date:
-    """The FIRST day a loose stamp can mean (used for 'not after')."""
+    """The FIRST day a YYYY / YYYY-MM / YYYY-MM-DD stamp can mean. Both date rules use it: a document
+    must not be dated after the board, and its age is measured from this, the conservative reading."""
     parts = [int(p) for p in value.split("-")]
     return datetime.date(parts[0], parts[1] if len(parts) > 1 else 1, parts[2] if len(parts) > 2 else 1)
 
@@ -236,7 +226,10 @@ def cross_check(board: dict, registry: dict | None) -> list[str]:
             if doc_owner.get(did) != sid:
                 errors.append(f"{vlabel}.doc_id — {did!r} is not a document of {sid!r}")
             else:
-                age = (as_of - loose_date_end(docs[did]["published"])).days
+                # A stamp that gives only a year or a month is read as its FIRST day — the conservative
+                # reading (CLAUDE.md §4). Reading it as its last day would let a January note stamped
+                # with the bare year pass for most of a second year.
+                age = (as_of - loose_date_start(docs[did]["published"])).days
                 if age > MAX_DOCUMENT_AGE_DAYS:
                     errors.append(
                         f"{vlabel}.doc_id — {did!r} was published {docs[did]['published']}, {age} days before as_of; "
@@ -283,11 +276,27 @@ def cross_check(board: dict, registry: dict | None) -> list[str]:
     return errors
 
 
+def blank_text_errors(doc, path: str = "") -> list[str]:
+    """Reject empty or whitespace-only text anywhere on the board.
+
+    The server and the browser re-check the board (ui/shared/theme-board.ts) and refuse the WHOLE board on
+    a blank required field, so a blank the publish gate lets through would take every theme off the screen.
+    One rule for every text field keeps this gate at least as strict as that one: absent information is
+    `null` or a missing key, never an empty string."""
+    if isinstance(doc, str):
+        return [] if doc.strip() else [f"{path or '(root)'} — blank text; use null or leave the key out"]
+    if isinstance(doc, list):
+        return [error for index, value in enumerate(doc) for error in blank_text_errors(value, f"{path}[{index}]")]
+    if isinstance(doc, dict):
+        return [error for key, value in doc.items() for error in blank_text_errors(value, f"{path}.{key}" if path else key)]
+    return []
+
+
 def validate_board(board, registry=None, schema=None) -> list[str]:
     schema = schema if schema is not None else load_json(SCHEMA_PATH)
     checker = Checker(schema)
     checker.check(schema, board, "")
-    errors = nonfinite_errors(board) + [e for e in checker.errors if "is not a finite JSON number" not in e]
+    errors = nonfinite_errors(board) + blank_text_errors(board) + [e for e in checker.errors if "is not a finite JSON number" not in e]
     if errors:
         return errors  # cross-checks assume the shape is right
     if registry is not None:
@@ -321,6 +330,8 @@ def selftest() -> int:
     expect("kind drift", lambda b: b["sources"][0].update({"kind": "hedge_fund" if b["sources"][0]["kind"] != "hedge_fund" else "sell_side"}), "differs from the trusted list")
     expect("document from the future", lambda b: b["sources"][0]["documents"][0].update({"published": "2999-01-01"}), "is after as_of")
     expect("stale document", lambda b: [d.update({"published": "2001"}) for s in b["sources"] for d in s["documents"]], "days before as_of")
+    last_year = str(datetime.date.fromisoformat(board["as_of"]).year - 1)
+    expect("year-only stamp is read as its first day", lambda b: [d.update({"published": last_year}) for s in b["sources"] for d in s["documents"]], "days before as_of")
     expect("unknown source in a view", lambda b: theme0(b)["views"][0].update({"source_id": "ghost-source"}), "is not a listed source")
     expect("document of another source", lambda b: theme0(b)["views"][0].update({"doc_id": "ghost-doc"}), "is not a document of")
 
@@ -335,6 +346,9 @@ def selftest() -> int:
     expect("no losers", lambda b: theme0(b).update({"sectors": [r for r in theme0(b)["sectors"] if r["side"] == "beneficiary"] * 2}), "no harmed row")
     expect("uncited ref", lambda b: theme0(b)["sectors"][0].update({"basis": "source", "source_refs": ["ghost-source"]}), "has no view in this theme")
     expect("ticker without exchange", lambda b: theme0(b).update({"companies": [{"name": "Example Co", "ticker": "EXM", "exchange": None, "side": "beneficiary", "note": "selftest company row", "source_refs": [theme0(b)["views"][0]["source_id"]]}]}), "needs its exchange")
+    company = lambda b, **fields: theme0(b).update({"companies": [{"name": "Example Co", "ticker": None, "exchange": None, "side": "beneficiary", "note": "selftest company row", "source_refs": [theme0(b)["views"][0]["source_id"]], **fields}]})  # noqa: E731
+    expect("empty ticker instead of null", lambda b: company(b, ticker="", exchange=""), "blank text")
+    expect("whitespace-only name", lambda b: company(b, name="   "), "blank text")
     expect("unknown gartner ref", lambda b: theme0(b)["hype_cycle"].update({"basis": "gartner", "gartner_ref": "ghost-tech"}), "is not a listed Gartner placement")
 
     def wrong_phase(b):
@@ -351,8 +365,7 @@ def selftest() -> int:
     assert derived_consensus([{"source_id": s, "stance": "supports"} for s in "abc"] + [{"source_id": "d", "stance": "mixed"}]) == "contested"
     assert derived_consensus([{"source_id": s, "stance": "supports"} for s in "abcd"], {"d"}) == "emerging"
     assert derived_consensus([{"source_id": s, "stance": "supports"} for s in "abcd"] + [{"source_id": "v", "stance": "challenges"}], {"v"}) == "contested"
-    assert loose_date_end("2026-02") == datetime.date(2026, 2, 28) and loose_date_end("2026") == datetime.date(2026, 12, 31)
-    assert loose_date_start("2026-12") == datetime.date(2026, 12, 1)
+    assert loose_date_start("2026-12") == datetime.date(2026, 12, 1) and loose_date_start("2026") == datetime.date(2026, 1, 1)
 
     if failures:
         print("THEME-BOARD SELFTEST: FAIL")

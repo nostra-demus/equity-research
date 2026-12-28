@@ -118,8 +118,8 @@
       "required": ["name", "ticker", "exchange", "side", "note", "source_refs"],
       "properties": {
         "name": { "type": "string", "minLength": 2, "maxLength": 80 },
-        "ticker": { "type": ["string", "null"], "maxLength": 20 },
-        "exchange": { "type": ["string", "null"], "maxLength": 20 },
+        "ticker": { "type": ["string", "null"], "minLength": 1, "maxLength": 20 },
+        "exchange": { "type": ["string", "null"], "minLength": 1, "maxLength": 20 },
         "side": { "type": "string", "enum": ["beneficiary", "harmed", "mixed"] },
         "note": { "type": "string", "minLength": 12, "maxLength": 320, "description": "What the source said about this company. A company appears here only because a cited source named it — the board never adds names of its own." },
         "source_refs": { "type": "array", "items": { "$ref": "#/definitions/id" }, "uniqueItems": true, "minItems": 1, "maxItems": 12 }
