@@ -1,9 +1,9 @@
 {
   "schema_version": "theme-board/v1",
-  "generated_at": "2026-12-28T16:36:57Z",
+  "generated_at": "2026-12-28T16:45:28Z",
   "as_of": "2026-12-28",
   "horizon": "next 6 to 12 months (calendar 2027)",
-  "method": "Built on 2026-12-28 by reading the free 2027 outlooks of the investors and banks on the trusted list: 25 of 26 could be read. Each theme groups what several of them say, with short quotes and links to the documents. Sector winners and losers marked 'our inference' are the engine's own reasoning; companies appear only where a source named them. This is a reading of other people's published views. It is not the engine's forecast and not a recommendation.",
+  "method": "Built on 2026-12-28 by reading the free outlooks of the investors, banks and venture capital firms on the trusted list: 70 of 80 could be read, 21 of them venture firms. Venture firms invest in private companies, so their views are shown but do not count toward a theme's consensus label. Each theme groups what several of them say, with short quotes and links to the documents. Sector winners and losers marked 'our inference' are the engine's own reasoning; companies appear only where a source named them. This is a reading of other people's published views. It is not the engine's forecast and not a recommendation.",
   "sources": [
     {
       "source_id": "blackrock",
@@ -275,6 +275,15 @@
           "published": "2026-12-07",
           "retrieved": "2026-12-28",
           "access": "primary"
+        },
+        {
+          "doc_id": "jpmorgan-india-2027",
+          "title": "JPMorgan's 33 Top Indian Stocks for 2027",
+          "url": "https://newskarnataka.com/business/jpmorgans-33-top-indian-stocks-for-2027/27112026/",
+          "published": "2026-11-27",
+          "retrieved": "2026-12-28",
+          "access": "secondary",
+          "via": "News Karnataka"
         }
       ]
     },
@@ -291,6 +300,24 @@
           "published": "2026-11-16",
           "retrieved": "2026-12-28",
           "access": "primary"
+        },
+        {
+          "doc_id": "goldman-india-2027",
+          "title": "Goldman Sachs Turns 'Overweight' On Indian Equities, Sees Sharp Upside For Nifty 50",
+          "url": "https://www.outlookbusiness.com/markets/goldman-sachs-turns-overweight-on-indian-equities-sees-sharp-upside-for-nifty-50",
+          "published": "2026-11-19",
+          "retrieved": "2026-12-28",
+          "access": "secondary",
+          "via": "Outlook Business"
+        },
+        {
+          "doc_id": "goldman-ipo-supply-2026",
+          "title": "What the IPO boom means for the US equity outlook (Goldman Sachs Exchanges)",
+          "url": "https://www.goldmansachs.com/insights/goldman-sachs-exchanges/what-the-ipo-boom-means-for-the-us-equity-outlook",
+          "published": "2026-06-23",
+          "retrieved": "2026-12-28",
+          "access": "primary",
+          "authors": "Ben Snider"
         }
       ]
     },
@@ -469,11 +496,921 @@
       ]
     },
     {
+      "source_id": "barclays",
+      "name": "Barclays Research and Private Bank",
+      "kind": "sell_side",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "barclays-pb-outlook-2027",
+          "title": "Outlook 2027: Until the music stops",
+          "url": "https://privatebank.barclays.com/insights/outlook-2027-11-2026/",
+          "published": "2026-11-16",
+          "retrieved": "2026-12-28",
+          "access": "primary"
+        },
+        {
+          "doc_id": "barclays-research-q1-2027",
+          "title": "Global Outlook Q1 2027: A correction, not a collapse",
+          "url": "https://www.ib.barclays/research/global-outlook/q1-2027-a-correction-not-collapse.html",
+          "published": "2026",
+          "retrieved": "2026-12-28",
+          "access": "primary"
+        }
+      ]
+    },
+    {
+      "source_id": "rbc",
+      "name": "RBC Capital Markets",
+      "kind": "sell_side",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "rbc-tech-trends-2027",
+          "title": "Seven tech trends that will shape 2027",
+          "url": "https://www.rbccm.com/en/insights/2026/12/seven-tech-trends-that-will-shape-2027",
+          "published": "2026-12-10",
+          "retrieved": "2026-12-28",
+          "access": "primary",
+          "authors": "Matthew Hedberg, Srini Pajjuri, Ashish Sabadra"
+        },
+        {
+          "doc_id": "rbc-us-equities-2027",
+          "title": "Higher ground, harder climb: 2027 outlook for US equities",
+          "url": "https://www.rbccm.com/en/insights/2026/12/higher-ground-harder-climb-2027-outlook-for-us-equities",
+          "published": "2026-12-01",
+          "retrieved": "2026-12-28",
+          "access": "primary",
+          "authors": "Lori Calvasina"
+        },
+        {
+          "doc_id": "rbc-power-2027",
+          "title": "2027 outlook: global power, utilities and infrastructure",
+          "url": "https://www.rbccm.com/en/insights/2026/12/2027-outlook-global-power-utilities-and-infrastructure",
+          "published": "2026-12-14",
+          "retrieved": "2026-12-28",
+          "access": "primary",
+          "authors": "Robert Kwan, Stephen D'Ambrisi, Elvira Scotto, Chris Dendrinos and others"
+        },
+        {
+          "doc_id": "rbc-consumer-2027",
+          "title": "2027 Global Consumer Outlook: Nuanced bifurcation remains intact",
+          "url": "https://www.rbccm.com/en/insights/2026/12/2027-global-consumer-outlook-nuanced-bifurcation-remains-intact",
+          "published": "2026-12-18",
+          "retrieved": "2026-12-28",
+          "access": "primary",
+          "authors": "Nik Modi, Richard Chamberlain"
+        }
+      ]
+    },
+    {
+      "source_id": "nomura",
+      "name": "Nomura Global Markets Research",
+      "kind": "sell_side",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "nomura-macro-2027",
+          "title": "Global Macro Outlook 2027 - Navigating the Fogs of War and AI",
+          "url": "https://www.nomuraconnects.com/focused-thinking-posts/global-macro-outlook-2027-navigating-the-fogs-of-war-and-ai/",
+          "published": "2026-12",
+          "retrieved": "2026-12-28",
+          "access": "primary",
+          "authors": "Rob Subbaraman"
+        }
+      ]
+    },
+    {
+      "source_id": "macquarie",
+      "name": "Macquarie Group Economics",
+      "kind": "sell_side",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "macquarie-outlook-2027",
+          "title": "2027 Global Economic and Market Outlook",
+          "url": "https://www.macquarie.com/br/en/insights/2027-global-economic-and-market-outlook.html",
+          "published": "2026-12-03",
+          "retrieved": "2026-12-28",
+          "access": "primary",
+          "authors": "Ric Deverell"
+        }
+      ]
+    },
+    {
+      "source_id": "societe-generale",
+      "name": "Societe Generale Research",
+      "kind": "sell_side",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "socgen-sp500-2027",
+          "title": "SocGen sees S&P 500 ending 2027 at 8,500 on AI, earnings support",
+          "url": "https://live.euronext.com/en/financial-news/socgen-sees-sp-500-ending-2027-8500-ai-earnings-support",
+          "published": "2026-11-20",
+          "retrieved": "2026-12-28",
+          "access": "secondary",
+          "via": "Reuters via Euronext"
+        }
+      ]
+    },
+    {
+      "source_id": "rabobank",
+      "name": "Rabobank (RaboResearch)",
+      "kind": "sell_side",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "rabobank-agri-2027",
+          "title": "Farming through the fog: global agricultural markets facing another year of uncertainty ahead",
+          "url": "https://newshub.medianet.com.au/2026/11/farming-through-the-fog-global-agricultural-markets-facing-another-year-of-uncertainty-ahead-rabobank/184322/",
+          "published": "2026-11-27",
+          "retrieved": "2026-12-28",
+          "access": "primary",
+          "authors": "Carlos Mera"
+        }
+      ]
+    },
+    {
+      "source_id": "jefferies",
+      "name": "Jefferies",
+      "kind": "sell_side",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "jefferies-india-2027",
+          "title": "India earnings to outpace EM; Jefferies sees Nifty at 29,500 by Dec '27",
+          "url": "https://www.business-standard.com/amp/markets/news/india-earnings-to-outpace-em-jefferies-sees-nifty-at-29-500-by-dec-27-126121600188_1.html",
+          "published": "2026-12-16",
+          "retrieved": "2026-12-28",
+          "access": "secondary",
+          "via": "Business Standard"
+        }
+      ]
+    },
+    {
+      "source_id": "icici-direct",
+      "name": "ICICI Direct Research",
+      "kind": "sell_side",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "icici-direct-strategy-2027",
+          "title": "Market Strategy 2027: Indian Equities: Multiple Tailwinds, One Direction - Higher",
+          "url": "https://investmentguruindia.com/newsdetail/icici-direct-market-strategy-2027-indian-equities-multiple-tailwinds-one-direction---higher229875",
+          "published": "2026-12-18",
+          "retrieved": "2026-12-28",
+          "access": "secondary",
+          "via": "Investment Guru India",
+          "authors": "Pankaj Pandey"
+        }
+      ]
+    },
+    {
+      "source_id": "motilal-oswal",
+      "name": "Motilal Oswal Wealth Management",
+      "kind": "sell_side",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "mofsl-picks-2027",
+          "title": "Stocks to buy in 2027: Motilal Oswal Wealth's top picks",
+          "url": "https://www.businesstoday.in/markets/stocks/story/stocks-to-buy-in-2027-bse-lenskart-rbl-unimech-gokaldas-among-mofsls-top-picks-575893-2026-12-28",
+          "published": "2026-12-28",
+          "retrieved": "2026-12-28",
+          "access": "secondary",
+          "via": "Business Today"
+        }
+      ]
+    },
+    {
+      "source_id": "hsbc",
+      "name": "HSBC Private Bank",
+      "kind": "asset_manager",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "hsbc-pb-outlook-2027",
+          "title": "2027 Investment Outlook: Artificial Intelligence, Real Returns",
+          "url": "https://www.privatebanking.hsbc.com/wih/investments-Insights/House-views/investment-outlook-q1-2027-artificial-intelligence/",
+          "published": "2026-11-12",
+          "retrieved": "2026-12-28",
+          "access": "primary",
+          "authors": "Willem Sels"
+        },
+        {
+          "doc_id": "hsbc-pb-outlook-2027-pdf",
+          "title": "Artificial Intelligence, Real Returns: 2027 Investment Outlook (full PDF)",
+          "url": "https://www.privatebanking.hsbc.com/content/dam/privatebanking/gpb/wealth-insights/investment-insights/house-views/2027/2027-investment-outlook-artificial-intelligence-real-returns.pdf",
+          "published": "2026-11-12",
+          "retrieved": "2026-12-28",
+          "access": "primary",
+          "authors": "Willem Sels and others"
+        }
+      ]
+    },
+    {
+      "source_id": "bnp-paribas",
+      "name": "BNP Paribas Wealth Management",
+      "kind": "asset_manager",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "bnpp-wm-themes-2027",
+          "title": "BNP Paribas Wealth Management presents its six most relevant investment themes for 2027",
+          "url": "https://group.bnpparibas/en/press-release/bnp-paribas-wealth-management-presents-its-six-most-relevant-investment-themes-for-2027",
+          "published": "2026-12-10",
+          "retrieved": "2026-12-28",
+          "access": "primary"
+        }
+      ]
+    },
+    {
+      "source_id": "standard-chartered",
+      "name": "Standard Chartered Wealth",
+      "kind": "asset_manager",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "sc-wm-outlook-2027",
+          "title": "Outlook 2027: Rebalancing for mid-cycle",
+          "url": "https://www.sc.com/en/uploads/sites/66/content/docs/wm-outlook-2027-rebalancing-for-mid-cycle-11-december-2026.pdf",
+          "published": "2026-12-11",
+          "retrieved": "2026-12-28",
+          "access": "primary",
+          "authors": "Steve Brice and others"
+        }
+      ]
+    },
+    {
+      "source_id": "lombard-odier",
+      "name": "Lombard Odier",
+      "kind": "asset_manager",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "lombard-odier-outlook-2027",
+          "title": "Outlook 2027: the cycle has further to run",
+          "url": "https://www.lombardodier.com/insights/2026/november/outlook-2027.html",
+          "published": "2026-11-26",
+          "retrieved": "2026-12-28",
+          "access": "primary"
+        }
+      ]
+    },
+    {
+      "source_id": "pictet",
+      "name": "Pictet Asset Management",
+      "kind": "asset_manager",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "pictet-outlook-2027",
+          "title": "The investment landscape in 2027",
+          "url": "https://am.pictet.com/ch/en/investment-views/multi-asset/2027/annual-outlook-for-2027",
+          "published": "2026-12-01",
+          "retrieved": "2026-12-28",
+          "access": "primary"
+        }
+      ]
+    },
+    {
+      "source_id": "allianz-gi",
+      "name": "Allianz Global Investors",
+      "kind": "asset_manager",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "allianz-gi-outlook-2027",
+          "title": "Outlook 2027: Raising the bar",
+          "url": "https://www.allianzgi.com/en/insights/outlook-2027",
+          "published": "2026-11-24",
+          "retrieved": "2026-12-28",
+          "access": "primary"
+        }
+      ]
+    },
+    {
+      "source_id": "l-and-g",
+      "name": "L&G Asset Management",
+      "kind": "asset_manager",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "lgim-outlook-2027",
+          "title": "AI's next chapter: 2027 global outlook",
+          "url": "https://am.landg.com/asset/4ac78d/globalassets/lgim/_document-library/insights/market-insights/2027-global-outlook.pdf",
+          "published": "2026-11",
+          "retrieved": "2026-12-28",
+          "access": "primary"
+        }
+      ]
+    },
+    {
+      "source_id": "lazard",
+      "name": "Lazard Asset Management",
+      "kind": "asset_manager",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "lazard-outlook-2027",
+          "title": "Global Outlook 2027: investment implications",
+          "url": "https://www.lazardassetmanagement.com/ae/en_us/research-insights/investment-insights/investment-research/global-outlook-2027/investment-implications",
+          "published": "2026-12-07",
+          "retrieved": "2026-12-28",
+          "access": "primary",
+          "authors": "Ronald Temple"
+        }
+      ]
+    },
+    {
+      "source_id": "bny",
+      "name": "BNY Investments",
+      "kind": "asset_manager",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "bny-outlook-2027",
+          "title": "Global Outlook 2027",
+          "url": "https://www.bny.com/investments/global/en/global-outlook-2027.html",
+          "published": "2026",
+          "retrieved": "2026-12-28",
+          "access": "primary"
+        }
+      ]
+    },
+    {
+      "source_id": "wellington",
+      "name": "Wellington Management",
+      "kind": "asset_manager",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "wellington-equity-2027",
+          "title": "2027 Equity Market Outlook",
+          "url": "https://www.wellington.com/en-us/institutional/insights/equity-market-outlook",
+          "published": "2026-12-01",
+          "retrieved": "2026-12-28",
+          "access": "primary",
+          "authors": "Nicolas Wylenzek, Andrew Heiskell"
+        }
+      ]
+    },
+    {
+      "source_id": "franklin-templeton",
+      "name": "Franklin Templeton",
+      "kind": "asset_manager",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "franklin-outlook-2027",
+          "title": "Discernment and Diversification",
+          "url": "https://www.advisorperspectives.com/commentaries/2026/11/28/discernment-diversification",
+          "published": "2026-11-28",
+          "retrieved": "2026-12-28",
+          "access": "primary",
+          "authors": "Stephen Dover, Lawrence Hatheway"
+        }
+      ]
+    },
+    {
+      "source_id": "gmo",
+      "name": "GMO",
+      "kind": "asset_manager",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "gmo-3q26-letter",
+          "title": "A Catalyst for the AI Bubble Break (GMO Quarterly Letter, 3Q 2026)",
+          "url": "https://www.gmo.com/globalassets/articles/quarterly-letter/2026/gmo-quarterly-letter_3q-2026.pdf",
+          "published": "2026-09",
+          "retrieved": "2026-12-28",
+          "access": "primary",
+          "authors": "Ben Inker, John Pease"
+        }
+      ]
+    },
+    {
+      "source_id": "kotak-amc",
+      "name": "Kotak Mahindra Asset Management",
+      "kind": "asset_manager",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "kotak-amc-outlook-2027",
+          "title": "Kotak Mutual Fund annual outlook 2027: growth builds, FPIs return, valuations ease",
+          "url": "https://businessnewsweek.in/business/kotak-mutual-fund-annual-outlook-2027-growth-builds-fpis-return-valuations-ease/",
+          "published": "2026-12-08",
+          "retrieved": "2026-12-28",
+          "access": "secondary",
+          "via": "Business News Week",
+          "authors": "Nilesh Shah"
+        }
+      ]
+    },
+    {
+      "source_id": "man-group",
+      "name": "Man Group",
+      "kind": "hedge_fund",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "man-balancing-act-2027",
+          "title": "A Harder Balancing Act for Markets",
+          "url": "https://www.man.com/insights/a-harder-balancing-act-for-markets",
+          "published": "2026-12",
+          "retrieved": "2026-12-28",
+          "access": "primary",
+          "authors": "Kristina Hooper"
+        }
+      ]
+    },
+    {
+      "source_id": "carlyle",
+      "name": "Carlyle",
+      "kind": "alternative_manager",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "carlyle-credit-2027",
+          "title": "2027 Credit Outlook: Five themes for a market defined by competing forces",
+          "url": "https://www.carlyle.com/sites/default/files/2026-12/Credit-Outlook-2027_V7_JW_10pts.pdf",
+          "published": "2026-12",
+          "retrieved": "2026-12-28",
+          "access": "primary",
+          "authors": "Mark Jenkins"
+        }
+      ]
+    },
+    {
+      "source_id": "a16z",
+      "name": "Andreessen Horowitz (a16z)",
+      "kind": "venture_capital",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "a16z-big-ideas-2027-1",
+          "title": "Big Ideas 2027: Part 1",
+          "url": "https://a16z.com/newsletter/big-ideas-2027-part-1/",
+          "published": "2026-12-16",
+          "retrieved": "2026-12-28",
+          "access": "primary"
+        },
+        {
+          "doc_id": "a16z-big-ideas-2027-2",
+          "title": "Big Ideas 2027: Part 2",
+          "url": "https://a16z.com/newsletter/big-ideas-2027-part-2/",
+          "published": "2026-12-16",
+          "retrieved": "2026-12-28",
+          "access": "primary"
+        },
+        {
+          "doc_id": "a16z-state-of-markets-2",
+          "title": "State of Markets II",
+          "url": "https://a16z.com/state-of-markets-ii/",
+          "published": "2026-09-30",
+          "retrieved": "2026-12-28",
+          "access": "primary",
+          "authors": "David George"
+        }
+      ]
+    },
+    {
+      "source_id": "sequoia",
+      "name": "Sequoia Capital",
+      "kind": "venture_capital",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "sequoia-grady-2027",
+          "title": "Sequoia's Pat Grady on the AI bubble and the diffusion gap (Fortune Brainstorm AI)",
+          "url": "https://fortune.com/2026/12/09/sequoia-pat-grady-ai-bubble-diffusion-gap-brainstorm-ai/",
+          "published": "2026-12-09",
+          "retrieved": "2026-12-28",
+          "access": "secondary",
+          "via": "Fortune",
+          "authors": "Pat Grady"
+        },
+        {
+          "doc_id": "sequoia-ai-ascent-2026",
+          "title": "AI Ascent 2026",
+          "url": "https://sequoiacap.com/article/ai-ascent-2026",
+          "published": "2026-05-08",
+          "retrieved": "2026-12-28",
+          "access": "primary",
+          "authors": "Team Sequoia"
+        }
+      ]
+    },
+    {
+      "source_id": "general-catalyst",
+      "name": "General Catalyst",
+      "kind": "venture_capital",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "gc-resilience-2026",
+          "title": "Anthropic and General Catalyst: the market is mispricing resilience",
+          "url": "https://fortune.com/2026/10/16/investors-undervalue-business-resilience-anthropic-general-catalyst/",
+          "published": "2026-10-16",
+          "retrieved": "2026-12-28",
+          "access": "primary",
+          "authors": "Hemant Taneja, Bob Sternfels"
+        }
+      ]
+    },
+    {
+      "source_id": "lightspeed",
+      "name": "Lightspeed Venture Partners",
+      "kind": "venture_capital",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "lightspeed-cyber60-2026",
+          "title": "Cyber60 2026-2027",
+          "url": "https://lsvp.com/cyber60-2026-2027/",
+          "published": "2026-10",
+          "retrieved": "2026-12-28",
+          "access": "primary"
+        }
+      ]
+    },
+    {
+      "source_id": "nea",
+      "name": "New Enterprise Associates (NEA)",
+      "kind": "venture_capital",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "nea-neolabs-2026",
+          "title": "The AI neolab wild west",
+          "url": "https://nea.com/blog/the-ai-neolab-wild-west",
+          "published": "2026-06-17",
+          "retrieved": "2026-12-28",
+          "access": "primary",
+          "authors": "Thomas Joshi, Madison Faulkner, Lila Tretikov, Andrew Schoen"
+        }
+      ]
+    },
+    {
+      "source_id": "bessemer",
+      "name": "Bessemer Venture Partners",
+      "kind": "venture_capital",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "bessemer-physical-ai-2027",
+          "title": "Bessemer Venture Partners identifies three physical AI and robotics trends for 2027",
+          "url": "https://roboticsandautomationnews.com/2026/12/19/bessemer-venture-partners-identifies-three-physical-ai-and-robotics-trends-for-2027/109032/",
+          "published": "2026-12-19",
+          "retrieved": "2026-12-28",
+          "access": "secondary",
+          "via": "Robotics & Automation News",
+          "authors": "Talia Goldberg"
+        },
+        {
+          "doc_id": "bessemer-physical-ai-predicts-2026",
+          "title": "Bessemer Predicts: Robotics and physical AI",
+          "url": "https://bvp.com/atlas/bessemer-predicts-robotics-and-physical-ai",
+          "published": "2026-04-16",
+          "retrieved": "2026-12-28",
+          "access": "primary",
+          "authors": "Jeremy Levine, Talia Goldberg and others"
+        }
+      ]
+    },
+    {
+      "source_id": "battery-ventures",
+      "name": "Battery Ventures",
+      "kind": "venture_capital",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "battery-state-of-ai-2026",
+          "title": "Battery Ventures: 2027 is AI's 'applications year,' eyeing a $40T market",
+          "url": "https://dealroom.co/news/181872-battery-ventures-2027-is-ai-s-applications-year-eyeing-a-40t-market/",
+          "published": "2026-12-15",
+          "retrieved": "2026-12-28",
+          "access": "secondary",
+          "via": "Dealroom"
+        }
+      ]
+    },
+    {
+      "source_id": "founders-fund",
+      "name": "Founders Fund",
+      "kind": "venture_capital",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "founders-fund-factory-2027",
+          "title": "Founders Fund's Delian Asparouhov says 2027 will be the year AI leaves software for the factory floor",
+          "url": "https://alpha-maven.com/news/venture-capital/founders-funds-delian-asparouhov-says-2027-will-be-the-year-ai-leaves-software-for-the-factory-floor-biggo-finance",
+          "published": "2026-12-18",
+          "retrieved": "2026-12-28",
+          "access": "secondary",
+          "via": "AlphaMaven, summarising BigGo Finance",
+          "authors": "Delian Asparouhov"
+        }
+      ]
+    },
+    {
+      "source_id": "kleiner-perkins",
+      "name": "Kleiner Perkins",
+      "kind": "venture_capital",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "kleiner-brainstorm-2026",
+          "title": "Kleiner Perkins' Fushman and Hamid: Yes, It's a Bubble, and the Survivors Will Be Massive",
+          "url": "https://dealroom.co/news/talk-Eyq3hE-VoZg-kleiner-perkins-fushman-and-hamid-yes-its-a-bubble-and-the-survivors-wil/",
+          "published": "2026-12-09",
+          "retrieved": "2026-12-28",
+          "access": "secondary",
+          "via": "Dealroom",
+          "authors": "Ilya Fushman, Mamoon Hamid"
+        }
+      ]
+    },
+    {
+      "source_id": "insight-partners",
+      "name": "Insight Partners",
+      "kind": "venture_capital",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "insight-predictions-2027",
+          "title": "Eight trends we're seeing for 2027: Insight's investor predictions",
+          "url": "https://www.insightpartners.com/ideas/predictions-2027/",
+          "published": "2026-12-14",
+          "retrieved": "2026-12-28",
+          "access": "primary"
+        }
+      ]
+    },
+    {
+      "source_id": "iconiq",
+      "name": "ICONIQ Venture & Growth",
+      "kind": "venture_capital",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "iconiq-state-of-ai-2026",
+          "title": "2026 State of AI Report: The Builder's Economy",
+          "url": "https://www.iconiq.com/growth/insights/state-of-ai-2026",
+          "published": "2026-07",
+          "retrieved": "2026-12-28",
+          "access": "primary"
+        }
+      ]
+    },
+    {
+      "source_id": "menlo-ventures",
+      "name": "Menlo Ventures",
+      "kind": "venture_capital",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "menlo-enterprise-ai-2026",
+          "title": "2026: The State of Enterprise AI",
+          "url": "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/",
+          "published": "2026-11-03",
+          "retrieved": "2026-12-28",
+          "access": "primary",
+          "authors": "Tim Tully, Joff Redfern, Deedy Das, Derek Xiao"
+        }
+      ]
+    },
+    {
+      "source_id": "benchmark",
+      "name": "Benchmark",
+      "kind": "venture_capital",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "gurley-reset-2026",
+          "title": "Is AI a bubble? Bill Gurley on running out of money",
+          "url": "https://fortune.com/2026/03/17/is-ai-bubble-bill-gurley-run-out-of-money/",
+          "published": "2026-03-17",
+          "retrieved": "2026-12-28",
+          "access": "secondary",
+          "via": "Fortune",
+          "authors": "Bill Gurley"
+        }
+      ]
+    },
+    {
+      "source_id": "sapphire",
+      "name": "Sapphire Ventures",
+      "kind": "venture_capital",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "sapphire-predictions-2027",
+          "title": "Our 2027 Outlook: 10 AI Predictions for the Enterprise",
+          "url": "https://sapphireventures.com/blog/2027-outlook-10-ai-predictions-enterprise/",
+          "published": "2026-12-17",
+          "retrieved": "2026-12-28",
+          "access": "primary",
+          "authors": "Jai Das, Kevin Burke"
+        }
+      ]
+    },
+    {
+      "source_id": "theory-ventures",
+      "name": "Theory Ventures (Tomasz Tunguz)",
+      "kind": "venture_capital",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "theory-predictions-2027",
+          "title": "2027 Predictions",
+          "url": "https://tomtunguz.com/2027-predictions/index.md",
+          "published": "2026-12-01",
+          "retrieved": "2026-12-28",
+          "access": "primary",
+          "authors": "Tomasz Tunguz"
+        }
+      ]
+    },
+    {
+      "source_id": "air-street",
+      "name": "Air Street Capital",
+      "kind": "venture_capital",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "air-street-state-of-ai-2026",
+          "title": "State of AI Report 2026: predictions",
+          "url": "https://www.stateof.ai/2026-explore/predictions",
+          "published": "2026-10-08",
+          "retrieved": "2026-12-28",
+          "access": "primary",
+          "authors": "Nathan Benaich"
+        }
+      ]
+    },
+    {
+      "source_id": "lux",
+      "name": "Lux Capital",
+      "kind": "venture_capital",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "lux-tail-risks-2026",
+          "title": "Lux Capital cofounder Josh Wolfe's limited-odds, high-stakes 2027 predictions",
+          "url": "https://fortune.com/2026/06/25/lux-capital-josh-wolfe-limited-odds-high-stakes-2027-predictions/",
+          "published": "2026-06-25",
+          "retrieved": "2026-12-28",
+          "access": "secondary",
+          "via": "Fortune",
+          "authors": "Josh Wolfe"
+        }
+      ]
+    },
+    {
+      "source_id": "y-combinator",
+      "name": "Y Combinator",
+      "kind": "venture_capital",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "yc-rfs-winter-2027",
+          "title": "Requests for Startups, Winter 2027",
+          "url": "https://ycombinator.com/rfs",
+          "published": "2026-10",
+          "retrieved": "2026-12-28",
+          "access": "primary"
+        }
+      ]
+    },
+    {
+      "source_id": "norwest",
+      "name": "Norwest",
+      "kind": "venture_capital",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "norwest-watching-2027",
+          "title": "What Norwest Investors Are Watching in 2027",
+          "url": "https://www.norwest.com/blog/what-norwest-investors-are-watching-in-2027/",
+          "published": "2026-12-17",
+          "retrieved": "2026-12-28",
+          "access": "primary"
+        }
+      ]
+    },
+    {
+      "source_id": "hsg",
+      "name": "HSG (HongShan)",
+      "kind": "venture_capital",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "hsg-consumer-2027",
+          "title": "掌控感很重要：2027值得理解的五个消费变化 (A sense of control matters: five consumer changes to understand in 2027; translated)",
+          "url": "https://www.hongshan.com/article/%e6%8e%8c%e6%8e%a7%e6%84%9f%e5%be%88%e9%87%8d%e8%a6%81%ef%bc%9a2027%e5%80%bc%e5%be%97%e7%90%86%e8%a7%a3%e7%9a%84%e4%ba%94%e4%b8%aa%e6%b6%88%e8%b4%b9%e5%8f%98%e5%8c%96/",
+          "published": "2026-11-16",
+          "retrieved": "2026-12-28",
+          "access": "primary"
+        }
+      ]
+    },
+    {
+      "source_id": "peak-xv",
+      "name": "Peak XV Partners",
+      "kind": "venture_capital",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "peak-xv-equalizer-2026",
+          "title": "AI is the Next Big Equalizer: Making Expert Services Affordable",
+          "url": "https://www.peakxv.com/insight/ai-next-big-equalizer",
+          "published": "2026-12-22",
+          "retrieved": "2026-12-28",
+          "access": "primary",
+          "authors": "Mohit Bhatnagar, Rishen Kapoor"
+        }
+      ]
+    },
+    {
       "source_id": "13d-research",
       "name": "13D Research & Strategy",
       "kind": "independent_research",
       "status": "paywalled",
       "status_note": "The weekly report is for subscribers. The only free interview found dates from August 2022, too old to speak for 2027.",
+      "documents": []
+    },
+    {
+      "source_id": "index-ventures",
+      "name": "Index Ventures",
+      "kind": "venture_capital",
+      "status": "no_recent_outlook",
+      "status_note": "Its free articles, read on 2026-12-28, are about its own investments. No outlook for the coming 6 to 12 months was found.",
+      "documents": []
+    },
+    {
+      "source_id": "accel",
+      "name": "Accel",
+      "kind": "venture_capital",
+      "status": "no_recent_outlook",
+      "status_note": "Its latest free yearly report is from November 2025, before the 400-day limit. Its 2026 posts are about its own investments.",
+      "documents": []
+    },
+    {
+      "source_id": "greylock",
+      "name": "Greylock",
+      "kind": "venture_capital",
+      "status": "no_recent_outlook",
+      "status_note": "Its free posts introduce its own investments, and its remarks around its July 2026 fund were general. Nothing specific about the coming 6 to 12 months was found.",
+      "documents": []
+    },
+    {
+      "source_id": "khosla-ventures",
+      "name": "Khosla Ventures",
+      "kind": "venture_capital",
+      "status": "no_recent_outlook",
+      "status_note": "Only long-range forecasts were found (jobs by about 2030), nothing about the coming 6 to 12 months.",
+      "documents": []
+    },
+    {
+      "source_id": "thrive",
+      "name": "Thrive Capital",
+      "kind": "venture_capital",
+      "status": "no_recent_outlook",
+      "status_note": "Only a press report on its August 2026 letter was found, about its own fund and not about markets.",
+      "documents": []
+    },
+    {
+      "source_id": "coatue",
+      "name": "Coatue",
+      "kind": "venture_capital",
+      "status": "no_recent_outlook",
+      "status_note": "Its latest free market update is from May 2026 and carries no view specific enough to cite for 2027.",
+      "documents": []
+    },
+    {
+      "source_id": "tiger-global",
+      "name": "Tiger Global",
+      "kind": "venture_capital",
+      "status": "no_recent_outlook",
+      "status_note": "No free outlook for the coming 6 to 12 months was found.",
+      "documents": []
+    },
+    {
+      "source_id": "greenoaks",
+      "name": "Greenoaks",
+      "kind": "venture_capital",
+      "status": "no_recent_outlook",
+      "status_note": "No free outlook for the coming 6 to 12 months was found.",
+      "documents": []
+    },
+    {
+      "source_id": "redpoint",
+      "name": "Redpoint Ventures",
+      "kind": "venture_capital",
+      "status": "no_recent_outlook",
+      "status_note": "Its December 2026 predictions could not be found on its own site, only a third-party summary without a link.",
       "documents": []
     }
   ],
@@ -594,6 +1531,143 @@
           "stance": "mixed",
           "claim": "Builds its positive 2027 view on the infrastructure spending cycle staying intact, and lists companies failing to show AI revenue as a risk.",
           "quote": "An intact AI infrastructure investment cycle is central to this investment thesis."
+        },
+        {
+          "source_id": "barclays",
+          "doc_id": "barclays-research-q1-2027",
+          "stance": "supports",
+          "claim": "Barclays Research describes 2027 as a correction and not a collapse: money is moving from AI stories to companies that deliver, while it stays overweight shares against bonds.",
+          "quote": "Investors will reward delivery over narrative in 2027."
+        },
+        {
+          "source_id": "rbc",
+          "doc_id": "rbc-tech-trends-2027",
+          "stance": "mixed",
+          "claim": "RBC expects large companies to move in 2027 from testing whether AI pays to rolling it out widely, but with close attention to cost.",
+          "quote": "We believe 2027 will be the year enterprise AI shifts from proving ROI to scaling it, but in a cost-effective way.",
+          "speaker": "Matthew Hedberg, Srini Pajjuri, Ashish Sabadra"
+        },
+        {
+          "source_id": "rbc",
+          "doc_id": "rbc-us-equities-2027",
+          "stance": "supports",
+          "claim": "RBC holds technology at market weight and says the open questions about AI returns will take time to settle; it prefers financials and health care.",
+          "quote": "We think it will take some time to sort out all the questions regarding AI.",
+          "speaker": "Lori Calvasina"
+        },
+        {
+          "source_id": "wellington",
+          "doc_id": "wellington-equity-2027",
+          "stance": "supports",
+          "claim": "Wellington still sees AI as a strong theme but expects investors to press harder on the returns, with AI spending still growing by more than 50% in 2027, about half the 2026 pace.",
+          "quote": "AI remains a powerful theme, but investment returns face greater scrutiny"
+        },
+        {
+          "source_id": "allianz-gi",
+          "doc_id": "allianz-gi-outlook-2027",
+          "stance": "supports",
+          "claim": "Allianz GI says the test for 2027 is whether the money invested in AI turns into profit, not whether the technology matters.",
+          "quote": "The question for 2027 is not whether the technology is transformative"
+        },
+        {
+          "source_id": "bny",
+          "doc_id": "bny-outlook-2027",
+          "stance": "supports",
+          "claim": "BNY expects leadership to move from the companies building AI to the companies using it, such as banks, industrials and health care.",
+          "quote": "The next phase of the AI cycle may favor companies that use AI over those that build it."
+        },
+        {
+          "source_id": "man-group",
+          "doc_id": "man-balancing-act-2027",
+          "stance": "supports",
+          "claim": "Man Group says some of the biggest winners from AI may be outside the AI group, naming utilities, energy and cybersecurity alongside companies that adopt it well.",
+          "quote": "some of the greatest beneficiaries of this transformational technology may not be AI-related companies",
+          "speaker": "Kristina Hooper"
+        },
+        {
+          "source_id": "gmo",
+          "doc_id": "gmo-3q26-letter",
+          "stance": "supports",
+          "claim": "GMO still calls AI a bubble. It expects weak returns on the investment to end it, helped along by a rising supply of new shares.",
+          "quote": "weak returns on investment will do in the bubble as additions to supply outpace demand",
+          "speaker": "Ben Inker, John Pease",
+          "locator": "p.7"
+        },
+        {
+          "source_id": "macquarie",
+          "doc_id": "macquarie-outlook-2027",
+          "stance": "mixed",
+          "claim": "Macquarie thinks most of the 2026 fall in technology shares is already done, and expects AI spending to slow in 2027 without a bust.",
+          "quote": "suspects the bulk of the 2026 technology equity price correction has already occurred",
+          "speaker": "Ric Deverell"
+        },
+        {
+          "source_id": "pictet",
+          "doc_id": "pictet-outlook-2027",
+          "stance": "challenges",
+          "claim": "Pictet AM would add to US and technology shares, which it expects to lead most other regions and sectors in 2027.",
+          "quote": "Allocate more capital to US and tech stocks, which should lead most other regions and sectors"
+        },
+        {
+          "source_id": "franklin-templeton",
+          "doc_id": "franklin-outlook-2027",
+          "stance": "mixed",
+          "claim": "Franklin Templeton expects the expansion to continue but says portfolios built around a few AI companies need rethinking.",
+          "quote": "AI concentration requires a rethink of portfolio construction.",
+          "speaker": "Stephen Dover, Lawrence Hatheway"
+        },
+        {
+          "source_id": "lombard-odier",
+          "doc_id": "lombard-odier-outlook-2027",
+          "stance": "mixed",
+          "claim": "Lombard Odier keeps technology and AI among its preferred holdings, but names the staying power of AI investment as a key worry.",
+          "quote": "the sustainability of AI investment is therefore a key concern"
+        },
+        {
+          "source_id": "sequoia",
+          "doc_id": "sequoia-grady-2027",
+          "stance": "supports",
+          "claim": "Sequoia's Pat Grady says AI is a bubble that can still surprise to the upside, and that attention will move from the models to the applications built on them.",
+          "quote": "My bet would be that over the next 12 months or so, the attention moves to the application layer",
+          "speaker": "Pat Grady"
+        },
+        {
+          "source_id": "battery-ventures",
+          "doc_id": "battery-state-of-ai-2026",
+          "stance": "supports",
+          "claim": "Battery Ventures calls 2026 the build-out year and 2027 the applications year, with companies selling finished work and not just tools.",
+          "quote": "making it possible to sell the work itself"
+        },
+        {
+          "source_id": "kleiner-perkins",
+          "doc_id": "kleiner-brainstorm-2026",
+          "stance": "mixed",
+          "claim": "Two Kleiner Perkins partners agree AI is a bubble, but say what survives will be in proportion to its size; one of them puts enterprise use of AI at only around 1% so far.",
+          "speaker": "Ilya Fushman, Mamoon Hamid"
+        },
+        {
+          "source_id": "benchmark",
+          "doc_id": "gurley-reset-2026",
+          "stance": "supports",
+          "claim": "Benchmark's Bill Gurley expects an AI reset at some point, when the money runs out, and says beaten-down software shares would be the thing to buy after it. He gives no date.",
+          "quote": "One day we're going to have an AI reset, because waves create bubbles, because interlopers come in.",
+          "speaker": "Bill Gurley"
+        },
+        {
+          "source_id": "menlo-ventures",
+          "doc_id": "menlo-enterprise-ai-2026",
+          "stance": "challenges",
+          "claim": "Menlo Ventures' survey puts company spending on AI at about $177 billion by September 2026, up 5.4 times on 2025, with 55% of the increase from new budgets. It expects the growth to continue.",
+          "quote": "we expect that capability-driven growth to continue",
+          "speaker": "Tim Tully, Joff Redfern, Deedy Das, Derek Xiao"
+        },
+        {
+          "source_id": "a16z",
+          "doc_id": "a16z-state-of-markets-2",
+          "stance": "mixed",
+          "claim": "a16z's growth team says demand for AI is still widening, but only about 2% of S&P 500 companies that cite an AI effect report a tracked number for it.",
+          "quote": "We expect that AI will expand the surface area of demand.",
+          "speaker": "David George"
         }
       ],
       "sectors": [
@@ -601,31 +1675,34 @@
           "side": "beneficiary",
           "sector": "Health Care",
           "sub_sector": "Pharmaceuticals, biotechnology and health services",
-          "mechanism": "BlackRock names health care as an AI adopter, through research and efficiency; Capital Group cites UnitedHealth cutting approval times.",
+          "mechanism": "BlackRock names health care as an AI adopter, through research and efficiency; Capital Group cites UnitedHealth cutting approval times. BNY also names health care among the users of AI it expects to lead.",
           "basis": "source",
           "source_refs": [
             "blackrock",
-            "capital-group"
+            "capital-group",
+            "bny"
           ]
         },
         {
           "side": "beneficiary",
           "sector": "Industrials",
           "sub_sector": "Industrial companies automating production",
-          "mechanism": "BlackRock names industrials as adopters through automation.",
+          "mechanism": "BlackRock names industrials as adopters through automation. BNY also names industrials among the users of AI it expects to lead.",
           "basis": "source",
           "source_refs": [
-            "blackrock"
+            "blackrock",
+            "bny"
           ]
         },
         {
           "side": "beneficiary",
           "sector": "Financials",
           "sub_sector": "Banks and diversified financials",
-          "mechanism": "BlackRock names financials as adopters by automating repetitive tasks.",
+          "mechanism": "BlackRock names financials as adopters by automating repetitive tasks. BNY also expects companies that use AI to lead, and names banks.",
           "basis": "source",
           "source_refs": [
-            "blackrock"
+            "blackrock",
+            "bny"
           ]
         },
         {
@@ -668,6 +1745,27 @@
           "basis": "source",
           "source_refs": [
             "blackstone"
+          ]
+        },
+        {
+          "side": "beneficiary",
+          "sector": "Information Technology",
+          "sub_sector": "Start-ups and software firms that sell finished work",
+          "mechanism": "Sequoia and Battery Ventures expect attention and profit to move from AI models to the products built on them.",
+          "basis": "source",
+          "source_refs": [
+            "sequoia",
+            "battery-ventures"
+          ]
+        },
+        {
+          "side": "harmed",
+          "sector": "Information Technology",
+          "sub_sector": "The largest spenders on AI capacity",
+          "mechanism": "GMO expects weak returns on AI investment to end what it calls a bubble.",
+          "basis": "source",
+          "source_refs": [
+            "gmo"
           ]
         }
       ],
@@ -862,6 +1960,127 @@
           "stance": "challenges",
           "claim": "Expects AI spending 'indigestion', most likely in 2028, and lists AI investments funded with debt among its pans.",
           "locator": "p.9, pp.33-34"
+        },
+        {
+          "source_id": "nomura",
+          "doc_id": "nomura-macro-2027",
+          "stance": "supports",
+          "claim": "Nomura expects AI spending to grow about 50% in 2027 after roughly doubling in 2026. In its setback case growth falls to 10% and the Nasdaq drops about 30%.",
+          "quote": "grows by a still-solid 50% in 2027",
+          "speaker": "Rob Subbaraman"
+        },
+        {
+          "source_id": "macquarie",
+          "doc_id": "macquarie-outlook-2027",
+          "stance": "mixed",
+          "claim": "Macquarie expects AI spending to grow more slowly in 2027, but not to collapse.",
+          "quote": "expects AI spending to slow in 2027 rather than bust",
+          "speaker": "Ric Deverell"
+        },
+        {
+          "source_id": "standard-chartered",
+          "doc_id": "sc-wm-outlook-2027",
+          "stance": "supports",
+          "claim": "Standard Chartered estimates global AI spending of about $1.2 trillion in 2027 and $1.375 trillion in 2028, from about $800 billion in 2026.",
+          "quote": "We estimate global AI capex to rise from around USD 800bn in 2026 to USD 1.2trn in 2027",
+          "speaker": "Steve Brice and team",
+          "locator": "p.18"
+        },
+        {
+          "source_id": "barclays",
+          "doc_id": "barclays-research-q1-2027",
+          "stance": "supports",
+          "claim": "Barclays Research says cloud companies still cannot get enough computing capacity, and that AI added more than a percentage point to US growth in 2026.",
+          "quote": "Cloud providers remain compute-constrained, yet cloud revenue growth is strong"
+        },
+        {
+          "source_id": "barclays",
+          "doc_id": "barclays-pb-outlook-2027",
+          "stance": "supports",
+          "claim": "Barclays Private Bank expects earnings, not valuations, to drive markets, with AI still leading.",
+          "quote": "we expect earnings rather than valuations to set the pace, with leadership likely to remain heavily AI-dependent"
+        },
+        {
+          "source_id": "bny",
+          "doc_id": "bny-outlook-2027",
+          "stance": "mixed",
+          "claim": "BNY says AI investment now drives half of GDP growth, so the wider expansion increasingly depends on it.",
+          "quote": "The expansion increasingly depends on the AI-investment boom that now drives half of GDP growth."
+        },
+        {
+          "source_id": "l-and-g",
+          "doc_id": "lgim-outlook-2027",
+          "stance": "mixed",
+          "claim": "L&G estimates that AI infrastructure spending peaks in 2027 at about 3% to 4% of GDP a year, and says limits outside the technology, such as power and money, will decide the next phase.",
+          "quote": "the next phase of the AI cycle may be determined increasingly by forces outside the technology itself",
+          "locator": "pp.6-7"
+        },
+        {
+          "source_id": "pictet",
+          "doc_id": "pictet-outlook-2027",
+          "stance": "supports",
+          "claim": "Pictet AM forecasts US AI spending rises another 20% to $1.7 trillion in 2027, after 26% growth in 2026."
+        },
+        {
+          "source_id": "lombard-odier",
+          "doc_id": "lombard-odier-outlook-2027",
+          "stance": "supports",
+          "claim": "Lombard Odier says technology and AI still drive the cycle, and keeps the AI supply chain among its preferred holdings.",
+          "quote": "Tech and AI remain the engines of this cycle"
+        },
+        {
+          "source_id": "hsbc",
+          "doc_id": "hsbc-pb-outlook-2027",
+          "stance": "supports",
+          "claim": "HSBC Private Bank builds its 2027 outlook on AI and on strategic investment, and stays positive on global shares for the next 6 to 12 months.",
+          "quote": "AI-led innovation and strategic investment should anchor the 2027 opportunity set",
+          "speaker": "Willem Sels"
+        },
+        {
+          "source_id": "societe-generale",
+          "doc_id": "socgen-sp500-2027",
+          "stance": "supports",
+          "claim": "Societe Generale sees the S&P 500 at 8,500 by the end of 2027, on support from AI investment and company earnings."
+        },
+        {
+          "source_id": "insight-partners",
+          "doc_id": "insight-predictions-2027",
+          "stance": "supports",
+          "claim": "Insight Partners expects advanced chips to stay short in 2027, with copper and electricity as the harder limits after that.",
+          "quote": "We're going to be supply-constrained on GPUs",
+          "speaker": "Praveen Akkiraju"
+        },
+        {
+          "source_id": "theory-ventures",
+          "doc_id": "theory-predictions-2027",
+          "stance": "mixed",
+          "claim": "Theory Ventures predicts the hourly rent for AI chips doubles from its 2026 average, while Nvidia's share of new AI chip revenue falls to 50% as cloud companies use their own chips.",
+          "quote": "Nvidia's share of new AI GPU revenue falls to 50%.",
+          "speaker": "Tomasz Tunguz"
+        },
+        {
+          "source_id": "sapphire",
+          "doc_id": "sapphire-predictions-2027",
+          "stance": "mixed",
+          "claim": "Sapphire Ventures expects computing capacity to stay very tight through 2027, but sees severe stress and mergers among the 300 or so smaller AI cloud companies.",
+          "quote": "The category is not going extinct, but we expect it to look much different by the end of 2027",
+          "speaker": "Jai Das, Kevin Burke"
+        },
+        {
+          "source_id": "a16z",
+          "doc_id": "a16z-state-of-markets-2",
+          "stance": "supports",
+          "claim": "a16z's growth team says infrastructure needs run to trillions of dollars, and that even older AI chips rent at or above their prices at the start of 2026.",
+          "quote": "Global infrastructure needs are measured in trillions.",
+          "speaker": "David George"
+        },
+        {
+          "source_id": "rbc",
+          "doc_id": "rbc-tech-trends-2027",
+          "stance": "supports",
+          "claim": "RBC says the links between AI chips have become a bottleneck, and that spending on them may grow faster than total AI spending for three to four years.",
+          "quote": "may outgrow overall capital spending for the next three to four years",
+          "speaker": "Matthew Hedberg, Srini Pajjuri, Ashish Sabadra"
         }
       ],
       "sectors": [
@@ -889,10 +2108,11 @@
           "side": "beneficiary",
           "sector": "Information Technology",
           "sub_sector": "Communications equipment: optical networking",
-          "mechanism": "Goldman lists optical networking among its Asian growth picks.",
+          "mechanism": "Goldman lists optical networking among its Asian growth picks. RBC says spending on links between AI chips may outgrow total AI spending for three to four years.",
           "basis": "source",
           "source_refs": [
-            "goldman-sachs"
+            "goldman-sachs",
+            "rbc"
           ]
         },
         {
@@ -956,6 +2176,26 @@
           "source_refs": [
             "blackstone"
           ]
+        },
+        {
+          "side": "beneficiary",
+          "sector": "Information Technology",
+          "sub_sector": "Custom AI chips designed for cloud companies",
+          "mechanism": "Theory Ventures expects these chips to take half of new AI chip revenue from Nvidia in 2027.",
+          "basis": "source",
+          "source_refs": [
+            "theory-ventures"
+          ]
+        },
+        {
+          "side": "harmed",
+          "sector": "Information Technology",
+          "sub_sector": "Smaller AI cloud companies",
+          "mechanism": "Sapphire Ventures expects severe stress and mergers among the more than 300 companies that rent out AI computing.",
+          "basis": "source",
+          "source_refs": [
+            "sapphire"
+          ]
         }
       ],
       "companies": [
@@ -984,9 +2224,20 @@
           "ticker": "NVDA",
           "exchange": "NASDAQ",
           "side": "mixed",
-          "note": "investingLive reports Deutsche Bank noting Nvidia trades at 14.4 times earnings against 24.9 for the Nasdaq Composite.",
+          "note": "investingLive reports Deutsche Bank noting Nvidia trades at 14.4 times earnings against 24.9 for the Nasdaq Composite. Theory Ventures expects its share of new AI chip revenue to fall to 50% in 2027 even as rents for AI chips double.",
           "source_refs": [
-            "deutsche-bank"
+            "deutsche-bank",
+            "theory-ventures"
+          ]
+        },
+        {
+          "name": "Broadcom",
+          "ticker": "AVGO",
+          "exchange": "NASDAQ",
+          "side": "beneficiary",
+          "note": "Theory Ventures names it among the makers of custom AI chips that take share from Nvidia.",
+          "source_refs": [
+            "theory-ventures"
           ]
         }
       ],
@@ -1016,6 +2267,13 @@
           "trigger": "The largest cloud companies cutting their 2027 spending plans.",
           "basis": "inference",
           "source_refs": []
+        },
+        {
+          "trigger": "Nomura's setback case: AI spending growing only 10% in 2027, which it pairs with falls of about 30% in the Nasdaq and 20% in the S&P 500.",
+          "basis": "source",
+          "source_refs": [
+            "nomura"
+          ]
         }
       ],
       "hype_cycle": {
@@ -1113,6 +2371,35 @@
           "doc_id": "capital-group-2027-famag",
           "stance": "challenges",
           "claim": "Favours AA-rated bonds of the largest cloud companies, yielding about 6% (as reported by Financial Advisor Magazine)."
+        },
+        {
+          "source_id": "standard-chartered",
+          "doc_id": "sc-wm-outlook-2027",
+          "stance": "supports",
+          "claim": "Standard Chartered expects debt to fund around 40% of AI spending in 2027, up from about 25% in 2026.",
+          "speaker": "Steve Brice and team",
+          "locator": "p.19"
+        },
+        {
+          "source_id": "carlyle",
+          "doc_id": "carlyle-credit-2027",
+          "stance": "mixed",
+          "claim": "Carlyle estimates that about $1 trillion of private credit could help pay for AI infrastructure over the coming years, but warns that a transforming technology does not guarantee good returns for its lenders.",
+          "quote": "The transformative potential of AI does not necessarily translate into attractive returns for those financing its growth.",
+          "speaker": "Mark Jenkins",
+          "locator": "p.3"
+        },
+        {
+          "source_id": "battery-ventures",
+          "doc_id": "battery-state-of-ai-2026",
+          "stance": "supports",
+          "claim": "Battery Ventures expects Amazon, Microsoft and Google to spend more than their whole operating cash flow on investment from 2026 to 2028, against about $1.8 trillion of signed cloud contracts."
+        },
+        {
+          "source_id": "lombard-odier",
+          "doc_id": "lombard-odier-outlook-2027",
+          "stance": "supports",
+          "claim": "Lombard Odier expects heavy borrowing by US technology companies to push up the extra yield on company bonds moderately, even though most companies stay healthy."
         }
       ],
       "sectors": [
@@ -1128,10 +2415,11 @@
           "side": "beneficiary",
           "sector": "Financials",
           "sub_sector": "Private lenders and alternative asset managers",
-          "mechanism": "JPMorgan expects more of the funding to come from outside the public bond market as it nears its limit.",
+          "mechanism": "JPMorgan expects more of the funding to come from outside the public bond market as it nears its limit. Carlyle estimates about $1 trillion of private credit could go to AI infrastructure over the coming years.",
           "basis": "source",
           "source_refs": [
-            "jpmorgan"
+            "jpmorgan",
+            "carlyle"
           ]
         },
         {
@@ -1173,6 +2461,16 @@
           "source_refs": [
             "blackrock"
           ]
+        },
+        {
+          "side": "harmed",
+          "sector": "Financials",
+          "sub_sector": "Lenders whose loans share one AI risk",
+          "mechanism": "Carlyle warns that loans that look spread out can fall together when they depend on the same technology.",
+          "basis": "source",
+          "source_refs": [
+            "carlyle"
+          ]
         }
       ],
       "companies": [],
@@ -1209,7 +2507,7 @@
     {
       "theme_id": "power-is-the-bottleneck",
       "title": "Power is the bottleneck: grids, electrical gear, copper",
-      "summary": "Data centres, electrification and new factories all need more electricity than grids can deliver. Eleven of the sources read favour the companies that supply power, grid equipment and the metals that go into them.",
+      "summary": "Data centres, electrification and new factories all need more electricity than grids can deliver. Most of the sources read favour the companies that supply power, grid equipment and the metals that go into them.",
       "category": "energy_and_resources",
       "consensus": "contested",
       "what_is_changing": "UBS puts investment in electrical infrastructure at $32 trillion over the next decade and names copper its preferred industrial metal. Wells Fargo's idea is to 'buy the bottlenecks'. Blackstone says demand for computing, power and infrastructure is growing faster than supply can respond. T. Rowe Price adds critical minerals: rare earths, tungsten, antimony and uranium.",
@@ -1303,6 +2601,64 @@
           "doc_id": "jpm-2027-market-outlook",
           "stance": "challenges",
           "claim": "Expects copper prices to fall in the first half of 2027, toward $11,000 a tonne."
+        },
+        {
+          "source_id": "rbc",
+          "doc_id": "rbc-power-2027",
+          "stance": "mixed",
+          "claim": "RBC expects solar and storage to fill the near-term gap, gas export plants to sign more contracts, and equipment makers' shares to mark time in the first half. Rising bills put utilities under political scrutiny.",
+          "quote": "Utilities may face more affordability scrutiny in 2027"
+        },
+        {
+          "source_id": "bnp-paribas",
+          "doc_id": "bnpp-wm-themes-2027",
+          "stance": "supports",
+          "claim": "BNP Paribas Wealth Management names electrification as one of six themes for 2027: high-voltage equipment, grids, nuclear and battery metals.",
+          "quote": "strong demand growth linked to data centres and AI"
+        },
+        {
+          "source_id": "allianz-gi",
+          "doc_id": "allianz-gi-outlook-2027",
+          "stance": "supports",
+          "claim": "Allianz GI sees a long run of work in grid upgrades, with about 2,500 gigawatts of projects waiting to be connected, and says grid investment also supports copper.",
+          "quote": "Grid upgrades and interconnections offer long-term opportunities"
+        },
+        {
+          "source_id": "hsbc",
+          "doc_id": "hsbc-pb-outlook-2027-pdf",
+          "stance": "supports",
+          "claim": "HSBC Private Bank links energy security to competitiveness, and cites the IEA's forecast that power demand grows 3.8% in 2027.",
+          "quote": "Energy security is becoming inseparable from economic competitiveness.",
+          "locator": "p.23"
+        },
+        {
+          "source_id": "lombard-odier",
+          "doc_id": "lombard-odier-outlook-2027",
+          "stance": "supports",
+          "claim": "Lombard Odier expects utilities and suppliers of critical resources to gain from spending on generation, grids and electrification."
+        },
+        {
+          "source_id": "y-combinator",
+          "doc_id": "yc-rfs-winter-2027",
+          "stance": "supports",
+          "claim": "Y Combinator is asking founders to build data-centre equipment companies because large transformers take three years to arrive and switchgear and cooling equipment are sold out.",
+          "quote": "Switchgear, circuit breakers, and liquid cooling equipment are all sold out."
+        },
+        {
+          "source_id": "theory-ventures",
+          "doc_id": "theory-predictions-2027",
+          "stance": "mixed",
+          "claim": "Theory Ventures predicts new US data-centre permits stop altogether in 2027, after voters rejected 40 of 41 local ballot measures in November 2026. That would limit the build-out itself.",
+          "quote": "New US data-center permits fall to zero in 2027.",
+          "speaker": "Tomasz Tunguz"
+        },
+        {
+          "source_id": "insight-partners",
+          "doc_id": "insight-predictions-2027",
+          "stance": "supports",
+          "claim": "Insight Partners says copper and electricity set the physical limit on AI growth.",
+          "quote": "At some point you run out of copper, or you run out of electricity",
+          "speaker": "Ryan Hinkle"
         }
       ],
       "sectors": [
@@ -1310,35 +2666,40 @@
           "side": "beneficiary",
           "sector": "Utilities",
           "sub_sector": "Electric utilities and grid owners",
-          "mechanism": "Fidelity's utilities manager cites grid upgrades and data-centre demand; Goldman and Blackstone favour power companies and utilities.",
+          "mechanism": "Fidelity's utilities manager cites grid upgrades and data-centre demand; Goldman and Blackstone favour power companies and utilities. Lombard Odier also expects utilities to gain.",
           "basis": "source",
           "source_refs": [
             "fidelity",
             "goldman-sachs",
-            "blackstone"
+            "blackstone",
+            "lombard-odier"
           ]
         },
         {
           "side": "beneficiary",
           "sector": "Industrials",
           "sub_sector": "Electrical equipment",
-          "mechanism": "Wells Fargo names it among its sub-sectors; State Street favours power and cooling suppliers.",
+          "mechanism": "Wells Fargo names it among its sub-sectors; State Street favours power and cooling suppliers. BNP Paribas and Allianz GI also favour grid equipment; Y Combinator says switchgear is sold out.",
           "basis": "source",
           "source_refs": [
             "wells-fargo-ii",
-            "state-street"
+            "state-street",
+            "bnp-paribas",
+            "y-combinator",
+            "allianz-gi"
           ]
         },
         {
           "side": "beneficiary",
           "sector": "Materials",
           "sub_sector": "Copper miners",
-          "mechanism": "UBS, Fidelity and T. Rowe Price all favour copper on demand from power, data centres and electrification.",
+          "mechanism": "UBS, Fidelity and T. Rowe Price all favour copper on demand from power, data centres and electrification. Allianz GI adds that grid spending and short supply support the price.",
           "basis": "source",
           "source_refs": [
             "ubs",
             "fidelity",
-            "t-rowe-price"
+            "t-rowe-price",
+            "allianz-gi"
           ]
         },
         {
@@ -1400,6 +2761,46 @@
           "mechanism": "Scarce power raises costs for producers that use a lot of it.",
           "basis": "inference",
           "source_refs": []
+        },
+        {
+          "side": "beneficiary",
+          "sector": "Utilities",
+          "sub_sector": "Solar and battery-storage developers",
+          "mechanism": "RBC expects them to fill the near-term supply gap, though it calls home solar challenging.",
+          "basis": "source",
+          "source_refs": [
+            "rbc"
+          ]
+        },
+        {
+          "side": "beneficiary",
+          "sector": "Energy",
+          "sub_sector": "Liquefied natural gas exporters",
+          "mechanism": "RBC expects US gas export plants to sign more contracts in 2027.",
+          "basis": "source",
+          "source_refs": [
+            "rbc"
+          ]
+        },
+        {
+          "side": "harmed",
+          "sector": "Utilities",
+          "sub_sector": "Regulated utilities facing complaints about bills",
+          "mechanism": "RBC says rising bills may bring closer scrutiny of what utilities charge.",
+          "basis": "source",
+          "source_refs": [
+            "rbc"
+          ]
+        },
+        {
+          "side": "harmed",
+          "sector": "Real Estate",
+          "sub_sector": "Data-centre developers without permits",
+          "mechanism": "Theory Ventures expects local opposition to stop new US permits in 2027.",
+          "basis": "source",
+          "source_refs": [
+            "theory-ventures"
+          ]
         }
       ],
       "companies": [],
@@ -1429,13 +2830,20 @@
           "source_refs": [
             "blackstone"
           ]
+        },
+        {
+          "trigger": "Local opposition halting new US data-centre permits: Theory Ventures counts 40 of 41 ballot measures rejected in November 2026.",
+          "basis": "source",
+          "source_refs": [
+            "theory-ventures"
+          ]
         }
       ],
       "hype_cycle": {
         "phase": "peak_of_inflated_expectations",
         "position": "mid",
         "basis": "inference",
-        "rationale": "Our inference, not Gartner's. Eleven sources favour it and it is widely owned, and warnings have begun (political risk, a forecast fall in copper, execution): the rubric's Peak."
+        "rationale": "Our inference, not Gartner's. Most sources that name it favour it and it is widely owned, and warnings have begun (political risk, a forecast fall in copper, execution): the rubric's Peak."
       },
       "first_seen": "2026-12-28",
       "updated": "2026-12-28"
@@ -1443,7 +2851,7 @@
     {
       "theme_id": "rates-stay-high",
       "title": "Rates stay high: central banks are raising them again",
-      "summary": "The US Federal Reserve raised rates in September 2026 and most houses expect more rises into early 2027. Borrowing stays dear, and bonds pay a real income again. Goldman Sachs and Invesco expect fewer rises than the market does.",
+      "summary": "The US Federal Reserve raised rates in September 2026 and most houses expect more rises into early 2027. Borrowing stays dear, and bonds pay a real income again. Goldman Sachs and Invesco expect fewer rises than the market does, and Standard Chartered expects cuts in the second half of 2027.",
       "category": "rates_and_money",
       "consensus": "contested",
       "what_is_changing": "The Fed's policy rate is 3.75% to 4.00% after a quarter-point rise on 16 September 2026 (Citi). JPMorgan and BofA expect three more rises, in December, January and March, to 4.50% to 4.75%. Wells Fargo targets 4.75% to 5.00% by the end of 2027 and a 10-year Treasury yield of 5.00% to 5.50%, against 4.95% in early December.",
@@ -1558,6 +2966,106 @@
           "doc_id": "invesco-2027-outlook",
           "stance": "challenges",
           "claim": "Expects central banks to deliver fewer rate rises than markets anticipate, and bond yields to stabilise."
+        },
+        {
+          "source_id": "nomura",
+          "doc_id": "nomura-macro-2027",
+          "stance": "supports",
+          "claim": "Nomura expects two more US rate rises, in January and March 2027, and then no cuts through 2028.",
+          "quote": "We expect back-to-back Fed rate hikes, in January and March 2027 to a terminal rate of 4.625%.",
+          "speaker": "Rob Subbaraman"
+        },
+        {
+          "source_id": "franklin-templeton",
+          "doc_id": "franklin-outlook-2027",
+          "stance": "supports",
+          "claim": "Franklin Templeton says investors should treat higher bond yields as lasting.",
+          "quote": "Higher bond yields are here to stay.",
+          "speaker": "Stephen Dover, Lawrence Hatheway"
+        },
+        {
+          "source_id": "allianz-gi",
+          "doc_id": "allianz-gi-outlook-2027",
+          "stance": "supports",
+          "claim": "Allianz GI's strongest view is that inflation stays high; it expects the US policy rate at 4.75% by June 2027.",
+          "quote": "Our highest conviction is that inflation will remain high almost everywhere."
+        },
+        {
+          "source_id": "bnp-paribas",
+          "doc_id": "bnpp-wm-themes-2027",
+          "stance": "supports",
+          "claim": "BNP Paribas Wealth Management sees the high yields as an opening for savers: bonds now pay well above expected inflation.",
+          "quote": "generate an income significantly above expected inflation through stable assets, such as bonds"
+        },
+        {
+          "source_id": "hsbc",
+          "doc_id": "hsbc-pb-outlook-2027",
+          "stance": "supports",
+          "claim": "HSBC Private Bank expects rates to stay high for longer and prefers good-quality bonds of medium length for income.",
+          "quote": "We favour quality medium-maturity credit for income",
+          "speaker": "Willem Sels"
+        },
+        {
+          "source_id": "hsbc",
+          "doc_id": "hsbc-pb-outlook-2027-pdf",
+          "stance": "supports",
+          "claim": "HSBC Private Bank expects high rates to weigh on housing, offices, company takeovers and big-ticket consumer goods.",
+          "locator": "pp.3-5"
+        },
+        {
+          "source_id": "l-and-g",
+          "doc_id": "lgim-outlook-2027",
+          "stance": "supports",
+          "claim": "L&G says high rates are now a worldwide story and not only a US one.",
+          "quote": "Higher for longer is becoming a global story",
+          "locator": "p.10"
+        },
+        {
+          "source_id": "bny",
+          "doc_id": "bny-outlook-2027",
+          "stance": "supports",
+          "claim": "BNY says yields after inflation are close to their highest since 2008.",
+          "quote": "Real yields are near their highest levels since 2008"
+        },
+        {
+          "source_id": "man-group",
+          "doc_id": "man-balancing-act-2027",
+          "stance": "supports",
+          "claim": "Man Group warns that higher long-term yields weigh on shares, above all on those whose profits lie far in the future.",
+          "quote": "Higher long-term bond yields tend to exert downward pressure on equities, especially long-duration stocks.",
+          "speaker": "Kristina Hooper"
+        },
+        {
+          "source_id": "lazard",
+          "doc_id": "lazard-outlook-2027",
+          "stance": "supports",
+          "claim": "Lazard says yields are rising at every maturity, not only at the long end.",
+          "quote": "the entire yield curve is shifting upward rather than simply steepening",
+          "speaker": "Ronald Temple"
+        },
+        {
+          "source_id": "rbc",
+          "doc_id": "rbc-us-equities-2027",
+          "stance": "mixed",
+          "claim": "RBC's US share target of 8,050 holds at today's yields, but it says a 10-year yield above about 6% would start to work against shares.",
+          "quote": "If the 10-year yield rises above about 6.02% while earnings yields hold steady",
+          "speaker": "Lori Calvasina"
+        },
+        {
+          "source_id": "lombard-odier",
+          "doc_id": "lombard-odier-outlook-2027",
+          "stance": "challenges",
+          "claim": "Lombard Odier expects few further rate rises and a moderate fall in US Treasury yields during 2027.",
+          "quote": "US Treasury yields should decline moderately in 2027"
+        },
+        {
+          "source_id": "standard-chartered",
+          "doc_id": "sc-wm-outlook-2027",
+          "stance": "challenges",
+          "claim": "Standard Chartered expects one more US rate rise in early 2027 and then cuts in the second half.",
+          "quote": "Fed to hike once more in Q1 2027, then ease in H2 2027.",
+          "speaker": "Steve Brice and team",
+          "locator": "p.10"
         }
       ],
       "sectors": [
@@ -1624,9 +3132,31 @@
           "side": "harmed",
           "sector": "Information Technology",
           "sub_sector": "Unprofitable growth companies",
-          "mechanism": "Higher rates cut the present value of profits that are far in the future.",
-          "basis": "inference",
-          "source_refs": []
+          "mechanism": "Higher rates cut the present value of profits that are far in the future. Man Group says higher long-term yields press most on shares whose profits lie far ahead.",
+          "basis": "source",
+          "source_refs": [
+            "man-group"
+          ]
+        },
+        {
+          "side": "harmed",
+          "sector": "Real Estate",
+          "sub_sector": "Offices and housing",
+          "mechanism": "HSBC says the level of rates is an obstacle for the housing and office markets.",
+          "basis": "source",
+          "source_refs": [
+            "hsbc"
+          ]
+        },
+        {
+          "side": "harmed",
+          "sector": "Consumer Discretionary",
+          "sub_sector": "Big-ticket consumer goods",
+          "mechanism": "HSBC expects high rates to weigh on large purchases, which people often borrow for.",
+          "basis": "source",
+          "source_refs": [
+            "hsbc"
+          ]
         }
       ],
       "companies": [],
@@ -1650,13 +3180,20 @@
           "trigger": "A sharp rise in unemployment.",
           "basis": "inference",
           "source_refs": []
+        },
+        {
+          "trigger": "US rate cuts in the second half of 2027, which Standard Chartered expects.",
+          "basis": "source",
+          "source_refs": [
+            "standard-chartered"
+          ]
         }
       ],
       "hype_cycle": {
         "phase": "peak_of_inflated_expectations",
         "position": "early",
         "basis": "inference",
-        "rationale": "Our inference, not Gartner's; this is not a technology. Thirteen sources expect high or rising rates and bond markets already reflect it (the 10-year Treasury yield is near 5%), while two expect fewer rises: the rubric's Peak, early."
+        "rationale": "Our inference, not Gartner's; this is not a technology. Most sources expect high or rising rates and bond markets already reflect it (the 10-year Treasury yield is near 5%), while a few expect fewer rises or a fall in yields: the rubric's Peak, early."
       },
       "first_seen": "2026-12-28",
       "updated": "2026-12-28"
@@ -1748,6 +3285,42 @@
           "doc_id": "pimco-cyclical-oct-2026",
           "stance": "mixed",
           "claim": "Favours 5- to 7-year Treasuries and global bonds, while noting France has less budget room and the US debt path is difficult."
+        },
+        {
+          "source_id": "man-group",
+          "doc_id": "man-balancing-act-2027",
+          "stance": "supports",
+          "claim": "Man Group points to US debt of about $41 trillion and yearly net interest of about $1.1 trillion as a source of upward pressure on yields.",
+          "speaker": "Kristina Hooper"
+        },
+        {
+          "source_id": "l-and-g",
+          "doc_id": "lgim-outlook-2027",
+          "stance": "supports",
+          "claim": "L&G says that if trust in US government debt weakened, other assets seen as safe could gain. It also flags budget stress in France.",
+          "quote": "alternative perceived safe-haven assets may be the beneficiary",
+          "locator": "p.18"
+        },
+        {
+          "source_id": "nomura",
+          "doc_id": "nomura-macro-2027",
+          "stance": "supports",
+          "claim": "Nomura sees the strain in emerging markets too: it expects Indonesia to pay a higher risk premium because of its twin deficits and the risk of a downgrade.",
+          "quote": "twin deficits and the risk of a sovereign rating downgrade point to a higher risk premium",
+          "speaker": "Rob Subbaraman"
+        },
+        {
+          "source_id": "pictet",
+          "doc_id": "pictet-outlook-2027",
+          "stance": "supports",
+          "claim": "Pictet AM says the extra yield on French bonds over German ones is already above 150 basis points (1.5 percentage points), and that a jump past 300 could set off a wider debt crunch."
+        },
+        {
+          "source_id": "barclays",
+          "doc_id": "barclays-pb-outlook-2027",
+          "stance": "mixed",
+          "claim": "Barclays Private Bank likes the income that higher yields offer, but says stretched government budgets call for care.",
+          "quote": "Higher yields have created a more supportive backdrop for income investors, even if fiscal strains suggest caution"
         }
       ],
       "sectors": [
@@ -1775,11 +3348,12 @@
           "side": "harmed",
           "sector": "Financials",
           "sub_sector": "French and other euro-area banks holding their own government's bonds",
-          "mechanism": "A fall in those bonds hits the capital of the banks that hold them.",
+          "mechanism": "A fall in those bonds hits the capital of the banks that hold them. Pictet AM says a jump in French yields could set off a wider debt crunch.",
           "basis": "inference",
           "source_refs": [
             "state-street",
-            "deutsche-bank"
+            "deutsche-bank",
+            "pictet"
           ]
         },
         {
@@ -1800,6 +3374,16 @@
           "basis": "source",
           "source_refs": [
             "state-street"
+          ]
+        },
+        {
+          "side": "harmed",
+          "sector": "Financials",
+          "sub_sector": "Indonesian banks",
+          "mechanism": "Nomura expects investors to ask for a higher return to hold Indonesian assets, which raises local funding costs.",
+          "basis": "inference",
+          "source_refs": [
+            "nomura"
           ]
         }
       ],
@@ -1829,7 +3413,7 @@
         "phase": "peak_of_inflated_expectations",
         "position": "early",
         "basis": "inference",
-        "rationale": "Our inference, not Gartner's; this is not a technology. Ten sources name it and long yields have already risen sharply (Japan's 10-year yield is up 169 basis points since the start of 2025), while two still favour some government bonds: the rubric's Peak, early."
+        "rationale": "Our inference, not Gartner's; this is not a technology. Most sources that name it see strain and long yields have already risen sharply (Japan's 10-year yield is up 169 basis points since the start of 2025), while a few still favour some government bonds: the rubric's Peak, early."
       },
       "first_seen": "2026-12-28",
       "updated": "2026-12-28"
@@ -1837,7 +3421,7 @@
     {
       "theme_id": "self-reliance-and-defence",
       "title": "Self-reliance: defence, reshoring and strategic industries",
-      "summary": "Governments and companies are paying more to be secure and self-sufficient: in defence, energy, chips and supply chains. Ten sources name it and none argues against it. They treat it as a lasting shift.",
+      "summary": "Governments and companies are paying more to be secure and self-sufficient: in defence, energy, chips and supply chains. Of the sources that name it, none argues against it. They treat it as a lasting shift.",
       "category": "geopolitics",
       "consensus": "consensus",
       "what_is_changing": "BlackRock says governments and companies now accept higher costs for security and self-reliance. Wells Fargo calls 2027 'the age of self-reliance'. KKR calls it the 'security of everything' and says trade is becoming more regional, not smaller. Blackstone notes NATO's target of 5% of GDP on defence by 2035 and a shift in what is bought: cyber, autonomous systems, air defence and sovereign AI.",
@@ -1913,6 +3497,64 @@
           "stance": "supports",
           "claim": "Cites GE Aerospace's $212 billion order backlog and Germany's commitment to infrastructure spending (as reported by Financial Advisor Magazine).",
           "speaker": "Martin Romo"
+        },
+        {
+          "source_id": "bnp-paribas",
+          "doc_id": "bnpp-wm-themes-2027",
+          "stance": "supports",
+          "claim": "BNP Paribas Wealth Management names security as one of six themes: more spending on defence, technology and cybersecurity.",
+          "quote": "a structural increase in spending on defense capabilities, technological innovation and cybersecurity"
+        },
+        {
+          "source_id": "hsbc",
+          "doc_id": "hsbc-pb-outlook-2027",
+          "stance": "supports",
+          "claim": "HSBC Private Bank expects government and company spending on defence, energy security, new factories and safer supply chains to support growth alongside AI.",
+          "quote": "spending on defence, energy and resource security, re-industrialisation and resilient supply chains",
+          "speaker": "Willem Sels"
+        },
+        {
+          "source_id": "allianz-gi",
+          "doc_id": "allianz-gi-outlook-2027",
+          "stance": "supports",
+          "claim": "Allianz GI says Europe's plans for defence and grids are starting to show up in company profits.",
+          "quote": "Europe is the clearest example of a story moving from policy to profits."
+        },
+        {
+          "source_id": "wellington",
+          "doc_id": "wellington-equity-2027",
+          "stance": "supports",
+          "claim": "Wellington expects German companies tied to military, infrastructure and energy-security spending to gain."
+        },
+        {
+          "source_id": "barclays",
+          "doc_id": "barclays-research-q1-2027",
+          "stance": "supports",
+          "claim": "Barclays Research sees investors moving into defence, cyclical shares and health care, and not leaving shares altogether.",
+          "quote": "Investors are rotating into cyclicals, healthcare and defence rather than abandoning equities."
+        },
+        {
+          "source_id": "l-and-g",
+          "doc_id": "lgim-outlook-2027",
+          "stance": "supports",
+          "claim": "L&G says cleaner energy can also be a security policy, because it cuts dependence on imported fuel.",
+          "quote": "Decarbonisation may strengthen energy security by reducing dependence on imported fossil fuels",
+          "locator": "p.12"
+        },
+        {
+          "source_id": "sapphire",
+          "doc_id": "sapphire-predictions-2027",
+          "stance": "supports",
+          "claim": "Sapphire Ventures predicts Anduril, valued at $90 billion in October 2026, overtakes Lockheed Martin, General Dynamics and RTX to become the most valuable defence contractor.",
+          "speaker": "Jai Das, Kevin Burke"
+        },
+        {
+          "source_id": "general-catalyst",
+          "doc_id": "gc-resilience-2026",
+          "stance": "supports",
+          "claim": "General Catalyst's Hemant Taneja and co-author Bob Sternfels argue that markets charge companies for the cost of being resilient before giving credit for it, naming defence, energy and health care as areas where that is wrong.",
+          "quote": "The result is a market that prices the cost of resilience before it prices its value.",
+          "speaker": "Hemant Taneja, Bob Sternfels"
         }
       ],
       "sectors": [
@@ -1920,14 +3562,17 @@
           "side": "beneficiary",
           "sector": "Industrials",
           "sub_sector": "Aerospace and defence",
-          "mechanism": "Goldman, Neuberger Berman, T. Rowe Price and Blackstone all favour defence; Capital Group cites GE Aerospace's backlog.",
+          "mechanism": "Goldman, Neuberger Berman, T. Rowe Price and Blackstone all favour defence; Capital Group cites GE Aerospace's backlog. BNP Paribas, HSBC and Barclays also see defence spending or investor money rising.",
           "basis": "source",
           "source_refs": [
             "goldman-sachs",
             "neuberger-berman",
             "t-rowe-price",
             "blackstone",
-            "capital-group"
+            "capital-group",
+            "bnp-paribas",
+            "hsbc",
+            "barclays"
           ]
         },
         {
@@ -1945,11 +3590,13 @@
           "side": "beneficiary",
           "sector": "Energy",
           "sub_sector": "Energy infrastructure and home-grown energy supply",
-          "mechanism": "BlackRock favours energy security; Amundi favours energy infrastructure.",
+          "mechanism": "BlackRock favours energy security; Amundi favours energy infrastructure. HSBC and L&G also link energy supply to security.",
           "basis": "source",
           "source_refs": [
             "blackrock",
-            "amundi"
+            "amundi",
+            "hsbc",
+            "l-and-g"
           ]
         },
         {
@@ -1966,10 +3613,11 @@
           "side": "beneficiary",
           "sector": "Information Technology",
           "sub_sector": "Defence electronics, autonomous systems and sovereign AI",
-          "mechanism": "Blackstone says defence budgets are shifting toward cyber, autonomy, air defence and sovereign AI.",
+          "mechanism": "Blackstone says defence budgets are shifting toward cyber, autonomy, air defence and sovereign AI. Sapphire Ventures predicts a maker of autonomous systems becomes the most valuable defence contractor.",
           "basis": "source",
           "source_refs": [
-            "blackstone"
+            "blackstone",
+            "sapphire"
           ]
         },
         {
@@ -1989,6 +3637,27 @@
           "source_refs": [
             "kkr"
           ]
+        },
+        {
+          "side": "beneficiary",
+          "sector": "Industrials",
+          "sub_sector": "European grid, defence and German security suppliers",
+          "mechanism": "Allianz GI says European policy is turning into profit; Wellington points to German companies tied to security spending.",
+          "basis": "source",
+          "source_refs": [
+            "allianz-gi",
+            "wellington"
+          ]
+        },
+        {
+          "side": "harmed",
+          "sector": "Industrials",
+          "sub_sector": "Older US defence contractors",
+          "mechanism": "Sapphire Ventures expects a newer, software-led rival to pass three of them in value, which would suggest work is moving.",
+          "basis": "inference",
+          "source_refs": [
+            "sapphire"
+          ]
         }
       ],
       "companies": [
@@ -2000,6 +3669,46 @@
           "note": "Capital Group's Martin Romo cites it as an industrial company with a $212 billion order backlog.",
           "source_refs": [
             "capital-group"
+          ]
+        },
+        {
+          "name": "Anduril (private)",
+          "ticker": null,
+          "exchange": null,
+          "side": "beneficiary",
+          "note": "Sapphire Ventures predicts it becomes the most valuable defence contractor in 2027, from $90 billion in October 2026.",
+          "source_refs": [
+            "sapphire"
+          ]
+        },
+        {
+          "name": "Lockheed Martin",
+          "ticker": "LMT",
+          "exchange": "NYSE",
+          "side": "mixed",
+          "note": "Sapphire Ventures predicts privately held Anduril passes it in market value in 2027.",
+          "source_refs": [
+            "sapphire"
+          ]
+        },
+        {
+          "name": "General Dynamics",
+          "ticker": "GD",
+          "exchange": "NYSE",
+          "side": "mixed",
+          "note": "Sapphire Ventures predicts privately held Anduril passes it in market value in 2027.",
+          "source_refs": [
+            "sapphire"
+          ]
+        },
+        {
+          "name": "RTX",
+          "ticker": "RTX",
+          "exchange": "NYSE",
+          "side": "mixed",
+          "note": "Sapphire Ventures predicts privately held Anduril passes it in market value in 2027.",
+          "source_refs": [
+            "sapphire"
           ]
         }
       ],
@@ -2019,7 +3728,7 @@
         "phase": "plateau_of_productivity",
         "position": "early",
         "basis": "inference",
-        "rationale": "Our inference, not Gartner's; mostly not a technology. Ten sources name it and none argues against it; they treat it as a lasting background shift: the rubric's Plateau, early. For context, Gartner (as reported) places sovereign AI, the technology slice of this theme, at the Peak.",
+        "rationale": "Our inference, not Gartner's; mostly not a technology. Many sources name it and none argues against it; they treat it as a lasting background shift: the rubric's Plateau, early. For context, Gartner (as reported) places sovereign AI, the technology slice of this theme, at the Peak.",
         "gartner_ref": "sovereign-ai"
       },
       "first_seen": "2026-12-28",
@@ -2080,6 +3789,69 @@
           "doc_id": "db-2027-investinglive",
           "stance": "supports",
           "claim": "As reported by investingLive: lists AI-driven cyber attacks and attacks on critical infrastructure among its 2027 risks."
+        },
+        {
+          "source_id": "rbc",
+          "doc_id": "rbc-tech-trends-2027",
+          "stance": "supports",
+          "claim": "RBC expects spending on cybersecurity to grow clearly faster than total technology spending in 2027.",
+          "quote": "We expect cybersecurity spending growth to meaningfully outpace overall IT spending in 2027.",
+          "speaker": "Matthew Hedberg, Srini Pajjuri, Ashish Sabadra"
+        },
+        {
+          "source_id": "a16z",
+          "doc_id": "a16z-big-ideas-2027-2",
+          "stance": "supports",
+          "claim": "a16z expects automated attacks to split companies into those that invest in security and those that are overrun.",
+          "quote": "Companies that invest in security will thrive while those that do not will be overrun by the autonomous attacking hordes.",
+          "speaker": "Joel de la Garza"
+        },
+        {
+          "source_id": "theory-ventures",
+          "doc_id": "theory-predictions-2027",
+          "stance": "supports",
+          "claim": "Theory Ventures predicts security becomes the largest item in AI budgets in 2027.",
+          "quote": "Security becomes the largest line item in the AI budget, as every major company is hacked.",
+          "speaker": "Tomasz Tunguz"
+        },
+        {
+          "source_id": "sapphire",
+          "doc_id": "sapphire-predictions-2027",
+          "stance": "supports",
+          "claim": "Sapphire Ventures predicts one AI-assisted attack causes more than $10 billion of damage in 2027.",
+          "quote": "We believe 2027 could bring a historic cyber event that causes record-breaking economic damage.",
+          "speaker": "Jai Das, Kevin Burke"
+        },
+        {
+          "source_id": "lightspeed",
+          "doc_id": "lightspeed-cyber60-2026",
+          "stance": "supports",
+          "claim": "Lightspeed's September 2026 survey of security chiefs found 85% expect bigger budgets, 79% had a confirmed or suspected AI-related incident in the past year, and 77% already run AI agents.",
+          "quote": "There's a significant opportunity for tools that shorten the time from detection to containment."
+        },
+        {
+          "source_id": "air-street",
+          "doc_id": "air-street-state-of-ai-2026",
+          "stance": "supports",
+          "claim": "Air Street's yearly report predicts an AI-led attack steals a leading lab's closed model within 12 months, and that US labs start selling cyberdefence themselves. That second point would be new competition for security vendors.",
+          "quote": "An AI-led cyberattack steals the complete weights of a closed frontier model from a leading AI lab.",
+          "speaker": "Nathan Benaich"
+        },
+        {
+          "source_id": "insight-partners",
+          "doc_id": "insight-predictions-2027",
+          "stance": "supports",
+          "claim": "Insight Partners expects value in security to move from finding problems to fixing them.",
+          "quote": "Where I think this ultimately all goes is remediation.",
+          "speaker": "Thomas Krane"
+        },
+        {
+          "source_id": "norwest",
+          "doc_id": "norwest-watching-2027",
+          "stance": "supports",
+          "claim": "Norwest expects security systems that wait for a person to act to fall behind, and favours products that respond on their own.",
+          "quote": "Traditional security architectures that rely on humans as intermediaries will increasingly struggle to keep pace.",
+          "speaker": "Assaf Harel"
         }
       ],
       "sectors": [
@@ -2087,12 +3859,15 @@
           "side": "beneficiary",
           "sector": "Information Technology",
           "sub_sector": "Cyber-security software",
-          "mechanism": "Fidelity's technology manager, Citi and Citrini all expect higher demand as attacks rise.",
+          "mechanism": "Fidelity's technology manager, Citi and Citrini all expect higher demand as attacks rise. RBC expects security budgets to outgrow other technology spending, and 85% of security chiefs in Lightspeed's survey expect more money.",
           "basis": "source",
           "source_refs": [
             "fidelity",
             "citi-wealth",
-            "citrini"
+            "citrini",
+            "rbc",
+            "lightspeed",
+            "a16z"
           ]
         },
         {
@@ -2119,10 +3894,13 @@
           "side": "harmed",
           "sector": "Information Technology",
           "sub_sector": "Incumbent security vendors that AI developers could undercut",
-          "mechanism": "Citrini names Palo Alto Networks and CrowdStrike as at risk of disruption by AI labs.",
+          "mechanism": "Citrini names Palo Alto Networks and CrowdStrike as at risk of disruption by AI labs. Air Street predicts AI labs will sell cyberdefence; Insight Partners and Norwest expect value to move to products that fix problems on their own.",
           "basis": "source",
           "source_refs": [
-            "citrini"
+            "citrini",
+            "insight-partners",
+            "air-street",
+            "norwest"
           ]
         }
       ],
@@ -2304,6 +4082,82 @@
           "claim": "Prefers US large companies, rates developed and emerging markets abroad neutral, and would not move down in quality into small companies.",
           "quote": "Rather than reaching down in quality, we prefer to use market pullbacks to add selectively to U.S. Large Cap Equities.",
           "locator": "p.22"
+        },
+        {
+          "source_id": "bnp-paribas",
+          "doc_id": "bnpp-wm-themes-2027",
+          "stance": "supports",
+          "claim": "BNP Paribas Wealth Management wants portfolios less dependent on AI: equal-weight indices, Japan, emerging markets, the UK, health care, mining and financials.",
+          "quote": "building resilient stock portfolios that are well diversified and not overdependent on technology or the AI theme"
+        },
+        {
+          "source_id": "lazard",
+          "doc_id": "lazard-outlook-2027",
+          "stance": "supports",
+          "claim": "Lazard's strategist favours emerging markets and Japan and expects the dollar to weaken again, while saying this is not a negative call on US shares.",
+          "quote": "am most bullish on emerging market and Japanese equities",
+          "speaker": "Ronald Temple"
+        },
+        {
+          "source_id": "bny",
+          "doc_id": "bny-outlook-2027",
+          "stance": "supports",
+          "claim": "BNY keeps shares as the main source of return, but with less riding on a few AI companies.",
+          "quote": "Equities should remain the core return engine but rely less on concentrated AI exposure"
+        },
+        {
+          "source_id": "rbc",
+          "doc_id": "rbc-us-equities-2027",
+          "stance": "supports",
+          "claim": "RBC prefers cheaper shares to growth shares and small companies to large ones, and is overweight financials and health care.",
+          "quote": "we favor value over growth and small caps over large caps",
+          "speaker": "Lori Calvasina"
+        },
+        {
+          "source_id": "wellington",
+          "doc_id": "wellington-equity-2027",
+          "stance": "supports",
+          "claim": "Wellington expects a move toward companies tied to home economies in Europe and Japan, helped in Japan by better corporate governance.",
+          "quote": "a rotation toward stocks tied to the domestic economic cycle in both Europe and Japan"
+        },
+        {
+          "source_id": "standard-chartered",
+          "doc_id": "sc-wm-outlook-2027",
+          "stance": "mixed",
+          "claim": "Standard Chartered is overweight both the US and Asia outside Japan, for earnings growth, and underweight the UK.",
+          "quote": "We are Overweight US and Asia ex-Japan (AxJ) equities for their earnings growth.",
+          "speaker": "Steve Brice and team",
+          "locator": "p.4"
+        },
+        {
+          "source_id": "man-group",
+          "doc_id": "man-balancing-act-2027",
+          "stance": "supports",
+          "claim": "Man Group sees Canada, the UK and parts of the EU gaining as investors spread their money.",
+          "quote": "We see potential beneficiaries such as Canada, the UK and some countries in the European Union (EU)",
+          "speaker": "Kristina Hooper"
+        },
+        {
+          "source_id": "hsbc",
+          "doc_id": "hsbc-pb-outlook-2027-pdf",
+          "stance": "mixed",
+          "claim": "HSBC Private Bank is overweight the US together with Japan, South Korea and Hong Kong, and does not want portfolios to lean too much on AI.",
+          "quote": "we don't want to be overly dependent on AI",
+          "locator": "p.24"
+        },
+        {
+          "source_id": "societe-generale",
+          "doc_id": "socgen-sp500-2027",
+          "stance": "mixed",
+          "claim": "Societe Generale sees the S&P 500 at 8,500 but also expects money to move toward Europe early in 2027.",
+          "quote": "A renewed rotation of global capital towards Europe could provide an early-year tailwind"
+        },
+        {
+          "source_id": "pictet",
+          "doc_id": "pictet-outlook-2027",
+          "stance": "challenges",
+          "claim": "Pictet AM would hold more US and technology shares and is more careful on Europe, though it likes the UK as protection if AI stumbles.",
+          "quote": "We are more cautious on European equities."
         }
       ],
       "sectors": [
@@ -2353,11 +4207,14 @@
           "side": "harmed",
           "sector": "Information Technology",
           "sub_sector": "The largest US technology stocks (relative to the rest)",
-          "mechanism": "If money spreads out, the most heavily owned stocks lag even if they rise. Neuberger Berman expects concentration to unwind; Capital Group warns on heavy exposure.",
+          "mechanism": "If money spreads out, the most heavily owned stocks lag even if they rise. Neuberger Berman expects concentration to unwind; Capital Group warns on heavy exposure. RBC prefers cheaper and smaller companies; BNP Paribas and BNY want less riding on AI.",
           "basis": "source",
           "source_refs": [
             "neuberger-berman",
-            "capital-group"
+            "capital-group",
+            "rbc",
+            "bnp-paribas",
+            "bny"
           ]
         },
         {
@@ -2370,6 +4227,37 @@
             "jpmorgan",
             "state-street",
             "schroders"
+          ]
+        },
+        {
+          "side": "beneficiary",
+          "sector": "Financials",
+          "sub_sector": "US financials",
+          "mechanism": "RBC is overweight the group and says it has beaten the market since technology shares peaked in October 2026.",
+          "basis": "source",
+          "source_refs": [
+            "rbc"
+          ]
+        },
+        {
+          "side": "beneficiary",
+          "sector": "Health Care",
+          "sub_sector": "US health care",
+          "mechanism": "RBC and Man Group both prefer it, RBC after its recent lead and Man for its lower valuation.",
+          "basis": "source",
+          "source_refs": [
+            "rbc",
+            "man-group"
+          ]
+        },
+        {
+          "side": "beneficiary",
+          "sector": "Industrials",
+          "sub_sector": "Companies tied to home demand in Europe and Japan",
+          "mechanism": "Wellington expects money to move toward shares that depend on their own economies.",
+          "basis": "source",
+          "source_refs": [
+            "wellington"
           ]
         }
       ],
@@ -2430,11 +4318,11 @@
     {
       "theme_id": "india-earnings-recovery",
       "title": "India: earnings recovery and private investment",
-      "summary": "Four sources single out India: growth near 7%, a consumer story that does not depend on AI, and a recovery in company earnings and private investment. The only detailed India view found is Morgan Stanley's, read through a press report.",
+      "summary": "Investors want growth that does not depend on AI, and India offers it: growth near 7% and a recovery in company earnings and private investment. Goldman Sachs, JPMorgan, Jefferies and ICICI Direct put the Nifty between 28,500 and 30,000 at the end of 2027; Goldman Sachs and Jefferies call their targets a rise of 13% to 14%. Oil, food prices and rate rises are the risks.",
       "category": "regions",
-      "consensus": "consensus",
-      "what_is_changing": "State Street expects India to grow about 7% against 4% for China. As reported by International Business Times Australia, Morgan Stanley's base case is the Sensex at 95,000 (50% probability), with 105,000 in its bull case (30%) and 68,000 in its bear case (20%), on recovering earnings and rising private investment.",
-      "why_now": "Sources looking for growth that is not tied to AI or to US mega-caps land on India. BlackRock favours it for a consumer story less tied to AI, and KKR picks higher-income Indian consumption.",
+      "consensus": "contested",
+      "what_is_changing": "State Street expects India to grow about 7% against 4% for China. As reported by International Business Times Australia, Morgan Stanley's base case is the Sensex at 95,000 (50% probability), with 105,000 in its bull case (30%) and 68,000 in its bear case (20%), on recovering earnings and rising private investment. Targets for the Nifty by the end of 2027 are 28,500 (Goldman Sachs), 29,000 (JPMorgan), 29,500 (Jefferies) and 30,000 (ICICI Direct).",
+      "why_now": "Sources looking for growth that is not tied to AI or to US mega-caps land on India. BlackRock favours it for a consumer story less tied to AI, and KKR picks higher-income Indian consumption. Goldman Sachs says foreign ownership is at its lowest in more than a decade, and Kotak says foreign investors have started to return.",
       "views": [
         {
           "source_id": "morgan-stanley",
@@ -2463,6 +4351,86 @@
           "stance": "supports",
           "claim": "Favours India in its long-term views, for a consumer story less tied to AI.",
           "locator": "p.17"
+        },
+        {
+          "source_id": "jefferies",
+          "doc_id": "jefferies-india-2027",
+          "stance": "supports",
+          "claim": "Jefferies sees the Nifty at 29,500 by December 2027, about 14% higher, with Indian earnings estimates holding up better than those of other emerging markets.",
+          "quote": "This divergence suggests that India's relative earnings-revision momentum is improving"
+        },
+        {
+          "source_id": "goldman-sachs",
+          "doc_id": "goldman-india-2027",
+          "stance": "supports",
+          "claim": "Goldman Sachs moved India to overweight in November 2026 with a Nifty target of 28,500 for the end of 2027 (about 13% higher). It assumes profits grow about 15% a year and no rise in valuations."
+        },
+        {
+          "source_id": "jpmorgan",
+          "doc_id": "jpmorgan-india-2027",
+          "stance": "supports",
+          "claim": "JPMorgan's base case for the Nifty at the end of 2027 is 29,000. It names 33 preferred shares, mostly in financials, industrials, health care and consumer goods."
+        },
+        {
+          "source_id": "icici-direct",
+          "doc_id": "icici-direct-strategy-2027",
+          "stance": "supports",
+          "claim": "ICICI Direct sees the Nifty at 30,000 by December 2027, on earnings growth of about 15% a year, and expects mid-sized and small companies to do better than large ones.",
+          "quote": "We therefore expect broader markets to outperform large caps",
+          "speaker": "Pankaj Pandey"
+        },
+        {
+          "source_id": "kotak-amc",
+          "doc_id": "kotak-amc-outlook-2027",
+          "stance": "supports",
+          "claim": "Kotak Mutual Fund says foreign investors, who hold the least in India, have begun to come back. It prefers large and mid-sized companies and is neutral on small ones.",
+          "quote": "Foreign portfolio investors, who are the most underweight on India, have started returning in size.",
+          "speaker": "Nilesh Shah"
+        },
+        {
+          "source_id": "motilal-oswal",
+          "doc_id": "mofsl-picks-2027",
+          "stance": "supports",
+          "claim": "Motilal Oswal's wealth arm favours banks, auto-parts makers, defence and aerospace, and exporters helped by new trade deals.",
+          "quote": "banks are well placed to benefit from strong credit growth"
+        },
+        {
+          "source_id": "standard-chartered",
+          "doc_id": "sc-wm-outlook-2027",
+          "stance": "supports",
+          "claim": "Standard Chartered is overweight India, which it says spreads risk away from AI and gains from cheaper energy in 2027.",
+          "quote": "India is a prime beneficiary of lower energy costs in 2027.",
+          "speaker": "Steve Brice and team",
+          "locator": "p.16"
+        },
+        {
+          "source_id": "pictet",
+          "doc_id": "pictet-outlook-2027",
+          "stance": "supports",
+          "claim": "Pictet AM says India should hold up relatively well if AI shares falter.",
+          "quote": "India, for example, benefits from solid economic fundamentals and should hold up relatively well if the AI theme falters."
+        },
+        {
+          "source_id": "barclays",
+          "doc_id": "barclays-pb-outlook-2027",
+          "stance": "mixed",
+          "claim": "Barclays Private Bank likes India's earnings after the sell-off, but says higher oil and rising rates call for care.",
+          "quote": "higher oil prices and rising rates call for a focus on risk management"
+        },
+        {
+          "source_id": "nomura",
+          "doc_id": "nomura-macro-2027",
+          "stance": "mixed",
+          "claim": "Nomura says El Nino is already pushing up food prices in India.",
+          "speaker": "Rob Subbaraman"
+        },
+        {
+          "source_id": "norwest",
+          "doc_id": "norwest-watching-2027",
+          "stance": "supports",
+          "claim": "Norwest's India team favours hospital chains that can raise money to expand, makers of complex drugs such as peptides, and precision-engineering manufacturers.",
+          "quote": "Corporate chains are able to expand faster with access to capital and garner market share.",
+          "speaker": "Shiv Chaudhary, Nikhil Kookada, Ankit Prasad"
         }
       ],
       "sectors": [
@@ -2470,31 +4438,42 @@
           "side": "beneficiary",
           "sector": "Industrials",
           "sub_sector": "Indian capital goods and engineering",
-          "mechanism": "Morgan Stanley favours industrials on rising private investment (as reported by IBTimes Australia).",
+          "mechanism": "Morgan Stanley favours industrials on rising private investment (as reported by IBTimes Australia). ICICI Direct, Goldman Sachs, JPMorgan and Norwest also favour the group.",
           "basis": "source",
           "source_refs": [
-            "morgan-stanley"
+            "morgan-stanley",
+            "icici-direct",
+            "goldman-sachs",
+            "jpmorgan",
+            "norwest"
           ]
         },
         {
           "side": "beneficiary",
           "sector": "Financials",
           "sub_sector": "Indian private banks and consumer lenders",
-          "mechanism": "Morgan Stanley favours financials (as reported by IBTimes Australia).",
+          "mechanism": "Morgan Stanley favours financials (as reported by IBTimes Australia). Goldman Sachs, JPMorgan, Jefferies, Kotak and Motilal Oswal also favour the group as credit grows.",
           "basis": "source",
           "source_refs": [
-            "morgan-stanley"
+            "morgan-stanley",
+            "goldman-sachs",
+            "jpmorgan",
+            "jefferies",
+            "kotak-amc",
+            "motilal-oswal"
           ]
         },
         {
           "side": "beneficiary",
           "sector": "Consumer Discretionary",
           "sub_sector": "Indian consumer companies serving higher-income households",
-          "mechanism": "Morgan Stanley favours consumer discretionary; KKR picks higher-income consumption.",
+          "mechanism": "Morgan Stanley favours consumer discretionary; KKR picks higher-income consumption. JPMorgan and Kotak also favour consumer companies.",
           "basis": "source",
           "source_refs": [
             "morgan-stanley",
-            "kkr"
+            "kkr",
+            "jpmorgan",
+            "kotak-amc"
           ]
         },
         {
@@ -2511,20 +4490,23 @@
           "side": "harmed",
           "sector": "Energy",
           "sub_sector": "Indian energy companies",
-          "mechanism": "On Morgan Stanley's avoid list for India in 2027 (as reported by IBTimes Australia); the report does not give its reason.",
+          "mechanism": "On Morgan Stanley's avoid list for India in 2027 (as reported by IBTimes Australia); the report does not give its reason. Jefferies is underweight too.",
           "basis": "source",
           "source_refs": [
-            "morgan-stanley"
+            "morgan-stanley",
+            "jefferies"
           ]
         },
         {
           "side": "harmed",
           "sector": "Materials",
           "sub_sector": "Indian metals and materials",
-          "mechanism": "On Morgan Stanley's avoid list for India in 2027 (as reported by IBTimes Australia); the report does not give its reason.",
+          "mechanism": "On Morgan Stanley's avoid list for India in 2027 (as reported by IBTimes Australia); the report does not give its reason. Goldman Sachs and Jefferies are underweight too.",
           "basis": "source",
           "source_refs": [
-            "morgan-stanley"
+            "morgan-stanley",
+            "goldman-sachs",
+            "jefferies"
           ]
         },
         {
@@ -2541,10 +4523,66 @@
           "side": "harmed",
           "sector": "Health Care",
           "sub_sector": "Indian health care and pharmaceuticals",
-          "mechanism": "On Morgan Stanley's avoid list for India in 2027 (as reported by IBTimes Australia); the report does not give its reason.",
+          "mechanism": "On Morgan Stanley's avoid list for India in 2027 (as reported by IBTimes Australia); the report does not give its reason. Goldman Sachs is underweight too. Several sources like hospitals.",
           "basis": "source",
           "source_refs": [
-            "morgan-stanley"
+            "morgan-stanley",
+            "goldman-sachs"
+          ]
+        },
+        {
+          "side": "beneficiary",
+          "sector": "Health Care",
+          "sub_sector": "Indian hospitals",
+          "mechanism": "Jefferies, JPMorgan and Norwest favour hospital chains. Morgan Stanley and Goldman Sachs are negative on the wider health-care sector.",
+          "basis": "source",
+          "source_refs": [
+            "jefferies",
+            "jpmorgan",
+            "norwest"
+          ]
+        },
+        {
+          "side": "beneficiary",
+          "sector": "Utilities",
+          "sub_sector": "Indian power companies",
+          "mechanism": "Goldman Sachs, JPMorgan and Jefferies favour them. Morgan Stanley is negative on Indian utilities.",
+          "basis": "source",
+          "source_refs": [
+            "goldman-sachs",
+            "jpmorgan",
+            "jefferies"
+          ]
+        },
+        {
+          "side": "beneficiary",
+          "sector": "Information Technology",
+          "sub_sector": "Indian electronics manufacturing",
+          "mechanism": "ICICI Direct names electronics assembly as a lasting growth area.",
+          "basis": "source",
+          "source_refs": [
+            "icici-direct"
+          ]
+        },
+        {
+          "side": "harmed",
+          "sector": "Information Technology",
+          "sub_sector": "Indian IT services (contested)",
+          "mechanism": "Jefferies and Goldman Sachs are underweight the group. Morgan Stanley is positive on it.",
+          "basis": "source",
+          "source_refs": [
+            "jefferies",
+            "goldman-sachs"
+          ]
+        },
+        {
+          "side": "harmed",
+          "sector": "Consumer Staples",
+          "sub_sector": "Indian consumer staples",
+          "mechanism": "Jefferies is underweight the group.",
+          "basis": "source",
+          "source_refs": [
+            "jefferies"
           ]
         }
       ],
@@ -2554,9 +4592,10 @@
           "ticker": "ICICIBANK",
           "exchange": "NSE",
           "side": "beneficiary",
-          "note": "On Morgan Stanley's preferred list for India (as reported by IBTimes Australia).",
+          "note": "On Morgan Stanley's preferred list for India (as reported by IBTimes Australia). Also on JPMorgan's list of 33 preferred Indian shares.",
           "source_refs": [
-            "morgan-stanley"
+            "morgan-stanley",
+            "jpmorgan"
           ]
         },
         {
@@ -2564,9 +4603,170 @@
           "ticker": "BAJFINANCE",
           "exchange": "NSE",
           "side": "beneficiary",
-          "note": "A Morgan Stanley key pick for India (as reported by IBTimes Australia).",
+          "note": "A Morgan Stanley key pick for India (as reported by IBTimes Australia). Also on JPMorgan's list of 33 preferred Indian shares.",
           "source_refs": [
-            "morgan-stanley"
+            "morgan-stanley",
+            "jpmorgan"
+          ]
+        },
+        {
+          "name": "HDFC Bank",
+          "ticker": "HDFCBANK",
+          "exchange": "NSE",
+          "side": "beneficiary",
+          "note": "On both Jefferies' list of top picks and JPMorgan's list of 33 preferred Indian shares.",
+          "source_refs": [
+            "jefferies",
+            "jpmorgan"
+          ]
+        },
+        {
+          "name": "Max Healthcare Institute",
+          "ticker": "MAXHEALTH",
+          "exchange": "NSE",
+          "side": "beneficiary",
+          "note": "On both Jefferies' list of top picks and JPMorgan's list of 33 preferred Indian shares.",
+          "source_refs": [
+            "jefferies",
+            "jpmorgan"
+          ]
+        },
+        {
+          "name": "TVS Motor",
+          "ticker": "TVSMOTOR",
+          "exchange": "NSE",
+          "side": "beneficiary",
+          "note": "On both Jefferies' list of top picks and JPMorgan's list of 33 preferred Indian shares.",
+          "source_refs": [
+            "jefferies",
+            "jpmorgan"
+          ]
+        },
+        {
+          "name": "Eternal",
+          "ticker": "ETERNAL",
+          "exchange": "NSE",
+          "side": "beneficiary",
+          "note": "On both Jefferies' list of top picks and JPMorgan's list of 33 preferred Indian shares.",
+          "source_refs": [
+            "jefferies",
+            "jpmorgan"
+          ]
+        },
+        {
+          "name": "Bharti Airtel",
+          "ticker": "BHARTIARTL",
+          "exchange": "NSE",
+          "side": "beneficiary",
+          "note": "One of Jefferies' ten top picks for India.",
+          "source_refs": [
+            "jefferies"
+          ]
+        },
+        {
+          "name": "Larsen & Toubro",
+          "ticker": "LT",
+          "exchange": "NSE",
+          "side": "beneficiary",
+          "note": "On JPMorgan's preferred list; ICICI Direct names it for rail, grid and nuclear building work.",
+          "source_refs": [
+            "jpmorgan",
+            "icici-direct"
+          ]
+        },
+        {
+          "name": "Hitachi Energy India",
+          "ticker": "POWERINDIA",
+          "exchange": "NSE",
+          "side": "beneficiary",
+          "note": "On JPMorgan's preferred list; ICICI Direct names it as a supplier to the power-grid build-out.",
+          "source_refs": [
+            "jpmorgan",
+            "icici-direct"
+          ]
+        },
+        {
+          "name": "Titan Company",
+          "ticker": "TITAN",
+          "exchange": "NSE",
+          "side": "beneficiary",
+          "note": "On JPMorgan's preferred list and one of Motilal Oswal's picks for 2027.",
+          "source_refs": [
+            "jpmorgan",
+            "motilal-oswal"
+          ]
+        },
+        {
+          "name": "Lenskart Solutions",
+          "ticker": "LENSKART",
+          "exchange": "NSE",
+          "side": "beneficiary",
+          "note": "On JPMorgan's preferred list and one of Motilal Oswal's picks for 2027.",
+          "source_refs": [
+            "jpmorgan",
+            "motilal-oswal"
+          ]
+        },
+        {
+          "name": "Adani Ports and SEZ",
+          "ticker": "ADANIPORTS",
+          "exchange": "NSE",
+          "side": "beneficiary",
+          "note": "On JPMorgan's preferred list and one of Motilal Oswal's picks for 2027.",
+          "source_refs": [
+            "jpmorgan",
+            "motilal-oswal"
+          ]
+        },
+        {
+          "name": "Gokaldas Exports",
+          "ticker": "GOKEX",
+          "exchange": "NSE",
+          "side": "beneficiary",
+          "note": "One of Motilal Oswal's picks; ICICI Direct names it as a gainer from US tariff relief for clothing exporters.",
+          "source_refs": [
+            "motilal-oswal",
+            "icici-direct"
+          ]
+        },
+        {
+          "name": "Bharat Electronics",
+          "ticker": "BEL",
+          "exchange": "NSE",
+          "side": "beneficiary",
+          "note": "On JPMorgan's list of 33 preferred Indian shares.",
+          "source_refs": [
+            "jpmorgan"
+          ]
+        },
+        {
+          "name": "Wipro",
+          "ticker": "WIPRO",
+          "exchange": "NSE",
+          "side": "harmed",
+          "note": "One of five Indian shares that JPMorgan rates underweight.",
+          "source_refs": [
+            "jpmorgan"
+          ]
+        },
+        {
+          "name": "HCL Technologies",
+          "ticker": "HCLTECH",
+          "exchange": "NSE",
+          "side": "harmed",
+          "note": "One of five Indian shares that JPMorgan rates underweight.",
+          "source_refs": [
+            "jpmorgan"
+          ]
+        },
+        {
+          "name": "NMDC",
+          "ticker": "NMDC",
+          "exchange": "NSE",
+          "side": "harmed",
+          "note": "One of five Indian shares that JPMorgan rates underweight.",
+          "source_refs": [
+            "jpmorgan"
           ]
         }
       ],
@@ -2587,13 +4787,27 @@
           "trigger": "A renewed jump in oil prices, since India imports most of its oil.",
           "basis": "inference",
           "source_refs": []
+        },
+        {
+          "trigger": "Crude oil rising toward $100 a barrel or foreign investors selling again: two of the main risks ICICI Direct lists.",
+          "basis": "source",
+          "source_refs": [
+            "icici-direct"
+          ]
+        },
+        {
+          "trigger": "El Nino pushing Indian food prices up further. Nomura says it is already doing so.",
+          "basis": "source",
+          "source_refs": [
+            "nomura"
+          ]
         }
       ],
       "hype_cycle": {
         "phase": "slope_of_enlightenment",
         "position": "early",
         "basis": "inference",
-        "rationale": "Our inference, not Gartner's; this is not a technology. Sources describe a recovery in earnings and investment, and the detailed case rests on one house read through a press report: the rubric's Slope of Enlightenment, early."
+        "rationale": "Our inference, not Gartner's; this is not a technology. After two years behind the rest of Asia, sources describe a recovery in earnings, Goldman Sachs has just turned positive, and foreign investors have only started to return: the rubric's Slope of Enlightenment, early."
       },
       "first_seen": "2026-12-28",
       "updated": "2026-12-28"
@@ -2677,6 +4891,41 @@
           "stance": "challenges",
           "claim": "Its energy manager calls the sector's outlook solid and favours low-cost producers.",
           "quote": "the outlook for the energy sector is solid"
+        },
+        {
+          "source_id": "nomura",
+          "doc_id": "nomura-macro-2027",
+          "stance": "supports",
+          "claim": "Nomura assumes Brent oil falls to an average of $84 a barrel in 2027.",
+          "quote": "The oil price follows the futures curve, with Brent falling to an average of $84/bbl in 2027",
+          "speaker": "Rob Subbaraman"
+        },
+        {
+          "source_id": "rabobank",
+          "doc_id": "rabobank-agri-2027",
+          "stance": "challenges",
+          "claim": "Rabobank thinks diesel will stay dear for farmers and doubts prices return to normal in 2027.",
+          "quote": "a broad return to normal diesel pricing in 2027 unlikely",
+          "speaker": "Carlos Mera"
+        },
+        {
+          "source_id": "pictet",
+          "doc_id": "pictet-outlook-2027",
+          "stance": "mixed",
+          "claim": "Pictet AM warns that any worsening of the wars in the Middle East or Ukraine could send oil back toward $150 a barrel."
+        },
+        {
+          "source_id": "allianz-gi",
+          "doc_id": "allianz-gi-outlook-2027",
+          "stance": "challenges",
+          "claim": "Allianz GI says oil still has support from tight supply."
+        },
+        {
+          "source_id": "barclays",
+          "doc_id": "barclays-pb-outlook-2027",
+          "stance": "mixed",
+          "claim": "Barclays Private Bank says growth in 2027 depends heavily on energy prices and on AI investment.",
+          "quote": "energy prices and AI-related investment will have a large bearing on growth in 2027"
         }
       ],
       "sectors": [
@@ -2752,6 +5001,13 @@
           "basis": "source",
           "source_refs": [
             "jpmorgan"
+          ]
+        },
+        {
+          "trigger": "A worsening of the Middle East or Ukraine wars, which Pictet AM says could take oil back toward $150 a barrel.",
+          "basis": "source",
+          "source_refs": [
+            "pictet"
           ]
         }
       ],
@@ -2833,6 +5089,43 @@
           "doc_id": "blackrock-2027-trustnet",
           "stance": "challenges",
           "claim": "Says Treasuries, gold and bitcoin all failed to protect portfolios in recent sell-offs of risky assets (as reported by Trustnet)."
+        },
+        {
+          "source_id": "pictet",
+          "doc_id": "pictet-outlook-2027",
+          "stance": "supports",
+          "claim": "Pictet AM is adding to gold and the Swiss franc as insurance.",
+          "quote": "Add to holdings of gold and the Swiss franc as insurance against any unexpected volatility"
+        },
+        {
+          "source_id": "kotak-amc",
+          "doc_id": "kotak-amc-outlook-2027",
+          "stance": "supports",
+          "claim": "Kotak Mutual Fund stays overweight gold and trades silver more actively.",
+          "quote": "The asset-allocation view remains overweight gold, while maintaining a tactical approach to silver.",
+          "speaker": "Nilesh Shah"
+        },
+        {
+          "source_id": "lombard-odier",
+          "doc_id": "lombard-odier-outlook-2027",
+          "stance": "supports",
+          "claim": "Lombard Odier holds gold and liquid alternative funds to spread risk.",
+          "quote": "For diversification, we keep exposure to gold and liquid alternative investments."
+        },
+        {
+          "source_id": "standard-chartered",
+          "doc_id": "sc-wm-outlook-2027",
+          "stance": "challenges",
+          "claim": "Standard Chartered has cut gold to neutral and lowered its price targets for the next 3 and 12 months.",
+          "quote": "We move gold to a Neutral allocation",
+          "speaker": "Steve Brice and team",
+          "locator": "p.21"
+        },
+        {
+          "source_id": "allianz-gi",
+          "doc_id": "allianz-gi-outlook-2027",
+          "stance": "mixed",
+          "claim": "Allianz GI keeps some gold for budget deficits and central-bank buying, but says the case is weaker than two to three years ago, when yields after inflation were low and the dollar was falling."
         }
       ],
       "sectors": [
@@ -2976,6 +5269,50 @@
           "doc_id": "ms-india-2027-ibtimes",
           "stance": "challenges",
           "claim": "In India specifically, lists health care among the sectors it avoids for 2027 (as reported by IBTimes Australia)."
+        },
+        {
+          "source_id": "bnp-paribas",
+          "doc_id": "bnpp-wm-themes-2027",
+          "stance": "supports",
+          "claim": "BNP Paribas Wealth Management expects health care to be one of the big winners from the use of AI, across drugs, devices and genomics.",
+          "quote": "the Health Care sector to be large beneficiary of the widespread implementation of Artificial Intelligence"
+        },
+        {
+          "source_id": "rbc",
+          "doc_id": "rbc-us-equities-2027",
+          "stance": "supports",
+          "claim": "RBC is overweight health care, which has beaten the market since technology shares peaked in October 2026.",
+          "quote": "Financials and health care have outperformed since technology peaked in early October",
+          "speaker": "Lori Calvasina"
+        },
+        {
+          "source_id": "man-group",
+          "doc_id": "man-balancing-act-2027",
+          "stance": "supports",
+          "claim": "Man Group includes health care among the cheaper, higher-yielding US sectors it prefers.",
+          "speaker": "Kristina Hooper"
+        },
+        {
+          "source_id": "a16z",
+          "doc_id": "a16z-big-ideas-2027-1",
+          "stance": "supports",
+          "claim": "a16z expects 2027 to be a turning point for brain medicine, as AI, brain sensors and new ways to deliver drugs come together.",
+          "quote": "Advances in AI, neural interfaces, and drug delivery are opening the gates to the brain",
+          "speaker": "Zak Doric"
+        },
+        {
+          "source_id": "goldman-sachs",
+          "doc_id": "goldman-india-2027",
+          "stance": "mixed",
+          "claim": "Goldman Sachs is underweight health care within India, even as it raises India overall."
+        },
+        {
+          "source_id": "norwest",
+          "doc_id": "norwest-watching-2027",
+          "stance": "supports",
+          "claim": "Norwest says large drug makers facing patent expiries are choosing to buy late-stage drugs over early research platforms, and that Chinese biotech companies now compete directly for that money.",
+          "quote": "pushing companies to prioritize late-stage, de-risked assets over platform investments",
+          "speaker": "Tiba Aynechi"
         }
       ],
       "sectors": [
@@ -2983,11 +5320,13 @@
           "side": "beneficiary",
           "sector": "Health Care",
           "sub_sector": "Biotechnology",
-          "mechanism": "Fidelity's health-care manager and KKR expect deals as large drug makers replace expiring patents.",
+          "mechanism": "Fidelity's health-care manager and KKR expect deals as large drug makers replace expiring patents. BNP Paribas expects AI to help; Norwest says buyers now want late-stage drugs, not early platforms.",
           "basis": "source",
           "source_refs": [
             "fidelity",
-            "kkr"
+            "kkr",
+            "bnp-paribas",
+            "norwest"
           ]
         },
         {
@@ -3041,6 +5380,26 @@
           "source_refs": [
             "fidelity"
           ]
+        },
+        {
+          "side": "beneficiary",
+          "sector": "Health Care",
+          "sub_sector": "Medical technology and genomics",
+          "mechanism": "BNP Paribas expects AI to help both. Fidelity's manager is less keen on medical devices.",
+          "basis": "source",
+          "source_refs": [
+            "bnp-paribas"
+          ]
+        },
+        {
+          "side": "beneficiary",
+          "sector": "Health Care",
+          "sub_sector": "Brain and nerve disease medicines",
+          "mechanism": "a16z expects better ways to carry drugs into the brain to matter in 2027.",
+          "basis": "source",
+          "source_refs": [
+            "a16z"
+          ]
         }
       ],
       "companies": [
@@ -3049,9 +5408,10 @@
           "ticker": "LLY",
           "exchange": "NYSE",
           "side": "beneficiary",
-          "note": "Capital Group's Martin Romo cites it among health-care names with reasonable valuations outside AI.",
+          "note": "Capital Group's Martin Romo cites it among health-care names with reasonable valuations outside AI. a16z names it among companies developing medicines carried into the brain.",
           "source_refs": [
-            "capital-group"
+            "capital-group",
+            "a16z"
           ]
         },
         {
@@ -3062,6 +5422,36 @@
           "note": "Capital Group's Martin Romo cites it cutting some prior authorisations from eight hours to 30 seconds with AI.",
           "source_refs": [
             "capital-group"
+          ]
+        },
+        {
+          "name": "Arrowhead Pharmaceuticals",
+          "ticker": "ARWR",
+          "exchange": "NASDAQ",
+          "side": "beneficiary",
+          "note": "a16z names it among companies developing medicines carried into the brain.",
+          "source_refs": [
+            "a16z"
+          ]
+        },
+        {
+          "name": "Denali Therapeutics",
+          "ticker": "DNLI",
+          "exchange": "NASDAQ",
+          "side": "beneficiary",
+          "note": "a16z names it among companies developing medicines carried into the brain.",
+          "source_refs": [
+            "a16z"
+          ]
+        },
+        {
+          "name": "Alector",
+          "ticker": "ALEC",
+          "exchange": "NASDAQ",
+          "side": "beneficiary",
+          "note": "a16z names it among companies developing medicines carried into the brain.",
+          "source_refs": [
+            "a16z"
           ]
         }
       ],
@@ -3096,11 +5486,11 @@
     {
       "theme_id": "physical-ai-and-robots",
       "title": "Physical AI: robots leave the lab",
-      "summary": "AI is moving from screens into machines: factory robots, self-driving vehicles, warehouse automation. Two houses back it as an investment theme, and Gartner places it at the top of the hype curve.",
+      "summary": "AI is moving from screens into machines: factory robots, self-driving vehicles, warehouse automation. Citi, Goldman Sachs, BNP Paribas and several venture firms back it, Kleiner Perkins thinks it will take longer, and Gartner places it at the top of the hype curve.",
       "category": "technology",
-      "consensus": "emerging",
+      "consensus": "contested",
       "what_is_changing": "Citi notes that 90% of manufacturing tasks are still done by pre-programmed robots, which is the opening for robots that can learn. Goldman Sachs lists physical AI among its Asian growth picks. Howard Marks points to driverless cars as AI replacing a job outright.",
-      "why_now": "Gartner Japan's infrastructure hype cycle of September 2026 put physical AI straight in at the Peak of Inflated Expectations (as reported by BigGo Finance). Expectations are high and it is early.",
+      "why_now": "Gartner Japan's infrastructure hype cycle of September 2026 put physical AI straight in at the Peak of Inflated Expectations (as reported by BigGo Finance). Bessemer expects the first working installations of many new systems in 2027 and faster sales in 2028. Expectations are high and it is early.",
       "views": [
         {
           "source_id": "citi-wealth",
@@ -3123,6 +5513,66 @@
           "claim": "Howard Marks's memo describes AI replacing whole tasks, with drivers among those exposed, and names Waymo.",
           "quote": "This is labor replacement at the task level. Not assistance – replacement.",
           "locator": "p.6"
+        },
+        {
+          "source_id": "bnp-paribas",
+          "doc_id": "bnpp-wm-themes-2027",
+          "stance": "supports",
+          "claim": "BNP Paribas Wealth Management names autonomous machines as one of six themes for 2027.",
+          "quote": "a new era of autonomy in industrial and humanoid robots, self-driving cars as well as military and civil drones"
+        },
+        {
+          "source_id": "a16z",
+          "doc_id": "a16z-big-ideas-2027-1",
+          "stance": "supports",
+          "claim": "a16z expects physical AI to spread across hands-on work, with factories and tools designed around machines and not people.",
+          "quote": "we expect physical AI to spread across the many hands-on tasks",
+          "speaker": "Eva Steinman, Daisy Wolf"
+        },
+        {
+          "source_id": "bessemer",
+          "doc_id": "bessemer-physical-ai-2027",
+          "stance": "supports",
+          "claim": "Bessemer expects the first working installations of many new physical AI systems in 2027 and faster sales growth in 2028. It thinks factories and other business sites come first and homes later.",
+          "speaker": "Talia Goldberg"
+        },
+        {
+          "source_id": "founders-fund",
+          "doc_id": "founders-fund-factory-2027",
+          "stance": "supports",
+          "claim": "Founders Fund's Delian Asparouhov, who also co-founded a space manufacturing company, says 2027 is the year AI moves from software into factories, vehicles and robots.",
+          "quote": "2027 is going to be the insane year",
+          "speaker": "Delian Asparouhov"
+        },
+        {
+          "source_id": "y-combinator",
+          "doc_id": "yc-rfs-winter-2027",
+          "stance": "supports",
+          "claim": "Y Combinator is asking for US robot makers, noting that US robot installations rose 12% to 38,400 in 2025.",
+          "quote": "The U.S. installed 38,400 industrial robots in 2025, up 12 percent"
+        },
+        {
+          "source_id": "sapphire",
+          "doc_id": "sapphire-predictions-2027",
+          "stance": "supports",
+          "claim": "Sapphire Ventures expects the first physical AI company valued at $100 billion in 2027; $45.3 billion went into the field in 2026, up 98%.",
+          "quote": "we think the category gets its first $100B valuation in 2027",
+          "speaker": "Jai Das, Kevin Burke"
+        },
+        {
+          "source_id": "kleiner-perkins",
+          "doc_id": "kleiner-brainstorm-2026",
+          "stance": "challenges",
+          "claim": "Kleiner Perkins' Mamoon Hamid thinks robotics will take longer, because the physical world does not forgive mistakes.",
+          "speaker": "Mamoon Hamid"
+        },
+        {
+          "source_id": "bessemer",
+          "doc_id": "bessemer-physical-ai-predicts-2026",
+          "stance": "supports",
+          "claim": "Bessemer expects defence robotics to produce the first robot companies to list at $50 billion or more, and early profits to go to companies that build the whole system, not just the AI model.",
+          "quote": "Defense robotics will produce the first $50B+ IPOs in the category.",
+          "speaker": "Jeremy Levine, Talia Goldberg and others"
         }
       ],
       "sectors": [
@@ -3130,11 +5580,15 @@
           "side": "beneficiary",
           "sector": "Industrials",
           "sub_sector": "Industrial machinery: robots and factory automation",
-          "mechanism": "Citi and Goldman both name physical AI; robot makers are the direct listed exposure.",
+          "mechanism": "Citi and Goldman both name physical AI; robot makers are the direct listed exposure. Bessemer expects factories and other business sites to come before homes; Y Combinator and Founders Fund also point to factories.",
           "basis": "source",
           "source_refs": [
             "citi-wealth",
-            "goldman-sachs"
+            "goldman-sachs",
+            "bnp-paribas",
+            "bessemer",
+            "y-combinator",
+            "founders-fund"
           ]
         },
         {
@@ -3164,6 +5618,27 @@
           "source_refs": [
             "citi-wealth"
           ]
+        },
+        {
+          "side": "beneficiary",
+          "sector": "Industrials",
+          "sub_sector": "Drones, self-driving vehicles and defence robots",
+          "mechanism": "BNP Paribas names drones and self-driving cars; Bessemer expects defence robotics to produce the first very large listings.",
+          "basis": "source",
+          "source_refs": [
+            "bnp-paribas",
+            "bessemer"
+          ]
+        },
+        {
+          "side": "harmed",
+          "sector": "Consumer Discretionary",
+          "sub_sector": "Home robots",
+          "mechanism": "Bessemer expects businesses to adopt robots well before homes do.",
+          "basis": "inference",
+          "source_refs": [
+            "bessemer"
+          ]
         }
       ],
       "companies": [
@@ -3175,6 +5650,16 @@
           "note": "Named in Howard Marks's memo as the driverless-car example.",
           "source_refs": [
             "oaktree"
+          ]
+        },
+        {
+          "name": "Amazon",
+          "ticker": "AMZN",
+          "exchange": "NASDAQ",
+          "side": "beneficiary",
+          "note": "a16z cites it as a company that bought a robot maker and now runs a million robots.",
+          "source_refs": [
+            "a16z"
           ]
         }
       ],
@@ -3188,6 +5673,13 @@
           "trigger": "A serious safety failure that leads to tighter rules.",
           "basis": "inference",
           "source_refs": []
+        },
+        {
+          "trigger": "First working installations slipping past 2027. Bessemer expects them in 2027, with faster sales in 2028.",
+          "basis": "source",
+          "source_refs": [
+            "bessemer"
+          ]
         }
       ],
       "hype_cycle": {
@@ -3276,6 +5768,98 @@
           "stance": "challenges",
           "claim": "Says Indian IT services could be a surprise winner in 2027 (as reported by IBTimes Australia).",
           "quote": "could prove a dark horse"
+        },
+        {
+          "source_id": "rbc",
+          "doc_id": "rbc-tech-trends-2027",
+          "stance": "mixed",
+          "claim": "RBC expects software companies that are willing to change their own per-user pricing to win, and expects more mergers in 2027.",
+          "quote": "2027 to reward incumbents willing to disrupt their own seat-based models",
+          "speaker": "Matthew Hedberg, Srini Pajjuri, Ashish Sabadra"
+        },
+        {
+          "source_id": "carlyle",
+          "doc_id": "carlyle-credit-2027",
+          "stance": "supports",
+          "claim": "Carlyle says doubts about AI pulled down values across the whole software sector, including sound companies, which shows lenders were less spread out than they thought.",
+          "speaker": "Mark Jenkins",
+          "locator": "p.1"
+        },
+        {
+          "source_id": "sequoia",
+          "doc_id": "sequoia-ai-ascent-2026",
+          "stance": "supports",
+          "claim": "Sequoia says AI will change office work as much as machines changed manual work.",
+          "quote": "AI is about to do to cognitive work what the Industrial Revolution did to manual labor."
+        },
+        {
+          "source_id": "menlo-ventures",
+          "doc_id": "menlo-enterprise-ai-2026",
+          "stance": "mixed",
+          "claim": "Menlo Ventures estimates AI takes about 2 points off growth in business software, slowing it from about 13% to 11%. It finds little evidence that core systems are being replaced.",
+          "quote": "Value moves to the app layer as companies emerge",
+          "speaker": "Tim Tully, Joff Redfern, Deedy Das, Derek Xiao"
+        },
+        {
+          "source_id": "insight-partners",
+          "doc_id": "insight-predictions-2027",
+          "stance": "challenges",
+          "claim": "Insight Partners does not accept that subscription software is finished, though it says weaker switching costs may start to show in customer retention in 2027.",
+          "quote": "We are not believers that SaaS is dead.",
+          "speaker": "Ryan Hinkle"
+        },
+        {
+          "source_id": "kleiner-perkins",
+          "doc_id": "kleiner-brainstorm-2026",
+          "stance": "supports",
+          "claim": "Kleiner Perkins' Ilya Fushman doubts that pure subscription software companies survive unless they add AI to the data they hold.",
+          "speaker": "Ilya Fushman"
+        },
+        {
+          "source_id": "general-catalyst",
+          "doc_id": "gc-resilience-2026",
+          "stance": "supports",
+          "claim": "General Catalyst's Hemant Taneja and co-author Bob Sternfels say software sold per user for work AI can do has less certain income, and that software companies bought with heavy debt in 2021 are most exposed.",
+          "speaker": "Hemant Taneja, Bob Sternfels"
+        },
+        {
+          "source_id": "sapphire",
+          "doc_id": "sapphire-predictions-2027",
+          "stance": "supports",
+          "claim": "Sapphire Ventures predicts Anthropic uses its shares to buy a large software company in 2027. It notes Salesforce's value is down 61% since the end of 2024.",
+          "quote": "We think at least one major deal gets done.",
+          "speaker": "Jai Das, Kevin Burke"
+        },
+        {
+          "source_id": "iconiq",
+          "doc_id": "iconiq-state-of-ai-2026",
+          "stance": "mixed",
+          "claim": "ICONIQ's survey of software builders expects AI products to be about 53% of their revenue by 2027, from 32% in 2025. Almost half say agents still need a person on at least 30% of tasks.",
+          "quote": "Closing the distance between deploying an agent and trusting it unattended is what the next stage of development is about."
+        },
+        {
+          "source_id": "nea",
+          "doc_id": "nea-neolabs-2026",
+          "stance": "supports",
+          "claim": "NEA expects the next big AI winners to be specialist labs with their own data, for example in biotech or robotics, and says computing power alone no longer protects a company.",
+          "quote": "The next generation of AI companies that deliver venture-like outcomes will likely be Neolabs",
+          "speaker": "Thomas Joshi, Madison Faulkner, Lila Tretikov, Andrew Schoen"
+        },
+        {
+          "source_id": "a16z",
+          "doc_id": "a16z-big-ideas-2027-2",
+          "stance": "supports",
+          "claim": "a16z expects buyers to stop accepting a purchased tool as an answer and to ask what work got done.",
+          "quote": "will stop being a sufficient answer",
+          "speaker": "Stephenie Zhang"
+        },
+        {
+          "source_id": "peak-xv",
+          "doc_id": "peak-xv-equalizer-2026",
+          "stance": "supports",
+          "claim": "Peak XV expects AI to bring down the price of services sold by experts, such as tutoring, money advice and basic health care. It estimates an AI voice tutor in India could cost under ₹50 a month in a little over two years.",
+          "quote": "We believe AI has the potential to be the biggest equalizer of them all.",
+          "speaker": "Mohit Bhatnagar, Rishen Kapoor"
         }
       ],
       "sectors": [
@@ -3283,23 +5867,26 @@
           "side": "harmed",
           "sector": "Information Technology",
           "sub_sector": "Application software without proprietary data",
-          "mechanism": "Citi, PIMCO and KKR all flag software that AI can replace or undercut.",
+          "mechanism": "Citi, PIMCO and KKR all flag software that AI can replace or undercut. General Catalyst says income from per-user software is less certain; Kleiner Perkins doubts pure subscription software survives.",
           "basis": "source",
           "source_refs": [
             "citi-wealth",
             "pimco",
-            "kkr"
+            "kkr",
+            "general-catalyst",
+            "kleiner-perkins"
           ]
         },
         {
           "side": "harmed",
           "sector": "Industrials",
           "sub_sector": "Professional services: consulting, legal and staffing support",
-          "mechanism": "KKR lists professional services; Howard Marks names law, finance and consulting work.",
+          "mechanism": "KKR lists professional services; Howard Marks names law, finance and consulting work. Peak XV expects AI to make expert services such as tutoring and money advice much cheaper.",
           "basis": "source",
           "source_refs": [
             "kkr",
-            "oaktree"
+            "oaktree",
+            "peak-xv"
           ]
         },
         {
@@ -3347,11 +5934,13 @@
           "side": "beneficiary",
           "sector": "Information Technology",
           "sub_sector": "Software that owns unique data or can charge for AI features",
-          "mechanism": "Invesco and Fidelity's technology manager expect these companies to gain.",
+          "mechanism": "Invesco and Fidelity's technology manager expect these companies to gain. Menlo Ventures finds little sign of core systems being replaced.",
           "basis": "source",
           "source_refs": [
             "invesco",
-            "fidelity"
+            "fidelity",
+            "menlo-ventures",
+            "general-catalyst"
           ]
         },
         {
@@ -3363,9 +5952,72 @@
           "source_refs": [
             "fidelity"
           ]
+        },
+        {
+          "side": "beneficiary",
+          "sector": "Information Technology",
+          "sub_sector": "Software makers that change their own pricing",
+          "mechanism": "RBC expects them to beat rivals that defend charging per user.",
+          "basis": "source",
+          "source_refs": [
+            "rbc"
+          ]
+        },
+        {
+          "side": "harmed",
+          "sector": "Financials",
+          "sub_sector": "Private-equity owners of, and lenders to, software companies",
+          "mechanism": "Carlyle says values fell across the sector; General Catalyst points to companies bought with heavy debt in 2021.",
+          "basis": "source",
+          "source_refs": [
+            "carlyle",
+            "general-catalyst"
+          ]
         }
       ],
-      "companies": [],
+      "companies": [
+        {
+          "name": "ServiceNow",
+          "ticker": "NOW",
+          "exchange": "NYSE",
+          "side": "beneficiary",
+          "note": "Menlo Ventures' survey shows existing vendors such as ServiceNow gaining share of AI spending in IT teams. Sapphire Ventures names it as a possible takeover target.",
+          "source_refs": [
+            "menlo-ventures",
+            "sapphire"
+          ]
+        },
+        {
+          "name": "Snowflake",
+          "ticker": "SNOW",
+          "exchange": "NYSE",
+          "side": "beneficiary",
+          "note": "Menlo Ventures' survey shows existing vendors such as Snowflake gaining share of AI spending in data teams.",
+          "source_refs": [
+            "menlo-ventures"
+          ]
+        },
+        {
+          "name": "Workday",
+          "ticker": "WDAY",
+          "exchange": "NASDAQ",
+          "side": "beneficiary",
+          "note": "Menlo Ventures' survey shows existing vendors gaining share of AI spending in HR, with little sign of core systems being replaced.",
+          "source_refs": [
+            "menlo-ventures"
+          ]
+        },
+        {
+          "name": "Salesforce",
+          "ticker": "CRM",
+          "exchange": "NYSE",
+          "side": "mixed",
+          "note": "Sapphire Ventures says its market value is down 61% since the end of 2024 and names it as the boldest possible target for Anthropic.",
+          "source_refs": [
+            "sapphire"
+          ]
+        }
+      ],
       "what_would_change_it": [
         {
           "trigger": "Software companies reporting steady renewal rates and seat counts through 2027.",
@@ -3498,6 +6150,22 @@
           "doc_id": "bofa-2027-year-ahead",
           "stance": "challenges",
           "claim": "Favours long-dated US corporate bonds and European corporate bonds."
+        },
+        {
+          "source_id": "allianz-gi",
+          "doc_id": "allianz-gi-outlook-2027",
+          "stance": "supports",
+          "claim": "Allianz GI says the pain is still mostly among the weakest borrowers. The sign to watch in 2027 is stress spreading to the next rungs up (rated single-B and BB), above all in consumer goods, software and communications.",
+          "quote": "Avoiding 'landmines' that can cause permanent capital impairment is fundamental"
+        },
+        {
+          "source_id": "carlyle",
+          "doc_id": "carlyle-credit-2027",
+          "stance": "mixed",
+          "claim": "Carlyle says money flooding into private credit can thin out returns and lender protection, but does not need widespread distress to earn a good return.",
+          "quote": "Strong inflows can increase competition to deploy capital, sometimes compressing spreads and weakening lender protections.",
+          "speaker": "Mark Jenkins",
+          "locator": "p.2"
         }
       ],
       "sectors": [
@@ -3561,6 +6229,26 @@
           "mechanism": "Stress at weaker lenders tends to move business to the strongest banks.",
           "basis": "inference",
           "source_refs": []
+        },
+        {
+          "side": "harmed",
+          "sector": "Consumer Discretionary",
+          "sub_sector": "Highly indebted consumer companies",
+          "mechanism": "Allianz GI lists them among the places where stress could spread next.",
+          "basis": "source",
+          "source_refs": [
+            "allianz-gi"
+          ]
+        },
+        {
+          "side": "harmed",
+          "sector": "Information Technology",
+          "sub_sector": "Highly indebted software companies",
+          "mechanism": "Allianz GI lists them among the places where stress could spread next.",
+          "basis": "source",
+          "source_refs": [
+            "allianz-gi"
+          ]
         }
       ],
       "companies": [
@@ -3668,6 +6356,28 @@
           "doc_id": "gs-2027-global-stocks",
           "stance": "mixed",
           "claim": "Expects selected US consumer companies to gain if oil prices and bond yields fall."
+        },
+        {
+          "source_id": "rbc",
+          "doc_id": "rbc-consumer-2027",
+          "stance": "mixed",
+          "claim": "RBC says the top 10% of earners make up more than half of US spending, but it expects the most relief in 2027 to reach lower-income households, with middle incomes still stretched.",
+          "quote": "Relief is expected to be felt most among lower-income consumers in 2027",
+          "speaker": "Nik Modi, Richard Chamberlain"
+        },
+        {
+          "source_id": "man-group",
+          "doc_id": "man-balancing-act-2027",
+          "stance": "supports",
+          "claim": "Man Group warns that households without investments could fall further behind. It notes about 20% of families were behind on a loan payment in 2025, up from 12% in 2022.",
+          "quote": "those without comparable investments or those unable to acquire similar assets could fall further behind",
+          "speaker": "Kristina Hooper"
+        },
+        {
+          "source_id": "hsg",
+          "doc_id": "hsg-consumer-2027",
+          "stance": "supports",
+          "claim": "HongShan, writing in Chinese, says shoppers are buying at both ends: NIQ data it cites shows over $23 billion moving from mainstream products to cheaper and premium ones in 26 markets in the year to June 2026. Plain mid-priced products lose out."
         }
       ],
       "sectors": [
@@ -3742,6 +6452,36 @@
           "source_refs": [
             "fidelity"
           ]
+        },
+        {
+          "side": "beneficiary",
+          "sector": "Consumer Staples",
+          "sub_sector": "Discount shops and shop-brand goods",
+          "mechanism": "RBC says looking for value has become a lasting habit, even among high earners.",
+          "basis": "source",
+          "source_refs": [
+            "rbc"
+          ]
+        },
+        {
+          "side": "harmed",
+          "sector": "Consumer Staples",
+          "sub_sector": "Alcohol and large packs of snacks",
+          "mechanism": "RBC lists both as losing out as shoppers change what they buy.",
+          "basis": "source",
+          "source_refs": [
+            "rbc"
+          ]
+        },
+        {
+          "side": "harmed",
+          "sector": "Consumer Staples",
+          "sub_sector": "Mid-priced brands with nothing to set them apart",
+          "mechanism": "HongShan says shoppers are moving to both cheaper and better products, which squeezes the middle.",
+          "basis": "source",
+          "source_refs": [
+            "hsg"
+          ]
         }
       ],
       "companies": [
@@ -3773,6 +6513,13 @@
           "trigger": "A fall in share prices cutting spending by higher earners, who own most shares.",
           "basis": "inference",
           "source_refs": []
+        },
+        {
+          "trigger": "Lower-income households getting the most relief in 2027, as RBC expects, which would narrow the gap.",
+          "basis": "source",
+          "source_refs": [
+            "rbc"
+          ]
         }
       ],
       "hype_cycle": {
@@ -3874,6 +6621,29 @@
           "doc_id": "ms-2027-global-outlook",
           "stance": "challenges",
           "claim": "Underweights commodities overall, with gold the exception."
+        },
+        {
+          "source_id": "bny",
+          "doc_id": "bny-outlook-2027",
+          "stance": "supports",
+          "claim": "BNY says real assets such as infrastructure and commodities have done better as inflation rose.",
+          "quote": "Real assets have outperformed as inflation rose."
+        },
+        {
+          "source_id": "carlyle",
+          "doc_id": "carlyle-credit-2027",
+          "stance": "supports",
+          "claim": "Carlyle expects lending backed by physical and financial assets to gain from a lasting change in how credit is provided.",
+          "quote": "Asset-backed finance stands to benefit from a lasting change in how credit is provided.",
+          "speaker": "Mark Jenkins",
+          "locator": "p.5"
+        },
+        {
+          "source_id": "lombard-odier",
+          "doc_id": "lombard-odier-outlook-2027",
+          "stance": "mixed",
+          "claim": "Lombard Odier uses gold and liquid alternatives to spread risk but also expects US government bonds to do better in 2027 as yields fall.",
+          "quote": "US Treasury yields should decline moderately in 2027"
         }
       ],
       "sectors": [
@@ -3931,6 +6701,16 @@
           "source_refs": [
             "wells-fargo-ii"
           ]
+        },
+        {
+          "side": "beneficiary",
+          "sector": "Financials",
+          "sub_sector": "Asset-backed lenders",
+          "mechanism": "Carlyle expects lending backed by assets to gain from a lasting change in how credit is provided.",
+          "basis": "source",
+          "source_refs": [
+            "carlyle"
+          ]
         }
       ],
       "companies": [],
@@ -3965,11 +6745,11 @@
     {
       "theme_id": "ai-content-and-ad-shift",
       "title": "AI floods content: ad money moves to new places",
-      "summary": "AI tools make it cheap to produce games, video and ads. Citrini argues that attention is fixed, so value moves to whoever supplies the tools and owns the audience, and advertising money moves away from traditional search. This is one source's view.",
+      "summary": "AI tools make it cheap to produce games, video and ads, and people now get answers without visiting websites. Citrini, RBC, Theory Ventures and Norwest expect advertising or shopping money to move. They differ on who wins: Citrini sees search losing, while RBC and Theory Ventures expect the large platforms to earn from AI answers.",
       "category": "technology",
       "consensus": "emerging",
       "what_is_changing": "Citrini notes paid-search impressions fell 3% in the third quarter of 2026 (citing Skai), Unity's advertising platform grew 126% year on year, and AppLovin's gaming revenue rose nearly 50% in the third quarter with an adjusted EBITDA margin of 84% (EBITDA is profit before interest, tax and depreciation).",
-      "why_now": "Unity's shares fell 24% in one session after Google showed Project Genie, a tool that generates playable worlds. The market is already repricing who owns content creation.",
+      "why_now": "Unity's shares fell 24% in one session after Google showed Project Genie, a tool that generates playable worlds. The market is already repricing who owns content creation. RBC expects AI chat services to turn to advertising in 2027, and Theory Ventures predicts it reaches 10% of search advertising by the end of the year.",
       "views": [
         {
           "source_id": "citrini",
@@ -3977,6 +6757,38 @@
           "stance": "supports",
           "claim": "Its first trade theme for 2027: value goes to suppliers of content tools and owners of audiences; advertising budgets move to new surfaces; traditional search loses.",
           "quote": "The market for attention is fixed, and therefore largely zero-sum."
+        },
+        {
+          "source_id": "rbc",
+          "doc_id": "rbc-tech-trends-2027",
+          "stance": "supports",
+          "claim": "RBC expects AI chat services to earn more from advertising than from purchases made in the chat. It favours the large platforms and notes that visits to desktop publishers are falling.",
+          "quote": "2027 as the year AI chat services monetize increasingly through advertising rather than transactions",
+          "speaker": "Matthew Hedberg, Srini Pajjuri, Ashish Sabadra"
+        },
+        {
+          "source_id": "theory-ventures",
+          "doc_id": "theory-predictions-2027",
+          "stance": "supports",
+          "claim": "Theory Ventures predicts advertising in AI answers reaches 10% of search advertising, about $25 billion a year, by the end of 2027.",
+          "quote": "AI advertising captures 10% of search ad revenue.",
+          "speaker": "Tomasz Tunguz"
+        },
+        {
+          "source_id": "a16z",
+          "doc_id": "a16z-big-ideas-2027-2",
+          "stance": "supports",
+          "claim": "a16z expects a flood of new AI-made software, writing, music, film and games, and a new consumer platform built around shared AI experiences.",
+          "quote": "Expect an explosion of creative output, from software and writing to art, film, music, and video games",
+          "speaker": "Robert Hackett"
+        },
+        {
+          "source_id": "norwest",
+          "doc_id": "norwest-watching-2027",
+          "stance": "supports",
+          "claim": "Norwest expects shopping done by AI agents to become common in 2027. It says a brand's reputation outside its own site and adverts will decide whether agents consider it at all.",
+          "quote": "Agentic commerce will move into the mainstream, driving billions in legitimate transaction volume.",
+          "speaker": "Jordan Leites, Lauren James"
         }
       ],
       "sectors": [
@@ -4018,6 +6830,47 @@
           "basis": "inference",
           "source_refs": [
             "citrini"
+          ]
+        },
+        {
+          "side": "beneficiary",
+          "sector": "Communication Services",
+          "sub_sector": "Large platforms that add AI search and assistants",
+          "mechanism": "RBC says they can earn from the users they already have; Theory Ventures expects Google to put adverts in AI answers. Citrini sees search advertising losing.",
+          "basis": "source",
+          "source_refs": [
+            "rbc",
+            "theory-ventures"
+          ]
+        },
+        {
+          "side": "beneficiary",
+          "sector": "Communication Services",
+          "sub_sector": "AI entertainment and creation tools",
+          "mechanism": "a16z expects a jump in AI-made content and a new consumer platform built around it.",
+          "basis": "source",
+          "source_refs": [
+            "a16z"
+          ]
+        },
+        {
+          "side": "beneficiary",
+          "sector": "Consumer Discretionary",
+          "sub_sector": "Online shops that accept orders from AI agents",
+          "mechanism": "Norwest says those that do not adapt risk becoming invisible to shoppers.",
+          "basis": "source",
+          "source_refs": [
+            "norwest"
+          ]
+        },
+        {
+          "side": "harmed",
+          "sector": "Communication Services",
+          "sub_sector": "Desktop web publishers",
+          "mechanism": "RBC notes that visits to them are falling as people get answers from AI.",
+          "basis": "source",
+          "source_refs": [
+            "rbc"
           ]
         }
       ],
@@ -4071,6 +6924,16 @@
           "source_refs": [
             "citrini"
           ]
+        },
+        {
+          "name": "Alphabet",
+          "ticker": "GOOGL",
+          "exchange": "NASDAQ",
+          "side": "beneficiary",
+          "note": "Theory Ventures expects Google to earn advertising income from AI answers, on a search business of about $253 billion a year.",
+          "source_refs": [
+            "theory-ventures"
+          ]
         }
       ],
       "what_would_change_it": [
@@ -4089,7 +6952,7 @@
         "phase": "innovation_trigger",
         "position": "early",
         "basis": "inference",
-        "rationale": "Our inference, not Gartner's. One source names it and describes it as starting: the rubric's Innovation Trigger, early. For context, Gartner (as reported) places multimodal AI, the technology that generates video and game worlds, just past the Peak.",
+        "rationale": "Our inference, not Gartner's. Two public-market sources and three venture firms name it and describe it as starting: the rubric's Innovation Trigger, early. For context, Gartner (as reported) places multimodal AI, the technology that generates video and game worlds, just past the Peak.",
         "gartner_ref": "multimodal-ai"
       },
       "first_seen": "2026-12-28",
@@ -4098,10 +6961,10 @@
     {
       "theme_id": "grains-and-el-nino",
       "title": "Grains and El Nino: food supply risk",
-      "summary": "Three houses flag farm commodities for 2027: stocks are falling and an El Nino weather pattern could cut harvests in the first half of the year.",
+      "summary": "Several houses flag farm commodities for 2027: grain stocks are falling and an El Nino weather pattern could cut harvests in the first half of the year. Rabobank agrees on wheat but expects plenty of coffee, and more sugar in the second half.",
       "category": "energy_and_resources",
-      "consensus": "emerging",
-      "what_is_changing": "JPMorgan favours agriculture on falling inventories and El Nino risk in the first half of 2027. BofA prefers metals and grains to oil. PIMCO lists El Nino's effect on food, fertiliser and shipping among its risks.",
+      "consensus": "contested",
+      "what_is_changing": "JPMorgan favours agriculture on falling inventories and El Nino risk in the first half of 2027. BofA prefers metals and grains to oil. PIMCO lists El Nino's effect on food, fertiliser and shipping among its risks. Rabobank forecasts wheat shortfalls of about 4 million tonnes in 2026/27 and 8.5 million in 2027/28, and Nomura says El Nino is already pushing up food prices in India and the Philippines.",
       "why_now": "JPMorgan dates the weather risk to the first half of 2027. Central banks are already raising rates over inflation (see the rates theme), so a rise in food prices would add to that pressure. That last step is our inference.",
       "views": [
         {
@@ -4122,6 +6985,30 @@
           "doc_id": "pimco-cyclical-oct-2026",
           "stance": "supports",
           "claim": "Lists El Nino's effect on food, fertiliser and shipping among the ways the energy and supply shock could worsen."
+        },
+        {
+          "source_id": "rabobank",
+          "doc_id": "rabobank-agri-2027",
+          "stance": "mixed",
+          "claim": "Rabobank forecasts wheat shortfalls of about 4 million tonnes in 2026/27 and 8.5 million in 2027/28. It sees a large coffee surplus, and says more Brazilian sugar could push sugar prices down in the second half.",
+          "quote": "two consecutive years of global production deficits",
+          "speaker": "Carlos Mera"
+        },
+        {
+          "source_id": "nomura",
+          "doc_id": "nomura-macro-2027",
+          "stance": "supports",
+          "claim": "Nomura says El Nino is pushing up food prices in India and the Philippines. In its worse scenario, where oil averages $120 a barrel, a stronger El Nino lifts food prices more widely.",
+          "quote": "The full force of a super El Niño drives up food prices too.",
+          "speaker": "Rob Subbaraman"
+        },
+        {
+          "source_id": "lux",
+          "doc_id": "lux-tail-risks-2026",
+          "stance": "supports",
+          "claim": "Lux Capital's Josh Wolfe gives about a 10% chance, which he says may be high, that the Iran war leads to a fertiliser shortage and a food crisis on the edge of Europe.",
+          "quote": "fertilizer scarcity leads to a food crisis on the periphery of Europe",
+          "speaker": "Josh Wolfe"
         }
       ],
       "sectors": [
@@ -4129,11 +7016,12 @@
           "side": "beneficiary",
           "sector": "Consumer Staples",
           "sub_sector": "Grain growers, handlers and traders",
-          "mechanism": "JPMorgan and BofA favour farm commodities; growers and grain handlers are the listed exposure.",
+          "mechanism": "JPMorgan and BofA favour farm commodities; growers and grain handlers are the listed exposure. Rabobank forecasts wheat shortfalls in both of the next two seasons.",
           "basis": "source",
           "source_refs": [
             "jpmorgan",
-            "bofa"
+            "bofa",
+            "rabobank"
           ]
         },
         {
@@ -4169,6 +7057,26 @@
           "mechanism": "Food costs rise while lower-income customers are already cutting back (see the two-speed consumer theme).",
           "basis": "inference",
           "source_refs": []
+        },
+        {
+          "side": "harmed",
+          "sector": "Materials",
+          "sub_sector": "Potash producers",
+          "mechanism": "Rabobank sees potash prices under the most pressure of the main fertilisers in 2027.",
+          "basis": "source",
+          "source_refs": [
+            "rabobank"
+          ]
+        },
+        {
+          "side": "harmed",
+          "sector": "Consumer Staples",
+          "sub_sector": "Coffee and sugar growers",
+          "mechanism": "Rabobank forecasts a coffee surplus, and more Brazilian sugar in the second half of 2027.",
+          "basis": "source",
+          "source_refs": [
+            "rabobank"
+          ]
         }
       ],
       "companies": [],
@@ -4188,7 +7096,199 @@
         "phase": "innovation_trigger",
         "position": "early",
         "basis": "inference",
-        "rationale": "Our inference, not Gartner's; this is not a technology. Three sources name it and none describes it as widely owned: the rubric's Innovation Trigger, early."
+        "rationale": "Our inference, not Gartner's; this is not a technology. Five public-market sources name it, some only as a risk, and none describes it as widely owned: the rubric's Innovation Trigger, early."
+      },
+      "first_seen": "2026-12-28",
+      "updated": "2026-12-28"
+    },
+    {
+      "theme_id": "new-share-supply-tests-stocks",
+      "title": "A flood of new shares tests the stock market",
+      "summary": "After record listings in 2026, early owners of SpaceX and other newly listed companies become free to sell in 2027. GMO expects the extra supply to weigh on share prices. Goldman Sachs says buy-backs and earnings can absorb much of it, but that this gets harder.",
+      "category": "portfolio",
+      "consensus": "emerging",
+      "what_is_changing": "GMO says about $2 trillion of SpaceX shares will be free to trade by 12 June 2027, and estimates that each 1% rise in the supply of shares cuts the market's total value by about 4%. In June 2026 Goldman Sachs forecast about $700 billion of new shares for 2026 against more than $1 trillion of company buy-backs.",
+      "why_now": "The largest release date falls inside the next six months. Goldman Sachs says there will potentially be a lot more supply in 2027 and beyond, as limits on selling by early investors expire. It still expects earnings growth to carry the market.",
+      "views": [
+        {
+          "source_id": "gmo",
+          "doc_id": "gmo-3q26-letter",
+          "stance": "supports",
+          "claim": "GMO estimates that every 1% rise in the supply of shares cuts the market's value by about 4%. With about $2 trillion of SpaceX shares free to trade from June 2027, it expects returns about 20% below average over 12 to 18 months.",
+          "quote": "On June 12, 2027, the last batch of roughly $2 trillion of SpaceX shares will be released",
+          "speaker": "Ben Inker, John Pease",
+          "locator": "p.3"
+        },
+        {
+          "source_id": "goldman-sachs",
+          "doc_id": "goldman-ipo-supply-2026",
+          "stance": "mixed",
+          "claim": "Goldman Sachs's US strategist says company buybacks can absorb the new shares in 2026, but that this gets harder in 2027 as early holders become free to sell. He still expects earnings to carry the market.",
+          "quote": "the math does get harder in 2027",
+          "speaker": "Ben Snider"
+        }
+      ],
+      "sectors": [
+        {
+          "side": "beneficiary",
+          "sector": "Financials",
+          "sub_sector": "Investment banks and stock exchanges",
+          "mechanism": "Banks earn fees on listings and share sales, and exchanges earn more when more shares trade.",
+          "basis": "inference",
+          "source_refs": [
+            "gmo",
+            "goldman-sachs"
+          ]
+        },
+        {
+          "side": "harmed",
+          "sector": "Information Technology",
+          "sub_sector": "Highly valued AI and growth companies",
+          "mechanism": "GMO expects the added supply, together with weak returns on AI spending, to end what it calls an AI bubble.",
+          "basis": "source",
+          "source_refs": [
+            "gmo"
+          ]
+        },
+        {
+          "side": "harmed",
+          "sector": "Industrials",
+          "sub_sector": "Newly listed space companies",
+          "mechanism": "GMO points to SpaceX shares coming free to trade in large blocks up to June 2027.",
+          "basis": "source",
+          "source_refs": [
+            "gmo"
+          ]
+        }
+      ],
+      "companies": [
+        {
+          "name": "SpaceX",
+          "ticker": null,
+          "exchange": null,
+          "side": "mixed",
+          "note": "GMO says the last batch of roughly $2 trillion of its shares becomes free to trade on 12 June 2027.",
+          "source_refs": [
+            "gmo"
+          ]
+        }
+      ],
+      "what_would_change_it": [
+        {
+          "trigger": "Company buy-backs again exceeding new share sales in the first half of 2027, as Goldman Sachs forecast for 2026.",
+          "basis": "source",
+          "source_refs": [
+            "goldman-sachs"
+          ]
+        },
+        {
+          "trigger": "The June 2027 SpaceX release passing without a fall in the wider market.",
+          "basis": "inference",
+          "source_refs": [
+            "gmo"
+          ]
+        }
+      ],
+      "hype_cycle": {
+        "phase": "innovation_trigger",
+        "position": "mid",
+        "basis": "inference",
+        "rationale": "Our inference, not Gartner's; this is not a technology. Two sources name it, and its largest test is still ahead, in June 2027: the rubric's Innovation Trigger."
+      },
+      "first_seen": "2026-12-28",
+      "updated": "2026-12-28"
+    },
+    {
+      "theme_id": "live-experiences-over-digital",
+      "title": "Live events and travel gain as digital content floods in",
+      "summary": "Blackstone argues that endless digital content, much of it now made by AI, makes real-world experiences scarcer and worth more: sport, concerts, theme parks, cruises and hotels. This is one source's view, and Blackstone owns such businesses.",
+      "category": "consumer",
+      "consensus": "emerging",
+      "what_is_changing": "Blackstone puts live events at about $750 billion, growing about 10% a year to 2030. It says revenue from music tours rose 126% between 2015 and 2025, and that team values in the four main US sports leagues grew about 14% a year over the past decade.",
+      "why_now": "Visitors to Blackstone's US leisure companies rose 16% in the third quarter of 2026 from a year earlier, after falling 8% in the third quarter of 2025. AI is making digital content cheaper at the same time (see the content theme).",
+      "views": [
+        {
+          "source_id": "blackstone",
+          "doc_id": "blackstone-2027-investment-perspectives",
+          "stance": "supports",
+          "claim": "Blackstone says endless digital content makes real-world events scarcer and more valuable. It puts live events at about $750 billion, growing about 10% a year to 2030, and says visitors to its US leisure companies were up 16% in the third quarter of 2026.",
+          "quote": "Digital abundance is increasing the value of scarce physical experiences.",
+          "speaker": "Ken Caplan, Lionel Assant"
+        }
+      ],
+      "sectors": [
+        {
+          "side": "beneficiary",
+          "sector": "Communication Services",
+          "sub_sector": "Live entertainment and sports teams",
+          "mechanism": "Blackstone says scarce live events gain value as digital content becomes plentiful.",
+          "basis": "source",
+          "source_refs": [
+            "blackstone"
+          ]
+        },
+        {
+          "side": "beneficiary",
+          "sector": "Consumer Discretionary",
+          "sub_sector": "Theme parks, cruises and full-service hotels",
+          "mechanism": "Blackstone reports rising park visits, record cruise volumes and hotel revenue up 13% over 90 days.",
+          "basis": "source",
+          "source_refs": [
+            "blackstone"
+          ]
+        },
+        {
+          "side": "harmed",
+          "sector": "Communication Services",
+          "sub_sector": "Digital entertainment without a loyal audience",
+          "mechanism": "If money and time move to live events, digital content that is easy to copy earns less.",
+          "basis": "inference",
+          "source_refs": [
+            "blackstone"
+          ]
+        }
+      ],
+      "companies": [
+        {
+          "name": "Royal Challengers Bengaluru (private)",
+          "ticker": null,
+          "exchange": null,
+          "side": "beneficiary",
+          "note": "Indian Premier League cricket team in which Blackstone recently invested; it cites the league's record 1.2 billion viewers in 2026.",
+          "source_refs": [
+            "blackstone"
+          ]
+        },
+        {
+          "name": "Merlin Entertainments (private)",
+          "ticker": null,
+          "exchange": null,
+          "side": "beneficiary",
+          "note": "Theme-park company that Blackstone names among its businesses serving more than 100 million visitors a year.",
+          "source_refs": [
+            "blackstone"
+          ]
+        }
+      ],
+      "what_would_change_it": [
+        {
+          "trigger": "Park, cruise and concert visits falling for two quarters running.",
+          "basis": "inference",
+          "source_refs": [
+            "blackstone"
+          ]
+        },
+        {
+          "trigger": "A fall in share prices that cuts spending by higher earners (see the two-speed consumer theme).",
+          "basis": "inference",
+          "source_refs": []
+        }
+      ],
+      "hype_cycle": {
+        "phase": "innovation_trigger",
+        "position": "early",
+        "basis": "inference",
+        "rationale": "Our inference, not Gartner's; this is not a technology. One source names it, and that source owns businesses that would gain: the rubric's Innovation Trigger, early."
       },
       "first_seen": "2026-12-28",
       "updated": "2026-12-28"
