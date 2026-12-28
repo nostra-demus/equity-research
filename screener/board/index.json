@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T14:49:29Z",
+  "generated_at": "2026-12-28T15:01:17Z",
   "inbox": [
     {
       "inbox_id": "INB-20261228-499",
@@ -46,6 +46,56 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261228-511",
+      "headline": "25-NSE - VARONIS SYSTEMS INC (0001361113) (Subject)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1361113/000135445726001222/0001354457-26-001222-index.htm",
+      "source_name": "SEC EDGAR — Latest 25-NSE (Delisting Notification)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-28T13:34:54Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "Varonis Systems delisted from Nasdaq per SEC 25-NSE notification, removing trading access and signaling listing-standard failure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Varonis Systems delisted from Nasdaq per SEC 25-NSE notification, removing trading access and signaling listing-standard failure.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 78,
+      "rank_factors": {
+        "materiality": 78,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "regulatory",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "regulatory",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Varonis Systems Inc",
+          "ticker": "VRNS",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -536,6 +586,60 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261228-501",
+      "headline": "Johnson & Johnson Acquires Ollin Biosciences For $2.2 Bln To Expand Ophthalmology Portfolio",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/johnson-johnson-acquires-ollin-biosciences-22-bln-expand-ophthalmology-portfolio",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-28T13:56:58Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "Johnson & Johnson is acquiring Ollin Biosciences for $2.2 billion to expand its portfolio.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Johnson & Johnson is acquiring Ollin Biosciences for $2.2 billion to expand its portfolio.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Johnson & Johnson",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Ollin Biosciences",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1879,104 +1983,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-051",
-      "headline": "G8 Education crashes after $190m private equity takeover collapses",
-      "headline_en": null,
-      "url": "https://www.afr.com/work-and-careers/education/g8-education-crashes-after-190m-private-equity-takeover-collapses-20261228-p61ozq?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T01:03:34Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "The collapse of a $190 million takeover deal is a material event for the target company's valuation and strategic outlook.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "The collapse of a $190 million takeover deal is a material event for the target company's valuation and strategic outlook.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "G8 Education",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-053",
-      "headline": "Last-mile delivery company UniUni leaves packages stranded during holiday rush amid receivership",
-      "headline_en": null,
-      "url": "https://www.theglobeandmail.com/canada/article-delivery-uniuni-leaves-packages-stranded-holiday-rush-receivership/",
-      "source_name": "The Globe and Mail",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T00:53:50Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "The company has entered receivership and is failing to deliver services, indicating a total operational collapse.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "The company has entered receivership and is failing to deliver services, indicating a total operational collapse.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "UniUni",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -325499,76 +325505,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-58d3e0cadc2a",
-      "idea_version": "IDEAV-9f883c0bf98dac24",
-      "idea_version_started_at": "2026-12-27T04:34:29Z",
-      "ticker": "INFY",
-      "company": "Infosys",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The imposition of a $100,000 H-1B visa fee significantly increases operating costs and limits the talent pipeline for India-based IT services firms relying on US-based labor.",
-      "why_now": "Data released December 27, 2026, shows a 90% decline in new registrations, signaling immediate margin pressure.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 62,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 16,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "policy_conditional",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-2dae872df9b3"
-      ],
-      "primary_source_event_id": "EVT-2dae872df9b3",
-      "source_headlines": [
-        "IT giants Infosys, TCS see over 90% fall in new H-1B registrations after Trump imposed $100,000 fee — what data reveals"
-      ],
-      "source_headline": "IT giants Infosys, TCS see over 90% fall in new H-1B registrations after Trump imposed $100,000 fee — what data reveals",
-      "source_url": "https://www.livemint.com/companies/news/it-giants-infosys-tcs-see-over-90-fall-in-new-h-1b-registrations-after-trump-imposed-100-000-fee-what-data-reveal-11798338518450.html",
-      "source_name": "Mint",
-      "materiality_max": 86,
-      "newest_source_at": "2026-12-27T03:00:06Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-26T08:29:45Z",
-      "updated_at": "2026-12-27T04:34:29Z",
-      "decay_at": "2026-12-28T15:00:06Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-36e7982f1561",
       "idea_version": "IDEAV-3ac1ac014757bf66",
       "idea_version_started_at": "2026-12-28T08:18:32Z",
@@ -329650,6 +329586,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-58d3e0cadc2a",
+      "idea_version": "IDEAV-9f883c0bf98dac24",
+      "idea_version_started_at": "2026-12-27T04:34:29Z",
+      "ticker": "INFY",
+      "company": "Infosys",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The imposition of a $100,000 H-1B visa fee significantly increases operating costs and limits the talent pipeline for India-based IT services firms relying on US-based labor.",
+      "why_now": "Data released December 27, 2026, shows a 90% decline in new registrations, signaling immediate margin pressure.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 62,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 16,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "policy_conditional",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-2dae872df9b3"
+      ],
+      "primary_source_event_id": "EVT-2dae872df9b3",
+      "source_headlines": [
+        "IT giants Infosys, TCS see over 90% fall in new H-1B registrations after Trump imposed $100,000 fee — what data reveals"
+      ],
+      "source_headline": "IT giants Infosys, TCS see over 90% fall in new H-1B registrations after Trump imposed $100,000 fee — what data reveals",
+      "source_url": "https://www.livemint.com/companies/news/it-giants-infosys-tcs-see-over-90-fall-in-new-h-1b-registrations-after-trump-imposed-100-000-fee-what-data-reveal-11798338518450.html",
+      "source_name": "Mint",
+      "materiality_max": 86,
+      "newest_source_at": "2026-12-27T03:00:06Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-26T08:29:45Z",
+      "updated_at": "2026-12-27T04:34:29Z",
+      "decay_at": "2026-12-28T15:00:06Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-5dc59772f97e",
       "idea_version": "IDEAV-02626472ee85355c",
       "idea_version_started_at": "2026-12-27T01:07:49Z",
@@ -331027,9 +331033,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 527,
+    "total_count": 528,
     "shown_count": 498,
-    "hidden_count": 29,
+    "hidden_count": 30,
     "side_counts": {
       "long": {
         "total_count": 255,
@@ -331037,9 +331043,9 @@
         "hidden_count": 5
       },
       "short": {
-        "total_count": 274,
+        "total_count": 275,
         "shown_count": 250,
-        "hidden_count": 24
+        "hidden_count": 25
       }
     },
     "retention": {
@@ -331058,6 +331064,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-58d3e0cadc2a",
+        "idea_version": "IDEAV-9f883c0bf98dac24",
+        "idea_version_started_at": "2026-12-27T04:34:29Z",
+        "ticker": "INFY",
+        "company": "Infosys",
+        "exchange": "NYSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The imposition of a $100,000 H-1B visa fee significantly increases operating costs and limits the talent pipeline for India-based IT services firms relying on US-based labor.",
+        "why_now": "Data released December 27, 2026, shows a 90% decline in new registrations, signaling immediate margin pressure.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 62,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 16,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "policy_conditional",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-2dae872df9b3"
+        ],
+        "primary_source_event_id": "EVT-2dae872df9b3",
+        "source_headlines": [
+          "IT giants Infosys, TCS see over 90% fall in new H-1B registrations after Trump imposed $100,000 fee — what data reveals"
+        ],
+        "source_headline": "IT giants Infosys, TCS see over 90% fall in new H-1B registrations after Trump imposed $100,000 fee — what data reveals",
+        "source_url": "https://www.livemint.com/companies/news/it-giants-infosys-tcs-see-over-90-fall-in-new-h-1b-registrations-after-trump-imposed-100-000-fee-what-data-reveal-11798338518450.html",
+        "source_name": "Mint",
+        "materiality_max": 86,
+        "newest_source_at": "2026-12-27T03:00:06Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-26T08:29:45Z",
+        "updated_at": "2026-12-27T04:34:29Z",
+        "decay_at": "2026-12-28T15:00:06Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-28T15:00:06Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-e100dccf2bd5",
         "idea_version": "IDEAV-3e8b8ee34f3426b2",
@@ -367976,86 +368055,12 @@
         "archived_at": "2026-12-11T16:27:32Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-a2d0ba3edba2",
-        "idea_version": "IDEAV-daefa632d3c586d3",
-        "idea_version_started_at": "2026-12-08T12:46:12Z",
-        "ticker": "01109.HK",
-        "company": "China Resources Land",
-        "exchange": "HKEX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The proposed rights issue on a non-underwritten basis signals significant capital needs and will cause immediate dilution to existing shareholders.",
-        "why_now": "The filing was released today, December 8, 2026.",
-        "conviction": 80,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 21,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "balance_sheet_survival",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-56c3dc03db48"
-        ],
-        "primary_source_event_id": "EVT-56c3dc03db48",
-        "source_headlines": [
-          "CHINA RES LAND CR LAND N2902 CR LAND N2910 CR LAND N2811 CR LAND N3011-R (01109 05786 05819 40005 85095): PROPOSED INCREASE IN AUTHORISED SHARE CAPITAL AND PROPOSED RIGHTS ISSUE ON THE BASIS OF FIFTEEN (15) RIGHTS SHARES FOR ONE HUNDRED (100) SHARES HELD ON THE RECORD DATE ON A NON-UNDERWRITTEN BASIS"
-        ],
-        "source_headline": "CHINA RES LAND CR LAND N2902 CR LAND N2910 CR LAND N2811 CR LAND N3011-R (01109 05786 05819 40005 85095): PROPOSED INCREASE IN AUTHORISED SHARE CAPITAL AND PROPOSED RIGHTS ISSUE ON THE BASIS OF FIFTEEN (15) RIGHTS SHARES FOR ONE HUNDRED (100) SHARES HELD ON THE RECORD DATE ON A NON-UNDERWRITTEN BASIS",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1208/2026120801147.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-08T11:30:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-08T12:46:12Z",
-        "updated_at": "2026-12-08T12:46:12Z",
-        "decay_at": "2026-12-09T23:30:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-11T14:58:31Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3717,
-    "live_count": 60,
+    "live_count": 59,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -368074,9 +368079,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 87425,
-    "news_picked_today": 1101,
-    "news_dropped_today": 13096
+    "news_seen_today": 88234,
+    "news_picked_today": 1118,
+    "news_dropped_today": 13367
   },
   "book_momentum": {
     "live_count": 8,
