@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T07:48:57Z",
+  "generated_at": "2026-12-28T07:53:18Z",
   "inbox": [
     {
       "inbox_id": "INB-20261228-185",
@@ -95,6 +95,60 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261228-293",
+      "headline": "Prysmian To Acquire TKH Group's Optical Fiber Business For EUR225 Mln",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/prysmian-acquire-tkh-groups-optical-fiber-business-eur225-mln",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-28T07:16:29Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "Prysmian to acquire TKH Group's optical fiber business for EUR 225 million.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Prysmian to acquire TKH Group's optical fiber business for EUR 225 million.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Prysmian",
+          "ticker": null,
+          "listing_country": "IT"
+        },
+        {
+          "name": "TKH Group",
+          "ticker": null,
+          "listing_country": "NL"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1926,56 +1980,6 @@
         {
           "name": "Alandalus Property Co",
           "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-214",
-      "headline": "‎SASCO presses ahead with SAR500M-plus property disposal plan",
-      "headline_en": null,
-      "url": "https://www.argaam.com/en/article/articledetail/id/1963941",
-      "source_name": "Argaam — Main News (English)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T08:54:00Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "SASCO is proceeding with a property disposal plan valued at over SAR 500 million.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "SASCO is proceeding with a property disposal plan valued at over SAR 500 million.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 62,
-      "rank_factors": {
-        "materiality": 62,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 8,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna",
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Saudi Automotive Services Co.",
-          "ticker": "SASCO",
           "listing_country": null
         }
       ],
@@ -368074,9 +368078,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 32151,
-    "news_picked_today": 411,
-    "news_dropped_today": 7964
+    "news_seen_today": 32460,
+    "news_picked_today": 417,
+    "news_dropped_today": 8078
   },
   "book_momentum": {
     "live_count": 8,
