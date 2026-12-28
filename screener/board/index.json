@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T19:17:53Z",
+  "generated_at": "2026-12-28T19:27:27Z",
   "inbox": [
     {
       "inbox_id": "INB-20261228-565",
@@ -780,6 +780,60 @@
           "name": "China Jinmao Holdings Group Limited",
           "ticker": "00817",
           "listing_country": "HK"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261228-567",
+      "headline": "MiMedx Group, Inc. Completed Acquisition of Sanara MedTech Inc.",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/mimedx-group-inc-completed-acquisition-sanara-medtech-inc",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-28T18:38:44Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "MiMedx Group completed the acquisition of Sanara MedTech.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "MiMedx Group completed the acquisition of Sanara MedTech.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "MiMedx Group, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Sanara MedTech Inc.",
+          "ticker": null,
+          "listing_country": "US"
         }
       ],
       "size_bucket": "mid",
@@ -1920,56 +1974,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-292",
-      "headline": "SpiceJet To Prioritise Salary Payments, In Talks With Investors; What Ajay Singh Told Employees Amid Ongoing Crisis",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/business/spicejet-to-prioritise-salary-payments-in-talks-with-investors-what-ajay-singh-told-employees-amid-ongoing-crisis-12520189#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T06:07:18Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "SpiceJet is facing a liquidity crisis, prioritizing salary payments and seeking investor support to avoid default.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "SpiceJet is facing a liquidity crisis, prioritizing salary payments and seeking investor support to avoid default.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 4,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "default_distress",
-        "restructuring_layoffs"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpiceJet",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -328151,78 +328155,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-382f408522e8",
-      "idea_version": "IDEAV-176813f42b80d723",
-      "idea_version_started_at": "2026-12-27T07:45:02Z",
-      "ticker": "ELUX",
-      "company": "Electrolux",
-      "exchange": "STO",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A significant cybersecurity breach involving customer financial data creates immediate reputational risk and potential regulatory fines, which typically weigh on margins and consumer trust.",
-      "why_now": "The breach was reported on 2026-12-27, making the impact on near-term operations and potential litigation costs live.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 15,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-ab70a78767da"
-      ],
-      "primary_source_event_id": "EVT-ab70a78767da",
-      "source_headlines": [
-        "Electrolux cyberattack may have exposed credit card details of 18,000 Australian customers"
-      ],
-      "source_headline": "Electrolux cyberattack may have exposed credit card details of 18,000 Australian customers",
-      "source_url": "https://www.emirates247.com/technology/electrolux-cyberattack-may-have-exposed-credit-card-details-of-18000-australian-customers/9276",
-      "source_name": "Emirates 24|7 — Flash News (general)",
-      "materiality_max": 87,
-      "newest_source_at": "2026-12-27T07:18:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-27T07:45:02Z",
-      "updated_at": "2026-12-27T07:45:02Z",
-      "decay_at": "2026-12-28T19:18:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-b30b911c186b",
       "idea_version": "IDEAV-6562b618ffb77eb5",
       "idea_version_started_at": "2026-12-28T00:49:31Z",
@@ -330572,6 +330504,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-382f408522e8",
+      "idea_version": "IDEAV-176813f42b80d723",
+      "idea_version_started_at": "2026-12-27T07:45:02Z",
+      "ticker": "ELUX",
+      "company": "Electrolux",
+      "exchange": "STO",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A significant cybersecurity breach involving customer financial data creates immediate reputational risk and potential regulatory fines, which typically weigh on margins and consumer trust.",
+      "why_now": "The breach was reported on 2026-12-27, making the impact on near-term operations and potential litigation costs live.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 15,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-ab70a78767da"
+      ],
+      "primary_source_event_id": "EVT-ab70a78767da",
+      "source_headlines": [
+        "Electrolux cyberattack may have exposed credit card details of 18,000 Australian customers"
+      ],
+      "source_headline": "Electrolux cyberattack may have exposed credit card details of 18,000 Australian customers",
+      "source_url": "https://www.emirates247.com/technology/electrolux-cyberattack-may-have-exposed-credit-card-details-of-18000-australian-customers/9276",
+      "source_name": "Emirates 24|7 — Flash News (general)",
+      "materiality_max": 87,
+      "newest_source_at": "2026-12-27T07:18:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-27T07:45:02Z",
+      "updated_at": "2026-12-27T07:45:02Z",
+      "decay_at": "2026-12-28T19:18:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-e100dccf2bd5",
       "idea_version": "IDEAV-3e8b8ee34f3426b2",
       "idea_version_started_at": "2026-12-27T02:28:09Z",
@@ -331162,9 +331166,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 535,
+    "total_count": 536,
     "shown_count": 497,
-    "hidden_count": 38,
+    "hidden_count": 39,
     "side_counts": {
       "long": {
         "total_count": 262,
@@ -331172,9 +331176,9 @@
         "hidden_count": 12
       },
       "short": {
-        "total_count": 276,
+        "total_count": 277,
         "shown_count": 250,
-        "hidden_count": 26
+        "hidden_count": 27
       }
     },
     "retention": {
@@ -331193,6 +331197,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-382f408522e8",
+        "idea_version": "IDEAV-176813f42b80d723",
+        "idea_version_started_at": "2026-12-27T07:45:02Z",
+        "ticker": "ELUX",
+        "company": "Electrolux",
+        "exchange": "STO",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "A significant cybersecurity breach involving customer financial data creates immediate reputational risk and potential regulatory fines, which typically weigh on margins and consumer trust.",
+        "why_now": "The breach was reported on 2026-12-27, making the impact on near-term operations and potential litigation costs live.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 15,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-ab70a78767da"
+        ],
+        "primary_source_event_id": "EVT-ab70a78767da",
+        "source_headlines": [
+          "Electrolux cyberattack may have exposed credit card details of 18,000 Australian customers"
+        ],
+        "source_headline": "Electrolux cyberattack may have exposed credit card details of 18,000 Australian customers",
+        "source_url": "https://www.emirates247.com/technology/electrolux-cyberattack-may-have-exposed-credit-card-details-of-18000-australian-customers/9276",
+        "source_name": "Emirates 24|7 — Flash News (general)",
+        "materiality_max": 87,
+        "newest_source_at": "2026-12-27T07:18:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-27T07:45:02Z",
+        "updated_at": "2026-12-27T07:45:02Z",
+        "decay_at": "2026-12-28T19:18:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-28T19:18:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-2658f33c8670",
         "idea_version": "IDEAV-f527f4038c87e47e",
@@ -368048,86 +368127,12 @@
         "archived_at": "2026-12-11T18:30:01Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-81356534dbab",
-        "idea_version": "IDEAV-7adfe5ece856377a",
-        "idea_version_started_at": "2026-12-08T22:16:12Z",
-        "ticker": "ALB",
-        "company": "Albemarle",
-        "exchange": "NYSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "A $2.6 billion impairment charge highlights the ongoing collapse in lithium pricing and the resulting impact on the company's balance sheet and earnings power.",
-        "why_now": "The $2.6 billion hit was disclosed on 2026-12-08, confirming the severity of the commodity price cycle impact.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 60,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 18,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "priced-in risk",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "priced",
-        "thesis_type": "commodity_conditional",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-8ffb45afa266"
-        ],
-        "primary_source_event_id": "EVT-8ffb45afa266",
-        "source_headlines": [
-          "Albemarle Stock Is Already Down 62% From Its High. Now Comes a $2.6 Billion Lithium Hit"
-        ],
-        "source_headline": "Albemarle Stock Is Already Down 62% From Its High. Now Comes a $2.6 Billion Lithium Hit",
-        "source_url": "https://247wallst.com/investing/2026/12/08/albemarle-stock-is-already-down-62-from-its-high-now-comes-a-2-6-billion-lithium-hit/",
-        "source_name": "24/7 Wall St.",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-08T18:02:12Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-08T09:35:22Z",
-        "updated_at": "2026-12-08T22:16:12Z",
-        "decay_at": "2026-12-10T06:02:12Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-11T18:30:01Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3720,
-    "live_count": 54,
+    "live_count": 53,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -368146,9 +368151,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 99670,
-    "news_picked_today": 1536,
-    "news_dropped_today": 16627
+    "news_seen_today": 99959,
+    "news_picked_today": 1543,
+    "news_dropped_today": 16740
   },
   "book_momentum": {
     "live_count": 8,
