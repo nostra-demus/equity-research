@@ -7,7 +7,7 @@
 import { useState } from 'react'
 import { api } from '../../lib/api'
 import { freezeProviderLaunch, launchProviderReceiptMatches, providerLaunchBlockedReason, type ProviderStatus, type ProvidersRead, type RunProvider } from '../../lib/provider'
-import { isLaunchHealthBlocked, useStore } from '../../lib/store'
+import { isLaunchHealthBlocked, recheckLaunchProvider, useStore } from '../../lib/store'
 
 const titleize = (s: string) => s.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
 
@@ -33,14 +33,21 @@ export function RunFirst({ swarm, subject, scope, module, isFlow, staticMode, pr
   const launchProblem = launchHealthProblem || providerProblem
 
   const launch = async () => {
-    if (pending || !module || launchProblem) return
+    if (pending || !module || launchHealthProblem) return
     setPending(true)
     setNote(null)
     try {
-      const selection = freezeProviderLaunch(providerStatus, providerCatalogState, profileKey)
+      let status = providerStatus
+      let catalogState = providerCatalogState
+      if (providerProblem) {
+        const refusal = await recheckLaunchProvider(useStore.getState, provider)
+        if (refusal) throw new Error(refusal.msg)
+        ;({ [provider]: status, catalogState } = useStore.getState().providers)
+      }
+      const selection = freezeProviderLaunch(status, catalogState, profileKey)
       if (!selection) throw new Error('The selected execution profile could not be frozen. Check the provider again.')
       const out = await api.launch({ selection, kind: 'module', ticker: subject, module, swarm: swarm === 'research' ? undefined : swarm })
-      if (!launchProviderReceiptMatches(out, selection, providerCatalogState)) {
+      if (!launchProviderReceiptMatches(out, selection, catalogState)) {
         throw new Error(`The engine did not confirm the selected ${provider === 'codex' ? 'Codex' : 'Claude'} provider. Check Activity before retrying.`)
       }
       useStore.getState().openActivity()
@@ -62,7 +69,7 @@ export function RunFirst({ swarm, subject, scope, module, isFlow, staticMode, pr
         <p className="mrunfirst__hint">Running the whole pipeline is a desktop action — use <b>Run full ▸</b> there, then ask here.</p>
       ) : (
         <>
-          <button className="mrunfirst__btn" disabled={staticMode || pending || !!launchProblem} title={launchProblem || undefined} onClick={() => void launch()}>
+          <button className="mrunfirst__btn" disabled={staticMode || pending || !!launchHealthProblem} title={launchProblem || undefined} onClick={() => void launch()}>
             {pending ? 'Starting…' : `Run ${titleize(module || '')} ▸`}
           </button>
           <p className="mrunfirst__hint">{launchProblem || `Starts a real ${provider === 'codex' ? 'Codex plan' : 'Claude'} engine run, exactly as the desktop button does.`}</p>

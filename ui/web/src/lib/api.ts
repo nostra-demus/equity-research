@@ -236,14 +236,26 @@ async function post<T>(url: string, body?: any, timeoutMs?: number, signal?: Abo
   // before the route even runs — the real cause of the "cancel didn't work" bug.
   const r = await performanceFetch(url, {
     method: 'POST',
-    headers: body !== undefined ? { 'content-type': 'application/json' } : undefined,
+    // The public gate answers "engine-offline" for any request slower than 15 seconds unless it accepts an event
+    // stream. Checking a provider and starting a run can take longer, so a healthy engine was reported offline
+    // while the run it had been asked for went ahead.
+    headers: {
+      accept: 'application/json, text/event-stream',
+      ...(body !== undefined ? { 'content-type': 'application/json' } : {}),
+    },
     body: body !== undefined ? JSON.stringify(body) : undefined,
     signal: timeoutMs && signal
       ? AbortSignal.any([signal, AbortSignal.timeout(timeoutMs)])
       : signal || (timeoutMs ? AbortSignal.timeout(timeoutMs) : undefined),
   })
   const j = await r.json().catch(() => ({}))
-  if (!r.ok) throw Object.assign(new Error((j as any)?.message || (j as any)?.error || `${r.status}`), { status: r.status, body: j })
+  if (!r.ok) {
+    // The gate's own answer: it lost the engine before the engine replied, so the request may still have gone through.
+    const message = (j as any)?.error === 'engine-offline'
+      ? 'The engine did not answer. If you were starting a run, check Activity before you try again.'
+      : (j as any)?.message || (j as any)?.error || `${r.status}`
+    throw Object.assign(new Error(message), { status: r.status, body: j })
+  }
   return j as T
 }
 

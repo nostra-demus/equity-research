@@ -383,9 +383,10 @@ export const PROVIDER_REDISCOVERY_DELAYS_MS = [2_000, 5_000, 10_000, 20_000, 30_
 
 export function providerCatalogNeedsRediscovery(providers: ProvidersRead): boolean {
   if (providers.catalogState === 'fallback') return false
+  // A refused provider is asked about again too. Otherwise the last failed check keeps every Run button on the
+  // page greyed out, long after the engine itself has recovered, until someone reloads it.
   return providers.catalogState === 'unknown'
-    || providers.claude.status === 'unknown'
-    || providers.codex.status === 'unknown'
+    || [providers.claude, providers.codex].some((status) => status.status === 'unknown' || (status.enabled && !status.available))
 }
 
 function clearProviderRediscovery(): void {
@@ -1554,7 +1555,7 @@ let launchRecheck: RunProvider | null = null
  * Returns the message to show when nothing may start: the provider still says no, a check from an earlier
  * click is still running (two clicks must never become two paid runs), or what the user clicked on changed.
  */
-async function recheckLaunchProvider(get: () => State, provider: RunProvider): Promise<Toast | null> {
+export async function recheckLaunchProvider(get: () => State, provider: RunProvider): Promise<Toast | null> {
   const label = providerLabel(provider)
   if (launchRecheck) return { msg: `Still checking ${providerLabel(launchRecheck)}. Nothing else was started.`, tone: 'info' }
   const blocked = () => providerLaunchBlockedReason(get().providers[provider], get().providers.catalogState)
@@ -3850,22 +3851,29 @@ export const useStore = create<State>((set, get) => ({
   // specialist forward untouched, so queuing the whole module would leave those carried orbs looking stuck
   // "queued" forever with no agent events ever arriving for them (Codex #358 r3673980749).
   prepareScopedRerun: async () => {
-    const selection = captureLaunchSelection(get())
-    if (!selection || get().scopedRerunPending) return false
-    if (selection.swarm !== 'research') {
-      get().setToast({ msg: 'This swarm reruns each affected orb through its normal confirmation.', tone: 'info' })
-      return false
-    }
-    if (!hasExactDecisionBinding(selection)) {
-      get().setToast({ msg: 'I can’t safely prepare this scoped re-run — the exact call record is missing. Refresh and try again.', tone: 'bad' })
-      return false
-    }
+    if (get().scopedRerunPending) return false
     if (get().staticMode) {
       get().setToast({ msg: 'Read-only showcase — runs happen on your machine via npm run dev', tone: 'info' })
       return false
     }
     if (isLaunchHealthBlocked(get().health)) {
       get().setToast({ msg: 'Engine updating — scoped re-runs resume when it finishes.', tone: 'info' })
+      return false
+    }
+    const refusal = providerLaunchBlockedReason(get().providers[get().runProvider], get().providers.catalogState)
+      && await recheckLaunchProvider(get, get().runProvider)
+    if (refusal) {
+      get().setToast(refusal)
+      return false
+    }
+    const selection = captureLaunchSelection(get())
+    if (!selection) return false
+    if (selection.swarm !== 'research') {
+      get().setToast({ msg: 'This swarm reruns each affected orb through its normal confirmation.', tone: 'info' })
+      return false
+    }
+    if (!hasExactDecisionBinding(selection)) {
+      get().setToast({ msg: 'I can’t safely prepare this scoped re-run — the exact call record is missing. Refresh and try again.', tone: 'bad' })
       return false
     }
     set({ scopedRerunPending: true })
@@ -3881,8 +3889,14 @@ export const useStore = create<State>((set, get) => ({
   },
 
   runScopedRerun: async () => {
+    if (get().scopedRerunPending) return
+    if (get().staticMode) { get().setToast({ msg: 'Read-only showcase — runs happen on your machine via npm run dev', tone: 'info' }); return }
+    if (isLaunchHealthBlocked(get().health)) { get().setToast({ msg: 'Engine updating — the scoped re-run was not started.', tone: 'info' }); return }
+    const refusal = providerLaunchBlockedReason(get().providers[get().runProvider], get().providers.catalogState)
+      && await recheckLaunchProvider(get, get().runProvider)
+    if (refusal) { get().setToast(refusal); return }
     const selection = captureLaunchSelection(get())
-    if (!selection || get().scopedRerunPending) return
+    if (!selection) return
     if (selection.swarm !== 'research') {
       get().setToast({ msg: 'This swarm reruns each affected orb through its normal confirmation.', tone: 'info' })
       return
@@ -3894,8 +3908,6 @@ export const useStore = create<State>((set, get) => ({
       return
     }
     const t = selection.subject
-    if (get().staticMode) { get().setToast({ msg: 'Read-only showcase — runs happen on your machine via npm run dev', tone: 'info' }); return }
-    if (isLaunchHealthBlocked(get().health)) { get().setToast({ msg: 'Engine updating — the scoped re-run was not started.', tone: 'info' }); return }
     // Captured BEFORE the request: if the user switches tickers while this is in flight, `nodesByKey` and
     // `beginRun` (which reads `selectedTicker` itself) would both resolve against the NEW ticker — silently
     // registering and rendering ticker A's scoped run as ticker B's (Codex #358 r3673980759).

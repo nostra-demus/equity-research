@@ -9,6 +9,7 @@ import path from 'node:path'
 import { CLAUDE_BIN, DATA_DIR, PUBLICATION_SOCKET_ROOT, REPO_ROOT, STATE_DIR } from '../config'
 import type { CreditPreflight } from '../types'
 import { moduleWorker } from '../module-worker'
+import { askAgainIfInconclusive, checkInconclusive, isCheckInconclusive, wasCutOff } from './inconclusive'
 import { registerProviderAdapter } from './registry'
 import type {
   ProviderAdapter,
@@ -52,17 +53,23 @@ const unavailableReason = () =>
   `Claude CLI ('${CLAUDE_BIN}') not found on PATH — the cockpit can read the data pool but spawns the CLI to run the engine. `
   + 'Install it with `npm i -g @anthropic-ai/claude-code` (or set CLAUDE_BIN to its full path), then restart the cockpit server.'
 
+/** Ask the installed CLI one free question about itself. */
+async function askClaude(args: string[], env: NodeJS.ProcessEnv): Promise<any> {
+  const result: any = await execa(CLAUDE_BIN, args, {
+    cwd: REPO_ROOT, env, extendEnv: false, reject: false, timeout: 15_000,
+  })
+  if (wasCutOff(result)) throw checkInconclusive(`The Claude check (claude ${args.join(' ')})`)
+  return result
+}
+
 export async function detectClaudeFlags(): Promise<Set<string>> {
   if (supportedFlags) return supportedFlags
-  const flags = new Set<string>()
-  try {
-    const { stdout } = await execa(CLAUDE_BIN, ['--help'], {
-      reject: false, timeout: 15_000, env: claudeChildEnv(process.env), extendEnv: false,
-    })
-    for (const match of stdout.matchAll(/--[a-z][a-z0-9-]+/g)) flags.add(match[0])
-  } catch {
-    // The conservative core below preserves the launcher's historical fallback.
-  }
+  const help = await askAgainIfInconclusive(() => askClaude(['--help'], claudeChildEnv(process.env)))
+  // Never run on a guess, or remember one: a short list drops the tool lock from chat and page scans, and
+  // makes every later run fail its isolation check until the engine is restarted.
+  if (help.failed) throw new Error('The Claude CLI options could not be read, so nothing was started. Try again.')
+  const flags = new Set<string>(String(help.stdout || '').match(/--[a-z][a-z0-9-]+/g) || [])
+  // The core options are not all listed by --help.
   for (const flag of ['--print', '--output-format', '--verbose', '--model', '--max-turns', '--permission-mode']) flags.add(flag)
   supportedFlags = flags
   return flags
@@ -114,9 +121,7 @@ export function isClaudeSubscriptionAuth(value: unknown, env: NodeJS.ProcessEnv)
 }
 
 async function assertClaudeSubscriptionAuth(env: NodeJS.ProcessEnv): Promise<void> {
-  const result = await execa(CLAUDE_BIN, ['auth', 'status', '--json'], {
-    cwd: REPO_ROOT, env, extendEnv: false, reject: false, timeout: 15_000,
-  })
+  const result = await askClaude(['auth', 'status', '--json'], env)
   let parsed: unknown
   try { parsed = JSON.parse(result.stdout || '') } catch { parsed = null }
   if (result.failed || result.exitCode !== 0 || !isClaudeSubscriptionAuth(parsed, env)) {
@@ -788,11 +793,8 @@ export async function runClaudeSandboxRuntimeProof(binary: string, srt: string):
       '--loopback-port', String(address.port),
       '--publication-helper', path.join(REPO_ROOT, 'scripts', 'supervisor_publication.py'),
     ], { cwd: mirrorDir, env: probeEnv, extendEnv: false, reject: false, timeout: 45_000 })
-    if (result.timedOut || result.stderr.includes('CLAUDE_SANDBOX_BOUNDARY_INCONCLUSIVE=1')) {
-      throw Object.assign(
-        new Error('The Claude safety check did not finish in time on this machine. It will be checked again.'),
-        { code: 'CLAUDE_BOUNDARY_INCONCLUSIVE' },
-      )
+    if (wasCutOff(result) || result.stderr.includes('CLAUDE_SANDBOX_BOUNDARY_INCONCLUSIVE=1')) {
+      throw checkInconclusive('The Claude safety check')
     }
     if (result.failed || result.exitCode !== 0 || !result.stdout.includes('CLAUDE_SANDBOX_BOUNDARY_OK=1')) {
       throw new Error(`tracked Claude OS boundary proof failed: ${(result.stderr || result.stdout || 'unknown error').slice(-1000)}`)
@@ -811,39 +813,38 @@ export async function runClaudeSandboxRuntimeProof(binary: string, srt: string):
   }
 }
 
+async function proveAvailability(): Promise<ProviderAvailability> {
+  const env = claudeChildEnv(process.env)
+  const version = await askClaude(['--version'], env)
+  if (version.failed || version.exitCode !== 0) {
+    return { available: false, availability: 'unavailable', reason: unavailableReason() }
+  }
+  const auth = await askClaude(['auth', 'status', '--json'], env)
+  let parsed: unknown
+  try { parsed = JSON.parse(auth.stdout || '') } catch { parsed = null }
+  if (auth.failed || auth.exitCode !== 0 || !isClaudeSubscriptionAuth(parsed, env)) {
+    return {
+      available: false,
+      availability: 'unavailable',
+      cliVersion: String(version.stdout || '').trim() || undefined,
+      reason: 'Claude is installed, but the cockpit requires first-party Claude subscription authentication. Run `claude auth login` or configure a setup-token for the headless service; API-key billing is disabled.',
+    }
+  }
+  await assertClaudeSandboxRuntime()
+  return {
+    available: true,
+    availability: 'available',
+    cliVersion: String(version.stdout || '').trim() || undefined,
+  }
+}
+
 async function probeAvailability(): Promise<ProviderAvailability> {
   try {
-    const env = claudeChildEnv(process.env)
-    const version: any = await execa(CLAUDE_BIN, ['--version'], {
-      reject: false, timeout: 15_000, env, extendEnv: false,
-    })
-    if (version.failed || version.exitCode !== 0) {
-      return { available: false, availability: 'unavailable', reason: unavailableReason() }
-    }
-    const auth: any = await execa(CLAUDE_BIN, ['auth', 'status', '--json'], {
-      cwd: REPO_ROOT, env, extendEnv: false, reject: false, timeout: 15_000,
-    })
-    let parsed: unknown
-    try { parsed = JSON.parse(auth.stdout || '') } catch { parsed = null }
-    if (auth.failed || auth.exitCode !== 0 || !isClaudeSubscriptionAuth(parsed, env)) {
-      return {
-        available: false,
-        availability: 'unavailable',
-        cliVersion: String(version.stdout || '').trim() || undefined,
-        reason: 'Claude is installed, but the cockpit requires first-party Claude subscription authentication. Run `claude auth login` or configure a setup-token for the headless service; API-key billing is disabled.',
-      }
-    }
-    await assertClaudeSandboxRuntime()
-    return {
-      available: true,
-      availability: 'available',
-      cliVersion: String(version.stdout || '').trim() || undefined,
-    }
+    return await askAgainIfInconclusive(proveAvailability)
   } catch (error: any) {
     return {
       available: false,
-      // Running out of time is not a verdict about the installed CLI. Launch stays closed either way.
-      availability: error?.code === 'CLAUDE_BOUNDARY_INCONCLUSIVE' ? 'unknown' : 'unavailable',
+      availability: isCheckInconclusive(error) ? 'unknown' : 'unavailable',
       reason: String(error?.message || '').trim() || unavailableReason(),
     }
   }
@@ -921,8 +922,10 @@ async function buildLaunch(context: ProviderLaunchContext): Promise<ProviderLaun
     if (!flags.has(required)) throw new Error(`Claude CLI lacks required tracked-run isolation flag ${required}.`)
   }
   const env = claudeChildEnv(context.env)
-  await assertClaudeSubscriptionAuth(env)
-  await assertClaudeSandboxRuntime()
+  await askAgainIfInconclusive(async () => {
+    await assertClaudeSubscriptionAuth(env)
+    await assertClaudeSandboxRuntime()
+  })
   if (!context.writablePaths?.length) throw new Error('Tracked Claude launch has no exact writable output scope.')
   const mirror = createClaudeMirrorWorkspace(context.cwd, context.additionalWritableDataRoot)
   env.TMPDIR = mirror.scratch

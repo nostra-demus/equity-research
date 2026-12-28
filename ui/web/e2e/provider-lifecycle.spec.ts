@@ -75,6 +75,51 @@ test('an Access login redirect is sign-in expiry, not an engine outage', async (
   expect((await state(request)).spawnCount).toBe(0)
 })
 
+// The phone app keeps its own copy of the provider list, so its Run button needs its own check: it must send the
+// run when the provider is fine, and check once more when the last answer was a failure.
+for (const lastCheck of ['available', 'unavailable'] as const) {
+  test(`phone Run reaches the engine when the last provider check said ${lastCheck}`, async ({ page }) => {
+    const profiles = {
+      claude: { key: 'claude:opus:default', parentModel: 'opus', parentReasoning: 'default' },
+      codex: { key: 'codex|gpt-5.6-sol:max|gpt-5.6-terra:xhigh', parentModel: 'gpt-5.6-sol', parentReasoning: 'max', specialistModel: 'gpt-5.6-terra', specialistReasoning: 'xhigh' },
+    }
+    const status = (provider: Provider, availability: string) => {
+      const profile = profiles[provider]
+      return {
+        provider, label: provider, enabled: true, available: availability === 'available', availability, checked: true,
+        reason: availability === 'available' ? null : 'Not signed in.', usage: null, profile, defaultProfileKey: profile.key,
+        profiles: [{ key: profile.key, label: provider, description: provider, model: profile.parentModel, reasoningLevel: profile.parentReasoning, executionProfile: profile }],
+      }
+    }
+    const chat = { id: 'c1', user: 'local', userVia: 'local', swarm: 'commodity', subject: 'GOLD', scope: 'module', module: 'supply-demand', title: 'Gold supply', preview: '', lastPreview: '', createdAt: 1, updatedAt: 1, messageCount: 0, costUsd: 0, messages: [] }
+    const answers: Record<string, unknown> = {
+      '/api/providers': { providers: [status('claude', lastCheck), status('codex', 'unavailable')] },
+      '/api/providers/claude/check': status('claude', 'available'),
+      '/api/swarms': [], '/api/tickers': { tickers: [] }, '/api/whoami': { user: 'local' },
+      '/api/chats': { conversations: [chat], total: 1, allTime: 1, users: ['local'], subjects: ['GOLD'], earliest: 1 },
+      '/api/chats/c1': chat,
+      '/api/chat/scopes': { ticker: 'GOLD', runRoot: null, run: { present: false }, modules: [], orbs: [] },
+    }
+    const launches: string[] = []
+    await page.addInitScript(() => { Object.assign(window, { __ENGINE_LIVE__: true }) })
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.route('**/api/**', (route) => {
+      const { pathname } = new URL(route.request().url())
+      if (pathname === '/api/launch') {
+        launches.push(route.request().postDataJSON().provider)
+        return route.fulfill({ status: 409, json: { error: 'fixture engine received the run' } })
+      }
+      return route.fulfill(pathname in answers ? { json: answers[pathname] } : { status: 404, json: {} })
+    })
+    await page.goto('/m/')
+    await page.getByRole('button', { name: 'Saved chats' }).click()
+    await page.getByText('Gold supply').click()
+    await page.getByRole('button', { name: /^Run Supply Demand/ }).click()
+    await expect(page.getByText('fixture engine received the run')).toBeVisible()
+    expect(launches).toEqual(['claude'])
+  })
+}
+
 for (const provider of ['claude', 'codex'] as const) {
   test(`${provider} has the same exact-root queued interruption and continuation lifecycle`, async ({ page, request }) => {
     await reset(request, provider)
