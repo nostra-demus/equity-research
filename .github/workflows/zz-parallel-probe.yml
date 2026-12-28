@@ -5,38 +5,14 @@ jobs:
   probe:
     runs-on: ubuntu-24.04
     steps:
-      - parallel:
-          - name: s0
-            run: 'echo "start 0 $(date +%s.%N)"; sleep 3; echo "end 0 $(date +%s.%N)"'
-          - name: s1
-            run: 'echo "start 1 $(date +%s.%N)"; sleep 6; echo "end 1 $(date +%s.%N)"'
-          - name: s2
-            run: 'echo "start 2 $(date +%s.%N)"; sleep 3; echo "end 2 $(date +%s.%N)"'
-          - name: s3
-            run: 'echo "start 3 $(date +%s.%N)"; sleep 6; echo "end 3 $(date +%s.%N)"'
-          - name: s4
-            run: 'echo "start 4 $(date +%s.%N)"; sleep 3; echo "end 4 $(date +%s.%N)"'
-          - name: s5
-            run: 'echo "start 5 $(date +%s.%N)"; sleep 6; echo "end 5 $(date +%s.%N)"'
-          - name: s6
-            run: 'echo "start 6 $(date +%s.%N)"; sleep 3; echo "end 6 $(date +%s.%N)"'
-          - name: s7
-            run: 'echo "start 7 $(date +%s.%N)"; sleep 6; echo "end 7 $(date +%s.%N)"'
-          - name: s8
-            run: 'echo "start 8 $(date +%s.%N)"; sleep 3; echo "end 8 $(date +%s.%N)"'
-          - name: s9
-            run: 'echo "start 9 $(date +%s.%N)"; sleep 6; echo "end 9 $(date +%s.%N)"'
-          - name: s10
-            run: 'echo "start 10 $(date +%s.%N)"; sleep 3; echo "end 10 $(date +%s.%N)"'
-          - name: s11
-            run: 'echo "start 11 $(date +%s.%N)"; sleep 6; echo "end 11 $(date +%s.%N)"'
-          - name: s12
-            run: 'echo "start 12 $(date +%s.%N)"; sleep 3; echo "end 12 $(date +%s.%N)"'
-          - name: s13
-            run: 'echo "start 13 $(date +%s.%N)"; sleep 6; echo "end 13 $(date +%s.%N)"'
-          - name: conditional
-            if: github.event_name == 'pull_request'
-            run: exit 1
-      - run: nproc; free -m; python3 --version; dpkg -l poppler-utils | tail -1; ls ~/.cache || true; ls /opt/hostedtoolcache/Python
-      - run: |
-          time sudo apt-get install -y -qq poppler-utils >/dev/null || true
+      - name: bg fail
+        background: true
+        run: 'sleep 4; echo done; exit 1'
+      - name: bg ok
+        background: true
+        run: 'sleep 6; echo ok'
+      - name: fg
+        run: echo fg $(date +%s)
+      - wait-all:
+      - name: after
+        run: echo after $(date +%s)
