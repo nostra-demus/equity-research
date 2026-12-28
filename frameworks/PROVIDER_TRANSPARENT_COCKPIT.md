@@ -149,6 +149,12 @@ For every admitted tracked launch:
 - Background scanners cannot make provider availability depend on unrelated work. A pending reviewed deploy
   closes new background admission and makes an already-running abortable news cycle yield at its next safe
   boundary; the deployer never waits for the normal multi-minute scanner timeout.
+- A provider's sandbox safety proof runs off the server's main thread, and so does every news-archive build.
+  Neither has a main-thread fallback: if its worker cannot start, that read or proof fails visibly. A proof
+  that ran out of time is **unknown**, never **unavailable**; launch stays closed until a proof succeeds.
+- A Run click on a provider that is not ready checks that provider again, once, before refusing. It continues
+  only if the proof succeeds and the selection has not changed. One failed check never disables Run until a
+  page reload or an engine restart, and two clicks during a check never start two runs.
 - While a healthy engine waits for a reviewed update, Run or Continue creates one narrow durable admission,
   not a run folder and not a fake active run. Activity says **Waiting for update** across refresh and restart.
   After the exact new program is healthy, the engine recomputes the saved plan and starts the request at most

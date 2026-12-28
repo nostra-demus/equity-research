@@ -1,6 +1,5 @@
 import { Worker } from 'node:worker_threads'
 import { createRequire } from 'node:module'
-import { fileURLToPath } from 'node:url'
 
 /** A long-lived local worker per reader. Module and operation names are supplied by server code. */
 export function moduleWorker(module: URL) {
@@ -11,9 +10,10 @@ export function moduleWorker(module: URL) {
     if (!worker) {
       const current = new Worker(`
         const { parentPort, workerData } = require('node:worker_threads');
-        require(workerData.loader);
-        const operations = require(workerData.module);
-        parentPort.on('message', async ({ id, method, args }) => {
+        // A worker does not inherit the engine's TypeScript loader. Register it here, then load the module as
+        // ESM exactly as the engine does. Requests sent meanwhile stay queued on the port.
+        require(workerData.loader).register();
+        import(workerData.module).then((operations) => parentPort.on('message', async ({ id, method, args }) => {
           try { parentPort.postMessage({ id, value: await operations[method](...args) }); }
           catch (error) {
             // Do not serialize arbitrary thrown objects: readers can hold private source data.
@@ -23,10 +23,10 @@ export function moduleWorker(module: URL) {
               code: typeof error?.code === 'string' ? error.code : undefined,
               statusCode: Number.isInteger(error?.statusCode) ? error.statusCode : undefined } });
           }
-        });
+        }));
       `, { eval: true, workerData: {
-        loader: createRequire(import.meta.url).resolve('tsx/cjs'),
-        module: fileURLToPath(module),
+        loader: createRequire(import.meta.url).resolve('tsx/esm/api'),
+        module: module.href,
       } })
       worker = current
       current.on('message', ({ id, value, error }) => {

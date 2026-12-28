@@ -1,6 +1,154 @@
 {
-  "generated_at": "2026-12-28T15:41:35Z",
+  "generated_at": "2026-12-28T17:09:35Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261228-540",
+      "headline": "INT MEDICAL (01501): MAJOR TRANSACTION IN RELATION TO THE FURTHER ACQUISITION OF EQUITY INTERESTS IN THE TARGET COMPANY",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1228/2026122801581.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-28T14:57:00Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "Int Medical announced a major transaction involving the further acquisition of equity interests in a target company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Int Medical announced a major transaction involving the further acquisition of equity interests in a target company.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "INT MEDICAL",
+          "ticker": "01501",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261228-541",
+      "headline": "ONEFORCE HLDGS (01933): JOINT ANNOUNCEMENT - CONDITIONAL AGREEMENT IN RELATION TO SUBSCRIPTION OF CONVERTIBLE BONDS (CONSTITUTING CONNECTED TRANSACTION); CONDITIONAL AGREEMENT IN RELATION TO SALE AND PURCHASE OF SHARES; POSSIBLE UNCONDITIONAL MANDATORY CASH OFFER ON BEHALF OF OFFEROR TO ACQUIRE SHARES OF ONEFORCE HOLDINGS LIMITED; AND SPECIAL DEAL CONCERNING PROPOSED DISCHARGE OF GUARANTEES",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1228/2026122801569.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-28T14:54:00Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "Oneforce Holdings announced a conditional agreement for a convertible bond subscription and a possible mandatory cash offer to acquire shares.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Oneforce Holdings announced a conditional agreement for a convertible bond subscription and a possible mandatory cash offer to acquire shares.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna",
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ONEFORCE HLDGS",
+          "ticker": "01933",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261228-548",
+      "headline": "BROAD HOMES (02163): INSIDE INFORMATION DECISION OF THE LISTING REVIEW COMMITTEE TO UPHOLD THE CANCELLATION OF LISTING AND CANCELLATION OF LISTING",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1228/2026122801563.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-28T14:52:00Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "Listing review committee upholds cancellation of Broad Homes' listing; company undergoing forced delisting and loss of public trading.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Listing review committee upholds cancellation of Broad Homes' listing; company undergoing forced delisting and loss of public trading.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 92,
+      "rank_factors": {
+        "materiality": 92,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Broad Homes Group Limited",
+          "ticker": "02163",
+          "listing_country": "HK"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261228-499",
       "headline": "25-NSE - NEXGEL, INC. (0001468929) (Subject)",
@@ -733,6 +881,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261228-555",
+      "headline": "Abacus Global Management, Inc. Announces Non-Reliance on Previously Issued Financial Statements",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/abacus-global-management-inc-announces-non-reliance-previously-issued-financial-statements",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-28T15:28:30Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "The company announced it can no longer rely on previously issued financial statements, a major accounting red flag.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The company announced it can no longer rely on previously issued financial statements, a major accounting red flag.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "accounting_restatement",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "accounting_restatement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Abacus Global Management, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1774,209 +1971,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-165",
-      "headline": "Cyient DLM shares hit 20% lower circuit after firm cuts margin, revenue guidance for FY27",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/markets/stocks/news/cyient-dlm-shares-hit-20-lower-circuit-after-firm-cuts-margin-revenue-guidance-for-fy27/articleshow/137096889.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T04:29:17Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "Cyient DLM cut its revenue and margin guidance for FY27, triggering a 20% lower circuit.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Cyient DLM cut its revenue and margin guidance for FY27, triggering a 20% lower circuit.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Cyient DLM",
-          "ticker": "CYIENTDLM",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-186",
-      "headline": "Cyient DLM's 77% Rally Hits A Wall, Shares Crash 20% As Guidance Cut Triggers Fresh Earnings Worries",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/markets/cyient-dlm-share-price-today-77-percent-rally-hits-a-wall-shares-crash-20-percent-as-guidance-cut-triggers-fresh-earnings-worries-bse-nse-sensex-today-12519844#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T04:16:30Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "Cyient DLM shares fell 20% following a guidance cut and earnings concerns.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Cyient DLM shares fell 20% following a guidance cut and earnings concerns.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": -1,
-        "recency": 4,
-        "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "guidance_change",
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Cyient DLM",
-          "ticker": "CYIENTDLM",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-163",
-      "headline": "Megaspeed Has Until February on Criminal Charges",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/videos/2026-12-28/megaspeed-has-until-february-on-criminal-charges-video",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T04:16:21Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "Megaspeed faces a February deadline regarding criminal charges, posing a significant legal and operational risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Megaspeed faces a February deadline regarding criminal charges, posing a significant legal and operational risk.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Megaspeed",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-154",
-      "headline": "Yes Bank shares jump over 4% as Japan's SMFG plans open offer to raise stake to 51%",
-      "headline_en": null,
-      "url": "https://timesofindia.indiatimes.com/business/india-business/yes-bank-shares-jump-over-4-as-japans-smfg-plans-open-offer-to-raise-stake-to-51/articleshow/137096470.cms",
-      "source_name": "The Times of India (Business)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T04:12:58Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "SMFG plans an open offer to acquire a majority 51% stake in Yes Bank, representing a significant change in control.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "SMFG plans an open offer to acquire a majority 51% stake in Yes Bank, representing a significant change in control.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna",
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Yes Bank",
-          "ticker": "YESBANK",
-          "listing_country": "IN"
-        },
-        {
-          "name": "Sumitomo Mitsui Financial Group",
-          "ticker": "8316",
-          "listing_country": "JP"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -325356,76 +325350,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-41f871048ef0",
-      "idea_version": "IDEAV-2b937cd4f8c2452a",
-      "idea_version_started_at": "2026-12-27T05:14:17Z",
-      "ticker": "ORCL",
-      "company": "Oracle",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company faces significant financial pressure from rising debt levels and negative cash flow, which may constrain its ability to fund aggressive AI infrastructure expansion.",
-      "why_now": "The market is currently re-evaluating the sustainability of Oracle's AI-driven growth narrative in light of its deteriorating balance sheet as of December 27, 2026.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 62,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 16,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-e0f50cd8ab31"
-      ],
-      "primary_source_event_id": "EVT-e0f50cd8ab31",
-      "source_headlines": [
-        "Oracle's AI growth is strong, but can it overcome rising debt and negative cash flow?"
-      ],
-      "source_headline": "Oracle's AI growth is strong, but can it overcome rising debt and negative cash flow?",
-      "source_url": "https://www.livemint.com/companies/news/oracles-ai-growth-is-strong-but-can-it-overcome-rising-debt-and-negative-cash-flow-11798344227707.html",
-      "source_name": "Mint",
-      "materiality_max": 90,
-      "newest_source_at": "2026-12-27T05:04:29Z",
-      "prior_coverage": {
-        "has_run": true,
-        "latest_run": "analyses/ORCL_2026-08-14",
-        "latest_decision": "Watchlist",
-        "data_pool_present": true
-      },
-      "surfaced_at": "2026-12-25T00:45:05Z",
-      "updated_at": "2026-12-27T05:14:17Z",
-      "decay_at": "2026-12-28T17:04:29Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-36e7982f1561",
       "idea_version": "IDEAV-3ac1ac014757bf66",
       "idea_version_started_at": "2026-12-28T08:18:32Z",
@@ -329368,6 +329292,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-41f871048ef0",
+      "idea_version": "IDEAV-2b937cd4f8c2452a",
+      "idea_version_started_at": "2026-12-27T05:14:17Z",
+      "ticker": "ORCL",
+      "company": "Oracle",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company faces significant financial pressure from rising debt levels and negative cash flow, which may constrain its ability to fund aggressive AI infrastructure expansion.",
+      "why_now": "The market is currently re-evaluating the sustainability of Oracle's AI-driven growth narrative in light of its deteriorating balance sheet as of December 27, 2026.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 62,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 16,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-e0f50cd8ab31"
+      ],
+      "primary_source_event_id": "EVT-e0f50cd8ab31",
+      "source_headlines": [
+        "Oracle's AI growth is strong, but can it overcome rising debt and negative cash flow?"
+      ],
+      "source_headline": "Oracle's AI growth is strong, but can it overcome rising debt and negative cash flow?",
+      "source_url": "https://www.livemint.com/companies/news/oracles-ai-growth-is-strong-but-can-it-overcome-rising-debt-and-negative-cash-flow-11798344227707.html",
+      "source_name": "Mint",
+      "materiality_max": 90,
+      "newest_source_at": "2026-12-27T05:04:29Z",
+      "prior_coverage": {
+        "has_run": true,
+        "latest_run": "analyses/ORCL_2026-08-14",
+        "latest_decision": "Watchlist",
+        "data_pool_present": true
+      },
+      "surfaced_at": "2026-12-25T00:45:05Z",
+      "updated_at": "2026-12-27T05:14:17Z",
+      "decay_at": "2026-12-28T17:04:29Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-e21382d6e31f",
       "idea_version": "IDEAV-1b945e6da9ba87e0",
       "idea_version_started_at": "2026-12-26T17:18:10Z",
@@ -331027,9 +331021,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 530,
+    "total_count": 531,
     "shown_count": 498,
-    "hidden_count": 32,
+    "hidden_count": 33,
     "side_counts": {
       "long": {
         "total_count": 257,
@@ -331037,9 +331031,9 @@
         "hidden_count": 7
       },
       "short": {
-        "total_count": 275,
+        "total_count": 276,
         "shown_count": 250,
-        "hidden_count": 25
+        "hidden_count": 26
       }
     },
     "retention": {
@@ -331058,6 +331052,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-41f871048ef0",
+        "idea_version": "IDEAV-2b937cd4f8c2452a",
+        "idea_version_started_at": "2026-12-27T05:14:17Z",
+        "ticker": "ORCL",
+        "company": "Oracle",
+        "exchange": "NYSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company faces significant financial pressure from rising debt levels and negative cash flow, which may constrain its ability to fund aggressive AI infrastructure expansion.",
+        "why_now": "The market is currently re-evaluating the sustainability of Oracle's AI-driven growth narrative in light of its deteriorating balance sheet as of December 27, 2026.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 62,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 16,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "balance_sheet_survival",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-e0f50cd8ab31"
+        ],
+        "primary_source_event_id": "EVT-e0f50cd8ab31",
+        "source_headlines": [
+          "Oracle's AI growth is strong, but can it overcome rising debt and negative cash flow?"
+        ],
+        "source_headline": "Oracle's AI growth is strong, but can it overcome rising debt and negative cash flow?",
+        "source_url": "https://www.livemint.com/companies/news/oracles-ai-growth-is-strong-but-can-it-overcome-rising-debt-and-negative-cash-flow-11798344227707.html",
+        "source_name": "Mint",
+        "materiality_max": 90,
+        "newest_source_at": "2026-12-27T05:04:29Z",
+        "prior_coverage": {
+          "has_run": true,
+          "latest_run": "analyses/ORCL_2026-08-14",
+          "latest_decision": "Watchlist",
+          "data_pool_present": true
+        },
+        "surfaced_at": "2026-12-25T00:45:05Z",
+        "updated_at": "2026-12-27T05:14:17Z",
+        "decay_at": "2026-12-28T17:04:29Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-28T17:04:29Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-535e529d3ef7",
         "idea_version": "IDEAV-683a4d73a2c30b81",
@@ -367980,85 +368047,12 @@
         "archived_at": "2026-12-11T18:30:01Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-5a342996f1e2",
-        "idea_version": "IDEAV-44c918409cfb446f",
-        "idea_version_started_at": "2026-12-08T21:49:58Z",
-        "ticker": "TOL",
-        "company": "Toll Brothers",
-        "exchange": "NYSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company issued guidance projecting a 19% decline in home sales for the upcoming year, signaling a significant contraction in demand for luxury housing.",
-        "why_now": "The guidance was released on 2026-12-08, providing an immediate catalyst for a downward re-rating of the stock.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 67,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-a17983f0f64f"
-        ],
-        "primary_source_event_id": "EVT-a17983f0f64f",
-        "source_headlines": [
-          "Toll Brothers Stock Tanks Nearly 10% as It Sees Up to 19% Fewer Home Sales Next Year"
-        ],
-        "source_headline": "Toll Brothers Stock Tanks Nearly 10% as It Sees Up to 19% Fewer Home Sales Next Year",
-        "source_url": "https://247wallst.com/investing/2026/12/08/toll-brothers-stock-tanks-nearly-10-as-it-sees-up-to-19-fewer-home-sales-next-year/",
-        "source_name": "24/7 Wall St.",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-08T16:07:17Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-08T21:49:58Z",
-        "updated_at": "2026-12-08T21:49:58Z",
-        "decay_at": "2026-12-10T04:07:17Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-11T16:27:32Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3717,
-    "live_count": 57,
+    "live_count": 56,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -368077,9 +368071,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 92751,
-    "news_picked_today": 1233,
-    "news_dropped_today": 13636
+    "news_seen_today": 96335,
+    "news_picked_today": 1418,
+    "news_dropped_today": 14782
   },
   "book_momentum": {
     "live_count": 8,

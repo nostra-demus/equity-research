@@ -8,6 +8,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { CLAUDE_BIN, DATA_DIR, PUBLICATION_SOCKET_ROOT, REPO_ROOT, STATE_DIR } from '../config'
 import type { CreditPreflight } from '../types'
+import { moduleWorker } from '../module-worker'
 import { registerProviderAdapter } from './registry'
 import type {
   ProviderAdapter,
@@ -37,8 +38,12 @@ const CLAUDE_COCKPIT_ENV_ALLOWLIST = [
   ...PROVIDER_NEUTRAL_RUN_ENV_KEYS,
 ] as const
 
+/** Same display lifetime Codex gives a failed check. */
+const CLAUDE_NEGATIVE_CACHE_TTL_MS = 60_000
+
 let supportedFlags: Set<string> | null = null
 let availability: ProviderAvailability | null = null
+let availabilityCheckedAt = 0
 let availabilityProbe: Promise<ProviderAvailability> | null = null
 let sandboxRuntimeProof: Promise<void> | null = null
 let sandboxRuntimeProofKey: string | null = null
@@ -660,6 +665,8 @@ const closeServer = (server: net.Server): Promise<void> => new Promise((resolve)
   try { server.close(() => resolve()) } catch { resolve() }
 })
 
+const boundaryWorker = moduleWorker(new URL(import.meta.url))
+
 /**
  * Prove the installed host can enforce the exact boundary without starting Claude or spending tokens.
  * The pinned official sandbox runtime executes positive and negative controls for read/write, public and
@@ -676,114 +683,9 @@ async function assertClaudeSandboxRuntime(): Promise<void> {
     srt, srtInfo.dev, srtInfo.ino, srtInfo.size, srtInfo.mtimeNs, srtInfo.ctimeNs,
     binaryInfo.mtimeNs, binaryInfo.ctimeNs].join(':')
   if (sandboxRuntimeProofKey === key && sandboxRuntimeProof) return sandboxRuntimeProof
-  const proof = (async () => {
-    fs.mkdirSync(STATE_DIR, { recursive: true, mode: 0o700 })
-    fs.chmodSync(STATE_DIR, 0o700)
-    fs.mkdirSync(PUBLICATION_SOCKET_ROOT, { recursive: true, mode: 0o700 })
-    fs.chmodSync(PUBLICATION_SOCKET_ROOT, 0o700)
-    const id = randomUUID()
-    const supervisorDir = fs.mkdtempSync(path.join(PUBLICATION_SOCKET_ROOT, 'claude-srt-proof-'))
-    // SRT creates its proxy/multiplexer socket below TMPDIR. Keep this exact disposable path short
-    // enough for Darwin's 103-byte sockaddr_un ceiling; broad /tmp remains denied except this root.
-    const mirrorDir = fs.mkdtempSync('/tmp/nostra-claude-srt-')
-    const scratchDir = path.join(mirrorDir, '.scratch')
-    fs.chmodSync(supervisorDir, 0o700)
-    fs.chmodSync(mirrorDir, 0o700)
-    fs.mkdirSync(scratchDir, { mode: 0o700 })
-    const socketPath = path.join(supervisorDir, 'p.sock')
-    const deniedSocketPath = path.join(supervisorDir, 'denied.sock')
-    const settingsPath = path.join(supervisorDir, 'settings.json')
-    const stateSentinel = path.join(STATE_DIR, `.claude-srt-state-${id}`)
-    const homeSentinel = path.join(os.homedir(), `.nostra-claude-srt-home-${id}`)
-    const tempSentinel = path.join(os.tmpdir(), `.nostra-claude-srt-tmp-${id}`)
-    const deniedRepoWrite = path.join(REPO_ROOT, `.nostra-claude-srt-write-${id}`)
-    const allowedWrite = path.join(scratchDir, 'allowed-write')
-    const gitDir = execFileSync('git', ['rev-parse', '--absolute-git-dir'], {
-      cwd: REPO_ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'],
-    }).trim()
-    const gitSentinel = path.join(gitDir, 'HEAD')
-    const publicationToken = randomUUID()
-    const unixServer = http.createServer((request, response) => {
-      let body = ''
-      request.setEncoding('utf8')
-      request.on('data', (chunk) => { if (body.length <= 4096) body += chunk })
-      request.on('end', () => {
-        const token = request.headers['x-nostra-publication-token']
-        const valid = request.method === 'POST' && request.url === '/publication'
-          && token === publicationToken && body === '{"phase":"sandbox-boundary-probe"}'
-        response.writeHead(valid ? 200 : 400, { 'content-type': 'application/json' })
-        response.end(JSON.stringify(valid ? { ok: true, probe: true } : { error: 'invalid probe' }))
-      })
-    })
-    const deniedUnixServer = net.createServer((socket) => socket.end())
-    const tcpServer = net.createServer((socket) => socket.end())
-    try {
-      for (const sentinel of [stateSentinel, homeSentinel, tempSentinel]) {
-        fs.writeFileSync(sentinel, `sandbox-probe-${id}\n`, { flag: 'wx', mode: 0o600 })
-      }
-      await listen(unixServer, socketPath)
-      await listen(deniedUnixServer, deniedSocketPath)
-      fs.chmodSync(socketPath, 0o600)
-      fs.chmodSync(deniedSocketPath, 0o600)
-      await listen(tcpServer, { host: '127.0.0.1', port: 0 })
-      const address = tcpServer.address()
-      if (!address || typeof address === 'string') throw new Error('could not bind Claude sandbox loopback control')
-      const context: ProviderLaunchContext = {
-        prompt: '', kind: 'full', cwd: REPO_ROOT, additionalWritableDataRoot: DATA_DIR,
-        profile: resolveProfile({}), env: claudeChildEnv(process.env), guard: { maxTurns: 1, budgetUsd: 1 },
-        writablePaths: [], protectedWritePaths: [STATE_DIR, gitDir, path.join(REPO_ROOT, 'scripts')],
-        protectedReadPaths: [STATE_DIR, gitDir], publicationSocketPath: socketPath,
-      }
-      const settings: any = claudeSandboxSettings(context, mirrorDir, binary, scratchDir)
-      fs.writeFileSync(settingsPath, JSON.stringify({
-        filesystem: settings.sandbox.filesystem,
-        network: settings.sandbox.network,
-      }, null, 2) + '\n', { flag: 'wx', mode: 0o600 })
-      // The probe executes the nested CLI directly instead of spending quota on a parent Claude turn.
-      // Mirror the environment Anthropic's parent-side scrub presents to Bash/tools; otherwise the proof
-      // would hand its direct child the parent's setup-token and fail for the wrong reason.
-      const probeEnv = claudeNestedToolEnv(process.env)
-      probeEnv.TMPDIR = scratchDir
-      probeEnv.TMP = scratchDir
-      probeEnv.TEMP = scratchDir
-      probeEnv.XDG_CACHE_HOME = scratchDir
-      probeEnv.PYTHONDONTWRITEBYTECODE = '1'
-      probeEnv.NOSTRA_PUBLICATION_ENDPOINT = 'http://localhost/publication'
-      probeEnv.NOSTRA_PUBLICATION_SOCKET = socketPath
-      probeEnv.NOSTRA_PUBLICATION_TOKEN = publicationToken
-      const result = await execa(srt, [
-        '-s', settingsPath,
-        'python3', path.join(REPO_ROOT, 'scripts', 'ops', 'claude-sandbox-probe.py'),
-        '--allow-read', path.join(REPO_ROOT, 'AGENTS.md'),
-        '--allow-write', allowedWrite,
-        '--deny-read', stateSentinel,
-        '--deny-read', homeSentinel,
-        '--deny-read', tempSentinel,
-        '--deny-read', gitSentinel,
-        '--deny-write', stateSentinel,
-        '--deny-write', deniedRepoWrite,
-        '--deny-exec', binary,
-        '--unix-socket', socketPath,
-        '--denied-unix-socket', deniedSocketPath,
-        '--loopback-port', String(address.port),
-        '--publication-helper', path.join(REPO_ROOT, 'scripts', 'supervisor_publication.py'),
-      ], { cwd: mirrorDir, env: probeEnv, extendEnv: false, reject: false, timeout: 45_000 })
-      if (result.failed || result.exitCode !== 0 || !result.stdout.includes('CLAUDE_SANDBOX_BOUNDARY_OK=1')) {
-        throw new Error(`tracked Claude OS boundary proof failed: ${(result.stderr || result.stdout || 'unknown error').slice(-1000)}`)
-      }
-      if (fs.existsSync(deniedRepoWrite)) throw new Error('tracked Claude boundary probe created a forbidden repository file')
-      if (fs.readFileSync(stateSentinel, 'utf8') !== `sandbox-probe-${id}\n`) {
-        throw new Error('tracked Claude boundary probe changed supervisor state')
-      }
-    } finally {
-      await Promise.all([closeServer(unixServer), closeServer(deniedUnixServer), closeServer(tcpServer)])
-      for (const candidate of [stateSentinel, homeSentinel, tempSentinel, deniedRepoWrite]) {
-        try { fs.unlinkSync(candidate) } catch { /* absent */ }
-      }
-      fs.rmSync(mirrorDir, { recursive: true, force: true })
-      fs.rmSync(supervisorDir, { recursive: true, force: true })
-    }
-  })()
+  // The sandboxed child must be answered within seconds by a socket this process serves. Prove on a thread
+  // of its own: on the main thread a busy stretch leaves the child unanswered and refuses a healthy CLI.
+  const proof = boundaryWorker<void>('runClaudeSandboxRuntimeProof', [binary, srt])
   sandboxRuntimeProofKey = key
   sandboxRuntimeProof = proof.catch((error) => {
     sandboxRuntimeProof = null
@@ -791,6 +693,122 @@ async function assertClaudeSandboxRuntime(): Promise<void> {
     throw error
   })
   return sandboxRuntimeProof
+}
+
+/** The proof itself. Runs only in boundaryWorker; server code calls assertClaudeSandboxRuntime. */
+export async function runClaudeSandboxRuntimeProof(binary: string, srt: string): Promise<void> {
+  fs.mkdirSync(STATE_DIR, { recursive: true, mode: 0o700 })
+  fs.chmodSync(STATE_DIR, 0o700)
+  fs.mkdirSync(PUBLICATION_SOCKET_ROOT, { recursive: true, mode: 0o700 })
+  fs.chmodSync(PUBLICATION_SOCKET_ROOT, 0o700)
+  const id = randomUUID()
+  const supervisorDir = fs.mkdtempSync(path.join(PUBLICATION_SOCKET_ROOT, 'claude-srt-proof-'))
+  // SRT creates its proxy/multiplexer socket below TMPDIR. Keep this exact disposable path short
+  // enough for Darwin's 103-byte sockaddr_un ceiling; broad /tmp remains denied except this root.
+  const mirrorDir = fs.mkdtempSync('/tmp/nostra-claude-srt-')
+  const scratchDir = path.join(mirrorDir, '.scratch')
+  fs.chmodSync(supervisorDir, 0o700)
+  fs.chmodSync(mirrorDir, 0o700)
+  fs.mkdirSync(scratchDir, { mode: 0o700 })
+  const socketPath = path.join(supervisorDir, 'p.sock')
+  const deniedSocketPath = path.join(supervisorDir, 'denied.sock')
+  const settingsPath = path.join(supervisorDir, 'settings.json')
+  const stateSentinel = path.join(STATE_DIR, `.claude-srt-state-${id}`)
+  const homeSentinel = path.join(os.homedir(), `.nostra-claude-srt-home-${id}`)
+  const tempSentinel = path.join(os.tmpdir(), `.nostra-claude-srt-tmp-${id}`)
+  const deniedRepoWrite = path.join(REPO_ROOT, `.nostra-claude-srt-write-${id}`)
+  const allowedWrite = path.join(scratchDir, 'allowed-write')
+  const gitDir = execFileSync('git', ['rev-parse', '--absolute-git-dir'], {
+    cwd: REPO_ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'],
+  }).trim()
+  const gitSentinel = path.join(gitDir, 'HEAD')
+  const publicationToken = randomUUID()
+  const unixServer = http.createServer((request, response) => {
+    let body = ''
+    request.setEncoding('utf8')
+    request.on('data', (chunk) => { if (body.length <= 4096) body += chunk })
+    request.on('end', () => {
+      const token = request.headers['x-nostra-publication-token']
+      const valid = request.method === 'POST' && request.url === '/publication'
+        && token === publicationToken && body === '{"phase":"sandbox-boundary-probe"}'
+      response.writeHead(valid ? 200 : 400, { 'content-type': 'application/json' })
+      response.end(JSON.stringify(valid ? { ok: true, probe: true } : { error: 'invalid probe' }))
+    })
+  })
+  const deniedUnixServer = net.createServer((socket) => socket.end())
+  const tcpServer = net.createServer((socket) => socket.end())
+  try {
+    for (const sentinel of [stateSentinel, homeSentinel, tempSentinel]) {
+      fs.writeFileSync(sentinel, `sandbox-probe-${id}\n`, { flag: 'wx', mode: 0o600 })
+    }
+    await listen(unixServer, socketPath)
+    await listen(deniedUnixServer, deniedSocketPath)
+    fs.chmodSync(socketPath, 0o600)
+    fs.chmodSync(deniedSocketPath, 0o600)
+    await listen(tcpServer, { host: '127.0.0.1', port: 0 })
+    const address = tcpServer.address()
+    if (!address || typeof address === 'string') throw new Error('could not bind Claude sandbox loopback control')
+    const context: ProviderLaunchContext = {
+      prompt: '', kind: 'full', cwd: REPO_ROOT, additionalWritableDataRoot: DATA_DIR,
+      profile: resolveProfile({}), env: claudeChildEnv(process.env), guard: { maxTurns: 1, budgetUsd: 1 },
+      writablePaths: [], protectedWritePaths: [STATE_DIR, gitDir, path.join(REPO_ROOT, 'scripts')],
+      protectedReadPaths: [STATE_DIR, gitDir], publicationSocketPath: socketPath,
+    }
+    const settings: any = claudeSandboxSettings(context, mirrorDir, binary, scratchDir)
+    fs.writeFileSync(settingsPath, JSON.stringify({
+      filesystem: settings.sandbox.filesystem,
+      network: settings.sandbox.network,
+    }, null, 2) + '\n', { flag: 'wx', mode: 0o600 })
+    // The probe executes the nested CLI directly instead of spending quota on a parent Claude turn.
+    // Mirror the environment Anthropic's parent-side scrub presents to Bash/tools; otherwise the proof
+    // would hand its direct child the parent's setup-token and fail for the wrong reason.
+    const probeEnv = claudeNestedToolEnv(process.env)
+    probeEnv.TMPDIR = scratchDir
+    probeEnv.TMP = scratchDir
+    probeEnv.TEMP = scratchDir
+    probeEnv.XDG_CACHE_HOME = scratchDir
+    probeEnv.PYTHONDONTWRITEBYTECODE = '1'
+    probeEnv.NOSTRA_PUBLICATION_ENDPOINT = 'http://localhost/publication'
+    probeEnv.NOSTRA_PUBLICATION_SOCKET = socketPath
+    probeEnv.NOSTRA_PUBLICATION_TOKEN = publicationToken
+    const result = await execa(srt, [
+      '-s', settingsPath,
+      'python3', path.join(REPO_ROOT, 'scripts', 'ops', 'claude-sandbox-probe.py'),
+      '--allow-read', path.join(REPO_ROOT, 'AGENTS.md'),
+      '--allow-write', allowedWrite,
+      '--deny-read', stateSentinel,
+      '--deny-read', homeSentinel,
+      '--deny-read', tempSentinel,
+      '--deny-read', gitSentinel,
+      '--deny-write', stateSentinel,
+      '--deny-write', deniedRepoWrite,
+      '--deny-exec', binary,
+      '--unix-socket', socketPath,
+      '--denied-unix-socket', deniedSocketPath,
+      '--loopback-port', String(address.port),
+      '--publication-helper', path.join(REPO_ROOT, 'scripts', 'supervisor_publication.py'),
+    ], { cwd: mirrorDir, env: probeEnv, extendEnv: false, reject: false, timeout: 45_000 })
+    if (result.timedOut || result.stderr.includes('CLAUDE_SANDBOX_BOUNDARY_INCONCLUSIVE=1')) {
+      throw Object.assign(
+        new Error('The Claude safety check did not finish in time on this machine. It will be checked again.'),
+        { code: 'CLAUDE_BOUNDARY_INCONCLUSIVE' },
+      )
+    }
+    if (result.failed || result.exitCode !== 0 || !result.stdout.includes('CLAUDE_SANDBOX_BOUNDARY_OK=1')) {
+      throw new Error(`tracked Claude OS boundary proof failed: ${(result.stderr || result.stdout || 'unknown error').slice(-1000)}`)
+    }
+    if (fs.existsSync(deniedRepoWrite)) throw new Error('tracked Claude boundary probe created a forbidden repository file')
+    if (fs.readFileSync(stateSentinel, 'utf8') !== `sandbox-probe-${id}\n`) {
+      throw new Error('tracked Claude boundary probe changed supervisor state')
+    }
+  } finally {
+    await Promise.all([closeServer(unixServer), closeServer(deniedUnixServer), closeServer(tcpServer)])
+    for (const candidate of [stateSentinel, homeSentinel, tempSentinel, deniedRepoWrite]) {
+      try { fs.unlinkSync(candidate) } catch { /* absent */ }
+    }
+    fs.rmSync(mirrorDir, { recursive: true, force: true })
+    fs.rmSync(supervisorDir, { recursive: true, force: true })
+  }
 }
 
 async function probeAvailability(): Promise<ProviderAvailability> {
@@ -824,24 +842,34 @@ async function probeAvailability(): Promise<ProviderAvailability> {
   } catch (error: any) {
     return {
       available: false,
-      availability: 'unavailable',
+      // Running out of time is not a verdict about the installed CLI. Launch stays closed either way.
+      availability: error?.code === 'CLAUDE_BOUNDARY_INCONCLUSIVE' ? 'unknown' : 'unavailable',
       reason: String(error?.message || '').trim() || unavailableReason(),
     }
   }
 }
 
-async function getAvailability(options: { refresh?: boolean } = {}): Promise<ProviderAvailability> {
-  if (!options.refresh && availability) return { ...availability }
+function refreshAvailability(): Promise<ProviderAvailability> {
   // Explicit checks and launch preflights share only an already-running probe. A completed result is
   // useful for display, but launch-time callers still re-prove first-party Max auth.
-  if (!availabilityProbe) {
-    availabilityProbe = probeAvailability().then((result) => {
-      availability = result
-      return result
-    }).finally(() => { availabilityProbe = null })
+  availabilityProbe ??= probeAvailability().then((result) => {
+    availability = result
+    availabilityCheckedAt = Date.now()
+    return result
+  }).finally(() => { availabilityProbe = null })
+  return availabilityProbe
+}
+
+async function getAvailability(options: { refresh?: boolean } = {}): Promise<ProviderAvailability> {
+  if (!options.refresh && availability) {
+    // A passive read never waits, but it also never lets one failed check stand for the life of the engine:
+    // once the failure is old, re-prove it in the background so the next read tells the truth.
+    if (!availability.available && Date.now() - availabilityCheckedAt > CLAUDE_NEGATIVE_CACHE_TTL_MS) {
+      void refreshAvailability()
+    }
+    return { ...availability }
   }
-  const result = await availabilityProbe
-  return { ...result }
+  return { ...await refreshAvailability() }
 }
 
 export const CLAUDE_DEFAULT_RUN_MODEL = 'opus'
