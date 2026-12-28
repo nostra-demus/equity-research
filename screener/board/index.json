@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T23:39:16Z",
+  "generated_at": "2026-12-28T23:45:42Z",
   "inbox": [
     {
       "inbox_id": "INB-20261228-589",
@@ -881,6 +881,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261228-590",
+      "headline": "Bankruptcy Court Confirms Leslie's, Inc. Plan of Reorganization on December 23, 2026",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/bankruptcy-court-confirms-leslies-inc-plan-reorganization-december-23-2026",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-28T22:59:22Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "Leslie's, Inc. has received court confirmation for its reorganization plan, marking a significant step in resolving its bankruptcy proceedings.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Leslie's, Inc. has received court confirmation for its reorganization plan, marking a significant step in resolving its bankruptcy proceedings.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Leslie's, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1920,60 +1969,6 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-293",
-      "headline": "Prysmian To Acquire TKH Group's Optical Fiber Business For EUR225 Mln",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/prysmian-acquire-tkh-groups-optical-fiber-business-eur225-mln",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T07:16:29Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "Prysmian to acquire TKH Group's optical fiber business for EUR 225 million.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Prysmian to acquire TKH Group's optical fiber business for EUR 225 million.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Prysmian",
-          "ticker": null,
-          "listing_country": "IT"
-        },
-        {
-          "name": "TKH Group",
-          "ticker": null,
-          "listing_country": "NL"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -325562,6 +325557,79 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-2c8697fc45c7",
+      "idea_version": "IDEAV-29d697ce61fceb83",
+      "idea_version_started_at": "2026-12-28T23:44:43Z",
+      "ticker": "LESL",
+      "company": "Leslie's, Inc.",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company's plan of reorganization has been confirmed by the Bankruptcy Court, indicating a likely liquidation or significant restructuring that will impair existing equity holders.",
+      "why_now": "The Bankruptcy Court confirmed the plan on December 23, 2026, making the outcome definitive.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-319b370967a5"
+      ],
+      "primary_source_event_id": "EVT-319b370967a5",
+      "source_headlines": [
+        "Bankruptcy Court Confirms Leslie's, Inc. Plan of Reorganization on December 23, 2026"
+      ],
+      "source_headline": "Bankruptcy Court Confirms Leslie's, Inc. Plan of Reorganization on December 23, 2026",
+      "source_url": "https://www.nasdaq.com/articles/bankruptcy-court-confirms-leslies-inc-plan-reorganization-december-23-2026",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-28T22:59:22Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-28T23:44:43Z",
+      "updated_at": "2026-12-28T23:44:43Z",
+      "decay_at": "2026-12-30T10:59:22Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-83bd5483df63",
       "idea_version": "IDEAV-391e56ee58a4f463",
       "idea_version_started_at": "2026-12-28T22:00:43Z",
@@ -327866,76 +327934,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-50f379c78b21",
-      "idea_version": "IDEAV-d1cf758a21d697ef",
-      "idea_version_started_at": "2026-12-25T23:57:24Z",
-      "ticker": "NVDA",
-      "company": "NVIDIA Corporation",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A presidential commitment to sign legislation curbing China's access to advanced computing chips directly threatens the revenue stream from one of the largest geographic markets for high-end GPUs.",
-      "why_now": "The specific catalyst is the President's public commitment on 2026-12-25 to sign the bill into law, signaling an imminent transition from policy debate to enforcement.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 67,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "policy_conditional",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-ca181f4b506c"
-      ],
-      "primary_source_event_id": "EVT-ca181f4b506c",
-      "source_headlines": [
-        "Trump says he will sign a bill curbing China's access to advanced US computing chips"
-      ],
-      "source_headline": "Trump says he will sign a bill curbing China's access to advanced US computing chips",
-      "source_url": "https://mainichi.jp/english/articles/20261226/p2g/00m/0in/004000c",
-      "source_name": "The Mainichi",
-      "materiality_max": 96,
-      "newest_source_at": "2026-12-25T23:43:33Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-15T15:27:47Z",
-      "updated_at": "2026-12-25T23:57:24Z",
-      "decay_at": "2026-12-27T11:43:33Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-b6a28ae07983",
       "idea_version": "IDEAV-64ea35ed2b51d1bf",
       "idea_version_started_at": "2026-12-26T14:15:00Z",
@@ -328841,76 +328839,6 @@
       "surfaced_at": "2026-12-26T04:10:09Z",
       "updated_at": "2026-12-27T01:07:49Z",
       "decay_at": "2026-12-28T12:32:21Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-c9801a91aa3d",
-      "idea_version": "IDEAV-42bf96b93921eecb",
-      "idea_version_started_at": "2026-12-26T01:44:17Z",
-      "ticker": "LLY",
-      "company": "Eli Lilly and Company",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The Japanese health ministry's order to update the package insert for Mounjaro signals increased regulatory scrutiny and potential safety warnings that could dampen physician adoption and patient sentiment.",
-      "why_now": "The regulatory order was issued on December 25, 2026, and will likely lead to immediate revisions in marketing and prescribing information in the Japanese market.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 59,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 13,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-f47597871d93"
-      ],
-      "primary_source_event_id": "EVT-f47597871d93",
-      "source_headlines": [
-        "Health ministry orders Mounjaro package insert update"
-      ],
-      "source_headline": "Health ministry orders Mounjaro package insert update",
-      "source_url": "https://www.japantimes.co.jp/news/2026/12/26/japan/science-health/health-ministry-mounjaro-insert-update/",
-      "source_name": "The Japan Times",
-      "materiality_max": 66,
-      "newest_source_at": "2026-12-25T23:37:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-26T01:44:17Z",
-      "updated_at": "2026-12-26T01:44:17Z",
-      "decay_at": "2026-12-27T11:37:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -331306,9 +331234,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 547,
+    "total_count": 545,
     "shown_count": 497,
-    "hidden_count": 50,
+    "hidden_count": 48,
     "side_counts": {
       "long": {
         "total_count": 271,
@@ -331316,23 +331244,23 @@
         "hidden_count": 21
       },
       "short": {
-        "total_count": 279,
+        "total_count": 277,
         "shown_count": 250,
-        "hidden_count": 29
+        "hidden_count": 27
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 3131,
-      "oldest_retained_at": "2026-12-08T13:27:38Z",
+      "evicted_count": 3133,
+      "oldest_retained_at": "2026-12-08T14:21:16Z",
       "side_counts": {
         "long": {
           "evicted_count": 1964,
           "oldest_retained_at": "2026-12-15T21:17:30Z"
         },
         "short": {
-          "evicted_count": 1171,
-          "oldest_retained_at": "2026-12-08T13:27:38Z"
+          "evicted_count": 1173,
+          "oldest_retained_at": "2026-12-08T14:21:16Z"
         }
       }
     },
@@ -334910,8 +334838,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-27T11:43:33Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-28T23:44:57Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -334983,8 +334911,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-27T11:37:00Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-28T23:44:57Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -368279,8 +368207,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3723,
-    "live_count": 44,
+    "surfaced_total": 3724,
+    "live_count": 45,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -368299,9 +368227,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 109622,
-    "news_picked_today": 1797,
-    "news_dropped_today": 20632
+    "news_seen_today": 109644,
+    "news_picked_today": 1804,
+    "news_dropped_today": 20647
   },
   "book_momentum": {
     "live_count": 8,

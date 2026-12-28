@@ -1,0 +1,77 @@
+{
+  "schema_version": "idea-archive/v1",
+  "archived_at": "2026-12-28T23:44:57Z",
+  "archive_reason": "expired_pruned",
+  "snapshot": {
+    "idea_id": "IDEA-50f379c78b21",
+    "idea_version": "IDEAV-d1cf758a21d697ef",
+    "idea_version_started_at": "2026-12-25T23:57:24Z",
+    "ticker": "NVDA",
+    "company": "NVIDIA Corporation",
+    "exchange": "NASDAQ",
+    "ticker_verified": true,
+    "listing_verified": true,
+    "liquidity_verified": false,
+    "listing_verification_source": "yahoo_symbol_directory",
+    "direction": "short",
+    "pair_with": null,
+    "reason": "A presidential commitment to sign legislation curbing China's access to advanced computing chips directly threatens the revenue stream from one of the largest geographic markets for high-end GPUs.",
+    "why_now": "The specific catalyst is the President's public commitment on 2026-12-25 to sign the bill into law, signaling an imminent transition from policy debate to enforcement.",
+    "conviction": 75,
+    "conviction_basis": "pre_edge_proxy",
+    "trade_score": 67,
+    "trade_score_basis": "event_driven_v3",
+    "trade_score_breakdown": {
+      "evidence": 14,
+      "impact": 21,
+      "specificity": 15,
+      "timing": 10,
+      "expression": 7,
+      "corroboration": 0,
+      "learning_adjustment": 0
+    },
+    "trade_readiness": "needs_data",
+    "missing_checks": [
+      "live liquidity",
+      "dated catalyst",
+      "independent confirmation",
+      "live price, liquidity, and consensus"
+    ],
+    "learning": {
+      "resolved": 0,
+      "positive": 0,
+      "negative": 0,
+      "neutral": 0,
+      "adjustment": 0,
+      "basis": "not_enough_outcomes",
+      "evidenceIds": []
+    },
+    "priced_in": "room",
+    "thesis_type": "policy_conditional",
+    "origin_type": "wire",
+    "source_themes": [],
+    "source_event_ids": [
+      "EVT-ca181f4b506c"
+    ],
+    "primary_source_event_id": "EVT-ca181f4b506c",
+    "source_headlines": [
+      "Trump says he will sign a bill curbing China's access to advanced US computing chips"
+    ],
+    "source_headline": "Trump says he will sign a bill curbing China's access to advanced US computing chips",
+    "source_url": "https://mainichi.jp/english/articles/20261226/p2g/00m/0in/004000c",
+    "source_name": "The Mainichi",
+    "materiality_max": 96,
+    "newest_source_at": "2026-12-25T23:43:33Z",
+    "prior_coverage": {
+      "has_run": false,
+      "latest_run": null,
+      "latest_decision": null,
+      "data_pool_present": false
+    },
+    "surfaced_at": "2026-12-15T15:27:47Z",
+    "updated_at": "2026-12-25T23:57:24Z",
+    "decay_at": "2026-12-27T11:43:33Z",
+    "status": "live",
+    "promoted_signal_id": null
+  }
+}
