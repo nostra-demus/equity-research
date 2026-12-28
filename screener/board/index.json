@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-28T18:20:24Z",
+  "generated_at": "2026-12-28T19:17:53Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261228-565",
+      "headline": "15-12G - AYTU BIOPHARMA, INC (0001385818) (Filer)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1385818/000110465926140921/0001104659-26-140921-index.htm",
+      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-28T18:46:09Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "Form 15-12G signals termination of public reporting obligations and forced delisting; shareholders lose tradability and public-company status.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Form 15-12G signals termination of public reporting obligations and forced delisting; shareholders lose tradability and public-company status.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "AYTU BIOPHARMA INC",
+          "ticker": "AYTU",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261228-540",
       "headline": "INT MEDICAL (01501): MAJOR TRANSACTION IN RELATION TO THE FURTHER ACQUISITION OF EQUITY INTERESTS IN THE TARGET COMPANY",
@@ -783,6 +832,60 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261228-564",
+      "headline": "California clears NorthBay Health's $450M hospital purchase from Providence",
+      "headline_en": null,
+      "url": "https://www.fiercehealthcare.com/providers/california-clears-northbay-healths-450m-hospital-purchase-providence",
+      "source_name": "Fierce Healthcare",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-28T18:14:04Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "NorthBay Health is acquiring a hospital from Providence for $450M.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "NorthBay Health is acquiring a hospital from Providence for $450M.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Providence",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "NorthBay Health",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1867,110 +1970,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-282",
-      "headline": "Singapore Charges Megaspeed Over Transfer of Servers With Nvidia AI Chips",
-      "headline_en": null,
-      "url": "https://www.wsj.com/world/china/singapore-charges-megaspeed-over-transfer-of-servers-with-nvidia-ai-chips-e4704f84?mod=pls_whats_news_us_business_f",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T06:07:00Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "Megaspeed faces regulatory charges regarding the unauthorized transfer of restricted Nvidia AI chips, posing significant legal and operational risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Megaspeed faces regulatory charges regarding the unauthorized transfer of restricted Nvidia AI chips, posing significant legal and operational risk.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 4,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory",
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Megaspeed",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-221",
-      "headline": "Sumitomo Mitsui set to acquire controlling stake in Yes Bank",
-      "headline_en": null,
-      "url": "https://www.japantimes.co.jp/business/2026/12/28/companies/sumitomo-mitsui-yes-bank/",
-      "source_name": "The Japan Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T05:21:00Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "Sumitomo Mitsui is set to acquire a controlling stake in Yes Bank.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Sumitomo Mitsui is set to acquire a controlling stake in Yes Bank.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Sumitomo Mitsui Financial Group",
-          "ticker": null,
-          "listing_country": "JP"
-        },
-        {
-          "name": "Yes Bank",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -326500,152 +326499,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-6dc030a4f1dc",
-      "idea_version": "IDEAV-cedeec797abe44be",
-      "idea_version_started_at": "2026-12-27T08:08:22Z",
-      "ticker": "SPCE",
-      "company": "SpaceX",
-      "exchange": null,
-      "direction": "long",
-      "pair_with": null,
-      "reason": "A significant deal linking SpaceX and Anthropic could boost SpaceX's valuation and strategic position in the AI sector.",
-      "why_now": "The deal is highlighted as potentially impacting stock performance by year-end 2027.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-86846b0bc865"
-      ],
-      "primary_source_event_id": "EVT-86846b0bc865",
-      "source_headlines": [
-        "The $120.5 Billion Deal Linking SpaceX and Anthropic, and What It Could Mean for Both Stocks by Year-End 2027"
-      ],
-      "source_headline": "The $120.5 Billion Deal Linking SpaceX and Anthropic, and What It Could Mean for Both Stocks by Year-End 2027",
-      "source_url": "https://www.nasdaq.com/articles/1205-billion-deal-linking-spacex-and-anthropic-and-what-it-could-mean-both-stocks-year-end",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-27T06:40:02Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-27T08:08:22Z",
-      "updated_at": "2026-12-27T08:08:22Z",
-      "decay_at": "2026-12-28T18:40:02Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-dc9bf3957802",
-      "idea_version": "IDEAV-afc4288c57b909fc",
-      "idea_version_started_at": "2026-12-27T08:08:22Z",
-      "ticker": "ANTH",
-      "company": "Anthropic",
-      "exchange": null,
-      "direction": "long",
-      "pair_with": null,
-      "reason": "A significant deal linking SpaceX and Anthropic could boost Anthropic's valuation and strategic position in the AI sector.",
-      "why_now": "The deal is highlighted as potentially impacting stock performance by year-end 2027.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-86846b0bc865"
-      ],
-      "primary_source_event_id": "EVT-86846b0bc865",
-      "source_headlines": [
-        "The $120.5 Billion Deal Linking SpaceX and Anthropic, and What It Could Mean for Both Stocks by Year-End 2027"
-      ],
-      "source_headline": "The $120.5 Billion Deal Linking SpaceX and Anthropic, and What It Could Mean for Both Stocks by Year-End 2027",
-      "source_url": "https://www.nasdaq.com/articles/1205-billion-deal-linking-spacex-and-anthropic-and-what-it-could-mean-both-stocks-year-end",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-27T06:40:02Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-27T08:08:22Z",
-      "updated_at": "2026-12-27T08:08:22Z",
-      "decay_at": "2026-12-28T18:40:02Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-3f40e2d5c554",
       "idea_version": "IDEAV-5d8438ab3cee0931",
       "idea_version_started_at": "2026-12-28T11:10:17Z",
@@ -327644,78 +327497,6 @@
       "surfaced_at": "2026-12-27T10:07:18Z",
       "updated_at": "2026-12-27T10:07:18Z",
       "decay_at": "2026-12-28T21:15:39Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-2658f33c8670",
-      "idea_version": "IDEAV-f527f4038c87e47e",
-      "idea_version_started_at": "2026-12-27T08:08:22Z",
-      "ticker": "EMB",
-      "company": "Embraer",
-      "exchange": null,
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Embraer's record backlog is expected to drive sustained revenue visibility, supporting its financial outlook.",
-      "why_now": "The outlook for 2027 is presented as a current driver for the company's performance.",
-      "conviction": 50,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 14,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-4e129d615a6b"
-      ],
-      "primary_source_event_id": "EVT-4e129d615a6b",
-      "source_headlines": [
-        "Embraer's 2027 Outlook: Record Backlog Drives Sustained Revenue Visibility"
-      ],
-      "source_headline": "Embraer's 2027 Outlook: Record Backlog Drives Sustained Revenue Visibility",
-      "source_url": "https://www.fool.com/coverage/moneyball/2026/12/27/embraer-s-2027-outlook-record-backlog-drives-sustained-revenue-visibility/?source=iedfolrf0000001",
-      "source_name": "The Motley Fool",
-      "materiality_max": 90,
-      "newest_source_at": "2026-12-27T07:09:09Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-27T08:08:22Z",
-      "updated_at": "2026-12-27T08:08:22Z",
-      "decay_at": "2026-12-28T19:09:09Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -329996,6 +329777,152 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-6dc030a4f1dc",
+      "idea_version": "IDEAV-cedeec797abe44be",
+      "idea_version_started_at": "2026-12-27T08:08:22Z",
+      "ticker": "SPCE",
+      "company": "SpaceX",
+      "exchange": null,
+      "direction": "long",
+      "pair_with": null,
+      "reason": "A significant deal linking SpaceX and Anthropic could boost SpaceX's valuation and strategic position in the AI sector.",
+      "why_now": "The deal is highlighted as potentially impacting stock performance by year-end 2027.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-86846b0bc865"
+      ],
+      "primary_source_event_id": "EVT-86846b0bc865",
+      "source_headlines": [
+        "The $120.5 Billion Deal Linking SpaceX and Anthropic, and What It Could Mean for Both Stocks by Year-End 2027"
+      ],
+      "source_headline": "The $120.5 Billion Deal Linking SpaceX and Anthropic, and What It Could Mean for Both Stocks by Year-End 2027",
+      "source_url": "https://www.nasdaq.com/articles/1205-billion-deal-linking-spacex-and-anthropic-and-what-it-could-mean-both-stocks-year-end",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-27T06:40:02Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-27T08:08:22Z",
+      "updated_at": "2026-12-27T08:08:22Z",
+      "decay_at": "2026-12-28T18:40:02Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-dc9bf3957802",
+      "idea_version": "IDEAV-afc4288c57b909fc",
+      "idea_version_started_at": "2026-12-27T08:08:22Z",
+      "ticker": "ANTH",
+      "company": "Anthropic",
+      "exchange": null,
+      "direction": "long",
+      "pair_with": null,
+      "reason": "A significant deal linking SpaceX and Anthropic could boost Anthropic's valuation and strategic position in the AI sector.",
+      "why_now": "The deal is highlighted as potentially impacting stock performance by year-end 2027.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-86846b0bc865"
+      ],
+      "primary_source_event_id": "EVT-86846b0bc865",
+      "source_headlines": [
+        "The $120.5 Billion Deal Linking SpaceX and Anthropic, and What It Could Mean for Both Stocks by Year-End 2027"
+      ],
+      "source_headline": "The $120.5 Billion Deal Linking SpaceX and Anthropic, and What It Could Mean for Both Stocks by Year-End 2027",
+      "source_url": "https://www.nasdaq.com/articles/1205-billion-deal-linking-spacex-and-anthropic-and-what-it-could-mean-both-stocks-year-end",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-27T06:40:02Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-27T08:08:22Z",
+      "updated_at": "2026-12-27T08:08:22Z",
+      "decay_at": "2026-12-28T18:40:02Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-fbd2ba9846b5",
       "idea_version": "IDEAV-f8a8ac15477b6d52",
       "idea_version_started_at": "2026-12-26T03:30:28Z",
@@ -330423,6 +330350,78 @@
       "surfaced_at": "2026-12-26T11:17:50Z",
       "updated_at": "2026-12-26T11:17:50Z",
       "decay_at": "2026-12-27T22:14:28Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-2658f33c8670",
+      "idea_version": "IDEAV-f527f4038c87e47e",
+      "idea_version_started_at": "2026-12-27T08:08:22Z",
+      "ticker": "EMB",
+      "company": "Embraer",
+      "exchange": null,
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Embraer's record backlog is expected to drive sustained revenue visibility, supporting its financial outlook.",
+      "why_now": "The outlook for 2027 is presented as a current driver for the company's performance.",
+      "conviction": 50,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 14,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-4e129d615a6b"
+      ],
+      "primary_source_event_id": "EVT-4e129d615a6b",
+      "source_headlines": [
+        "Embraer's 2027 Outlook: Record Backlog Drives Sustained Revenue Visibility"
+      ],
+      "source_headline": "Embraer's 2027 Outlook: Record Backlog Drives Sustained Revenue Visibility",
+      "source_url": "https://www.fool.com/coverage/moneyball/2026/12/27/embraer-s-2027-outlook-record-backlog-drives-sustained-revenue-visibility/?source=iedfolrf0000001",
+      "source_name": "The Motley Fool",
+      "materiality_max": 90,
+      "newest_source_at": "2026-12-27T07:09:09Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-27T08:08:22Z",
+      "updated_at": "2026-12-27T08:08:22Z",
+      "decay_at": "2026-12-28T19:09:09Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -331163,14 +331162,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 532,
+    "total_count": 535,
     "shown_count": 497,
-    "hidden_count": 35,
+    "hidden_count": 38,
     "side_counts": {
       "long": {
-        "total_count": 259,
+        "total_count": 262,
         "shown_count": 250,
-        "hidden_count": 9
+        "hidden_count": 12
       },
       "short": {
         "total_count": 276,
@@ -331194,6 +331193,233 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-2658f33c8670",
+        "idea_version": "IDEAV-f527f4038c87e47e",
+        "idea_version_started_at": "2026-12-27T08:08:22Z",
+        "ticker": "EMB",
+        "company": "Embraer",
+        "exchange": null,
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Embraer's record backlog is expected to drive sustained revenue visibility, supporting its financial outlook.",
+        "why_now": "The outlook for 2027 is presented as a current driver for the company's performance.",
+        "conviction": 50,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 14,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-4e129d615a6b"
+        ],
+        "primary_source_event_id": "EVT-4e129d615a6b",
+        "source_headlines": [
+          "Embraer's 2027 Outlook: Record Backlog Drives Sustained Revenue Visibility"
+        ],
+        "source_headline": "Embraer's 2027 Outlook: Record Backlog Drives Sustained Revenue Visibility",
+        "source_url": "https://www.fool.com/coverage/moneyball/2026/12/27/embraer-s-2027-outlook-record-backlog-drives-sustained-revenue-visibility/?source=iedfolrf0000001",
+        "source_name": "The Motley Fool",
+        "materiality_max": 90,
+        "newest_source_at": "2026-12-27T07:09:09Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-27T08:08:22Z",
+        "updated_at": "2026-12-27T08:08:22Z",
+        "decay_at": "2026-12-28T19:09:09Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-28T19:09:09Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-6dc030a4f1dc",
+        "idea_version": "IDEAV-cedeec797abe44be",
+        "idea_version_started_at": "2026-12-27T08:08:22Z",
+        "ticker": "SPCE",
+        "company": "SpaceX",
+        "exchange": null,
+        "direction": "long",
+        "pair_with": null,
+        "reason": "A significant deal linking SpaceX and Anthropic could boost SpaceX's valuation and strategic position in the AI sector.",
+        "why_now": "The deal is highlighted as potentially impacting stock performance by year-end 2027.",
+        "conviction": 55,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "price and market expectations",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "unknown",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-86846b0bc865"
+        ],
+        "primary_source_event_id": "EVT-86846b0bc865",
+        "source_headlines": [
+          "The $120.5 Billion Deal Linking SpaceX and Anthropic, and What It Could Mean for Both Stocks by Year-End 2027"
+        ],
+        "source_headline": "The $120.5 Billion Deal Linking SpaceX and Anthropic, and What It Could Mean for Both Stocks by Year-End 2027",
+        "source_url": "https://www.nasdaq.com/articles/1205-billion-deal-linking-spacex-and-anthropic-and-what-it-could-mean-both-stocks-year-end",
+        "source_name": "Nasdaq",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-27T06:40:02Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-27T08:08:22Z",
+        "updated_at": "2026-12-27T08:08:22Z",
+        "decay_at": "2026-12-28T18:40:02Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-28T18:40:02Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-dc9bf3957802",
+        "idea_version": "IDEAV-afc4288c57b909fc",
+        "idea_version_started_at": "2026-12-27T08:08:22Z",
+        "ticker": "ANTH",
+        "company": "Anthropic",
+        "exchange": null,
+        "direction": "long",
+        "pair_with": null,
+        "reason": "A significant deal linking SpaceX and Anthropic could boost Anthropic's valuation and strategic position in the AI sector.",
+        "why_now": "The deal is highlighted as potentially impacting stock performance by year-end 2027.",
+        "conviction": 55,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "price and market expectations",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "unknown",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-86846b0bc865"
+        ],
+        "primary_source_event_id": "EVT-86846b0bc865",
+        "source_headlines": [
+          "The $120.5 Billion Deal Linking SpaceX and Anthropic, and What It Could Mean for Both Stocks by Year-End 2027"
+        ],
+        "source_headline": "The $120.5 Billion Deal Linking SpaceX and Anthropic, and What It Could Mean for Both Stocks by Year-End 2027",
+        "source_url": "https://www.nasdaq.com/articles/1205-billion-deal-linking-spacex-and-anthropic-and-what-it-could-mean-both-stocks-year-end",
+        "source_name": "Nasdaq",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-27T06:40:02Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-27T08:08:22Z",
+        "updated_at": "2026-12-27T08:08:22Z",
+        "decay_at": "2026-12-28T18:40:02Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-28T18:40:02Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-46c1c4ef56f3",
         "idea_version": "IDEAV-a26a06301ca13e01",
@@ -360165,152 +360391,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-8785cce22dea",
-        "idea_version": "IDEAV-2d3dad7babc755b9",
-        "idea_version_started_at": "2026-12-14T23:28:55Z",
-        "ticker": "ORCL",
-        "company": "Oracle",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Cloud revenue growth of 80% significantly outperformed expectations, driving an upward revision to earnings and guidance.",
-        "why_now": "The earnings beat was reported on 2026-12-14.",
-        "conviction": 80,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 67,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-1c23df827b88"
-        ],
-        "primary_source_event_id": "EVT-1c23df827b88",
-        "source_headlines": [
-          "Oracle beats on earnings and guidance as cloud revenue jumps 80%"
-        ],
-        "source_headline": "Oracle beats on earnings and guidance as cloud revenue jumps 80%",
-        "source_url": "https://www.cnbc.com/2026/12/14/oracle-orcl-q2-earnings-report-2027.html",
-        "source_name": "CNBC",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-14T22:31:57Z",
-        "prior_coverage": {
-          "has_run": true,
-          "latest_run": "analyses/ORCL_2026-08-14",
-          "latest_decision": "Watchlist",
-          "data_pool_present": true
-        },
-        "surfaced_at": "2026-12-14T23:28:55Z",
-        "updated_at": "2026-12-14T23:28:55Z",
-        "decay_at": "2026-12-16T10:31:57Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-17T23:50:13Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-c60c4513384e",
-        "idea_version": "IDEAV-009f60a1e0e4801e",
-        "idea_version_started_at": "2026-12-14T23:28:55Z",
-        "ticker": "NET",
-        "company": "Cloudflare",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "An $8.6 billion contract with a leading AI company provides a massive revenue tailwind, prompting an increase in forward revenue and EPS guidance.",
-        "why_now": "The deal and guidance update were announced on 2026-12-14.",
-        "conviction": 85,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 69,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 23,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-72e3c950fea1"
-        ],
-        "primary_source_event_id": "EVT-72e3c950fea1",
-        "source_headlines": [
-          "Cloudflare Announces $8.6 Bln Deal With Leading AI Company, Lifts Revenue, EPS Outlook"
-        ],
-        "source_headline": "Cloudflare Announces $8.6 Bln Deal With Leading AI Company, Lifts Revenue, EPS Outlook",
-        "source_url": "https://www.nasdaq.com/articles/cloudflare-announces-86-bln-deal-leading-ai-company-lifts-revenue-eps-outlook",
-        "source_name": "Nasdaq",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-14T22:02:07Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-14T23:28:55Z",
-        "updated_at": "2026-12-14T23:28:55Z",
-        "decay_at": "2026-12-16T10:02:07Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-17T23:50:13Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-474914c46a51",
         "idea_version": "IDEAV-11feda7cc3c3554c",
         "idea_version_started_at": "2026-12-14T23:28:55Z",
@@ -360450,79 +360530,6 @@
         "surfaced_at": "2026-12-14T22:26:29Z",
         "updated_at": "2026-12-14T22:26:29Z",
         "decay_at": "2026-12-16T09:30:20Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-17T23:50:13Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-c20691384137",
-        "idea_version": "IDEAV-a2db02e5a6ec1ecc",
-        "idea_version_started_at": "2026-12-14T22:26:29Z",
-        "ticker": "ARWR",
-        "company": "Arrowhead Pharmaceuticals",
-        "exchange": "NASDAQ",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The sale of an FDA Priority Review Voucher for $210 million provides an immediate cash injection that directly strengthens the balance sheet without dilution.",
-        "why_now": "The transaction was announced on December 14, 2026, and the cash influx is recognized immediately in the current quarter.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 64,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 18,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-0339dc938478"
-        ],
-        "primary_source_event_id": "EVT-0339dc938478",
-        "source_headlines": [
-          "Arrowhead Pharmaceuticals Sells FDA Priority Review Voucher for $210 Million"
-        ],
-        "source_headline": "Arrowhead Pharmaceuticals Sells FDA Priority Review Voucher for $210 Million",
-        "source_url": "https://www.nasdaq.com/articles/arrowhead-pharmaceuticals-sells-fda-priority-review-voucher-210-million",
-        "source_name": "Nasdaq",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-14T19:39:55Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-14T22:26:29Z",
-        "updated_at": "2026-12-14T22:26:29Z",
-        "decay_at": "2026-12-16T07:39:55Z",
         "status": "expired",
         "promoted_signal_id": null,
         "feedback": null,
@@ -368120,7 +368127,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3720,
-    "live_count": 57,
+    "live_count": 54,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -368139,9 +368146,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 97294,
-    "news_picked_today": 1503,
-    "news_dropped_today": 15446
+    "news_seen_today": 99670,
+    "news_picked_today": 1536,
+    "news_dropped_today": 16627
   },
   "book_momentum": {
     "live_count": 8,

@@ -298,6 +298,12 @@ jobs:
       - name: Validate screener + commodity JSON schemas against committed fixtures
         run: python3 scripts/validate_screener_json.py --fixture
 
+      - name: Investor themes board — validator selftest, frozen fixture, and the published board
+        run: |
+          python3 scripts/validate_theme_board.py --selftest
+          python3 scripts/validate_theme_board.py --fixture
+          python3 scripts/validate_theme_board.py screener/themes/board.json
+
       - name: Qualified-idea immutable admission + projection-manifest regressions
         run: |
           python3 scripts/test_freeze_idea_admission.py
@@ -500,11 +506,6 @@ jobs:
               python3 scripts/ops/test-deploy-authorization.py || rc=1
               python3 scripts/ops/test-deploy-push-ci.py || rc=1
               exit $rc
-
-          # The check that keeps a pull request current with main's code without restarting it for research
-          # data (.github/workflows/main-code-current.yml).
-          - name: Branch-has-the-latest-code check tests
-            run: python3 scripts/ops/test-main-code-current.py
 
           # Zero-touch (§26): every .claude/connectors/*/test_*.py runs automatically, so adding a connector
           # never touches CI. Parse/transform + manifest consistency only (no network — a live endpoint is

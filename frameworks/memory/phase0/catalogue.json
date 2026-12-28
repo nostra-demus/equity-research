@@ -478,6 +478,23 @@
       ]
     },
     {
+      "id": "screener-theme-board",
+      "kind": "artifact_store",
+      "authority": "authoritative_published_snapshot",
+      "paths": ["screener/themes/board.json"],
+      "formats": ["json"],
+      "observed_count": 1,
+      "producer_ids": ["screener-theme-board-refresh"],
+      "reader_ids": ["screener-theme-board-api"],
+      "schema_ids": ["screener-theme-board"],
+      "correction_model": "The refresh command rewrites the whole board from the trusted sources and publishes it only if the validator passes; a failed refresh leaves the previous board in place.",
+      "evidence": [
+        "screener/themes/board.json",
+        ".claude/commands/screener/themes.md",
+        "scripts/validate_theme_board.py"
+      ]
+    },
+    {
       "id": "watchlist-entries",
       "kind": "ledger",
       "authority": "authoritative_versioned_entry",
@@ -576,6 +593,7 @@
     {"id": "provider-parity-freeze", "path": "frameworks/provider_parity_freeze.schema.json", "governs": ["provider parity frozen-input receipts"], "consumers": ["provider-parity-launcher", "provider-parity-release-gate"]},
     {"id": "provider-parity-run-binding", "path": "frameworks/provider_parity_run_binding.schema.json", "governs": ["provider parity per-run input bindings"], "consumers": ["provider-parity-launcher", "provider-parity-release-gate"]},
     {"id": "screener-board", "path": "frameworks/screener/board_index.schema.json", "governs": ["screener/board/index.json"], "consumers": ["board-projector", "screener-api"]},
+    {"id": "screener-theme-board", "path": "frameworks/screener/theme_board.schema.json", "governs": ["screener/themes/board.json"], "consumers": ["screener-theme-board-refresh", "screener-theme-board-api"]},
     {"id": "screener-candidates", "path": "frameworks/screener/candidates.schema.json", "governs": ["screener/runs/*/candidates.json", "screener/ledger/candidates/*.json"], "consumers": ["screener-agents", "screener-api"]},
     {"id": "screener-conviction", "path": "frameworks/screener/conviction.schema.json", "governs": ["screener/ledger/conviction/**"], "consumers": ["conviction-service", "screener-api"]},
     {"id": "screener-intake", "path": "frameworks/screener/intake.schema.json", "governs": ["screener/runs/*/intake.json"], "consumers": ["screener-agents", "screener-api"]},
@@ -608,6 +626,7 @@
     {"id": "conviction-service", "type": "service_and_scripts", "evidence": ["ui/server/src/conviction-dispatch.ts", "scripts/screener_emit_checkpoints.py"], "writes_store_ids": ["screener-conviction-ledger"]},
     {"id": "feedback-service", "type": "service", "evidence": ["ui/server/src/screener-feedback.ts", "ui/server/src/feedback-store.ts"], "writes_store_ids": ["screener-feedback-ledgers"]},
     {"id": "screener-feedback-tuning", "type": "command_and_script", "evidence": [".claude/commands/screener/tune.md", "scripts/screener_feedback_tune.py"], "writes_store_ids": ["screener-feedback-tuning-projections"]},
+    {"id": "screener-theme-board-refresh", "type": "command_and_script", "evidence": [".claude/commands/screener/themes.md", "scripts/validate_theme_board.py", "frameworks/screener/THEME_BOARD.md"], "writes_store_ids": ["screener-theme-board"]},
     {"id": "board-projector", "type": "script_and_service", "evidence": ["scripts/update_board_index.py", "ui/server/src/news/ideas/ideas-projection.ts"], "writes_store_ids": ["screener-board-projections"]},
     {"id": "watchlist-service", "type": "service", "evidence": ["ui/server/src/watchlist.ts"], "writes_store_ids": ["watchlist-entries"]},
     {"id": "task-service", "type": "service", "evidence": ["ui/server/src/tasks.ts"], "writes_store_ids": ["watchlist-tasks", "watchlist-entries"]},
@@ -630,6 +649,7 @@
     {"id": "conviction-service", "type": "service", "evidence": ["ui/server/src/conviction-dispatch.ts", "ui/server/src/screener.ts"], "reads_store_ids": ["screener-thesis-candidate-ledger", "screener-conviction-ledger"]},
     {"id": "feedback-service", "type": "service", "evidence": ["ui/server/src/screener-feedback.ts", "ui/server/src/feedback-store.ts"], "reads_store_ids": ["screener-feedback-ledgers", "screener-thesis-candidate-ledger"]},
     {"id": "screener-feedback-tuning", "type": "command_and_script", "evidence": [".claude/commands/screener/tune.md", "scripts/screener_feedback_tune.py"], "reads_store_ids": ["screener-feedback-ledgers", "screener-feedback-tuning-projections"]},
+    {"id": "screener-theme-board-api", "type": "service", "evidence": ["ui/server/src/theme-board.ts"], "reads_store_ids": ["screener-theme-board"]},
     {"id": "commodity-pulse-reader", "type": "service", "evidence": ["ui/server/src/news/commodity-pulse.ts"], "reads_store_ids": ["commodity-run-artifacts", "commodity-decision-ledger", "commodity-profiles-and-validated-signals"]},
     {"id": "watchlist-service", "type": "service", "evidence": ["ui/server/src/watchlist.ts"], "reads_store_ids": ["watchlist-entries", "equity-decision-ledger", "equity-portfolio-projections"]},
     {"id": "task-service", "type": "service", "evidence": ["ui/server/src/tasks.ts"], "reads_store_ids": ["watchlist-tasks", "watchlist-entries"]},

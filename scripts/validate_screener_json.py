@@ -265,6 +265,8 @@ FIXTURE_PAIRS = [
     ("frameworks/screener/thesis_record.schema.json", "screener/runs/SIG-20260610-a3f2c81d/thesis_record.json"),
     ("frameworks/screener/candidates.schema.json", "screener/runs/SIG-20260610-a3f2c81d/candidates.json"),
     ("frameworks/screener/board_index.schema.json", "screener/board/index.json"),
+    ("frameworks/screener/theme_board.schema.json", "frameworks/screener/fixtures/theme_board.json"),
+    ("frameworks/screener/theme_board.schema.json", "screener/themes/board.json"),
 ]
 
 THESIS_INTEGRITY_SCHEMA = "frameworks/screener/thesis_integrity_review.schema.json"

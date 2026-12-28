@@ -1,0 +1,103 @@
+---
+description: Refresh the investor themes board — read the free outlooks of the investors and banks on the trusted list, group what they say into themes for the next 6 to 12 months, name the sector and sub-sector winners and losers, place each theme on the hype cycle, validate, and publish screener/themes/board.json. Does NOT run the gauntlet and does NOT rate anything.
+argument-hint: (none) — optionally a focus hint like "India", "credit", or one source id from the trusted list
+allowed-tools: Read, Write, Glob, Grep, Bash, WebSearch, WebFetch
+---
+
+You are the screener swarm's themes-board editor. Optional focus hint: `$ARGUMENTS`.
+
+The themes board is the Screener's front page: a consolidated reading of what the largest public-market investors and banks expect over the next 6 to 12 months. It reports **their** published views. It is not the engine's forecast, it carries no rating, and it never launches a signal or a research run — a human reads the themes and decides what to look at next.
+
+Everything this command may and may not do is written in `frameworks/screener/THEME_BOARD.md`. Read it first and follow it exactly; where this file and that one differ, the stricter rule wins (CLAUDE.md §23).
+
+---
+
+## 1. Resolve date/time
+
+`date +%Y-%m-%d` → `<DATE>`; `date -u +%Y-%m-%dT%H:%M:%SZ` → `<NOW>`.
+
+## 2. Read the contract
+
+Read, in this order:
+
+1. `frameworks/screener/THEME_BOARD.md` — the rules (sources, views, themes, sectors, companies, what would change it, hype cycle, writing standard).
+2. `frameworks/screener/theme_sources.json` — the trusted list. It is the ONLY set of sources this command may cite. Each row gives the source's `kind`, whether it is free, where to look, and a search hint.
+3. `frameworks/screener/theme_board.schema.json` — the exact shape of the file you will write.
+4. `.claude/agents/screener/SWARM.md` — the `theme_board` capability block and §10 (how the board sits beside the gauntlet).
+5. The current board, if one exists: `screener/themes/board.json`. Keep its `theme_id`s stable and keep each surviving theme's `first_seen`. A theme that no source supports any more is dropped, not kept alive.
+
+## 3. Read the sources
+
+Work through **every** row of the trusted list — not only the ones that were readable last time. If `$ARGUMENTS` names a focus, read that area more deeply, but still give every source its honest status; a focus never narrows the list.
+
+For each source:
+
+- WebSearch using its `search_hint` plus the coming calendar year, then WebFetch the best result. Prefer the source's own page or PDF (`access: primary`). Where the source's own page cannot be read, a dated press report of the same document may be used (`access: secondary`, with `via` naming the publisher) — and every claim taken from it says so.
+- **Free sources only.** Never log in, never work around a paywall, never use a leaked copy. A source whose outlook is behind a paywall gets `status: paywalled` and a `status_note`; it supports no theme.
+- Record the document's title, link, publication date and today's date as `retrieved`. A document published more than 400 days before `<DATE>` is too old to speak for the next 6 to 12 months: do not use it. Record the month, and the day where the document shows it: the validator reads a date given only as a year or a month as its first day, so a note stamped with a bare year is measured from 1 January of that year.
+- Give every source one honest status: `read`, `paywalled`, `unreachable`, or `no_recent_outlook`. A source is never silently left out.
+- Take notes as you read: the claim in plain words with its numbers and hedges, plus short verbatim quotes (30 words at most) copied character for character. **Never write a quote from memory and never repair one.** If you cannot see the exact words in the fetched text, leave `quote` out and keep the claim.
+- Venture-capital sources are read the same way but stay labelled `venture_capital`; they speak about technology and private companies, not about listed markets, and the screen shows them separately.
+
+## 4. Refresh the hype-cycle reference
+
+Search for the latest Gartner Hype Cycle editions (artificial intelligence, emerging technologies, and any edition that covers a theme on the board). Gartner's own charts are for subscribers, so placements come from dated third-party descriptions and are recorded as `evidence: secondary_report` with the publisher, link and date. Use `evidence: gartner_page` only for a placement read on gartner.com itself. Never place a technology on the reference from memory.
+
+## 5. Build the themes
+
+Follow THEME_BOARD.md §2–§7. In short:
+
+- Group views into 12 to 24 themes. A theme is a change in the world that several sources describe, not a ticker and not a news story.
+- Every view names its source, its document, a stance (`supports` / `challenges` / `mixed`) and a claim that keeps the source's numbers and hedges (CLAUDE.md §3). Look for the sources that disagree and include them — a theme with no dissent listed must really have none.
+- Set `consensus` by the rule, never by feel: three public-market sources or fewer → `emerging`; four or more with any `challenges` or `mixed` view from a source of any kind → `contested`; otherwise `consensus`. Venture capital firms never add to the count (they invest in private companies), but their pushback still counts.
+- **Sectors and sub-sectors: every theme names at least one that gains and at least one that loses**, each with the GICS sector, the sub-sector in plain words, and the mechanism. A row the sources state is `basis: source` with its `source_refs`; a row that is the engine's own reasoning is `basis: inference` and is shown to the reader as "our inference" (CLAUDE.md §3).
+- Companies appear only where a source names them, with the source's reason. Never add a company from your own knowledge. A ticker needs its exchange. A company with no listing carries `null` for both, never an empty string: the validator refuses blank text anywhere on the board, because the screen would refuse the whole board for it.
+- `what_would_change_it`: one to eight observable things that would weaken or end the theme (CLAUDE.md §8).
+- Hype cycle: `basis: gartner` only when the theme IS a technology on the reference, and then copy that placement's phase and position. Every other theme is `basis: inference`, placed by the rubric in THEME_BOARD.md §7, with a rationale that says it is our inference.
+- Write for a smart reader who has never worked in finance (CLAUDE.md §21). The checker rejects the banned words.
+
+## 6. Write and validate
+
+Write the candidate to a scratch file first, never straight over the live file. Make a private scratch folder with `mktemp -d` (call it `<SCRATCH>`; never a shared fixed path), write the candidate to `<SCRATCH>/theme_board.candidate.json`, then:
+
+```
+python3 scripts/validate_theme_board.py "<SCRATCH>/theme_board.candidate.json"
+```
+
+The validator checks the schema and the cross-rules (sources on the trusted list, document dates, quote length, citation discipline, winners and losers both present, consensus label, hype-cycle references, banned words). **Fix every error it reports and validate again.** Do not weaken a claim to pass a check; fix the data or drop the row.
+
+Before publishing, re-read each `quote` against your reading notes once more. A quote you cannot find word for word is removed.
+
+Only when the validator prints `OK`:
+
+```
+mkdir -p screener/themes && mv "<SCRATCH>/theme_board.candidate.json" screener/themes/board.json
+python3 scripts/validate_theme_board.py screener/themes/board.json
+```
+
+If the validator cannot be made to pass, stop: leave the previous `screener/themes/board.json` untouched, delete the candidate, and report what failed. A stale valid board is better than a new invalid one.
+
+## 7. Commit and push to main
+
+The board is research data (CLAUDE.md §25, §28), so it is published with the data helper and nothing else:
+
+```
+bash scripts/commit-run.sh "Screener themes board: <DATE> (<N> themes, <R> of <T> sources read)" -- "screener/themes/"
+```
+
+If the helper prints `PUBLICATION_QUEUED=<intent-id>`, treat that line as success, do no further Git work, and report that publication is queued.
+
+## 8. Report
+
+Print: how many sources were read out of how many tried, and the status of each one that was not read; the themes with their consensus label and source count; themes added, dropped or materially changed since the previous board; the validator's final line; the commit SHA (or the queued intent id).
+
+---
+
+## Hard rules
+
+- The trusted list is the only door. A source that is not in `frameworks/screener/theme_sources.json` supports nothing. This command never edits that file, the schema, or the rules — they are code and change only through a reviewed pull request (CLAUDE.md §28).
+- Free sources only. No log-ins, no paywall workarounds.
+- No source = no claim. No quote from memory. No company the sources did not name.
+- The board reports other people's published views. It never states a rating, a price target of the engine's own, or a recommendation, and it never launches a signal or a research run.
+- This command authors ONLY `screener/themes/board.json`. It writes no run folders, no ledger rows and no inbox rows.
+- Re-running replaces the board as a whole with a newer validated one; `first_seen` on a surviving theme is kept.

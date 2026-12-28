@@ -1,0 +1,505 @@
+/**
+ * Investor themes board — the wire contract shared by the server reader and the cockpit's themes desk.
+ *
+ * The board is a published reading of what the investors and banks on the trusted list expect over the
+ * next 6 to 12 months (frameworks/screener/THEME_BOARD.md). Its authoritative gate is the Python checker
+ * (scripts/validate_theme_board.py) run by the refresh command and by CI. This module is the RUNTIME gate:
+ * it re-checks the shape and the references the screen depends on, so a malformed or newer-format file is
+ * refused (fail closed) instead of half-rendering. The value lists below mirror
+ * frameworks/screener/theme_board.schema.json; a server test asserts they stay identical.
+ */
+
+export const THEME_BOARD_SCHEMA_VERSION = 'theme-board/v1'
+
+export const SOURCE_KINDS = ['asset_manager', 'sell_side', 'alternative_manager', 'hedge_fund', 'independent_research', 'venture_capital'] as const
+export const SOURCE_STATUSES = ['read', 'paywalled', 'unreachable', 'no_recent_outlook'] as const
+export const DOCUMENT_ACCESS = ['primary', 'secondary'] as const
+export const VIEW_STANCES = ['supports', 'challenges', 'mixed'] as const
+export const SECTOR_SIDES = ['beneficiary', 'harmed'] as const
+export const COMPANY_SIDES = ['beneficiary', 'harmed', 'mixed'] as const
+export const CLAIM_BASES = ['source', 'inference'] as const
+export const GICS_SECTORS = ['Energy', 'Materials', 'Industrials', 'Consumer Discretionary', 'Consumer Staples', 'Health Care', 'Financials',
+  'Information Technology', 'Communication Services', 'Utilities', 'Real Estate'] as const
+export const THEME_CATEGORIES = ['technology', 'rates_and_money', 'energy_and_resources', 'geopolitics', 'credit', 'consumer', 'health', 'regions', 'portfolio'] as const
+export const CONSENSUS_LABELS = ['consensus', 'contested', 'emerging'] as const
+export const HYPE_PHASES = ['innovation_trigger', 'peak_of_inflated_expectations', 'trough_of_disillusionment', 'slope_of_enlightenment', 'plateau_of_productivity'] as const
+export const HYPE_POSITIONS = ['early', 'mid', 'late'] as const
+export const HYPE_BASES = ['gartner', 'inference'] as const
+export const TIME_TO_PLATEAU = ['under_2_years', '2_to_5_years', '5_to_10_years', 'over_10_years', 'not_stated'] as const
+export const HYPE_EVIDENCE = ['gartner_page', 'secondary_report'] as const
+export const REPORT_ACCESS = ['paywalled', 'public'] as const
+export const FREE_ACCESS = ['free', 'partly_free', 'paywalled'] as const
+
+export type SourceKind = (typeof SOURCE_KINDS)[number]
+export type SourceStatus = (typeof SOURCE_STATUSES)[number]
+export type DocumentAccess = (typeof DOCUMENT_ACCESS)[number]
+export type ViewStance = (typeof VIEW_STANCES)[number]
+export type SectorSide = (typeof SECTOR_SIDES)[number]
+export type CompanySide = (typeof COMPANY_SIDES)[number]
+export type ClaimBasis = (typeof CLAIM_BASES)[number]
+export type GicsSector = (typeof GICS_SECTORS)[number]
+export type ThemeCategory = (typeof THEME_CATEGORIES)[number]
+export type ConsensusLabel = (typeof CONSENSUS_LABELS)[number]
+export type HypePhase = (typeof HYPE_PHASES)[number]
+export type HypePosition = (typeof HYPE_POSITIONS)[number]
+export type HypeBasis = (typeof HYPE_BASES)[number]
+export type TimeToPlateau = (typeof TIME_TO_PLATEAU)[number]
+export type HypeEvidence = (typeof HYPE_EVIDENCE)[number]
+export type FreeAccess = (typeof FREE_ACCESS)[number]
+
+export interface ThemeDocument {
+  doc_id: string
+  title: string
+  url: string
+  published: string // YYYY | YYYY-MM | YYYY-MM-DD, as the source dates it
+  retrieved: string
+  access: DocumentAccess
+  via?: string // the publisher of a secondary report
+  authors?: string
+}
+export interface ThemeSource {
+  source_id: string
+  name: string
+  kind: SourceKind
+  status: SourceStatus
+  status_note?: string
+  documents: ThemeDocument[]
+}
+export interface ThemeView {
+  source_id: string
+  doc_id: string
+  stance: ViewStance
+  claim: string
+  quote?: string
+  speaker?: string
+  locator?: string
+}
+export interface SectorRow {
+  side: SectorSide
+  sector: GicsSector
+  sub_sector: string
+  mechanism: string
+  basis: ClaimBasis // 'inference' is the engine's own reasoning and is always shown as such
+  source_refs: string[]
+}
+export interface ThemeCompany {
+  name: string
+  ticker: string | null
+  exchange: string | null
+  side: CompanySide
+  note: string
+  source_refs: string[]
+}
+export interface ChangeTrigger {
+  trigger: string
+  basis: ClaimBasis
+  source_refs: string[]
+}
+export interface ThemeHype {
+  phase: HypePhase
+  position: HypePosition
+  basis: HypeBasis
+  gartner_ref?: string
+  rationale: string
+}
+export interface InvestorTheme {
+  theme_id: string
+  title: string
+  summary: string
+  category: ThemeCategory
+  consensus: ConsensusLabel
+  what_is_changing: string
+  why_now: string
+  views: ThemeView[]
+  sectors: SectorRow[]
+  companies: ThemeCompany[]
+  what_would_change_it: ChangeTrigger[]
+  hype_cycle: ThemeHype
+  first_seen: string
+  updated: string
+}
+export interface HypeReport {
+  report_id: string
+  title: string
+  publisher: string
+  published: string
+  url?: string
+  access: (typeof REPORT_ACCESS)[number]
+}
+export interface HypePlacement {
+  technology_id: string
+  technology: string
+  phase: HypePhase
+  position: HypePosition
+  time_to_plateau: TimeToPlateau
+  report_id: string
+  evidence: HypeEvidence
+  source_name: string
+  url: string
+  published: string
+  retrieved: string
+  quote?: string
+}
+export interface ThemeBoard {
+  schema_version: typeof THEME_BOARD_SCHEMA_VERSION
+  generated_at: string
+  as_of: string
+  horizon: string
+  method: string
+  sources: ThemeSource[]
+  themes: InvestorTheme[]
+  hype_cycle_reference: { note: string; reports: HypeReport[]; placements: HypePlacement[] }
+}
+/** One row of the trusted list (frameworks/screener/theme_sources.json): who may be cited, and why. */
+export interface TrustedSource {
+  source_id: string
+  name: string
+  kind: SourceKind
+  free_access: FreeAccess
+  why_trusted: string
+  where_to_look: string[]
+}
+
+/** What GET /api/swarm/theme-board answers for a swarm that declares the capability. */
+export type ThemeBoardRead =
+  | { state: 'ok'; board: ThemeBoard; trusted: TrustedSource[]; refresh_command: string | null }
+  | { state: 'missing'; refresh_command: string | null }
+  | { state: 'invalid'; errors: string[]; refresh_command: string | null }
+
+// ---------------------------------------------------------------------------------------------------
+// Runtime check
+// ---------------------------------------------------------------------------------------------------
+
+const ID = /^[a-z0-9][a-z0-9-]{1,59}$/
+const HTTPS = /^https:\/\/[^\s]+$/
+const LOOSE_DATE = /^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$/
+const FULL_DATE = /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/
+const MAX_ERRORS = 40
+
+type Obj = Record<string, unknown>
+const isObj = (v: unknown): v is Obj => !!v && typeof v === 'object' && !Array.isArray(v)
+
+class Check {
+  errors: string[] = []
+  fail(where: string, message: string): void {
+    if (this.errors.length < MAX_ERRORS) this.errors.push(`${where}: ${message}`)
+  }
+  obj(v: unknown, where: string): Obj | null {
+    if (isObj(v)) return v
+    this.fail(where, 'must be an object')
+    return null
+  }
+  str(o: Obj, key: string, where: string, pattern?: RegExp): string {
+    const v = o[key]
+    if (typeof v !== 'string' || !v.trim()) { this.fail(`${where}.${key}`, 'must be non-empty text'); return '' }
+    if (pattern && !pattern.test(v)) { this.fail(`${where}.${key}`, 'has the wrong format'); return '' }
+    return v
+  }
+  optStr(o: Obj, key: string, where: string): string | undefined {
+    const v = o[key]
+    if (v === undefined) return undefined
+    if (typeof v !== 'string') { this.fail(`${where}.${key}`, 'must be text when present'); return undefined }
+    return v
+  }
+  nullableStr(o: Obj, key: string, where: string): string | null {
+    const v = o[key]
+    if (v === null) return null
+    if (typeof v !== 'string' || !v.trim()) { this.fail(`${where}.${key}`, 'must be text or null'); return null }
+    return v
+  }
+  oneOf<T extends string>(o: Obj, key: string, where: string, allowed: readonly T[]): T {
+    const v = o[key]
+    if (typeof v === 'string' && (allowed as readonly string[]).includes(v)) return v as T
+    this.fail(`${where}.${key}`, `must be one of ${allowed.join(', ')}`)
+    return allowed[0]
+  }
+  list(o: Obj, key: string, where: string, min = 0): unknown[] {
+    const v = o[key]
+    if (!Array.isArray(v)) { this.fail(`${where}.${key}`, 'must be a list'); return [] }
+    if (v.length < min) this.fail(`${where}.${key}`, `needs at least ${min} item${min === 1 ? '' : 's'}`)
+    return v
+  }
+  ids(o: Obj, key: string, where: string): string[] {
+    return this.list(o, key, where).filter((v, i): v is string => {
+      if (typeof v === 'string' && ID.test(v)) return true
+      this.fail(`${where}.${key}[${i}]`, 'must be an id')
+      return false
+    })
+  }
+}
+
+function parseDocument(c: Check, v: unknown, where: string): ThemeDocument | null {
+  const o = c.obj(v, where)
+  if (!o) return null
+  const access = c.oneOf(o, 'access', where, DOCUMENT_ACCESS)
+  const via = c.optStr(o, 'via', where)
+  if (access === 'secondary' && !via) c.fail(where, 'a secondary document must say who reported it (via)')
+  const authors = c.optStr(o, 'authors', where)
+  return {
+    doc_id: c.str(o, 'doc_id', where, ID), title: c.str(o, 'title', where), url: c.str(o, 'url', where, HTTPS),
+    published: c.str(o, 'published', where, LOOSE_DATE), retrieved: c.str(o, 'retrieved', where, FULL_DATE), access,
+    ...(via ? { via } : {}), ...(authors ? { authors } : {}),
+  }
+}
+
+function parseSource(c: Check, v: unknown, where: string): ThemeSource | null {
+  const o = c.obj(v, where)
+  if (!o) return null
+  const status = c.oneOf(o, 'status', where, SOURCE_STATUSES)
+  const note = c.optStr(o, 'status_note', where)
+  const documents = c.list(o, 'documents', where, status === 'read' ? 1 : 0)
+    .map((d, i) => parseDocument(c, d, `${where}.documents[${i}]`)).filter((d): d is ThemeDocument => d !== null)
+  if (status !== 'read' && !note) c.fail(where, 'a source that was not read must say why (status_note)')
+  return {
+    source_id: c.str(o, 'source_id', where, ID), name: c.str(o, 'name', where), kind: c.oneOf(o, 'kind', where, SOURCE_KINDS), status,
+    ...(note ? { status_note: note } : {}), documents,
+  }
+}
+
+function parseView(c: Check, v: unknown, where: string): ThemeView | null {
+  const o = c.obj(v, where)
+  if (!o) return null
+  const quote = c.optStr(o, 'quote', where)
+  const speaker = c.optStr(o, 'speaker', where)
+  const locator = c.optStr(o, 'locator', where)
+  return {
+    source_id: c.str(o, 'source_id', where, ID), doc_id: c.str(o, 'doc_id', where, ID), stance: c.oneOf(o, 'stance', where, VIEW_STANCES),
+    claim: c.str(o, 'claim', where), ...(quote ? { quote } : {}), ...(speaker ? { speaker } : {}), ...(locator ? { locator } : {}),
+  }
+}
+
+function parseSector(c: Check, v: unknown, where: string): SectorRow | null {
+  const o = c.obj(v, where)
+  if (!o) return null
+  return {
+    side: c.oneOf(o, 'side', where, SECTOR_SIDES), sector: c.oneOf(o, 'sector', where, GICS_SECTORS), sub_sector: c.str(o, 'sub_sector', where),
+    mechanism: c.str(o, 'mechanism', where), basis: c.oneOf(o, 'basis', where, CLAIM_BASES), source_refs: c.ids(o, 'source_refs', where),
+  }
+}
+
+function parseCompany(c: Check, v: unknown, where: string): ThemeCompany | null {
+  const o = c.obj(v, where)
+  if (!o) return null
+  return {
+    name: c.str(o, 'name', where), ticker: c.nullableStr(o, 'ticker', where), exchange: c.nullableStr(o, 'exchange', where),
+    side: c.oneOf(o, 'side', where, COMPANY_SIDES), note: c.str(o, 'note', where), source_refs: c.ids(o, 'source_refs', where),
+  }
+}
+
+function parseTrigger(c: Check, v: unknown, where: string): ChangeTrigger | null {
+  const o = c.obj(v, where)
+  if (!o) return null
+  return { trigger: c.str(o, 'trigger', where), basis: c.oneOf(o, 'basis', where, CLAIM_BASES), source_refs: c.ids(o, 'source_refs', where) }
+}
+
+function parseHype(c: Check, v: unknown, where: string): ThemeHype {
+  const o = c.obj(v, where) || {}
+  const basis = c.oneOf(o, 'basis', where, HYPE_BASES)
+  const ref = c.optStr(o, 'gartner_ref', where)
+  if (basis === 'gartner' && !ref) c.fail(where, 'a Gartner placement must name its reference (gartner_ref)')
+  return {
+    phase: c.oneOf(o, 'phase', where, HYPE_PHASES), position: c.oneOf(o, 'position', where, HYPE_POSITIONS), basis,
+    ...(ref ? { gartner_ref: ref } : {}), rationale: c.str(o, 'rationale', where),
+  }
+}
+
+function parseTheme(c: Check, v: unknown, where: string): InvestorTheme | null {
+  const o = c.obj(v, where)
+  if (!o) return null
+  const keep = <T>(items: (T | null)[]): T[] => items.filter((x): x is T => x !== null)
+  return {
+    theme_id: c.str(o, 'theme_id', where, ID), title: c.str(o, 'title', where), summary: c.str(o, 'summary', where),
+    category: c.oneOf(o, 'category', where, THEME_CATEGORIES), consensus: c.oneOf(o, 'consensus', where, CONSENSUS_LABELS),
+    what_is_changing: c.str(o, 'what_is_changing', where), why_now: c.str(o, 'why_now', where),
+    views: keep(c.list(o, 'views', where, 1).map((x, i) => parseView(c, x, `${where}.views[${i}]`))),
+    sectors: keep(c.list(o, 'sectors', where, 2).map((x, i) => parseSector(c, x, `${where}.sectors[${i}]`))),
+    companies: keep(c.list(o, 'companies', where).map((x, i) => parseCompany(c, x, `${where}.companies[${i}]`))),
+    what_would_change_it: keep(c.list(o, 'what_would_change_it', where, 1).map((x, i) => parseTrigger(c, x, `${where}.what_would_change_it[${i}]`))),
+    hype_cycle: parseHype(c, o.hype_cycle, `${where}.hype_cycle`),
+    first_seen: c.str(o, 'first_seen', where, FULL_DATE), updated: c.str(o, 'updated', where, FULL_DATE),
+  }
+}
+
+function parseReport(c: Check, v: unknown, where: string): HypeReport | null {
+  const o = c.obj(v, where)
+  if (!o) return null
+  const url = c.optStr(o, 'url', where)
+  if (url !== undefined && !HTTPS.test(url)) c.fail(`${where}.url`, 'must be an https link')
+  return {
+    report_id: c.str(o, 'report_id', where, ID), title: c.str(o, 'title', where), publisher: c.str(o, 'publisher', where),
+    published: c.str(o, 'published', where, LOOSE_DATE), ...(url && HTTPS.test(url) ? { url } : {}), access: c.oneOf(o, 'access', where, REPORT_ACCESS),
+  }
+}
+
+function parsePlacement(c: Check, v: unknown, where: string): HypePlacement | null {
+  const o = c.obj(v, where)
+  if (!o) return null
+  const quote = c.optStr(o, 'quote', where)
+  return {
+    technology_id: c.str(o, 'technology_id', where, ID), technology: c.str(o, 'technology', where),
+    phase: c.oneOf(o, 'phase', where, HYPE_PHASES), position: c.oneOf(o, 'position', where, HYPE_POSITIONS),
+    time_to_plateau: c.oneOf(o, 'time_to_plateau', where, TIME_TO_PLATEAU), report_id: c.str(o, 'report_id', where, ID),
+    evidence: c.oneOf(o, 'evidence', where, HYPE_EVIDENCE), source_name: c.str(o, 'source_name', where), url: c.str(o, 'url', where, HTTPS),
+    published: c.str(o, 'published', where, LOOSE_DATE), retrieved: c.str(o, 'retrieved', where, FULL_DATE), ...(quote ? { quote } : {}),
+  }
+}
+
+/**
+ * Check a parsed JSON value against the board contract. Unknown extra keys are ignored (a newer server may
+ * add optional fields); a different schema_version, a missing field, an unknown enum value, a non-https
+ * link, or a dangling reference refuses the whole board.
+ */
+export function parseThemeBoard(value: unknown): { ok: true; board: ThemeBoard } | { ok: false; errors: string[] } {
+  const c = new Check()
+  const o = c.obj(value, 'board')
+  if (!o) return { ok: false, errors: c.errors }
+  if (o.schema_version !== THEME_BOARD_SCHEMA_VERSION) {
+    return { ok: false, errors: [`board.schema_version: expected ${THEME_BOARD_SCHEMA_VERSION}, got ${JSON.stringify(o.schema_version)}`] }
+  }
+  const keep = <T>(items: (T | null)[]): T[] => items.filter((x): x is T => x !== null)
+  const sources = keep(c.list(o, 'sources', 'board', 1).map((x, i) => parseSource(c, x, `sources[${i}]`)))
+  const themes = keep(c.list(o, 'themes', 'board', 1).map((x, i) => parseTheme(c, x, `themes[${i}]`)))
+  const ref = c.obj(o.hype_cycle_reference, 'hype_cycle_reference') || {}
+  const reports = keep(c.list(ref, 'reports', 'hype_cycle_reference').map((x, i) => parseReport(c, x, `hype_cycle_reference.reports[${i}]`)))
+  const placements = keep(c.list(ref, 'placements', 'hype_cycle_reference').map((x, i) => parsePlacement(c, x, `hype_cycle_reference.placements[${i}]`)))
+  const board: ThemeBoard = {
+    schema_version: THEME_BOARD_SCHEMA_VERSION,
+    generated_at: c.str(o, 'generated_at', 'board'), as_of: c.str(o, 'as_of', 'board', FULL_DATE),
+    horizon: c.str(o, 'horizon', 'board'), method: c.str(o, 'method', 'board'),
+    sources, themes, hype_cycle_reference: { note: c.str(ref, 'note', 'hype_cycle_reference'), reports, placements },
+  }
+
+  // References the screen follows. A dangling one would render a view with no source or a dead link.
+  const docsBySource = new Map<string, Set<string>>()
+  for (const s of sources) {
+    if (docsBySource.has(s.source_id)) c.fail('sources', `duplicate source ${s.source_id}`)
+    docsBySource.set(s.source_id, new Set(s.documents.map((d) => d.doc_id)))
+  }
+  const reportIds = new Set(reports.map((r) => r.report_id))
+  const techIds = new Set<string>()
+  for (const p of placements) {
+    if (techIds.has(p.technology_id)) c.fail('hype_cycle_reference', `duplicate technology ${p.technology_id}`)
+    techIds.add(p.technology_id)
+    if (!reportIds.has(p.report_id)) c.fail('hype_cycle_reference', `placement ${p.technology_id} names an unknown report ${p.report_id}`)
+  }
+  const themeIds = new Set<string>()
+  for (const t of themes) {
+    const where = `theme ${t.theme_id}`
+    if (themeIds.has(t.theme_id)) c.fail('themes', `duplicate theme ${t.theme_id}`)
+    themeIds.add(t.theme_id)
+    for (const v of t.views) {
+      const docs = docsBySource.get(v.source_id)
+      if (!docs) c.fail(where, `a view names an unknown source ${v.source_id}`)
+      else if (!docs.has(v.doc_id)) c.fail(where, `a view names a document ${v.doc_id} that ${v.source_id} does not list`)
+    }
+    const refs = [...t.sectors, ...t.companies, ...t.what_would_change_it].flatMap((r) => r.source_refs)
+    for (const r of refs) if (!docsBySource.has(r)) c.fail(where, `cites an unknown source ${r}`)
+    if (t.hype_cycle.gartner_ref && !techIds.has(t.hype_cycle.gartner_ref)) c.fail(where, `names an unknown Gartner placement ${t.hype_cycle.gartner_ref}`)
+  }
+  return c.errors.length ? { ok: false, errors: c.errors } : { ok: true, board }
+}
+
+/** The trusted list is context for the Sources view; a malformed row is dropped, never fatal to the board. */
+export function parseTrustedSources(value: unknown): TrustedSource[] {
+  if (!isObj(value) || !Array.isArray(value.sources)) return []
+  const out: TrustedSource[] = []
+  for (const row of value.sources) {
+    if (!isObj(row)) continue
+    const { source_id, name, kind, free_access, why_trusted, where_to_look } = row
+    if (typeof source_id !== 'string' || !ID.test(source_id) || typeof name !== 'string' || typeof why_trusted !== 'string') continue
+    if (!(SOURCE_KINDS as readonly unknown[]).includes(kind) || !(FREE_ACCESS as readonly unknown[]).includes(free_access)) continue
+    out.push({
+      source_id, name, kind: kind as SourceKind, free_access: free_access as FreeAccess, why_trusted,
+      where_to_look: Array.isArray(where_to_look) ? where_to_look.filter((u): u is string => typeof u === 'string' && HTTPS.test(u)) : [],
+    })
+  }
+  return out
+}
+
+// ---------------------------------------------------------------------------------------------------
+// Reading helpers (pure; used by the screen and by tests)
+// ---------------------------------------------------------------------------------------------------
+
+/** Plain names for the source kinds. Venture capital is named as such wherever a source is shown. */
+export const SOURCE_KIND_LABEL: Record<SourceKind, string> = {
+  asset_manager: 'Asset manager',
+  sell_side: 'Bank research',
+  alternative_manager: 'Private-markets manager',
+  hedge_fund: 'Hedge fund',
+  independent_research: 'Independent research',
+  venture_capital: 'Venture capital',
+}
+
+/** Venture investors speak about technology and private companies, not listed markets — shown as their own group. */
+export const isPublicMarketKind = (kind: SourceKind): boolean => kind !== 'venture_capital'
+
+export const CATEGORY_LABEL: Record<ThemeCategory, string> = {
+  technology: 'Technology',
+  rates_and_money: 'Rates and money',
+  energy_and_resources: 'Energy and resources',
+  geopolitics: 'Geopolitics',
+  credit: 'Credit',
+  consumer: 'Consumer',
+  health: 'Health',
+  regions: 'Regions',
+  portfolio: 'Portfolio',
+}
+
+export const CONSENSUS_LABEL: Record<ConsensusLabel, string> = { consensus: 'Agreed', contested: 'Disputed', emerging: 'Early' }
+
+/** What each label means, in the words of the derivation rule (THEME_BOARD.md §3). Venture capital firms
+ *  invest in private companies, so they never add to the count; their pushback still counts. */
+export const CONSENSUS_MEANING: Record<ConsensusLabel, string> = {
+  consensus: 'Four or more public-market sources describe it and no source read disagrees.',
+  contested: 'Four or more public-market sources describe it and at least one source disagrees or is in two minds.',
+  emerging: 'Three public-market sources or fewer describe it so far. Venture capital firms do not add to the count.',
+}
+
+export const HYPE_PHASE_LABEL: Record<HypePhase, string> = {
+  innovation_trigger: 'Innovation trigger',
+  peak_of_inflated_expectations: 'Peak of inflated expectations',
+  trough_of_disillusionment: 'Trough of disillusionment',
+  slope_of_enlightenment: 'Slope of enlightenment',
+  plateau_of_productivity: 'Plateau of productivity',
+}
+
+export const TIME_TO_PLATEAU_LABEL: Record<TimeToPlateau, string> = {
+  under_2_years: 'under 2 years',
+  '2_to_5_years': '2 to 5 years',
+  '5_to_10_years': '5 to 10 years',
+  over_10_years: 'over 10 years',
+  not_stated: 'not stated',
+}
+
+export interface ThemeTally { sources: number; publicMarket: number; venture: number; supports: number; challenges: number; mixed: number }
+
+/** How many distinct sources speak to a theme, and how they lean. A source with several views counts once,
+ *  under its least favourable stance (challenges > mixed > supports), so dissent is never averaged away.
+ *  Venture capital firms are counted apart from public-market sources (they do not add to the label). */
+export function themeTally(theme: Pick<InvestorTheme, 'views'>, sources: readonly Pick<ThemeSource, 'source_id' | 'kind'>[]): ThemeTally {
+  const rank: Record<ViewStance, number> = { supports: 0, mixed: 1, challenges: 2 }
+  const worst = new Map<string, ViewStance>()
+  for (const v of theme.views) {
+    const prev = worst.get(v.source_id)
+    if (!prev || rank[v.stance] > rank[prev]) worst.set(v.source_id, v.stance)
+  }
+  const venture = new Set(sources.filter((s) => !isPublicMarketKind(s.kind)).map((s) => s.source_id))
+  const tally: ThemeTally = { sources: worst.size, publicMarket: 0, venture: 0, supports: 0, challenges: 0, mixed: 0 }
+  for (const [id, stance] of worst) {
+    tally[stance] += 1
+    if (venture.has(id)) tally.venture += 1
+    else tally.publicMarket += 1
+  }
+  return tally
+}
+
+/** "2026-12-08" -> "8 Dec 2026"; "2026-12" -> "Dec 2026"; "2026" -> "2026". Never guesses a missing day. */
+export function formatLooseDate(value: string): string {
+  const m = /^([0-9]{4})(?:-([0-9]{2})(?:-([0-9]{2}))?)?$/.exec(value)
+  if (!m) return value
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+  const month = m[2] ? months[Number(m[2]) - 1] : undefined
+  if (m[2] && !month) return value
+  if (m[3]) return `${Number(m[3])} ${month} ${m[1]}`
+  return month ? `${month} ${m[1]}` : m[1]
+}

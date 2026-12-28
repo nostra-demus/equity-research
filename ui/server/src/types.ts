@@ -105,6 +105,16 @@ export interface SwarmWireDecl {
   defaultView?: string // rail landing tab ('themes' | 'ranked' | 'latest')
 }
 
+// The optional `theme_board:` capability block of a swarm manifest (CLAUDE.md §26 capability blocks): a
+// published investor themes board the cockpit shows as that swarm's front page. Declared, never
+// hardcoded — any swarm that declares it gets the same themes desk with zero engine edits. Absent on
+// /api/swarms => the client keeps the swarm's previous stage (deploy-skew fail-closed).
+export interface SwarmThemeBoardDecl {
+  path: string // repo-relative board file, inside the swarm's own data root (e.g. 'screener/themes/board.json')
+  sources?: string // repo-relative trusted source list, inside the swarm's schemas_root
+  command?: string // slash-command basename that refreshes the board (e.g. 'themes' -> /screener:themes)
+}
+
 export interface SwarmManifest {
   id: string
   label: string
@@ -136,6 +146,7 @@ export interface SwarmManifest {
   subjectsSource?: string
   routing?: SwarmRoutingContract // absent for research (it uses triage Sufficiency semantics)
   wire?: SwarmWireDecl // absent unless the swarm declares a news-wire capability (see SwarmWireDecl)
+  themeBoard?: SwarmThemeBoardDecl // absent unless the swarm declares an investor themes board
   /** Optional server-side decision-memory shelf. A swarm opts in from its manifest; absent means none. */
   decisionMemory?: string
 }

@@ -1,0 +1,235 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "frameworks/screener/theme_board.schema.json",
+  "title": "Investor themes board",
+  "description": "The screener's investor themes board: what the largest public-market investors and sell-side houses say will change over the next 6 to 12 months, consolidated into themes. Each theme carries attributed views (short verbatim quotes with links), the sectors and sub-sectors that gain and lose, the companies the sources themselves name, what would change the view, and a place on the technology hype cycle. Written to screener/themes/board.json by /screener:themes (rules: frameworks/screener/THEME_BOARD.md). The cockpit reads this file through the server — it never scrapes prose. Cross-reference rules a schema cannot express (ids resolve, quote length, document freshness, consensus counts) are enforced by scripts/validate_theme_board.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "generated_at", "as_of", "horizon", "method", "sources", "themes", "hype_cycle_reference"],
+  "properties": {
+    "schema_version": { "const": "theme-board/v1" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "as_of": { "type": "string", "format": "date", "description": "The day the sources were read. No document published after this day may appear." },
+    "horizon": { "type": "string", "minLength": 4, "maxLength": 80, "description": "The forward window the board covers, in plain words (e.g. 'next 6 to 12 months')." },
+    "method": { "type": "string", "minLength": 40, "maxLength": 1200, "description": "One plain paragraph: how the board was built and what it is not." },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/source" }
+    },
+    "themes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 40,
+      "items": { "$ref": "#/definitions/theme" }
+    },
+    "hype_cycle_reference": { "$ref": "#/definitions/hype_cycle_reference" }
+  },
+  "definitions": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,59}$" },
+    "https_url": { "type": "string", "pattern": "^https://[^\\s]+$", "maxLength": 600 },
+    "loose_date": { "type": "string", "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$", "description": "YYYY, YYYY-MM or YYYY-MM-DD — as precise as the document states, never more." },
+    "side": { "type": "string", "enum": ["beneficiary", "harmed"] },
+    "basis": { "type": "string", "enum": ["source", "inference"], "description": "source = a cited document says it; inference = the engine's own reasoning from the cited views (shown labelled, CLAUDE.md §3)." },
+    "phase": {
+      "type": "string",
+      "enum": ["innovation_trigger", "peak_of_inflated_expectations", "trough_of_disillusionment", "slope_of_enlightenment", "plateau_of_productivity"]
+    },
+    "position": { "type": "string", "enum": ["early", "mid", "late"], "description": "Where inside the phase: early = just entered, late = about to leave." },
+    "gics_sector": {
+      "type": "string",
+      "enum": ["Energy", "Materials", "Industrials", "Consumer Discretionary", "Consumer Staples", "Health Care", "Financials", "Information Technology", "Communication Services", "Utilities", "Real Estate"]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_id", "name", "kind", "status", "documents"],
+      "properties": {
+        "source_id": { "$ref": "#/definitions/id" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "kind": { "type": "string", "enum": ["asset_manager", "sell_side", "alternative_manager", "hedge_fund", "independent_research", "venture_capital"], "description": "venture_capital firms invest in private companies; the screen shows their views under their own label so they are not read as public-market positioning." },
+        "status": {
+          "type": "string",
+          "enum": ["read", "paywalled", "unreachable", "no_recent_outlook"],
+          "description": "read = at least one free document was read this run. The other three are honest gaps: the source is listed so the reader can see it was tried, and it may not support any theme."
+        },
+        "status_note": { "type": "string", "minLength": 8, "maxLength": 400 },
+        "documents": { "type": "array", "items": { "$ref": "#/definitions/document" } }
+      },
+      "allOf": [
+        { "if": { "properties": { "status": { "const": "read" } } }, "then": { "properties": { "documents": { "minItems": 1 } } }, "else": { "required": ["status_note"] } }
+      ]
+    },
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["doc_id", "title", "url", "published", "retrieved", "access"],
+      "properties": {
+        "doc_id": { "$ref": "#/definitions/id" },
+        "title": { "type": "string", "minLength": 4, "maxLength": 240 },
+        "url": { "$ref": "#/definitions/https_url" },
+        "published": { "$ref": "#/definitions/loose_date" },
+        "retrieved": { "type": "string", "format": "date" },
+        "access": {
+          "type": "string",
+          "enum": ["primary", "secondary"],
+          "description": "primary = the investor's own page, PDF or press release. secondary = someone else's dated report of it (always shown labelled, and never used when the primary document was readable)."
+        },
+        "via": { "type": "string", "minLength": 2, "maxLength": 80, "description": "The outlet that reported it. Required for a secondary document." },
+        "authors": { "type": "string", "maxLength": 200 }
+      },
+      "allOf": [
+        { "if": { "properties": { "access": { "const": "secondary" } } }, "then": { "required": ["via"] } }
+      ]
+    },
+    "view": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_id", "doc_id", "stance", "claim"],
+      "properties": {
+        "source_id": { "$ref": "#/definitions/id" },
+        "doc_id": { "$ref": "#/definitions/id" },
+        "stance": { "type": "string", "enum": ["supports", "challenges", "mixed"] },
+        "claim": { "type": "string", "minLength": 12, "maxLength": 420, "description": "What this source says about the theme, in plain words, with its numbers and its own hedges kept." },
+        "quote": { "type": "string", "minLength": 8, "maxLength": 260, "description": "A short verbatim quote (30 words at most) that literally appears in the document." },
+        "speaker": { "type": "string", "maxLength": 120 },
+        "locator": { "type": "string", "maxLength": 60, "description": "Page or section, when the document has one (e.g. 'p.10')." }
+      }
+    },
+    "sector_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["side", "sector", "sub_sector", "mechanism", "basis", "source_refs"],
+      "properties": {
+        "side": { "$ref": "#/definitions/side" },
+        "sector": { "$ref": "#/definitions/gics_sector" },
+        "sub_sector": { "type": "string", "minLength": 3, "maxLength": 90, "description": "The industry or sub-industry inside the sector, as specific as the evidence allows." },
+        "mechanism": { "type": "string", "minLength": 12, "maxLength": 320, "description": "Why this group gains or loses, in one plain sentence." },
+        "basis": { "$ref": "#/definitions/basis" },
+        "source_refs": { "type": "array", "items": { "$ref": "#/definitions/id" }, "uniqueItems": true, "maxItems": 12 }
+      },
+      "allOf": [
+        { "if": { "properties": { "basis": { "const": "source" } } }, "then": { "properties": { "source_refs": { "minItems": 1 } } } }
+      ]
+    },
+    "company": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "ticker", "exchange", "side", "note", "source_refs"],
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "ticker": { "type": ["string", "null"], "minLength": 1, "maxLength": 20 },
+        "exchange": { "type": ["string", "null"], "minLength": 1, "maxLength": 20 },
+        "side": { "type": "string", "enum": ["beneficiary", "harmed", "mixed"] },
+        "note": { "type": "string", "minLength": 12, "maxLength": 320, "description": "What the source said about this company. A company appears here only because a cited source named it — the board never adds names of its own." },
+        "source_refs": { "type": "array", "items": { "$ref": "#/definitions/id" }, "uniqueItems": true, "minItems": 1, "maxItems": 12 }
+      }
+    },
+    "change_trigger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["trigger", "basis", "source_refs"],
+      "properties": {
+        "trigger": { "type": "string", "minLength": 12, "maxLength": 320, "description": "An observable development that would weaken or break the theme." },
+        "basis": { "$ref": "#/definitions/basis" },
+        "source_refs": { "type": "array", "items": { "$ref": "#/definitions/id" }, "uniqueItems": true, "maxItems": 12 }
+      },
+      "allOf": [
+        { "if": { "properties": { "basis": { "const": "source" } } }, "then": { "properties": { "source_refs": { "minItems": 1 } } } }
+      ]
+    },
+    "theme_hype": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["phase", "position", "basis", "rationale"],
+      "properties": {
+        "phase": { "$ref": "#/definitions/phase" },
+        "position": { "$ref": "#/definitions/position" },
+        "basis": {
+          "type": "string",
+          "enum": ["gartner", "inference"],
+          "description": "gartner = the theme IS a technology Gartner places, and the phase is copied from that placement. inference = the engine's own read of where the investor story stands; it is not Gartner's view and is always shown labelled."
+        },
+        "gartner_ref": { "$ref": "#/definitions/id", "description": "The hype_cycle_reference.placements[].technology_id this theme is tied to. Required when basis is gartner; optional context when basis is inference." },
+        "rationale": { "type": "string", "minLength": 20, "maxLength": 420 }
+      },
+      "allOf": [
+        { "if": { "properties": { "basis": { "const": "gartner" } } }, "then": { "required": ["gartner_ref"] } }
+      ]
+    },
+    "theme": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["theme_id", "title", "summary", "category", "consensus", "what_is_changing", "why_now", "views", "sectors", "companies", "what_would_change_it", "hype_cycle", "first_seen", "updated"],
+      "properties": {
+        "theme_id": { "$ref": "#/definitions/id" },
+        "title": { "type": "string", "minLength": 6, "maxLength": 80 },
+        "summary": { "type": "string", "minLength": 30, "maxLength": 420 },
+        "category": {
+          "type": "string",
+          "enum": ["technology", "rates_and_money", "energy_and_resources", "geopolitics", "credit", "consumer", "health", "regions", "portfolio"]
+        },
+        "consensus": {
+          "type": "string",
+          "enum": ["consensus", "contested", "emerging"],
+          "description": "consensus = four or more public-market sources name it and no source pushes back; contested = four or more, and at least one source of any kind pushes back; emerging = three or fewer public-market sources name it. Venture capital firms never add to the count."
+        },
+        "what_is_changing": { "type": "string", "minLength": 30, "maxLength": 700 },
+        "why_now": { "type": "string", "minLength": 30, "maxLength": 700 },
+        "views": { "type": "array", "minItems": 1, "maxItems": 60, "items": { "$ref": "#/definitions/view" } },
+        "sectors": { "type": "array", "minItems": 2, "maxItems": 40, "items": { "$ref": "#/definitions/sector_row" } },
+        "companies": { "type": "array", "maxItems": 60, "items": { "$ref": "#/definitions/company" } },
+        "what_would_change_it": { "type": "array", "minItems": 1, "maxItems": 8, "items": { "$ref": "#/definitions/change_trigger" } },
+        "hype_cycle": { "$ref": "#/definitions/theme_hype" },
+        "first_seen": { "type": "string", "format": "date" },
+        "updated": { "type": "string", "format": "date" }
+      }
+    },
+    "hype_report": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["report_id", "title", "publisher", "published", "access"],
+      "properties": {
+        "report_id": { "$ref": "#/definitions/id" },
+        "title": { "type": "string", "minLength": 4, "maxLength": 200 },
+        "publisher": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "published": { "$ref": "#/definitions/loose_date" },
+        "url": { "$ref": "#/definitions/https_url" },
+        "access": { "type": "string", "enum": ["paywalled", "public"], "description": "paywalled = only the title and summary are free; placements then come from dated secondary reports." }
+      }
+    },
+    "hype_placement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["technology_id", "technology", "phase", "position", "time_to_plateau", "report_id", "evidence", "source_name", "url", "published", "retrieved"],
+      "properties": {
+        "technology_id": { "$ref": "#/definitions/id" },
+        "technology": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "phase": { "$ref": "#/definitions/phase" },
+        "position": { "$ref": "#/definitions/position" },
+        "time_to_plateau": { "type": "string", "enum": ["under_2_years", "2_to_5_years", "5_to_10_years", "over_10_years", "not_stated"] },
+        "report_id": { "$ref": "#/definitions/id" },
+        "evidence": {
+          "type": "string",
+          "enum": ["gartner_page", "secondary_report"],
+          "description": "gartner_page = read on a free Gartner page. secondary_report = a dated third-party description of Gartner's chart; shown labelled as unverified."
+        },
+        "source_name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "url": { "$ref": "#/definitions/https_url" },
+        "published": { "$ref": "#/definitions/loose_date" },
+        "retrieved": { "type": "string", "format": "date" },
+        "quote": { "type": "string", "minLength": 8, "maxLength": 260 }
+      }
+    },
+    "hype_cycle_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["note", "reports", "placements"],
+      "properties": {
+        "note": { "type": "string", "minLength": 20, "maxLength": 700 },
+        "reports": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/hype_report" } },
+        "placements": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/hype_placement" } }
+      }
+    }
+  }
+}

@@ -1,0 +1,360 @@
+// The investor themes board — manifest capability (swarms.ts parseThemeBoardDecl), the shared runtime
+// contract (ui/shared/theme-board.ts) and the server reader (theme-board.ts).
+//
+// What this proves, and why each part can fail:
+//   1. the screener manifest POSITIVELY declares the board; research and commodity declare none, and an
+//      undeclared board serializes as an ABSENT key (the client's deploy-skew gate);
+//   2. a manifest block that names an upward path, a non-JSON file, a file outside the swarm's own data
+//      root, or a trusted list outside schemas_root declares NOTHING (fail closed);
+//   3. the value lists in ui/shared/theme-board.ts are identical to the JSON Schema's enums, so the two
+//      gates (Python at publish time, TypeScript at serve time) cannot drift apart silently;
+//   4. the frozen fixture passes, and each kind of damage the screen could not survive is refused;
+//   4b. on blank text the publish gate (Python) is at least as strict as the serve gate (this contract),
+//      so a board that publishes cannot then be refused whole by the screen for an empty field;
+//   5. the reader answers missing / invalid / ok honestly, never falls back to another file, and refuses
+//      a link that leaves the store folder.
+// CI reads only the frozen fixture (frameworks/screener/fixtures/theme_board.json), never the live board.
+// Run: npx tsx test/theme-board.test.ts
+process.env.ENGINE_ACTIVITY_LOG_DISABLED = '1'
+import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { listSwarms } from '../src/swarms'
+import { readThemeBoard, themeBoardRefreshCommand } from '../src/theme-board'
+import type { SwarmManifest } from '../src/types'
+import * as shared from '../../shared/theme-board'
+
+let passed = 0
+function check(name: string, fn: () => void) {
+  try { fn(); passed++; console.log(`  ok  ${name}`) }
+  catch (e: any) { console.error(`FAIL  ${name}\n      ${e?.stack || e?.message || e}`); process.exitCode = 1 }
+}
+
+const here = path.dirname(fileURLToPath(import.meta.url))
+const repoRoot = path.resolve(here, '..', '..', '..')
+const tmpdirs: string[] = []
+const tmp = (prefix: string) => { const d = fs.mkdtempSync(path.join(os.tmpdir(), prefix)); tmpdirs.push(d); return d }
+const readJson = (rel: string) => JSON.parse(fs.readFileSync(path.join(repoRoot, rel), 'utf8'))
+const fixture = () => readJson('frameworks/screener/fixtures/theme_board.json')
+const errorsOf = (value: unknown): string[] => { const r = shared.parseThemeBoard(value); return r.ok ? [] : r.errors }
+
+// ---- 1. the REAL repo manifests ----
+const swarms = listSwarms(true)
+
+check('the screener manifest declares the themes board, resolved to repo-relative paths', () => {
+  const s = swarms.find((x) => x.id === 'screener')
+  assert.ok(s, 'screener SWARM.md not discovered')
+  assert.deepEqual(s!.themeBoard, { path: 'screener/themes/board.json', sources: 'frameworks/screener/theme_sources.json', command: 'themes' })
+  assert.equal(themeBoardRefreshCommand(s!), '/screener:themes')
+  for (const rel of [s!.themeBoard!.sources!, 'frameworks/screener/theme_board.schema.json', 'frameworks/screener/THEME_BOARD.md', '.claude/commands/screener/themes.md']) {
+    assert.ok(fs.existsSync(path.join(repoRoot, rel)), `${rel} is declared or referenced but missing`)
+  }
+})
+
+check('research and commodity declare NO themes board → the key is absent, not null (fail-closed)', () => {
+  for (const id of ['research', 'commodity']) {
+    const s = swarms.find((x) => x.id === id)
+    assert.ok(s, `${id} swarm not discovered`)
+    assert.equal(s!.themeBoard, undefined)
+    assert.ok(!('themeBoard' in JSON.parse(JSON.stringify(s))), 'themeBoard must serialize as ABSENT')
+    assert.equal(readThemeBoard(s!), null, 'an undeclared swarm has no board to read (the endpoint 404s)')
+  }
+})
+
+// ---- 2. parseThemeBoardDecl edge cases via a tmpdir AGENTS_DIR in a subprocess ----
+check('a theme_board block outside its narrow shape declares nothing', () => {
+  const repo = tmp('themeboard-manifest-')
+  const agents = path.join(repo, '.claude', 'agents')
+  fs.mkdirSync(path.join(repo, 'frameworks', 'tb'), { recursive: true })
+  const write = (id: string, yaml: string, schemasRoot = true) => {
+    const dir = path.join(agents, id)
+    fs.mkdirSync(dir, { recursive: true })
+    fs.writeFileSync(path.join(dir, 'SWARM.md'),
+      `---\nid: ${id}\nrun_root_template: ${id}/runs/{X}\nplaceholder: X\n${schemasRoot ? 'schemas_root: frameworks/tb\n' : ''}${yaml}---\n\n${id}\n`)
+  }
+  write('tbfull', 'theme_board:\n  path: tbfull/themes/board.json\n  sources: list.json\n  command: themes\n')
+  write('tbminimal', 'theme_board:\n  path: tbminimal/board.json\n')
+  write('tbnone', '')
+  write('tbempty', 'theme_board:\n')
+  write('tbupward', 'theme_board:\n  path: ../outside/board.json\n')
+  write('tbforeign', 'theme_board:\n  path: analyses/board.json\n') // another store's root
+  write('tbprompt', 'theme_board:\n  path: .claude/agents/tbprompt/SWARM.json\n')
+  write('tbnotjson', 'theme_board:\n  path: tbnotjson/themes/board.md\n')
+  write('tbsourcepath', 'theme_board:\n  path: tbsourcepath/board.json\n  sources: ../secrets.json\n')
+  write('tbnoschemas', 'theme_board:\n  path: tbnoschemas/board.json\n  sources: list.json\n', false)
+  write('tbbadcommand', 'theme_board:\n  path: tbbadcommand/board.json\n  command: "themes; rm -rf"\n')
+
+  const probe = path.join(repo, 'probe.ts')
+  fs.writeFileSync(probe, [
+    `import { listSwarms } from ${JSON.stringify(path.resolve(here, '..', 'src', 'swarms'))}`,
+    `console.log(JSON.stringify(listSwarms(true).map((s) => ({ id: s.id, themeBoard: s.themeBoard ?? null }))))`,
+    '',
+  ].join('\n'))
+  const tsx = path.join(here, '..', 'node_modules', '.bin', process.platform === 'win32' ? 'tsx.cmd' : 'tsx')
+  const r = spawnSync(tsx, [probe], { encoding: 'utf8', env: { ...process.env, ENGINE_REPO_ROOT: repo, ENGINE_ACTIVITY_LOG_DISABLED: '1' } })
+  assert.equal(r.status, 0, `probe subprocess failed: ${r.stderr || r.error}`)
+  const lines = r.stdout.trim().split('\n')
+  const out: { id: string; themeBoard: Record<string, string> | null }[] = JSON.parse(lines[lines.length - 1])
+  const by = (id: string) => { const s = out.find((x) => x.id === id); assert.ok(s, `tmp swarm ${id} not discovered: ${r.stdout}`); return s!.themeBoard }
+  assert.deepEqual(by('tbfull'), { path: 'tbfull/themes/board.json', sources: 'frameworks/tb/list.json', command: 'themes' })
+  assert.deepEqual(by('tbminimal'), { path: 'tbminimal/board.json' }, 'path alone is a valid declaration')
+  for (const id of ['tbnone', 'tbempty', 'tbupward', 'tbforeign', 'tbprompt', 'tbnotjson', 'tbsourcepath', 'tbnoschemas', 'tbbadcommand']) {
+    assert.equal(by(id), null, `${id} must declare no themes board`)
+  }
+})
+
+// ---- 3. the TypeScript value lists mirror the JSON Schema ----
+check('every enum in theme_board.schema.json equals its TypeScript list (same values, same order)', () => {
+  const schema = readJson('frameworks/screener/theme_board.schema.json')
+  const def = (name: string) => schema.definitions[name]
+  const pairs: [string, readonly string[], unknown][] = [
+    ['source.kind', shared.SOURCE_KINDS, def('source').properties.kind.enum],
+    ['source.status', shared.SOURCE_STATUSES, def('source').properties.status.enum],
+    ['document.access', shared.DOCUMENT_ACCESS, def('document').properties.access.enum],
+    ['view.stance', shared.VIEW_STANCES, def('view').properties.stance.enum],
+    ['side', shared.SECTOR_SIDES, def('side').enum],
+    ['company.side', shared.COMPANY_SIDES, def('company').properties.side.enum],
+    ['basis', shared.CLAIM_BASES, def('basis').enum],
+    ['gics_sector', shared.GICS_SECTORS, def('gics_sector').enum],
+    ['theme.category', shared.THEME_CATEGORIES, def('theme').properties.category.enum],
+    ['theme.consensus', shared.CONSENSUS_LABELS, def('theme').properties.consensus.enum],
+    ['phase', shared.HYPE_PHASES, def('phase').enum],
+    ['position', shared.HYPE_POSITIONS, def('position').enum],
+    ['theme_hype.basis', shared.HYPE_BASES, def('theme_hype').properties.basis.enum],
+    ['hype_placement.time_to_plateau', shared.TIME_TO_PLATEAU, def('hype_placement').properties.time_to_plateau.enum],
+    ['hype_placement.evidence', shared.HYPE_EVIDENCE, def('hype_placement').properties.evidence.enum],
+    ['hype_report.access', shared.REPORT_ACCESS, def('hype_report').properties.access.enum],
+  ]
+  for (const [name, ts, json] of pairs) assert.deepEqual([...ts], json, `${name}: the TypeScript list and the JSON Schema enum differ`)
+  assert.equal(schema.properties.schema_version.const, shared.THEME_BOARD_SCHEMA_VERSION)
+  // every label map covers its whole list — a new enum value cannot reach the screen without a plain name
+  assert.deepEqual(Object.keys(shared.SOURCE_KIND_LABEL).sort(), [...shared.SOURCE_KINDS].sort())
+  assert.deepEqual(Object.keys(shared.CATEGORY_LABEL).sort(), [...shared.THEME_CATEGORIES].sort())
+  assert.deepEqual(Object.keys(shared.CONSENSUS_LABEL).sort(), [...shared.CONSENSUS_LABELS].sort())
+  assert.deepEqual(Object.keys(shared.CONSENSUS_MEANING).sort(), [...shared.CONSENSUS_LABELS].sort())
+  assert.deepEqual(Object.keys(shared.HYPE_PHASE_LABEL).sort(), [...shared.HYPE_PHASES].sort())
+  assert.deepEqual(Object.keys(shared.TIME_TO_PLATEAU_LABEL).sort(), [...shared.TIME_TO_PLATEAU].sort())
+  const registry = readJson('frameworks/screener/theme_sources.json')
+  const freeAccess = new Set<string>(registry.sources.map((s: any) => s.free_access))
+  for (const v of freeAccess) assert.ok((shared.FREE_ACCESS as readonly string[]).includes(v), `trusted list uses free_access '${v}' the screen does not know`)
+})
+
+// ---- 4. the runtime contract ----
+check('the frozen fixture passes the runtime contract unchanged', () => {
+  const raw = fixture()
+  const r = shared.parseThemeBoard(raw)
+  assert.ok(r.ok, `fixture refused: ${JSON.stringify(!r.ok && r.errors.slice(0, 5))}`)
+  if (!r.ok) return
+  assert.deepEqual(r.board, raw, 'a valid board must come out exactly as it went in (nothing dropped or invented)')
+  assert.ok(r.board.themes.length >= 3 && r.board.themes.every((t) => t.sectors.some((s) => s.side === 'beneficiary') && t.sectors.some((s) => s.side === 'harmed')))
+})
+
+check('each kind of damage the screen could not survive is refused', () => {
+  const cases: [string, (b: any) => void, RegExp][] = [
+    ['a newer format', (b) => { b.schema_version = 'theme-board/v2' }, /schema_version/],
+    ['an http link', (b) => { b.sources[0].documents[0].url = 'http://example.com/a' }, /url: has the wrong format/],
+    ['a script link', (b) => { b.sources[0].documents[0].url = 'javascript:alert(1)' }, /url: has the wrong format/],
+    ['a script link on a hype placement', (b) => { b.hype_cycle_reference.placements[0].url = 'javascript:alert(1)' }, /url: has the wrong format/],
+    ['a non-https report link', (b) => { b.hype_cycle_reference.reports[0].url = 'ftp://example.com/x' }, /must be an https link/],
+    ['an unknown source kind', (b) => { b.sources[0].kind = 'influencer' }, /kind: must be one of/],
+    ['an unknown stance', (b) => { b.themes[0].views[0].stance = 'loves' }, /stance: must be one of/],
+    ['an unknown sector', (b) => { b.themes[0].sectors[0].sector = 'Crypto' }, /sector: must be one of/],
+    ['an unknown hype phase', (b) => { b.themes[0].hype_cycle.phase = 'bubble' }, /phase: must be one of/],
+    ['a view from a source the board does not list', (b) => { b.themes[0].views[0].source_id = 'ghost-source' }, /unknown source ghost-source/],
+    ['a view citing a document its source does not list', (b) => { b.themes[0].views[0].doc_id = 'ghost-doc' }, /document ghost-doc/],
+    ['a sector row citing an unknown source', (b) => { b.themes[0].sectors[0].source_refs = ['ghost-source'] }, /cites an unknown source ghost-source/],
+    ['a dangling Gartner reference', (b) => { b.themes[0].hype_cycle.gartner_ref = 'ghost-tech' }, /unknown Gartner placement ghost-tech/],
+    ['a Gartner basis with no reference', (b) => { b.themes[0].hype_cycle.basis = 'gartner'; delete b.themes[0].hype_cycle.gartner_ref }, /must name its reference/],
+    ['a placement naming an unknown report', (b) => { b.hype_cycle_reference.placements[0].report_id = 'ghost-report' }, /unknown report ghost-report/],
+    ['a duplicate theme', (b) => { b.themes.push(structuredClone(b.themes[0])) }, /duplicate theme/],
+    ['a duplicate source', (b) => { b.sources.push(structuredClone(b.sources[0])) }, /duplicate source/],
+    ['a theme with no views', (b) => { b.themes[0].views = [] }, /views: needs at least 1 item/],
+    ['a theme missing its summary', (b) => { delete b.themes[0].summary }, /summary: must be non-empty text/],
+    ['a read source with no document', (b) => { const s = b.sources.find((x: any) => x.status === 'read'); s.documents = [] }, /documents: needs at least 1 item/],
+    ['an unread source with no reason', (b) => { const s = b.sources.find((x: any) => x.status !== 'read'); delete s.status_note }, /must say why/],
+    ['a secondary document with no publisher', (b) => { const d = b.sources.flatMap((s: any) => s.documents).find((x: any) => x.access === 'secondary'); delete d.via }, /must say who reported it/],
+    ['themes that are not a list', (b) => { b.themes = { a: 1 } }, /themes: must be a list/],
+  ]
+  for (const [name, damage, expected] of cases) {
+    const b = fixture()
+    damage(b)
+    const errors = errorsOf(b)
+    assert.ok(errors.some((e) => expected.test(e)), `${name}: expected an error matching ${expected}, got ${JSON.stringify(errors.slice(0, 3))}`)
+  }
+  for (const junk of [null, undefined, 42, 'board', [], [fixture()]]) assert.ok(errorsOf(junk).length > 0, `${JSON.stringify(junk)?.slice(0, 20)} must be refused`)
+  const flood = fixture()
+  flood.themes = Array.from({ length: 200 }, () => ({}))
+  assert.ok(errorsOf(flood).length <= 40, 'the error list is bounded however broken the file is')
+})
+
+check('blank text: whatever the serve gate refuses, the publish gate refuses first', () => {
+  // The Python validator decides what is published; this contract decides what is shown, and it refuses
+  // the WHOLE board on one bad field. So a blank the validator lets through would take every theme off
+  // the screen. Blank every text (and null) field of the fixture in turn and hold the two gates to that order.
+  const leaves: (string | number)[][] = []
+  const seen = new Set<string>()
+  const walk = (node: unknown, at: (string | number)[]) => {
+    if (Array.isArray(node)) node.slice(0, 2).forEach((v, i) => walk(v, [...at, i]))
+    else if (node && typeof node === 'object') for (const [k, v] of Object.entries(node)) walk(v, [...at, k])
+    else if (typeof node === 'string' || node === null) {
+      const shape = at.map((k) => (typeof k === 'number' ? '#' : k)).join('.')
+      if (!seen.has(shape)) { seen.add(shape); leaves.push(at) }
+    }
+  }
+  walk(fixture(), [])
+  const refusedAtServe: { where: string; board: unknown }[] = []
+  for (const at of leaves) for (const blank of ['', '   ']) {
+    const b = fixture()
+    let parent: any = b
+    for (const k of at.slice(0, -1)) parent = parent[k]
+    parent[at[at.length - 1]] = blank
+    if (errorsOf(b).length) refusedAtServe.push({ where: `${at.join('.')} = ${JSON.stringify(blank)}`, board: b })
+  }
+  assert.ok(refusedAtServe.some((c) => c.where.endsWith('ticker = ""')), 'an empty ticker is refused at serve time (null is the only "no ticker")')
+  assert.ok(refusedAtServe.length >= 20, `only ${refusedAtServe.length} blank fields were refused at serve time; the walk is not reaching the board`)
+  const dir = tmp('theme-gates-')
+  const file = path.join(dir, 'candidates.json')
+  fs.writeFileSync(file, JSON.stringify(refusedAtServe.map((c) => c.board)))
+  const probe = 'import json, sys\nsys.path.insert(0, sys.argv[1])\nimport validate_theme_board as v\nregistry = v.load_json(v.REGISTRY_PATH)\n'
+    + 'print(json.dumps([bool(v.validate_board(board, registry)) for board in json.load(open(sys.argv[2], encoding="utf-8"))]))\n'
+  const r = spawnSync('python3', ['-B', '-c', probe, path.join(repoRoot, 'scripts'), file], { encoding: 'utf8' })
+  assert.equal(r.status, 0, `the publish validator could not be run: ${r.stderr}`)
+  const refusedAtPublish: boolean[] = JSON.parse(r.stdout)
+  const leaked = refusedAtServe.filter((_, i) => !refusedAtPublish[i]).map((c) => c.where)
+  assert.deepEqual(leaked, [], 'the publish validator accepts a board the screen would refuse whole')
+})
+
+check('extra keys from a newer writer are ignored, not fatal and not passed through', () => {
+  const b = fixture()
+  b.future_field = { anything: true }
+  b.themes[0].future_score = 99
+  const r = shared.parseThemeBoard(b)
+  assert.ok(r.ok)
+  if (r.ok) {
+    assert.ok(!('future_field' in r.board) && !('future_score' in r.board.themes[0]))
+  }
+})
+
+check('reading helpers: a source counts once under its least favourable stance; dates never gain a day', () => {
+  const theme = { views: [
+    { source_id: 'a', stance: 'supports' }, { source_id: 'a', stance: 'challenges' }, { source_id: 'b', stance: 'supports' },
+    { source_id: 'c', stance: 'mixed' }, { source_id: 'c', stance: 'supports' }, { source_id: 'd', stance: 'supports' },
+  ] } as unknown as shared.InvestorTheme
+  const kinds = [{ source_id: 'a', kind: 'asset_manager' }, { source_id: 'b', kind: 'sell_side' }, { source_id: 'c', kind: 'venture_capital' }, { source_id: 'd', kind: 'venture_capital' }] as const
+  assert.deepEqual(shared.themeTally(theme, kinds), { sources: 4, publicMarket: 2, venture: 2, supports: 2, challenges: 1, mixed: 1 })
+  assert.deepEqual(shared.themeTally(theme, []), { sources: 4, publicMarket: 4, venture: 0, supports: 2, challenges: 1, mixed: 1 }, 'an unknown source is never silently treated as venture')
+  assert.equal(shared.formatLooseDate('2026-12-08'), '8 Dec 2026')
+  assert.equal(shared.formatLooseDate('2026-12'), 'Dec 2026')
+  assert.equal(shared.formatLooseDate('2026'), '2026')
+  assert.equal(shared.formatLooseDate('2026-13'), '2026-13', 'an impossible month is shown as written, never guessed')
+  assert.equal(shared.formatLooseDate('soon'), 'soon')
+  assert.equal(shared.isPublicMarketKind('venture_capital'), false)
+  assert.ok(shared.SOURCE_KINDS.filter((k) => k !== 'venture_capital').every((k) => shared.isPublicMarketKind(k)))
+  assert.equal(shared.SOURCE_KIND_LABEL.venture_capital, 'Venture capital')
+})
+
+check('the trusted list parser keeps good rows and drops damaged ones', () => {
+  const registry = readJson('frameworks/screener/theme_sources.json')
+  const rows = shared.parseTrustedSources(registry)
+  assert.equal(rows.length, registry.sources.length, 'every row of the real trusted list must be readable')
+  assert.ok(rows.every((r) => r.where_to_look.every((u) => u.startsWith('https://'))))
+  const damaged = shared.parseTrustedSources({ sources: [
+    registry.sources[0], { ...registry.sources[1], kind: 'influencer' }, { ...registry.sources[2], source_id: 'Bad Id' },
+    { ...registry.sources[3], where_to_look: ['javascript:alert(1)', 'https://example.com/ok'] }, 'nonsense', null,
+  ] })
+  assert.deepEqual(damaged.map((r) => r.source_id), [registry.sources[0].source_id, registry.sources[3].source_id])
+  assert.deepEqual(damaged[1].where_to_look, ['https://example.com/ok'], 'a non-https link is dropped from a kept row')
+  assert.deepEqual(shared.parseTrustedSources(null), [])
+  assert.deepEqual(shared.parseTrustedSources({ sources: 'x' }), [])
+})
+
+// ---- 5. the reader ----
+function fakeSwarm(extra: Partial<SwarmManifest['themeBoard']> = {}): SwarmManifest {
+  return { id: 'tb', commandNs: 'tb', themeBoard: { path: 'store/themes/board.json', sources: 'frameworks/tb/list.json', command: 'themes', ...extra } } as SwarmManifest
+}
+// board: undefined => no board file. registry: omitted => the real trusted list; null => no list file.
+function repoWith(board: unknown | undefined, registry: unknown | null = readJson('frameworks/screener/theme_sources.json')): string {
+  const root = tmp('themeboard-reader-')
+  fs.mkdirSync(path.join(root, 'store', 'themes'), { recursive: true })
+  fs.mkdirSync(path.join(root, 'frameworks', 'tb'), { recursive: true })
+  if (board !== undefined) fs.writeFileSync(path.join(root, 'store', 'themes', 'board.json'), typeof board === 'string' ? board : JSON.stringify(board))
+  if (registry !== null) fs.writeFileSync(path.join(root, 'frameworks', 'tb', 'list.json'), JSON.stringify(registry))
+  return root
+}
+
+check('reader: a published valid board is served whole, with the trusted list and the refresh command', () => {
+  const read = readThemeBoard(fakeSwarm(), repoWith(fixture()))
+  assert.ok(read && read.state === 'ok')
+  if (read?.state !== 'ok') return
+  assert.deepEqual(read.board, fixture())
+  assert.equal(read.trusted.length, readJson('frameworks/screener/theme_sources.json').sources.length)
+  assert.equal(read.refresh_command, '/tb:themes')
+})
+
+check('reader: no board yet → "missing" (never a fixture, never an error)', () => {
+  assert.deepEqual(readThemeBoard(fakeSwarm(), repoWith(undefined)), { state: 'missing', refresh_command: '/tb:themes' })
+  assert.deepEqual(readThemeBoard(fakeSwarm({ command: undefined }), repoWith(undefined)), { state: 'missing', refresh_command: null })
+})
+
+check('reader: a broken or off-contract board → "invalid" with reasons, and nothing of it is served', () => {
+  const notJson = readThemeBoard(fakeSwarm(), repoWith('{ "schema_version": '))
+  assert.ok(notJson?.state === 'invalid' && /not valid JSON/.test(notJson.errors[0]))
+  const damaged = fixture()
+  damaged.themes[0].views[0].source_id = 'ghost-source'
+  const offContract = readThemeBoard(fakeSwarm(), repoWith(damaged))
+  assert.ok(offContract?.state === 'invalid' && offContract.errors.some((e) => /ghost-source/.test(e)))
+  assert.ok(!('board' in (offContract as object)), 'an invalid board must not be served alongside its errors')
+  const directory = repoWith(undefined)
+  fs.mkdirSync(path.join(directory, 'store', 'themes', 'board.json'))
+  assert.ok(readThemeBoard(fakeSwarm(), directory)?.state === 'invalid')
+})
+
+check('reader: a missing or unreadable trusted list does not take the board down', () => {
+  const noList = readThemeBoard(fakeSwarm(), repoWith(fixture(), null))
+  assert.ok(noList?.state === 'ok' && noList.trusted.length === 0)
+  const brokenList = readThemeBoard(fakeSwarm(), repoWith(fixture(), { sources: 'not a list' }))
+  assert.ok(brokenList?.state === 'ok' && brokenList.trusted.length === 0)
+  const noDecl = readThemeBoard(fakeSwarm({ sources: undefined }), repoWith(fixture()))
+  assert.ok(noDecl?.state === 'ok' && noDecl.trusted.length === 0)
+})
+
+check('reader: a board file that links out of its store folder is refused', () => {
+  const root = repoWith(undefined)
+  const outside = path.join(tmp('themeboard-outside-'), 'board.json')
+  fs.writeFileSync(outside, JSON.stringify(fixture()))
+  fs.symlinkSync(outside, path.join(root, 'store', 'themes', 'board.json'))
+  const read = readThemeBoard(fakeSwarm(), root)
+  assert.ok(read?.state === 'invalid' && /outside its store folder/.test(read.errors[0]), JSON.stringify(read).slice(0, 200))
+})
+
+check('reader: a whole store folder that is a sanctioned projection still reads', () => {
+  const root = tmp('themeboard-projected-')
+  const external = tmp('themeboard-external-store-')
+  fs.mkdirSync(path.join(external, 'themes'), { recursive: true })
+  fs.writeFileSync(path.join(external, 'themes', 'board.json'), JSON.stringify(fixture()))
+  fs.symlinkSync(external, path.join(root, 'store'))
+  const read = readThemeBoard(fakeSwarm({ sources: undefined }), root)
+  assert.ok(read?.state === 'ok', JSON.stringify(read).slice(0, 200))
+})
+
+check('reader: a republished board is picked up (the cache follows the file, not the clock)', () => {
+  const root = repoWith(fixture())
+  const first = readThemeBoard(fakeSwarm(), root)
+  assert.ok(first?.state === 'ok' && first.board.themes.length === fixture().themes.length)
+  assert.equal(readThemeBoard(fakeSwarm(), root), first, 'an unchanged file is answered from the cache')
+  const smaller = fixture()
+  smaller.themes = smaller.themes.slice(0, 1)
+  const file = path.join(root, 'store', 'themes', 'board.json')
+  fs.writeFileSync(file, JSON.stringify(smaller))
+  fs.utimesSync(file, new Date(), new Date(Date.now() + 5000))
+  const second = readThemeBoard(fakeSwarm(), root)
+  assert.ok(second?.state === 'ok' && second.board.themes.length === 1)
+  fs.rmSync(file)
+  assert.equal(readThemeBoard(fakeSwarm(), root)?.state, 'missing', 'a removed board is missing, not the cached copy')
+})
+
+for (const d of tmpdirs) fs.rmSync(d, { recursive: true, force: true })
+console.log(`\ntheme-board.test.ts: ${passed} passed`)
