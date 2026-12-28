@@ -1,0 +1,47 @@
+name: Parallel step probe (temporary)
+on:
+  push:
+    branches: [claude/project-thread-uumftq]
+permissions:
+  contents: read
+jobs:
+  fail-in-parallel:
+    runs-on: ubuntu-24.04
+    steps:
+      - parallel:
+          - name: ok five seconds
+            run: sleep 5; echo done-ok
+          - name: fails after two
+            run: sleep 2; echo about-to-fail; exit 3
+          - name: ok three seconds
+            run: sleep 3; echo done-three
+      - name: after the group
+        run: echo after-ran
+      - name: always after
+        if: always()
+        run: echo "always ran; job=${{ job.status }}"
+  all-ok:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: slow background
+        id: slow
+        background: true
+        run: sleep 6; echo slow-done
+      - parallel:
+          - name: a
+            run: date; sleep 3; date
+          - name: b
+            run: date; sleep 3; date
+      - name: wait for slow
+        wait: slow
+      - run: echo end
+  fail-background:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: failing background
+        id: bad
+        background: true
+        run: sleep 3; exit 4
+      - run: echo foreground
+      - name: after
+        run: echo after
