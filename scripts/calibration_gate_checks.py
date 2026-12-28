@@ -500,3 +500,70 @@ def eval_bo_same_company_memory(judged_date, prior_memory, thesis_text, decision
                      f"'earnings/04_…', a 'data/' pool path, or this run's 'analyses/…' path; the prior run's own folder "
                      f"does not count) — 4D: the defense must point to CURRENT-run evidence; {lesson}")
     return v
+
+
+# ---------------------------------------------------------------------------------------------------
+# check BU — a published call must be measurable against the market (DECISION_LEDGER.md §2 / §4 / §5).
+# ---------------------------------------------------------------------------------------------------
+# The engine's own north-star question is whether its calls beat a benchmark. Outcome reviews can only
+# answer it from two facts the decision record freezes: the comparator, and a price dated to a day the
+# market traded. Neither can be repaired later: the record is immutable, and a comparator chosen after the
+# result is known is not a benchmark. Of the 20 priced records on file at landing, 11 lack one of them:
+#   - benchmark blank: HAIER_2026-08-13, AKAM_2026-09-14, AKAM_2026-09-15, V_2026-09-23 (the AKAM review:
+#     "the frozen record names neither benchmark, and this review does not invent one");
+#   - price dated to a weekend, so no index close exists to pair with it: TMCV_2026-06-07,
+#     EMAAR_2026-07-03, EMAAR_2026-07-10, NU_2026-08-31, NU_2026-09-01 ("No same-date SPY base close exists");
+#   - date the resolver refuses as ambiguous: HCG_2026-06-01 ("2026-05 (late-May ...)"), ORCL_2026-08-14
+#     (an intraday timestamp).
+# The date/source/currency rules restate what `calibrate.resolve_return_measurement` demands of a frozen
+# anchor (scripts/test_calibrate.py pins the two together); the weekend rule is additional.
+# It does NOT check that the benchmark is a good choice, that the price is right, or exchange holidays.
+BU_DATE = "2026-12-28"
+_BU_PLACEHOLDER = re.compile(r"^(?:(?:n\s*/?\s*a|tbd|unknown|null|none|no|not)\b|[^A-Za-z0-9]+$)", re.I)
+# Venues with a regular Sunday session. DFM / ADX moved to Monday–Friday in January 2022.
+_BU_SUNDAY_VENUE = re.compile(r"tadawul|saudi|kuwait|qatar|bahrain|muscat|egypt|amman|dhaka|"
+                              r"\b(?:sase|kwse|dsm|msx|egx|case|dse)\b", re.I)
+_BU_SPECIAL_SESSION = re.compile(r"special\s+(?:live\s+)?(?:trading\s+)?session|muhurat", re.I)
+
+
+def eval_bu_benchmark_measurable(judged_date, record):
+    """Core of check BU. None = N/A (pre-gate, not a record, or a refusal to rate, which is never tracked for
+    return); [] = pass; [...] = violations."""
+    if not isdate(judged_date) or judged_date < BU_DATE or not isinstance(record, dict):
+        return None
+    decision = record.get("decision")
+    if isinstance(decision, str) and decision.strip().lower().startswith("insufficient data"):
+        return None
+
+    def text(key):
+        v = record.get(key)
+        return v.strip() if isinstance(v, str) else ""
+
+    v = []
+    bench = text("benchmark")
+    if not bench or _BU_PLACEHOLDER.search(bench):
+        v.append(f"decision_record.json benchmark={record.get('benchmark')!r} names no comparator — this call could "
+                 f"never be scored against the market, and a benchmark cannot be added after the outcome is known; "
+                 f"name the broad price index for the rated line's venue and currency (DECISION_LEDGER.md §4)")
+    price = record.get("entry_price")
+    if price is None:
+        return v  # §4: no price, no paper trade; the first review sets its own dated tracking anchor
+    raw_date = record.get("entry_price_timestamp")
+    if not (isinstance(raw_date, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", raw_date) and isdate(raw_date)):
+        v.append(f"decision_record.json entry_price_timestamp={raw_date!r} is not a plain YYYY-MM-DD — the return "
+                 f"scorer refuses an ambiguous anchor date; record the trading session's date and put any time of day "
+                 f"in entry_price_source")
+    else:
+        weekday = datetime.date.fromisoformat(raw_date).weekday()
+        closed = weekday == 5 or (weekday == 6 and not _BU_SUNDAY_VENUE.search(text("exchange")))
+        if closed and not _BU_SPECIAL_SESSION.search(text("entry_price_source")):
+            v.append(f"decision_record.json entry_price_timestamp={raw_date} is a {('Saturday', 'Sunday')[weekday - 5]} "
+                     f"— the market was shut, so no index close exists to pair with the price; record the session the "
+                     f"price is the close of, and keep the export's own date in entry_price_source")
+    if not text("entry_price_source"):
+        v.append("decision_record.json entry_price is set but entry_price_source is blank — the return scorer "
+                 "refuses an unsourced anchor")
+    if not re.fullmatch(r"[A-Za-z]{3}", text("currency")):
+        v.append(f"decision_record.json currency={record.get('currency')!r} is not a three-letter code — a stock and "
+                 f"its benchmark can only be compared in one stated currency")
+    return v

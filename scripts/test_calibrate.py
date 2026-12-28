@@ -1530,6 +1530,24 @@ def test_reported_return_date_anchor_and_scalar_contradictions():
               label + " preserves the record without a legacy or reported contribution")
 
 
+def test_publication_gate_matches_what_the_return_scorer_needs():
+    """Check BU runs at publication; the resolver runs months later on the frozen record. A record BU passes must
+    be scoreable once a matched review exists, and each anchor fact the resolver needs must be one BU demands."""
+    from calibration_gate_checks import BU_DATE, eval_bu_benchmark_measurable as bu
+    entry, review = _reported_return_fixture()
+    record = entry["record"]
+    check(bu(BU_DATE, record) == []
+          and C.resolve_return_measurement(record, review, reviews=[review])["state"] == "reported_consistent",
+          "a record BU passes is scoreable against its benchmark")
+    for field, value in (("benchmark", ""), ("entry_price_timestamp", "2026-06-02T14:26:00-05:00"),
+                         ("entry_price_timestamp", "2026-06 (early June snapshot)"),
+                         ("entry_price_source", ""), ("currency", "")):
+        broken = {**record, field: value}
+        check(len(bu(BU_DATE, broken)) == 1
+              and C.resolve_return_measurement(broken, review, reviews=[review])["relative_return_pct"] is None,
+              f"{field}={value!r}: the scorer refuses the record, and BU flags it before publication")
+
+
 def test_reported_return_unknown_legacy_and_version_selection():
     entry, review = _reported_return_fixture()
     missing = copy.deepcopy(review)
@@ -2020,6 +2038,7 @@ def main():
                test_provider_metric_floors_match_the_published_contract,
                test_reported_return_controls_and_actual_intervals,
                test_reported_return_date_anchor_and_scalar_contradictions,
+               test_publication_gate_matches_what_the_return_scorer_needs,
                test_reported_return_unknown_legacy_and_version_selection,
                test_reported_return_identity_basis_finite_and_rounding,
                test_reported_return_earliest_tracking_anchor,
