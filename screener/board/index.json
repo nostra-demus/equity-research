@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-28T18:57:51Z",
+  "generated_at": "2026-12-28T19:07:42Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261228-565",
+      "headline": "15-12G - AYTU BIOPHARMA, INC (0001385818) (Filer)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1385818/000110465926140921/0001104659-26-140921-index.htm",
+      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-28T18:46:09Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "Form 15-12G signals termination of public reporting obligations and forced delisting; shareholders lose tradability and public-company status.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Form 15-12G signals termination of public reporting obligations and forced delisting; shareholders lose tradability and public-company status.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "AYTU BIOPHARMA INC",
+          "ticker": "AYTU",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261228-540",
       "headline": "INT MEDICAL (01501): MAJOR TRANSACTION IN RELATION TO THE FURTHER ACQUISITION OF EQUITY INTERESTS IN THE TARGET COMPANY",
@@ -1921,56 +1970,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-282",
-      "headline": "Singapore Charges Megaspeed Over Transfer of Servers With Nvidia AI Chips",
-      "headline_en": null,
-      "url": "https://www.wsj.com/world/china/singapore-charges-megaspeed-over-transfer-of-servers-with-nvidia-ai-chips-e4704f84?mod=pls_whats_news_us_business_f",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T06:07:00Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "Megaspeed faces regulatory charges regarding the unauthorized transfer of restricted Nvidia AI chips, posing significant legal and operational risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Megaspeed faces regulatory charges regarding the unauthorized transfer of restricted Nvidia AI chips, posing significant legal and operational risk.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 4,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory",
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Megaspeed",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -368145,9 +368144,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 98503,
-    "news_picked_today": 1533,
-    "news_dropped_today": 16006
+    "news_seen_today": 99209,
+    "news_picked_today": 1534,
+    "news_dropped_today": 16341
   },
   "book_momentum": {
     "live_count": 8,
