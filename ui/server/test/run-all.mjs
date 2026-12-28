@@ -19,10 +19,17 @@ const dir = path.dirname(fileURLToPath(import.meta.url))
 const tsxLoader = import.meta.resolve('tsx')
 // Biggest file first: file size is a good enough guess at run time that a slow test never starts last and
 // holds up the whole suite by itself.
-const files = readdirSync(dir).filter((f) => f.endsWith('.test.ts'))
+const allFiles = readdirSync(dir).filter((f) => f.endsWith('.test.ts'))
   .map((name) => ({ name, size: statSync(path.join(dir, name)).size }))
   .sort((a, b) => b.size - a.size || (a.name < b.name ? -1 : 1))
   .map(({ name }) => name)
+
+// CI spreads the suite over several machines: `--part 2/3` runs every third file, starting at the second.
+// Dealing them out biggest first keeps the parts about equally long, and every file lands in exactly one.
+const partArg = process.argv.includes('--part') ? process.argv[process.argv.indexOf('--part') + 1] : '1/1'
+const [part, parts] = (/^(\d+)\/(\d+)$/.exec(partArg ?? '') ?? []).slice(1).map(Number)
+if (!(part >= 1 && part <= parts)) { console.error(`run-all: --part must look like 2/3, got ${partArg}`); process.exit(1) }
+const files = allFiles.filter((_, index) => index % parts === part - 1)
 
 if (files.length === 0) { console.error('run-all: no *.test.ts files found in', dir); process.exit(1) }
 

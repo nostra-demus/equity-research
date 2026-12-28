@@ -35,6 +35,7 @@ import hashlib
 import json
 import re
 import subprocess
+import threading
 import uuid
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
@@ -57,10 +58,11 @@ POLICY = {
     "retain_until": None,
 }
 GIT_ARGUMENT_BATCH_SIZE = 100
-# ``git blame`` of an append-only ledger costs one diff of the whole file per commit that
-# touched it, so a fixed deadline expires as the ledger grows (screener/ledger/ideas.ndjson
-# passed 2,000 commits and ~28s warm in Dec 2026). The deadline scales with that history
-# instead; it still exists so a hung Git fails loudly as missing receipts, never silently.
+# Reading the history of an append-only ledger costs one read of the whole file per commit that
+# touched it (one diff each where a commit did more than append), so a fixed deadline expires as
+# the ledger grows (screener/ledger/ideas.ndjson passed 2,000 commits in Dec 2026). The deadline
+# scales with that history instead; it still exists so a hung Git fails loudly as missing receipts,
+# never silently.
 GIT_BLAME_MIN_TIMEOUT_SECONDS = 30.0
 GIT_BLAME_SECONDS_PER_COMMIT = 0.1
 
@@ -605,23 +607,108 @@ def _git_blame_timeout(repo_root_text: str, relative_path: str) -> float:
     return max(GIT_BLAME_MIN_TIMEOUT_SECONDS, commits * GIT_BLAME_SECONDS_PER_COMMIT)
 
 
+def _last_line(text: bytes) -> bytes:
+    return text[text.rfind(b"\n", 0, len(text) - 1) + 1:]
+
+
+def _git_appended_line_commits(
+    repo_root_text: str,
+    relative_path: str,
+    timeout: float,
+) -> tuple[dict[int, str], str | None]:
+    """Attribute the lines that commits only appended, without diffing the file once per commit.
+
+    Returns those lines and the commit ``git blame`` still has to explain: the newest one that did
+    anything but append to a single earlier version (it created the file, rewrote a row, or merged two
+    histories). Every line above that commit's own is new in exactly one later commit, which is the answer
+    blame reaches by diffing each pair of versions. Returns no commit when the file on disk is not the
+    committed one, so blame reads the disk as before.
+    """
+
+    current = (Path(repo_root_text) / relative_path).read_bytes()
+    history = subprocess.run(
+        ["git", "rev-list", "--topo-order", "--parents", "HEAD", "--", relative_path],
+        cwd=repo_root_text,
+        check=True,
+        capture_output=True,
+        text=True,
+        timeout=timeout,
+    )
+    rows = [line.split() for line in history.stdout.splitlines()]
+    if not rows:
+        return {}, None
+    parents = {row[0]: row[1:] for row in rows}
+
+    mapping: dict[int, str] = {}
+    with subprocess.Popen(
+        ["git", "cat-file", "--batch"],
+        cwd=repo_root_text,
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+    ) as reader:
+        assert reader.stdin is not None and reader.stdout is not None
+        deadline = threading.Timer(timeout, reader.kill)
+        deadline.start()
+
+        def version_at(commit: str) -> bytes | None:
+            reader.stdin.write(f"{commit}:{relative_path}\n".encode("utf-8"))
+            reader.stdin.flush()
+            header = reader.stdout.readline().split()
+            if len(header) != 3 or header[1] != b"blob":
+                return None
+            size = int(header[2])
+            body = reader.stdout.read(size + 1)
+            return body[:size] if len(body) == size + 1 else None
+
+        try:
+            commit, version = rows[0][0], current
+            if version_at(commit) != current:
+                return {}, None
+            line_count = version.count(b"\n") + (not version.endswith(b"\n"))
+            while len(parents[commit]) == 1:
+                parent = parents[commit][0]
+                older = version_at(parent)
+                if (
+                    older is None
+                    or not older.endswith(b"\n")
+                    or not version.startswith(older)
+                    # Git may credit a repeated last line to either copy, so leave that to Git.
+                    or _last_line(older) == _last_line(version)
+                ):
+                    break
+                appended = version[len(older):]
+                added = appended.count(b"\n") + (not appended.endswith(b"\n"))
+                mapping.update(dict.fromkeys(range(line_count - added + 1, line_count + 1), commit))
+                line_count -= added
+                commit, version = parent, older
+        finally:
+            deadline.cancel()
+            reader.kill()
+    return mapping, commit
+
+
 @lru_cache(maxsize=256)
 def _git_line_commits(repo_root_text: str, relative_path: str) -> dict[int, str]:
     """Map current NDJSON line numbers to the commits that introduced those bytes."""
+    timeout = _git_blame_timeout(repo_root_text, relative_path)
     try:
+        mapping, unexplained = _git_appended_line_commits(repo_root_text, relative_path, timeout)
         result = subprocess.run(
-            ["git", "blame", "--line-porcelain", "--", relative_path],
+            [
+                "git", "blame", "--line-porcelain",
+                *([unexplained] if unexplained else []), "--", relative_path,
+            ],
             cwd=repo_root_text,
             check=False,
             capture_output=True,
             text=True,
-            timeout=_git_blame_timeout(repo_root_text, relative_path),
+            timeout=timeout,
         )
     except (OSError, subprocess.SubprocessError):
         return {}
     if result.returncode != 0:
         return {}
-    mapping: dict[int, str] = {}
     header = re.compile(r"^([0-9a-f]{40}) \d+ (\d+)(?: \d+)?$")
     for line in result.stdout.splitlines():
         match = header.fullmatch(line)

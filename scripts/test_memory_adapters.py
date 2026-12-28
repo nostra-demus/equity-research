@@ -429,6 +429,78 @@ class MemoryAdapterTests(unittest.TestCase):
                 memory_adapters.GIT_BLAME_MIN_TIMEOUT_SECONDS,
             )
 
+    def test_line_commits_match_git_blame_for_every_kind_of_edit(self) -> None:
+        # Appended lines are attributed without a diff. That shortcut must give blame's own answer
+        # wherever a commit did more than append, and must still read an uncommitted file as blame does.
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+
+            def git(*args: str) -> str:
+                return subprocess.run(
+                    [
+                        "git", "-c", "user.name=Memory Test", "-c", "user.email=memory@example.test",
+                        "-c", "commit.gpgsign=false", *args,
+                    ],
+                    cwd=root, check=True, capture_output=True, text=True,
+                ).stdout
+
+            def record(name: str, text: str, message: str) -> None:
+                (root / name).write_bytes(text.encode("utf-8"))
+                git("add", "-A")
+                git("commit", "-q", "-m", message)
+
+            def blamed(name: str) -> dict[int, str]:
+                rows = git("blame", "-s", "-l", "--root", "--", name).splitlines()
+                return {number: row[:40] for number, row in enumerate(rows, 1)}
+
+            def attributed(name: str) -> dict[int, str]:
+                memory_adapters._git_line_commits.cache_clear()
+                self.addCleanup(memory_adapters._git_line_commits.cache_clear)
+                return memory_adapters._git_line_commits(str(root), name)
+
+            git("init", "-q", "-b", "main")
+            record("ledger", "a\n", "create")
+            record("ledger", "a\nb\nc\n", "append two")
+            record("other", "x\n", "another file")
+            record("ledger", "a\nb\nc\nd\n", "append one")
+            self.assertEqual(attributed("ledger"), blamed("ledger"))
+            appended, unexplained = memory_adapters._git_appended_line_commits(str(root), "ledger", 30)
+            self.assertEqual((sorted(appended), unexplained), ([2, 3, 4], blamed("ledger")[1]))
+
+            steps = {
+                "rewrite a row": "a\nB\nc\nd\n",
+                "append after the rewrite": "a\nB\nc\nd\ne\n",
+                "repeat the last row": "a\nB\nc\nd\ne\nf\ne\n",
+                "append without a final newline": "a\nB\nc\nd\ne\nf\ne\ng",
+                "finish that row": "a\nB\nc\nd\ne\nf\ne\ngg\nh\n",
+                "remove a row": "a\nc\nd\ne\nf\ne\ngg\nh\n",
+                "append after the removal": "a\nc\nd\ne\nf\ne\ngg\nh\ni\n",
+            }
+            for message, text in steps.items():
+                record("ledger", text, message)
+                self.assertEqual(attributed("ledger"), blamed("ledger"), message)
+
+            # Two histories that each appended, merged; then an ordinary append and a rename.
+            base = steps["append after the removal"]
+            git("checkout", "-q", "-b", "side")
+            record("ledger", base + "side\n", "append on a branch")
+            git("checkout", "-q", "main")
+            record("ledger", base + "main\n", "append on main")
+            git("merge", "-q", "--no-commit", "-s", "ours", "side")
+            record("ledger", base + "main\nside\n", "merge both")
+            self.assertEqual(attributed("ledger"), blamed("ledger"), "merge")
+            record("ledger", base + "main\nside\nlast\n", "append after the merge")
+            self.assertEqual(attributed("ledger"), blamed("ledger"), "append after the merge")
+            git("mv", "ledger", "renamed")
+            git("commit", "-q", "-m", "rename")
+            record("renamed", base + "main\nside\nlast\nnew\n", "append after the rename")
+            self.assertEqual(attributed("renamed"), blamed("renamed"), "rename")
+            self.assertGreater(len(set(attributed("renamed").values())), 5)
+
+            (root / "renamed").write_bytes(b"uncommitted\n")
+            self.assertEqual(attributed("renamed"), blamed("renamed"), "uncommitted")
+            self.assertEqual(attributed("missing"), {})
+
     def test_repository_git_snapshot_batches_metadata_without_changing_events(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

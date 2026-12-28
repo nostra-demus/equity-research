@@ -127,8 +127,9 @@ intent, rebuild, restart, or pause admissions.
 Excluded from release CI does not mean unchecked. `.github/workflows/research-check.yml` runs
 `scripts/eval.py` over the runs a research push added or changed — and over the whole corpus nightly — then
 opens one issue per failing run, closed again when that run passes. It is a separate workflow on purpose: it
-must never cancel a code workflow, and `ci.yml` must keep exactly the five release jobs
-`scripts/ops/deploy-authorization.py` verifies. It never runs on a pull request, so a research failure is
+must never cancel a code workflow, and `ci.yml` carries only the five release jobs
+`scripts/ops/deploy-authorization.py` verifies, plus the helper jobs two of them spread their work over (each
+release job is green only when all of its helpers are; `scripts/ops/test-deploy-push-ci.py` checks that). It never runs on a pull request, so a research failure is
 reported to whoever owns the research instead of being charged to the next code change.
 
 The code lane follows the same rule. The `eval-contracts` job runs the harness through

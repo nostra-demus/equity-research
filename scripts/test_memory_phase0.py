@@ -280,13 +280,14 @@ def check_catalogue(catalogue: dict[str, Any]) -> None:
         for pattern in store["paths"]
         if not pattern.startswith("data/")
     ]
+    matchers = [segment_glob(pattern) for pattern in all_patterns]
     uncovered: list[str] = []
     for root_name in ("analyses", "commodity", "screener", "watchlist"):
         for path in (REPO_ROOT / root_name).rglob("*"):
             if not path.is_file() or path.name in {".gitkeep"}:
                 continue
             relative = path.relative_to(REPO_ROOT).as_posix()
-            if not any(segment_glob(pattern).fullmatch(relative) for pattern in all_patterns):
+            if not any(matcher.fullmatch(relative) for matcher in matchers):
                 uncovered.append(relative)
     check(not uncovered, f"current artifacts absent from store catalogue: {uncovered[:10]}")
 
