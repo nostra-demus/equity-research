@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T08:39:53Z",
+  "generated_at": "2026-12-28T08:48:16Z",
   "inbox": [
     {
       "inbox_id": "INB-20261228-297",
@@ -144,6 +144,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261228-360",
+      "headline": "MTN to Pay $540 Million for Additional Spectrum in Nigeria",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-28/mtn-to-pay-540-million-for-additional-spectrum-in-nigeria",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-28T08:27:28Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "MTN is committing US$540 million for additional spectrum in Nigeria, a significant capital expenditure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "MTN is committing US$540 million for additional spectrum in Nigeria, a significant capital expenditure.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "MTN",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1413,6 +1462,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261228-355",
+      "headline": "BAIYUNSHAN PH (00874): PROGRESS ANNOUNCEMENT IN RELATION TO POTENTIAL MAJOR TRANSACTION AND DEEMED DISPOSAL CONCERNING THE CAPITAL INCREASE AND SHARE EXPANSION OF A SUBSIDIARY",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1228/2026122800348.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-28T08:37:00Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "The company provided a progress update on a potential major transaction involving a capital increase and deemed disposal of a subsidiary.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "The company provided a progress update on a potential major transaction involving a capital increase and deemed disposal of a subsidiary.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "BAIYUNSHAN PH",
+          "ticker": "00874",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261228-342",
       "headline": "BYD plans to increase stake in Horizon Robotics with investment of up to $100 million",
       "headline_en": null,
@@ -1708,6 +1806,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261228-352",
+      "headline": "Sundaram Clayton Limited: The Exchange has sought clarification from Sundaram Clayton Limited with respect to recent news item captioned SEBI Flags Lapses In Sundaram-Clayton's Company Secretary Appointment, Seeks Removal. The response from the Company is awaited.",
+      "headline_en": null,
+      "url": "https://www.nseindia.com/companies-listing/corporate-filings-announcements?symbol=SUNCLAY&seq=106899877",
+      "source_name": "BSE / NSE Exchange Filing",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-28T08:37:05Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "SEBI has flagged governance lapses regarding the company secretary appointment at Sundaram-Clayton and requested their removal.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "SEBI has flagged governance lapses regarding the company secretary appointment at Sundaram-Clayton and requested their removal.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 4,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "regulatory",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "regulatory",
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Sundaram-Clayton Ltd",
+          "ticker": "544066",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261228-007",
       "headline": "INNOVENT BIO (01801): VOLUNTARY ANNOUNCEMENT - NMPA ACCEPTED THE NEW DRUG APPLICATION FOR EFDAMROFUSP ALFA FOR NEOVASCULA AGE-RELATED MACULAR DEGENERATION",
       "headline_en": null,
@@ -1802,159 +1950,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-148",
-      "headline": "SK Hynix announces production of eight-layer HBM4E chips, pushes against growing competition from Samsung, Micron",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/sk-hynix-announces-production-of-eight-layer-hbm4e-chips-pushes-against-growing-competition-from-samsung-micron-11798428382293.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T04:02:23Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "SK Hynix announced production of eight-layer HBM4E chips, a significant technological advancement in the high-demand AI memory market.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "SK Hynix announced production of eight-layer HBM4E chips, a significant technological advancement in the high-demand AI memory market.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "product",
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SK Hynix",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-124",
-      "headline": "JSW enters India’s passenger vehicle market with ambitious expansion plans",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/jsw-motors-india-passenger-vehicle-market-sajjan-jindal-automobile-expansion-plans-11796923219935.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T03:00:09Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "JSW is entering the passenger vehicle market, representing a significant strategic expansion and capital commitment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "JSW is entering the passenger vehicle market, representing a significant strategic expansion and capital commitment.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "JSW Group",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-217",
-      "headline": "CASHurDRIVE Powers Up Its Green Mobility Play With Strategic Investment Of Up To ₹6 Crore In Charjkaro",
-      "headline_en": null,
-      "url": "https://www.outlookbusiness.com/spotlight/news-wire/cashurdrive-powers-up-its-green-mobility-play-with-strategic-investment-of-up-to-6-crore-in-charjkaro",
-      "source_name": "Outlook Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T05:24:54Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "CASHurDRIVE is making a strategic investment of 60 million INR in Charjkaro to expand its green mobility operations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "CASHurDRIVE is making a strategic investment of 60 million INR in Charjkaro to expand its green mobility operations.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 45,
-      "rank_factors": {
-        "materiality": 45,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 4,
-        "materiality_label_floor": 25,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "CASHurDRIVE",
-          "ticker": null,
-          "listing_country": null
-        },
-        {
-          "name": "Charjkaro",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -367904,9 +367899,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 33221,
-    "news_picked_today": 535,
-    "news_dropped_today": 8510
+    "news_seen_today": 33333,
+    "news_picked_today": 554,
+    "news_dropped_today": 8603
   },
   "book_momentum": {
     "live_count": 8,
