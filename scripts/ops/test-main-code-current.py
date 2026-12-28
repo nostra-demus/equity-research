@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""The branch-has-the-latest-code check: research data never makes a branch stale, code always does."""
+
+from __future__ import annotations
+
+import importlib.util
+import pathlib
+import re
+import sys
+from typing import Any
+
+
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
+sys.dont_write_bytecode = True
+spec = importlib.util.spec_from_file_location("main_code_current", HERE / "main-code-current.py")
+assert spec is not None and spec.loader is not None
+mcc = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(mcc)
+
+REPO = "nostra-demus/equity-research"
+
+
+def sha(name: str) -> str:
+    return name.encode().hex().ljust(40, "0")[:40]
+
+
+class GitHub:
+    """A small in-memory GitHub: commits with top-level trees, branches forked from them, posted statuses."""
+
+    def __init__(self) -> None:
+        self.trees: dict[str, dict[str, str]] = {}
+        self.forked_from: dict[str, str] = {}
+        self.open: list[str] = []
+        self.statuses: dict[str, dict[str, str]] = {}
+        self.main = ""
+        self.on_post: list[Any] = []
+        self.truncated = False
+
+    def push(self, name: str, **changes: str) -> str:
+        """Land a commit on main that changes these top-level entries."""
+        tree = {**self.trees.get(self.main, {}), **changes}
+        self.trees[sha(name)] = {path: version for path, version in tree.items() if version}
+        self.main = sha(name)
+        return self.main
+
+    def branch(self, name: str) -> str:
+        self.forked_from[sha(name)] = self.main
+        self.open.append(sha(name))
+        return sha(name)
+
+    def __call__(self, path: str, *, jq: str | None = None, fields: dict[str, str] | None = None) -> Any:
+        assert path.startswith(f"repos/{REPO}/"), path
+        path = path.removeprefix(f"repos/{REPO}/")
+        if path == "branches/main":
+            return {"sha": self.main, "tree": self.main}
+        if match := re.fullmatch(r"git/trees/([0-9a-f]{40})", path):
+            rows = [{"path": p, "mode": "040000", "sha": v} for p, v in self.trees[match[1]].items()]
+            return {"truncated": self.truncated, "tree": rows}
+        if match := re.fullmatch(r"compare/([0-9a-f]{40})\.\.\.([0-9a-f]{40})\?per_page=1", path):
+            assert match[1] in self.trees
+            base = self.forked_from[match[2]]
+            return {"sha": base, "tree": base}
+        if path.startswith("pulls?state=open&base=main&per_page=100&page="):
+            page = int(path.rsplit("=", 1)[1])
+            return self.open[(page - 1) * 100 : page * 100]
+        if match := re.fullmatch(r"statuses/([0-9a-f]{40})", path):
+            assert fields is not None and fields["context"] == mcc.CONTEXT
+            assert len(fields["description"]) <= mcc.MAX_DESCRIPTION
+            self.statuses[match[1]] = fields
+            if self.on_post:
+                self.on_post.pop(0)()
+            return {}
+        raise AssertionError(f"unexpected API path {path}")
+
+    def state(self, head: str) -> str | None:
+        return self.statuses.get(head, {}).get("state")
+
+
+def fresh() -> tuple[GitHub, Any]:
+    github = GitHub()
+    github.push("start", ui="ui1", scripts="s1", screener="d1", analyses="a1", **{"CLAUDE.md": "c1"})
+    return github, mcc.CodeCurrency(REPO, api=github)
+
+
+# Research data landing on main leaves a finished branch current, however often it happens.
+github, checker = fresh()
+head = github.branch("feature")
+for number in range(5):
+    github.push(f"data{number}", screener=f"d{number + 2}", watchlist=f"w{number}", commodity=f"m{number}")
+checker.judge(head, post_current=True)
+assert github.state(head) == "success", github.statuses
+
+# Code landing on main makes it stale and names what moved; so does a root file, an added or a removed folder.
+for change, named in (({"ui": "ui2"}, "ui"), ({"CLAUDE.md": "c2"}, "CLAUDE.md"), ({"edge": "e1"}, "edge"), ({"scripts": ""}, "scripts")):
+    github, checker = fresh()
+    head = github.branch("feature")
+    github.push("code", screener="d9", **change)
+    github.push("later-data", screener="d10")
+    checker.judge(head, post_current=True)
+    assert github.state(head) == "failure" and f"({named})" in github.statuses[head]["description"], (change, github.statuses)
+    # Updating the branch clears it.
+    updated = github.branch("updated")
+    checker.judge(updated, post_current=True)
+    assert github.state(updated) == "success"
+
+# Code landing while the answer is being posted cannot leave a wrong pass behind; data landing then changes nothing.
+github, checker = fresh()
+head = github.branch("feature")
+github.on_post = [lambda: github.push("racing-data", screener="d2")]
+checker.judge(head, post_current=True)
+assert github.state(head) == "success"
+github.on_post = [lambda: github.push("racing-code", ui="ui2")]
+checker.judge(head, post_current=True)
+assert github.state(head) == "failure", github.statuses
+
+# When code lands, only the branches it leaves behind are marked. A current branch whose checks are still
+# running gets its pass when they end, not before.
+github, checker = fresh()
+behind = github.branch("behind")
+github.push("code", ui="ui2")
+current = github.branch("current")
+for one in github.open:
+    checker.judge(one, post_current=False)
+assert github.state(behind) == "failure" and github.state(current) is None, github.statuses
+
+# More than one page of open pull requests is read in full.
+github.open = [sha(f"p{number}") for number in range(205)]
+assert checker.open_pulls() == github.open
+
+# A long list of changed places still fits GitHub's limit, and a partial tree is never treated as an answer.
+github, checker = fresh()
+head = github.branch("feature")
+github.push("wide", **{f"some-long-folder-name-{number}": "x" for number in range(12)})
+checker.judge(head, post_current=True)
+assert "12 places" in github.statuses[head]["description"]
+github, checker = fresh()
+github.truncated = True
+for bad in (lambda: checker.judge(github.branch("feature"), post_current=True), lambda: checker.judge("main", post_current=True)):
+    try:
+        bad()
+    except (RuntimeError, ValueError):
+        assert not github.statuses
+    else:
+        raise AssertionError("an unreadable tree or a loose ref must not produce an answer")
+
+# The workflow asks on the two events that can change the answer, for code pushes only, and never runs a pull
+# request's own files: both events run the copy of this script that is on main.
+workflow = (ROOT / ".github" / "workflows" / "main-code-current.yml").read_text(encoding="utf-8")
+for root in mcc.DATA_ROOTS:
+    assert f'- "{root}/**"' in workflow, root
+assert workflow.count('/**"') == len(mcc.DATA_ROOTS) == 4
+assert "pull_request_target" not in workflow and "ref:" not in workflow
+assert 'workflows: ["CI"]' in workflow and (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8").startswith("name: CI\n")
+assert "statuses: write" in workflow and "contents: write" not in workflow
+
+print("test-main-code-current.py: data never makes a branch stale, code always does, and races end on the truth")
