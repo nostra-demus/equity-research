@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T21:59:43Z",
+  "generated_at": "2026-12-28T22:01:58Z",
   "inbox": [
     {
       "inbox_id": "INB-20261228-584",
@@ -325562,6 +325562,77 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-83bd5483df63",
+      "idea_version": "IDEAV-391e56ee58a4f463",
+      "idea_version_started_at": "2026-12-28T22:00:43Z",
+      "ticker": "NXT",
+      "company": "NextDC",
+      "exchange": "ASX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The board's rejection of the unsolicited proposal indicates that a near-term control premium is off the table, likely leading to a retracement of the speculative premium built into the stock price.",
+      "why_now": "The company issued a formal rejection of the proposal on 2026-12-28, removing the immediate catalyst for a takeover bid.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-0a0430b3784a"
+      ],
+      "primary_source_event_id": "EVT-0a0430b3784a",
+      "source_headlines": [
+        "NXT: Ackland Proposal - Board Rejects Control Without a Premium [price-sensitive]"
+      ],
+      "source_headline": "NXT: Ackland Proposal - Board Rejects Control Without a Premium [price-sensitive]",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.NXT?key=2924-03178963-2A1719091",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-28T21:35:30Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-28T22:00:43Z",
+      "updated_at": "2026-12-28T22:00:43Z",
+      "decay_at": "2026-12-30T09:35:30Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-1d17bed4cb54",
       "idea_version": "IDEAV-ec6e9b1ca49eb878",
       "idea_version_started_at": "2026-12-28T19:28:38Z",
@@ -329851,78 +329922,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-c59cbad8d027",
-      "idea_version": "IDEAV-fa66b4e5758a14e8",
-      "idea_version_started_at": "2026-12-25T22:11:02Z",
-      "ticker": "CPB",
-      "company": "Campbell Soup Company",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A 36% dividend cut signals significant balance sheet stress and a pivot toward debt reduction over shareholder returns, which typically triggers institutional selling from income-focused funds.",
-      "why_now": "The dividend cut was announced on 2026-12-25, and the market will likely reprice the stock to reflect a lower yield and higher financial risk in the coming trading sessions.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-a7ee0dfb6d5c"
-      ],
-      "primary_source_event_id": "EVT-a7ee0dfb6d5c",
-      "source_headlines": [
-        "Campbell's Cut Its Dividend by 36% to Pay Down Debt. Is the Stock Worth Buying With the Smaller Payout?"
-      ],
-      "source_headline": "Campbell's Cut Its Dividend by 36% to Pay Down Debt. Is the Stock Worth Buying With the Smaller Payout?",
-      "source_url": "https://www.nasdaq.com/articles/campbells-cut-its-dividend-36-pay-down-debt-stock-worth-buying-smaller-payout",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-25T21:36:02Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-25T21:27:42Z",
-      "updated_at": "2026-12-25T22:11:02Z",
-      "decay_at": "2026-12-27T09:36:02Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-1b994a384f0c",
       "idea_version": "IDEAV-8afc03a19c2aabf2",
       "idea_version_started_at": "2026-12-27T06:04:19Z",
@@ -331307,9 +331306,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 540,
+    "total_count": 539,
     "shown_count": 497,
-    "hidden_count": 43,
+    "hidden_count": 42,
     "side_counts": {
       "long": {
         "total_count": 265,
@@ -331317,23 +331316,23 @@
         "hidden_count": 15
       },
       "short": {
-        "total_count": 278,
+        "total_count": 277,
         "shown_count": 250,
-        "hidden_count": 28
+        "hidden_count": 27
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 3130,
-      "oldest_retained_at": "2026-12-08T13:22:59Z",
+      "evicted_count": 3131,
+      "oldest_retained_at": "2026-12-08T13:27:38Z",
       "side_counts": {
         "long": {
           "evicted_count": 1964,
           "oldest_retained_at": "2026-12-15T21:17:30Z"
         },
         "short": {
-          "evicted_count": 1170,
-          "oldest_retained_at": "2026-12-08T13:22:59Z"
+          "evicted_count": 1171,
+          "oldest_retained_at": "2026-12-08T13:27:38Z"
         }
       }
     },
@@ -334462,8 +334461,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-27T09:36:02Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-28T22:00:57Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -368275,8 +368274,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3722,
-    "live_count": 51,
+    "surfaced_total": 3723,
+    "live_count": 52,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
