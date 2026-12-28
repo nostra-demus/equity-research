@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T03:20:18Z",
+  "generated_at": "2026-12-28T03:30:02Z",
   "inbox": [
     {
       "inbox_id": "INB-20261228-001",
@@ -633,6 +633,60 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261228-131",
+      "headline": "Yes Bank shares in focus after SMFG says considering acquiring 'additional shares'",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/yes-bank-share-price-fund-raising-board-meet-december-30-pref-issue-smfg-stake-two-key-triggers-20061175.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-28T03:23:05Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "SMFG is considering acquiring additional shares of Yes Bank, signaling potential increased ownership.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "SMFG is considering acquiring additional shares of Yes Bank, signaling potential increased ownership.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Yes Bank",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "SMFG",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1849,55 +1903,6 @@
       "source_name": "Nikkei Asia",
       "input_nature": "news_headline",
       "found_at": "2026-12-28T01:06:17Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "The resignation of a cabinet minister due to a scandal creates political instability and potential policy uncertainty.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "The resignation of a cabinet minister due to a scandal creates political instability and potential policy uncertainty.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Government of Japan",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-052",
-      "headline": "Japan education minister Seki announces resignation amid fundraiser scandal",
-      "headline_en": null,
-      "url": "https://mainichi.jp/english/articles/20261228/p2g/00m/0na/010000c",
-      "source_name": "The Mainichi",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T00:59:07Z",
       "sweep_file": "screener/inbox/2026-12-28_sweep.json",
       "prelim_note": "The resignation of a cabinet minister due to a scandal creates political instability and potential policy uncertainty.",
       "dedup_status": "new",
@@ -368108,9 +368113,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 647,
-    "news_picked_today": 149,
-    "news_dropped_today": 498
+    "news_seen_today": 658,
+    "news_picked_today": 154,
+    "news_dropped_today": 504
   },
   "book_momentum": {
     "live_count": 8,
