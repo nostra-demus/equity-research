@@ -15,6 +15,15 @@ ledger_root: screener/ledger
 board_index: screener/board/index.json
 inbox_root: screener/inbox
 schemas_root: frameworks/screener
+# Investor themes board — the Screener's front page (doctrine §10 below; rules in
+# frameworks/screener/THEME_BOARD.md). A capability block the engine reads generically (CLAUDE.md §26):
+# `path` is the published board, `sources` the trusted source list inside schemas_root, `command` the
+# slash command that refreshes it (/screener:themes). The board is written only by that command and is
+# validated by scripts/validate_theme_board.py before it is published.
+theme_board:
+  path: screener/themes/board.json
+  sources: theme_sources.json
+  command: themes
 publication_schemas:
   - "run:intake.json=intake.schema.json"
   - "run:signal_payload.json=signal_payload.schema.json"
@@ -366,6 +375,13 @@ sources:
     # both dated and labelled, every unfilled field carrying a missing_reason (mirrors edge_definition):
     primary_source_for_event: "The company's own filing that quantifies the originating event — a SEBI LODR quarterly result / exchange intimation or annual-report Note (India), an 8-K / 10-Q (US), or the local equivalent (CLAUDE.md §27). This is the §4-preferred source for the event size; a vendor figure never substitutes for it (§5)."
     allowed_market_data: "Reputable market-data sites are allowed for the consensus forward base, forward/peer multiples, and the observed price move — every such input dated and labelled, every unfilled field carrying a missing_reason. Gate-0 strictness does NOT apply here. Prefer reusing edge_definition's already-gathered market-implied (M0.6.2) data over re-fetching (CLAUDE.md §2)."
+  theme_board:
+    reject_if_unapproved: true
+    promotion_eligible: false
+    free_sources_only: true
+    registry: frameworks/screener/theme_sources.json
+    rules: frameworks/screener/THEME_BOARD.md
+    note: "INVESTOR-OUTLOOK tier — the published outlooks, notes and letters of the investors and banks on the trusted list (the registry above), read for what they expect over the next 6 to 12 months. A separate door from Gate 0: these sources feed ONLY the themes board (screener/themes/board.json). A house view is an opinion about the future, not a report that something happened, so it can never satisfy sources.signal_gate.allowed, never confirm an M0.1 event statement, and never stand in for a filing (CLAUDE.md §4: it sits in the presentation / dated-web band). Free sources only: no log-ins and no paywall workarounds; a source that cannot be read free is recorded with its status and supports nothing. A source not in the registry supports nothing; the registry changes only through a reviewed pull request (CLAUDE.md §28)."
   discovery:
     reject_if_unapproved: false
     promotion_eligible: false
@@ -468,3 +484,16 @@ Every output file has two kinds of text. Keep them separate:
 ## 9. Adaptation note (NLP stack)
 
 The source framework specifies an ML ingestion stack (FAISS embeddings, DeBERTa classification, FinBERT sentiment, FinGPT extraction, LightGBM ranking). This swarm encodes the SAME deterministic logic — thresholds, bands, matrices, penalties, overrides — as agent rubrics over an append-only ledger memory. The ML stack remains the documented productionization path for a future live-feed ingestion layer; nothing in the scoring logic changes if that layer is added in front.
+
+## 10. The investor themes board — the Screener's front page
+
+The gauntlet above starts from an event: something happened, is it new, does it change a decision. The themes board starts from the other end: **what do the largest public-market investors and banks say will change over the next 6 to 12 months, and which industries gain or lose if they are right?** It is the first thing a reader sees on the Screener. They study the themes one by one, and only then go to companies.
+
+- **What it is.** One published file, `screener/themes/board.json` (schema `frameworks/screener/theme_board.schema.json`, rules `frameworks/screener/THEME_BOARD.md`), written by `/screener:themes` and by nothing else. It is declared in this manifest's `theme_board:` block, so the cockpit mounts it with no engine wiring (CLAUDE.md §26).
+- **Whose views.** Only the sources on the trusted list (`frameworks/screener/theme_sources.json`; policy in `sources.theme_board`): large asset managers, bank research houses, private-markets managers, hedge funds, independent research, and venture investors (always labelled as venture capital — they speak about technology and private companies, not listed markets). Free material only. Every source gets an honest status; one that could not be read free is listed as such and supports nothing.
+- **It reports; it does not conclude.** Every view names its source, document, link and date, keeps the source's own numbers and hedges (CLAUDE.md §3), and may carry a short word-for-word quote. Sources that disagree are shown beside those that agree; the label on a theme (agreed / disputed / early) is derived from the count, never chosen. The board carries no rating, no price target of the engine's own and no recommendation, and a theme with many supporters is a description of what is widely believed — which is closer to what is already in the price than to an edge (CLAUDE.md §7).
+- **Sectors and sub-sectors, both directions.** Every theme names at least one sub-sector that gains and at least one that loses, with the mechanism. A row the sources state is cited to them; a row that is the engine's own reasoning is marked as inference and shown to the reader as "our inference".
+- **Companies only where a source names them.** This is the one place outside `candidate-surfacing` where a company name may appear in the screener, and the bar is narrow: a trusted source named the company in the cited document, and the board repeats the source's reason. The no-ticker rule in §5 is unchanged for the thesis record — M0.3 still names industries only, and the board never feeds a company into a thesis.
+- **The hype cycle is a second angle, not a verdict.** Each theme is placed on the five phases of the Gartner Hype Cycle. Where the theme IS a technology on Gartner's latest published charts, the placement is copied from the board's dated reference (Gartner's charts are for subscribers, so the reference is built from dated third-party descriptions and labelled unverified). Every other theme is placed by the rubric in `THEME_BOARD.md` §7 and marked as our inference. A placement tells the reader how crowded the story is; it is not a forecast of the price.
+- **A theme is not a signal.** A theme does not enter the gauntlet and cannot be promoted, parked or locked. If a reader wants to act on one, the path is the existing one: a specific event goes through `/screener:signal`, and a specific company goes to research through the normal handoff. The board never launches either.
+- **Freshness and failure.** A document older than 400 days cannot support a theme. The command validates a candidate with `scripts/validate_theme_board.py` and publishes only a board that passes; if it cannot pass, the previous board stays. The cockpit re-checks the file when it serves it and refuses a board that does not meet the contract rather than showing part of it.

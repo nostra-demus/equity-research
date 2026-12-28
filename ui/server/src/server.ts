@@ -114,6 +114,7 @@ import { askMemoryMeta, compactNewsEvidence, routeAskMemory, type AskMemoryPromp
 import { selectCallMemories } from './call-learning'
 import { dataPoolPresent, deriveSignalState, readCandidates, readConviction, readConvictionCalibration, readHandoffs, readScreenerMarkdown, readThesis, screenerBoard, readScreenerBoardAsync, screenerRunManifest, screenerSubjectLabels } from './screener'
 import { listSwarms, RESEARCH_SWARM_ID, swarmById } from './swarms'
+import { readThemeBoard, themeBoardRefreshCommand } from './theme-board'
 import { getNewsDiagnostics, getNewsStatus, newsProviderSpendingAllowed, startNewsIngester } from './news/scheduler'
 import { parseTrendRange, readPipelineTrend, readPipelineTrendEvents } from './news/provider-routing'
 import { startConvictionLoop } from './conviction-dispatch'
@@ -610,8 +611,28 @@ app.get('/api/swarms', async () =>
   // decision record's verdict generically (research has none — its records use `decision`).
   // wire: the swarm's self-declared news-wire capability (SwarmWireDecl) — ABSENT unless declared, so a
   // new client on an old server (deploy skew) sees no `wire` key and keeps the wire surface off.
-  listSwarms().map((s) => ({ id: s.id, label: s.label, color: s.color, unit: s.unit, order: s.order, layout: s.layout, verdictField: s.routing?.verdictField, ...(s.wire ? { wire: s.wire } : {}) })),
+  // themeBoard: the swarm's self-declared investor themes board (SwarmThemeBoardDecl) — likewise ABSENT
+  // unless declared, so the themes desk appears only where a manifest asks for it and an old server
+  // leaves a new client on the previous stage. Only what the client needs is sent, never the file paths.
+  listSwarms().map((s) => ({
+    id: s.id, label: s.label, color: s.color, unit: s.unit, order: s.order, layout: s.layout, verdictField: s.routing?.verdictField,
+    ...(s.wire ? { wire: s.wire } : {}),
+    ...(s.themeBoard ? { themeBoard: { refreshCommand: themeBoardRefreshCommand(s) } } : {}),
+  })),
 )
+
+// The INVESTOR THEMES BOARD for a swarm whose manifest declares `theme_board:` (theme-board.ts). Generic:
+// no swarm id appears here; an undeclared swarm 404s, which the client treats as absence (fail-closed).
+// A declared board that is not published yet, or that fails its contract check, answers 200 with an
+// explicit state so the screen can say so plainly instead of showing a blank or a stale copy.
+app.get('/api/swarm/theme-board', { config: { rateLimit: { max: 300, timeWindow: '1 minute' } } }, async (req, reply) => {
+  const swarm = (req.query as any)?.swarm as string | undefined
+  const m = swarm ? swarmById(swarm) : undefined
+  if (!m) return reply.code(404).send({ error: `unknown swarm ${swarm || ''}` })
+  const read = readThemeBoard(m)
+  if (!read) return reply.code(404).send({ error: 'no themes board declared for this swarm' })
+  return reply.type('application/json').send(read)
+})
 
 // The per-subject PULSE — price / positioning / next scheduled reports / last run verdict — for a swarm
 // whose manifest declares `wire.pulse` (news/commodity-pulse.ts). Generic: no swarm id appears here; an
