@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T03:11:14Z",
+  "generated_at": "2026-12-28T03:19:59Z",
   "inbox": [
     {
       "inbox_id": "INB-20261228-001",
@@ -938,6 +938,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261228-129",
+      "headline": "Dr. Reddy's shares will react to CEO exit, but Nomura retains optimistic stance",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/dr-reddys-laboratories-share-price-ceo-erez-israeli-steps-down-last-day-operational-impact-nomura-says-buy-20061226.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-28T03:09:30Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "The departure of the CEO is a significant management change that typically impacts investor sentiment and operational continuity.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "The departure of the CEO is a significant management change that typically impacts investor sentiment and operational continuity.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "executive_exit",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "executive_exit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Dr. Reddy's Laboratories",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261228-055",
       "headline": "State arms agency inks deal with Hyundai Rotem to develop K2 tanks for Marine Corps",
       "headline_en": null,
@@ -1867,55 +1916,6 @@
         "size": 0,
         "recency": 5,
         "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Government of Japan",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-042",
-      "headline": "Japan’s education minister quits in second cabinet exit under Takaichi",
-      "headline_en": null,
-      "url": "https://www.scmp.com/news/asia/east-asia/article/3379476/japans-education-minister-quits-second-cabinet-exit-under-takaichi",
-      "source_name": "South China Morning Post",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T00:53:50Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "The resignation of the education minister marks the second cabinet departure, signaling political instability.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "The resignation of the education minister marks the second cabinet departure, signaling political instability.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 15,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
