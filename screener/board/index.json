@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T19:27:54Z",
+  "generated_at": "2026-12-28T19:35:11Z",
   "inbox": [
     {
       "inbox_id": "INB-20261228-565",
@@ -324652,6 +324652,75 @@
   "handoffs": [],
   "ideas": [
     {
+      "idea_id": "IDEA-336e9c9e4e5f",
+      "idea_version": "IDEAV-489c75bb09251bd5",
+      "idea_version_started_at": "2026-12-28T19:28:38Z",
+      "ticker": "AYTU",
+      "company": "Aytu BioPharma, Inc.",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The filing of a 15-12G indicates the company is terminating the registration of its securities, signaling a potential delisting or significant distress.",
+      "why_now": "The filing was processed on 2026-12-28, creating an immediate liquidity and solvency risk for shareholders.",
+      "conviction": 85,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 75,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 18,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-a8555b824507"
+      ],
+      "primary_source_event_id": "EVT-a8555b824507",
+      "source_headlines": [
+        "15-12G - AYTU BIOPHARMA, INC (0001385818) (Filer)"
+      ],
+      "source_headline": "15-12G - AYTU BIOPHARMA, INC (0001385818) (Filer)",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1385818/000110465926140921/0001104659-26-140921-index.htm",
+      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-28T18:46:09Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-28T19:28:38Z",
+      "updated_at": "2026-12-28T19:28:38Z",
+      "decay_at": "2026-12-30T06:46:09Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-b19df79a9ea4",
       "idea_version": "IDEAV-3ba110086e6887ad",
       "idea_version_started_at": "2026-12-28T00:29:30Z",
@@ -325487,6 +325556,78 @@
       "surfaced_at": "2026-12-28T01:32:22Z",
       "updated_at": "2026-12-28T01:32:22Z",
       "decay_at": "2026-12-29T11:37:14Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-1d17bed4cb54",
+      "idea_version": "IDEAV-ec6e9b1ca49eb878",
+      "idea_version_started_at": "2026-12-28T19:28:38Z",
+      "ticker": "4012",
+      "company": "Al Hammadi Holding",
+      "exchange": "TADAWUL",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company issued a guidance update projecting an 8-10% revenue decline due to new healthcare pricing regulations.",
+      "why_now": "The guidance was released on 2026-12-28 and the market has not yet fully adjusted to the specific revenue impact.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-46e1ea0fa233"
+      ],
+      "primary_source_event_id": "EVT-46e1ea0fa233",
+      "source_headlines": [
+        "‎Al Hammadi sees 8-10% revenue drop on healthcare pricing update"
+      ],
+      "source_headline": "‎Al Hammadi sees 8-10% revenue drop on healthcare pricing update",
+      "source_url": "https://www.argaam.com/en/article/articledetail/id/1964127",
+      "source_name": "Argaam — Company Disclosures (English)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-28T18:21:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-28T19:28:38Z",
+      "updated_at": "2026-12-28T19:28:38Z",
+      "decay_at": "2026-12-30T06:21:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -368131,8 +368272,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3720,
-    "live_count": 53,
+    "surfaced_total": 3722,
+    "live_count": 55,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
