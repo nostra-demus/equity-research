@@ -120,6 +120,7 @@ merging.**
 | `src/components/wire/*` — `WireSurface`, `WireContext`, `SubjectChips`, `SubjectPulse`, `WireLaunchBar` | the shared, config-driven wire surface (§7) | screener, commodity |
 | `src/components/screener/{EventRail,EventDetail,ThemesView,FeedFilters,CompanyView,LiveFeed,PulseMap,SendToResearchMenu}.tsx` | the wire's organs — screener-named for history, cross-swarm in effect | screener, commodity |
 | `src/lib/{dedup,scope,taxonomy,themes,wire}.ts` | wire data plumbing: dedup clusters, event scope, taxonomy, theme grouping, wire config | screener, commodity |
+| `src/components/screener/{ThemeDesk,ThemeReader,HypeCycleView,ThemeSourcesView}.tsx` + `themedesk.css`, `src/lib/{themeDesk,hypeCurve}.ts`, `ui/shared/theme-board.ts` | the themes desk (§10) — the front page of any swarm whose manifest declares `theme_board:` | screener |
 | `src/components/LaunchConfirm.tsx` | the launch confirm dialog | all swarms |
 | `src/components/CommandBar.tsx` | top bar: swarm switcher, theme toggle, status | all swarms |
 | `src/components/datalibrary/*` — `DataLibrary`, `DataLibraryFilters` | the cross-swarm data-pipeline library: connector registry + pool freshness + recommended-to-add (guarded by `ui/server/test/datalibrary-purity.test.ts`) | all swarms |
@@ -181,6 +182,9 @@ and chat-first; the rules that keep it that way:
 
 ## 9. Workspace panels
 
+- A swarm whose manifest declares `theme_board:` opens on the themes desk (§10) instead of the tabbed
+  workspace described in the next bullet. The tabbed workspace stays in the tree as the stage for a flow
+  swarm without that block, and as the deploy-skew fallback (§5) when the engine does not yet serve it.
 - Ideas includes a Themes reading tab before Events. Themes use the existing validated, evidence-bound
   index and show explanations and exact supporting/challenging source links inline. Sector navigation
   uses the shared GICS taxonomy on supporting headlines, labels the tags as inferred, and keeps
@@ -203,6 +207,43 @@ and chat-first; the rules that keep it that way:
 - Browser regressions use the real App with mocked APIs, covering compact/wide screens, both themes,
   derived swarm accents, retained drafts, scrolling, menus, and destination handoffs. Never use paid runs
   or production mutations to test layout.
+
+## 10. Themes desk
+
+The front page of a swarm that declares `theme_board:` in its `SWARM.md` (rules for the board itself:
+`frameworks/screener/THEME_BOARD.md`). One reading surface: themes in the left bar, one theme at a time
+in the pane, then the companies the sources name inside that theme.
+
+- **Mounted by the manifest, on a positive match.** `/api/swarms` carries `themeBoard` only when the
+  swarm declares the block and the server can serve it; the stage mounts the desk on that field alone
+  (§5). No swarm id appears in the desk, its helpers or the server reader (CLAUDE.md §26).
+- **Read-only.** The desk reads `GET /api/swarm/theme-board` and nothing else. It never starts a run:
+  a theme is not a signal. The refresh command is shown as text for the operator, never executed.
+- **The browser re-checks the board.** `checkThemeBoardRead` runs the shared contract
+  (`ui/shared/theme-board.ts`) on what the server sent. A board that fails is refused whole, with the
+  reasons — never rendered in part, never replaced by a fixture or an older copy.
+- **Every state is said plainly** (§4): a skeleton while loading; "not published yet" with the refresh
+  command; "did not pass its checks" with the reasons; "could not be loaded" with Try again. A refresh
+  that fails keeps the board on screen and says so in the left bar; it never blanks the reader.
+- **Nothing is attributed loosely.** A sector row, trigger or hype placement either names its sources
+  or carries the "Our inference" tag the board gave it. Stance is a glyph plus a word (✓ Agrees,
+  ✕ Disagrees, ≈ In two minds), never colour alone. Inside each group the sources that disagree are
+  listed first, so the "Show all" fold can only tuck away agreement. Venture capital firms are their own
+  group, with a note that they do not count toward the theme's label.
+- **The run view is still reachable.** Opening an event, focusing a company or selecting a check (from
+  the command bar, Activity or Ask) takes the stage; "← Themes" returns. The old tabs are not rendered
+  on the desk.
+- **Hype cycle view.** The curve is our own drawing and carries no data; a theme's horizontal slot
+  (phase, and early / mid / late) is the only thing plotted (`src/lib/hypeCurve.ts`). Themes that share
+  a slot stack straight up and are never nudged sideways. Markers are HTML buttons over the SVG so they
+  stay 26px with a 2px surface ring at any width; the plot scrolls sideways below 900px instead of
+  shrinking them. Filled = placement copied from Gartner's chart as a dated third party reports it;
+  hollow = our own reading. The row under the curve names the technologies on Gartner's own charts,
+  phase by phase. Hover and keyboard focus show the same tooltip, and nothing depends on it: "Themes by
+  phase" and the Gartner reference table repeat every mark in words, with links and dates.
+- **Tests.** Pure logic: `src/lib/{themeDesk,hypeCurve}.test.ts`. Browser:
+  `e2e/themes-desk.spec.ts` (frozen fixture `frameworks/screener/fixtures/theme_board.json`), including
+  the real App with and without the manifest field. Server: `ui/server/test/theme-board.test.ts`.
 
 ---
 

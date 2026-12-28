@@ -11,6 +11,7 @@ import { WatchComposer } from './components/watchlist/WatchComposer'
 import { effectiveResearchView } from './lib/researchView'
 import { GLOBE } from './components/swarm/globe/globe-consts'
 import { ScreenerField } from './components/screener/ScreenerField'
+import { ThemeDesk } from './components/screener/ThemeDesk'
 import { WireSurface } from './components/wire/WireSurface'
 import { FLOW_WIRE_CONFIG } from './components/wire/WireContext'
 import { deriveWireConfig } from './lib/wire'
@@ -212,6 +213,7 @@ function ScreenerStage() {
   const wireConfig = useActiveWireConfig()
   const activeSwarm = useStore((s) => s.activeSwarm)
   const label = useStore((s) => s.swarms.find((swarm) => swarm.id === s.activeSwarm)?.label ?? s.activeSwarm)
+  const themeBoard = useStore((s) => s.swarms.find((swarm) => swarm.id === s.activeSwarm)?.themeBoard)
   // The swarm-specific wrapper grants the gauntlet capability. `layout: flow` alone only grants the
   // shared wire; this keeps the shared component tree free of swarm-id behavior branches.
   const config = { ...(wireConfig ?? { ...FLOW_WIRE_CONFIG, swarmId: activeSwarm }), gauntlet: activeSwarm === 'screener' }
@@ -228,6 +230,11 @@ function ScreenerStage() {
         </div>
       </div>
     )
+  // A swarm whose manifest declares `theme_board:` opens on the themes desk instead of the tabbed
+  // workspace. Positive match only: an older server (or the static showcase) omits the key and the stage
+  // below renders exactly as before (deploy-skew fail-closed). The desk keeps the run view reachable —
+  // an opened event or a started check takes the stage, with one link back to the themes.
+  if (themeBoard) return <ThemeDesk swarmId={activeSwarm} refreshCommand={themeBoard.refreshCommand} config={config} checks={home} />
   return config.gauntlet ? <UniverseWorkspace events={<WireSurface config={config} home={home} />} /> : <WireSurface config={config} home={home} />
 }
 

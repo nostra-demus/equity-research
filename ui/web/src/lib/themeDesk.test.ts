@@ -1,0 +1,161 @@
+// The themes desk's data layer (lib/themeDesk.ts), against the frozen board fixture.
+// Run: npx tsx src/lib/themeDesk.test.ts
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import {
+  SOURCE_KIND_GROUP_LABEL, SOURCE_STATUS_LABEL, boardAgeDays, boardCounts, checkThemeBoardRead, sectorsOnSide, sourceGroups, sourceNames, stanceLine, viewsBySourceKind,
+} from './themeDesk'
+import {
+  GICS_SECTORS, SOURCE_KINDS, SOURCE_STATUSES, parseThemeBoard, parseTrustedSources, themeTally, type InvestorTheme, type ThemeBoard, type ThemeSource,
+} from '../../../shared/theme-board'
+
+const repoFile = (rel: string) => JSON.parse(fs.readFileSync(fileURLToPath(new URL(`../../../../${rel}`, import.meta.url)), 'utf8'))
+const rawBoard = repoFile('frameworks/screener/fixtures/theme_board.json')
+const parsedFixture = parseThemeBoard(rawBoard)
+assert.ok(parsedFixture.ok, 'the frozen fixture meets the contract')
+const board: ThemeBoard = parsedFixture.board
+const trusted = parseTrustedSources(repoFile('frameworks/screener/theme_sources.json'))
+assert.ok(trusted.length >= board.sources.length)
+
+// ---- the browser re-checks what the engine sent ----
+{
+  assert.equal(checkThemeBoardRead(null).state, 'invalid')
+  assert.equal(checkThemeBoardRead('board').state, 'invalid')
+  assert.equal(checkThemeBoardRead([]).state, 'invalid')
+  assert.deepEqual(checkThemeBoardRead({ state: 'missing', refresh_command: '/x:themes' }), { state: 'missing', refresh_command: '/x:themes' })
+  assert.deepEqual(checkThemeBoardRead({ state: 'missing', refresh_command: 7 }), { state: 'missing', refresh_command: null })
+
+  const refused = checkThemeBoardRead({ state: 'invalid', errors: ['a', 3, 'b', ...Array.from({ length: 60 }, (_, i) => `e${i}`)], refresh_command: null })
+  assert.equal(refused.state, 'invalid')
+  assert.ok(refused.state === 'invalid' && refused.errors.length === 40 && refused.errors[0] === 'a' && refused.errors[1] === 'b', 'only text reasons are kept, and at most 40')
+  const bare = checkThemeBoardRead({ state: 'invalid' })
+  assert.ok(bare.state === 'invalid' && bare.errors.length === 1, 'a refusal with no reasons still says something')
+
+  const ok = checkThemeBoardRead({ state: 'ok', board: rawBoard, trusted, refresh_command: '/x:themes' })
+  assert.ok(ok.state === 'ok' && ok.board.themes.length === board.themes.length && ok.trusted.length === trusted.length && ok.refresh_command === '/x:themes')
+  const noList = checkThemeBoardRead({ state: 'ok', board: rawBoard, trusted: 'nope', refresh_command: null })
+  assert.ok(noList.state === 'ok' && noList.trusted.length === 0, 'a missing trusted list never blocks the board')
+
+  // A board from a server that speaks a different contract must read as refused — never as blank fields.
+  const skewed = checkThemeBoardRead({ state: 'ok', board: { ...rawBoard, schema_version: 'theme-board/v2' }, trusted, refresh_command: null })
+  assert.ok(skewed.state === 'invalid' && skewed.errors.length > 0)
+  const damaged = structuredClone(rawBoard)
+  damaged.themes[0].views[0].source_id = 'not-a-source'
+  assert.equal(checkThemeBoardRead({ state: 'ok', board: damaged, trusted, refresh_command: null }).state, 'invalid', 'a view that cites an unknown source refuses the whole board')
+  assert.equal(checkThemeBoardRead({ state: 'ok' }).state, 'invalid')
+  assert.equal(checkThemeBoardRead({ state: 'something-new', board: rawBoard }).state, 'invalid', 'an unknown state is refused, not guessed at')
+}
+
+// ---- who says what: one entry per source, grouped by kind, dissent first ----
+for (const theme of board.themes) {
+  const groups = viewsBySourceKind(theme, board.sources)
+  const tally = themeTally(theme, board.sources)
+  const all = groups.flatMap((g) => g.sources)
+  assert.equal(all.length, tally.sources, `${theme.theme_id}: every source appears exactly once`)
+  assert.equal(new Set(all.map((s) => s.source.source_id)).size, all.length)
+  assert.equal(all.reduce((n, s) => n + s.views.length, 0), theme.views.length, `${theme.theme_id}: no view is dropped`)
+  assert.equal(groups.reduce((n, g) => n + g.supports, 0), tally.supports)
+  assert.equal(groups.reduce((n, g) => n + g.challenges, 0), tally.challenges)
+  assert.equal(groups.reduce((n, g) => n + g.mixed, 0), tally.mixed)
+  const kindOrder = groups.map((g) => SOURCE_KINDS.indexOf(g.kind))
+  assert.deepEqual(kindOrder, [...kindOrder].sort((x, y) => x - y), 'groups follow the fixed kind order')
+  for (const g of groups) {
+    assert.equal(g.label, SOURCE_KIND_GROUP_LABEL[g.kind])
+    assert.equal(g.countsTowardLabel, g.kind !== 'venture_capital')
+    assert.ok(g.sources.every((s) => s.source.kind === g.kind))
+    const rank = { supports: 0, mixed: 1, challenges: 2 } as const
+    const ranks = g.sources.map((s) => rank[s.stance])
+    assert.deepEqual(ranks, [...ranks].sort((x, y) => y - x), 'inside a group, sources that disagree come first')
+    for (const s of g.sources) for (const v of s.views) assert.ok(v.doc && v.doc.doc_id === v.view.doc_id, 'each view carries its document')
+  }
+}
+
+// A hand-built case: order, the least favourable stance, and venture capital kept apart.
+{
+  const doc = (id: string) => ({ doc_id: id, title: id, url: 'https://example.test/x', published: '2026-12', retrieved: '2026-12-28', access: 'primary' as const })
+  const sources: ThemeSource[] = [
+    { source_id: 'am-1', name: 'Manager One', kind: 'asset_manager', status: 'read', documents: [doc('d1')] },
+    { source_id: 'am-2', name: 'Manager Two', kind: 'asset_manager', status: 'read', documents: [doc('d2')] },
+    { source_id: 'am-3', name: 'Manager Three', kind: 'asset_manager', status: 'read', documents: [doc('d3')] },
+    { source_id: 'vc-1', name: 'Venture One', kind: 'venture_capital', status: 'read', documents: [doc('d4')] },
+    { source_id: 'bank-1', name: 'Bank One', kind: 'sell_side', status: 'read', documents: [doc('d5')] },
+  ]
+  const view = (source_id: string, doc_id: string, stance: 'supports' | 'challenges' | 'mixed') => ({ source_id, doc_id, stance, claim: `${source_id} ${stance}` })
+  const theme: Pick<InvestorTheme, 'views'> = { views: [
+    view('am-1', 'd1', 'supports'), view('vc-1', 'd4', 'challenges'), view('am-2', 'd2', 'mixed'),
+    view('am-3', 'd3', 'supports'), view('am-1', 'd1', 'challenges'), view('bank-1', 'd5', 'supports'), view('ghost', 'd9', 'supports'),
+  ] }
+  const groups = viewsBySourceKind(theme, sources)
+  assert.deepEqual(groups.map((g) => g.kind), ['asset_manager', 'sell_side', 'venture_capital'])
+  assert.deepEqual(groups[0].sources.map((s) => [s.source.source_id, s.stance, s.views.length]), [['am-1', 'challenges', 2], ['am-2', 'mixed', 1], ['am-3', 'supports', 1]],
+    'a source with a supporting and a disagreeing view is listed as disagreeing, first in its group')
+  assert.deepEqual([groups[0].supports, groups[0].challenges, groups[0].mixed], [1, 1, 1])
+  assert.equal(groups[2].countsTowardLabel, false)
+  assert.equal(groups.flatMap((g) => g.sources).length, 5, 'a view from a source the board does not carry is left out')
+  assert.equal(stanceLine(groups[0]), '1 agrees · 1 disagrees · 1 in two minds')
+  assert.equal(stanceLine({ supports: 12, challenges: 0, mixed: 0 }), '12 agree')
+  assert.equal(stanceLine({ supports: 0, challenges: 2, mixed: 0 }), '2 disagree')
+  assert.equal(stanceLine({ supports: 0, challenges: 0, mixed: 0 }), '')
+  assert.deepEqual(sourceNames(['bank-1', 'ghost', 'am-2'], sources), ['Bank One', 'Manager Two'])
+}
+
+// ---- who gains, who loses: every row lands on its side, grouped in the standard sector order ----
+for (const theme of board.themes) {
+  for (const side of ['beneficiary', 'harmed'] as const) {
+    const groups = sectorsOnSide(theme, side)
+    const rows = groups.flatMap((g) => g.rows)
+    assert.equal(rows.length, theme.sectors.filter((r) => r.side === side).length, `${theme.theme_id}/${side}: no row is dropped`)
+    assert.ok(rows.every((r) => r.side === side))
+    assert.ok(groups.every((g) => g.rows.length > 0 && g.rows.every((r) => r.sector === g.sector)))
+    const order = groups.map((g) => GICS_SECTORS.indexOf(g.sector))
+    assert.deepEqual(order, [...order].sort((x, y) => x - y))
+    assert.equal(new Set(order).size, order.length, 'a sector appears once per side')
+  }
+}
+
+// ---- the sources view: the trusted list joined to what the board read ----
+{
+  const groups = sourceGroups(board, trusted)
+  const rows = groups.flatMap((g) => g.rows)
+  const counts = boardCounts(groups)
+  assert.equal(rows.length, trusted.length, 'every trusted source is listed once')
+  assert.equal(new Set(rows.map((r) => r.source_id)).size, rows.length)
+  assert.equal(counts.listed, trusted.length)
+  assert.equal(counts.read, board.sources.filter((s) => s.status === 'read').length)
+  assert.equal(counts.paywalled, board.sources.filter((s) => s.status === 'paywalled').length)
+  assert.ok(counts.paywalled >= 1, 'the fixture keeps a paywalled source, listed and marked')
+  assert.equal(counts.notOnBoard, trusted.length - board.sources.length, 'a trusted source the board has no row for is "not read yet", never "read"')
+  assert.equal(counts.read + counts.paywalled + counts.noRecentOutlook + counts.unreachable + counts.notOnBoard, counts.listed, 'the counts add up to the list')
+  assert.equal(counts.publicMarketRead + counts.ventureRead, counts.read)
+  assert.equal(groups.reduce((n, g) => n + g.read, 0), counts.read)
+  const kindOrder = groups.map((g) => SOURCE_KINDS.indexOf(g.kind))
+  assert.deepEqual(kindOrder, [...kindOrder].sort((x, y) => x - y))
+  assert.equal(groups.at(-1)?.kind, 'venture_capital', 'venture capital is its own group, last')
+
+  const paywalled = rows.find((r) => r.status === 'paywalled')!
+  assert.equal(paywalled.themes, 0, 'a paywalled source is never quoted')
+  assert.equal(paywalled.documents.length, 0)
+  for (const r of rows.filter((x) => x.status === 'read')) {
+    const expected = board.themes.filter((t) => t.views.some((v) => v.source_id === r.source_id)).length
+    assert.equal(r.themes, expected, `${r.source_id}: theme count`)
+    assert.ok(r.why_trusted, 'a listed source carries the reason it is trusted')
+  }
+  for (const status of [...SOURCE_STATUSES, 'not_on_board'] as const) assert.ok(SOURCE_STATUS_LABEL[status])
+
+  // A source the board cites that the list does not carry is shown, not hidden.
+  const shortList = trusted.filter((t) => t.source_id !== board.sources[0].source_id)
+  const without = sourceGroups(board, shortList).flatMap((g) => g.rows)
+  const stray = without.find((r) => r.source_id === board.sources[0].source_id)
+  assert.ok(stray && stray.why_trusted === null && stray.free_access === null && stray.status === board.sources[0].status)
+  assert.equal(without.length, trusted.length)
+  assert.equal(boardCounts(sourceGroups(board, [])).listed, board.sources.length, 'with no trusted list the board\'s own sources are still listed')
+}
+
+// ---- how old the board is ----
+assert.equal(boardAgeDays('2026-12-28', Date.parse('2026-12-28T09:00:00Z')), 0)
+assert.equal(boardAgeDays('2026-12-28', Date.parse('2027-01-12T00:00:00Z')), 15)
+assert.equal(boardAgeDays('2026-12-28', Date.parse('2026-12-20T00:00:00Z')), 0, 'a board dated ahead of the clock is not "minus" days old')
+assert.equal(boardAgeDays('not a date'), null)
+
+console.log('themeDesk: ok')
