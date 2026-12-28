@@ -40,7 +40,7 @@ export function acquireRetainedFlockSync(lockPath: string, options: RetainedFloc
   fs.mkdirSync(path.dirname(lockPath), { recursive: true })
   const fd = fs.openSync(lockPath, 'a+', 0o600)
   const result = spawnSync('python3', [
-    '-c', FLOCK_LEASE_PROGRAM, String(waitMs), String(pollMs), options.mode ?? 'exclusive',
+    '-I', '-S', '-c', FLOCK_LEASE_PROGRAM, String(waitMs), String(pollMs), options.mode ?? 'exclusive',
   ], {
     stdio: ['ignore', 'pipe', 'pipe', fd] as any,
     encoding: 'utf8',
@@ -67,7 +67,7 @@ export async function acquireRetainedFlock(lockPath: string, options: RetainedFl
   let child: ReturnType<typeof spawn>
   try {
     child = spawn('python3', [
-      '-c', FLOCK_LEASE_PROGRAM, String(waitMs), String(pollMs), options.mode ?? 'exclusive',
+      '-I', '-S', '-c', FLOCK_LEASE_PROGRAM, String(waitMs), String(pollMs), options.mode ?? 'exclusive',
     ], { stdio: ['ignore', 'pipe', 'pipe', fd] })
   } catch (error) {
     releaseRetainedFlock(fd)

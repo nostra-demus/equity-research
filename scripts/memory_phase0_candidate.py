@@ -65,7 +65,7 @@ def rank_candidate(
         if cutoff and _post_cutoff(document, cutoff):
             continue
         normalized_path = " ".join(baseline.TOKEN_RE.findall(document.path.casefold()))
-        normalized_text = baseline.WHITESPACE_RE.sub(" ", document.lower_text)
+        normalized_text = document.normalized_text
         score = 0
         for term in terms:
             path_count = normalized_path.count(term)

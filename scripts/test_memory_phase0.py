@@ -280,13 +280,14 @@ def check_catalogue(catalogue: dict[str, Any]) -> None:
         for pattern in store["paths"]
         if not pattern.startswith("data/")
     ]
+    matchers = [segment_glob(pattern) for pattern in all_patterns]
     uncovered: list[str] = []
     for root_name in ("analyses", "commodity", "screener", "watchlist"):
         for path in (REPO_ROOT / root_name).rglob("*"):
             if not path.is_file() or path.name in {".gitkeep"}:
                 continue
             relative = path.relative_to(REPO_ROOT).as_posix()
-            if not any(segment_glob(pattern).fullmatch(relative) for pattern in all_patterns):
+            if not any(matcher.fullmatch(relative) for matcher in matchers):
                 uncovered.append(relative)
     check(not uncovered, f"current artifacts absent from store catalogue: {uncovered[:10]}")
 
@@ -609,9 +610,11 @@ def check_ci_clean_checkout_order() -> None:
     check(workflow.count(memory_step) == 1, "CI must run exactly one permanent-memory gate")
     check(workflow.count(eval_step) == 1, "CI must run exactly one report-writing eval harness")
     if memory_step in workflow and eval_step in workflow:
+        # The memory gate runs in the background, so being listed first is not enough: CI must also wait for it.
+        between = workflow[workflow.index(memory_step) : workflow.index(eval_step)]
         check(
-            workflow.index(memory_step) < workflow.index(eval_step),
-            "CI permanent-memory gate must run before eval.py writes an untracked report",
+            "\n      - wait-all:\n" in between,
+            "CI permanent-memory gate must have ended before eval.py writes an untracked report",
         )
 
 

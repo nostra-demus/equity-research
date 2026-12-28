@@ -24,9 +24,23 @@ concurrency:
 permissions:
   contents: read
 
+# Every change waits for these jobs, so they are built to be short:
+#
+# The two longest checks are spread over several machines, and the release job of that name (`ui-server`,
+# `eval-contracts`) is green only when every one of its parts is. It runs even when a part failed or was
+# cancelled, because GitHub counts a skipped required job as a pass.
+#
+# Inside a job, slow checks that do not depend on each other run side by side. A step marked `background: true`
+# starts and lets the next step begin; `parallel:` does that for a group and then waits for it; `wait-all`
+# waits for everything started so far. A background step that fails still fails its job, under its own name
+# and with its own log. Keep a job to ten background steps: an eleventh would wait for the first ten to end.
 jobs:
-  ui-server:
-    name: ui/server — typecheck + tests
+  server-part:
+    name: ui/server part ${{ matrix.part }} of 3
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3]
     runs-on: ubuntu-24.04
     defaults:
       run:
@@ -46,39 +60,90 @@ jobs:
         run: npm ci
 
       - name: Typecheck (tsc --noEmit)
+        if: matrix.part == 3
+        background: true
         run: npm run typecheck
 
-      - name: Tests
-        run: npm test
-
       - name: Codex prompt-input doctrine + instruction-budget gate (official CLI 0.149.0)
+        if: matrix.part == 3
+        background: true
         run: node ../../scripts/check_codex_prompt_input.mjs --npx-version 0.149.0
 
-  eval-contracts:
-    name: eval — decision-record contracts + framework anchors
+      - name: Tests
+        run: npm test -- --part ${{ matrix.part }}/3
+
+  ui-server:
+    name: ui/server — typecheck + tests
+    needs: server-part
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Every part passed
+        run: test "${{ needs.server-part.result }}" = success
+
+  # Everything that reads the append-only ledgers through their whole Git history.
+  memory-history:
+    name: Permanent memory against the live ledgers and their history
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          # Keep full ancestry for blame and immutable baseline checks. Defer large historical
-          # exports until requested; checkout still fetches every blob in the tested revision.
-          filter: blob:limit=9m
 
-      # screener/ledger/ideas.ndjson grew past the 9 MB filter, so blame below would lazily fetch
-      # each deferred historical version in its own round trip. Fetch them in one batch instead.
-      - name: Prefetch deferred append-only ledger history
+      # Every commit this revision grew from, for blame and the immutable baseline checks, but no old file
+      # contents and no other branch. Git downloads old contents one at a time when a command reads them,
+      # which is slow: a step that needs many must fetch them in one batch, as below.
+      - name: Fetch the commit history
+        run: git fetch --no-tags --no-recurse-submodules --unshallow --filter=blob:none origin "$GITHUB_SHA"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - parallel:
+          - name: Fetch every past version of the append-only ledgers
+            shell: bash
+            run: |
+              git log --no-renames --format= --raw --no-abbrev -- 'screener/ledger/*.ndjson' \
+                | awk '$4 !~ /^0+$/ {print $4}' | sort -u >"$RUNNER_TEMP/ledger-versions"
+              echo "ledger versions: $(wc -l <"$RUNNER_TEMP/ledger-versions")"
+              git -c fetch.negotiationAlgorithm=noop fetch --no-tags --no-write-fetch-head \
+                --recurse-submodules=no --filter=blob:none --stdin origin <"$RUNNER_TEMP/ledger-versions"
+
+          - name: Install permanent-memory cryptography
+            run: python3 -m pip install --disable-pip-version-check --require-hashes -r scripts/requirements-memory.txt
+
+      - name: Permanent-memory doctor (every ledger and episode in this checkout)
+        background: true
         run: |
-          git log --format= --raw --no-abbrev -- screener/ledger \
-            | awk '$4 !~ /^0+$/ {print $4}' | sort -u >"$RUNNER_TEMP/ledger-blobs"
-          git rev-list --objects --missing=print HEAD | sed -n 's/^?//p' | sort \
-            | comm -12 - "$RUNNER_TEMP/ledger-blobs" >"$RUNNER_TEMP/ledger-missing"
-          echo "deferred ledger blobs: $(wc -l <"$RUNNER_TEMP/ledger-missing")"
-          if [ -s "$RUNNER_TEMP/ledger-missing" ]; then
-            git -c fetch.negotiationAlgorithm=noop fetch --no-tags --no-write-fetch-head \
-              --recurse-submodules=no --filter=blob:none --stdin origin <"$RUNNER_TEMP/ledger-missing"
-          fi
+          profile=()
+          if [ "${RUNNER_DEBUG:-}" = "1" ]; then profile=(-m cProfile -s cumulative); fi
+          GIT_OPTIONAL_LOCKS=0 python3 -B "${profile[@]}" scripts/memory.py doctor --root .
+
+      - name: Permanent-memory adapter tests (live Git history)
+        background: true
+        run: python3 scripts/test_memory_adapters.py
+
+      - name: Permanent-memory resolver drill
+        background: true
+        run: python3 scripts/memory_resolver.py drill --root . --sample-size 16 --authorize-internal-legacy
+
+      - name: Permanent-memory frozen Phase 0 corpus + baseline
+        run: |
+          rc=0
+          python3 scripts/test_memory_phase0.py || rc=1
+          python3 scripts/memory_baseline.py --check || rc=1
+          exit $rc
+
+  contracts:
+    name: Decision-record contracts, framework anchors, and memory tests
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Fetch the commit history # without old file contents, as in memory-history
+        run: git fetch --no-tags --no-recurse-submodules --unshallow --filter=blob:none origin "$GITHUB_SHA"
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -88,85 +153,22 @@ jobs:
       - name: Install permanent-memory cryptography
         run: python3 -m pip install --disable-pip-version-check --require-hashes -r scripts/requirements-memory.txt
 
-      # Keep this before eval.py all: that command intentionally writes an
-      # untracked dated report, while the frozen Phase 0 corpus must be clean.
+      # The memory gate must have ended before the eval harness starts: that command intentionally writes an
+      # untracked dated report, while the memory gate reads a clean checkout. `wait-all` below sees to that.
       # Phase 3–6 retrieval, shadow/MCP, controlled-write, and readiness tests are included by the
-      # test_memory_*.py glob. These are local/synthetic reference gates, not production adoption.
+      # test_memory_*.py glob; the two files left out of it run in memory-history. These are local/synthetic
+      # reference gates, not production adoption.
       - name: Permanent-memory contracts, adapters, projection, baseline, and append-only guards
+        background: true
         run: |
           rc=0
-          # Both the adapter test and doctor read the live Git history under deadlines.
-          adapter_test=scripts/test_memory_adapters.py
-          echo "== $adapter_test =="
-          python3 "$adapter_test" || rc=1
-          # Keep wall time and validator results on every event. Full call tracing is expensive
-          # on the growing ledger, so collect it on main pushes and debug runs.
-          doctor_log="$RUNNER_TEMP/memory-doctor.log"
-          GIT_OPTIONAL_LOCKS=0 python3 -B - >"$doctor_log" 2>&1 <<'PYMEMORY' &
-          import cProfile
-          import os
-          import json
-          import pathlib
-          import pstats
-          import subprocess
-          import sys
-          import time
-
-          sys.path.insert(0, "scripts")
-          from memory import main
-
-          sys.argv = ["scripts/memory.py", "doctor", "--root", "."]
-          trace_calls = os.environ.get("GITHUB_EVENT_NAME") == "push" or os.environ.get("RUNNER_DEBUG") == "1"
-          profiler = cProfile.Profile() if trace_calls else None
-          returned_status = None
-          started = time.monotonic()
-          try:
-              returned_status = profiler.runcall(main) if profiler is not None else main()
-          finally:
-              try:
-                  elapsed = time.monotonic() - started
-                  stats = pstats.Stats(profiler).stats if profiler is not None else {}
-                  observed = {"memory.py", "memory_adapters.py", "memory_projection.py",
-                              "memory_contract.py", "canonical_json.py", "subprocess.py", "pathlib.py"}
-                  functions = [
-                      {"file": pathlib.Path(file).name, "line": line, "function": name,
-                       "primitive_calls": cc, "total_calls": nc,
-                       "self_seconds": tt, "cumulative_seconds": ct}
-                      for (file, line, name), (cc, nc, tt, ct, _) in stats.items()
-                      if pathlib.Path(file).name in observed
-                  ]
-                  print("MEMORY_DOCTOR_TIMING=" + json.dumps({
-                      "schema": "memory-doctor-timing/v1",
-                      "head": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
-                      "wall_seconds_after_import": elapsed,
-                      "returned_status": returned_status,
-                      "call_profile_enabled": trace_calls,
-                      "cumulative_timings_overlap": True,
-                      "functions": sorted(functions, key=lambda item: item["cumulative_seconds"], reverse=True),
-                  }, sort_keys=True), flush=True)
-              except Exception:
-                  # Observability must not replace the validator's return or exception.
-                  try:
-                      print("Warning: memory-doctor timing unavailable", file=sys.stderr, flush=True)
-                  except Exception:
-                      pass
-          raise SystemExit(returned_status)
-          PYMEMORY
-          doctor_pid=$!
           shopt -s nullglob
           for test in scripts/test_memory_*.py; do
-            [[ "$test" == "$adapter_test" ]] && continue
+            case "$test" in scripts/test_memory_adapters.py|scripts/test_memory_phase0.py) continue ;; esac
             echo "== $test =="
             python3 "$test" || rc=1
           done
-          python3 scripts/memory_baseline.py --check || rc=1
-          wait "$doctor_pid" || rc=1
-          cat "$doctor_log" || rc=1
           python3 scripts/memory_playbook_drift.py --root . || rc=1
-          python3 scripts/memory_resolver.py drill \
-            --root . \
-            --sample-size 16 \
-            --authorize-internal-legacy || rc=1
           memory_base=""
           case "${{ github.event_name }}" in
             pull_request) memory_base="${{ github.event.pull_request.base.sha }}" ;;
@@ -184,30 +186,15 @@ jobs:
           fi
           exit $rc
 
-      # The harness scores every committed run, but research lands on main straight from the engine, so a run
-      # that fails its contract checks is already on the base before any code PR opens. That failure belongs to
-      # research-check.yml (one issue per failing run), not to the next unrelated code change — running the bare
-      # harness here blocked every open code PR on it (AKAM_2026-09-14, then V_2026-09-23). The gate runs the
-      # same harness on this change AND on the exact base it merges onto, and fails only on failures this change
-      # introduces (a run it breaks, a check that newly fails, a failing run it adds, a suite contract it breaks).
-      # With no usable base it is strict — every failure gates, exactly as `eval.py all` did.
-      - name: Run eval harness (all committed runs + J framework-contract checks) — gate on failures this change introduces
-        env:
-          EVENT_NAME: ${{ github.event_name }}
-          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          MERGE_GROUP_BASE_SHA: ${{ github.event.merge_group.base_sha }}
-          PUSH_BEFORE_SHA: ${{ github.event.before }}
+      - name: commit-run.sh push regression test (fast-forward push from a non-main branch)
+        background: true
+        run: python3 scripts/test_commit_run.py
+
+      - name: Repository mutation lease tests (deploy/commit/ledger transaction exclusion)
+        background: true
         run: |
-          case "$EVENT_NAME" in
-            # actions/checkout builds the PR's merge commit; its first parent is the exact main it merges onto.
-            pull_request)
-              if git rev-parse -q --verify HEAD^2 >/dev/null; then base="$(git rev-parse HEAD^1)"; else base="$PR_BASE_SHA"; fi ;;
-            merge_group) base="$MERGE_GROUP_BASE_SHA" ;;
-            push) base="$PUSH_BEFORE_SHA" ;;
-            *) base="" ;;
-          esac
-          case "$base" in ""|0000000000000000000000000000000000000000) base=none ;; esac
-          python3 scripts/eval_code_gate.py --base "$base"
+          python3 scripts/test_repo_mutation.py
+          python3 scripts/test_conviction_transactions.py
 
       - name: Eval code-gate tests (a base-branch research failure never blocks a code change; a new one always does)
         run: python3 scripts/test_eval_code_gate.py
@@ -298,14 +285,6 @@ jobs:
           python3 scripts/sensitivity_math.py --selftest
           python3 scripts/sensitivity_summary_checks.py --selftest
           python3 scripts/sensitivity_summary_checks.py --all
-
-      - name: commit-run.sh push regression test (fast-forward push from a non-main branch)
-        run: python3 scripts/test_commit_run.py
-
-      - name: Repository mutation lease tests (deploy/commit/ledger transaction exclusion)
-        run: |
-          python3 scripts/test_repo_mutation.py
-          python3 scripts/test_conviction_transactions.py
 
       - name: Run cost/runtime attribution tool unit tests (dedup-by-requestId + list pricing)
         run: python3 scripts/test_run_cost_report.py
@@ -412,6 +391,42 @@ jobs:
           fi
           echo "OK — data/ carries no tracked files (symlink-safe)"
 
+      - wait-all:
+
+      # The harness scores every committed run, but research lands on main straight from the engine, so a run
+      # that fails its contract checks is already on the base before any code PR opens. That failure belongs to
+      # research-check.yml (one issue per failing run), not to the next unrelated code change — running the bare
+      # harness here blocked every open code PR on it (AKAM_2026-09-14, then V_2026-09-23). The gate runs the
+      # same harness on this change AND on the exact base it merges onto, and fails only on failures this change
+      # introduces (a run it breaks, a check that newly fails, a failing run it adds, a suite contract it breaks).
+      # With no usable base it is strict — every failure gates, exactly as `eval.py all` did.
+      - name: Run eval harness (all committed runs + J framework-contract checks) — gate on failures this change introduces
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          MERGE_GROUP_BASE_SHA: ${{ github.event.merge_group.base_sha }}
+          PUSH_BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          case "$EVENT_NAME" in
+            # actions/checkout builds the PR's merge commit; its first parent is the exact main it merges onto.
+            pull_request)
+              if git rev-parse -q --verify HEAD^2 >/dev/null; then base="$(git rev-parse HEAD^1)"; else base="$PR_BASE_SHA"; fi ;;
+            merge_group) base="$MERGE_GROUP_BASE_SHA" ;;
+            push) base="$PUSH_BEFORE_SHA" ;;
+            *) base="" ;;
+          esac
+          case "$base" in ""|0000000000000000000000000000000000000000) base=none ;; esac
+          python3 scripts/eval_code_gate.py --base "$base"
+
+  eval-contracts:
+    name: eval — decision-record contracts + framework anchors
+    needs: [contracts, memory-history]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Every part passed
+        run: test "${{ needs.contracts.result }} ${{ needs.memory-history.result }}" = "success success"
+
   tools-tests:
     name: tools — deterministic extractor + CIQ facts tests
     runs-on: ubuntu-24.04
@@ -429,126 +444,81 @@ jobs:
           cache: npm
           cache-dependency-path: ui/server/package-lock.json
 
-      - name: Install server runtime for the OmniRoute scorer contract
-        working-directory: ui/server
-        run: npm ci
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.x"
 
-      - name: Install extractor dependencies (workbooks, PDF, RTF + poppler for PDF text)
-        run: |
-          python3 -m pip install --quiet -r .claude/tools/requirements.txt
-          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - parallel:
+          - name: Install server runtime for the OmniRoute scorer contract
+            working-directory: ui/server
+            run: npm ci
 
-      # Closes the assessment gap "the deterministic-extractor test suite is invisible to CI" without
-      # depending on the whole test-tools.sh (which also carries unrelated prompt-lint blocks). textutil
-      # (.rtf) and — if poppler somehow absent — the PDF path self-SKIP on Linux; the pure-Python readers
-      # assert everywhere. The gate is SELF-TERMINATING: each test is tied to the presence of the TOOL /
-      # fixtures it exercises (not to its own file), so it skips cleanly before those land on main and, the
-      # moment they do, HARD-RUNS — a test that has gone missing while its tool is present then FAILS the job
-      # (python3 on an absent file exits nonzero) rather than skipping forever.
-      - name: Deterministic extractor + CIQ facts tests (self-activates as the tools land on main)
-        run: |
-          rc=0
-          # The connector runner owns temporary fixture repositories and is independent of the
-          # extractor/ops suites below. Join its real exit status before this required job can pass.
-          connector_test_pid=""
-          connector_test_log="$RUNNER_TEMP/connector-runner-tests.log"
-          if [ -f ".claude/tools/run_connectors.py" ]; then
-            python3 -u .claude/tools/test_run_connectors.py >"$connector_test_log" 2>&1 &
-            connector_test_pid=$!
-          else
-            echo "skip: run_connectors.py not on this ref yet (lands with the connector-runner PR)"
-          fi
-          # CIQ facts — tied to the sidecar tool. Once ciq_facts.py reaches main, its test is REQUIRED.
-          if [ -f ".claude/tools/ciq_facts.py" ]; then
-            echo "== test_ciq_facts.py =="
-            python3 .claude/tools/test_ciq_facts.py || rc=1
-          else
-            echo "skip: ciq_facts.py not on this ref yet (lands with the CIQ-facts sidecar PR)"
-          fi
-          # Supply-chain graph — tied to the parser. Its failure modes are SILENT (a wholly-owned sales
-          # subsidiary surfaced as a second-order idea, a ticker invented for an unlisted counterparty, the
-          # export's two-year disclosure scope dropped), so once relationship_graph.py reaches main its test
-          # is REQUIRED. Synthetic sheets only — no workbook readers needed.
-          if [ -f ".claude/tools/relationship_graph.py" ]; then
-            echo "== test_relationship_graph.py =="
-            python3 .claude/tools/test_relationship_graph.py || rc=1
-          else
-            echo "skip: relationship_graph.py not on this ref yet (lands with the supply-chain-ideas PR)"
-          fi
-          # Extraction bench — tied to its committed fixtures. Once testdata/extract_bench reaches main, required.
-          if [ -d ".claude/tools/testdata/extract_bench" ]; then
-            echo "== test_extract_pool.py =="
-            python3 .claude/tools/test_extract_pool.py || rc=1
-          else
-            echo "skip: extract_bench fixtures not on this ref yet (lands with the extraction-bench PR)"
-          fi
-          # External-data router — tied to the tool. Once ingest_external.py reaches main, required.
-          if [ -f ".claude/tools/ingest_external.py" ]; then
-            echo "== test_ingest_external.py =="
-            python3 .claude/tools/test_ingest_external.py || rc=1
-          else
-            echo "skip: ingest_external.py not on this ref yet (lands with the external-data-ingestion PR)"
-          fi
-          # Connector credential migration — tied to the helper. Once present,
-          # preserving historical plist-only secrets is a required release gate.
-          if [ -f "scripts/ops/migrate-connector-secrets.py" ]; then
-            echo "== test-migrate-connector-secrets.py =="
-            python3 scripts/ops/test-migrate-connector-secrets.py || rc=1
-          else
-            echo "skip: connector secret migration helper not on this ref yet"
-          fi
-          if [ -f "scripts/ops/migrate-connector-launchagent.py" ]; then
-            echo "== test-migrate-connector-launchagent.py =="
-            python3 scripts/ops/test-migrate-connector-launchagent.py || rc=1
-          else
-            echo "skip: connector LaunchAgent migration helper not on this ref yet"
-          fi
-          if [ -f "scripts/ops/service-load-contract.sh" ]; then
-            echo "== test-service-load-contract.sh =="
-            bash scripts/ops/test-service-load-contract.sh || rc=1
-          else
-            echo "skip: service load result contract not on this ref yet"
-          fi
-          echo "== test-watchdog-cooldown.sh =="
-          bash scripts/ops/test-watchdog-cooldown.sh || rc=1
-          echo "== test-deploy-priority.sh =="
-          bash scripts/ops/test-deploy-priority.sh || rc=1
-          echo "== test-deploy-status.sh =="
-          bash scripts/ops/test-deploy-status.sh || rc=1
-          echo "== test-deploy-codex-import-guard.sh =="
-          bash scripts/ops/test-deploy-codex-import-guard.sh || rc=1
-          echo "== test-deploy-authorization.py =="
-          python3 scripts/ops/test-deploy-authorization.py || rc=1
-          echo "== test-deploy-push-ci.py =="
-          python3 scripts/ops/test-deploy-push-ci.py || rc=1
-          echo "== test-connector-service-recovery.sh =="
-          bash scripts/ops/test-connector-service-recovery.sh || rc=1
-          echo "== test-connector-supervisor.py =="
-          python3 scripts/ops/test-connector-supervisor.py || rc=1
-          if [ -n "$connector_test_pid" ]; then
-            wait "$connector_test_pid" || rc=1
-            echo "== test_run_connectors.py =="
-            cat "$connector_test_log"
-          fi
-          exit $rc
+          - name: Install extractor dependencies (workbooks, PDF, RTF)
+            run: python3 -m pip install --quiet -r .claude/tools/requirements.txt
 
-      # Connector unit tests — zero-touch (§26): every .claude/connectors/*/test_*.py runs automatically, so
-      # adding a connector never touches CI. Parse/transform + manifest consistency only (no network — a live
-      # endpoint is proven by `fetch.py --verify` at merge time, kept out of CI to avoid flakiness).
-      - name: Connector unit tests (self-discovering — every .claude/connectors/*/test_*.py)
-        run: |
-          rc=0
-          shopt -s nullglob
-          for t in .claude/connectors/*/test_*.py; do
-            echo "== $t =="
-            python3 "$t" || rc=1
-          done
-          exit $rc
+          # The runner image's package list is usually current enough; refresh it only when it is not.
+          - name: Install poppler for PDF text
+            env:
+              DEBIAN_FRONTEND: noninteractive
+              NEEDRESTART_SUSPEND: "1"
+            run: |
+              install="sudo -E apt-get install -y -qq --no-install-recommends poppler-utils"
+              $install || { sudo apt-get update -qq && $install; }
+
+      # textutil (.rtf) self-SKIPs on Linux; the pure-Python readers and poppler assert everywhere.
+      - parallel:
+          - name: Connector runner tests
+            run: python3 .claude/tools/test_run_connectors.py
+
+          # The supply-chain graph's failure modes are SILENT (a wholly-owned sales subsidiary surfaced as a
+          # second-order idea, a ticker invented for an unlisted counterparty, the export's two-year disclosure
+          # scope dropped), so its test is required here.
+          - name: Deterministic extractor, CIQ facts, supply-chain graph, and external-data router tests
+            run: |
+              rc=0
+              for test in ciq_facts relationship_graph extract_pool ingest_external; do
+                echo "== test_$test.py =="
+                python3 ".claude/tools/test_$test.py" || rc=1
+              done
+              exit $rc
+
+          - name: Service load result contract
+            run: bash scripts/ops/test-service-load-contract.sh
+
+          # Preserving historical plist-only connector secrets is a required release gate.
+          - name: Connector credential migration, recovery, and supervisor tests
+            run: |
+              rc=0
+              python3 scripts/ops/test-migrate-connector-secrets.py || rc=1
+              python3 scripts/ops/test-migrate-connector-launchagent.py || rc=1
+              bash scripts/ops/test-connector-service-recovery.sh || rc=1
+              python3 scripts/ops/test-connector-supervisor.py || rc=1
+              exit $rc
+
+          - name: Deploy watcher, deploy authorization, and watchdog tests
+            run: |
+              rc=0
+              bash scripts/ops/test-watchdog-cooldown.sh || rc=1
+              bash scripts/ops/test-deploy-priority.sh || rc=1
+              bash scripts/ops/test-deploy-status.sh || rc=1
+              bash scripts/ops/test-deploy-codex-import-guard.sh || rc=1
+              python3 scripts/ops/test-deploy-authorization.py || rc=1
+              python3 scripts/ops/test-deploy-push-ci.py || rc=1
+              exit $rc
+
+          # Zero-touch (§26): every .claude/connectors/*/test_*.py runs automatically, so adding a connector
+          # never touches CI. Parse/transform + manifest consistency only (no network — a live endpoint is
+          # proven by `fetch.py --verify` at merge time, kept out of CI to avoid flakiness).
+          - name: Connector unit tests (self-discovering — every .claude/connectors/*/test_*.py)
+            run: |
+              rc=0
+              shopt -s nullglob
+              for t in .claude/connectors/*/test_*.py; do
+                echo "== $t =="
+                python3 "$t" || rc=1
+              done
+              exit $rc
 
       # The doctrine twins (CLAUDE.md / AGENTS.md) must stay identical except each file's own name
       # (CLAUDE.md §28 "The twins must match") — this mechanizes what was previously discipline-only.
@@ -578,25 +548,35 @@ jobs:
             ui/web/package-lock.json
             ui/server/package-lock.json
 
-      - name: Install dependencies
-        run: npm ci
+      # The browser build is pinned by the lockfile, so the download is only needed when that changes.
+      - name: Cache Playwright Chromium
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('ui/web/package-lock.json') }}
 
-      - name: Install server runtime for the provider lifecycle fixture
-        working-directory: ui/server
-        run: npm ci
+      - parallel:
+          - name: Install dependencies
+            run: npm ci
 
-      - name: Typecheck (tsc --noEmit)
-        run: npm run typecheck
-
-      - name: Tests (pure-logic units — incl. the intake "no new data" safety gate)
-        run: npm test
+          - name: Install server runtime for the provider lifecycle fixture
+            working-directory: ui/server
+            run: npm ci
 
       - name: Install Playwright Chromium
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install chromium
 
-      - name: Provider-transparent browser lifecycle (fake Claude + Codex CLIs)
-        run: npm run test:e2e
+      - parallel:
+          - name: Typecheck (tsc --noEmit)
+            run: npm run typecheck
 
+          - name: Tests (pure-logic units — incl. the intake "no new data" safety gate)
+            run: npm test
+
+          - name: Provider-transparent browser lifecycle (fake Claude + Codex CLIs)
+            run: npm run test:e2e
+
+      # On its own: it measures how fast the page responds.
       - name: Cockpit speed replay (synthetic events; never launches research)
         run: npm run test:performance
 

@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import fnmatch
+import functools
 import hashlib
 import json
 import re
@@ -135,6 +136,12 @@ class Document:
     raw: bytes
     text: str
     lower_text: str
+
+    @functools.cached_property
+    def normalized_text(self) -> str:
+        """What the ranker searches. Kept, because every benchmark question ranks every document."""
+
+        return WHITESPACE_RE.sub(" ", self.lower_text)
 
 
 @dataclass(frozen=True)
@@ -677,7 +684,7 @@ def _rank_document(question: str, document: Document) -> int:
     if not terms:
         return 0
     normalized_path = " ".join(TOKEN_RE.findall(document.path.casefold()))
-    normalized_text = WHITESPACE_RE.sub(" ", document.lower_text)
+    normalized_text = document.normalized_text
     score = 0
     for term in terms:
         path_occurrences = normalized_path.count(term)

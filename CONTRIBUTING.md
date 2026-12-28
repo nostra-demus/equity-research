@@ -125,8 +125,9 @@ intent, rebuild, restart, or pause admissions.
 Excluded from release CI does not mean unchecked. `.github/workflows/research-check.yml` runs
 `scripts/eval.py` over the runs a research push added or changed — and over the whole corpus nightly — then
 opens one issue per failing run, closed again when that run passes. It is a separate workflow on purpose: it
-must never cancel a code workflow, and `ci.yml` must keep exactly the five release jobs
-`scripts/ops/deploy-authorization.py` verifies. It never runs on a pull request, so a research failure is
+must never cancel a code workflow, and `ci.yml` carries only the five release jobs
+`scripts/ops/deploy-authorization.py` verifies, plus the helper jobs two of them spread their work over (each
+release job is green only when all of its helpers are; `scripts/ops/test-deploy-push-ci.py` checks that). It never runs on a pull request, so a research failure is
 reported to whoever owns the research instead of being charged to the next code change.
 
 The code lane follows the same rule. The `eval-contracts` job runs the harness through
@@ -207,6 +208,7 @@ These are the enforcement layer — they bind every contributor. Do them once in
 ## Conventions checklist (humans and agents)
 
 - Branch off latest `main`; open a PR; update a stale branch and let strict CI re-test it.
+- Keep CI short. Every change waits for it: put an independent slow step in the background (see the note above `jobs:` in `ci.yml`), and make a test wait on an event or a zero delay, never on a real pause.
 - No hand-maintained shared lists — auto-discover (tests, modules, routes).
 - Don't commit generated artifacts or unrelated lockfile churn.
 - Keep a PR to one concern; don't bundle a research run or data into a code PR.
