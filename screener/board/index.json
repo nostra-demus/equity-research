@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T14:19:17Z",
+  "generated_at": "2026-12-28T14:31:20Z",
   "inbox": [
     {
       "inbox_id": "INB-20261228-453",
@@ -487,6 +487,109 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261228-481",
+      "headline": "Surgery Partners Receives Unsolicited Takeover Bid from UnitedHealth Group",
+      "headline_en": null,
+      "url": "https://www.wsj.com/health/healthcare/surgery-partners-receives-unsolicited-takeover-bid-from-unitedhealth-group-6bd77835?mod=rss_markets_main",
+      "source_name": "The Wall Street Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-28T13:29:00Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "UnitedHealth Group has made an unsolicited takeover bid for Surgery Partners.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "UnitedHealth Group has made an unsolicited takeover bid for Surgery Partners.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Surgery Partners",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "UnitedHealth Group",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261228-491",
+      "headline": "CID HoldCo Files Voluntary Petition For Bankruptcy",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/cid-holdco-files-voluntary-petition-bankruptcy",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-28T13:01:29Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "CID HoldCo has filed for bankruptcy.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "CID HoldCo has filed for bankruptcy.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 90,
+      "rank_factors": {
+        "materiality": 90,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "CID HoldCo",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1830,137 +1933,50 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261228-389",
-      "headline": "LIFETECH SCI (01302): VOLUNTARY ANNOUNCEMENT - IBS Sirolimus-Eluting Iron Bioresorbable Coronary Scaffold System Obtained Official Registration Approval from the China NMPA",
+      "inbox_id": "INB-20261228-473",
+      "headline": "AGILE GROUP (03383): UPDATES ON THE OFFSHORE DEBT RESTRUCTURING FURTHER EXTENSION OF CONSENT FEE DEADLINES",
       "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1228/2026122800810.pdf",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1228/2026122801415.pdf",
       "source_name": "HKEXnews (HK Exchange Filing)",
       "input_nature": "exchange_announcement",
-      "found_at": "2026-12-28T10:08:00Z",
+      "found_at": "2026-12-28T13:38:00Z",
       "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "LifeTech Scientific received NMPA registration approval for its IBS Sirolimus-Eluting Iron Bioresorbable Coronary Scaffold System, a key product milestone.",
+      "prelim_note": "Agile Group announced a further extension of consent fee deadlines for its offshore debt restructuring.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 99,
-      "triage_reason": "LifeTech Scientific received NMPA registration approval for its IBS Sirolimus-Eluting Iron Bioresorbable Coronary Scaffold System, a key product milestone.",
+      "triage_reason": "Agile Group announced a further extension of consent fee deadlines for its offshore debt restructuring.",
       "region": "CN",
       "relevance": "material",
-      "materiality_pre_score": 75,
+      "materiality_pre_score": 65,
       "rank_factors": {
-        "materiality": 75,
+        "materiality": 65,
         "source_tier": 8,
         "scope": 6,
-        "event": 4,
+        "event": 9,
         "size": 1,
         "recency": 5,
-        "materiality_label_floor": 0,
+        "materiality_label_floor": 5,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
         "source_tier_id": "primary_filing",
-        "event_id": "regulatory",
+        "event_id": "default_distress",
         "size_bucket": "mid"
       },
       "event_types": [
-        "product",
-        "regulatory"
+        "default_distress"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "LifeTech Scientific",
-          "ticker": "01302",
+          "name": "AGILE GROUP",
+          "ticker": "03383",
           "listing_country": "CN"
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-401",
-      "headline": "South Korea Says U.S. Airstrike on Cuba Will Have Limited Impact on Korean Firms",
-      "headline_en": null,
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284794",
-      "source_name": "Business Korea — All English Articles",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T12:57:20Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "U.S. military airstrike on Cuba is a geopolitical escalation affecting global markets, though South Korea expects limited impact on Korean firms.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "U.S. military airstrike on Cuba is a geopolitical escalation affecting global markets, though South Korea expects limited impact on Korean firms.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 72,
-      "rank_factors": {
-        "materiality": 72,
-        "source_tier": 0,
-        "scope": 9,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 13,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "geopolitical",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-457",
-      "headline": "US Military Strikes on Cuba Condemned From China to Brazil",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-28/us-military-strikes-on-cuba-condemned-from-china-to-brazil",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T12:23:53Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "International condemnation of US military strikes on Cuba signals heightened geopolitical risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "International condemnation of US military strikes on Cuba signals heightened geopolitical risk.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 9,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "geopolitical",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -368058,9 +368074,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 84213,
-    "news_picked_today": 1048,
-    "news_dropped_today": 12789
+    "news_seen_today": 85832,
+    "news_picked_today": 1081,
+    "news_dropped_today": 12876
   },
   "book_momentum": {
     "live_count": 8,
