@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T03:00:44Z",
+  "generated_at": "2026-12-28T03:09:41Z",
   "inbox": [
     {
       "inbox_id": "INB-20261228-001",
@@ -377,6 +377,55 @@
           "name": "Innovent Biologics, Inc.",
           "ticker": "01801",
           "listing_country": "HK"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261228-124",
+      "headline": "JSW enters India’s passenger vehicle market with ambitious expansion plans",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/jsw-motors-india-passenger-vehicle-market-sajjan-jindal-automobile-expansion-plans-11796923219935.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-28T03:00:09Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "JSW is entering the passenger vehicle market, representing a significant strategic expansion and capital commitment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "JSW is entering the passenger vehicle market, representing a significant strategic expansion and capital commitment.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "JSW Group",
+          "ticker": null,
+          "listing_country": "IN"
         }
       ],
       "size_bucket": "large",
@@ -1042,6 +1091,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261228-128",
+      "headline": "Singapore charges Megaspeed with financial crimes",
+      "headline_en": null,
+      "url": "https://gulfnews.com/world/asia/singapore-charges-megaspeed-with-financial-crimes-1.500797771",
+      "source_name": "Gulf News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-28T02:58:10Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "Singapore has charged Megaspeed with financial crimes, posing a severe operational and legal risk to the company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Singapore has charged Megaspeed with financial crimes, posing a severe operational and legal risk to the company.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Megaspeed",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261228-083",
       "headline": "Maybank Singapore breach drains US$175,000 from 138 accounts",
       "headline_en": null,
@@ -1191,6 +1289,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261228-127",
+      "headline": "Trump Refuses to Sign China Chip Export Control Bill, Allowing It to Become Law",
+      "headline_en": null,
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284750",
+      "source_name": "Business Korea — All English Articles",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-28T06:23:13Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "The enactment of chip export controls against China will impact the revenue and supply chains of semiconductor companies.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 86,
+      "triage_reason": "The enactment of chip export controls against China will impact the revenue and supply chains of semiconductor companies.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261228-093",
       "headline": "A Twosome Place Employee Data Leaked",
       "headline_en": null,
@@ -1240,20 +1381,20 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261228-062",
-      "headline": "Trump says he will let China chip curb bill become law without signing it",
+      "inbox_id": "INB-20261228-126",
+      "headline": "Trump says he won’t sign chips export control bill but it can become law without him",
       "headline_en": null,
-      "url": "https://asia.nikkei.com/politics/international-relations/us-china-tensions/trump-says-he-will-let-china-chip-curb-bill-become-law-without-signing-it",
-      "source_name": "Nikkei Asia",
+      "url": "https://japantoday.com/category/world/trump-says-he-won%E2%80%99t-sign-chips-export-control-bill-but-it-can-become-law-without-him",
+      "source_name": "Japan Today",
       "input_nature": "news_headline",
-      "found_at": "2026-12-28T01:16:35Z",
+      "found_at": "2026-12-28T03:00:03Z",
       "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "The US chips export control bill is set to become law, which will restrict semiconductor exports to China and impact the sector.",
+      "prelim_note": "The potential enactment of chip export controls against China creates significant regulatory and operational risk for the semiconductor sector.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 86,
-      "triage_reason": "The US chips export control bill is set to become law, which will restrict semiconductor exports to China and impact the sector.",
+      "triage_reason": "The potential enactment of chip export controls against China creates significant regulatory and operational risk for the semiconductor sector.",
       "region": "US",
       "relevance": "material",
       "materiality_pre_score": 75,
@@ -1283,13 +1424,13 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261228-061",
-      "headline": "Trump says he won’t sign chips export control bill but it will become law without him",
+      "inbox_id": "INB-20261228-062",
+      "headline": "Trump says he will let China chip curb bill become law without signing it",
       "headline_en": null,
-      "url": "https://www.cnbctv18.com/world/trump-says-he-wont-sign-chips-export-control-bill-but-it-will-become-law-without-him-20061176.htm",
-      "source_name": "CNBC-TV18",
+      "url": "https://asia.nikkei.com/politics/international-relations/us-china-tensions/trump-says-he-will-let-china-chip-curb-bill-become-law-without-signing-it",
+      "source_name": "Nikkei Asia",
       "input_nature": "news_headline",
-      "found_at": "2026-12-28T01:08:44Z",
+      "found_at": "2026-12-28T01:16:35Z",
       "sweep_file": "screener/inbox/2026-12-28_sweep.json",
       "prelim_note": "The US chips export control bill is set to become law, which will restrict semiconductor exports to China and impact the sector.",
       "dedup_status": "new",
@@ -1794,153 +1935,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-043",
-      "headline": "Japan’s Education Minister Quits in Fresh Blow to Takaichi",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-28/japan-s-education-minister-quits-in-fresh-blow-to-takaichi",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T00:41:46Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "The resignation of the education minister is a political setback for the Takaichi administration.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "The resignation of the education minister is a political setback for the Takaichi administration.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Government of Japan",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-039",
-      "headline": "Embattled education minister Yoshihiro Seki submits resignation",
-      "headline_en": null,
-      "url": "https://www.japantimes.co.jp/news/2026/12/28/japan/politics/education-minister-seki-resigns/",
-      "source_name": "The Japan Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T00:38:00Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "The resignation of a cabinet minister creates political instability for the current administration.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "The resignation of a cabinet minister creates political instability for the current administration.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Government of Japan",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-089",
-      "headline": "Indonesian airline Garuda’s financial recovery faces fresh test as jet fuel costs surge",
-      "headline_en": null,
-      "url": "https://www.straitstimes.com/business/indonesian-airline-garudas-financial-recovery-faces-fresh-test-as-jet-fuel-costs-surge",
-      "source_name": "The Straits Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T02:10:00Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "Rising jet fuel costs present a material headwind to the financial recovery of Garuda Indonesia.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 84,
-      "triage_reason": "Rising jet fuel costs present a material headwind to the financial recovery of Garuda Indonesia.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Garuda Indonesia",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -367970,9 +367964,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 584,
-    "news_picked_today": 141,
-    "news_dropped_today": 443
+    "news_seen_today": 626,
+    "news_picked_today": 147,
+    "news_dropped_today": 479
   },
   "book_momentum": {
     "live_count": 8,
