@@ -160,7 +160,8 @@ For every admitted tracked launch:
   shown next to a Run control but does not disable it; only the final confirmation dialogs stay strict. An open
   page also keeps asking about a refused provider by itself.
 - A request that checks a provider or starts a run may take longer than the public gate's 15-second limit, so it
-  accepts an event stream, which the gate does not time out. A lost answer is reported as unknown, with Activity as
+  accepts an event stream, which the gate does not time out. The page keeps a longer limit of its own, so a stalled
+  connection cannot hold Run shut. A lost answer is reported as unknown, with Activity as
   the place to look, never as proof that nothing started.
 - While a healthy engine waits for a reviewed update, Run or Continue creates one narrow durable admission,
   not a run folder and not a fake active run. Activity says **Waiting for update** across refresh and restart.
