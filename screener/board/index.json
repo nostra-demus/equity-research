@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T12:09:01Z",
+  "generated_at": "2026-12-28T12:23:21Z",
   "inbox": [
     {
       "inbox_id": "INB-20261228-427",
@@ -1676,6 +1676,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261228-438",
+      "headline": "Trump Raises the Stakes in Military Strikes on Cuba",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/newsletters/2026-12-28/trump-raises-the-stakes-in-military-strikes-on-cuba",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-28T12:08:13Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "Military escalation and strikes on Cuba raise geopolitical risk, affecting global markets, risk appetite, commodity prices, and capital flows.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Military escalation and strikes on Cuba raise geopolitical risk, affecting global markets, risk appetite, commodity prices, and capital flows.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 76,
+      "rank_factors": {
+        "materiality": 76,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 9,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261228-296",
       "headline": "Raketen auf Havanna: Trump bestätigt Militärschlag: USA haben Kuba angegriffen",
       "headline_en": "Missiles on Havana: Trump confirms military strike: USA have attacked Cuba",
@@ -1892,55 +1935,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-134",
-      "headline": "PRM TECH (03257): UPDATE ON THE GLOBAL OFFERING (1) POSTPONEMENT OF THE GLOBAL OFFERING AND THE LISTING (2) REFUND OF APPLICATION MONIES (3) NO ALLOTMENT OF H SHARES",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1228/2026122800177.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-28T03:44:00Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "PRM Tech has postponed its global offering and listing, which is a material change to its capital raising plans.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "PRM Tech has postponed its global offering and listing, which is a material change to its capital raising plans.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "PRM Tech",
-          "ticker": null,
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -325113,76 +325107,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-905257f7a80a",
-      "idea_version": "IDEAV-fe99db4cb6a1af4b",
-      "idea_version_started_at": "2026-12-27T00:31:37Z",
-      "ticker": "SFTBY",
-      "company": "SoftBank Group",
-      "exchange": "OTC Markets",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company faces significant capital constraints and funding gaps for its massive $500B Ohio infrastructure project, threatening its balance sheet and future growth prospects.",
-      "why_now": "The report published on 2026-12-27 highlights an immediate and critical funding shortfall for a core strategic project.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-b31b18c17420"
-      ],
-      "primary_source_event_id": "EVT-b31b18c17420",
-      "source_headlines": [
-        "SoftBank's $500B Ohio plan has a money problem"
-      ],
-      "source_headline": "SoftBank's $500B Ohio plan has a money problem",
-      "source_url": "https://www.thestreet.com/latest-news/softbank-paused-ipo-ohio-funding-gap",
-      "source_name": "TheStreet",
-      "materiality_max": 94,
-      "newest_source_at": "2026-12-27T00:17:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-27T00:31:37Z",
-      "updated_at": "2026-12-27T00:31:37Z",
-      "decay_at": "2026-12-28T12:17:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-90b902d53889",
       "idea_version": "IDEAV-9f88737c9cd60de4",
       "idea_version_started_at": "2026-12-27T14:44:35Z",
@@ -327256,79 +327180,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-661a368ec8c5",
-      "idea_version": "IDEAV-3b41069ef37b795c",
-      "idea_version_started_at": "2026-12-27T01:07:49Z",
-      "ticker": "9984",
-      "company": "SoftBank Group",
-      "exchange": "TSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Reports of funding difficulties for a massive $500 billion project in Ohio suggest significant capital structure strain and potential execution failure for a flagship investment.",
-      "why_now": "The emergence of 'money problems' for this specific project on December 27, 2026, acts as a negative catalyst for the stock's net asset value (NAV) discount.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "liquidity_positioning",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-b31b18c17420"
-      ],
-      "primary_source_event_id": "EVT-b31b18c17420",
-      "source_headlines": [
-        "SoftBank's $500B Ohio plan has a money problem"
-      ],
-      "source_headline": "SoftBank's $500B Ohio plan has a money problem",
-      "source_url": "https://www.thestreet.com/latest-news/softbank-paused-ipo-ohio-funding-gap",
-      "source_name": "TheStreet",
-      "materiality_max": 94,
-      "newest_source_at": "2026-12-27T00:17:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-27T01:07:49Z",
-      "updated_at": "2026-12-27T01:07:49Z",
-      "decay_at": "2026-12-28T12:17:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-f8710fa2cf67",
       "idea_version": "IDEAV-9ed2aa46e7e7ced3",
       "idea_version_started_at": "2026-12-27T14:44:35Z",
@@ -329265,6 +329116,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-905257f7a80a",
+      "idea_version": "IDEAV-fe99db4cb6a1af4b",
+      "idea_version_started_at": "2026-12-27T00:31:37Z",
+      "ticker": "SFTBY",
+      "company": "SoftBank Group",
+      "exchange": "OTC Markets",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company faces significant capital constraints and funding gaps for its massive $500B Ohio infrastructure project, threatening its balance sheet and future growth prospects.",
+      "why_now": "The report published on 2026-12-27 highlights an immediate and critical funding shortfall for a core strategic project.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-b31b18c17420"
+      ],
+      "primary_source_event_id": "EVT-b31b18c17420",
+      "source_headlines": [
+        "SoftBank's $500B Ohio plan has a money problem"
+      ],
+      "source_headline": "SoftBank's $500B Ohio plan has a money problem",
+      "source_url": "https://www.thestreet.com/latest-news/softbank-paused-ipo-ohio-funding-gap",
+      "source_name": "TheStreet",
+      "materiality_max": 94,
+      "newest_source_at": "2026-12-27T00:17:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-27T00:31:37Z",
+      "updated_at": "2026-12-27T00:31:37Z",
+      "decay_at": "2026-12-28T12:17:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-85c3dfebf743",
       "idea_version": "IDEAV-4819ce5b34afef42",
       "idea_version_started_at": "2026-12-26T10:55:44Z",
@@ -330188,6 +330109,79 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-661a368ec8c5",
+      "idea_version": "IDEAV-3b41069ef37b795c",
+      "idea_version_started_at": "2026-12-27T01:07:49Z",
+      "ticker": "9984",
+      "company": "SoftBank Group",
+      "exchange": "TSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Reports of funding difficulties for a massive $500 billion project in Ohio suggest significant capital structure strain and potential execution failure for a flagship investment.",
+      "why_now": "The emergence of 'money problems' for this specific project on December 27, 2026, acts as a negative catalyst for the stock's net asset value (NAV) discount.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "liquidity_positioning",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-b31b18c17420"
+      ],
+      "primary_source_event_id": "EVT-b31b18c17420",
+      "source_headlines": [
+        "SoftBank's $500B Ohio plan has a money problem"
+      ],
+      "source_headline": "SoftBank's $500B Ohio plan has a money problem",
+      "source_url": "https://www.thestreet.com/latest-news/softbank-paused-ipo-ohio-funding-gap",
+      "source_name": "TheStreet",
+      "materiality_max": 94,
+      "newest_source_at": "2026-12-27T00:17:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-27T01:07:49Z",
+      "updated_at": "2026-12-27T01:07:49Z",
+      "decay_at": "2026-12-28T12:17:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-6fa5ab1c81fd",
       "idea_version": "IDEAV-b303d008d69eed80",
       "idea_version_started_at": "2026-12-26T11:17:50Z",
@@ -330850,9 +330844,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 524,
+    "total_count": 526,
     "shown_count": 498,
-    "hidden_count": 26,
+    "hidden_count": 28,
     "side_counts": {
       "long": {
         "total_count": 256,
@@ -330860,9 +330854,9 @@
         "hidden_count": 6
       },
       "short": {
-        "total_count": 270,
+        "total_count": 272,
         "shown_count": 250,
-        "hidden_count": 20
+        "hidden_count": 22
       }
     },
     "retention": {
@@ -330881,6 +330875,155 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-905257f7a80a",
+        "idea_version": "IDEAV-fe99db4cb6a1af4b",
+        "idea_version_started_at": "2026-12-27T00:31:37Z",
+        "ticker": "SFTBY",
+        "company": "SoftBank Group",
+        "exchange": "OTC Markets",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company faces significant capital constraints and funding gaps for its massive $500B Ohio infrastructure project, threatening its balance sheet and future growth prospects.",
+        "why_now": "The report published on 2026-12-27 highlights an immediate and critical funding shortfall for a core strategic project.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-b31b18c17420"
+        ],
+        "primary_source_event_id": "EVT-b31b18c17420",
+        "source_headlines": [
+          "SoftBank's $500B Ohio plan has a money problem"
+        ],
+        "source_headline": "SoftBank's $500B Ohio plan has a money problem",
+        "source_url": "https://www.thestreet.com/latest-news/softbank-paused-ipo-ohio-funding-gap",
+        "source_name": "TheStreet",
+        "materiality_max": 94,
+        "newest_source_at": "2026-12-27T00:17:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-27T00:31:37Z",
+        "updated_at": "2026-12-27T00:31:37Z",
+        "decay_at": "2026-12-28T12:17:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-28T12:17:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-661a368ec8c5",
+        "idea_version": "IDEAV-3b41069ef37b795c",
+        "idea_version_started_at": "2026-12-27T01:07:49Z",
+        "ticker": "9984",
+        "company": "SoftBank Group",
+        "exchange": "TSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "Reports of funding difficulties for a massive $500 billion project in Ohio suggest significant capital structure strain and potential execution failure for a flagship investment.",
+        "why_now": "The emergence of 'money problems' for this specific project on December 27, 2026, acts as a negative catalyst for the stock's net asset value (NAV) discount.",
+        "conviction": 55,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "price and market expectations",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "unknown",
+        "thesis_type": "liquidity_positioning",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-b31b18c17420"
+        ],
+        "primary_source_event_id": "EVT-b31b18c17420",
+        "source_headlines": [
+          "SoftBank's $500B Ohio plan has a money problem"
+        ],
+        "source_headline": "SoftBank's $500B Ohio plan has a money problem",
+        "source_url": "https://www.thestreet.com/latest-news/softbank-paused-ipo-ohio-funding-gap",
+        "source_name": "TheStreet",
+        "materiality_max": 94,
+        "newest_source_at": "2026-12-27T00:17:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-27T01:07:49Z",
+        "updated_at": "2026-12-27T01:07:49Z",
+        "decay_at": "2026-12-28T12:17:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-28T12:17:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-7ed9ccd5aeb9",
         "idea_version": "IDEAV-99b0ed7c71705a26",
@@ -367722,161 +367865,12 @@
         "archived_at": "2026-12-11T14:58:31Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-e7a507224103",
-        "idea_version": "IDEAV-87e7500dfaa0746e",
-        "idea_version_started_at": "2026-12-08T12:46:12Z",
-        "ticker": "MOON.L",
-        "company": "Moonpig Group",
-        "exchange": "London",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company issued a warning regarding a decline in experience-based sales, which directly threatens their revenue growth and margin targets.",
-        "why_now": "The guidance warning was released today, December 8, 2026.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 64,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 18,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-9c5f8e6ac449"
-        ],
-        "primary_source_event_id": "EVT-9c5f8e6ac449",
-        "source_headlines": [
-          "Moonpig shares under pressure amid warning over experience sales hit"
-        ],
-        "source_headline": "Moonpig shares under pressure amid warning over experience sales hit",
-        "source_url": "https://www.independent.co.uk/news/business/moonpig-shares-holly-williams-b3098582.html",
-        "source_name": "The Independent — Business",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-08T08:56:40Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-08T12:46:12Z",
-        "updated_at": "2026-12-08T12:46:12Z",
-        "decay_at": "2026-12-09T20:56:40Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-11T16:27:32Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-22bd8ea65993",
-        "idea_version": "IDEAV-628522a8d8fc4361",
-        "idea_version_started_at": "2026-12-08T10:54:56Z",
-        "ticker": "BATS",
-        "company": "British American Tobacco",
-        "exchange": "LSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company lowered its profit outlook due to mounting consumer pressure, signaling potential margin compression and volume declines in core markets.",
-        "why_now": "The guidance disappointment was reported on 2026-12-08.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "priced-in risk",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "priced",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-906770a5d855"
-        ],
-        "primary_source_event_id": "EVT-906770a5d855",
-        "source_headlines": [
-          "BAT’s Profit Outlook Disappoints as Consumer Pressure Mounts"
-        ],
-        "source_headline": "BAT’s Profit Outlook Disappoints as Consumer Pressure Mounts",
-        "source_url": "https://www.bloomberg.com/news/articles/2026-12-08/bat-sees-flat-profit-growth-in-2027-on-cost-of-living-pressure",
-        "source_name": "Bloomberg",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-08T07:53:50Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-08T10:54:56Z",
-        "updated_at": "2026-12-08T10:54:56Z",
-        "decay_at": "2026-12-09T19:53:50Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-11T14:58:31Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3714,
-    "live_count": 61,
+    "live_count": 59,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -367895,9 +367889,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 70239,
-    "news_picked_today": 753,
-    "news_dropped_today": 11764
+    "news_seen_today": 72326,
+    "news_picked_today": 766,
+    "news_dropped_today": 11943
   },
   "book_momentum": {
     "live_count": 8,
