@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T04:33:48Z",
+  "generated_at": "2026-12-28T04:45:56Z",
   "inbox": [
     {
       "inbox_id": "INB-20261228-001",
@@ -96,6 +96,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261228-165",
+      "headline": "Cyient DLM shares hit 20% lower circuit after firm cuts margin, revenue guidance for FY27",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/cyient-dlm-shares-hit-20-lower-circuit-after-firm-cuts-margin-revenue-guidance-for-fy27/articleshow/137096889.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-28T04:29:17Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "Cyient DLM cut its revenue and margin guidance for FY27, triggering a 20% lower circuit.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Cyient DLM cut its revenue and margin guidance for FY27, triggering a 20% lower circuit.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Cyient DLM",
+          "ticker": "CYIENTDLM",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1692,6 +1741,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261228-172",
+      "headline": "Singapore prosecutors charge Megaspeed in case linked to Nvidia chips",
+      "headline_en": null,
+      "url": "https://www.arnnewscentre.ae/news/business/singapore-prosecutors-charge-megaspeed-in-case-linked-to-nvidia-chips/",
+      "source_name": "ARN News Centre — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-28T04:33:26Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "Legal charges against a company linked to Nvidia chip distribution, indicating potential supply chain or regulatory scrutiny.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Legal charges against a company linked to Nvidia chip distribution, indicating potential supply chain or regulatory scrutiny.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Megaspeed",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261228-153",
       "headline": "Singapore charges Megaspeed with financial crimes",
       "headline_en": null,
@@ -1881,106 +1979,6 @@
           "name": "Maybank",
           "ticker": null,
           "listing_country": "MY"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-077",
-      "headline": "Special counsel quizzes ex-NEC chief over alleged fund misuse",
-      "headline_en": null,
-      "url": "https://www.koreaherald.com/article/10981475",
-      "source_name": "The Korea Herald — All News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T01:52:02Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "A special counsel quizzing a former chief over alleged fund misuse indicates potential legal and reputational risk for the company.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "A special counsel quizzing a former chief over alleged fund misuse indicates potential legal and reputational risk for the company.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "litigation_enforcement",
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "NEC",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-066",
-      "headline": "Axis Bank reports cybersecurity breach, says operations, customer services unaffected; joins list of affected lenders",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/axis-bank-reports-cybersecurity-breach-says-operations-customer-services-unaffected-joins-list-of-affected-lenders-11798420120292.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T01:16:29Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "A cybersecurity breach at a major bank like Axis Bank, even if operations are unaffected, raises concerns about data security and potential future impacts.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "A cybersecurity breach at a major bank like Axis Bank, even if operations are unaffected, raises concerns about data security and potential future impacts.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "cybersecurity",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Axis Bank",
-          "ticker": null,
-          "listing_country": "IN"
         }
       ],
       "size_bucket": "large",
@@ -368010,9 +368008,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1150,
-    "news_picked_today": 210,
-    "news_dropped_today": 940
+    "news_seen_today": 1820,
+    "news_picked_today": 221,
+    "news_dropped_today": 1599
   },
   "book_momentum": {
     "live_count": 8,
