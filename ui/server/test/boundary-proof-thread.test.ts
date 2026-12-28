@@ -105,7 +105,7 @@ try {
 
   // Running out of time is not a verdict: launch stays closed, but the provider is "unknown", never "off".
   const unanswered = await proveCodex(codexCli('codex-unanswered', 'process.exit(66)')).then(() => null, (error) => error)
-  assert.equal(unanswered?.code, 'CODEX_BOUNDARY_INCONCLUSIVE', 'the code survives the trip back from the worker')
+  assert.equal(unanswered?.code, 'PROVIDER_CHECK_INCONCLUSIVE', 'the code survives the trip back from the worker')
   assert.equal(codexAvailabilityFromError(unanswered).available, false)
   assert.equal(codexAvailabilityFromError(unanswered).availability, 'unknown')
 
@@ -122,7 +122,7 @@ real_post = supervisor_publication.post
 supervisor_publication.post = lambda payload, timeout: real_post(payload, timeout=0.3)`
   await assert.rejects(
     runClaudeSandboxRuntimeProof(claudeBin, claudeSrt('srt-silent', silentSocket, '')),
-    { code: 'CLAUDE_BOUNDARY_INCONCLUSIVE' },
+    { code: 'PROVIDER_CHECK_INCONCLUSIVE' },
   )
   await assert.rejects(
     runClaudeSandboxRuntimeProof(claudeBin, executable('srt-denied', '#!/bin/sh\necho "sandbox denied" >&2\nexit 1\n')),

@@ -230,20 +230,38 @@ async function staticOutput(path: string): Promise<{ path: string; markdown: str
   if (!r.ok) throw new Error('not found')
   return { path, markdown: await r.text() }
 }
+// The longest a request without a limit of its own may stay open. A provider check and a start can each take a
+// minute or two on a busy machine; a connection that stalls for longer would otherwise hold Run shut for good.
+const POST_DEADLINE_MS = 5 * 60_000
+const NO_ANSWER = 'The engine did not answer. If you were starting a run, check Activity before you try again.'
+
 async function post<T>(url: string, body?: any, timeoutMs?: number, signal?: AbortSignal): Promise<T> {
   // Only set the JSON content-type when there's actually a body. A bodyless POST (cancel, credit-check)
   // sent WITH content-type: application/json makes Fastify reject it 400 FST_ERR_CTP_EMPTY_JSON_BODY
   // before the route even runs — the real cause of the "cancel didn't work" bug.
+  const deadline = AbortSignal.timeout(timeoutMs || POST_DEADLINE_MS)
   const r = await performanceFetch(url, {
     method: 'POST',
-    headers: body !== undefined ? { 'content-type': 'application/json' } : undefined,
+    // The public gate answers "engine-offline" for any request slower than 15 seconds unless it accepts an event
+    // stream. Checking a provider and starting a run can take longer, so a healthy engine was reported offline
+    // while the run it had been asked for went ahead.
+    headers: {
+      accept: 'application/json, text/event-stream',
+      ...(body !== undefined ? { 'content-type': 'application/json' } : {}),
+    },
     body: body !== undefined ? JSON.stringify(body) : undefined,
-    signal: timeoutMs && signal
-      ? AbortSignal.any([signal, AbortSignal.timeout(timeoutMs)])
-      : signal || (timeoutMs ? AbortSignal.timeout(timeoutMs) : undefined),
+    signal: signal ? AbortSignal.any([signal, deadline]) : deadline,
+  }).catch((error) => {
+    throw !timeoutMs && error?.name === 'TimeoutError' ? new Error(NO_ANSWER) : error
   })
   const j = await r.json().catch(() => ({}))
-  if (!r.ok) throw Object.assign(new Error((j as any)?.message || (j as any)?.error || `${r.status}`), { status: r.status, body: j })
+  if (!r.ok) {
+    // The gate's own answer: it lost the engine before the engine replied, so the request may still have gone through.
+    const message = (j as any)?.error === 'engine-offline'
+      ? NO_ANSWER
+      : (j as any)?.message || (j as any)?.error || `${r.status}`
+    throw Object.assign(new Error(message), { status: r.status, body: j })
+  }
   return j as T
 }
 
@@ -605,10 +623,6 @@ export const api = {
     const read = parseMemoryRuntimeRead(await get<unknown>('/api/memory/runtime', MEMORY_CLIENT_TIMEOUT_MS))
     if (!read) throw Object.assign(new Error('The live engine returned an unsupported memory runtime view.'), { code: 'memory-runtime-contract-invalid' })
     return read
-  },
-  reelTranscript: async (url: string, signal?: AbortSignal): Promise<ReelTranscriptRead> => {
-    if ((await ensureMode()) === 'static') throw STATIC_ERR()
-    return post<ReelTranscriptRead>('/api/tools/reel-transcript', { url }, REEL_TRANSCRIPT_CLIENT_TIMEOUT_MS, signal)
   },
   reelTranscriptLive: async (
     url: string,

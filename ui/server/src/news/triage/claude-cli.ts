@@ -81,7 +81,11 @@ export function isUsageLimit(o: any): boolean {
  *  subscription auth working; a neutral cwd previously broke it (apiKeySource "none" → 401). */
 export const defaultClaudeCliRunner: ClaudeCliRunner = async (system, user, opts) => {
   if (opts.signal?.aborted) return { text: '', costUsd: 0, costUsdKnown: true, requestDispatched: false, error: 'claude cli: cycle aborted' }
-  const flags = await detectFlags()
+  let flags: Set<string>
+  // Nothing has been sent yet, so a failed read of the CLI's options costs nothing.
+  try { flags = await detectFlags() } catch (e: any) {
+    return { text: '', costUsd: 0, costUsdKnown: true, requestDispatched: false, error: `could not start the claude CLI: ${e?.message || e}` }
+  }
   if (opts.signal?.aborted) return { text: '', costUsd: 0, costUsdKnown: true, requestDispatched: false, error: 'claude cli: cycle aborted' }
   const args: string[] = ['--print', '--output-format', 'stream-json', '--verbose']
   if (flags.has('--no-session-persistence')) args.push('--no-session-persistence')

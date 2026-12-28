@@ -75,6 +75,78 @@ test('an Access login redirect is sign-in expiry, not an engine outage', async (
   expect((await state(request)).spawnCount).toBe(0)
 })
 
+// The phone app keeps its own copy of the provider list, so its Run button needs its own check: it must send the
+// run when the provider is fine, and check once more when the last answer was a failure.
+async function openPhoneRun(page: Page, lastCheck: 'available' | 'unavailable', check: Promise<void> = Promise.resolve()): Promise<string[]> {
+  const profiles = {
+    claude: { key: 'claude:opus:default', parentModel: 'opus', parentReasoning: 'default' },
+    codex: { key: 'codex|gpt-5.6-sol:max|gpt-5.6-terra:xhigh', parentModel: 'gpt-5.6-sol', parentReasoning: 'max', specialistModel: 'gpt-5.6-terra', specialistReasoning: 'xhigh' },
+  }
+  const status = (provider: Provider, availability: string) => {
+    const profile = profiles[provider]
+    return {
+      provider, label: provider, enabled: true, available: availability === 'available', availability, checked: true,
+      reason: availability === 'available' ? null : 'Not signed in.', usage: null, profile, defaultProfileKey: profile.key,
+      profiles: [{ key: profile.key, label: provider, description: provider, model: profile.parentModel, reasoningLevel: profile.parentReasoning, executionProfile: profile }],
+    }
+  }
+  const chat = (id: string, subject: string) => ({ id, user: 'local', userVia: 'local', swarm: 'commodity', subject, scope: 'module', module: 'supply-demand', title: `${subject} supply`, preview: '', lastPreview: '', createdAt: 1, updatedAt: 1, messageCount: 0, costUsd: 0, messages: [] })
+  const chats = [chat('c1', 'GOLD'), chat('c2', 'SUGAR')]
+  const answers: Record<string, unknown> = {
+    '/api/providers': { providers: [status('claude', lastCheck), status('codex', 'unavailable')] },
+    '/api/providers/claude/check': status('claude', 'available'),
+    '/api/swarms': [], '/api/tickers': { tickers: [] }, '/api/whoami': { user: 'local' },
+    '/api/chats': { conversations: chats, total: 2, allTime: 2, users: ['local'], subjects: ['GOLD', 'SUGAR'], earliest: 1 },
+    '/api/chats/c1': chats[0], '/api/chats/c2': chats[1],
+    '/api/chat/scopes': { ticker: 'GOLD', runRoot: null, run: { present: false }, modules: [], orbs: [] },
+  }
+  const launches: string[] = []
+  await page.addInitScript(() => { Object.assign(window, { __ENGINE_LIVE__: true }) })
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.route('**/api/**', async (route) => {
+    const { pathname } = new URL(route.request().url())
+    if (pathname === '/api/launch') {
+      const { provider, ticker } = route.request().postDataJSON()
+      launches.push(`${provider} ${ticker}`)
+      return route.fulfill({ status: 409, json: { error: 'fixture engine received the run' } })
+    }
+    if (pathname === '/api/providers/claude/check') await check
+    return route.fulfill(pathname in answers ? { json: answers[pathname] } : { status: 404, json: {} })
+  })
+  await page.goto('/m/')
+  await openPhoneChat(page, 'GOLD')
+  await page.getByRole('button', { name: /^Run Supply Demand/ }).click()
+  return launches
+}
+
+async function openPhoneChat(page: Page, subject: string): Promise<void> {
+  await page.getByRole('button', { name: 'Saved chats' }).click()
+  await page.getByText(`${subject} supply`).click()
+  await expect(page.getByRole('button', { name: 'Choose what to ask about' })).toContainText(subject)
+}
+
+for (const lastCheck of ['available', 'unavailable'] as const) {
+  test(`phone Run reaches the engine when the last provider check said ${lastCheck}`, async ({ page }) => {
+    const launches = await openPhoneRun(page, lastCheck)
+    await expect(page.getByText('fixture engine received the run')).toBeVisible()
+    expect(launches).toEqual(['claude GOLD'])
+  })
+}
+
+test('phone Run starts nothing if the user moves to another subject during the provider check', async ({ page }) => {
+  let finishCheck = () => {}
+  const launches = await openPhoneRun(page, 'unavailable', new Promise<void>((resolve) => { finishCheck = resolve }))
+  await expect(page.getByRole('button', { name: 'Starting…' })).toBeVisible()
+  await openPhoneChat(page, 'SUGAR')
+  const answered = page.waitForResponse('**/api/providers/claude/check')
+  finishCheck()
+  await (await answered).finished()
+  // The next Run is accepted only after the first check has ended, so its launch proves the first sent none.
+  await page.getByRole('button', { name: /^Run Supply Demand/ }).click()
+  await expect(page.getByText('fixture engine received the run')).toBeVisible()
+  expect(launches).toEqual(['claude SUGAR'])
+})
+
 for (const provider of ['claude', 'codex'] as const) {
   test(`${provider} has the same exact-root queued interruption and continuation lifecycle`, async ({ page, request }) => {
     await reset(request, provider)

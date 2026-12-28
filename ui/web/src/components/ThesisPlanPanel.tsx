@@ -98,7 +98,7 @@ function ModuleRow({ m, plan, i }: { m: ModulePlanEntry; plan: ThesisPlan; i: nu
         <button
           type="button"
           className={`tpp__badge tpp__badge--${tone} tpp__badge--pressable`}
-          disabled={anyPending || !!providerProblem}
+          disabled={anyPending}
           aria-busy={pillPending}
           onClick={(e) => {
             e.stopPropagation() // the row is inert here, but keep the pill the sole click target regardless
@@ -254,7 +254,7 @@ export function ThesisPlanPanel() {
                     <div className="tpp__intake-note">Let intake read the new documents and re-run only the orbs they actually change.</div>
                   </div>
                 </div>
-                <button className="tpp__intake-reset" title={providerProblem || undefined} onClick={async () => { await analyzeThenScope(); await reopen() }} disabled={analyzing || busyOnTicker || !!providerProblem}>
+                <button className="tpp__intake-reset" title={providerProblem || undefined} onClick={async () => { await analyzeThenScope(); await reopen() }} disabled={analyzing || busyOnTicker}>
                   {analyzing ? <><Spin /> Scoping…</> : 'Scope with intake'}
                 </button>
               </div>
@@ -400,12 +400,12 @@ export function ThesisPlanPanel() {
                 </button>
               )}
               {canRun && exactSourceRequired && (
-                <button className="btn btn--amber" disabled={busyOnTicker || !!providerProblem} onClick={() => { close(); void requestFull() }}>
+                <button className="btn btn--amber" disabled={busyOnTicker} onClick={() => { close(); void requestFull() }}>
                   Run full
                 </button>
               )}
               {canRun && !exactSourceRequired && (
-                <button className="btn btn--amber" disabled={busyOnTicker || pricing || !!providerProblem} title={providerProblem || undefined} onClick={() => void complete()}>
+                <button className="btn btn--amber" disabled={busyOnTicker || pricing} title={providerProblem || undefined} onClick={() => void complete()}>
                   {starting ? <><Spin /> Starting…</> : runCount === 0 ? 'Write the memo' : 'Complete the thesis'}
                 </button>
               )}
