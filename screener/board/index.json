@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T12:48:08Z",
+  "generated_at": "2026-12-28T12:49:12Z",
   "inbox": [
     {
       "inbox_id": "INB-20261228-444",
@@ -325597,6 +325597,78 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-0e5f7acd5c33",
+      "idea_version": "IDEAV-7cee6d773344c725",
+      "idea_version_started_at": "2026-12-28T12:48:31Z",
+      "ticker": "03671",
+      "company": "Youibot",
+      "exchange": "HKEX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company has postponed its global offering and listing, indicating significant regulatory or operational hurdles that will delay its access to capital and market debut.",
+      "why_now": "The listing and offering were scheduled for today, December 28, 2026, making the postponement an immediate event.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-3c83b0c2d3b0"
+      ],
+      "primary_source_event_id": "EVT-3c83b0c2d3b0",
+      "source_headlines": [
+        "YOUIBOT (03671): UPDATE ON THE GLOBAL OFFERING (1) POSTPONEMENT OF THE GLOBAL OFFERING AND THE LISTING (2) REFUND OF APPLICATION MONIES (3) NO ALLOTMENT OF H SHARES"
+      ],
+      "source_headline": "YOUIBOT (03671): UPDATE ON THE GLOBAL OFFERING (1) POSTPONEMENT OF THE GLOBAL OFFERING AND THE LISTING (2) REFUND OF APPLICATION MONIES (3) NO ALLOTMENT OF H SHARES",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1228/2026122801171.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-28T11:49:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-28T12:48:31Z",
+      "updated_at": "2026-12-28T12:48:31Z",
+      "decay_at": "2026-12-29T23:49:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-efd5a3f6ec78",
       "idea_version": "IDEAV-69fffb7fdfdc96c5",
       "idea_version_started_at": "2026-12-28T08:58:36Z",
@@ -367797,8 +367869,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3714,
-    "live_count": 58,
+    "surfaced_total": 3715,
+    "live_count": 59,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
