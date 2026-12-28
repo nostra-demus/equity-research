@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T07:28:28Z",
+  "generated_at": "2026-12-28T07:37:58Z",
   "inbox": [
     {
       "inbox_id": "INB-20261228-185",
@@ -1841,6 +1841,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261228-235",
+      "headline": "'I don't have a problem leaving': SpiceJet CEO Ajay Singh assures staff airline won't shut down, promises salary payments",
+      "headline_en": null,
+      "url": "https://timesofindia.indiatimes.com/business/india-business/i-dont-have-a-problem-leaving-spicejet-ceo-ajay-singh-assures-staff-airline-wont-shut-down-promises-salary-payments/articleshow/137100482.cms",
+      "source_name": "The Times of India (Business)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-28T07:04:49Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "CEO publicly assures staff the airline won't shut down and promises salary payments, signaling unpaid wages and acute operational distress—a going-concern risk signal.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "CEO publicly assures staff the airline won't shut down and promises salary payments, signaling unpaid wages and acute operational distress—a going-concern risk signal.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 52,
+      "rank_factors": {
+        "materiality": 52,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 18,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": "SPICEJET",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261228-211",
       "headline": "'No shutdown plans': SpiceJet chief vows to fight for survival, promises salaries first from new funds",
       "headline_en": null,
@@ -1935,55 +1984,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-179",
-      "headline": "‘Rape and pillage’: Bathla founder’s lawyer attacks secured creditors",
-      "headline_en": null,
-      "url": "https://www.afr.com/property/residential/rape-and-pillage-bathla-founder-s-lawyer-attacks-secured-creditors-20261228-p61oq5?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T05:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "Legal disputes involving the founder of Bathla indicate potential insolvency or severe financial distress for the entity.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Legal disputes involving the founder of Bathla indicate potential insolvency or severe financial distress for the entity.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Bathla",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -368078,9 +368078,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 28611,
-    "news_picked_today": 335,
-    "news_dropped_today": 6165
+    "news_seen_today": 30486,
+    "news_picked_today": 341,
+    "news_dropped_today": 6855
   },
   "book_momentum": {
     "live_count": 8,
