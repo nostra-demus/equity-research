@@ -2,6 +2,8 @@ import { ideasSnapshotPage } from './ideasSnapshot'
 import { isDiscoveryPage, isDiscoveryCard } from '../../../shared/ideas-workspace'
 import type { DiscoveryCard, DiscoveryPage, IdeaLane } from '../../../shared/ideas-workspace'
 import { staticPromptPath } from './prompts'
+import type { ThemeBoardRead } from '../../../shared/theme-board'
+import { checkThemeBoardRead } from './themeDesk'
 import type {
   PipelinesRead, PortfolioIdeaCreated, WatchResolveRead, WatchRowInput, WatchlistRead,
 } from './types'
@@ -705,6 +707,21 @@ export const api = {
     } catch {
       return null // undeclared / old server / transient — absence, never an error surface
     }
+  },
+  // The investor themes board of a swarm whose manifest declares `theme_board:`. null = "this swarm has no
+  // themes board here" (undeclared, an old server, or the static showcase) — the caller keeps the previous
+  // stage. A board that fails the shared runtime contract is reported as `invalid`, never rendered: the
+  // browser re-checks what the server sent, so a newer server's shape can never paint as blank fields.
+  themeBoard: async (swarmId: string): Promise<ThemeBoardRead | null> => {
+    if ((await ensureMode()) === 'static') return null
+    let raw: unknown
+    try {
+      raw = await get<unknown>(`/api/swarm/theme-board?swarm=${encodeURIComponent(swarmId)}`, 20_000)
+    } catch (e) {
+      if ((e as { status?: number } | null)?.status === 404) return null
+      throw e
+    }
+    return checkThemeBoardRead(raw)
   },
   // Subjects of a non-research constellation swarm (e.g. commodity) for its subject picker. Research
   // uses tickers(). Returns both the plain name list (used for the wire's subject grouping) AND the

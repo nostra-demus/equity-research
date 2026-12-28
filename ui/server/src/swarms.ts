@@ -3,7 +3,7 @@ import path from 'node:path'
 import fg from 'fast-glob'
 import matter from 'gray-matter'
 import { AGENTS_DIR, REPO_ROOT } from './config'
-import type { SwarmManifest, SwarmRoutingContract, SwarmWireDecl } from './types'
+import type { SwarmManifest, SwarmRoutingContract, SwarmThemeBoardDecl, SwarmWireDecl } from './types'
 
 // Swarm discovery (CLAUDE.md §26 "Swarms"): a swarm is `.claude/agents/<swarm>/` carrying a
 // SWARM.md manifest; its modules NEST one level deeper. The research swarm is grandfathered as a
@@ -100,6 +100,24 @@ function parseWire(v: any): SwarmWireDecl | undefined {
   return Object.values(wire).some((x) => x !== undefined) ? wire : undefined
 }
 
+// The optional `theme_board:` capability block (SwarmThemeBoardDecl). The manifest is reviewed program
+// input, but the block still names files the server will read, so each is held to a narrow shape: the
+// board is a canonical repo-relative .json inside the swarm's own data root (never the prompt-program,
+// never an upward path); the trusted list is a bare .json file name resolved inside the swarm's reviewed
+// schemas_root. A block that does not meet that shape declares nothing (fail closed — no themes desk).
+function parseThemeBoardDecl(v: any, dataRoot: string, schemasRoot: string | undefined): SwarmThemeBoardDecl | undefined {
+  if (!v || typeof v !== 'object') return undefined
+  const str = (x: any) => (typeof x === 'string' && x.trim() ? x.trim() : undefined)
+  const boardPath = canonicalRepoPath(str(v.path) || '')
+  if (!boardPath || !boardPath.endsWith('.json') || !boardPath.startsWith(`${dataRoot}/`)) return undefined
+  const sourcesName = str(v.sources)
+  const sources = sourcesName && schemasRoot && /^[A-Za-z0-9][A-Za-z0-9._-]{0,80}\.json$/.test(sourcesName) ? `${schemasRoot}/${sourcesName}` : undefined
+  if (sourcesName && !sources) return undefined
+  const command = str(v.command)
+  if (command && !/^[a-z0-9-]{1,80}$/.test(command)) return undefined
+  return { path: boardPath, ...(sources ? { sources } : {}), ...(command ? { command } : {}) }
+}
+
 function parseManifest(file: string): SwarmManifest | null {
   let data: Record<string, any>
   try {
@@ -161,6 +179,7 @@ function parseManifest(file: string): SwarmManifest | null {
     subjectsSource: str(data.subjects_source) || undefined,
     routing: parseRouting(data.routing),
     wire: parseWire(data.wire),
+    themeBoard: parseThemeBoardDecl(data.theme_board, safeRunsRoot.split('/')[0], safeSchemasRoot || undefined),
     decisionMemory: str(data.decision_memory) || undefined,
   }
 }

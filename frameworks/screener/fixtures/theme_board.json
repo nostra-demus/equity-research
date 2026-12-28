@@ -1,0 +1,982 @@
+{
+  "schema_version": "theme-board/v1",
+  "generated_at": "2026-12-28T17:00:00Z",
+  "as_of": "2026-12-28",
+  "horizon": "next 6 to 12 months (calendar 2027)",
+  "method": "FROZEN TEST FIXTURE, not live data. A three-theme cut of the first investor themes board (28 December 2026), kept so the checker and the server tests have a stable example. The live board is screener/themes/board.json.",
+  "sources": [
+    {
+      "source_id": "blackrock",
+      "name": "BlackRock Investment Institute",
+      "kind": "asset_manager",
+      "status": "read",
+      "status_note": "BlackRock's own outlook page returned the 2026 edition, so the 2027 outlook was read from a PDF copy hosted by allnews.ch.",
+      "documents": [
+        {
+          "doc_id": "blackrock-2027-global-outlook",
+          "title": "2027 Global Outlook: Bouncing between scarcity and abundance (official PDF, copy hosted by allnews.ch)",
+          "url": "https://allnews.ch/sites/default/files/ckfinder/userfiles/bii-global-outlook-2027-europe_STAMPED.pdf",
+          "published": "2026-12",
+          "retrieved": "2026-12-28",
+          "access": "primary"
+        }
+      ]
+    },
+    {
+      "source_id": "fidelity",
+      "name": "Fidelity Investments",
+      "kind": "asset_manager",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "fidelity-aart-2027",
+          "title": "Looking ahead: 5 themes shaping the investment landscape in 2027",
+          "url": "https://institutional.fidelity.com/advisors/insights/topics/market-commentary/2027-aart-outlook",
+          "published": "2026-12-08",
+          "retrieved": "2026-12-28",
+          "access": "primary",
+          "authors": "Kana Norimoto, Jacob Weinstein"
+        },
+        {
+          "doc_id": "fidelity-sector-outlook-2027",
+          "title": "2027 sector outlook (Fidelity sector portfolio managers)",
+          "url": "https://www.fidelity.com/learning-center/trading-investing/sector-outlook-2027",
+          "published": "2026-11-25",
+          "retrieved": "2026-12-28",
+          "access": "primary"
+        }
+      ]
+    },
+    {
+      "source_id": "capital-group",
+      "name": "Capital Group",
+      "kind": "asset_manager",
+      "status": "read",
+      "status_note": "Capital Group's own outlook page did not load as text. A press report of the outlook and its webinar was read instead; its exact publication day is not shown.",
+      "documents": [
+        {
+          "doc_id": "capital-group-2027-famag",
+          "title": "Capital Group sees growth beating forecasts in 2027, but urges rebalancing (report on Capital Group's 2027 Outlook and webinar)",
+          "url": "https://www.fa-mag.com/news/capital-group-sees-growth-beating-forecasts-in-2027--but-urges-rebalancing-89640.html",
+          "published": "2026-12",
+          "retrieved": "2026-12-28",
+          "access": "secondary",
+          "via": "Financial Advisor Magazine"
+        }
+      ]
+    },
+    {
+      "source_id": "state-street",
+      "name": "State Street Investment Management",
+      "kind": "asset_manager",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "state-street-gmo-2027",
+          "title": "Global Market Outlook 2027: Uneven terrain, fresh horizons (views as of 30 November 2026)",
+          "url": "https://www.ssga.com/library-content/assets/pdf/global/global-market-outlook/2027/global-market-outlook-2027.pdf",
+          "published": "2026-11",
+          "retrieved": "2026-12-28",
+          "access": "primary"
+        }
+      ]
+    },
+    {
+      "source_id": "amundi",
+      "name": "Amundi Investment Institute",
+      "kind": "asset_manager",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "amundi-2027-outlook",
+          "title": "2027 Investment Outlook: Price of Power",
+          "url": "https://www.amundi.com/institutional/2027-investment-outlook-price-power",
+          "published": "2026-12-15",
+          "retrieved": "2026-12-28",
+          "access": "primary"
+        }
+      ]
+    },
+    {
+      "source_id": "t-rowe-price",
+      "name": "T. Rowe Price",
+      "kind": "asset_manager",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "t-rowe-price-2027-outlook",
+          "title": "T. Rowe Price experts share 2027 outlook for global financial markets (press release)",
+          "url": "https://www.prnewswire.com/news-releases/t-rowe-price-experts-share-2027-outlook-for-global-financial-markets-302942469.html",
+          "published": "2026-11-17",
+          "retrieved": "2026-12-28",
+          "access": "primary"
+        }
+      ]
+    },
+    {
+      "source_id": "invesco",
+      "name": "Invesco",
+      "kind": "asset_manager",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "invesco-2027-outlook",
+          "title": "Invesco releases 2027 Investment Outlook \"Beyond Concentration\" (press release)",
+          "url": "https://www.prnewswire.com/news-releases/invesco-releases-2027-investment-outlook-beyond-concentration-expects-continued-economic-expansion-and-greater-differentiation-302956578.html",
+          "published": "2026-12-03",
+          "retrieved": "2026-12-28",
+          "access": "primary"
+        }
+      ]
+    },
+    {
+      "source_id": "neuberger-berman",
+      "name": "Neuberger Berman",
+      "kind": "asset_manager",
+      "status": "read",
+      "status_note": "Read through a press report. The firm's own page is https://www.nb.com/solving.",
+      "documents": [
+        {
+          "doc_id": "neuberger-solving-2027-livewire",
+          "title": "A golden age of productivity: Neuberger's 5 themes for solving 2027 (report on \"Solving for 2027\")",
+          "url": "https://www.livewiremarkets.com/wires/a-golden-age-of-productivity-neuberger-s-5-themes-for-solving-2027",
+          "published": "2026-12-03",
+          "retrieved": "2026-12-28",
+          "access": "secondary",
+          "via": "Livewire Markets",
+          "authors": "Tom Stelzer"
+        }
+      ]
+    },
+    {
+      "source_id": "wells-fargo-ii",
+      "name": "Wells Fargo Investment Institute",
+      "kind": "asset_manager",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "wfii-2027-outlook-report",
+          "title": "2027 Outlook: A market that makes you earn it",
+          "url": "https://www.wellsfargomedia.com/im/ps/research/wfii/wfii_reports/investment_strategy/outlook_report.pdf",
+          "published": "2026-12",
+          "retrieved": "2026-12-28",
+          "access": "primary"
+        },
+        {
+          "doc_id": "wfii-2027-press-release",
+          "title": "Wells Fargo Investment Institute: The 2027 Market Will Make Investors Earn It (press release)",
+          "url": "https://newsroom.wf.com/news-releases/news-details/2026/Wells-Fargo-Investment-Institute-The-2027-Market-Will-Make-Investors-Earn-It/default.aspx",
+          "published": "2026-12-09",
+          "retrieved": "2026-12-28",
+          "access": "primary"
+        }
+      ]
+    },
+    {
+      "source_id": "citi-wealth",
+      "name": "Citi Wealth CIO",
+      "kind": "asset_manager",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "citi-wealth-q4-2026",
+          "title": "The Short and Long: 2026 Q4 Macro Investment View",
+          "url": "https://www.docs.citi.com/WealthOCIO/2026Q4Report.pdf",
+          "published": "2026-10",
+          "retrieved": "2026-12-28",
+          "access": "primary"
+        }
+      ]
+    },
+    {
+      "source_id": "jpmorgan",
+      "name": "J.P. Morgan Global Research",
+      "kind": "sell_side",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "jpm-2027-market-outlook",
+          "title": "2027 market outlook: Resilient markets, evolving risks",
+          "url": "https://www.jpmorgan.com/insights/global-research/outlook/market-outlook",
+          "published": "2026-12-07",
+          "retrieved": "2026-12-28",
+          "access": "primary"
+        }
+      ]
+    },
+    {
+      "source_id": "goldman-sachs",
+      "name": "Goldman Sachs Research",
+      "kind": "sell_side",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "gs-2027-global-stocks",
+          "title": "Global Stocks Are Expected to Rally in 2027 Even as Earnings Growth Slows",
+          "url": "https://www.goldmansachs.com/insights/articles/global-stocks-expected-to-rally-in-2027-as-earnings-growth-slows",
+          "published": "2026-11-16",
+          "retrieved": "2026-12-28",
+          "access": "primary"
+        }
+      ]
+    },
+    {
+      "source_id": "morgan-stanley",
+      "name": "Morgan Stanley Research",
+      "kind": "sell_side",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "ms-2027-global-outlook",
+          "title": "2027 Global Investment Outlook: The Year to Embrace Risk",
+          "url": "https://www.morganstanley.com/insights/articles/stock-market-investment-outlook-2027",
+          "published": "2026-11-18",
+          "retrieved": "2026-12-28",
+          "access": "primary"
+        }
+      ]
+    },
+    {
+      "source_id": "kkr",
+      "name": "KKR Global Macro",
+      "kind": "alternative_manager",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "kkr-2027-outlook",
+          "title": "Outlook for 2027: From Escalator to Staircase (Global Macro Trends, December 2026)",
+          "url": "https://www.kkr.com/content/dam/kkr/insights/pdf/2027-outlook-escalator-to-staircase.pdf",
+          "published": "2026-12",
+          "retrieved": "2026-12-28",
+          "access": "primary",
+          "authors": "Henry H. McVey"
+        }
+      ]
+    },
+    {
+      "source_id": "oaktree",
+      "name": "Oaktree (Howard Marks memos)",
+      "kind": "alternative_manager",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "oaktree-ai-hurtles-ahead",
+          "title": "Memo: AI Hurtles Ahead",
+          "url": "https://www.oaktreecapital.com/docs/default-source/memos/ai-hurtles-ahead.pdf",
+          "published": "2026-02-26",
+          "retrieved": "2026-12-28",
+          "access": "primary",
+          "authors": "Howard Marks"
+        }
+      ]
+    },
+    {
+      "source_id": "blackstone",
+      "name": "Blackstone",
+      "kind": "alternative_manager",
+      "status": "read",
+      "documents": [
+        {
+          "doc_id": "blackstone-2027-investment-perspectives",
+          "title": "2027 Investment Perspectives: Finding Opportunity in an Uncertain World",
+          "url": "https://www.blackstone.com/insights/article/office-of-the-cio-2027-investment-perspectives/",
+          "published": "2026-12-21",
+          "retrieved": "2026-12-28",
+          "access": "primary",
+          "authors": "Ken Caplan, Lionel Assant"
+        }
+      ]
+    },
+    {
+      "source_id": "bridgewater",
+      "name": "Bridgewater Associates",
+      "kind": "hedge_fund",
+      "status": "read",
+      "status_note": "A summary of a chief-investment-officer call. One statement is used; the page gives no exact date.",
+      "documents": [
+        {
+          "doc_id": "bridgewater-global-outlook-2026",
+          "title": "Managing CIO Greg Jensen Shares Our Global Outlook",
+          "url": "https://www.bridgewater.com/research-and-insights/managing-cio-greg-jensen-shares-our-global-outlook",
+          "published": "2026",
+          "retrieved": "2026-12-28",
+          "access": "primary"
+        }
+      ]
+    },
+    {
+      "source_id": "citrini",
+      "name": "Citrini Research",
+      "kind": "independent_research",
+      "status": "read",
+      "status_note": "Free part only. The paywall starts after the first trade theme (content and advertising technology); the full list of 27 trades was not read.",
+      "documents": [
+        {
+          "doc_id": "citrini-27-trades-2027",
+          "title": "27 Trades for 2027: New Trades for a New Year",
+          "url": "https://www.citriniresearch.com/p/27-trades-for-2027",
+          "published": "2026-12-20",
+          "retrieved": "2026-12-28",
+          "access": "primary"
+        }
+      ]
+    },
+    {
+      "source_id": "13d-research",
+      "name": "13D Research & Strategy",
+      "kind": "independent_research",
+      "status": "paywalled",
+      "status_note": "The weekly report is for subscribers. The only free interview found dates from August 2022, too old to speak for 2027.",
+      "documents": []
+    }
+  ],
+  "themes": [
+    {
+      "theme_id": "ai-must-prove-it-pays",
+      "title": "AI has to prove it pays: adopters over builders",
+      "summary": "Investors have stopped rewarding AI spending on its own. They now want evidence that companies using AI earn more from it, and several houses prefer the users of AI to the makers of the hardware.",
+      "category": "technology",
+      "consensus": "contested",
+      "what_is_changing": "In 2026 the market paid for capacity: chips, data centres and power. For 2027 most sources say the test moves to results. BlackRock, Wells Fargo, Amundi and Citi all describe investors asking for evidence of returns. Neuberger Berman and Invesco expect earnings strength outside AI hardware. Blackstone reports that over 60% of its portfolio companies' chief executives now actively use AI, against 29% in early 2025.",
+      "why_now": "The spending is very large (State Street puts AI-related capital spending above $1.1 trillion in 2027) and more of it is borrowed, so patience for unproven returns is shorter. Citrini argues the scarce thing is no longer access to AI but the ability to put it to work.",
+      "views": [
+        {
+          "source_id": "blackrock",
+          "doc_id": "blackrock-2027-global-outlook",
+          "stance": "supports",
+          "claim": "Says markets now ask for evidence that AI adoption turns into economic value. Names health care, industrials and financials in the US and Europe as adopters.",
+          "quote": "Markets are increasingly calling for evidence of companies translating AI adoption into economic value.",
+          "locator": "p.10"
+        },
+        {
+          "source_id": "wells-fargo-ii",
+          "doc_id": "wfii-2027-press-release",
+          "stance": "supports",
+          "claim": "Its first idea for 2027 is to invest in AI's next phase, execution: large companies where AI spending shows up in capacity, revenue and earnings.",
+          "quote": "That 'prove it' standard is likely to reward sectors and companies that deliver on cash flow and earnings.",
+          "speaker": "Darrell Cronk"
+        },
+        {
+          "source_id": "amundi",
+          "doc_id": "amundi-2027-outlook",
+          "stance": "supports",
+          "claim": "Says 2027 is the year the market asks for proof that AI spending pays.",
+          "quote": "the market will want proof that investment in AI is paying off"
+        },
+        {
+          "source_id": "neuberger-berman",
+          "doc_id": "neuberger-solving-2027-livewire",
+          "stance": "supports",
+          "claim": "Expects AI to move from capital spending to measurable productivity in 2027 and prefers companies that use AI to those that enable it (as reported by Livewire Markets).",
+          "quote": "We expect pockets of earnings strength beyond AI hardware"
+        },
+        {
+          "source_id": "citi-wealth",
+          "doc_id": "citi-wealth-q4-2026",
+          "stance": "supports",
+          "claim": "Says the spending cycle is still strengthening but each extra dollar is being questioned harder.",
+          "quote": "The AI investment cycle continues to strengthen, but the return on each incremental dollar faces greater scrutiny.",
+          "locator": "p.9"
+        },
+        {
+          "source_id": "state-street",
+          "doc_id": "state-street-gmo-2027",
+          "stance": "supports",
+          "claim": "Says the question is no longer whether a portfolio holds AI but which part of it. Puts AI-related capital spending above $1.1 trillion in 2027.",
+          "quote": "The challenge for investors is no longer whether portfolios have AI exposure.",
+          "locator": "p.24"
+        },
+        {
+          "source_id": "citrini",
+          "doc_id": "citrini-27-trades-2027",
+          "stance": "supports",
+          "claim": "Argues that as computing gets cheaper, what is scarce becomes the ability to put AI to work, and that this affects every company differently.",
+          "quote": "Scarcity stops being access to intelligence and instead becomes the ability to implement it."
+        },
+        {
+          "source_id": "capital-group",
+          "doc_id": "capital-group-2027-famag",
+          "stance": "supports",
+          "claim": "Cites AI already cutting costs at users: C.H. Robinson quotes a shipment in 32 seconds instead of 17 minutes, and UnitedHealth cut some prior authorisations from eight hours to 30 seconds (as reported by Financial Advisor Magazine).",
+          "speaker": "Martin Romo"
+        },
+        {
+          "source_id": "invesco",
+          "doc_id": "invesco-2027-outlook",
+          "stance": "supports",
+          "claim": "Expects non-AI stocks to outperform, and software firms and mid-sized companies to gain as they start charging for AI features.",
+          "quote": "We believe the next phase of the expansion could bring broader market participation.",
+          "speaker": "Brian Levitt"
+        },
+        {
+          "source_id": "fidelity",
+          "doc_id": "fidelity-aart-2027",
+          "stance": "supports",
+          "claim": "Its asset-allocation team says AI is turning from a market story into a force in the real economy.",
+          "quote": "Artificial intelligence (AI) is evolving from a market theme into an economic force"
+        },
+        {
+          "source_id": "fidelity",
+          "doc_id": "fidelity-sector-outlook-2027",
+          "stance": "supports",
+          "claim": "Its technology manager favours application-layer companies, software and IT services over the infrastructure layer."
+        },
+        {
+          "source_id": "blackstone",
+          "doc_id": "blackstone-2027-investment-perspectives",
+          "stance": "supports",
+          "claim": "Reports that over 60% of its portfolio companies' chief executives actively use AI, against 29% in early 2025, and is cautious on companies whose value AI could turn into a commodity.",
+          "quote": "Meaningful AI deployment has more than doubled since early 2023"
+        },
+        {
+          "source_id": "goldman-sachs",
+          "doc_id": "gs-2027-global-stocks",
+          "stance": "supports",
+          "claim": "Expects earnings growth at AI infrastructure companies to slow as the largest cloud companies' spending growth slows."
+        },
+        {
+          "source_id": "jpmorgan",
+          "doc_id": "jpm-2027-market-outlook",
+          "stance": "challenges",
+          "claim": "Still sees the best short- to medium-term balance of risk and reward in the suppliers to the AI build-out, not the adopters.",
+          "quote": "the most attractive short- to medium-term risk-reward profile in AI upstream names"
+        },
+        {
+          "source_id": "morgan-stanley",
+          "doc_id": "ms-2027-global-outlook",
+          "stance": "mixed",
+          "claim": "Builds its positive 2027 view on the infrastructure spending cycle staying intact, and lists companies failing to show AI revenue as a risk.",
+          "quote": "An intact AI infrastructure investment cycle is central to this investment thesis."
+        }
+      ],
+      "sectors": [
+        {
+          "side": "beneficiary",
+          "sector": "Health Care",
+          "sub_sector": "Pharmaceuticals, biotechnology and health services",
+          "mechanism": "BlackRock names health care as an AI adopter, through research and efficiency; Capital Group cites UnitedHealth cutting approval times.",
+          "basis": "source",
+          "source_refs": [
+            "blackrock",
+            "capital-group"
+          ]
+        },
+        {
+          "side": "beneficiary",
+          "sector": "Industrials",
+          "sub_sector": "Industrial companies automating production",
+          "mechanism": "BlackRock names industrials as adopters through automation.",
+          "basis": "source",
+          "source_refs": [
+            "blackrock"
+          ]
+        },
+        {
+          "side": "beneficiary",
+          "sector": "Financials",
+          "sub_sector": "Banks and diversified financials",
+          "mechanism": "BlackRock names financials as adopters by automating repetitive tasks.",
+          "basis": "source",
+          "source_refs": [
+            "blackrock"
+          ]
+        },
+        {
+          "side": "beneficiary",
+          "sector": "Information Technology",
+          "sub_sector": "Application software that can charge for AI features",
+          "mechanism": "Invesco expects software firms to gain as they charge for AI features; Fidelity's technology manager favours the application layer.",
+          "basis": "source",
+          "source_refs": [
+            "invesco",
+            "fidelity"
+          ]
+        },
+        {
+          "side": "beneficiary",
+          "sector": "Industrials",
+          "sub_sector": "Air freight and logistics",
+          "mechanism": "Capital Group cites C.H. Robinson's cut in quoting time as an example of gains at companies that use AI.",
+          "basis": "source",
+          "source_refs": [
+            "capital-group"
+          ]
+        },
+        {
+          "side": "harmed",
+          "sector": "Information Technology",
+          "sub_sector": "Semiconductors and AI hardware (relative to users)",
+          "mechanism": "If rewards move from builders to users, hardware makers lose their premium. Goldman expects their earnings growth to slow as cloud spending growth slows.",
+          "basis": "source",
+          "source_refs": [
+            "goldman-sachs",
+            "neuberger-berman"
+          ]
+        },
+        {
+          "side": "harmed",
+          "sector": "Information Technology",
+          "sub_sector": "Companies whose product AI can copy cheaply",
+          "mechanism": "Blackstone is cautious on companies whose value AI could turn into a commodity.",
+          "basis": "source",
+          "source_refs": [
+            "blackstone"
+          ]
+        }
+      ],
+      "companies": [
+        {
+          "name": "C.H. Robinson",
+          "ticker": "CHRW",
+          "exchange": "NASDAQ",
+          "side": "beneficiary",
+          "note": "Capital Group's Martin Romo cites it cutting the time to quote a shipment from 17 minutes to 32 seconds. Citrini also names it: its chief executive credits AI for margin and productivity gains.",
+          "source_refs": [
+            "capital-group",
+            "citrini"
+          ]
+        },
+        {
+          "name": "UnitedHealth",
+          "ticker": "UNH",
+          "exchange": "NYSE",
+          "side": "beneficiary",
+          "note": "Capital Group's Martin Romo cites it cutting some prior authorisations from eight hours to 30 seconds.",
+          "source_refs": [
+            "capital-group"
+          ]
+        },
+        {
+          "name": "JPMorgan Chase",
+          "ticker": "JPM",
+          "exchange": "NYSE",
+          "side": "mixed",
+          "note": "Citrini notes its chief financial officer said AI benefits are not yet visible in quarterly earnings.",
+          "source_refs": [
+            "citrini"
+          ]
+        }
+      ],
+      "what_would_change_it": [
+        {
+          "trigger": "Companies failing to show revenue from AI. Morgan Stanley lists this as a risk to its own positive view.",
+          "basis": "source",
+          "source_refs": [
+            "morgan-stanley"
+          ]
+        },
+        {
+          "trigger": "Two or three reporting seasons in which large users describe AI savings but their profit margins do not move.",
+          "basis": "inference",
+          "source_refs": []
+        },
+        {
+          "trigger": "Suppliers to the build-out keep beating forecasts while adopters do not, which is JPMorgan's expectation.",
+          "basis": "source",
+          "source_refs": [
+            "jpmorgan"
+          ]
+        }
+      ],
+      "hype_cycle": {
+        "phase": "trough_of_disillusionment",
+        "position": "mid",
+        "basis": "gartner",
+        "rationale": "Generative AI is the technology behind this theme. Gartner's 2026 AI hype cycle, as reported by FourWeekMBA, places it in the Trough of Disillusionment, less than two years from mainstream use. That fits the investor mood: the question has moved from promise to proof.",
+        "gartner_ref": "generative-ai"
+      },
+      "first_seen": "2026-12-28",
+      "updated": "2026-12-28"
+    },
+    {
+      "theme_id": "self-reliance-and-defence",
+      "title": "Self-reliance: defence, reshoring and strategic industries",
+      "summary": "Governments and companies are paying more to be secure and self-sufficient: in defence, energy, chips and supply chains. Ten sources name it and none argues against it. They treat it as a lasting shift.",
+      "category": "geopolitics",
+      "consensus": "consensus",
+      "what_is_changing": "BlackRock says governments and companies now accept higher costs for security and self-reliance. Wells Fargo calls 2027 'the age of self-reliance'. KKR calls it the 'security of everything' and says trade is becoming more regional, not smaller. Blackstone notes NATO's target of 5% of GDP on defence by 2035 and a shift in what is bought: cyber, autonomous systems, air defence and sovereign AI.",
+      "why_now": "The Middle East energy shock, tariffs and the race for AI have each shown what dependence costs. Bridgewater says AI and what it calls modern mercantilism are feeding each other.",
+      "views": [
+        {
+          "source_id": "blackrock",
+          "doc_id": "blackrock-2027-global-outlook",
+          "stance": "supports",
+          "claim": "Favours energy security and defence, including cyber defence.",
+          "quote": "Governments and companies are accepting higher costs to strengthen security, sovereignty and self-reliance.",
+          "locator": "p.13"
+        },
+        {
+          "source_id": "wells-fargo-ii",
+          "doc_id": "wfii-2027-outlook-report",
+          "stance": "supports",
+          "claim": "Its fifth idea for 2027 is 'the age of self-reliance'.",
+          "quote": "The 2027 opportunity: Invest in the capital required to make economies and businesses more self-sufficient.",
+          "locator": "p.23"
+        },
+        {
+          "source_id": "kkr",
+          "doc_id": "kkr-2027-outlook",
+          "stance": "supports",
+          "claim": "Says security, resilience and spare capacity now decide where capital goes, and that trade is becoming regional.",
+          "quote": "globalization is not going away; it is becoming more regional",
+          "locator": "p.18-19"
+        },
+        {
+          "source_id": "amundi",
+          "doc_id": "amundi-2027-outlook",
+          "stance": "supports",
+          "claim": "Says policy is turning toward building strategic sectors at home.",
+          "quote": "In a low trust world, policy is increasingly focused on developing strategic sectors"
+        },
+        {
+          "source_id": "bridgewater",
+          "doc_id": "bridgewater-global-outlook-2026",
+          "stance": "supports",
+          "claim": "Says AI and state-led trade policy reinforce each other and concentrate power.",
+          "quote": "AI and modern mercantilism are increasingly feeding each other, concentrating power and accelerating the pace of change.",
+          "speaker": "Greg Jensen"
+        },
+        {
+          "source_id": "blackstone",
+          "doc_id": "blackstone-2027-investment-perspectives",
+          "stance": "supports",
+          "claim": "Names national security a high-conviction theme. Cites NATO's target of 5% of GDP by 2035 and a shift toward cyber, autonomous systems, air defence and sovereign AI.",
+          "quote": "Countries are not only spending more. They are spending differently"
+        },
+        {
+          "source_id": "t-rowe-price",
+          "doc_id": "t-rowe-price-2027-outlook",
+          "stance": "supports",
+          "claim": "Favours infrastructure, defence and manufacturing."
+        },
+        {
+          "source_id": "goldman-sachs",
+          "doc_id": "gs-2027-global-stocks",
+          "stance": "supports",
+          "claim": "Lists European defence among its growth picks."
+        },
+        {
+          "source_id": "neuberger-berman",
+          "doc_id": "neuberger-solving-2027-livewire",
+          "stance": "supports",
+          "claim": "Favours infrastructure, industrials and defence (as reported by Livewire Markets)."
+        },
+        {
+          "source_id": "capital-group",
+          "doc_id": "capital-group-2027-famag",
+          "stance": "supports",
+          "claim": "Cites GE Aerospace's $212 billion order backlog and Germany's commitment to infrastructure spending (as reported by Financial Advisor Magazine).",
+          "speaker": "Martin Romo"
+        }
+      ],
+      "sectors": [
+        {
+          "side": "beneficiary",
+          "sector": "Industrials",
+          "sub_sector": "Aerospace and defence",
+          "mechanism": "Goldman, Neuberger Berman, T. Rowe Price and Blackstone all favour defence; Capital Group cites GE Aerospace's backlog.",
+          "basis": "source",
+          "source_refs": [
+            "goldman-sachs",
+            "neuberger-berman",
+            "t-rowe-price",
+            "blackstone",
+            "capital-group"
+          ]
+        },
+        {
+          "side": "beneficiary",
+          "sector": "Industrials",
+          "sub_sector": "Construction, engineering and machinery for new plants",
+          "mechanism": "T. Rowe Price favours infrastructure and manufacturing; Wells Fargo favours the capital needed for self-sufficiency.",
+          "basis": "source",
+          "source_refs": [
+            "t-rowe-price",
+            "wells-fargo-ii"
+          ]
+        },
+        {
+          "side": "beneficiary",
+          "sector": "Energy",
+          "sub_sector": "Energy infrastructure and home-grown energy supply",
+          "mechanism": "BlackRock favours energy security; Amundi favours energy infrastructure.",
+          "basis": "source",
+          "source_refs": [
+            "blackrock",
+            "amundi"
+          ]
+        },
+        {
+          "side": "beneficiary",
+          "sector": "Materials",
+          "sub_sector": "Critical minerals",
+          "mechanism": "Amundi favours critical minerals as a strategic sector.",
+          "basis": "source",
+          "source_refs": [
+            "amundi"
+          ]
+        },
+        {
+          "side": "beneficiary",
+          "sector": "Information Technology",
+          "sub_sector": "Defence electronics, autonomous systems and sovereign AI",
+          "mechanism": "Blackstone says defence budgets are shifting toward cyber, autonomy, air defence and sovereign AI.",
+          "basis": "source",
+          "source_refs": [
+            "blackstone"
+          ]
+        },
+        {
+          "side": "harmed",
+          "sector": "Consumer Discretionary",
+          "sub_sector": "Importers and retailers with long overseas supply chains",
+          "mechanism": "Tariffs and duplicated supply chains raise costs for firms that depend on cheap imports.",
+          "basis": "inference",
+          "source_refs": []
+        },
+        {
+          "side": "harmed",
+          "sector": "Industrials",
+          "sub_sector": "Shipping and freight tied to long-haul trade",
+          "mechanism": "KKR expects trade to become more regional, which shortens routes.",
+          "basis": "inference",
+          "source_refs": [
+            "kkr"
+          ]
+        }
+      ],
+      "companies": [
+        {
+          "name": "GE Aerospace",
+          "ticker": "GE",
+          "exchange": "NYSE",
+          "side": "beneficiary",
+          "note": "Capital Group's Martin Romo cites it as an industrial company with a $212 billion order backlog.",
+          "source_refs": [
+            "capital-group"
+          ]
+        }
+      ],
+      "what_would_change_it": [
+        {
+          "trigger": "Defence budgets being cut as the cost of government debt rises (see the government debt theme).",
+          "basis": "inference",
+          "source_refs": []
+        },
+        {
+          "trigger": "A broad rollback of tariffs, or lasting peace settlements that lower the urgency.",
+          "basis": "inference",
+          "source_refs": []
+        }
+      ],
+      "hype_cycle": {
+        "phase": "plateau_of_productivity",
+        "position": "early",
+        "basis": "inference",
+        "rationale": "Our inference, not Gartner's; mostly not a technology. Ten sources name it and none argues against it; they treat it as a lasting background shift: the rubric's Plateau, early. For context, Gartner (as reported) places sovereign AI, the technology slice of this theme, at the Peak.",
+        "gartner_ref": "sovereign-ai"
+      },
+      "first_seen": "2026-12-28",
+      "updated": "2026-12-28"
+    },
+    {
+      "theme_id": "physical-ai-and-robots",
+      "title": "Physical AI: robots leave the lab",
+      "summary": "AI is moving from screens into machines: factory robots, self-driving vehicles, warehouse automation. Two houses back it as an investment theme, and Gartner places it at the top of the hype curve.",
+      "category": "technology",
+      "consensus": "emerging",
+      "what_is_changing": "Citi notes that 90% of manufacturing tasks are still done by pre-programmed robots, which is the opening for robots that can learn. Goldman Sachs lists physical AI among its Asian growth picks. Howard Marks points to driverless cars as AI replacing a job outright.",
+      "why_now": "Gartner Japan's infrastructure hype cycle of September 2026 put physical AI straight in at the Peak of Inflated Expectations (as reported by BigGo Finance). Expectations are high and it is early.",
+      "views": [
+        {
+          "source_id": "citi-wealth",
+          "doc_id": "citi-wealth-q4-2026",
+          "stance": "supports",
+          "claim": "Overweights physical AI.",
+          "quote": "90% of tasks in manufacturing are still done by pre-programmed robots.",
+          "locator": "p.12"
+        },
+        {
+          "source_id": "goldman-sachs",
+          "doc_id": "gs-2027-global-stocks",
+          "stance": "supports",
+          "claim": "Lists physical AI among its growth picks in Asia."
+        },
+        {
+          "source_id": "oaktree",
+          "doc_id": "oaktree-ai-hurtles-ahead",
+          "stance": "supports",
+          "claim": "Howard Marks's memo describes AI replacing whole tasks, with drivers among those exposed, and names Waymo.",
+          "quote": "This is labor replacement at the task level. Not assistance – replacement.",
+          "locator": "p.6"
+        }
+      ],
+      "sectors": [
+        {
+          "side": "beneficiary",
+          "sector": "Industrials",
+          "sub_sector": "Industrial machinery: robots and factory automation",
+          "mechanism": "Citi and Goldman both name physical AI; robot makers are the direct listed exposure.",
+          "basis": "source",
+          "source_refs": [
+            "citi-wealth",
+            "goldman-sachs"
+          ]
+        },
+        {
+          "side": "beneficiary",
+          "sector": "Information Technology",
+          "sub_sector": "Chips and sensors that go inside machines",
+          "mechanism": "Robots and vehicles need chips, cameras and sensors on board.",
+          "basis": "inference",
+          "source_refs": []
+        },
+        {
+          "side": "harmed",
+          "sector": "Industrials",
+          "sub_sector": "Transport and delivery businesses whose main cost is drivers' labour",
+          "mechanism": "Howard Marks lists drivers among the workers AI can replace. Firms that supply drivers lose; fleet owners that automate may gain.",
+          "basis": "source",
+          "source_refs": [
+            "oaktree"
+          ]
+        },
+        {
+          "side": "harmed",
+          "sector": "Industrials",
+          "sub_sector": "Makers of pre-programmed robots that do not adapt",
+          "mechanism": "If robots that learn take over, makers of fixed-program robots lose their installed base.",
+          "basis": "inference",
+          "source_refs": [
+            "citi-wealth"
+          ]
+        }
+      ],
+      "companies": [
+        {
+          "name": "Waymo (Alphabet)",
+          "ticker": null,
+          "exchange": null,
+          "side": "beneficiary",
+          "note": "Named in Howard Marks's memo as the driverless-car example.",
+          "source_refs": [
+            "oaktree"
+          ]
+        }
+      ],
+      "what_would_change_it": [
+        {
+          "trigger": "Slower adoption than share prices assume: Gartner puts autonomous trucks more than ten years from mainstream use (as reported by BigGo Finance).",
+          "basis": "inference",
+          "source_refs": []
+        },
+        {
+          "trigger": "A serious safety failure that leads to tighter rules.",
+          "basis": "inference",
+          "source_refs": []
+        }
+      ],
+      "hype_cycle": {
+        "phase": "peak_of_inflated_expectations",
+        "position": "early",
+        "basis": "gartner",
+        "rationale": "Physical AI is itself an entry on Gartner's chart. Gartner Japan's September 2026 infrastructure hype cycle introduced it directly at the Peak of Inflated Expectations, as reported by BigGo Finance (a secondary report, unverified).",
+        "gartner_ref": "physical-ai"
+      },
+      "first_seen": "2026-12-28",
+      "updated": "2026-12-28"
+    }
+  ],
+  "hype_cycle_reference": {
+    "note": "Gartner's Hype Cycle reports are for subscribers. The latest editions are the 2026 ones listed here. None of the placements below was read from Gartner directly: each comes from a dated third-party description of Gartner's published chart and is unverified. A theme marked 'Gartner' copies one of these entries; every other theme is placed by our own reading of the investor sources.",
+    "reports": [
+      {
+        "report_id": "gartner-hc-ai-2026",
+        "title": "Hype Cycle for Artificial Intelligence, 2026",
+        "publisher": "Gartner",
+        "published": "2026-08-28",
+        "url": "https://www.gartner.com/en/documents/8319853",
+        "access": "paywalled"
+      },
+      {
+        "report_id": "gartner-hc-japan-infrastructure-2026",
+        "title": "Hype Cycle for Future-Oriented Infrastructure Technologies in Japan, 2026",
+        "publisher": "Gartner Japan",
+        "published": "2026-09-02",
+        "access": "paywalled"
+      }
+    ],
+    "placements": [
+      {
+        "technology_id": "agentic-commerce",
+        "technology": "Agentic commerce",
+        "phase": "innovation_trigger",
+        "position": "early",
+        "time_to_plateau": "5_to_10_years",
+        "report_id": "gartner-hc-ai-2026",
+        "evidence": "secondary_report",
+        "source_name": "Darko Pavic",
+        "url": "https://darkopavic.xyz/gartner-ai-hype-cycle-2026/",
+        "published": "2026-10-23",
+        "retrieved": "2026-12-28",
+        "quote": "near the beginning of the cycle and estimates five to ten years to reach the plateau"
+      },
+      {
+        "technology_id": "physical-ai",
+        "technology": "Physical AI",
+        "phase": "peak_of_inflated_expectations",
+        "position": "early",
+        "time_to_plateau": "not_stated",
+        "report_id": "gartner-hc-japan-infrastructure-2026",
+        "evidence": "secondary_report",
+        "source_name": "BigGo Finance",
+        "url": "https://finance.biggo.com/news/dae4087e-f2d7-47b5-81fa-d8b6f67a243a",
+        "published": "2026-09-07",
+        "retrieved": "2026-12-28",
+        "quote": "debuted directly at the \"Peak of Inflated Expectations.\""
+      },
+      {
+        "technology_id": "sovereign-ai",
+        "technology": "Sovereign AI",
+        "phase": "peak_of_inflated_expectations",
+        "position": "mid",
+        "time_to_plateau": "not_stated",
+        "report_id": "gartner-hc-ai-2026",
+        "evidence": "secondary_report",
+        "source_name": "FourWeekMBA",
+        "url": "https://fourweekmba.com/ai-gartner-puts-genai-in-its-trough-with-3-5t-of-ai-exposure/",
+        "published": "2026-10",
+        "retrieved": "2026-12-28",
+        "quote": "sit at the peak itself"
+      },
+      {
+        "technology_id": "ai-agents",
+        "technology": "AI agents",
+        "phase": "peak_of_inflated_expectations",
+        "position": "late",
+        "time_to_plateau": "2_to_5_years",
+        "report_id": "gartner-hc-ai-2026",
+        "evidence": "secondary_report",
+        "source_name": "Darko Pavic",
+        "url": "https://darkopavic.xyz/gartner-ai-hype-cycle-2026/",
+        "published": "2026-10-23",
+        "retrieved": "2026-12-28",
+        "quote": "just beyond the peak and estimates another two to five years before widespread productivity"
+      },
+      {
+        "technology_id": "generative-ai",
+        "technology": "Generative AI",
+        "phase": "trough_of_disillusionment",
+        "position": "mid",
+        "time_to_plateau": "under_2_years",
+        "report_id": "gartner-hc-ai-2026",
+        "evidence": "secondary_report",
+        "source_name": "FourWeekMBA",
+        "url": "https://fourweekmba.com/ai-gartner-puts-genai-in-its-trough-with-3-5t-of-ai-exposure/",
+        "published": "2026-10",
+        "retrieved": "2026-12-28",
+        "quote": "places generative AI in the Trough of Disillusionment"
+      }
+    ]
+  }
+}
