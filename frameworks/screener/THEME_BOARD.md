@@ -28,6 +28,7 @@ The root `CLAUDE.md` applies in full. Where this file is stricter, this file win
    A source that was not `read` supports nothing. It stays listed so the reader can see it was tried. Never fill the gap from memory.
 5. **Recent material only.** A document cited by a view must have been published within 400 days of the board's `as_of` date. An older note cannot speak for the coming year (§20 stale data).
 6. **Date everything.** Each document carries `published` (as precise as the document states, never more) and `retrieved`.
+7. **Venture capital is labelled as such.** A venture firm (`kind: venture_capital`) invests in private companies and writes about where technology is going, often years ahead of public markets. Its views are useful for spotting a theme early and are shown under their own label. They do not count as evidence of how public-market investors are positioned.
 
 ## 2. Views — what each source actually said
 

@@ -54,7 +54,9 @@ FIXTURE_PATH = os.path.join(REPO, "frameworks", "screener", "fixtures", "theme_b
 MAX_QUOTE_WORDS = 30
 MAX_DOCUMENT_AGE_DAYS = 400
 EMERGING_MAX_SOURCES = 3
-SOURCE_KINDS = ("asset_manager", "sell_side", "alternative_manager", "hedge_fund", "independent_research")
+SOURCE_KINDS = (
+    "asset_manager", "sell_side", "alternative_manager", "hedge_fund", "independent_research", "venture_capital",
+)
 
 # CLAUDE.md §21. Matched as whole words, case-insensitive, in the engine's own sentences only.
 BANNED_PHRASES = (

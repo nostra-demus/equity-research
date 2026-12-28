@@ -47,7 +47,7 @@
       "properties": {
         "source_id": { "$ref": "#/definitions/id" },
         "name": { "type": "string", "minLength": 2, "maxLength": 80 },
-        "kind": { "type": "string", "enum": ["asset_manager", "sell_side", "alternative_manager", "hedge_fund", "independent_research"] },
+        "kind": { "type": "string", "enum": ["asset_manager", "sell_side", "alternative_manager", "hedge_fund", "independent_research", "venture_capital"], "description": "venture_capital firms invest in private companies; the screen shows their views under their own label so they are not read as public-market positioning." },
         "status": {
           "type": "string",
           "enum": ["read", "paywalled", "unreachable", "no_recent_outlook"],
@@ -176,9 +176,9 @@
         },
         "what_is_changing": { "type": "string", "minLength": 30, "maxLength": 700 },
         "why_now": { "type": "string", "minLength": 30, "maxLength": 700 },
-        "views": { "type": "array", "minItems": 1, "maxItems": 20, "items": { "$ref": "#/definitions/view" } },
-        "sectors": { "type": "array", "minItems": 2, "maxItems": 24, "items": { "$ref": "#/definitions/sector_row" } },
-        "companies": { "type": "array", "maxItems": 30, "items": { "$ref": "#/definitions/company" } },
+        "views": { "type": "array", "minItems": 1, "maxItems": 60, "items": { "$ref": "#/definitions/view" } },
+        "sectors": { "type": "array", "minItems": 2, "maxItems": 40, "items": { "$ref": "#/definitions/sector_row" } },
+        "companies": { "type": "array", "maxItems": 60, "items": { "$ref": "#/definitions/company" } },
         "what_would_change_it": { "type": "array", "minItems": 1, "maxItems": 8, "items": { "$ref": "#/definitions/change_trigger" } },
         "hype_cycle": { "$ref": "#/definitions/theme_hype" },
         "first_seen": { "type": "string", "format": "date" },
