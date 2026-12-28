@@ -203,35 +203,66 @@ test('not published, refused, unreachable and a failed refresh are each said pla
   await expect(bar.getByText('A newer board could not be loaded', { exact: false })).toHaveCount(0)
 })
 
-test('an event check takes the stage and one link returns to the themes', async ({ page, context }) => {
+test('the store decides what takes the stage, and the check it selects by itself stays behind the themes', async ({ page, context }) => {
   await serveBoard(context, () => ({ json: okRead }))
+  await context.route('**/api/screener/run?*', (route) => route.fulfill({ json: { modules: {}, runRoot: 'screener/signals/SIG-TEST-1' } }))
   await page.goto('/e2e/themes.html')
-  const bar = page.getByRole('navigation', { name: 'Investor themes' })
-  await expect(bar).toBeVisible()
-  await expect(bar.getByRole('button', { name: /Open the event check/ })).toHaveCount(0)
+  const bar = () => page.getByRole('navigation', { name: 'Investor themes' })
+  const checks = page.getByTestId('checks-view')
+  const back = page.getByRole('button', { name: '← Themes' })
+  await expect(bar()).toBeVisible()
+  await expect(bar().getByRole('button', { name: /event check|check is running/ })).toHaveCount(0)
 
+  // The live landing: the store's landing flag is up, and the bootstrap then selects the newest signal by
+  // itself. That is not the reader asking for it — the themes stay, with one link to the check.
+  await page.evaluate(() => window.__deskStore!.setState({ ideasOpen: true }))
   await page.evaluate(() => window.__deskStore!.setState({ scSelectedSignal: 'SIG-TEST-1' }))
-  await expect(page.getByTestId('checks-view')).toBeVisible()
-  await expect(bar).toHaveCount(0)
-  await page.getByRole('button', { name: '← Themes' }).click()
+  await expect(bar().getByRole('button', { name: 'Open the event check ▸' })).toBeVisible()
+  await expect(checks).toHaveCount(0)
+
+  // A check queued or running on it is said on the link, still without taking the stage.
+  await page.evaluate(() => window.__deskStore!.setState({ scRuntime: { 'signal-gate/01_intake': { status: 'running' } } }))
+  await expect(bar().getByRole('button', { name: 'A check is running. Open it ▸' })).toBeVisible()
+  await expect(checks).toHaveCount(0)
+  await page.evaluate(() => window.__deskStore!.setState({ scRuntime: {} }))
+
+  // The reader opens it; one link returns to the themes.
+  await bar().getByRole('button', { name: 'Open the event check ▸' }).click()
+  await expect(checks).toBeVisible()
+  await expect(bar()).toHaveCount(0)
+  await back.click()
   await expect(page.getByRole('article')).toBeVisible()
-  await page.getByRole('navigation', { name: 'Investor themes' }).getByRole('button', { name: /Open the event check/ }).click()
-  await expect(page.getByTestId('checks-view')).toBeVisible()
 
-  // When the check is cleared from elsewhere, the themes come back by themselves.
-  await page.evaluate(() => window.__deskStore!.setState({ scSelectedSignal: null }))
-  await expect(page.getByRole('navigation', { name: 'Investor themes' })).toBeVisible()
-  await expect(page.getByTestId('checks-view')).toHaveCount(0)
+  // An explicit open of the SAME signal from elsewhere (a replay, a resumed conversation) takes the stage.
+  await page.evaluate(() => window.__deskStore!.getState().scSelectSignal('SIG-TEST-1', undefined, true))
+  await expect(checks).toBeVisible()
 
-  // An opened company takes the stage; going back closes it, so opening the same one again works.
+  // From the run view an opened company takes the stage, and closing it returns to the run view.
   const openCompany = () => page.evaluate(() => window.__deskStore!.getState().scFocusCompany({ name: 'Example Industries', ticker: null }))
+  const closeCompany = () => page.evaluate(() => window.__deskStore!.getState().scFocusCompany(null))
   await openCompany()
-  await expect(page.getByRole('navigation', { name: 'Investor themes' })).toHaveCount(0)
-  await page.getByRole('button', { name: '← Themes' }).click()
+  await expect(checks).toHaveCount(0)
+  await expect(back).toBeVisible()
+  await closeCompany()
+  await expect(checks).toBeVisible()
+
+  // From the themes, a company closed from inside its own reader returns to the themes — not to the
+  // check that happens to be selected.
+  await back.click()
+  await expect(page.getByRole('article')).toBeVisible()
+  await openCompany()
+  await expect(bar()).toHaveCount(0)
+  await closeCompany()
+  await expect(bar()).toBeVisible()
+  await expect(checks).toHaveCount(0)
+
+  // "← Themes" closes what was open, so opening the same company again brings it back.
+  await openCompany()
+  await back.click()
   await expect(page.getByRole('article')).toBeVisible()
   expect(await page.evaluate(() => window.__deskStore!.getState().scFocusedCompany)).toBeNull()
   await openCompany()
-  await expect(page.getByRole('button', { name: '← Themes' })).toBeVisible()
+  await expect(back).toBeVisible()
 })
 
 test('the app opens on the themes desk only when the swarm says it has a themes board', async ({ page }) => {
@@ -239,25 +270,55 @@ test('the app opens on the themes desk only when the swarm says it has a themes 
   const { origin } = new URL(test.info().project.use.baseURL!)
   let declared = true
   let boardReads = 0
+  let releaseSwarms!: () => void
+  let swarmsHeld = new Promise<void>((done) => { releaseSwarms = done })
+  // The shell the engine serves: it announces the desk only for a swarm that declares the board.
   await page.route(origin + '/', async (route) => {
     const response = await route.fetch()
-    await route.fulfill({ response, body: liveDesktopShell(await response.text(), null) })
+    await route.fulfill({ response, body: liveDesktopShell(await response.text(), null, { themeDesk: declared }) })
   })
-  await page.route('**/api/swarms', (route) => route.fulfill({ json: [{
-    id: 'screener', label: 'Screener', color: '#2bb3bd', unit: 'signal', order: 2, layout: 'flow',
-    ...(declared ? { themeBoard: { refreshCommand: '/screener:themes' } } : {}),
-  }] }))
+  await page.route('**/api/swarms', async (route) => {
+    await swarmsHeld
+    await route.fulfill({ json: [{
+      id: 'screener', label: 'Screener', color: '#2bb3bd', unit: 'signal', order: 2, layout: 'flow',
+      ...(declared ? { themeBoard: { refreshCommand: '/screener:themes' } } : {}),
+    }] })
+  })
   await page.route('**/api/swarm/theme-board?*', (route) => { boardReads++; return route.fulfill({ json: okRead }) })
+  // A screener with one saved signal, so the bootstrap selects it by itself as it does on the live engine.
+  await page.route('**/api/swarm?swarm=screener*', (route) => route.fulfill({ json: {
+    modules: [], masterSynthesizer: { name: '', description: '' }, totals: { modules: 0, agents: 0, specialists: 0, synthesis: 0 },
+    swarm: { id: 'screener', label: 'Screener', color: '#2bb3bd', unit: 'signal', layout: 'flow', order: 2 },
+  } }))
+  await page.route('**/api/screener/board', (route) => route.fulfill({ json: {
+    generated_at: null, inbox: [], theses: [], handoffs: [], counts: {}, live: [],
+    signals: [{ signal_id: 'SIG-TEST-1', headline: 'A saved signal', status: 'logged' }],
+  } }))
+  await page.route('**/api/screener/run?*', (route) => route.fulfill({ json: { modules: {}, runRoot: 'screener/signals/SIG-TEST-1' } }))
 
+  // While swarm discovery is still in flight the stage holds the desk's own loading frame: the tabbed
+  // workspace is never painted for the length of that round trip.
   await page.goto('/')
-  await expect(page.getByRole('navigation', { name: 'Investor themes' })).toBeVisible()
+  await expect(page.locator('.topbar')).toBeVisible()
+  await expect(page.getByRole('status', { name: 'Loading the themes board' })).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Companies to follow' })).toHaveCount(0)
+  expect(boardReads).toBe(0)
+  releaseSwarms()
+
+  const bar = page.getByRole('navigation', { name: 'Investor themes' })
+  await expect(bar).toBeVisible()
   await expect(page.getByRole('article').getByRole('heading', { level: 2 })).toHaveText(board.themes[0].title)
   await expect(page.getByRole('region', { name: 'Companies to follow' })).toHaveCount(0)
   expect(boardReads).toBeGreaterThan(0)
+  // The bootstrap has selected the saved signal (the link to it is there) and the themes are still on the stage.
+  await expect(bar.getByRole('button', { name: 'Open the event check ▸' })).toBeVisible()
+  await expect(page.getByRole('article').getByRole('heading', { level: 2 })).toHaveText(board.themes[0].title)
+  await expect(page.getByRole('button', { name: '← Themes' })).toHaveCount(0)
 
   // An engine that does not declare the board (an older one, mid-deploy): the previous stage, no desk, no board request.
   declared = false
   boardReads = 0
+  swarmsHeld = Promise.resolve()
   await page.reload()
   await expect(page.locator('.topbar')).toBeVisible()
   await expect(page.getByRole('region', { name: 'Companies to follow' })).toBeVisible()

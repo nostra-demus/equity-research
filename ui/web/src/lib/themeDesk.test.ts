@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import {
-  SOURCE_KIND_GROUP_LABEL, SOURCE_STATUS_LABEL, boardAgeDays, boardCounts, checkThemeBoardRead, sectorsOnSide, sourceGroups, sourceNames, stanceLine, viewsBySourceKind,
+  SOURCE_KIND_GROUP_LABEL, SOURCE_STATUS_LABEL, boardAgeDays, boardCounts, checkThemeBoardRead, foldedCount, sectorsOnSide, sourceGroups, sourceNames, stanceLine, viewsBySourceKind,
 } from './themeDesk'
 import {
   GICS_SECTORS, SOURCE_KINDS, SOURCE_STATUSES, parseThemeBoard, parseTrustedSources, themeTally, type InvestorTheme, type ThemeBoard, type ThemeSource,
@@ -150,6 +150,25 @@ for (const theme of board.themes) {
   assert.ok(stray && stray.why_trusted === null && stray.free_access === null && stray.status === board.sources[0].status)
   assert.equal(without.length, trusted.length)
   assert.equal(boardCounts(sourceGroups(board, [])).listed, board.sources.length, 'with no trusted list the board\'s own sources are still listed')
+}
+
+// ---- the fold in "who says what" can only tuck away agreement ----
+{
+  const stances = (challenges: number, mixed: number, supports: number) => [
+    ...Array.from({ length: challenges }, () => ({ stance: 'challenges' as const })),
+    ...Array.from({ length: mixed }, () => ({ stance: 'mixed' as const })),
+    ...Array.from({ length: supports }, () => ({ stance: 'supports' as const })),
+  ]
+  assert.equal(foldedCount(stances(0, 0, 9), 4), 4, 'all agree: the fold keeps its ordinary four')
+  assert.equal(foldedCount(stances(1, 1, 7), 4), 4, 'two dissenters and two who agree')
+  assert.equal(foldedCount(stances(2, 4, 3), 4), 6, 'six dissenters: every one stays on screen, only agreement is folded')
+  assert.equal(foldedCount(stances(3, 4, 0), 4), 7, 'nothing but dissent: nothing is left to fold')
+  assert.equal(foldedCount(stances(1, 0, 1), 4), 4, 'a short group is never folded (the caller compares against its length)')
+  // The groups come dissent-first, so "the first N" really is every dissenter: hold the ordering this relies on.
+  for (const theme of board.themes) for (const group of viewsBySourceKind(theme, board.sources)) {
+    const keep = foldedCount(group.sources, 4)
+    assert.ok(group.sources.slice(keep).every((s) => s.stance === 'supports'), `${theme.theme_id} / ${group.kind}: a dissenting source would be folded away`)
+  }
 }
 
 // ---- how old the board is ----

@@ -5,7 +5,7 @@
 
 import { useMemo, useState } from 'react'
 import { useStore } from '../../lib/store'
-import { sectorsOnSide, sourceNames, stanceLine, STANCE_LABEL, viewsBySourceKind, type SectorGroup, type SourceViews, type ViewGroup } from '../../lib/themeDesk'
+import { foldedCount, sectorsOnSide, sourceNames, stanceLine, STANCE_LABEL, viewsBySourceKind, type SectorGroup, type SourceViews, type ViewGroup } from '../../lib/themeDesk'
 import {
   CATEGORY_LABEL, CONSENSUS_LABEL, CONSENSUS_MEANING, HYPE_PHASE_LABEL, TIME_TO_PLATEAU_LABEL, formatLooseDate,
   type ClaimBasis, type CompanySide, type InvestorTheme, type ThemeBoard, type ThemeSource, type ThemeTally, type ViewStance,
@@ -107,9 +107,11 @@ function ViewGroupBlock({ group, filter }: { group: ViewGroup; filter: 'all' | V
   const [open, setOpen] = useState(false)
   const members = filter === 'all' ? group.sources : group.sources.filter((s) => s.stance === filter)
   if (!members.length) return null
-  // A stance filter is the reader asking for a specific set — never fold it.
-  const folded = filter === 'all' && !open && members.length > GROUP_FOLD
-  const shown = folded ? members.slice(0, GROUP_FOLD) : members
+  // A stance filter is the reader asking for a specific set — never fold it. Unfiltered, the fold keeps
+  // every source that disagrees or is in two minds (they are listed first) and tucks away only agreement.
+  const keep = foldedCount(members, GROUP_FOLD)
+  const foldable = filter === 'all' && members.length > keep
+  const shown = foldable && !open ? members.slice(0, keep) : members
   return (
     <div className="treader__group">
       <h4>
@@ -120,7 +122,7 @@ function ViewGroupBlock({ group, filter }: { group: ViewGroup; filter: 'all' | V
         <p className="treader__note">Venture capital firms invest in private companies, not listed markets. Their views are shown here apart from the others and do not count toward this theme's label.</p>
       )}
       <ul className="treader__sources">{shown.map((entry) => <SourceCard key={entry.source.source_id} entry={entry} />)}</ul>
-      {filter === 'all' && members.length > GROUP_FOLD && (
+      {foldable && (
         <button type="button" className="treader__more" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
           {open ? 'Show fewer' : `Show all ${members.length} sources`}
         </button>

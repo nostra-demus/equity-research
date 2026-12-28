@@ -1,6 +1,6 @@
 import { DeferredPanel } from './components/DeferredPanel'
 import { UniverseWorkspace } from './components/screener/UniverseWorkspace'
-import { lazy, Suspense, useEffect, useMemo } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useStore } from './lib/store'
 import { CommandBar } from './components/CommandBar'
@@ -11,7 +11,8 @@ import { WatchComposer } from './components/watchlist/WatchComposer'
 import { effectiveResearchView } from './lib/researchView'
 import { GLOBE } from './components/swarm/globe/globe-consts'
 import { ScreenerField } from './components/screener/ScreenerField'
-import { ThemeDesk } from './components/screener/ThemeDesk'
+import { ThemeDesk, ThemeDeskPending } from './components/screener/ThemeDesk'
+import { themeDeskHinted } from './lib/screenerLanding'
 import { WireSurface } from './components/wire/WireSurface'
 import { FLOW_WIRE_CONFIG } from './components/wire/WireContext'
 import { deriveWireConfig } from './lib/wire'
@@ -209,8 +210,27 @@ function ResearchStage() {
 // checks" in the reader clears the event and the constellation takes over — one continuous flow:
 // see events → read one → run it → watch the orbs. The composition itself is the shared WireSurface;
 // this stage just supplies the flow config + the gauntlet as home.
+// How long the stage waits for swarm discovery when the live shell said the themes desk is coming.
+// Past this the previous stage renders as it always has, so an engine that cannot answer never leaves
+// a permanent skeleton.
+const THEME_DESK_HINT_WAIT_MS = 8_000
+
+/** True while the live shell has announced the themes desk and swarm discovery has not answered yet. */
+function useAwaitingThemeDesk(): boolean {
+  const discovered = useStore((s) => s.swarms.length > 0)
+  const [waiting, setWaiting] = useState(themeDeskHinted)
+  useEffect(() => {
+    if (!waiting) return
+    if (discovered) { setWaiting(false); return }
+    const timer = setTimeout(() => setWaiting(false), THEME_DESK_HINT_WAIT_MS)
+    return () => clearTimeout(timer)
+  }, [waiting, discovered])
+  return waiting && !discovered
+}
+
 function ScreenerStage() {
   const wireConfig = useActiveWireConfig()
+  const awaitingThemeDesk = useAwaitingThemeDesk()
   const activeSwarm = useStore((s) => s.activeSwarm)
   const label = useStore((s) => s.swarms.find((swarm) => swarm.id === s.activeSwarm)?.label ?? s.activeSwarm)
   const themeBoard = useStore((s) => s.swarms.find((swarm) => swarm.id === s.activeSwarm)?.themeBoard)
@@ -234,7 +254,13 @@ function ScreenerStage() {
   // workspace. Positive match only: an older server (or the static showcase) omits the key and the stage
   // below renders exactly as before (deploy-skew fail-closed). The desk keeps the run view reachable —
   // an opened event or a started check takes the stage, with one link back to the themes.
-  if (themeBoard) return <ThemeDesk swarmId={activeSwarm} refreshCommand={themeBoard.refreshCommand} config={config} checks={home} />
+  // Keyed by the swarm: another swarm's board, loading state and failure never carry over for a frame.
+  if (themeBoard) return <ThemeDesk key={activeSwarm} swarmId={activeSwarm} refreshCommand={themeBoard.refreshCommand} config={config} checks={home} />
+  // The swarm list is empty until discovery answers, so `themeBoard` cannot be known on the first frame.
+  // When the shell announced the desk, hold its skeleton instead of mounting the tabbed workspace (and
+  // starting its requests) for the length of one round trip. A hint only: the desk mounts above, on the
+  // manifest field, and nowhere else.
+  if (awaitingThemeDesk) return <ThemeDeskPending />
   return config.gauntlet ? <UniverseWorkspace events={<WireSurface config={config} home={home} />} /> : <WireSurface config={config} home={home} />
 }
 

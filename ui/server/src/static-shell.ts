@@ -14,9 +14,12 @@ import { isDiscoveryPage, type DiscoveryPage } from '../../shared/ideas-workspac
 const escapeHtml = (v: string) => v.replace(/[&<>"']/g, c =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
 
-/** Called only for the live desktop home document. Static assets, mobile and deep links stay generic. */
-export function liveDesktopShell(html: string, landing: DiscoveryPage | null): string {
-  const marker = '<script>window.__ENGINE_LIVE__=true;window.__SCREENER_HOME__=true</script>'
+/** Called only for the live desktop home document. Static assets, mobile and deep links stay generic.
+ *  `themeDesk`: the swarm served here declares a themes board, so its stage opens on the themes desk.
+ *  The shell then says so (a paint hint the browser uses to hold a neutral stage until swarm discovery
+ *  answers) and never paints the events preview, which is the first frame of a stage it no longer opens on. */
+export function liveDesktopShell(html: string, landing: DiscoveryPage | null, opts: { themeDesk?: boolean } = {}): string {
+  const marker = `<script>window.__ENGINE_LIVE__=true;window.__SCREENER_HOME__=true${opts.themeDesk ? ';window.__THEME_DESK_HOME__=true' : ''}</script>`
   // Begin the private request only for a saved Portfolio selection. Nothing from the account book
   // goes in the document, intermediary caches, persistent browser storage, or the static build.
   const preload = `<script>try{
@@ -28,6 +31,7 @@ export function liveDesktopShell(html: string, landing: DiscoveryPage | null): s
     }
   }catch(e){}</script>`
   html = html.replace('<head>', '<head>' + marker + preload)
+  if (opts.themeDesk) return html
   if (!landing || !isDiscoveryPage(landing) || landing.rows.some(row => row.kind !== 'event' || row.archive_reason !== null)) return html
   const json = JSON.stringify(landing).replace(/</g, '\\u003c')
   // A very large report family should take the normal API path, never hold up the document.

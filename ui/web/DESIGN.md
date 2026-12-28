@@ -227,12 +227,23 @@ in the pane, then the companies the sources name inside that theme.
   that fails keeps the board on screen and says so in the left bar; it never blanks the reader.
 - **Nothing is attributed loosely.** A sector row, trigger or hype placement either names its sources
   or carries the "Our inference" tag the board gave it. Stance is a glyph plus a word (✓ Agrees,
-  ✕ Disagrees, ≈ In two minds), never colour alone. Inside each group the sources that disagree are
-  listed first, so the "Show all" fold can only tuck away agreement. Venture capital firms are their own
+  ✕ Disagrees, ≈ In two minds), never colour alone. Inside each group the sources that disagree or
+  are in two minds are listed first and are never folded, however many there are: the "Show all" fold
+  keeps every one of them and can only tuck away agreement (`foldedCount`). Venture capital firms are their own
   group, with a note that they do not count toward the theme's label.
-- **The run view is still reachable.** Opening an event, focusing a company or selecting a check (from
-  the command bar, Activity or Ask) takes the stage; "← Themes" returns. The old tabs are not rendered
-  on the desk.
+- **The run view is still reachable, and the store decides when it shows.** The desk keeps no
+  navigation state of its own. It reads the store's with the tabbed stage's own precedence (company,
+  then event, then the landing, then the run view), and the themes stand where that stage puts its
+  landing. So the signal the bootstrap selects by itself stays behind the themes; an event, a company or
+  an explicit open of a check (a replay, a resumed conversation) takes the stage; closing an event or a
+  company returns to where it was opened from; "← Themes" returns to the landing. A check that is started
+  opens Activity as it always has, and the left bar says "A check is running. Open it". The old tabs are
+  not rendered on the desk.
+- **No frame of the tabbed workspace on load.** The swarm list is empty until discovery answers, so the
+  manifest field cannot be known on the first frame. The live shell therefore says when the swarm it
+  serves opens on the desk (`liveDesktopShell(..., { themeDesk })`, which also skips the events preview),
+  and the stage holds the desk's own loading frame until discovery answers, for at most 8 seconds. That
+  marker is a paint hint only: the desk still mounts on the manifest field and nowhere else.
 - **Hype cycle view.** The curve is our own drawing and carries no data; a theme's horizontal slot
   (phase, and early / mid / late) is the only thing plotted (`src/lib/hypeCurve.ts`). Themes that share
   a slot stack straight up and are never nudged sideways. Markers are HTML buttons over the SVG so they
@@ -243,7 +254,9 @@ in the pane, then the companies the sources name inside that theme.
   phase" and the Gartner reference table repeat every mark in words, with links and dates.
 - **Tests.** Pure logic: `src/lib/{themeDesk,hypeCurve}.test.ts`. Browser:
   `e2e/themes-desk.spec.ts` (frozen fixture `frameworks/screener/fixtures/theme_board.json`), including
-  the real App with and without the manifest field. Server: `ui/server/test/theme-board.test.ts`.
+  the real App with and without the manifest field. Server: `ui/server/test/theme-board.test.ts`
+  (which also holds the Python publish gate to being at least as strict as the serve gate on blank
+  text) and `static-shell.test.ts`.
 
 ---
 

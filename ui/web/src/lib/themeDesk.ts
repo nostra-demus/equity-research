@@ -87,6 +87,13 @@ export function viewsBySourceKind(theme: Pick<InvestorTheme, 'views'>, sources: 
   return groups
 }
 
+/** How many of a group's sources stay on screen while the group is folded. Sources that disagree or
+ *  are in two minds are listed first and are ALL kept, however many there are; sources that agree fill
+ *  what is left of `fold`. So a fold can only tuck away agreement, never dissent. */
+export function foldedCount(members: readonly Pick<SourceViews, 'stance'>[], fold: number): number {
+  return Math.max(fold, members.filter((m) => m.stance !== 'supports').length)
+}
+
 /** Group headings: the kind of source, in the plural. Venture capital is always named as such. */
 export const SOURCE_KIND_GROUP_LABEL: Record<SourceKind, string> = {
   asset_manager: 'Asset managers',

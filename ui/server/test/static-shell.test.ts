@@ -43,6 +43,23 @@ check('global events are readable without JS, untrusted text stays inert, and a 
   assert.match(liveDesktopShell(html, null), /Dashboard startup/)
   assert.doesNotMatch(liveDesktopShell(html, null), /No developing events|data-screener-style/)
 })
-const EXPECTED_CHECKS = 3
+check('a swarm that opens on the themes desk says so in the shell and never paints the events preview', () => {
+  const html = '<head><link rel="stylesheet" href="/example.css"></head><main aria-label="Dashboard startup">Loading</main>'
+  const at = '2026-10-01T12:00:00Z'
+  const page = { schema_version: 'ideas-workspace/v1', total: 1, hidden: 0, next_cursor: null, notices: [], projected_at: at, rows: [{
+    key: 'event-' + 'a'.repeat(24), kind: 'event', aliases: ['family:id'], sides: [], listings: { long: null, short: null },
+    updated_at: at, priority: 1, payload: {}, expired: false, archive_reason: null, archived_at: null, action_revision: null,
+    event: { title: 'A developing event', latest_change: 'It moved', implications: [], summary_status: 'reports_only', regions: [], topics: [], independent_stories: 1,
+      reports: [{ event_id: 'event', family: 'id', headline: 'A developing event', at, time_basis: 'source', publisher: 'Wire', url: 'https://example.com/report', stance: 'reported' }] } }] } as unknown as import('../../shared/ideas-workspace').DiscoveryPage
+  assert.match(liveDesktopShell(html, page), /Read Wire/, 'the same page does paint when the desk is not declared')
+  const desk = liveDesktopShell(html, page, { themeDesk: true })
+  assert.match(desk, /window\.__ENGINE_LIVE__=true;window\.__SCREENER_HOME__=true;window\.__THEME_DESK_HOME__=true/)
+  assert.match(desk, /Dashboard startup/)
+  assert.doesNotMatch(desk, /Read Wire|screener-first-page|data-screener-style/)
+  for (const plain of [liveDesktopShell(html, page), liveDesktopShell(html, null), liveDesktopShell(html, null, {})]) {
+    assert.doesNotMatch(plain, /__THEME_DESK_HOME__/, 'no hint unless the desk is declared')
+  }
+})
+const EXPECTED_CHECKS = 4
 assert.ok(passed >= EXPECTED_CHECKS, `only ${passed} checks ran, expected at least ${EXPECTED_CHECKS}`)
 console.log(`\nstatic-shell.test.ts: ${passed} checks passed`)

@@ -1,8 +1,8 @@
 // The themes desk — the front page of a swarm whose manifest declares `theme_board:` (ui/web/DESIGN.md
 // "Themes desk"). One reading surface: the themes sit in the left bar, the reader studies one at a time,
 // and the companies the sources name are inside each theme. It replaces the old tabbed workspace as what
-// the stage OPENS on; none of that machinery is deleted — an event that is opened or a check that is
-// started from the command bar still takes the stage (the "work" view below), with one link back.
+// the stage OPENS on; none of that machinery is deleted — an event, a company or a check the reader
+// opens still takes the stage (the "work" view below), with one link back.
 //
 // The desk only READS the published board (GET /api/swarm/theme-board). It launches nothing: a theme is
 // not a signal and cannot be run, promoted or locked.
@@ -94,30 +94,25 @@ export function ThemeDesk({ swarmId, refreshCommand, config, checks }: {
     return () => { alive.current = false; clearInterval(timer); document.removeEventListener('visibilitychange', onVisible) }
   }, [load])
 
-  // ---- the "work" view: an opened event, a focused company or a selected check takes the stage ----
+  // ---- the "work" view: an opened event, a focused company or an opened check takes the stage ----
+  // The desk keeps no navigation state of its own. It reads the store's, with the same precedence the
+  // tabbed stage uses (company, then event, then the landing, then the run view), and the themes stand
+  // where that stage puts its landing. So the signal the bootstrap selects by itself stays behind the
+  // themes, an explicit open (a replay, a resumed conversation) takes the stage, and closing an event
+  // returns to wherever the reader opened it from.
   const signal = useStore((s) => s.scSelectedSignal)
   const event = useStore((s) => s.scSelectedEvent)
   const focusedCompany = useStore((s) => s.scFocusedCompany)
-  const [working, setWorking] = useState(false)
-  const seen = useRef({ signal, event: event?.event_id ?? null, company: focusedCompany?.name ?? null })
-  useEffect(() => {
-    const now = { signal, event: event?.event_id ?? null, company: focusedCompany?.name ?? null }
-    const was = seen.current
-    seen.current = now
-    // Only a CHANGE to something opens the work view — whatever was already selected when the desk
-    // mounted stays behind the themes until the reader asks for it. When the last open thing is closed
-    // from inside the work view (the event reader's own close), the themes come back by themselves.
-    if ((now.signal && now.signal !== was.signal) || (now.event && now.event !== was.event) || (now.company && now.company !== was.company)) setWorking(true)
-    else if (!now.signal && !now.event && !now.company) setWorking(false)
-  }, [signal, event, focusedCompany])
-  const selectEvent = useStore((s) => s.scSelectEvent)
-  const focusCompany = useStore((s) => s.scFocusCompany)
-  // Going back closes the event or company that was open, so opening the same one again brings the
-  // work view back. A selected check stays selected (it may be running) and keeps a link in the left bar.
-  const backToThemes = () => {
-    setWorking(false)
-    if (event) selectEvent(null)
-    if (focusedCompany) focusCompany(null)
+  const landing = useStore((s) => s.ideasOpen || s.calendarOpen || s.themesView !== null)
+  const checkRunning = useStore((s) => Object.values(s.scRuntime).some((r) => r.status === 'running' || r.status === 'queued'))
+  const working = !!focusedCompany || !!event || (!!signal && !landing)
+  // Back to the landing: the store's own action closes the open event and company with it.
+  const backToThemes = () => useStore.getState().openIdeas()
+  const openChecks = () => {
+    const s = useStore.getState()
+    if (s.calendarOpen) s.closeCalendar()
+    if (s.themesView !== null) s.closeThemes()
+    s.closeIdeas()
   }
 
   if (working) {
@@ -141,7 +136,7 @@ export function ThemeDesk({ swarmId, refreshCommand, config, checks }: {
       <Desk
         swarmId={swarmId} board={read.board} trusted={read.trusted} refreshCommand={read.refresh_command ?? refreshCommand}
         loadedAt={loadedAt} refreshFailure={failure} onRetry={() => void load(false)} busy={busy}
-        onOpenChecks={signal ? () => setWorking(true) : null}
+        onOpenChecks={signal ? openChecks : null} checkRunning={checkRunning}
       />
     )
   }
@@ -177,6 +172,11 @@ export function ThemeDesk({ swarmId, refreshCommand, config, checks }: {
   )
 }
 
+/** The desk's loading frame, for the stage to hold while it is still learning that the desk is coming. */
+export function ThemeDeskPending() {
+  return <div className="tdesk tdesk--blank"><DeskSkeleton /></div>
+}
+
 function DeskSkeleton() {
   return (
     <div className="tdesk__skeleton" role="status" aria-label="Loading the themes board">
@@ -186,7 +186,7 @@ function DeskSkeleton() {
   )
 }
 
-function Desk({ swarmId, board, trusted, refreshCommand, loadedAt, refreshFailure, onRetry, busy, onOpenChecks }: {
+function Desk({ swarmId, board, trusted, refreshCommand, loadedAt, refreshFailure, onRetry, busy, onOpenChecks, checkRunning }: {
   swarmId: string
   board: ThemeBoard
   trusted: TrustedSource[]
@@ -196,6 +196,8 @@ function Desk({ swarmId, board, trusted, refreshCommand, loadedAt, refreshFailur
   onRetry: () => void
   busy: boolean
   onOpenChecks: (() => void) | null
+  /** A check is queued or running on the selected signal: the link says so. */
+  checkRunning: boolean
 }) {
   const [pane, setPaneState] = useState<Pane>(() => savedPane(swarmId) ?? { kind: 'theme', id: board.themes[0]?.theme_id ?? '' })
   const setPane = useCallback((next: Pane) => {
@@ -280,7 +282,7 @@ function Desk({ swarmId, board, trusted, refreshCommand, loadedAt, refreshFailur
 
         {onOpenChecks && (
           <div className="tdesk__barfoot">
-            <button type="button" className="tdesk__inline" onClick={onOpenChecks}>Open the event check ▸</button>
+            <button type="button" className="tdesk__inline" onClick={onOpenChecks}>{checkRunning ? 'A check is running. Open it ▸' : 'Open the event check ▸'}</button>
           </div>
         )}
       </nav>

@@ -8188,9 +8188,9 @@ if (fs.existsSync(WEB_DIST)) {
     const screenerSwarm = rel === 'index.html' && req.url === '/' ? listSwarms().find(s => s.id === 'screener') : undefined
     if (screenerSwarm) {
       // The events preview is the first paint of the tabbed workspace. A swarm that declares a themes
-      // board opens on the themes desk instead, so painting that preview first would flash a page the
-      // stage no longer opens on — skip it (the live marker and the generic startup shell are kept).
-      const shell = liveDesktopShell(html, screenerSwarm.themeBoard ? null : screenerLanding.peek())
+      // board opens on the themes desk instead, so the shell skips that preview and tells the browser
+      // which stage is coming (the live marker and the generic startup shell are kept).
+      const shell = liveDesktopShell(html, screenerLanding.peek(), { themeDesk: !!screenerSwarm.themeBoard })
       return reply.header('cache-control', 'private, no-store').type('text/html').send(shell)
     }
     html = html.replace('</head>', '<script>window.__ENGINE_LIVE__=true</script></head>')
