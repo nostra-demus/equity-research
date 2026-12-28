@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T10:43:57Z",
+  "generated_at": "2026-12-28T10:50:03Z",
   "inbox": [
     {
       "inbox_id": "INB-20261228-383",
@@ -239,6 +239,55 @@
           "name": "China Jinmao Holdings Group Limited",
           "ticker": "00817",
           "listing_country": "HK"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261228-420",
+      "headline": "Retal signs development agreements for SAR 3.2bn King Salman Park project",
+      "headline_en": null,
+      "url": "https://english.mubasher.info/news/21595293/Retal-signs-development-agreements-for-SAR-3-2bn-King-Salman-Park-project",
+      "source_name": "Mubasher — Saudi Tadawul (TDWL) News, English",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-28T09:29:14Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "Retal Urban Development signed development agreements for a project valued at SAR 3.2 billion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Retal Urban Development signed development agreements for a project valued at SAR 3.2 billion.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Retal Urban Development",
+          "ticker": null,
+          "listing_country": null
         }
       ],
       "size_bucket": "mid",
@@ -1394,6 +1443,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261228-401",
+      "headline": "South Korea Says U.S. Airstrike on Cuba Will Have Limited Impact on Korean Firms",
+      "headline_en": null,
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284794",
+      "source_name": "Business Korea — All English Articles",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-28T12:57:20Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "U.S. military airstrike on Cuba is a geopolitical escalation affecting global markets, though South Korea expects limited impact on Korean firms.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "U.S. military airstrike on Cuba is a geopolitical escalation affecting global markets, though South Korea expects limited impact on Korean firms.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 13,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261228-296",
       "headline": "Raketen auf Havanna: Trump bestätigt Militärschlag: USA haben Kuba angegriffen",
       "headline_en": "Missiles on Havana: Trump confirms military strike: USA have attacked Cuba",
@@ -1856,104 +1948,6 @@
         {
           "name": "Zhenro Services",
           "ticker": "06958",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-379",
-      "headline": "TESSON HOLDINGS (01201): DOCUMENT ON DISPLAY - MAJOR TRANSACTION",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1228/2026122800689.htm",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-28T09:51:00Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "Tesson Holdings is displaying documents related to a major transaction.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Tesson Holdings is displaying documents related to a major transaction.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tesson Holdings",
-          "ticker": "01201",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-387",
-      "headline": "PKU RESOURCES (00618): DISCLOSEABLE TRANSACTION DISPOSAL OF A SUBSIDIARY",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1228/2026122800606.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-28T09:33:00Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "PKU Resources announced a discloseable transaction involving the disposal of a subsidiary.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "PKU Resources announced a discloseable transaction involving the disposal of a subsidiary.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "PKU Resources",
-          "ticker": "00618",
           "listing_country": "CN"
         }
       ],
@@ -368050,9 +368044,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 49361,
-    "news_picked_today": 623,
-    "news_dropped_today": 10310
+    "news_seen_today": 49572,
+    "news_picked_today": 658,
+    "news_dropped_today": 10395
   },
   "book_momentum": {
     "live_count": 8,
