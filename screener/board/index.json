@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T05:50:00Z",
+  "generated_at": "2026-12-28T06:00:11Z",
   "inbox": [
     {
       "inbox_id": "INB-20261228-185",
@@ -1339,6 +1339,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261228-214",
+      "headline": "‎SASCO presses ahead with SAR500M-plus property disposal plan",
+      "headline_en": null,
+      "url": "https://www.argaam.com/en/article/articledetail/id/1963941",
+      "source_name": "Argaam — Main News (English)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-28T08:54:00Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "SASCO is proceeding with a property disposal plan valued at over SAR 500 million.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "SASCO is proceeding with a property disposal plan valued at over SAR 500 million.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 62,
+      "rank_factors": {
+        "materiality": 62,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 8,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna",
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Saudi Automotive Services Co.",
+          "ticker": "SASCO",
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261228-145",
       "headline": "Yes Bank shares gain 4% after SMFG says considering acquiring 'additional shares'",
       "headline_en": null,
@@ -1383,6 +1433,56 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261228-211",
+      "headline": "'No shutdown plans': SpiceJet chief vows to fight for survival, promises salaries first from new funds",
+      "headline_en": null,
+      "url": "https://www.businesstoday.in/latest/corporate/story/no-shutdown-plans-spicejet-chief-vows-to-fight-for-survival-promises-salaries-first-from-new-funds-575862-2026-12-28?utm_source=rssfeed",
+      "source_name": "Business Today",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-28T05:41:35Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "SpiceJet's chief denies shutdown plans and prioritizes salaries from new funds amid survival struggles.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "SpiceJet's chief denies shutdown plans and prioritizes salaries from new funds amid survival struggles.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1886,105 +1986,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-184",
-      "headline": "LS Electric ramps up US AI power business",
-      "headline_en": null,
-      "url": "https://www.koreaherald.com/article/10981720",
-      "source_name": "The Korea Herald — All News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T05:06:26Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "LS Electric is expanding its US AI power business, indicating a strategic growth initiative.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "LS Electric is expanding its US AI power business, indicating a strategic growth initiative.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "capex",
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "LS Electric",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-144",
-      "headline": "Dr. Reddy's shares reverse early losses, gain after CEO exit; Nomura retains optimistic stance",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/dr-reddys-laboratories-share-price-ceo-erez-israeli-steps-down-last-day-operational-impact-nomura-says-buy-20061226.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T03:54:24Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "Shares rose following the exit of the CEO, suggesting market approval of the leadership change.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Shares rose following the exit of the CEO, suggesting market approval of the leadership change.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "executive_exit",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "executive_exit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Dr. Reddy's",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -368081,9 +368082,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2284,
-    "news_picked_today": 301,
-    "news_dropped_today": 1983
+    "news_seen_today": 2348,
+    "news_picked_today": 307,
+    "news_dropped_today": 2041
   },
   "book_momentum": {
     "live_count": 8,
