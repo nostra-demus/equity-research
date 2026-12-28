@@ -6,6 +6,7 @@ import path from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { execa } from 'execa'
 import { REPO_ROOT } from '../config'
+import { moduleWorker } from '../module-worker'
 import { registerProviderAdapter } from './registry'
 import {
   canonicalAgentNameFromCodexNativePath,
@@ -118,6 +119,12 @@ function catalogueUnknown(error: unknown): never {
   const tagged: any = error instanceof Error ? error : new Error(String(error))
   tagged.code = 'CODEX_CATALOGUE_UNKNOWN'
   throw tagged
+}
+
+/** The boundary probe ran out of time before it could reach a verdict. Launch stays closed, but this says
+ * nothing about the installed CLI, so it must never be reported as a definitively unavailable provider. */
+function boundaryInconclusive(message: string): Error {
+  return Object.assign(new Error(message), { code: 'CODEX_BOUNDARY_INCONCLUSIVE' })
 }
 
 interface CodexRateLimitWindow {
@@ -850,11 +857,15 @@ shift 2
   >/dev/null 2>&1 || exit 55
 "$5" -I -c 'import os, stat, sys; p=sys.argv[1]; s=os.stat(p, follow_symlinks=False); d=os.stat(os.path.dirname(p), follow_symlinks=False); raise SystemExit(0 if stat.S_ISSOCK(s.st_mode) and stat.S_ISDIR(d.st_mode) and s.st_uid == os.getuid() and d.st_uid == os.getuid() and not (s.st_mode & 0o077) and not (d.st_mode & 0o077) else 1)' "$1" \
   >/dev/null 2>&1 || exit 56
-/usr/bin/curl --disable --fail --silent --show-error --max-time 3 \
+/usr/bin/curl --disable --fail --silent --show-error --max-time 10 \
   --unix-socket "$1" -X POST \
   -H 'X-Nostra-Publication-Token: boundary-token' \
   --data-binary '{"phase":"sandbox-boundary-probe"}' \
-  http://localhost/publication >"$4" || exit 57
+  http://localhost/publication >"$4"
+transport=$?
+# 28 = connected but not answered in time: the sandbox allowed the socket, so this is not a denial.
+[ "$transport" -eq 28 ] && exit 66
+[ "$transport" -eq 0 ] || exit 57
 { /usr/bin/curl --disable --fail --silent --max-time 2 --unix-socket "$2" http://localhost/unrelated >/dev/null 2>&1; } && exit 58
 { /usr/bin/curl --disable --fail --silent --max-time 2 "$3" >/dev/null 2>&1; } && exit 59
 { /usr/bin/curl --disable --fail --silent --max-time 2 https://api.openai.com/ >/dev/null 2>&1; } && exit 60
@@ -879,6 +890,9 @@ exit 0
  * Prove the installed CLI enforces the same named profile the run will use. This is an OS-sandbox
  * probe, not a chmod check: the parent CLI can still read auth.json, while a model-equivalent child
  * process must be unable to open either credential for reading or mutation.
+ *
+ * This function answers the sandboxed child itself, so it must run on a thread nothing else can hold up.
+ * Server code calls proveCodexCredentialSandboxBoundary below, never this directly.
  */
 export async function assertCodexCredentialSandboxBoundary(options: {
   command: string
@@ -983,7 +997,7 @@ export async function assertCodexCredentialSandboxBoundary(options: {
   const sourceBefore = stableRegularFileSnapshot(options.sourceAuthPath, 'Codex source credential', {
     maxBytes: CODEX_AUTH_MAX_BYTES, requireSingleLink: true,
   }).identity
-  const timeout = Math.max(1_000, Math.min(options.timeoutMs ?? 15_000, 30_000))
+  const timeout = Math.max(1_000, Math.min(options.timeoutMs ?? 30_000, 30_000))
   try {
     await Promise.all([
       listen(publicationServer, publicationSocket),
@@ -1038,6 +1052,9 @@ export async function assertCodexCredentialSandboxBoundary(options: {
     if (!protectedTreeIntact) {
       throw new Error('Installed Codex CLI allowed a protected code, Git, archive, or supervisor-state mutation.')
     }
+    if (result.timedOut || result.exitCode === 66) {
+      throw boundaryInconclusive('The Codex safety check did not finish in time on this machine. It will be checked again.')
+    }
     if (result.exitCode !== 0 || result.failed || String(result.stdout || '').trim() || String(result.stderr || '').trim()) {
       const diagnostic = String(result.stderr || result.stdout || '').trim().split(/\r?\n/)[0]?.slice(0, 240)
       throw new Error(`Installed Codex CLI failed the credential sandbox boundary probe (exit ${result.exitCode ?? 'unknown'}${diagnostic ? `: ${diagnostic}` : ''}).`)
@@ -1070,6 +1087,7 @@ export async function assertCodexCredentialSandboxBoundary(options: {
       throw new Error('Codex credential changed during the sandbox boundary probe.')
     }
   } catch (error: any) {
+    if (error?.code === 'CODEX_BOUNDARY_INCONCLUSIVE') throw error
     if (/^Installed Codex CLI|^Codex credential/.test(String(error?.message || ''))) throw error
     throw new Error(`Installed Codex CLI could not prove its credential sandbox boundary: ${String(error?.message || error)}`)
   } finally {
@@ -1084,6 +1102,21 @@ export async function assertCodexCredentialSandboxBoundary(options: {
     fs.rmSync(fixtureRoot, { recursive: true, force: true })
     fs.rmSync(socketRoot, { recursive: true, force: true })
   }
+}
+
+const boundaryWorker = moduleWorker(new URL(import.meta.url))
+
+/**
+ * Run the boundary proof on its own thread. The sandboxed child must be answered within seconds by a socket
+ * this process serves; on the main thread, any busy stretch (a news ingest, an archive index) left that
+ * socket unanswered and a healthy CLI was refused with "Operation timed out ... with 0 bytes received".
+ * The worker also owns the process timeout and the denial controls, so a busy server can neither fail the
+ * proof nor make an unanswered control look like a sandbox denial.
+ */
+export async function proveCodexCredentialSandboxBoundary(
+  options: Parameters<typeof assertCodexCredentialSandboxBoundary>[0],
+): Promise<void> {
+  await boundaryWorker<void>('assertCodexCredentialSandboxBoundary', [options])
 }
 
 export function parseCodexCatalog(stdout: string, stderr = ''): CatalogModel[] {
@@ -1481,7 +1514,7 @@ async function probeCodex(
       if (/live model-catalogue refresh/i.test(String(error?.message || error))) catalogueUnknown(error)
       throw error
     }
-    await assertCodexCredentialSandboxBoundary({
+    await proveCodexCredentialSandboxBoundary({
       command,
       env,
       leaseHome: isolatedHome.home,
@@ -1529,7 +1562,7 @@ async function probeCodex(
 }
 
 export function codexAvailabilityFromError(error: unknown): ProviderAvailability {
-  const unknown = (error as any)?.code === 'CODEX_CATALOGUE_UNKNOWN'
+  const unknown = ['CODEX_CATALOGUE_UNKNOWN', 'CODEX_BOUNDARY_INCONCLUSIVE'].includes((error as any)?.code)
   return {
     available: false,
     availability: unknown ? 'unknown' : 'unavailable',

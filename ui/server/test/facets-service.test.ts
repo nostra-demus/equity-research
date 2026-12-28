@@ -7,11 +7,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import {
-  closeFacetsWorkerForTests,
-  computeFacetsAsync,
-  invalidateAndWarmFacets,
-} from '../src/news/facets-service'
+import { computeFacetsAsync, invalidateAndWarmFacets } from '../src/news/facets-service'
 import type { FeedItem } from '../src/news/types'
 
 const repo = fs.mkdtempSync(path.join(os.tmpdir(), 'facets-service-'))
@@ -27,15 +23,25 @@ const item = (eventId: string, country: string, headline: string): FeedItem => (
   issuer_linkage: 'primary', companies: [], size_bucket: 'unknown', dedup_status: 'new', inboxed: true,
 })
 
-try {
-  fs.mkdirSync(inbox, { recursive: true })
-  fs.writeFileSync(firehose, `${JSON.stringify(item('EVT-WORKER-1', 'AE', 'UAE company expands'))}\n`)
+fs.mkdirSync(inbox, { recursive: true })
+fs.writeFileSync(firehose, `${JSON.stringify(item('EVT-WORKER-1', 'AE', 'UAE company expands'))}\n`)
 
-  let eventLoopTurnRan = false
-  const firstBuild = computeFacetsAsync(repo, {})
-  setImmediate(() => { eventLoopTurnRan = true })
-  const first = await firstBuild
-  assert.equal(eventLoopTurnRan, true, 'the main event loop advances while the archive worker builds')
+// A worker thread has its own copy of node:fs, so any archive read seen HERE is the build running on the
+// server's thread. Counting an event-loop turn is not enough: it also passes when the worker fails to start
+// and a fallback then freezes this thread, which is exactly how the frozen engine went unnoticed.
+const mainThreadArchiveReads: string[] = []
+const fsAny = fs as any
+const originals = new Map<string, unknown>()
+for (const name of Object.keys(fsAny).filter((key) => /^(?:open|read|stat|lstat|exists).*Sync$/.test(key))) {
+  originals.set(name, fsAny[name])
+  fsAny[name] = (...args: unknown[]) => {
+    if (typeof args[0] === 'string' && args[0].startsWith(inbox)) mainThreadArchiveReads.push(name)
+    return (originals.get(name) as (...values: unknown[]) => unknown).apply(fs, args)
+  }
+}
+
+try {
+  const first = await computeFacetsAsync(repo, {})
   assert.equal(first.total, 1)
   assert.equal(first.countries.find((row) => row.key === 'AE')?.count, 1)
 
@@ -48,8 +54,10 @@ try {
   assert.equal(refreshed.total, 2, 'ingest invalidation refreshes the complete filter universe')
   assert.equal(refreshed.countries.find((row) => row.key === 'US')?.count, 1)
 
+  assert.deepEqual(mainThreadArchiveReads, [], 'the archive is never read on the thread that serves requests')
+
   console.log('\nfacets-service.test.ts: 6 passed')
 } finally {
-  await closeFacetsWorkerForTests()
+  for (const [name, original] of originals) fsAny[name] = original
   fs.rmSync(repo, { recursive: true, force: true })
 }

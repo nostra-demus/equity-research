@@ -59,6 +59,13 @@ export function SignalIntake() {
     setNote(seed?.human_prompt_note || seed?.body_text || '')
   }, [open, seed])
 
+  // The start button below stays off while the provider is refused, so re-check an old refusal on opening
+  // instead of leaving a dead button until the page is reloaded. Only `open` may trigger it: the check itself
+  // changes the refusal text, so depending on that would check again after every answer, without end.
+  useEffect(() => {
+    if (open && providerProblem) void checkProvider(provider)
+  }, [open])
+
   const onSubmit = () => {
     if (!valid || providerProblem) return
     void submit({
