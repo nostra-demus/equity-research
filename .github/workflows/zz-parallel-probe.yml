@@ -1,0 +1,39 @@
+name: zz probe
+on: {push: {branches: [claude/project-thread-uumftq], paths: [".github/workflows/zz-parallel-probe.yml"]}}
+permissions: {contents: read}
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Unshallow
+        run: |
+          time git fetch --no-tags --no-recurse-submodules --unshallow --filter=blob:none origin "$GITHUB_SHA"
+          git rev-list --count HEAD; git config --get-regexp 'remote|partial'; ls -la .git/objects/pack
+      - name: Prefetch
+        shell: bash
+        run: |
+          time (git log --no-renames --format= --raw --no-abbrev -- 'screener/ledger/*.ndjson' | awk '$4 !~ /^0+$/ {print $4}' | sort -u >"$RUNNER_TEMP/v")
+          time git -c fetch.negotiationAlgorithm=noop fetch --no-tags --no-write-fetch-head --recurse-submodules=no --filter=blob:none --stdin origin <"$RUNNER_TEMP/v"
+          ls -la .git/objects/pack; git version; lscpu | grep -i 'model name\|L3\|^CPU(s)\|Thread'
+      - name: Time the parts
+        env: {GIT_TRACE: /tmp/trace.log}
+        run: |
+          F=screener/ledger/ideas.ndjson
+          time git rev-list --topo-order --parents HEAD -- $F | wc -l
+          time (git log --no-renames --format= --raw --no-abbrev -- $F | awk '{print $4}' | head -300 | git cat-file --batch --buffer | wc -c)
+          time (git log --no-renames --format= --raw --no-abbrev -- $F | awk '{print $4}' | tail -300 | git cat-file --batch --buffer | wc -c)
+          python3 - <<'P'
+          import sys,time; sys.path.insert(0,'scripts')
+          import memory_adapters as m
+          from pathlib import Path
+          root=str(Path('.').resolve())
+          for f in ['screener/ledger/events.ndjson','screener/ledger/conviction/checkpoints.ndjson','screener/ledger/conviction/conviction.ndjson','screener/ledger/ideas.ndjson']:
+              t=time.time(); r=m._git_line_commits(root,f); print(f,len(r),round(time.time()-t,1),flush=True)
+          src=[s for s in m.discover_legacy_sources(Path('.'))] if hasattr(m,'discover_legacy_sources') else []
+          paths=[s.as_posix() for s in src if m._classify(s.as_posix()) and m._classify(s.as_posix()).format=='json']
+          t=time.time(); print('json',len(paths),len(m._git_json_receipts(Path(root),paths)),round(time.time()-t,1),flush=True)
+          P
+          grep -c 'run_command.*fetch' /tmp/trace.log || true; grep 'run_command.*fetch' /tmp/trace.log | head -5 || true
