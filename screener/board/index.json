@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T09:31:15Z",
+  "generated_at": "2026-12-28T09:57:29Z",
   "inbox": [
     {
       "inbox_id": "INB-20261228-361",
@@ -1668,6 +1668,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261228-365",
+      "headline": "MIN XIN HOLD (00222): UPDATES ON POTENTIAL DISCLOSEABLE TRANSACTION - DISPOSAL OF EQUITY INTEREST THROUGH PUBLIC TENDER",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1228/2026122800510.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-28T09:08:00Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "Min Xin Holdings is updating on a potential discloseable transaction involving the disposal of equity interest via public tender.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "Min Xin Holdings is updating on a potential discloseable transaction involving the disposal of equity interest via public tender.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Min Xin Holdings",
+          "ticker": "00222",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261228-362",
       "headline": "TESSON HOLDINGS (01201): MAJOR TRANSACTION (1) THE ACQUISITION OF AND SUBSCRIPTION FOR SHARES OF THE HK TARGET COMPANY INVOLVING THE ALLOTMENT AND ISSUANCE OF CONSIDERATION SHARES UNDER SPECIFIC MANDATE; (2) PROVISION OF FINANCIAL ASSISTANCE; AND (3) PROPOSED APPOINTMENT OF EXECUTIVE DIRECTOR AND NOTICE OF SGM",
       "headline_en": null,
@@ -1900,55 +1949,6 @@
         {
           "name": "Yes Bank Limited",
           "ticker": "YESBANK",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-240",
-      "headline": "Sona BLW shares rise 3% on ₹149 crore capex approval to expand reducer gear capacity",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/sona-blw-share-price-149-crore-capex-plan-approval-reducer-gear-capacity-expansion-demand-impact-20061429.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T06:55:42Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "Sona BLW approved a 149 crore capex project to expand production capacity.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "Sona BLW approved a 149 crore capex project to expand production capacity.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Sona BLW Precision Forgings",
-          "ticker": null,
           "listing_country": "IN"
         }
       ],
@@ -368045,9 +368045,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 40029,
-    "news_picked_today": 561,
-    "news_dropped_today": 8740
+    "news_seen_today": 43875,
+    "news_picked_today": 565,
+    "news_dropped_today": 9768
   },
   "book_momentum": {
     "live_count": 8,
