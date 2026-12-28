@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T19:43:47Z",
+  "generated_at": "2026-12-28T19:53:45Z",
   "inbox": [
     {
       "inbox_id": "INB-20261228-565",
@@ -1044,6 +1044,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261228-570",
+      "headline": "ED Arrests Ninaniya Estates MD Prateik Rao In Rs 165-Crore Investors' Funds Diversion Case",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/business/ed-arrests-ninaniya-estates-md-prateik-rao-in-rs-165-crore-investors-funds-diversion-case-12523508#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-28T17:30:25Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "Enforcement Directorate arrested a company MD for allegedly diverting approximately ₹165 crore in investor funds, raising integrity and governance risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Enforcement Directorate arrested a company MD for allegedly diverting approximately ₹165 crore in investor funds, raising integrity and governance risk.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Ninaniya Estates",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261228-539",
       "headline": "‎Al Hammadi expects 8–10% revenue drop on repricing",
       "headline_en": null,
@@ -1925,55 +1974,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-290",
-      "headline": "Reliance Jio Defence plans 400-acre complex to make engines for India's next fighter jet",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/business/aviation/reliance-jio-defence-plans-400-acre-complex-to-make-engines-for-indias-next-fighter-jet-20061396.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T06:14:15Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "Reliance Jio is investing in a 400-acre complex for defense manufacturing, representing a significant capital expenditure and strategic expansion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Reliance Jio is investing in a 400-acre complex for defense manufacturing, representing a significant capital expenditure and strategic expansion.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Reliance Industries",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -368292,9 +368292,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 101482,
-    "news_picked_today": 1547,
-    "news_dropped_today": 16856
+    "news_seen_today": 102952,
+    "news_picked_today": 1554,
+    "news_dropped_today": 17161
   },
   "book_momentum": {
     "live_count": 8,
