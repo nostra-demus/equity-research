@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-28T22:01:58Z",
+  "generated_at": "2026-12-28T22:11:41Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261228-589",
+      "headline": "25-NSE - EigenQ Holdings, Inc (0002085659) (Subject)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/2085659/000135445726001227/0001354457-26-001227-index.htm",
+      "source_name": "SEC EDGAR — Latest 25-NSE (Delisting Notification)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-28T21:40:07Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "SEC Form 25-NSE notification of delisting removes EigenQ Holdings from Nasdaq trading; delisting eliminates public-market liquidity and trading access, typical of compliance failure or financial distress.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SEC Form 25-NSE notification of delisting removes EigenQ Holdings from Nasdaq trading; delisting eliminates public-market liquidity and trading access, typical of compliance failure or financial distress.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 13,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "EigenQ Holdings, Inc",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261228-584",
       "headline": "NXT: Ackland Proposal - Board Rejects Control Without a Premium [price-sensitive]",
@@ -1925,55 +1974,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-258",
-      "headline": "Anant Raj targets $1 billion revenue from data centres as capacity expansion gathers pace",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/videos/business/anant-raj-data-centre-business-1-billion-revenue-target-2032-20061448.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T06:59:14Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "Anant Raj has announced a major capacity expansion target of $1 billion in revenue from data centers.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Anant Raj has announced a major capacity expansion target of $1 billion in revenue from data centers.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Anant Raj",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -326714,148 +326714,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-4063eaebd6fd",
-      "idea_version": "IDEAV-4789b7af3589d428",
-      "idea_version_started_at": "2026-12-27T10:28:52Z",
-      "ticker": "02096",
-      "company": "Simcere Pharmaceutical Group",
-      "exchange": "HKEX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company has entered into a strategic collaboration and license agreement with InventisBio, which expands its oncology pipeline and provides a new revenue stream through potential commercialization of novel assets.",
-      "why_now": "The transaction was officially disclosed via HKEX filing on 2026-12-27.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 16,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-9569ff1703cc"
-      ],
-      "primary_source_event_id": "EVT-9569ff1703cc",
-      "source_headlines": [
-        "SIMCERE PHARMA (02096): DISCLOSEABLE TRANSACTION - ENTERING INTO THE COLLABORATION AGREEMENT AND THE LICENSE AGREEMENT WITH INVENTISBIO"
-      ],
-      "source_headline": "SIMCERE PHARMA (02096): DISCLOSEABLE TRANSACTION - ENTERING INTO THE COLLABORATION AGREEMENT AND THE LICENSE AGREEMENT WITH INVENTISBIO",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1227/2026122700007.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 99,
-      "newest_source_at": "2026-12-27T10:02:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-27T10:28:52Z",
-      "updated_at": "2026-12-27T10:28:52Z",
-      "decay_at": "2026-12-28T22:02:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-361dee6ead86",
-      "idea_version": "IDEAV-d5c54aa894bc452a",
-      "idea_version_started_at": "2026-12-27T10:07:18Z",
-      "ticker": "2096",
-      "company": "Simcere Pharmaceutical Group",
-      "exchange": "HKEX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company has entered into a strategic collaboration and license agreement with InventisBio, which expands its oncology pipeline and provides a new commercial growth driver.",
-      "why_now": "The transaction was formally disclosed in an exchange filing on 2026-12-27.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 16,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-9569ff1703cc"
-      ],
-      "primary_source_event_id": "EVT-9569ff1703cc",
-      "source_headlines": [
-        "SIMCERE PHARMA (02096): DISCLOSEABLE TRANSACTION - ENTERING INTO THE COLLABORATION AGREEMENT AND THE LICENSE AGREEMENT WITH INVENTISBIO"
-      ],
-      "source_headline": "SIMCERE PHARMA (02096): DISCLOSEABLE TRANSACTION - ENTERING INTO THE COLLABORATION AGREEMENT AND THE LICENSE AGREEMENT WITH INVENTISBIO",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1227/2026122700007.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 99,
-      "newest_source_at": "2026-12-27T10:02:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-27T10:07:18Z",
-      "updated_at": "2026-12-27T10:07:18Z",
-      "decay_at": "2026-12-28T22:02:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-bd856ddd0165",
       "idea_version": "IDEAV-5f04934b5071c714",
       "idea_version_started_at": "2026-12-28T05:24:47Z",
@@ -327929,77 +327787,6 @@
       "surfaced_at": "2026-12-28T01:10:08Z",
       "updated_at": "2026-12-28T01:10:08Z",
       "decay_at": "2026-12-29T13:00:23Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-5add5f11aa6a",
-      "idea_version": "IDEAV-45c70c6ef552b0c9",
-      "idea_version_started_at": "2026-12-27T10:28:52Z",
-      "ticker": "09939",
-      "company": "Kintor Pharmaceutical",
-      "exchange": "HKEX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The acceptance of the New Drug Application for KX-826 Tincture 1.0% in China marks a critical regulatory milestone toward commercializing a treatment for androgenetic alopecia, a significant addressable market.",
-      "why_now": "The regulatory acceptance was announced via official filing on 2026-12-27.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 15,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-c68ddc0ccb84"
-      ],
-      "primary_source_event_id": "EVT-c68ddc0ccb84",
-      "source_headlines": [
-        "KINTOR PHARMA-B (09939): VOLUNTARY ANNOUNCEMENT - ACCEPTANCE OF NEW DRUG APPLICATION OF KX-826 TINCTURE 1.0% FOR THE TREATMENT OF MALE ADULT AGA IN CHINA"
-      ],
-      "source_headline": "KINTOR PHARMA-B (09939): VOLUNTARY ANNOUNCEMENT - ACCEPTANCE OF NEW DRUG APPLICATION OF KX-826 TINCTURE 1.0% FOR THE TREATMENT OF MALE ADULT AGA IN CHINA",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1227/2026122700029.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 88,
-      "newest_source_at": "2026-12-27T10:10:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-27T10:28:52Z",
-      "updated_at": "2026-12-27T10:28:52Z",
-      "decay_at": "2026-12-28T22:10:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -329922,6 +329709,148 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-4063eaebd6fd",
+      "idea_version": "IDEAV-4789b7af3589d428",
+      "idea_version_started_at": "2026-12-27T10:28:52Z",
+      "ticker": "02096",
+      "company": "Simcere Pharmaceutical Group",
+      "exchange": "HKEX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company has entered into a strategic collaboration and license agreement with InventisBio, which expands its oncology pipeline and provides a new revenue stream through potential commercialization of novel assets.",
+      "why_now": "The transaction was officially disclosed via HKEX filing on 2026-12-27.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 16,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-9569ff1703cc"
+      ],
+      "primary_source_event_id": "EVT-9569ff1703cc",
+      "source_headlines": [
+        "SIMCERE PHARMA (02096): DISCLOSEABLE TRANSACTION - ENTERING INTO THE COLLABORATION AGREEMENT AND THE LICENSE AGREEMENT WITH INVENTISBIO"
+      ],
+      "source_headline": "SIMCERE PHARMA (02096): DISCLOSEABLE TRANSACTION - ENTERING INTO THE COLLABORATION AGREEMENT AND THE LICENSE AGREEMENT WITH INVENTISBIO",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1227/2026122700007.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 99,
+      "newest_source_at": "2026-12-27T10:02:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-27T10:28:52Z",
+      "updated_at": "2026-12-27T10:28:52Z",
+      "decay_at": "2026-12-28T22:02:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-361dee6ead86",
+      "idea_version": "IDEAV-d5c54aa894bc452a",
+      "idea_version_started_at": "2026-12-27T10:07:18Z",
+      "ticker": "2096",
+      "company": "Simcere Pharmaceutical Group",
+      "exchange": "HKEX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company has entered into a strategic collaboration and license agreement with InventisBio, which expands its oncology pipeline and provides a new commercial growth driver.",
+      "why_now": "The transaction was formally disclosed in an exchange filing on 2026-12-27.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 16,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-9569ff1703cc"
+      ],
+      "primary_source_event_id": "EVT-9569ff1703cc",
+      "source_headlines": [
+        "SIMCERE PHARMA (02096): DISCLOSEABLE TRANSACTION - ENTERING INTO THE COLLABORATION AGREEMENT AND THE LICENSE AGREEMENT WITH INVENTISBIO"
+      ],
+      "source_headline": "SIMCERE PHARMA (02096): DISCLOSEABLE TRANSACTION - ENTERING INTO THE COLLABORATION AGREEMENT AND THE LICENSE AGREEMENT WITH INVENTISBIO",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1227/2026122700007.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 99,
+      "newest_source_at": "2026-12-27T10:02:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-27T10:07:18Z",
+      "updated_at": "2026-12-27T10:07:18Z",
+      "decay_at": "2026-12-28T22:02:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-1b994a384f0c",
       "idea_version": "IDEAV-8afc03a19c2aabf2",
       "idea_version_started_at": "2026-12-27T06:04:19Z",
@@ -330493,6 +330422,77 @@
       "surfaced_at": "2026-12-26T00:54:40Z",
       "updated_at": "2026-12-26T00:54:40Z",
       "decay_at": "2026-12-27T12:47:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-5add5f11aa6a",
+      "idea_version": "IDEAV-45c70c6ef552b0c9",
+      "idea_version_started_at": "2026-12-27T10:28:52Z",
+      "ticker": "09939",
+      "company": "Kintor Pharmaceutical",
+      "exchange": "HKEX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The acceptance of the New Drug Application for KX-826 Tincture 1.0% in China marks a critical regulatory milestone toward commercializing a treatment for androgenetic alopecia, a significant addressable market.",
+      "why_now": "The regulatory acceptance was announced via official filing on 2026-12-27.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 15,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-c68ddc0ccb84"
+      ],
+      "primary_source_event_id": "EVT-c68ddc0ccb84",
+      "source_headlines": [
+        "KINTOR PHARMA-B (09939): VOLUNTARY ANNOUNCEMENT - ACCEPTANCE OF NEW DRUG APPLICATION OF KX-826 TINCTURE 1.0% FOR THE TREATMENT OF MALE ADULT AGA IN CHINA"
+      ],
+      "source_headline": "KINTOR PHARMA-B (09939): VOLUNTARY ANNOUNCEMENT - ACCEPTANCE OF NEW DRUG APPLICATION OF KX-826 TINCTURE 1.0% FOR THE TREATMENT OF MALE ADULT AGA IN CHINA",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1227/2026122700029.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 88,
+      "newest_source_at": "2026-12-27T10:10:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-27T10:28:52Z",
+      "updated_at": "2026-12-27T10:28:52Z",
+      "decay_at": "2026-12-28T22:10:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -331306,14 +331306,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 539,
+    "total_count": 542,
     "shown_count": 497,
-    "hidden_count": 42,
+    "hidden_count": 45,
     "side_counts": {
       "long": {
-        "total_count": 265,
+        "total_count": 268,
         "shown_count": 250,
-        "hidden_count": 15
+        "hidden_count": 18
       },
       "short": {
         "total_count": 277,
@@ -331337,6 +331337,228 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-5add5f11aa6a",
+        "idea_version": "IDEAV-45c70c6ef552b0c9",
+        "idea_version_started_at": "2026-12-27T10:28:52Z",
+        "ticker": "09939",
+        "company": "Kintor Pharmaceutical",
+        "exchange": "HKEX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The acceptance of the New Drug Application for KX-826 Tincture 1.0% in China marks a critical regulatory milestone toward commercializing a treatment for androgenetic alopecia, a significant addressable market.",
+        "why_now": "The regulatory acceptance was announced via official filing on 2026-12-27.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 15,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-c68ddc0ccb84"
+        ],
+        "primary_source_event_id": "EVT-c68ddc0ccb84",
+        "source_headlines": [
+          "KINTOR PHARMA-B (09939): VOLUNTARY ANNOUNCEMENT - ACCEPTANCE OF NEW DRUG APPLICATION OF KX-826 TINCTURE 1.0% FOR THE TREATMENT OF MALE ADULT AGA IN CHINA"
+        ],
+        "source_headline": "KINTOR PHARMA-B (09939): VOLUNTARY ANNOUNCEMENT - ACCEPTANCE OF NEW DRUG APPLICATION OF KX-826 TINCTURE 1.0% FOR THE TREATMENT OF MALE ADULT AGA IN CHINA",
+        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1227/2026122700029.pdf",
+        "source_name": "HKEXnews (HK Exchange Filing)",
+        "materiality_max": 88,
+        "newest_source_at": "2026-12-27T10:10:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-27T10:28:52Z",
+        "updated_at": "2026-12-27T10:28:52Z",
+        "decay_at": "2026-12-28T22:10:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-28T22:10:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-361dee6ead86",
+        "idea_version": "IDEAV-d5c54aa894bc452a",
+        "idea_version_started_at": "2026-12-27T10:07:18Z",
+        "ticker": "2096",
+        "company": "Simcere Pharmaceutical Group",
+        "exchange": "HKEX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company has entered into a strategic collaboration and license agreement with InventisBio, which expands its oncology pipeline and provides a new commercial growth driver.",
+        "why_now": "The transaction was formally disclosed in an exchange filing on 2026-12-27.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 16,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-9569ff1703cc"
+        ],
+        "primary_source_event_id": "EVT-9569ff1703cc",
+        "source_headlines": [
+          "SIMCERE PHARMA (02096): DISCLOSEABLE TRANSACTION - ENTERING INTO THE COLLABORATION AGREEMENT AND THE LICENSE AGREEMENT WITH INVENTISBIO"
+        ],
+        "source_headline": "SIMCERE PHARMA (02096): DISCLOSEABLE TRANSACTION - ENTERING INTO THE COLLABORATION AGREEMENT AND THE LICENSE AGREEMENT WITH INVENTISBIO",
+        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1227/2026122700007.pdf",
+        "source_name": "HKEXnews (HK Exchange Filing)",
+        "materiality_max": 99,
+        "newest_source_at": "2026-12-27T10:02:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-27T10:07:18Z",
+        "updated_at": "2026-12-27T10:07:18Z",
+        "decay_at": "2026-12-28T22:02:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-28T22:02:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-4063eaebd6fd",
+        "idea_version": "IDEAV-4789b7af3589d428",
+        "idea_version_started_at": "2026-12-27T10:28:52Z",
+        "ticker": "02096",
+        "company": "Simcere Pharmaceutical Group",
+        "exchange": "HKEX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company has entered into a strategic collaboration and license agreement with InventisBio, which expands its oncology pipeline and provides a new revenue stream through potential commercialization of novel assets.",
+        "why_now": "The transaction was officially disclosed via HKEX filing on 2026-12-27.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 16,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-9569ff1703cc"
+        ],
+        "primary_source_event_id": "EVT-9569ff1703cc",
+        "source_headlines": [
+          "SIMCERE PHARMA (02096): DISCLOSEABLE TRANSACTION - ENTERING INTO THE COLLABORATION AGREEMENT AND THE LICENSE AGREEMENT WITH INVENTISBIO"
+        ],
+        "source_headline": "SIMCERE PHARMA (02096): DISCLOSEABLE TRANSACTION - ENTERING INTO THE COLLABORATION AGREEMENT AND THE LICENSE AGREEMENT WITH INVENTISBIO",
+        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1227/2026122700007.pdf",
+        "source_name": "HKEXnews (HK Exchange Filing)",
+        "materiality_max": 99,
+        "newest_source_at": "2026-12-27T10:02:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-27T10:28:52Z",
+        "updated_at": "2026-12-27T10:28:52Z",
+        "decay_at": "2026-12-28T22:02:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-28T22:02:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-aeb5c32f2fa8",
         "idea_version": "IDEAV-64bfab4ccf9ae7c4",
@@ -360091,228 +360313,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-3ca8f8fe21a8",
-        "idea_version": "IDEAV-f12dfe5cd91dda8c",
-        "idea_version_started_at": "2026-12-15T01:45:23Z",
-        "ticker": "RIO",
-        "company": "Rio Tinto",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "A $12 billion capital release initiative signals strong cash flow generation and a commitment to returning significant value to shareholders.",
-        "why_now": "The announcement occurred on 2026-12-15, setting the stage for immediate capital allocation adjustments.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-d4eae90351d5"
-        ],
-        "primary_source_event_id": "EVT-d4eae90351d5",
-        "source_headlines": [
-          "Rio Tinto Announces ~$12 Billion of Capital Release Initiatives"
-        ],
-        "source_headline": "Rio Tinto Announces ~$12 Billion of Capital Release Initiatives",
-        "source_url": "https://www.nasdaq.com/articles/rio-tinto-announces-12-billion-capital-release-initiatives",
-        "source_name": "Nasdaq",
-        "materiality_max": 98,
-        "newest_source_at": "2026-12-15T00:58:53Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-13T03:09:25Z",
-        "updated_at": "2026-12-15T01:45:23Z",
-        "decay_at": "2026-12-16T12:58:53Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-18T01:09:59Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-caa8876bf8f7",
-        "idea_version": "IDEAV-60cdb3f885f8f9fd",
-        "idea_version_started_at": "2026-12-15T01:18:33Z",
-        "ticker": "010140",
-        "company": "Samsung Heavy Industries",
-        "exchange": "KRX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Obtaining Master Ship Repair Agreement qualification for US Navy vessels unlocks high-margin defense maintenance revenue opportunities.",
-        "why_now": "Qualification confirmation was announced on December 15, 2026.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 15,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-bd786d81d326"
-        ],
-        "primary_source_event_id": "EVT-bd786d81d326",
-        "source_headlines": [
-          "Samsung Heavy Industries obtains qualification for US Navy vessel maintenance"
-        ],
-        "source_headline": "삼성중공업, 미 해군 함정 정비 자격 획득",
-        "source_url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283724",
-        "source_name": "Business Korea — All Articles (CDN)",
-        "materiality_max": 83,
-        "newest_source_at": "2026-12-15T00:48:04Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-15T01:18:33Z",
-        "updated_at": "2026-12-15T01:18:33Z",
-        "decay_at": "2026-12-16T12:48:04Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-18T00:50:12Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-0d084cede79e",
-        "idea_version": "IDEAV-33aabab147a36ead",
-        "idea_version_started_at": "2026-12-15T01:18:33Z",
-        "ticker": "SONY",
-        "company": "Sony Group Corporation",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The buyback execution of 13.55 million shares for 58.21 billion yen directly shrinks outstanding shares and provides immediate EPS accretive capital return.",
-        "why_now": "Official share repurchase details were disclosed on December 15, 2026.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 60,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 16,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "priced-in risk",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "priced",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-bb1980c6ac67"
-        ],
-        "primary_source_event_id": "EVT-bb1980c6ac67",
-        "source_headlines": [
-          "Sony Group Corporation Repurchases 13,548,100 Shares of Common Stock for 58,212,457,590 Yen"
-        ],
-        "source_headline": "Sony Group Corporation Repurchases 13,548,100 Shares of Common Stock for 58,212,457,590 Yen",
-        "source_url": "https://www.nasdaq.com/articles/sony-group-corporation-repurchases-13548100-shares-common-stock-58212457590-yen",
-        "source_name": "Nasdaq",
-        "materiality_max": 83,
-        "newest_source_at": "2026-12-15T00:39:14Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-15T01:18:33Z",
-        "updated_at": "2026-12-15T01:18:33Z",
-        "decay_at": "2026-12-16T12:39:14Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-18T00:50:12Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-940771490480",
         "idea_version": "IDEAV-60d5b208adba2ef7",
         "idea_version_started_at": "2026-12-15T00:58:50Z",
@@ -368275,7 +368275,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3723,
-    "live_count": 52,
+    "live_count": 49,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -368294,9 +368294,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 107944,
-    "news_picked_today": 1664,
-    "news_dropped_today": 19603
+    "news_seen_today": 108238,
+    "news_picked_today": 1670,
+    "news_dropped_today": 19813
   },
   "book_momentum": {
     "live_count": 8,
