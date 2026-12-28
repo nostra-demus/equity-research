@@ -19,8 +19,9 @@ Rules it enforces (frameworks/screener/THEME_BOARD.md states them for the author
   6. A quote is short: MAX_QUOTE_WORDS words at most.
   7. Sector rows, companies and change triggers only cite sources that have a view in the same theme.
   8. Every theme names at least one group that gains and one that loses.
-  9. The consensus label is derived, not chosen: three or fewer sources -> emerging; otherwise any
-     challenging or mixed view -> contested; otherwise consensus.
+  9. The consensus label is derived, not chosen: three or fewer public-market sources -> emerging;
+     otherwise any challenging or mixed view -> contested; otherwise consensus. Venture capital firms
+     invest in private companies, so they never add to the count, but their pushback still counts.
  10. A hype-cycle placement marked `gartner` copies the phase and position of the Gartner entry it names;
      an `inference` placement may name a related entry but never borrows Gartner's authority.
  11. A placement read on a "gartner_page" must link to gartner.com.
@@ -89,8 +90,8 @@ def loose_date_start(value: str) -> datetime.date:
     return datetime.date(parts[0], parts[1] if len(parts) > 1 else 1, parts[2] if len(parts) > 2 else 1)
 
 
-def derived_consensus(views: list[dict]) -> str:
-    sources = {v.get("source_id") for v in views}
+def derived_consensus(views: list[dict], venture_ids: frozenset[str] | set[str] = frozenset()) -> str:
+    sources = {v.get("source_id") for v in views} - venture_ids
     if len(sources) <= EMERGING_MAX_SOURCES:
         return "emerging"
     if any(v.get("stance") in ("challenges", "mixed") for v in views):
@@ -207,6 +208,7 @@ def cross_check(board: dict, registry: dict | None) -> list[str]:
         if quote and len(quote.split()) > MAX_QUOTE_WORDS:
             errors.append(f"{label}.quote — {len(quote.split())} words; the limit is {MAX_QUOTE_WORDS}")
 
+    venture_ids = {sid for sid, source in sources.items() if source["kind"] == "venture_capital"}
     theme_ids: set[str] = set()
     for ti, theme in enumerate(board["themes"]):
         label = f"themes[{ti}]({theme['theme_id']})"
@@ -245,7 +247,7 @@ def cross_check(board: dict, registry: dict | None) -> list[str]:
             if quote and len(quote.split()) > MAX_QUOTE_WORDS:
                 errors.append(f"{vlabel}.quote — {len(quote.split())} words; the limit is {MAX_QUOTE_WORDS}")
 
-        expected = derived_consensus(theme["views"])
+        expected = derived_consensus(theme["views"], venture_ids)
         if theme["consensus"] != expected:
             errors.append(f"{label}.consensus — {theme['consensus']!r} but the views under it derive {expected!r}")
 
@@ -347,6 +349,8 @@ def selftest() -> int:
     assert derived_consensus([{"source_id": s, "stance": "supports"} for s in "abc"]) == "emerging"
     assert derived_consensus([{"source_id": s, "stance": "supports"} for s in "abcd"]) == "consensus"
     assert derived_consensus([{"source_id": s, "stance": "supports"} for s in "abc"] + [{"source_id": "d", "stance": "mixed"}]) == "contested"
+    assert derived_consensus([{"source_id": s, "stance": "supports"} for s in "abcd"], {"d"}) == "emerging"
+    assert derived_consensus([{"source_id": s, "stance": "supports"} for s in "abcd"] + [{"source_id": "v", "stance": "challenges"}], {"v"}) == "contested"
     assert loose_date_end("2026-02") == datetime.date(2026, 2, 28) and loose_date_end("2026") == datetime.date(2026, 12, 31)
     assert loose_date_start("2026-12") == datetime.date(2026, 12, 1)
 
