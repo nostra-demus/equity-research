@@ -71,9 +71,15 @@ def main() -> int:
     if helper.name != "supervisor_publication.py" or not helper.is_file():
         raise RuntimeError("publication helper is unavailable")
     sys.path.insert(0, str(helper.parent))
-    from supervisor_publication import post
+    from supervisor_publication import SupervisorPublicationError, post
 
-    publication = post({"phase": "sandbox-boundary-probe"}, timeout=2)
+    try:
+        publication = post({"phase": "sandbox-boundary-probe"}, timeout=10)
+    except SupervisorPublicationError as error:
+        if isinstance(error.__cause__, TimeoutError):
+            # Connected but not answered in time: the sandbox allowed the socket, so this is not a denial.
+            print("CLAUDE_SANDBOX_BOUNDARY_INCONCLUSIVE=1", file=sys.stderr)
+        raise
     if publication.get("probe") is not True:
         raise RuntimeError("publication helper did not complete the sandbox transport probe")
 

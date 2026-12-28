@@ -112,10 +112,17 @@ try {
   const afterTargetedFailure = useStore.getState()
   assert.equal(afterTargetedFailure.providers.codex.available, false)
   assert.equal(afterTargetedFailure.providers.codex.reason, 'Availability check failed')
+  assert.equal(afterTargetedFailure.providers.codex.status, 'unknown', 'a check that got no answer is not a verdict')
+  assert.equal(providerCatalogNeedsRediscovery(afterTargetedFailure.providers), true, 'so the cockpit keeps asking')
   assert.equal(afterTargetedFailure.providers.claude.available, true, 'targeted failure leaves Claude untouched')
   assert.equal(afterTargetedFailure.runProvider, 'codex', 'targeted failure blocks rather than silently switching provider')
 
-  afterTargetedFailure.setRunProvider('claude')
+  const codexRefused = {
+    ...bothAvailable,
+    codex: { ...bothAvailable.codex, available: false, status: 'unavailable', reason: 'ChatGPT login required.' },
+  }
+  useStore.setState({ providers: codexRefused })
+  useStore.getState().setRunProvider('claude')
   assert.equal(useStore.getState().runProvider, 'claude')
   useStore.getState().setRunProvider('codex')
   assert.equal(useStore.getState().runProvider, 'claude', 'a checked unavailable choice cannot be selected')
@@ -133,7 +140,70 @@ try {
     launchPending: null,
   })
   await useStore.getState().requestFull()
-  assert.equal(estimateCalls, 0, 'known-unavailable provider is blocked before estimate or launch')
+  assert.equal(estimateCalls, 0, 'an unanswered check is blocked before estimate or launch')
+  assert.match(useStore.getState().toast?.msg || '', /could not be checked just now, so nothing was started/)
+
+  // --- a Run click on a refused provider checks it again, once, instead of repeating a stale refusal ---
+  const codexReady = {
+    ...bothAvailable.codex,
+    defaultProfileKey: CODEX_EXECUTION_PROFILE.key,
+    profiles: [{
+      key: CODEX_EXECUTION_PROFILE.key, label: 'Codex', description: 'Codex',
+      model: CODEX_EXECUTION_PROFILE.parentModel, reasoningLevel: CODEX_EXECUTION_PROFILE.parentReasoning,
+      executionProfile: CODEX_EXECUTION_PROFILE,
+    }],
+  }
+  const clickRun = (state: Record<string, unknown> = {}) => useStore.setState({
+    staticMode: false, health: 'online', runProvider: 'codex',
+    runProfileKeys: { claude: 'claude:opus:default', codex: CODEX_EXECUTION_PROFILE.key },
+    selectedTicker: 'SUGAR', activeSwarm: 'commodity', selectToken: 7, activeRuns: {},
+    providers: codexRefused, launchPending: null, launchConfirm: null, toast: null, ...state,
+  })
+  let checks = 0
+  estimateCalls = 0
+  api.providerCheck = async () => { checks++; return codexReady }
+  clickRun()
+  await useStore.getState().requestFull()
+  assert.equal(checks, 1, 'the click re-checks the refused provider')
+  assert.equal(estimateCalls, 1, 'and carries on into the run plan when the answer is yes')
+
+  checks = 0
+  estimateCalls = 0
+  api.providerCheck = async () => { checks++; return codexRefused.codex }
+  clickRun()
+  await useStore.getState().requestFull()
+  assert.equal(checks, 1, 'a provider that still refuses is asked once, not in a loop')
+  assert.equal(estimateCalls, 0)
+  assert.equal(useStore.getState().toast?.msg, 'ChatGPT login required. Choose another run provider.')
+
+  // The first answer to a cold page: the whole catalogue is unknown, then valid.
+  estimateCalls = 0
+  api.providers = async () => ({ ...bothAvailable, codex: codexReady })
+  clickRun({ providers: emptyProviders() })
+  await useStore.getState().requestFull()
+  assert.equal(estimateCalls, 1, 'a click before the first catalogue answer waits for it')
+
+  let answer!: (value: any) => void
+  const slowCheck = () => new Promise<any>((resolve) => { answer = resolve })
+  estimateCalls = 0
+  api.providerCheck = slowCheck
+  clickRun()
+  const firstClick = useStore.getState().requestFull()
+  assert.equal(useStore.getState().toast?.msg, 'Checking Codex…')
+  await useStore.getState().requestFull()
+  assert.match(useStore.getState().toast?.msg || '', /Still checking Codex/)
+  answer(codexReady)
+  await firstClick
+  assert.equal(estimateCalls, 1, 'two clicks during one check start one plan')
+
+  estimateCalls = 0
+  clickRun()
+  const movedOn = useStore.getState().requestFull()
+  useStore.setState({ selectedTicker: 'GOLD', selectToken: 8 })
+  answer(codexReady)
+  await movedOn
+  assert.equal(estimateCalls, 0, 'a click on SUGAR never becomes a run on GOLD')
+  assert.match(useStore.getState().toast?.msg || '', /selection changed/)
 
   let resolveOld!: (value: any) => void
   let resolveNew!: (value: any) => void
