@@ -1546,7 +1546,7 @@ async function captureAvailableResumeLaunch(
   return null
 }
 
-let launchRecheckRunning = false
+let launchRecheck: RunProvider | null = null
 
 /**
  * The refusal behind a Run click may be minutes old, and one failed check must never lock the cockpit until a
@@ -1556,7 +1556,7 @@ let launchRecheckRunning = false
  */
 async function recheckLaunchProvider(get: () => State, provider: RunProvider): Promise<Toast | null> {
   const label = providerLabel(provider)
-  if (launchRecheckRunning) return { msg: `Still checking ${label}. Nothing else was started.`, tone: 'info' }
+  if (launchRecheck) return { msg: `Still checking ${providerLabel(launchRecheck)}. Nothing else was started.`, tone: 'info' }
   const blocked = () => providerLaunchBlockedReason(get().providers[provider], get().providers.catalogState)
   const clickedOn = () => {
     const s = get()
@@ -1566,13 +1566,13 @@ async function recheckLaunchProvider(get: () => State, provider: RunProvider): P
   const before = clickedOn()
   // Set directly, not through setToast, so it stays up for as long as the check takes.
   const checking: Toast = { msg: `Checking ${label}…`, tone: 'info' }
-  launchRecheckRunning = true
+  launchRecheck = provider
   useStore.setState({ toast: checking })
   try {
     if (get().providers.catalogState !== 'valid') await get().refreshProviders()
     if (blocked() && get().providers.catalogState === 'valid') await get().refreshProviders(provider)
   } finally {
-    launchRecheckRunning = false
+    launchRecheck = null
     if (get().toast === checking) get().setToast(null)
   }
   const problem = blocked()

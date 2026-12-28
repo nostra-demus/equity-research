@@ -192,6 +192,10 @@ try {
   assert.equal(useStore.getState().toast?.msg, 'Checking Codex…')
   await useStore.getState().requestFull()
   assert.match(useStore.getState().toast?.msg || '', /Still checking Codex/)
+  useStore.setState({ runProvider: 'claude', providers: { ...codexRefused, claude: { ...bothAvailable.claude, available: false, status: 'unavailable' } } })
+  await useStore.getState().requestFull()
+  assert.match(useStore.getState().toast?.msg || '', /Still checking Codex/, 'the message names the provider being checked, not the one clicked')
+  useStore.setState({ runProvider: 'codex', providers: { ...codexRefused, codex: { ...codexRefused.codex, checking: true } } })
   answer(codexReady)
   await firstClick
   assert.equal(estimateCalls, 1, 'two clicks during one check start one plan')
