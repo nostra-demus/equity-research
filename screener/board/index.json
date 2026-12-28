@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T04:14:57Z",
+  "generated_at": "2026-12-28T04:21:07Z",
   "inbox": [
     {
       "inbox_id": "INB-20261228-001",
@@ -96,6 +96,61 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261228-154",
+      "headline": "Yes Bank shares jump over 4% as Japan's SMFG plans open offer to raise stake to 51%",
+      "headline_en": null,
+      "url": "https://timesofindia.indiatimes.com/business/india-business/yes-bank-shares-jump-over-4-as-japans-smfg-plans-open-offer-to-raise-stake-to-51/articleshow/137096470.cms",
+      "source_name": "The Times of India (Business)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-28T04:12:58Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "SMFG plans an open offer to acquire a majority 51% stake in Yes Bank, representing a significant change in control.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SMFG plans an open offer to acquire a majority 51% stake in Yes Bank, representing a significant change in control.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna",
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Yes Bank",
+          "ticker": "YESBANK",
+          "listing_country": "IN"
+        },
+        {
+          "name": "Sumitomo Mitsui Financial Group",
+          "ticker": "8316",
+          "listing_country": "JP"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1923,60 +1978,6 @@
         },
         {
           "name": "Yes Bank",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-142",
-      "headline": "Axis Bank To SBI: Multiple Banks Report Cyber Incidents In Two Weeks, What Customers Should Know",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/business/axis-bank-to-sbi-multiple-banks-report-cyber-incidents-in-two-weeks-what-customers-should-know-12519639#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T03:03:16Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "Multiple Indian banks have reported cyber incidents, indicating a potential sector-wide operational risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 86,
-      "triage_reason": "Multiple Indian banks have reported cyber incidents, indicating a potential sector-wide operational risk.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "cybersecurity"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [
-        {
-          "name": "Axis Bank",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "State Bank of India",
           "ticker": null,
           "listing_country": "IN"
         }
@@ -368153,9 +368154,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 820,
-    "news_picked_today": 192,
-    "news_dropped_today": 628
+    "news_seen_today": 831,
+    "news_picked_today": 195,
+    "news_dropped_today": 636
   },
   "book_momentum": {
     "live_count": 8,
