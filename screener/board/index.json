@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T01:49:20Z",
+  "generated_at": "2026-12-28T01:50:38Z",
   "inbox": [
     {
       "inbox_id": "INB-20261228-001",
@@ -325769,6 +325769,78 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-3b189d417db2",
+      "idea_version": "IDEAV-b03beb793e1f824b",
+      "idea_version_started_at": "2026-12-28T01:49:50Z",
+      "ticker": "GEM",
+      "company": "G8 Education",
+      "exchange": "ASX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The collapse of a $190 million private equity takeover deal removes the acquisition premium and signals potential underlying financial or operational distress.",
+      "why_now": "The deal collapse was reported on 2026-12-28, creating an immediate repricing event.",
+      "conviction": 80,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-dd53f9c0a482"
+      ],
+      "primary_source_event_id": "EVT-dd53f9c0a482",
+      "source_headlines": [
+        "G8 Education crashes after $190m private equity takeover collapses"
+      ],
+      "source_headline": "G8 Education crashes after $190m private equity takeover collapses",
+      "source_url": "https://www.afr.com/work-and-careers/education/g8-education-crashes-after-190m-private-equity-takeover-collapses-20261228-p61ozq?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-28T01:03:34Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-28T01:49:50Z",
+      "updated_at": "2026-12-28T01:49:50Z",
+      "decay_at": "2026-12-29T13:03:34Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-3f4cdca69cd5",
       "idea_version": "IDEAV-4c2884f0d60f57be",
       "idea_version_started_at": "2026-12-27T18:22:45Z",
@@ -327495,6 +327567,78 @@
       "surfaced_at": "2026-12-27T10:28:52Z",
       "updated_at": "2026-12-27T10:28:52Z",
       "decay_at": "2026-12-28T22:10:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-154422e5621e",
+      "idea_version": "IDEAV-1520035f4c1f5752",
+      "idea_version_started_at": "2026-12-28T01:49:50Z",
+      "ticker": "AXISBANK",
+      "company": "Axis Bank",
+      "exchange": "NSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A confirmed cybersecurity breach creates immediate reputational risk and potential regulatory scrutiny, even if the bank claims operations are currently unaffected.",
+      "why_now": "The breach was reported on 2026-12-28.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 15,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-4740443740d7"
+      ],
+      "primary_source_event_id": "EVT-4740443740d7",
+      "source_headlines": [
+        "Axis Bank reports cybersecurity breach, says operations, customer services unaffected; joins list of affected lenders"
+      ],
+      "source_headline": "Axis Bank reports cybersecurity breach, says operations, customer services unaffected; joins list of affected lenders",
+      "source_url": "https://www.livemint.com/companies/news/axis-bank-reports-cybersecurity-breach-says-operations-customer-services-unaffected-joins-list-of-affected-lenders-11798420120292.html",
+      "source_name": "Mint",
+      "materiality_max": 87,
+      "newest_source_at": "2026-12-28T01:16:29Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-28T01:49:50Z",
+      "updated_at": "2026-12-28T01:49:50Z",
+      "decay_at": "2026-12-29T13:16:29Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -367906,8 +368050,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3701,
-    "live_count": 51,
+    "surfaced_total": 3703,
+    "live_count": 53,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
