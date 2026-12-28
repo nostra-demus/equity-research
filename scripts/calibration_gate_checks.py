@@ -520,7 +520,7 @@ def eval_bo_same_company_memory(judged_date, prior_memory, thesis_text, decision
 # It does NOT check that the benchmark is a good choice, that the price is right, or exchange holidays.
 BU_DATE = "2026-12-28"
 _BU_PLACEHOLDER = re.compile(r"^(?:(?:n\s*/?\s*a|tbd|unknown|null|none|no|not)\b|[^A-Za-z0-9]+$)", re.I)
-# Venues with a regular Sunday session. DFM / ADX moved to Monday–Friday in January 2022.
+# Sunday-to-Thursday venues: shut on Friday and Saturday, open on Sunday. DFM / ADX moved to Monday–Friday in January 2022.
 _BU_SUNDAY_VENUE = re.compile(r"tadawul|saudi|kuwait|qatar|bahrain|muscat|egypt|amman|dhaka|"
                               r"\b(?:sase|kwse|dsm|msx|egx|case|dse)\b", re.I)
 _BU_SPECIAL_SESSION = re.compile(r"special\s+(?:live\s+)?(?:trading\s+)?session|muhurat", re.I)
@@ -555,9 +555,9 @@ def eval_bu_benchmark_measurable(judged_date, record):
                  f"in entry_price_source")
     else:
         weekday = datetime.date.fromisoformat(raw_date).weekday()
-        closed = weekday == 5 or (weekday == 6 and not _BU_SUNDAY_VENUE.search(text("exchange")))
-        if closed and not _BU_SPECIAL_SESSION.search(text("entry_price_source")):
-            v.append(f"decision_record.json entry_price_timestamp={raw_date} is a {('Saturday', 'Sunday')[weekday - 5]} "
+        closed_days = (4, 5) if _BU_SUNDAY_VENUE.search(text("exchange")) else (5, 6)
+        if weekday in closed_days and not _BU_SPECIAL_SESSION.search(text("entry_price_source")):
+            v.append(f"decision_record.json entry_price_timestamp={raw_date} is a {('Friday', 'Saturday', 'Sunday')[weekday - 4]} "
                      f"— the market was shut, so no index close exists to pair with the price; record the session the "
                      f"price is the close of, and keep the export's own date in entry_price_source")
     if not text("entry_price_source"):

@@ -2045,6 +2045,7 @@ if scope=="selftest":
         (BU_DATE,_bu(exchange="DFM",currency="AED",entry_price_timestamp="2026-06-28"),["is a Sunday"]),  # EMAAR
         (BU_DATE,_bu(exchange="Tadawul",currency="SAR",entry_price_timestamp="2026-06-28"),[]),           # Sunday session
         (BU_DATE,_bu(exchange="Tadawul",currency="SAR",entry_price_timestamp="2026-06-27"),["is a Saturday"]),
+        (BU_DATE,_bu(exchange="Tadawul",currency="SAR",entry_price_timestamp="2026-06-26"),["is a Friday"]),   # shut Fri–Sat
         (BU_DATE,_bu(exchange="NSE",currency="INR",entry_price_timestamp="2025-02-01",entry_price_source="NSE close, Budget-day special trading session"),[]),
         (BU_DATE,_bu(entry_price_timestamp="2026-08-13T14:26:00-05:00"),["not a plain YYYY-MM-DD"]),       # ORCL
         (BU_DATE,_bu(entry_price_timestamp="2026-05 (late-May 2026 pool snapshot)"),["not a plain YYYY-MM-DD"]),  # HCG
