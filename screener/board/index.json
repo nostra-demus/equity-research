@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-28T14:31:20Z",
+  "generated_at": "2026-12-28T14:43:09Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261228-499",
+      "headline": "25-NSE - NEXGEL, INC. (0001468929) (Subject)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1468929/000135445726001223/0001354457-26-001223-index.htm",
+      "source_name": "SEC EDGAR — Latest 25-NSE (Delisting Notification)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-28T14:11:54Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "Nexgel Inc. delisting notification eliminates public market liquidity, materially changes capital structure, removes shareholder exit, and signals regulatory failure to meet listing standards.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Nexgel Inc. delisting notification eliminates public market liquidity, materially changes capital structure, removes shareholder exit, and signals regulatory failure to meet listing standards.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 78,
+      "rank_factors": {
+        "materiality": 78,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 7,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nexgel Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261228-453",
       "headline": "SANY INT'L (00631): PROFIT WARNING ONE-OFF IMPAIRMENT LOSSES",
@@ -1928,55 +1977,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-473",
-      "headline": "AGILE GROUP (03383): UPDATES ON THE OFFSHORE DEBT RESTRUCTURING FURTHER EXTENSION OF CONSENT FEE DEADLINES",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1228/2026122801415.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-28T13:38:00Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "Agile Group announced a further extension of consent fee deadlines for its offshore debt restructuring.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "Agile Group announced a further extension of consent fee deadlines for its offshore debt restructuring.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "default_distress",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "AGILE GROUP",
-          "ticker": "03383",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -368074,9 +368074,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 85832,
-    "news_picked_today": 1081,
-    "news_dropped_today": 12876
+    "news_seen_today": 86592,
+    "news_picked_today": 1094,
+    "news_dropped_today": 13079
   },
   "book_momentum": {
     "live_count": 8,
