@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T00:58:51Z",
+  "generated_at": "2026-12-28T01:09:42Z",
   "inbox": [
     {
       "inbox_id": "INB-20261228-001",
@@ -46,6 +46,104 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261228-051",
+      "headline": "G8 Education crashes after $190m private equity takeover collapses",
+      "headline_en": null,
+      "url": "https://www.afr.com/work-and-careers/education/g8-education-crashes-after-190m-private-equity-takeover-collapses-20261228-p61ozq?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-28T01:03:34Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "The collapse of a $190 million takeover deal is a material event for the target company's valuation and strategic outlook.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The collapse of a $190 million takeover deal is a material event for the target company's valuation and strategic outlook.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "G8 Education",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261228-053",
+      "headline": "Last-mile delivery company UniUni leaves packages stranded during holiday rush amid receivership",
+      "headline_en": null,
+      "url": "https://www.theglobeandmail.com/canada/article-delivery-uniuni-leaves-packages-stranded-holiday-rush-receivership/",
+      "source_name": "The Globe and Mail",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-28T00:53:50Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "The company has entered receivership and is failing to deliver services, indicating a total operational collapse.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The company has entered receivership and is failing to deliver services, indicating a total operational collapse.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "UniUni",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -278,6 +376,55 @@
           "name": "Maybank",
           "ticker": "MAYBK",
           "listing_country": "MY"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261228-055",
+      "headline": "State arms agency inks deal with Hyundai Rotem to develop K2 tanks for Marine Corps",
+      "headline_en": null,
+      "url": "https://en.yna.co.kr/view/AEN20261228002200315",
+      "source_name": "Yonhap News Agency — All News (English)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-28T01:00:23Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "Hyundai Rotem secured a new defense contract to develop K2 tanks for the Marine Corps.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "Hyundai Rotem secured a new defense contract to develop K2 tanks for the Marine Corps.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Hyundai Rotem",
+          "ticker": null,
+          "listing_country": "KR"
         }
       ],
       "size_bucket": "large",
@@ -526,6 +673,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261228-059",
+      "headline": "Scammers have Carnival's Princess customers' real booking details",
+      "headline_en": null,
+      "url": "https://www.thestreet.com/travel/carnival-corp-s-7-7-billion-edge-just-became-a-scam-target",
+      "source_name": "TheStreet",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T23:37:14Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "A data breach involving customer booking details poses operational and reputational risk to Carnival Corporation.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 86,
+      "triage_reason": "A data breach involving customer booking details poses operational and reputational risk to Carnival Corporation.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Carnival Corporation",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261228-049",
       "headline": "7-Eleven customers may not like what comes after 645 closures",
       "headline_en": null,
@@ -570,6 +766,104 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261228-050",
+      "headline": "Japan education minister Seki resigns over political fundraising scandal",
+      "headline_en": null,
+      "url": "https://asia.nikkei.com/politics/japan-education-minister-seki-resigns-over-political-fundraising-scandal",
+      "source_name": "Nikkei Asia",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-28T01:06:17Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "The resignation of a cabinet minister due to a scandal creates political instability and potential policy uncertainty.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 85,
+      "triage_reason": "The resignation of a cabinet minister due to a scandal creates political instability and potential policy uncertainty.",
+      "region": "JP",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Government of Japan",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261228-052",
+      "headline": "Japan education minister Seki announces resignation amid fundraiser scandal",
+      "headline_en": null,
+      "url": "https://mainichi.jp/english/articles/20261228/p2g/00m/0na/010000c",
+      "source_name": "The Mainichi",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-28T00:59:07Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "The resignation of a cabinet minister due to a scandal creates political instability and potential policy uncertainty.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 85,
+      "triage_reason": "The resignation of a cabinet minister due to a scandal creates political instability and potential policy uncertainty.",
+      "region": "JP",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Government of Japan",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -759,6 +1053,49 @@
         "macro_sector"
       ],
       "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261228-057",
+      "headline": "Trump announces ban on 'remittances' from US to Somalia",
+      "headline_en": null,
+      "url": "https://gulfnews.com/world/americas/trump-announces-ban-on-remittances-from-us-to-somalia-1.500797718",
+      "source_name": "Gulf News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-28T00:39:15Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "A ban on remittances to Somalia represents a significant regulatory and geopolitical shift affecting financial services and regional economies.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 81,
+      "triage_reason": "A ban on remittances to Somalia represents a significant regulatory and geopolitical shift affecting financial services and regional economies.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
@@ -1581,326 +1918,6 @@
           "listing_country": "IN"
         }
       ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-022",
-      "headline": "RUSAL (00486): CONTINUING CONNECTED TRANSACTIONS - ALUMINIUM SALES CONTRACTS",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1228/2026122800087.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-28T00:20:00Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "Routine disclosure of connected transaction sales contracts for Rusal.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 63,
-      "triage_reason": "Routine disclosure of connected transaction sales contracts for Rusal.",
-      "region": "CN",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 42,
-      "rank_factors": {
-        "materiality": 42,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "United Company RUSAL",
-          "ticker": "00486",
-          "listing_country": "HK"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-034",
-      "headline": "Centre weighs 11% nominal growth assumption for FY28 budget",
-      "headline_en": null,
-      "url": "https://www.livemint.com/news/centre-weighs-11-nominal-growth-assumption-for-fy28-budget-11798366747682.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T00:30:17Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "The Indian government is considering an 11% nominal growth assumption for the upcoming fiscal budget, a key economic indicator.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 62,
-      "triage_reason": "The Indian government is considering an 11% nominal growth assumption for the upcoming fiscal budget, a key economic indicator.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-031",
-      "headline": "Nikkei Declines 0.3% as Investors Weigh U.S. Chip-Export Legislation",
-      "headline_en": null,
-      "url": "https://www.wsj.com/finance/stocks/nikkei-declines-0-3-as-investors-weigh-u-s-chip-export-legislation-b2a93cea?mod=rss_markets_main",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T00:29:00Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "Potential US chip-export legislation creates regulatory risk for the semiconductor sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 61,
-      "triage_reason": "Potential US chip-export legislation creates regulatory risk for the semiconductor sector.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-038",
-      "headline": "Samsung Biologics to introduce future biz strategy at JP Morgan Healthcare Conference next month",
-      "headline_en": null,
-      "url": "https://en.yna.co.kr/view/AEN20261228001700320",
-      "source_name": "Yonhap News Agency — All News (English)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T00:40:30Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "Samsung Biologics is scheduled to present its future business strategy at an upcoming industry conference.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 58,
-      "triage_reason": "Samsung Biologics is scheduled to present its future business strategy at an upcoming industry conference.",
-      "region": "KR",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 40,
-      "rank_factors": {
-        "materiality": 40,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "strategic_review",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "strategic_review"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Samsung Biologics",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-013",
-      "headline": "Innovent Announces NMPA Acceptance of a New Drug Application for Efdamrofusp Alfa (VEGFR/CR1), a First-in-class Bispecific Antibody for nAMD",
-      "headline_en": null,
-      "url": "https://www.prnewswire.com/news-releases/innovent-announces-nmpa-acceptance-of-a-new-drug-application-for-efdamrofusp-alfa-vegfrcr1-a-first-in-class-bispecific-antibody-for-namd-302975027.html",
-      "source_name": "PR Newswire — All News Releases",
-      "input_nature": "company_press_release",
-      "found_at": "2026-12-28T00:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "NMPA acceptance of a New Drug Application for a first-in-class bispecific antibody significantly advances the commercial pipeline.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 53,
-      "triage_reason": "NMPA acceptance of a New Drug Application for a first-in-class bispecific antibody significantly advances the commercial pipeline.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 72,
-      "rank_factors": {
-        "materiality": 72,
-        "source_tier": -36,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "company",
-        "event_id": "regulatory",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "product",
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Innovent Biologics",
-          "ticker": null,
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-017",
-      "headline": "Obesity crisis fuelled by food firms’ ‘addictive’ products, UK’s top children’s doctor says",
-      "headline_en": null,
-      "url": "https://www.theguardian.com/society/2026/dec/28/obesity-crisis-fuelled-addictive-products-childrens-doctor",
-      "source_name": "The Guardian — World news",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T00:01:04Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "Criticism from a top medical official increases regulatory and reputational risk for the food and beverage sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 53,
-      "triage_reason": "Criticism from a top medical official increases regulatory and reputational risk for the food and beverage sector.",
-      "region": "GB",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 42,
-      "rank_factors": {
-        "materiality": 42,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-033",
-      "headline": "Budget may boost funds for ministries key to poverty reduction",
-      "headline_en": null,
-      "url": "https://www.livemint.com/economy/union-budget-fy28-poverty-reduction-ministries-welfare-schemes-india-11798353519347.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T00:35:03Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "Potential government budget allocation increases for specific ministries could impact sector-specific spending.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 52,
-      "triage_reason": "Potential government budget allocation increases for specific ministries could impact sector-specific spending.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 45,
-      "rank_factors": {
-        "materiality": 45,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -325634,76 +325651,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-40819af81f1f",
-      "idea_version": "IDEAV-14740ee2f7a1ac89",
-      "idea_version_started_at": "2026-12-26T13:46:05Z",
-      "ticker": "F",
-      "company": "Ford Motor Company",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The permanent closure of the Cologne plant signals significant restructuring costs and a contraction in European production capacity, which will weigh on near-term operating margins.",
-      "why_now": "The announcement on 2026-12-26 confirms the end of a century of production, marking a definitive shift in the company's European manufacturing footprint.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 62,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 16,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-0aa37ab3437e"
-      ],
-      "primary_source_event_id": "EVT-0aa37ab3437e",
-      "source_headlines": [
-        "‘Into the unknown’: Cologne closure to end 100 years of Ford making cars in Germany"
-      ],
-      "source_headline": "‘Into the unknown’: Cologne closure to end 100 years of Ford making cars in Germany",
-      "source_url": "https://www.theguardian.com/business/2026/dec/26/factory-closure-ford-cologne-niehl-germany",
-      "source_name": "The Guardian — Business",
-      "materiality_max": 87,
-      "newest_source_at": "2026-12-26T13:00:23Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-26T13:46:05Z",
-      "updated_at": "2026-12-26T13:46:05Z",
-      "decay_at": "2026-12-28T01:00:23Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-58d3e0cadc2a",
       "idea_version": "IDEAV-9f883c0bf98dac24",
       "idea_version_started_at": "2026-12-27T04:34:29Z",
@@ -328787,6 +328734,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-40819af81f1f",
+      "idea_version": "IDEAV-14740ee2f7a1ac89",
+      "idea_version_started_at": "2026-12-26T13:46:05Z",
+      "ticker": "F",
+      "company": "Ford Motor Company",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The permanent closure of the Cologne plant signals significant restructuring costs and a contraction in European production capacity, which will weigh on near-term operating margins.",
+      "why_now": "The announcement on 2026-12-26 confirms the end of a century of production, marking a definitive shift in the company's European manufacturing footprint.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 62,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 16,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-0aa37ab3437e"
+      ],
+      "primary_source_event_id": "EVT-0aa37ab3437e",
+      "source_headlines": [
+        "‘Into the unknown’: Cologne closure to end 100 years of Ford making cars in Germany"
+      ],
+      "source_headline": "‘Into the unknown’: Cologne closure to end 100 years of Ford making cars in Germany",
+      "source_url": "https://www.theguardian.com/business/2026/dec/26/factory-closure-ford-cologne-niehl-germany",
+      "source_name": "The Guardian — Business",
+      "materiality_max": 87,
+      "newest_source_at": "2026-12-26T13:00:23Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-26T13:46:05Z",
+      "updated_at": "2026-12-26T13:46:05Z",
+      "decay_at": "2026-12-28T01:00:23Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-cc96f996303e",
       "idea_version": "IDEAV-545e7f27607b2336",
       "idea_version_started_at": "2026-12-25T05:34:26Z",
@@ -330812,9 +330829,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 534,
+    "total_count": 535,
     "shown_count": 498,
-    "hidden_count": 36,
+    "hidden_count": 37,
     "side_counts": {
       "long": {
         "total_count": 264,
@@ -330822,9 +330839,9 @@
         "hidden_count": 14
       },
       "short": {
-        "total_count": 272,
+        "total_count": 273,
         "shown_count": 250,
-        "hidden_count": 22
+        "hidden_count": 23
       }
     },
     "retention": {
@@ -330843,6 +330860,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-40819af81f1f",
+        "idea_version": "IDEAV-14740ee2f7a1ac89",
+        "idea_version_started_at": "2026-12-26T13:46:05Z",
+        "ticker": "F",
+        "company": "Ford Motor Company",
+        "exchange": "NYSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The permanent closure of the Cologne plant signals significant restructuring costs and a contraction in European production capacity, which will weigh on near-term operating margins.",
+        "why_now": "The announcement on 2026-12-26 confirms the end of a century of production, marking a definitive shift in the company's European manufacturing footprint.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 62,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 16,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-0aa37ab3437e"
+        ],
+        "primary_source_event_id": "EVT-0aa37ab3437e",
+        "source_headlines": [
+          "‘Into the unknown’: Cologne closure to end 100 years of Ford making cars in Germany"
+        ],
+        "source_headline": "‘Into the unknown’: Cologne closure to end 100 years of Ford making cars in Germany",
+        "source_url": "https://www.theguardian.com/business/2026/dec/26/factory-closure-ford-cologne-niehl-germany",
+        "source_name": "The Guardian — Business",
+        "materiality_max": 87,
+        "newest_source_at": "2026-12-26T13:00:23Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-26T13:46:05Z",
+        "updated_at": "2026-12-26T13:46:05Z",
+        "decay_at": "2026-12-28T01:00:23Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-28T01:00:23Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-fae9365a14f8",
         "idea_version": "IDEAV-f3ee8977883db936",
@@ -367764,84 +367854,12 @@
         "archived_at": "2026-12-11T00:17:27Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-bbe7656cdab8",
-        "idea_version": "IDEAV-8c89f713abc026b1",
-        "idea_version_started_at": "2026-12-07T21:09:10Z",
-        "ticker": "BCAB",
-        "company": "BioAtla, Inc.",
-        "exchange": "OQB",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company has received a delisting notification, indicating a failure to meet exchange requirements and significant operational or financial instability.",
-        "why_now": "The filing was published on 2026-12-07.",
-        "conviction": 80,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 76,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "balance_sheet_survival",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-c441340f0f4a"
-        ],
-        "primary_source_event_id": "EVT-c441340f0f4a",
-        "source_headlines": [
-          "25-NSE - BioAtla, Inc. (0001826892) (Subject)"
-        ],
-        "source_headline": "25-NSE - BioAtla, Inc. (0001826892) (Subject)",
-        "source_url": "https://www.sec.gov/Archives/edgar/data/1826892/000135445726001138/0001354457-26-001138-index.htm",
-        "source_name": "SEC EDGAR — Latest 25-NSE (Delisting Notification)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-07T17:21:28Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-07T21:09:10Z",
-        "updated_at": "2026-12-07T21:09:10Z",
-        "decay_at": "2026-12-09T05:21:28Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-10T19:10:44Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3699,
-    "live_count": 51,
+    "live_count": 50,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -367860,9 +367878,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 195,
-    "news_picked_today": 49,
-    "news_dropped_today": 146
+    "news_seen_today": 229,
+    "news_picked_today": 59,
+    "news_dropped_today": 170
   },
   "book_momentum": {
     "live_count": 8,
