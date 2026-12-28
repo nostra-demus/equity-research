@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T01:31:54Z",
+  "generated_at": "2026-12-28T01:33:13Z",
   "inbox": [
     {
       "inbox_id": "INB-20261228-001",
@@ -325780,6 +325780,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-47d6ca173e9c",
+      "idea_version": "IDEAV-12de008e4affb669",
+      "idea_version_started_at": "2026-12-28T01:32:22Z",
+      "ticker": "CCL",
+      "company": "Carnival Corporation",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The breach of sensitive customer booking data increases litigation risk and potential reputational damage, which typically weighs on near-term margins.",
+      "why_now": "The breach was reported on December 27, 2026, with the impact on customer trust likely to manifest in upcoming booking cycles.",
+      "conviction": 50,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 60,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 14,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-c5a0ba1439d7"
+      ],
+      "primary_source_event_id": "EVT-c5a0ba1439d7",
+      "source_headlines": [
+        "Scammers have Carnival's Princess customers' real booking details"
+      ],
+      "source_headline": "Scammers have Carnival's Princess customers' real booking details",
+      "source_url": "https://www.thestreet.com/travel/carnival-corp-s-7-7-billion-edge-just-became-a-scam-target",
+      "source_name": "TheStreet",
+      "materiality_max": 86,
+      "newest_source_at": "2026-12-27T23:37:14Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-28T01:32:22Z",
+      "updated_at": "2026-12-28T01:32:22Z",
+      "decay_at": "2026-12-29T11:37:14Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-3f4cdca69cd5",
       "idea_version": "IDEAV-4c2884f0d60f57be",
       "idea_version_started_at": "2026-12-27T18:22:45Z",
@@ -330373,78 +330443,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-b233a671a3eb",
-      "idea_version": "IDEAV-f0cbe071b5041c3e",
-      "idea_version_started_at": "2026-12-25T02:14:41Z",
-      "ticker": "BYDDF",
-      "company": "BYD Company",
-      "exchange": "OTC",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "BYD's Fang Cheng Bao brand has surpassed 700,000 cumulative sales, and its 2026 volume has more than doubled, indicating strong commercial success and market demand for its vehicles.",
-      "why_now": "The sales milestone and volume growth are current performance indicators, suggesting ongoing momentum.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-6d7022d4b3df"
-      ],
-      "primary_source_event_id": "EVT-6d7022d4b3df",
-      "source_headlines": [
-        "BYD Fang Cheng Bao surpasses 700,000 cumulative sales as 2026 volume more than doubles"
-      ],
-      "source_headline": "BYD Fang Cheng Bao surpasses 700,000 cumulative sales as 2026 volume more than doubles",
-      "source_url": "https://cnevpost.com/2026/12/25/byd-fang-cheng-bao-surpasses-700000-cumulative-sales/?ref=rss",
-      "source_name": "CnEVPost",
-      "materiality_max": 88,
-      "newest_source_at": "2026-12-25T01:22:13Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-25T02:14:41Z",
-      "updated_at": "2026-12-25T02:14:41Z",
-      "decay_at": "2026-12-26T13:22:13Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-452d5d92ad89",
       "idea_version": "IDEAV-1e36ee4678fcff42",
       "idea_version_started_at": "2026-12-26T08:29:45Z",
@@ -330890,14 +330888,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 535,
+    "total_count": 534,
     "shown_count": 498,
-    "hidden_count": 37,
+    "hidden_count": 36,
     "side_counts": {
       "long": {
-        "total_count": 264,
+        "total_count": 263,
         "shown_count": 250,
-        "hidden_count": 14
+        "hidden_count": 13
       },
       "short": {
         "total_count": 273,
@@ -330907,12 +330905,12 @@
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 3113,
+      "evicted_count": 3114,
       "oldest_retained_at": "2026-12-07T23:07:00Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1955,
-          "oldest_retained_at": "2026-12-15T16:00:00Z"
+          "evicted_count": 1956,
+          "oldest_retained_at": "2026-12-15T16:03:00Z"
         },
         "short": {
           "evicted_count": 1162,
@@ -333674,8 +333672,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-26T13:22:13Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-28T01:32:36Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -367919,8 +367917,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3700,
-    "live_count": 51,
+    "surfaced_total": 3701,
+    "live_count": 52,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
