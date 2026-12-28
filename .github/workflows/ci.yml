@@ -496,7 +496,7 @@ jobs:
               python3 scripts/ops/test-connector-supervisor.py || rc=1
               exit $rc
 
-          - name: Deploy watcher, deploy authorization, and watchdog tests
+          - name: Deploy watcher, deploy authorization, latest-code check, and watchdog tests
             run: |
               rc=0
               bash scripts/ops/test-watchdog-cooldown.sh || rc=1
@@ -505,6 +505,7 @@ jobs:
               bash scripts/ops/test-deploy-codex-import-guard.sh || rc=1
               python3 scripts/ops/test-deploy-authorization.py || rc=1
               python3 scripts/ops/test-deploy-push-ci.py || rc=1
+              python3 scripts/ops/test-main-code-current.py || rc=1
               exit $rc
 
           # Zero-touch (§26): every .claude/connectors/*/test_*.py runs automatically, so adding a connector

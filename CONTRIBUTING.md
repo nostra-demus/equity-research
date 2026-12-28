@@ -13,6 +13,8 @@ PR CI and adversarial review prove that a PR is ready; only the narrow scheduled
 
 You never hand-rebase for the normal case, and you never need to know whether your change is "big" or "small" — every PR takes the identical path.
 
+**What "current" means.** A branch is current when it has every *code* change on `main`. The check `main — branch has the latest code` says so on each pull request (`scripts/ops/main-code-current.py`). Research data the engine publishes to `main` (`analyses/**`, `screener/**`, `commodity/**`, `watchlist/**`) never makes a branch stale and never restarts its checks. When the check is red, update the branch from `main`; that re-runs CI, and the check is answered again when CI ends.
+
 ## The engine's PR agent prepares the whole PR, then stops
 
 The engine's PR agent owns preparation and review of a code PR end to end. It is authorized to:
@@ -163,13 +165,14 @@ non-destructive, and recoverable through the same product path.
 
 ## Why this prevents the conflicts we kept hitting
 
-- **Current branches prevent "someone merged before me".** Strict required checks make a stale PR update and re-test against current `main` before the scheduled routine can merge it. A merge queue may serialize this later, but the routine must not claim one exists until the ruleset actually requires it.
-- **CI re-runs on the current branch state.** A PR cannot merge until its branch is updated and green against *current* `main`, even if it was green when opened. `main` stays green.
+- **Current branches prevent "someone merged before me".** The required `main — branch has the latest code` check turns a PR red as soon as other code lands on `main`, so it must update and re-test before it can merge.
+- **CI re-runs on the current branch state.** A PR cannot merge until it is green against the *code* now on `main`, even if it was green when opened. `main` stays green. The push workflow then tests the exact merge result, including the newest research data, before anything deploys.
+- **Research data does not restart checks.** The engine publishes to `main` every few minutes. GitHub's own "branches must be up to date" rule counts those pushes, so a finished PR went stale before its checks ended and could lose that race for an hour.
 - **No shared append-only single-line lists.** Those are "merge magnets" — any two people editing them collide. We auto-discover instead. (The `ui/server` test list used to be one hand-maintained line; it's now `test/run-all.mjs`, which globs `test/*.test.ts`. Adding a test is a new file — zero edits to `package.json`, so it can never conflict.)
 - **Zero-touch boundaries (CLAUDE.md/AGENTS.md §26).** Adding a module/sub-agent edits no shared engine file. Extend that everywhere: prefer auto-discovery and per-file fragments over central registries/manifests/index files.
 - **Don't commit generated/derived files** (build snapshots, lockfile churn from unrelated installs). They conflict for no reason; regenerate them in CI or `.gitignore` them.
 
-The one thing to reconcile with real judgment: two changes to the **same logic**. The queue + CI will *catch* it (the second PR fails against the updated `main`) — that's correct. The engine's PR agent then reconciles it deliberately (take the correct side, re-run the full check suite), never a silent blend. Keep it rare with good file boundaries.
+The one thing to reconcile with real judgment: two changes to the **same logic**. CI will *catch* it (the second PR turns stale and must pass against the updated `main`) — that's correct. The engine's PR agent then reconciles it deliberately (take the correct side, re-run the full check suite), never a silent blend. Keep it rare with good file boundaries.
 
 ## Adding a test
 
@@ -190,15 +193,15 @@ These are the enforcement layer — they bind every contributor. Do them once in
 1. **Let CI run once** so all five exact check names below exist to be selected.
 2. **Settings → Branches → Add branch ruleset (or protect `main`)**:
    - Require a pull request before merging. Automated reviewers are evidence the scheduled routine must inspect; no human approval is required for the configured routine.
-   - **Require status checks to pass** → add all five exact jobs: **`ui/server — typecheck + tests`**, **`eval — decision-record contracts + framework anchors`**, **`tools — deterministic extractor + CIQ facts tests`**, **`ui/web — typecheck + tests + build`**, and **`edge — offline-gate uptime-monitor unit tests`**.
-   - **Require branches to be up to date before merging** so the routine cannot merge an old green result.
+   - **Require status checks to pass** → add all five exact jobs: **`ui/server — typecheck + tests`**, **`eval — decision-record contracts + framework anchors`**, **`tools — deterministic extractor + CIQ facts tests`**, **`ui/web — typecheck + tests + build`**, and **`edge — offline-gate uptime-monitor unit tests`** — and the status **`main — branch has the latest code`**, which `.github/workflows/main-code-current.yml` posts.
+   - Leave **Require branches to be up to date before merging** off. The status above does that job for code; GitHub's rule also counts every research push, so it restarts finished checks. The one gap: the status turns red a moment after code lands, so two code merges within about a minute of each other can both go through. The push run on `main` still has to pass before anything deploys. If the status is ever removed from the list, turn this rule back on in the same edit.
    - **Require linear history** (optional, keeps `main` clean).
    - Neither the coding identity nor the repository-owner role may bypass the code ruleset. If cockpit research **data** publication needs a bypass identity for `commit-run.sh`, use the separate engine GitHub App and never reuse it as code-merge authority (§28).
 
    > **The engine identity (no extra paid seat).** A **GitHub App** with `Contents: write` is the required choice — a GitHub App does not consume a member seat, and it gates every human (including the owner) for code. Do **not** instead grant code-ruleset bypass to the human account the engine already pushes as: that leaves that one human ungated for code, which the no-bypass rule directly above forbids — the App path is what keeps the owner gated. The engine still cannot push *code* either way — `commit-run.sh` stages only data paths (§28).
    >
    > **Step-by-step runbook:** [`scripts/ops/GH_APP_ENGINE_IDENTITY.md`](scripts/ops/GH_APP_ENGINE_IDENTITY.md) — create + install the App, wire the Mac with `scripts/ops/setup-gh-app.sh`, and flip the ruleset bypass (Admin role → App) in two zero-downtime steps. Tooling: `gh-app-token.sh` mints a short-lived installation token; `gh-app-credential.sh` is the git credential helper `commit-run.sh` uses for engine pushes only.
-3. A merge queue is optional future hardening. If enabled, require it in the ruleset and use the `merge_group` CI already wired in `ci.yml`; until then, the scheduled routine uses the strict current-branch protected path.
+3. Do not turn on GitHub's merge queue while the engine publishes data straight to `main`: every direct push rebuilds the whole queue, which is the same restart problem again.
 4. **Settings → Code security and analysis** — enable for production-level safety:
    - **Dependabot alerts** + **Dependabot security updates**.
    - **CodeQL** (default setup) — static security analysis on every PR.
@@ -207,7 +210,7 @@ These are the enforcement layer — they bind every contributor. Do them once in
 
 ## Conventions checklist (humans and agents)
 
-- Branch off latest `main`; open a PR; update a stale branch and let strict CI re-test it.
+- Branch off latest `main`; open a PR; update a branch the latest-code check marks stale and let CI re-test it.
 - Keep CI short. Every change waits for it: put an independent slow step in the background (see the note above `jobs:` in `ci.yml`), and make a test wait on an event or a zero delay, never on a real pause.
 - No hand-maintained shared lists — auto-discover (tests, modules, routes).
 - Don't commit generated artifacts or unrelated lockfile churn.
