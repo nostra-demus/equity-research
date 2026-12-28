@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T17:09:35Z",
+  "generated_at": "2026-12-28T17:48:39Z",
   "inbox": [
     {
       "inbox_id": "INB-20261228-540",
@@ -324720,6 +324720,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-8239e24e9708",
+      "idea_version": "IDEAV-1d26fdbcc5a44d09",
+      "idea_version_started_at": "2026-12-28T17:22:13Z",
+      "ticker": "SGRY",
+      "company": "Surgery Partners",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company has received an unsolicited takeover bid from UnitedHealth Group, which typically triggers a premium valuation for the target.",
+      "why_now": "The news of the unsolicited bid was reported on 2026-12-28.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 67,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-e37a6e1ff55e"
+      ],
+      "primary_source_event_id": "EVT-e37a6e1ff55e",
+      "source_headlines": [
+        "Surgery Partners Receives Unsolicited Takeover Bid from UnitedHealth Group"
+      ],
+      "source_headline": "Surgery Partners Receives Unsolicited Takeover Bid from UnitedHealth Group",
+      "source_url": "https://www.wsj.com/health/healthcare/surgery-partners-receives-unsolicited-takeover-bid-from-unitedhealth-group-6bd77835?mod=rss_markets_main",
+      "source_name": "The Wall Street Journal",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-28T13:29:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-28T17:22:13Z",
+      "updated_at": "2026-12-28T17:22:13Z",
+      "decay_at": "2026-12-30T01:29:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-58ee02405050",
       "idea_version": "IDEAV-742bcb0705ce7b9d",
       "idea_version_started_at": "2026-12-27T22:09:16Z",
@@ -324994,76 +325064,6 @@
       "surfaced_at": "2026-12-27T17:08:29Z",
       "updated_at": "2026-12-27T17:53:04Z",
       "decay_at": "2026-12-29T05:19:06Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-46c1c4ef56f3",
-      "idea_version": "IDEAV-a26a06301ca13e01",
-      "idea_version_started_at": "2026-12-27T05:44:06Z",
-      "ticker": "000660.KS",
-      "company": "SK Hynix",
-      "exchange": "Korea",
-      "direction": "pair",
-      "pair_with": "005930.KS",
-      "reason": "SK Hynix is gaining a competitive advantage in the high-bandwidth memory (HBM) market by initiating early mass production of HBM4E, which directly threatens Samsung's market share and margins in the AI memory segment.",
-      "why_now": "The announcement of early mass production was made on 2026-12-27, creating an immediate competitive dislocation.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-9372aea1a457"
-      ],
-      "primary_source_event_id": "EVT-9372aea1a457",
-      "source_headlines": [
-        "SK hynix starts HBM4E mass production early in race with Samsung"
-      ],
-      "source_headline": "SK hynix starts HBM4E mass production early in race with Samsung",
-      "source_url": "https://www.koreaherald.com/article/10980908",
-      "source_name": "The Korea Herald — Business",
-      "materiality_max": 99,
-      "newest_source_at": "2026-12-27T05:29:04Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-27T05:44:06Z",
-      "updated_at": "2026-12-27T05:44:06Z",
-      "decay_at": "2026-12-28T17:29:04Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -325484,6 +325484,150 @@
       "surfaced_at": "2026-12-28T01:32:22Z",
       "updated_at": "2026-12-28T01:32:22Z",
       "decay_at": "2026-12-29T11:37:14Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-720ec90d34ac",
+      "idea_version": "IDEAV-a9cf3ec3ae6fe79d",
+      "idea_version_started_at": "2026-12-28T17:47:35Z",
+      "ticker": "4009",
+      "company": "Saudi German Health",
+      "exchange": "TADAWUL",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company explicitly guided for a 5.6% reduction in 9M 2026 revenue due to a regulatory pricing update, directly impacting top-line growth.",
+      "why_now": "The guidance was issued on December 28, 2026, and the impact is expected to manifest in the 2026 fiscal results.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 18,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-33b1b5c919ee"
+      ],
+      "primary_source_event_id": "EVT-33b1b5c919ee",
+      "source_headlines": [
+        "‎Saudi German Health expects 5.6% hit to 9M 2026 revenue on pricing update"
+      ],
+      "source_headline": "‎Saudi German Health expects 5.6% hit to 9M 2026 revenue on pricing update",
+      "source_url": "https://www.argaam.com/en/article/articledetail/id/1964130",
+      "source_name": "Argaam — Main News (English)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-28T17:34:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-28T17:47:35Z",
+      "updated_at": "2026-12-28T17:47:35Z",
+      "decay_at": "2026-12-30T05:34:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-09673c3aaa2a",
+      "idea_version": "IDEAV-559cbc6f6ed307d2",
+      "idea_version_started_at": "2026-12-28T17:22:13Z",
+      "ticker": "4007",
+      "company": "Al Hammadi Company for Development and Investment",
+      "exchange": "TSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company explicitly guided for an 8-10% revenue decline due to repricing pressures, indicating margin and top-line compression.",
+      "why_now": "The guidance was issued on 2026-12-28.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 18,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-a5675cdaa834"
+      ],
+      "primary_source_event_id": "EVT-a5675cdaa834",
+      "source_headlines": [
+        "‎Al Hammadi expects 8–10% revenue drop on repricing"
+      ],
+      "source_headline": "‎Al Hammadi expects 8–10% revenue drop on repricing",
+      "source_url": "https://www.argaam.com/en/article/articledetail/id/1964127",
+      "source_name": "Argaam — Main News (English)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-28T17:21:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-28T17:22:13Z",
+      "updated_at": "2026-12-28T17:22:13Z",
+      "decay_at": "2026-12-30T05:21:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -326709,78 +326853,6 @@
       "surfaced_at": "2026-12-27T10:07:18Z",
       "updated_at": "2026-12-27T10:07:18Z",
       "decay_at": "2026-12-28T22:02:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-1b994a384f0c",
-      "idea_version": "IDEAV-8afc03a19c2aabf2",
-      "idea_version_started_at": "2026-12-27T06:04:19Z",
-      "ticker": "000660",
-      "company": "SK Hynix",
-      "exchange": "KRX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "SK Hynix's early mass production of HBM4E provides a competitive advantage in high-bandwidth memory supply, likely capturing market share from Samsung in the AI chip supply chain.",
-      "why_now": "The announcement of early production start was made on 2026-12-27.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "pair_trade",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-9372aea1a457"
-      ],
-      "primary_source_event_id": "EVT-9372aea1a457",
-      "source_headlines": [
-        "SK hynix starts HBM4E mass production early in race with Samsung"
-      ],
-      "source_headline": "SK hynix starts HBM4E mass production early in race with Samsung",
-      "source_url": "https://www.koreaherald.com/article/10980908",
-      "source_name": "The Korea Herald — Business",
-      "materiality_max": 99,
-      "newest_source_at": "2026-12-27T05:29:04Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-23T04:26:45Z",
-      "updated_at": "2026-12-27T06:04:19Z",
-      "decay_at": "2026-12-28T17:29:04Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -328941,6 +329013,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-46c1c4ef56f3",
+      "idea_version": "IDEAV-a26a06301ca13e01",
+      "idea_version_started_at": "2026-12-27T05:44:06Z",
+      "ticker": "000660.KS",
+      "company": "SK Hynix",
+      "exchange": "Korea",
+      "direction": "pair",
+      "pair_with": "005930.KS",
+      "reason": "SK Hynix is gaining a competitive advantage in the high-bandwidth memory (HBM) market by initiating early mass production of HBM4E, which directly threatens Samsung's market share and margins in the AI memory segment.",
+      "why_now": "The announcement of early mass production was made on 2026-12-27, creating an immediate competitive dislocation.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-9372aea1a457"
+      ],
+      "primary_source_event_id": "EVT-9372aea1a457",
+      "source_headlines": [
+        "SK hynix starts HBM4E mass production early in race with Samsung"
+      ],
+      "source_headline": "SK hynix starts HBM4E mass production early in race with Samsung",
+      "source_url": "https://www.koreaherald.com/article/10980908",
+      "source_name": "The Korea Herald — Business",
+      "materiality_max": 99,
+      "newest_source_at": "2026-12-27T05:29:04Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-27T05:44:06Z",
+      "updated_at": "2026-12-27T05:44:06Z",
+      "decay_at": "2026-12-28T17:29:04Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-b6c0f11fb03b",
       "idea_version": "IDEAV-1df62cfd6ecb4190",
       "idea_version_started_at": "2026-12-26T01:19:35Z",
@@ -329998,23 +330140,23 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-0f1da568cdc5",
-      "idea_version": "IDEAV-226e623d5e918cbc",
-      "idea_version_started_at": "2026-12-25T16:36:59Z",
-      "ticker": "FRM",
-      "company": "Forum Markets",
-      "exchange": "NASDAQ",
-      "direction": "short",
+      "idea_id": "IDEA-1b994a384f0c",
+      "idea_version": "IDEAV-8afc03a19c2aabf2",
+      "idea_version_started_at": "2026-12-27T06:04:19Z",
+      "ticker": "000660",
+      "company": "SK Hynix",
+      "exchange": "KRX",
+      "direction": "long",
       "pair_with": null,
-      "reason": "The company significantly lowered its 2026 revenue outlook, signaling structural demand weakness or competitive loss that will compress future cash flow expectations.",
-      "why_now": "The guidance revision was issued on 2026-12-25, creating an immediate repricing event for the stock.",
+      "reason": "SK Hynix's early mass production of HBM4E provides a competitive advantage in high-bandwidth memory supply, likely capturing market share from Samsung in the AI chip supply chain.",
+      "why_now": "The announcement of early production start was made on 2026-12-27.",
       "conviction": 75,
       "conviction_basis": "pre_edge_proxy",
       "trade_score": 45,
       "trade_score_basis": "event_driven_v3",
       "trade_score_breakdown": {
         "evidence": 14,
-        "impact": 21,
+        "impact": 19,
         "specificity": 7,
         "timing": 10,
         "expression": 0,
@@ -330040,30 +330182,30 @@
         "evidenceIds": []
       },
       "priced_in": "room",
-      "thesis_type": "company_specific",
+      "thesis_type": "pair_trade",
       "origin_type": "wire",
       "source_themes": [],
       "source_event_ids": [
-        "EVT-ce8c8e936907"
+        "EVT-9372aea1a457"
       ],
-      "primary_source_event_id": "EVT-ce8c8e936907",
+      "primary_source_event_id": "EVT-9372aea1a457",
       "source_headlines": [
-        "Forum Markets Lowers Its 2026 Revenue Outlook"
+        "SK hynix starts HBM4E mass production early in race with Samsung"
       ],
-      "source_headline": "Forum Markets Lowers Its 2026 Revenue Outlook",
-      "source_url": "https://www.nasdaq.com/articles/forum-markets-lowers-its-2026-revenue-outlook",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-25T16:07:07Z",
+      "source_headline": "SK hynix starts HBM4E mass production early in race with Samsung",
+      "source_url": "https://www.koreaherald.com/article/10980908",
+      "source_name": "The Korea Herald — Business",
+      "materiality_max": 99,
+      "newest_source_at": "2026-12-27T05:29:04Z",
       "prior_coverage": {
         "has_run": false,
         "latest_run": null,
         "latest_decision": null,
         "data_pool_present": false
       },
-      "surfaced_at": "2026-12-25T16:36:59Z",
-      "updated_at": "2026-12-25T16:36:59Z",
-      "decay_at": "2026-12-27T04:07:07Z",
+      "surfaced_at": "2026-12-23T04:26:45Z",
+      "updated_at": "2026-12-27T06:04:19Z",
+      "decay_at": "2026-12-28T17:29:04Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -331021,14 +331163,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 531,
-    "shown_count": 498,
-    "hidden_count": 33,
+    "total_count": 532,
+    "shown_count": 497,
+    "hidden_count": 35,
     "side_counts": {
       "long": {
-        "total_count": 257,
+        "total_count": 259,
         "shown_count": 250,
-        "hidden_count": 7
+        "hidden_count": 9
       },
       "short": {
         "total_count": 276,
@@ -331038,20 +331180,168 @@
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 3129,
-      "oldest_retained_at": "2026-12-08T13:00:00Z",
+      "evicted_count": 3130,
+      "oldest_retained_at": "2026-12-08T13:22:59Z",
       "side_counts": {
         "long": {
           "evicted_count": 1964,
           "oldest_retained_at": "2026-12-15T21:17:30Z"
         },
         "short": {
-          "evicted_count": 1169,
-          "oldest_retained_at": "2026-12-08T13:00:00Z"
+          "evicted_count": 1170,
+          "oldest_retained_at": "2026-12-08T13:22:59Z"
         }
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-46c1c4ef56f3",
+        "idea_version": "IDEAV-a26a06301ca13e01",
+        "idea_version_started_at": "2026-12-27T05:44:06Z",
+        "ticker": "000660.KS",
+        "company": "SK Hynix",
+        "exchange": "Korea",
+        "direction": "pair",
+        "pair_with": "005930.KS",
+        "reason": "SK Hynix is gaining a competitive advantage in the high-bandwidth memory (HBM) market by initiating early mass production of HBM4E, which directly threatens Samsung's market share and margins in the AI memory segment.",
+        "why_now": "The announcement of early mass production was made on 2026-12-27, creating an immediate competitive dislocation.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-9372aea1a457"
+        ],
+        "primary_source_event_id": "EVT-9372aea1a457",
+        "source_headlines": [
+          "SK hynix starts HBM4E mass production early in race with Samsung"
+        ],
+        "source_headline": "SK hynix starts HBM4E mass production early in race with Samsung",
+        "source_url": "https://www.koreaherald.com/article/10980908",
+        "source_name": "The Korea Herald — Business",
+        "materiality_max": 99,
+        "newest_source_at": "2026-12-27T05:29:04Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-27T05:44:06Z",
+        "updated_at": "2026-12-27T05:44:06Z",
+        "decay_at": "2026-12-28T17:29:04Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-28T17:29:04Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-1b994a384f0c",
+        "idea_version": "IDEAV-8afc03a19c2aabf2",
+        "idea_version_started_at": "2026-12-27T06:04:19Z",
+        "ticker": "000660",
+        "company": "SK Hynix",
+        "exchange": "KRX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "SK Hynix's early mass production of HBM4E provides a competitive advantage in high-bandwidth memory supply, likely capturing market share from Samsung in the AI chip supply chain.",
+        "why_now": "The announcement of early production start was made on 2026-12-27.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "pair_trade",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-9372aea1a457"
+        ],
+        "primary_source_event_id": "EVT-9372aea1a457",
+        "source_headlines": [
+          "SK hynix starts HBM4E mass production early in race with Samsung"
+        ],
+        "source_headline": "SK hynix starts HBM4E mass production early in race with Samsung",
+        "source_url": "https://www.koreaherald.com/article/10980908",
+        "source_name": "The Korea Herald — Business",
+        "materiality_max": 99,
+        "newest_source_at": "2026-12-27T05:29:04Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-23T04:26:45Z",
+        "updated_at": "2026-12-27T06:04:19Z",
+        "decay_at": "2026-12-28T17:29:04Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-28T17:29:04Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-41f871048ef0",
         "idea_version": "IDEAV-2b937cd4f8c2452a",
@@ -333500,8 +333790,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-27T04:07:07Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-28T17:22:36Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -360390,155 +360680,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-10592e3e8f7e",
-        "idea_version": "IDEAV-0a03f1a82e952f3e",
-        "idea_version_started_at": "2026-12-14T20:52:28Z",
-        "ticker": "EXPR",
-        "company": "Expro Group Holdings",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Expro is acquiring Baker Hughes' subsea business for $3.5 billion, significantly scaling its operations and market share in the subsea services sector.",
-        "why_now": "The deal was announced on December 14, 2026, and represents a transformative expansion for the company.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 7,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-08db3207904c",
-          "EVT-dec9085413c0"
-        ],
-        "primary_source_event_id": "EVT-08db3207904c",
-        "source_headlines": [
-          "Baker Hughes to Sell Subsea Business to Expro for $3.5B, Retain 47 Pct",
-          "Baker Hughes Agrees to $3.5 Billion Subsea Deal With Expro, Eyes 47% Stake in Combined Company"
-        ],
-        "source_headline": "Baker Hughes to Sell Subsea Business to Expro for $3.5B, Retain 47 Pct",
-        "source_url": "https://www.rigzone.com/news/baker_hughes_to_sell_subsea_business_to_expro_for_35b_retain_47_pct-14-dec-2026-185310-article/?rss=true",
-        "source_name": "Rigzone",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-14T16:12:09Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-14T00:57:54Z",
-        "updated_at": "2026-12-14T20:52:28Z",
-        "decay_at": "2026-12-16T04:12:09Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-17T16:12:54Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-9f47945c8197",
-        "idea_version": "IDEAV-38ec1d5a002505a9",
-        "idea_version_started_at": "2026-12-14T19:22:51Z",
-        "ticker": "LMT",
-        "company": "Lockheed Martin",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The finalization of a massive F-35 contract with Saudi Arabia provides a significant, long-term revenue tailwind for the company's aeronautics division.",
-        "why_now": "The final agreement was announced on 2026-12-14, marking the conclusion of negotiations.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 66,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 20,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-537dc3780242"
-        ],
-        "primary_source_event_id": "EVT-537dc3780242",
-        "source_headlines": [
-          "Saudis Ink Final Step Toward Massive F-35 Contract With Lockheed"
-        ],
-        "source_headline": "Saudis Ink Final Step Toward Massive F-35 Contract With Lockheed",
-        "source_url": "https://www.bloomberg.com/news/articles/2026-12-14/saudis-ink-final-step-toward-massive-f-35-contract-with-lockheed",
-        "source_name": "Bloomberg",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-14T15:53:29Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-14T19:22:51Z",
-        "updated_at": "2026-12-14T19:22:51Z",
-        "decay_at": "2026-12-16T03:53:29Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-17T16:12:54Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-e9e4de40f0bf",
         "idea_version": "IDEAV-84de859e4fa4ac71",
         "idea_version_started_at": "2026-12-14T15:13:32Z",
@@ -367974,85 +368115,12 @@
         "archived_at": "2026-12-11T18:30:01Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-49a2653dd307",
-        "idea_version": "IDEAV-242be114c8f313ef",
-        "idea_version_started_at": "2026-12-08T20:44:19Z",
-        "ticker": "VWAGY",
-        "company": "Volkswagen AG",
-        "exchange": "OTC Markets",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company is cutting 7,500 jobs and simultaneously lowering its 2026 revenue forecast, signaling structural margin compression and weakening demand.",
-        "why_now": "The guidance cut and restructuring announcement were released on December 8, 2026.",
-        "conviction": 80,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 67,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-536d6344588f"
-        ],
-        "primary_source_event_id": "EVT-536d6344588f",
-        "source_headlines": [
-          "Auto industry: Volkswagen plans to cut around 7500 jobs in the short term and lowers revenue forecast for 2026"
-        ],
-        "source_headline": "Autoindustrie: Volkswagen will kurzfristig rund 7500 Stellen abbauen und senkt Umsatzprognose für 2026",
-        "source_url": "https://www.handelsblatt.com/unternehmen/dienstleister/auto-volkswagen-will-kurzfristig-7500-jobs-abbauen-umsatzprognose-sinkt/100276145.html",
-        "source_name": "Handelsblatt",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-08T17:54:36Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-08T20:44:19Z",
-        "updated_at": "2026-12-08T20:44:19Z",
-        "decay_at": "2026-12-10T05:54:36Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-11T18:30:01Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3717,
-    "live_count": 56,
+    "surfaced_total": 3720,
+    "live_count": 57,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -368071,9 +368139,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 96335,
-    "news_picked_today": 1418,
-    "news_dropped_today": 14782
+    "news_seen_today": 96867,
+    "news_picked_today": 1465,
+    "news_dropped_today": 15145
   },
   "book_momentum": {
     "live_count": 8,
