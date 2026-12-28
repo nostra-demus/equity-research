@@ -268,7 +268,10 @@ function stopChild(child: ResultPromise): void {
 }
 
 async function runClaudeChatTurn(opts: ChatTurnOptions, choice: ChatModelSpec): Promise<ChatTurnOutcome> {
-  const flags = await detectFlags()
+  let flags: Set<string>
+  try { flags = await detectFlags() } catch (error: any) {
+    return { costUsd: 0, error: friendlyClaudeResultError({ result: String(error?.message || error) }) }
+  }
   if (opts.signal.aborted) return { costUsd: 0, error: 'aborted' }
   const args: string[] = ['--print', '--output-format', 'stream-json', '--verbose']
   if (flags.has('--no-session-persistence')) args.push('--no-session-persistence')

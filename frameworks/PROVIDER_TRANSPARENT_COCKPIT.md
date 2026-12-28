@@ -150,11 +150,19 @@ For every admitted tracked launch:
   closes new background admission and makes an already-running abortable news cycle yield at its next safe
   boundary; the deployer never waits for the normal multi-minute scanner timeout.
 - A provider's sandbox safety proof runs off the server's main thread, and so does every news-archive build.
-  Neither has a main-thread fallback: if its worker cannot start, that read or proof fails visibly. A proof
-  that ran out of time is **unknown**, never **unavailable**; launch stays closed until a proof succeeds.
+  Neither has a main-thread fallback: if its worker cannot start, that read or proof fails visibly.
+- A provider check that is cut off (it ran out of time or was killed) is not an answer, whichever step it was. It
+  is made once more, and is then **unknown**, never **unavailable**, "not installed", or "not signed in". A CLI
+  option list that could not be read is neither guessed nor remembered. Launch stays closed until a proof succeeds.
 - A Run click on a provider that is not ready checks that provider again, once, before refusing. It continues
   only if the proof succeeds and the selection has not changed. One failed check never disables Run until a
-  page reload or an engine restart, and two clicks during a check never start two runs.
+  page reload or an engine restart, and two clicks during a check never start two runs. So a provider problem is
+  shown next to a Run control but does not disable it; only the final confirmation dialogs stay strict. An open
+  page also keeps asking about a refused provider by itself.
+- A request that checks a provider or starts a run may take longer than the public gate's 15-second limit, so it
+  accepts an event stream, which the gate does not time out. The page keeps a longer limit of its own, so a stalled
+  connection cannot hold Run shut. A lost answer is reported as unknown, with Activity as
+  the place to look, never as proof that nothing started.
 - While a healthy engine waits for a reviewed update, Run or Continue creates one narrow durable admission,
   not a run folder and not a fake active run. Activity says **Waiting for update** across refresh and restart.
   After the exact new program is healthy, the engine recomputes the saved plan and starts the request at most

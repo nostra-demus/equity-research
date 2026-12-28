@@ -7,6 +7,7 @@ import { spawnSync } from 'node:child_process'
 import { execa } from 'execa'
 import { REPO_ROOT } from '../config'
 import { moduleWorker } from '../module-worker'
+import { askAgainIfInconclusive, checkInconclusive, isCheckInconclusive, wasCutOff } from './inconclusive'
 import { registerProviderAdapter } from './registry'
 import {
   canonicalAgentNameFromCodexNativePath,
@@ -116,15 +117,10 @@ const CODEX_AUTH_LEASE_PREFIX = 'nostra-codex-probe-'
 const CODEX_AUTH_LEASE_MARKER = '.nostra-auth-lease.json'
 
 function catalogueUnknown(error: unknown): never {
+  if (isCheckInconclusive(error)) throw error
   const tagged: any = error instanceof Error ? error : new Error(String(error))
   tagged.code = 'CODEX_CATALOGUE_UNKNOWN'
   throw tagged
-}
-
-/** The boundary probe ran out of time before it could reach a verdict. Launch stays closed, but this says
- * nothing about the installed CLI, so it must never be reported as a definitively unavailable provider. */
-function boundaryInconclusive(message: string): Error {
-  return Object.assign(new Error(message), { code: 'CODEX_BOUNDARY_INCONCLUSIVE' })
 }
 
 interface CodexRateLimitWindow {
@@ -355,6 +351,7 @@ export function assertCodexPythonRuntime(env: NodeJS.ProcessEnv): CodexPythonRun
   const result = spawnSync(snapshot.realPath, [
     '-I', '-c', 'import json, os, sys; print(json.dumps({"version": list(sys.version_info[:3]), "executable": os.path.realpath(sys.executable), "prefixes": [sys.prefix, sys.exec_prefix, sys.base_prefix, sys.base_exec_prefix]}))',
   ], { env, encoding: 'utf8', timeout: 5_000 })
+  if (wasCutOff(result)) throw checkInconclusive('The Codex Python check')
   let proof: CodexPythonRuntimeProof | null = null
   try {
     const parsed: unknown = JSON.parse(String(result.stdout || ''))
@@ -1052,8 +1049,8 @@ export async function assertCodexCredentialSandboxBoundary(options: {
     if (!protectedTreeIntact) {
       throw new Error('Installed Codex CLI allowed a protected code, Git, archive, or supervisor-state mutation.')
     }
-    if (result.timedOut || result.exitCode === 66) {
-      throw boundaryInconclusive('The Codex safety check did not finish in time on this machine. It will be checked again.')
+    if (wasCutOff(result) || result.exitCode === 66) {
+      throw checkInconclusive('The Codex safety check')
     }
     if (result.exitCode !== 0 || result.failed || String(result.stdout || '').trim() || String(result.stderr || '').trim()) {
       const diagnostic = String(result.stderr || result.stdout || '').trim().split(/\r?\n/)[0]?.slice(0, 240)
@@ -1087,7 +1084,7 @@ export async function assertCodexCredentialSandboxBoundary(options: {
       throw new Error('Codex credential changed during the sandbox boundary probe.')
     }
   } catch (error: any) {
-    if (error?.code === 'CODEX_BOUNDARY_INCONCLUSIVE') throw error
+    if (isCheckInconclusive(error)) throw error
     if (/^Installed Codex CLI|^Codex credential/.test(String(error?.message || ''))) throw error
     throw new Error(`Installed Codex CLI could not prove its credential sandbox boundary: ${String(error?.message || error)}`)
   } finally {
@@ -1470,6 +1467,7 @@ async function probeCodex(
     } catch (error: any) {
       throw new Error(`${label} failed: ${String(error?.shortMessage || error?.message || error)}`)
     }
+    if (wasCutOff(result)) throw checkInconclusive(`The ${label}`)
     if (result.exitCode !== 0 || result.failed) {
       const detail = [result.stderr, result.stdout, result.shortMessage, result.message]
         .map((value) => String(value || '').trim())
@@ -1562,7 +1560,7 @@ async function probeCodex(
 }
 
 export function codexAvailabilityFromError(error: unknown): ProviderAvailability {
-  const unknown = ['CODEX_CATALOGUE_UNKNOWN', 'CODEX_BOUNDARY_INCONCLUSIVE'].includes((error as any)?.code)
+  const unknown = isCheckInconclusive(error) || (error as any)?.code === 'CODEX_CATALOGUE_UNKNOWN'
   return {
     available: false,
     availability: unknown ? 'unknown' : 'unavailable',
@@ -1645,7 +1643,7 @@ export function createCodexProbeCoordinator(options: {
     const probeEnv = { ...sourceEnv }
     let probe: CodexProbe | undefined
     try {
-      probe = await runProbe(probeEnv, repoRoot, { retainAuthLease })
+      probe = await askAgainIfInconclusive(() => runProbe(probeEnv, repoRoot, { retainAuthLease }))
       if (keyFor(probeEnv, repoRoot, profileKey) !== expectedKey) {
         throw new Error('Codex executable, auth, or repository identity changed during capability probing.')
       }
@@ -1667,7 +1665,12 @@ export function createCodexProbeCoordinator(options: {
       return entry
     } catch (error) {
       try { probe?.authLease?.cleanup() } catch { /* do not mask the proof failure */ }
-      failures.set(expectedKey, { availability: codexAvailabilityFromError(error), checkedAt: now() })
+      const availability = codexAvailabilityFromError(error)
+      // A check that reached no verdict does not undo a proof made moments ago. Anything else does.
+      if (availability.availability === 'unavailable' || !fresh(displaySuccesses.get(expectedKey), availabilityTtlMs)) {
+        displaySuccesses.delete(expectedKey)
+      }
+      failures.set(expectedKey, { availability, checkedAt: now() })
       throw error
     }
   }
@@ -1764,8 +1767,13 @@ export function createCodexProbeCoordinator(options: {
           return codexAvailabilityFromError(error)
         }
       }
+      // Keep showing the last proven answer while it is checked again. Turning a working provider to "unknown"
+      // every minute greyed out its Run buttons; every launch still needs its own fresh proof.
       const cached = displaySuccesses.get(key)
-      if (cached && fresh(cached, availabilityTtlMs)) {
+      if (cached) {
+        if (!fresh(cached, availabilityTtlMs) && !checkInFlight.has(key)) {
+          void refreshDisplay(runtime.env, runtime.root, runtime.profile).catch(() => undefined)
+        }
         return { available: true, availability: 'available', cliVersion: cached.probe.cliVersion }
       }
       const failed = failures.get(key)
@@ -2282,7 +2290,7 @@ export const codexProviderAdapter: ProviderAdapter = {
     }
     if (!context.availabilityProofId) throw new Error('Codex launch is missing its fresh availability proof id.')
     // This deterministic program dependency must clear before credential/catalogue work and paid inference.
-    const requestedPython = assertCodexPythonRuntime(codexChildEnv(context.env))
+    const requestedPython = await askAgainIfInconclusive(async () => assertCodexPythonRuntime(codexChildEnv(context.env)))
     const probe = await codexProbeCoordinator.probeForLaunch(
       context.env, context.cwd, profile.profileKey, context.availabilityProofId,
     )
