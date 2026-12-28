@@ -1,6 +1,105 @@
 {
-  "generated_at": "2026-12-28T15:47:48Z",
+  "generated_at": "2026-12-28T15:56:48Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261228-540",
+      "headline": "INT MEDICAL (01501): MAJOR TRANSACTION IN RELATION TO THE FURTHER ACQUISITION OF EQUITY INTERESTS IN THE TARGET COMPANY",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1228/2026122801581.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-28T14:57:00Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "Int Medical announced a major transaction involving the further acquisition of equity interests in a target company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Int Medical announced a major transaction involving the further acquisition of equity interests in a target company.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "INT MEDICAL",
+          "ticker": "01501",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261228-541",
+      "headline": "ONEFORCE HLDGS (01933): JOINT ANNOUNCEMENT - CONDITIONAL AGREEMENT IN RELATION TO SUBSCRIPTION OF CONVERTIBLE BONDS (CONSTITUTING CONNECTED TRANSACTION); CONDITIONAL AGREEMENT IN RELATION TO SALE AND PURCHASE OF SHARES; POSSIBLE UNCONDITIONAL MANDATORY CASH OFFER ON BEHALF OF OFFEROR TO ACQUIRE SHARES OF ONEFORCE HOLDINGS LIMITED; AND SPECIAL DEAL CONCERNING PROPOSED DISCHARGE OF GUARANTEES",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1228/2026122801569.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-28T14:54:00Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "Oneforce Holdings announced a conditional agreement for a convertible bond subscription and a possible mandatory cash offer to acquire shares.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Oneforce Holdings announced a conditional agreement for a convertible bond subscription and a possible mandatory cash offer to acquire shares.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna",
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ONEFORCE HLDGS",
+          "ticker": "01933",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261228-499",
       "headline": "25-NSE - NEXGEL, INC. (0001468929) (Subject)",
@@ -1873,110 +1972,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-163",
-      "headline": "Megaspeed Has Until February on Criminal Charges",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/videos/2026-12-28/megaspeed-has-until-february-on-criminal-charges-video",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T04:16:21Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "Megaspeed faces a February deadline regarding criminal charges, posing a significant legal and operational risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Megaspeed faces a February deadline regarding criminal charges, posing a significant legal and operational risk.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Megaspeed",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-154",
-      "headline": "Yes Bank shares jump over 4% as Japan's SMFG plans open offer to raise stake to 51%",
-      "headline_en": null,
-      "url": "https://timesofindia.indiatimes.com/business/india-business/yes-bank-shares-jump-over-4-as-japans-smfg-plans-open-offer-to-raise-stake-to-51/articleshow/137096470.cms",
-      "source_name": "The Times of India (Business)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T04:12:58Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "SMFG plans an open offer to acquire a majority 51% stake in Yes Bank, representing a significant change in control.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "SMFG plans an open offer to acquire a majority 51% stake in Yes Bank, representing a significant change in control.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna",
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Yes Bank",
-          "ticker": "YESBANK",
-          "listing_country": "IN"
-        },
-        {
-          "name": "Sumitomo Mitsui Financial Group",
-          "ticker": "8316",
-          "listing_country": "JP"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -368077,9 +368072,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 92888,
-    "news_picked_today": 1262,
-    "news_dropped_today": 13744
+    "news_seen_today": 93467,
+    "news_picked_today": 1282,
+    "news_dropped_today": 13892
   },
   "book_momentum": {
     "live_count": 8,
