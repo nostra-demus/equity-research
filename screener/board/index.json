@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T00:12:52Z",
+  "generated_at": "2026-12-28T00:29:01Z",
   "inbox": [
     {
       "inbox_id": "INB-20261228-001",
@@ -101,6 +101,99 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261228-020",
+      "headline": "Trump Warns Chinese Invasion of Taiwan ‘Inevitable’ Due to Chip Bill",
+      "headline_en": null,
+      "url": "https://www.wsj.com/world/china/trump-warns-chinese-invasion-of-taiwan-inevitable-after-congress-passes-chip-bill-4ccde0c4?mod=rss_worldnews",
+      "source_name": "The Wall Street Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-28T00:10:00Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "Geopolitical rhetoric from a US presidential candidate regarding a potential invasion of Taiwan significantly impacts global semiconductor supply chain risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "Geopolitical rhetoric from a US presidential candidate regarding a potential invasion of Taiwan significantly impacts global semiconductor supply chain risk.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261228-021",
+      "headline": "Maybank Singapore Cyberattack Triggers Unauthorized Transfers",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-27/maybank-singapore-cyberattack-triggers-unauthorized-transfers",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T23:54:14Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "A cyberattack resulting in unauthorized transfers at a major bank creates operational risk and potential regulatory scrutiny.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "A cyberattack resulting in unauthorized transfers at a major bank creates operational risk and potential regulatory scrutiny.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "cybersecurity",
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Maybank",
+          "ticker": "MAYBK",
+          "listing_country": "MY"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261228-009",
       "headline": "SINO-LIFE GROUP (08296): (1) PROPOSED CAPITAL REDUCTION OF ISSUED SHARES AND SUB-DIVISION OF UNISSUED SHARES; AND (2) NOTICE OF EXTRAORDINARY GENERAL MEETING",
       "headline_en": null,
@@ -169,6 +262,50 @@
       "materiality_pre_score": 75,
       "rank_factors": {
         "materiality": 75,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory",
+        "macro_sector"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261228-024",
+      "headline": "Trump signals he’ll allow China chip curbs to become law but won’t sign it",
+      "headline_en": null,
+      "url": "https://www.businesstimes.com.sg/international/global/trump-signals-hell-allow-china-chip-curbs-become-law-wont-sign-it",
+      "source_name": "The Business Times (Singapore)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T23:52:56Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "Trump signals he will allow new restrictions on China's semiconductor access to become law.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 83,
+      "triage_reason": "Trump signals he will allow new restrictions on China's semiconductor access to become law.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
         "source_tier": 0,
         "scope": 2,
         "event": 4,
@@ -581,6 +718,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261228-022",
+      "headline": "RUSAL (00486): CONTINUING CONNECTED TRANSACTIONS - ALUMINIUM SALES CONTRACTS",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1228/2026122800087.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-28T00:20:00Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "Routine disclosure of connected transaction sales contracts for Rusal.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 63,
+      "triage_reason": "Routine disclosure of connected transaction sales contracts for Rusal.",
+      "region": "CN",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 42,
+      "rank_factors": {
+        "materiality": 42,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": null,
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "United Company RUSAL",
+          "ticker": "00486",
+          "listing_country": "HK"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261228-013",
       "headline": "Innovent Announces NMPA Acceptance of a New Drug Application for Efdamrofusp Alfa (VEGFR/CR1), a First-in-class Bispecific Antibody for nAMD",
       "headline_en": null,
@@ -669,6 +855,55 @@
       "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261228-023",
+      "headline": "‘Avengers: Doomsday’ Dives 68% At Weekend 2 Box Office, But Stays No. 1",
+      "headline_en": null,
+      "url": "https://www.forbes.com/sites/timlammers/2026/12/27/avengers-doomsday-dives-68-at-weekend-2-box-office-but-stays-no-1/",
+      "source_name": "Forbes",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-27T23:31:17Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "Box office performance data for a major Disney franchise film.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 48,
+      "triage_reason": "Box office performance data for a major Disney franchise film.",
+      "region": "US",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 35,
+      "rank_factors": {
+        "materiality": 35,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "secondary",
+      "companies": [
+        {
+          "name": "The Walt Disney Company",
+          "ticker": "DIS",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -326290,78 +326525,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-fae9365a14f8",
-      "idea_version": "IDEAV-f3ee8977883db936",
-      "idea_version_started_at": "2026-12-26T12:48:29Z",
-      "ticker": "SPICEJET",
-      "company": "SpiceJet",
-      "exchange": "BSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Persistent liquidity concerns, reports of unpaid salaries, and ongoing management disputes signal a high risk of operational collapse or insolvency.",
-      "why_now": "The company is actively refuting allegations of fund diversion and property disputes as of December 26, 2026, indicating a critical state of distress.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 16,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-3b45f2369e63"
-      ],
-      "primary_source_event_id": "EVT-3b45f2369e63",
-      "source_headlines": [
-        "SpiceJet denies fund diversion, calls Ajay Singh property claims false; what about pending salaries and flights?"
-      ],
-      "source_headline": "SpiceJet denies fund diversion, calls Ajay Singh property claims false; what about pending salaries and flights?",
-      "source_url": "https://www.livemint.com/companies/news/spicejet-denies-fund-diversion-calls-ajay-singh-property-claims-false-what-about-pending-salaries-and-flights-11798286129612.html",
-      "source_name": "Mint",
-      "materiality_max": 89,
-      "newest_source_at": "2026-12-26T12:14:30Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-24T12:13:41Z",
-      "updated_at": "2026-12-26T12:48:29Z",
-      "decay_at": "2026-12-28T00:14:30Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-5add5f11aa6a",
       "idea_version": "IDEAV-45c70c6ef552b0c9",
       "idea_version_started_at": "2026-12-27T10:28:52Z",
@@ -328647,6 +328810,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-fae9365a14f8",
+      "idea_version": "IDEAV-f3ee8977883db936",
+      "idea_version_started_at": "2026-12-26T12:48:29Z",
+      "ticker": "SPICEJET",
+      "company": "SpiceJet",
+      "exchange": "BSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Persistent liquidity concerns, reports of unpaid salaries, and ongoing management disputes signal a high risk of operational collapse or insolvency.",
+      "why_now": "The company is actively refuting allegations of fund diversion and property disputes as of December 26, 2026, indicating a critical state of distress.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 16,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-3b45f2369e63"
+      ],
+      "primary_source_event_id": "EVT-3b45f2369e63",
+      "source_headlines": [
+        "SpiceJet denies fund diversion, calls Ajay Singh property claims false; what about pending salaries and flights?"
+      ],
+      "source_headline": "SpiceJet denies fund diversion, calls Ajay Singh property claims false; what about pending salaries and flights?",
+      "source_url": "https://www.livemint.com/companies/news/spicejet-denies-fund-diversion-calls-ajay-singh-property-claims-false-what-about-pending-salaries-and-flights-11798286129612.html",
+      "source_name": "Mint",
+      "materiality_max": 89,
+      "newest_source_at": "2026-12-26T12:14:30Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-24T12:13:41Z",
+      "updated_at": "2026-12-26T12:48:29Z",
+      "decay_at": "2026-12-28T00:14:30Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-37a5e72c530e",
       "idea_version": "IDEAV-06133434e39bfe87",
       "idea_version_started_at": "2026-12-26T00:54:40Z",
@@ -329381,9 +329616,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 533,
+    "total_count": 534,
     "shown_count": 498,
-    "hidden_count": 35,
+    "hidden_count": 36,
     "side_counts": {
       "long": {
         "total_count": 264,
@@ -329391,9 +329626,9 @@
         "hidden_count": 14
       },
       "short": {
-        "total_count": 271,
+        "total_count": 272,
         "shown_count": 250,
-        "hidden_count": 21
+        "hidden_count": 22
       }
     },
     "retention": {
@@ -329412,6 +329647,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-fae9365a14f8",
+        "idea_version": "IDEAV-f3ee8977883db936",
+        "idea_version_started_at": "2026-12-26T12:48:29Z",
+        "ticker": "SPICEJET",
+        "company": "SpiceJet",
+        "exchange": "BSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "Persistent liquidity concerns, reports of unpaid salaries, and ongoing management disputes signal a high risk of operational collapse or insolvency.",
+        "why_now": "The company is actively refuting allegations of fund diversion and property disputes as of December 26, 2026, indicating a critical state of distress.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 16,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "balance_sheet_survival",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-3b45f2369e63"
+        ],
+        "primary_source_event_id": "EVT-3b45f2369e63",
+        "source_headlines": [
+          "SpiceJet denies fund diversion, calls Ajay Singh property claims false; what about pending salaries and flights?"
+        ],
+        "source_headline": "SpiceJet denies fund diversion, calls Ajay Singh property claims false; what about pending salaries and flights?",
+        "source_url": "https://www.livemint.com/companies/news/spicejet-denies-fund-diversion-calls-ajay-singh-property-claims-false-what-about-pending-salaries-and-flights-11798286129612.html",
+        "source_name": "Mint",
+        "materiality_max": 89,
+        "newest_source_at": "2026-12-26T12:14:30Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-24T12:13:41Z",
+        "updated_at": "2026-12-26T12:48:29Z",
+        "decay_at": "2026-12-28T00:14:30Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-28T00:14:30Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-85c3dfebf743",
         "idea_version": "IDEAV-4819ce5b34afef42",
@@ -366330,88 +366640,12 @@
         "archived_at": "2026-12-10T19:10:44Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-568ff94c6eb6",
-        "idea_version": "IDEAV-cf2d2082403652eb",
-        "idea_version_started_at": "2026-12-07T21:09:10Z",
-        "ticker": "PLCE",
-        "company": "The Children's Place",
-        "exchange": "NASDAQ",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company has entered bankruptcy proceedings, which typically results in equity holders being wiped out during the restructuring process.",
-        "why_now": "The bankruptcy status was confirmed on 2026-12-07.",
-        "conviction": 90,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "priced-in risk",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "priced",
-        "thesis_type": "balance_sheet_survival",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-83ac7f840043"
-        ],
-        "primary_source_event_id": "EVT-83ac7f840043",
-        "source_headlines": [
-          "The Children’s Place bankruptcy puts customers on a deadline"
-        ],
-        "source_headline": "The Children’s Place bankruptcy puts customers on a deadline",
-        "source_url": "https://www.thestreet.com/retail/the-childrens-place-bankruptcy-gift-card-deadline-december-12",
-        "source_name": "TheStreet",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-07T17:13:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-07T21:09:10Z",
-        "updated_at": "2026-12-07T21:09:10Z",
-        "decay_at": "2026-12-09T05:13:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-10T19:10:44Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3693,
-    "live_count": 46,
+    "live_count": 45,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -366421,7 +366655,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6586,
+    "inbox_unconsumed": 6591,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -366430,9 +366664,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 68,
-    "news_picked_today": 19,
-    "news_dropped_today": 49
+    "news_seen_today": 93,
+    "news_picked_today": 24,
+    "news_dropped_today": 69
   },
   "book_momentum": {
     "live_count": 8,
