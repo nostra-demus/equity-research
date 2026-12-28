@@ -5,9 +5,9 @@ name: Research check
 # a run as it LANDS — the gap that let AKAM_2026-09-14 reach main unexamined and then fail three unrelated
 # code PRs a day later.
 #
-# It stays out of the code lane by construction: its own file (scripts/ops/deploy-authorization.py requires
-# ci.yml to carry exactly the five release jobs, so a sixth job there would break deployment), its own
-# concurrency group that cancels nothing, no pull_request trigger, and no permission beyond writing issues.
+# It stays out of the code lane by construction: its own file (every job in ci.yml decides whether code may be
+# released, scripts/ops/deploy-authorization.py), its own concurrency group that cancels nothing, no
+# pull_request trigger, and no permission beyond writing issues.
 on:
   push:
     branches: [main]

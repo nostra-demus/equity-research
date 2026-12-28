@@ -25,6 +25,7 @@ def load_router():
     # tests must not wait on the Drive-sync stability window
     m.STABLE_AGE_S = 0
     m.STABLE_RECHECK_S = 0
+    m._STABLE_READ_BACKOFF_S = 0
     # The router's production default shells into the canonical TypeScript owner/data-needs readers.
     # These isolated pool fixtures test publication mechanics, so give them an explicit sole-owner seam.
     m._default_manual_authority = lambda _intent: (True, None)

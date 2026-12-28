@@ -2112,9 +2112,32 @@ def _prefix_errors(errors: Iterable[str], prefix: str) -> list[str]:
     return prefixed
 
 
+class CheckedEventIndex(dict):
+    """An event index whose own keys and rows were checked once, by :func:`checked_event_index`.
+
+    Validating a whole collection passes the same index to :func:`validate_event` for every event.
+    Re-checking the index each time makes that quadratic in the number of events, so a collection
+    validator builds one of these first.  ``index_errors`` keeps whatever that one check found, and
+    every event validated against the index still reports it.
+    """
+
+    index_errors: tuple[str, ...] = ()
+
+
+def checked_event_index(event_index: Mapping[str, Mapping[str, Any]]) -> CheckedEventIndex:
+    """Check an event index once so that many events can be validated against it."""
+    errors: list[str] = []
+    checked = CheckedEventIndex(_event_index_mapping(event_index, errors) or {})
+    checked.index_errors = tuple(errors)
+    return checked
+
+
 def _event_index_mapping(event_index: Any, errors: list[str]) -> Mapping[str, Mapping[str, Any]] | None:
     if event_index is None:
         return None
+    if isinstance(event_index, CheckedEventIndex):
+        errors.extend(event_index.index_errors)
+        return event_index
     if not isinstance(event_index, Mapping):
         _err(errors, "event_index", "must be a mapping from event_id to event")
         return None
@@ -2910,9 +2933,10 @@ def validate_events(events: Iterable[Mapping[str, Any]]) -> list[str]:
             continue
         positions[event_id] = position
         index[event_id] = event
+    checked_index = checked_event_index(index)
     for position, event in enumerate(rows):
         if isinstance(event, Mapping):
-            errors.extend(_prefix_errors(validate_event(event, event_index=index), f"events[{position}]"))
+            errors.extend(_prefix_errors(validate_event(event, event_index=checked_index), f"events[{position}]"))
     return errors
 
 
@@ -2928,6 +2952,7 @@ __all__ = [
     "TOMBSTONE_REASONS",
     "TRUSTED_SIGNATURE_SCHEMAS",
     "build_trust_resolver",
+    "checked_event_index",
     "event_sha256",
     "identity_namespace",
     "intake_idempotency_key",

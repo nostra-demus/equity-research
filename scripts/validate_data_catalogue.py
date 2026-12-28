@@ -18,6 +18,7 @@ fail on unrelated uncatalogued data this publication did not propose.
 from __future__ import annotations
 
 import argparse
+import functools
 import json
 import pathlib
 import re
@@ -137,6 +138,7 @@ def uncovered_paths(paths: list[str], patterns: list[str]) -> list[str]:
     return uncovered
 
 
+@functools.lru_cache(maxsize=None)
 def segment_glob(pattern: str) -> re.Pattern[str]:
     """Compile repository paths: ``*``/``?`` stay in one segment; ``**`` crosses ``/``.
 

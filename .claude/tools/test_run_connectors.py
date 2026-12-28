@@ -23,7 +23,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 _spec = importlib.util.spec_from_file_location("run_connectors", os.path.join(HERE, "run_connectors.py"))
 m = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(m)
-from connector_contract import (  # noqa: E402 — run_connectors adds scripts/ to sys.path
+import connector_contract  # noqa: E402 — run_connectors adds scripts/ to sys.path
+from connector_contract import (  # noqa: E402
     connector_https_url_host,
     coverage_errors,
     validate_payload,
@@ -33,6 +34,7 @@ import connector_vintages as cv  # noqa: E402
 PRODUCTION_BACKOFF_S = m.BACKOFF_S
 PRODUCTION_ATTEMPT_TIMEOUT_S = m.ATTEMPT_TIMEOUT_S
 m.BACKOFF_S = (0, 0, 0)          # retries run instantly under test
+connector_contract.STABLE_READ_BACKOFF_S = 0  # ... and so do stable-read retries, on every injected failure
 m.ATTEMPT_TIMEOUT_S = 30
 m.ALLOW_LEGACY_CONNECTORS_FOR_TESTS = True  # retired helper coverage; production default is false
 
