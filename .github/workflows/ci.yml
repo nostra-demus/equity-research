@@ -88,11 +88,12 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          # Full ancestry for blame and the immutable baseline checks, without old file contents. Checkout
-          # still fetches every file of the tested revision.
-          filter: blob:none
+
+      # Every commit this revision grew from, for blame and the immutable baseline checks, but no old file
+      # contents and no other branch. Git downloads old contents one at a time when a command reads them,
+      # which is slow: a step that needs many must fetch them in one batch, as below.
+      - name: Fetch the commit history
+        run: git fetch --no-tags --no-recurse-submodules --unshallow --filter=blob:none origin "$GITHUB_SHA"
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -100,9 +101,7 @@ jobs:
           python-version: "3.x"
 
       - parallel:
-          # Blame below reads every past version of the append-only ledgers. Fetch them in one batch, or Git
-          # makes a separate round trip for each.
-          - name: Prefetch append-only ledger history
+          - name: Fetch every past version of the append-only ledgers
             shell: bash
             run: |
               git log --no-renames --format= --raw --no-abbrev -- 'screener/ledger/*.ndjson' \
@@ -142,9 +141,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          filter: blob:none # as in memory-history
+
+      - name: Fetch the commit history # without old file contents, as in memory-history
+        run: git fetch --no-tags --no-recurse-submodules --unshallow --filter=blob:none origin "$GITHUB_SHA"
 
       - name: Set up Python
         uses: actions/setup-python@v5

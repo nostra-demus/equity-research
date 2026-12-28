@@ -583,7 +583,7 @@ class MemoryAdapterTests(unittest.TestCase):
                 )
                 return subprocess.CompletedProcess(argv, 0, stdout=payload)
             if argv[1] == "show":
-                batch = argv[4:]
+                batch = argv[argv.index("--format=REC%x00%H%x00%cI%x00") + 1:]
                 show_batches.append(batch)
                 payload = b"".join(
                     b"REC\0" + commit.encode("ascii") + b"\0" + b"2026-06-01T12:00:00Z\0"

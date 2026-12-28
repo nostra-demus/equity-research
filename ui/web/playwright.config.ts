@@ -8,7 +8,8 @@ export default defineConfig({
   testDir: './e2e',
   testMatch: /(?:dashboard-startup|private-memos|provider-lifecycle|ideas-workspace|workspace-layout|universe-model)\.spec\.ts/,
   fullyParallel: false,
-  workers: 1,
+  // Two files at a time. Only provider-lifecycle uses the shared fixture server, and one file never splits.
+  workers: 2,
   retries: 0,
   timeout: 30_000,
   expect: { timeout: 8_000 },

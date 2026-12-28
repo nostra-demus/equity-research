@@ -572,7 +572,7 @@ def _git_path_is_clean(repo_root_text: str, relative_path: str) -> bool:
 def _git_commit_time(repo_root_text: str, commit: str) -> str | None:
     try:
         result = subprocess.run(
-            ["git", "show", "-s", "--format=%cI", commit],
+            ["git", "show", "-s", "--no-renames", "--format=%cI", commit],
             cwd=repo_root_text,
             check=False,
             capture_output=True,
@@ -872,7 +872,9 @@ def _git_commit_times(repo_root: Path, commits: Iterable[str]) -> dict[str, str]
         batch = ordered[offset:offset + GIT_ARGUMENT_BATCH_SIZE]
         try:
             result = subprocess.run(
-                ["git", "show", "-s", "--format=REC%x00%H%x00%cI%x00", *batch],
+                # ``-s`` hides the diff but Git still looks for renames in it. In a checkout without old
+                # file contents, that downloads them one commit at a time.
+                ["git", "show", "-s", "--no-renames", "--format=REC%x00%H%x00%cI%x00", *batch],
                 cwd=repo_root, check=False, capture_output=True, timeout=30,
             )
         except (OSError, subprocess.SubprocessError):
