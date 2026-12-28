@@ -1,29 +1,29 @@
 {
   "schema_version": "idea-archive/v1",
-  "archived_at": "2026-12-09T20:46:43Z",
+  "archived_at": "2026-12-28T04:21:41Z",
   "archive_reason": "expired_pruned",
   "snapshot": {
-    "idea_id": "IDEA-db6e2344da7e",
-    "idea_version": "IDEAV-95628035724e1e15",
-    "idea_version_started_at": "2026-12-06T16:33:58Z",
-    "ticker": "SAUDI.AB",
-    "company": "Saudi Arabian Oil Company",
-    "exchange": null,
+    "idea_id": "IDEA-1bddbe8343f3",
+    "idea_version": "IDEAV-3809c11362a5ff88",
+    "idea_version_started_at": "2026-12-25T03:53:47Z",
+    "ticker": "BANKINDIA",
+    "company": "Bank of India",
+    "exchange": "BSE",
     "ticker_verified": false,
     "listing_verified": false,
     "liquidity_verified": false,
     "listing_verification_source": null,
     "direction": "short",
     "pair_with": null,
-    "reason": "The Faisaliah tower in Riyadh was reportedly struck by a drone, indicating potential geopolitical instability that could impact oil production or infrastructure, negatively affecting the company.",
-    "why_now": "This is a fresh report of an attack in a key region, creating immediate uncertainty.",
-    "conviction": 45,
+    "reason": "A critical cybersecurity breach involving halted fund transfers creates immediate operational risk and potential regulatory penalties that will weigh on investor sentiment.",
+    "why_now": "The breach was reported on 2026-12-25, and the suspension of fund transfers is a live, ongoing operational disruption.",
+    "conviction": 75,
     "conviction_basis": "pre_edge_proxy",
     "trade_score": 45,
     "trade_score_basis": "event_driven_v3",
     "trade_score_breakdown": {
       "evidence": 14,
-      "impact": 21,
+      "impact": 19,
       "specificity": 7,
       "timing": 10,
       "expression": 0,
@@ -36,7 +36,6 @@
       "verified listing",
       "live liquidity",
       "dated catalyst",
-      "price and market expectations",
       "independent confirmation",
       "live price, liquidity, and consensus"
     ],
@@ -49,31 +48,31 @@
       "basis": "not_enough_outcomes",
       "evidenceIds": []
     },
-    "priced_in": "unknown",
-    "thesis_type": "macro_conditional",
+    "priced_in": "room",
+    "thesis_type": "company_specific",
     "origin_type": "wire",
     "source_themes": [],
     "source_event_ids": [
-      "EVT-b0cee147e3c8"
+      "EVT-4a13b5bee649"
     ],
-    "primary_source_event_id": "EVT-b0cee147e3c8",
+    "primary_source_event_id": "EVT-4a13b5bee649",
     "source_headlines": [
-      "Riyadh’s Faisaliah tower struck by drone, report says"
+      "Bank of India Halts Fund Transfers After Suspected Data Breach"
     ],
-    "source_headline": "Riyadh’s Faisaliah tower struck by drone, report says",
-    "source_url": "https://www.middleeasteye.net/live-blog/live-blog-update/riyadhs-faisaliah-tower-struck-drone-report-says",
-    "source_name": "Middle East Eye",
-    "materiality_max": 98,
-    "newest_source_at": "2026-12-06T16:18:53Z",
+    "source_headline": "Bank of India Halts Fund Transfers After Suspected Data Breach",
+    "source_url": "https://www.bloomberg.com/news/articles/2026-12-25/bank-of-india-halts-fund-transfers-after-suspected-data-breach",
+    "source_name": "Bloomberg",
+    "materiality_max": 92,
+    "newest_source_at": "2026-12-25T03:43:06Z",
     "prior_coverage": {
       "has_run": false,
       "latest_run": null,
       "latest_decision": null,
       "data_pool_present": false
     },
-    "surfaced_at": "2026-12-06T16:33:58Z",
-    "updated_at": "2026-12-06T16:33:58Z",
-    "decay_at": "2026-12-08T04:18:53Z",
+    "surfaced_at": "2026-12-25T03:53:47Z",
+    "updated_at": "2026-12-25T03:53:47Z",
+    "decay_at": "2026-12-26T15:43:06Z",
     "status": "live",
     "promoted_signal_id": null
   }
