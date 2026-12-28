@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T12:59:31Z",
+  "generated_at": "2026-12-28T13:03:29Z",
   "inbox": [
     {
       "inbox_id": "INB-20261228-444",
@@ -438,6 +438,56 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261228-452",
+      "headline": "Thousands of high street jobs at risk as Poundstretcher nears collapse",
+      "headline_en": null,
+      "url": "https://news.sky.com/story/thousands-of-high-street-jobs-at-risk-as-poundstretcher-nears-collapse-13628056",
+      "source_name": "Sky News — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-28T12:05:00Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "Poundstretcher is nearing collapse, putting thousands of jobs at risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Poundstretcher is nearing collapse, putting thousands of jobs at risk.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress",
+        "restructuring_layoffs"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Poundstretcher",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1879,49 +1929,6 @@
         "size": 0,
         "recency": 5,
         "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "geopolitical",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-071",
-      "headline": "Sudan Recalls Its Ambassador to Ethiopia After Border Airstrike",
-      "headline_en": null,
-      "url": "https://www.livemint.com/news/sudan-recalls-its-ambassador-to-ethiopia-after-border-airstrike-11798421695324.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T01:34:54Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "Sudan recalling its ambassador to Ethiopia following a border airstrike represents a significant geopolitical escalation in the Horn of Africa.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "Sudan recalling its ambassador to Ethiopia following a border airstrike represents a significant geopolitical escalation in the Horn of Africa.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 9,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "geopolitical",
@@ -367889,9 +367896,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 76488,
-    "news_picked_today": 832,
-    "news_dropped_today": 12285
+    "news_seen_today": 76929,
+    "news_picked_today": 851,
+    "news_dropped_today": 12338
   },
   "book_momentum": {
     "live_count": 8,
