@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T15:56:48Z",
+  "generated_at": "2026-12-28T16:13:57Z",
   "inbox": [
     {
       "inbox_id": "INB-20261228-540",
@@ -93,6 +93,55 @@
           "name": "ONEFORCE HLDGS",
           "ticker": "01933",
           "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261228-548",
+      "headline": "BROAD HOMES (02163): INSIDE INFORMATION DECISION OF THE LISTING REVIEW COMMITTEE TO UPHOLD THE CANCELLATION OF LISTING AND CANCELLATION OF LISTING",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1228/2026122801563.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-28T14:52:00Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "Listing review committee upholds cancellation of Broad Homes' listing; company undergoing forced delisting and loss of public trading.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Listing review committee upholds cancellation of Broad Homes' listing; company undergoing forced delisting and loss of public trading.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 92,
+      "rank_factors": {
+        "materiality": 92,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Broad Homes Group Limited",
+          "ticker": "02163",
+          "listing_country": "HK"
         }
       ],
       "size_bucket": "unknown",
@@ -832,6 +881,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261228-555",
+      "headline": "Abacus Global Management, Inc. Announces Non-Reliance on Previously Issued Financial Statements",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/abacus-global-management-inc-announces-non-reliance-previously-issued-financial-statements",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-28T15:28:30Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "The company announced it can no longer rely on previously issued financial statements, a major accounting red flag.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The company announced it can no longer rely on previously issued financial statements, a major accounting red flag.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "accounting_restatement",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "accounting_restatement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Abacus Global Management, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1873,105 +1971,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-165",
-      "headline": "Cyient DLM shares hit 20% lower circuit after firm cuts margin, revenue guidance for FY27",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/markets/stocks/news/cyient-dlm-shares-hit-20-lower-circuit-after-firm-cuts-margin-revenue-guidance-for-fy27/articleshow/137096889.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T04:29:17Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "Cyient DLM cut its revenue and margin guidance for FY27, triggering a 20% lower circuit.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Cyient DLM cut its revenue and margin guidance for FY27, triggering a 20% lower circuit.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Cyient DLM",
-          "ticker": "CYIENTDLM",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-186",
-      "headline": "Cyient DLM's 77% Rally Hits A Wall, Shares Crash 20% As Guidance Cut Triggers Fresh Earnings Worries",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/markets/cyient-dlm-share-price-today-77-percent-rally-hits-a-wall-shares-crash-20-percent-as-guidance-cut-triggers-fresh-earnings-worries-bse-nse-sensex-today-12519844#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T04:16:30Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "Cyient DLM shares fell 20% following a guidance cut and earnings concerns.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Cyient DLM shares fell 20% following a guidance cut and earnings concerns.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": -1,
-        "recency": 4,
-        "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "guidance_change",
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Cyient DLM",
-          "ticker": "CYIENTDLM",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -368072,9 +368071,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 93467,
-    "news_picked_today": 1282,
-    "news_dropped_today": 13892
+    "news_seen_today": 94316,
+    "news_picked_today": 1313,
+    "news_dropped_today": 14101
   },
   "book_momentum": {
     "live_count": 8,
