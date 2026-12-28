@@ -244,7 +244,10 @@ export async function runReadOnlyAgent(opts: {
   }
   activeScans++
   try {
-    const flags = await detectFlags()
+    let flags: Set<string>
+    try { flags = await detectFlags() } catch (e: any) {
+      return { text: '', costUsd: 0, error: `Could not start the scanner: ${e?.message || e}` }
+    }
     const args: string[] = ['--print', '--output-format', 'stream-json', '--verbose']
     if (flags.has('--no-session-persistence')) args.push('--no-session-persistence')
     if (flags.has('--include-partial-messages')) args.push('--include-partial-messages')

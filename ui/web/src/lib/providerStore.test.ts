@@ -121,6 +121,10 @@ try {
     ...bothAvailable,
     codex: { ...bothAvailable.codex, available: false, status: 'unavailable', reason: 'ChatGPT login required.' },
   }
+  assert.equal(providerCatalogNeedsRediscovery(codexRefused), true,
+    'a refused provider is asked about again, so Run buttons do not stay grey until a reload')
+  assert.equal(providerCatalogNeedsRediscovery({ ...codexRefused, codex: { ...codexRefused.codex, enabled: false } }), false,
+    'a provider that is switched off on this server is not polled')
   useStore.setState({ providers: codexRefused })
   useStore.getState().setRunProvider('claude')
   assert.equal(useStore.getState().runProvider, 'claude')
@@ -176,6 +180,20 @@ try {
   assert.equal(estimateCalls, 0)
   assert.equal(useStore.getState().toast?.msg, 'ChatGPT login required. Choose another run provider.')
 
+  // The scoped re-run (Research) used to do nothing at all, silently, while its provider was not ready.
+  for (const click of [useStore.getState().runScopedRerun, useStore.getState().prepareScopedRerun]) {
+    checks = 0
+    api.providerCheck = async () => { checks++; return codexRefused.codex }
+    clickRun({ selectedTicker: 'AAA', activeSwarm: 'research', dataNeeds: null })
+    await click()
+    assert.equal(checks, 1, 'a scoped re-run click checks the provider again')
+    assert.equal(useStore.getState().toast?.msg, 'ChatGPT login required. Choose another run provider.')
+    api.providerCheck = async () => { checks++; return codexReady }
+    clickRun({ selectedTicker: 'AAA', activeSwarm: 'research', dataNeeds: null })
+    await click()
+    assert.match(useStore.getState().toast?.msg || '', /exact call record is missing/, 'and moves on to its own checks')
+  }
+
   // The first answer to a cold page: the whole catalogue is unknown, then valid.
   estimateCalls = 0
   api.providers = async () => ({ ...bothAvailable, codex: codexReady })
@@ -227,6 +245,10 @@ try {
   assert.equal(useStore.getState().providers.codex.available, false, 'a late old response cannot overwrite the newest provider check')
   assert.equal(useStore.getState().providers.codex.reason, 'ChatGPT login required')
   assert.equal(useStore.getState().providersChecking, false)
+
+  api.providers = async () => bothAvailable
+  await useStore.getState().refreshProviders()
+  assert.equal(providerCatalogNeedsRediscovery(useStore.getState().providers), false, 'the background re-check stops once both answer')
 
   console.log('provider store: fallback reset, targeted isolation, launch block, and status generations passed')
 } finally {
