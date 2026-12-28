@@ -172,7 +172,7 @@
         "consensus": {
           "type": "string",
           "enum": ["consensus", "contested", "emerging"],
-          "description": "consensus = four or more sources support it and none challenge it; contested = at least one source pushes back; emerging = three or fewer sources mention it."
+          "description": "consensus = four or more public-market sources name it and no source pushes back; contested = four or more, and at least one source of any kind pushes back; emerging = three or fewer public-market sources name it. Venture capital firms never add to the count."
         },
         "what_is_changing": { "type": "string", "minLength": 30, "maxLength": 700 },
         "why_now": { "type": "string", "minLength": 30, "maxLength": 700 },
