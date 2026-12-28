@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T23:39:16Z",
+  "generated_at": "2026-12-28T23:44:12Z",
   "inbox": [
     {
       "inbox_id": "INB-20261228-589",
@@ -881,6 +881,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261228-590",
+      "headline": "Bankruptcy Court Confirms Leslie's, Inc. Plan of Reorganization on December 23, 2026",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/bankruptcy-court-confirms-leslies-inc-plan-reorganization-december-23-2026",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-28T22:59:22Z",
+      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
+      "prelim_note": "Leslie's, Inc. has received court confirmation for its reorganization plan, marking a significant step in resolving its bankruptcy proceedings.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Leslie's, Inc. has received court confirmation for its reorganization plan, marking a significant step in resolving its bankruptcy proceedings.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Leslie's, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1920,60 +1969,6 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261228-293",
-      "headline": "Prysmian To Acquire TKH Group's Optical Fiber Business For EUR225 Mln",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/prysmian-acquire-tkh-groups-optical-fiber-business-eur225-mln",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T07:16:29Z",
-      "sweep_file": "screener/inbox/2026-12-28_sweep.json",
-      "prelim_note": "Prysmian to acquire TKH Group's optical fiber business for EUR 225 million.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Prysmian to acquire TKH Group's optical fiber business for EUR 225 million.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Prysmian",
-          "ticker": null,
-          "listing_country": "IT"
-        },
-        {
-          "name": "TKH Group",
-          "ticker": null,
-          "listing_country": "NL"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -368299,9 +368294,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 109622,
-    "news_picked_today": 1797,
-    "news_dropped_today": 20632
+    "news_seen_today": 109644,
+    "news_picked_today": 1804,
+    "news_dropped_today": 20647
   },
   "book_momentum": {
     "live_count": 8,
