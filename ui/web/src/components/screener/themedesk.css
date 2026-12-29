@@ -42,14 +42,36 @@
 .tdesk__item[aria-current='page'] .tdesk__num { background: var(--accent); color: var(--accent-ink); }
 .tdesk__itemtext { min-width: 0; }
 .tdesk__itemtitle { display: block; font-size: 13px; font-weight: 550; line-height: 1.35; }
+/* Under the title: the agreement bar first, the same width on every row so the bars read down the list as
+   one column, then the label that those counts earn. */
+.tdesk__lean { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
 .tdesk__itemmeta { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 8px; margin-top: 4px; font-size: var(--type-sm); color: var(--text-faint); }
 .tdesk__label {
-  display: inline-block; padding: 1px 6px; border-radius: var(--r-sm); border: 1px solid var(--hairline-strong);
+  display: inline-block; padding: 1px 6px; border-radius: var(--r-sm); border: 1px solid var(--hairline-strong); white-space: nowrap;
   font-size: var(--type-xs); font-weight: var(--type-weight-semibold); letter-spacing: 0.4px; text-transform: uppercase; color: var(--text-muted);
 }
-.tdesk__label--consensus { color: var(--good); border-color: color-mix(in srgb, var(--good) 45%, transparent); }
+/* Four labels, each its own word and its own look, strongest agreement first: a solid chip, an outline in
+   the same colour, an amber wash, a blue wash. The word carries the meaning; the look helps the eye sort. */
+.tdesk__label--consensus { color: var(--accent-ink); background: var(--good); border-color: transparent; }
+.tdesk__label--majority { color: var(--good); border-color: color-mix(in srgb, var(--good) 45%, transparent); }
 .tdesk__label--contested { color: var(--warn-ink); background: var(--warn-wash); border-color: transparent; }
 .tdesk__label--emerging { color: var(--info); background: var(--info-wash); border-color: transparent; }
+
+/* The agreement bar (AgreementBar.tsx): agree, in two minds, disagree, always in that order. A part's
+   length is its share of the sources; --agree-n (set inline) is its count. Every part that is drawn keeps
+   a least width, so one dissenter among thirty is still seen. */
+.agree { display: inline-flex; gap: 2px; vertical-align: middle; }
+.agree--mini { flex: none; width: 84px; height: 6px; }
+.agree--full { flex: 1 1 120px; min-width: 96px; height: 10px; }
+.agree__part { flex: var(--agree-n) 1 0; min-width: 3px; border-radius: 2px; }
+.agree--full .agree__part { min-width: 6px; border-radius: 3px; }
+.agree__part--supports { background: var(--good); }
+.agree__part--mixed { background: var(--neutral); }
+.agree__part--challenges { background: var(--bad); }
+.agree__counts { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 12.5px; color: var(--text-muted); }
+.agree__counts > span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.agree__counts b { font-weight: var(--type-weight-semibold); color: var(--text); }
+.agree__key { width: 8px; height: 8px; border-radius: 2px; }
 .tdesk__barfoot { padding: 10px 18px; border-top: 1px solid var(--hairline); }
 .tdesk__inline { padding: 0; border: 0; background: none; color: var(--accent-bright); font: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .tdesk__inline:disabled { color: var(--text-faint); cursor: default; }
@@ -97,6 +119,9 @@
 .treader__facts > div { padding: 12px 14px; border-radius: var(--r-md); border: 1px solid var(--hairline); background: var(--surface-1); }
 .treader__facts dt { margin-bottom: 6px; font-size: var(--type-xs); font-weight: var(--type-weight-semibold); letter-spacing: 0.6px; text-transform: uppercase; color: var(--text-faint); }
 .treader__facts dd { margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--text-muted); }
+.treader__facts dd.treader__held { display: grid; gap: 8px; }
+.treader__heldtop { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.treader__heldwhy { font-size: 12px; line-height: 1.5; color: var(--text-muted); }
 
 .treader__jump { position: sticky; top: 0; z-index: 3; display: flex; flex-wrap: wrap; gap: 6px; margin: 22px -8px 0; padding: 10px 8px; background: var(--bg); border-bottom: 1px solid var(--hairline); }
 .treader__jump button, .treader__filters button {

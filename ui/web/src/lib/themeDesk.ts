@@ -45,7 +45,7 @@ export interface SourceViews {
 export interface ViewGroup {
   kind: SourceKind
   label: string
-  /** false for venture capital: shown, but it does not add to the theme's label. */
+  /** false for venture capital: shown and counted in the balance, but it can never lift the theme's label. */
   countsTowardLabel: boolean
   sources: SourceViews[]
   supports: number
@@ -106,13 +106,22 @@ export const SOURCE_KIND_GROUP_LABEL: Record<SourceKind, string> = {
 
 export const STANCE_LABEL: Record<ViewStance, string> = { supports: 'Agrees', challenges: 'Disagrees', mixed: 'In two minds' }
 
-/** "7 agree · 2 disagree · 1 in two minds", leaving out the zero parts. */
+/** "7 agree · 1 in two minds · 2 disagree", leaving out the zero parts. The order is the agreement bar's. */
 export function stanceLine(t: { supports: number; challenges: number; mixed: number }): string {
+  return stanceParts(t).join(' · ')
+}
+
+/** The same counts as one phrase, for a picture's label: "21 agree, 7 in two minds, 3 disagree". */
+export function agreementWords(t: { supports: number; challenges: number; mixed: number }): string {
+  return stanceParts(t).join(', ')
+}
+
+function stanceParts(t: { supports: number; challenges: number; mixed: number }): string[] {
   const parts: string[] = []
   if (t.supports) parts.push(`${t.supports} ${t.supports === 1 ? 'agrees' : 'agree'}`)
-  if (t.challenges) parts.push(`${t.challenges} ${t.challenges === 1 ? 'disagrees' : 'disagree'}`)
   if (t.mixed) parts.push(`${t.mixed} in two minds`)
-  return parts.join(' · ')
+  if (t.challenges) parts.push(`${t.challenges} ${t.challenges === 1 ? 'disagrees' : 'disagree'}`)
+  return parts
 }
 
 // ---- moving down the page ---------------------------------------------------------------------------

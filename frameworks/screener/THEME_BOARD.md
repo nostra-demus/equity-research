@@ -29,7 +29,7 @@ The root `CLAUDE.md` applies in full. Where this file is stricter, this file win
    A source that was not `read` supports nothing. It stays listed so the reader can see it was tried. Never fill the gap from memory.
 5. **Recent material only.** A document cited by a view must have been published within 400 days of the board's `as_of` date. An older note cannot speak for the coming year (§20 stale data). A date given only as a year or a month is read as its first day, the conservative reading (§4), so record the month, and the day where the document shows it; a bare year is accepted only while the whole year still fits inside the limit.
 6. **Date everything.** Each document carries `published` (as precise as the document states, never more) and `retrieved`.
-7. **Venture capital is labelled as such.** A venture firm (`kind: venture_capital`) invests in private companies and writes about where technology is going, often years ahead of public markets. Its views are useful for spotting a theme early and are shown under their own label. They do not count as evidence of how public-market investors are positioned, so they never add to the source count behind a theme's `consensus` label (section 3). Their pushback still counts: a venture firm that disagrees makes a widely held theme `contested`.
+7. **Venture capital is labelled as such.** A venture firm (`kind: venture_capital`) invests in private companies and writes about where technology is going, often years ahead of public markets. Its views are useful for spotting a theme early and are shown under their own label. They do not count as evidence of how public-market investors are positioned, so they can never lift a theme's `consensus` label (section 3): they never add to the number of sources that takes a theme out of `emerging`, and whatever label the balance of all sources earns must also hold among public-market sources alone. Their pushback still counts: a venture firm that disagrees or is in two minds is counted against agreement like any other source.
 
 ## 2. Views — what each source actually said
 
@@ -45,10 +45,16 @@ Each theme lists `views`. One view is one source saying one thing.
 
 - A theme is a change in the world that several sources describe, stated as a short plain title (80 characters at most) and a one- or two-sentence `summary`.
 - `what_is_changing` says what is different from a year ago, with numbers. `why_now` says why it matters in this window. Both are built only from the cited views.
-- **`consensus` is derived, not chosen** (the checker enforces it):
-  - `emerging` — three or fewer public-market sources mention it, however many venture firms do.
-  - `contested` — four or more public-market sources, and at least one source of any kind challenges it or is mixed.
-  - `consensus` — four or more public-market sources, and no source pushing back.
+- **`consensus` is derived, not chosen, from the balance of views** (the checker enforces it). It answers one question: of the sources read on this theme, how many agree? The screen shows the label beside a bar of the same counts, so the two must never disagree.
+  - **One vote per source.** A source with several views counts once, under its least favourable stance: `challenges` before `mixed` before `supports`. Dissent is never averaged away (CLAUDE.md §3).
+  - `emerging` (shown as "Early") — three or fewer public-market sources mention it, however many venture firms do. Too few voices to call agreement either way.
+  - `consensus` ("Widely agreed") — at least four in five sources agree, and no more than one in ten disagrees.
+  - `contested` ("Divided") — fewer than three in five sources agree, or at least one in four disagrees.
+  - `majority` ("Mostly agreed") — everything in between: at least three in five agree and fewer than one in four disagrees, short of the bar for `consensus`.
+  - A source in two minds (`mixed`) counts as neither agreeing nor disagreeing: it lowers the share that agrees without adding to the share that disagrees.
+  - **Venture firms cannot lift a label** (section 1, rule 7). Take the balance twice, over every source and over public-market sources alone, and give the theme the weaker of the two labels.
+  - A share that sits exactly on a line falls inside the more agreed label for "at least" and "no more than" (four in five, one in ten, three in five) and inside `contested` for one in four disagreeing. The checker uses whole-number arithmetic so this never depends on rounding.
+  - *Why the rule changed (2026-12-29).* The first rule called a theme `contested` as soon as one source disagreed or was in two minds. On a board that reads 70 sources that is nearly every theme: 18 of 22 carried the same label, including one where 21 sources agreed, 7 were in two minds and 3 disagreed. A label that is the same on almost every row tells the reader nothing, so the owner asked for it to follow the balance. Searching for the pushback and recording it (section 2) is unchanged; what changed is how much pushback it takes to change the label.
 - Aim for 12 to 24 themes. Merge two themes when the same sources say the same thing about both. Split one when its winners and losers differ.
 - A single-source idea is welcome as an `emerging` theme when the source is specific about mechanism. It is shown as one source's view, never as "the market thinks".
 - Keep each theme's `first_seen` date from the previous board when the theme carries over; set `updated` to today when any view changed.

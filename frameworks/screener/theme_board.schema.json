@@ -190,8 +190,8 @@
         },
         "consensus": {
           "type": "string",
-          "enum": ["consensus", "contested", "emerging"],
-          "description": "consensus = four or more public-market sources name it and no source pushes back; contested = four or more, and at least one source of any kind pushes back; emerging = three or fewer public-market sources name it. Venture capital firms never add to the count."
+          "enum": ["consensus", "majority", "contested", "emerging"],
+          "description": "Derived from the balance of views, one vote per source under its least favourable stance (THEME_BOARD.md section 3). emerging = three or fewer public-market sources name it. Otherwise: consensus = at least four in five sources agree and no more than one in ten disagrees; contested = fewer than three in five agree, or at least one in four disagrees; majority = in between. Venture capital firms never add to the count behind emerging and can never lift a label: the balance must also hold among public-market sources alone."
         },
         "what_is_changing": { "type": "string", "minLength": 30, "maxLength": 700 },
         "why_now": { "type": "string", "minLength": 30, "maxLength": 700 },
