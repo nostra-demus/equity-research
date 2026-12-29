@@ -1,9 +1,9 @@
 {
   "schema_version": "theme-board/v1",
-  "generated_at": "2026-12-28T16:45:55Z",
-  "as_of": "2026-12-28",
+  "generated_at": "2026-12-29T01:26:37Z",
+  "as_of": "2026-12-29",
   "horizon": "next 6 to 12 months (calendar 2027)",
-  "method": "Built on 2026-12-28 by reading the free outlooks of the investors, banks and venture capital firms on the trusted list: 70 of 80 could be read, 21 of them venture firms. Venture firms invest in private companies, so their views are shown but do not count toward a theme's consensus label. Each theme groups what several of them say, with short quotes and links to the documents. Sector winners and losers marked 'our inference' are the engine's own reasoning; companies appear only where a source named them. This is a reading of other people's published views. It is not the engine's forecast and not a recommendation.",
+  "method": "Built on 2026-12-28 by reading the free outlooks of the investors, banks and venture capital firms on the trusted list: 70 of 80 could be read, 21 of them venture firms. Venture firms invest in private companies, so their views are shown but do not count toward a theme's consensus label. Each theme groups what several of them say, with short quotes and links to the documents. Sector winners and losers marked 'our inference' are the engine's own reasoning; companies appear only where a source named them. Each place on the hype cycle is worked out from several firms and our own reading by a fixed rule (updated 2026-12-29). This is a reading of other people's published views. It is not the engine's forecast and not a recommendation.",
   "sources": [
     {
       "source_id": "blackrock",
@@ -1832,12 +1832,33 @@
       "hype_cycle": {
         "phase": "trough_of_disillusionment",
         "position": "mid",
-        "basis": "gartner",
-        "rationale": "Generative AI is the technology behind this theme. Gartner's 2026 AI hype cycle, as reported by FourWeekMBA, places it in the Trough of Disillusionment, less than two years from mainstream use. That fits the investor mood: the question has moved from promise to proof.",
-        "gartner_ref": "generative-ai"
+        "basis": "combined",
+        "reading_refs": [
+          "gartner-generative-ai-chart",
+          "gartner-genai-release",
+          "infoq-generative-ai",
+          "mckinsey-ai-profit",
+          "bcg-ai-value"
+        ],
+        "own_reading": {
+          "phase": "trough_of_disillusionment",
+          "position": "mid"
+        },
+        "range": {
+          "low": {
+            "phase": "trough_of_disillusionment",
+            "position": "mid"
+          },
+          "high": {
+            "phase": "slope_of_enlightenment",
+            "position": "mid"
+          }
+        },
+        "agreement": "agree",
+        "rationale": "Gartner says generative AI is firmly in the Trough. McKinsey and BCG see it further along: 37% of companies say AI has added to profit, and nearly half report real value. Gartner's chart counts double, so the Trough holds, but only just."
       },
       "first_seen": "2026-12-28",
-      "updated": "2026-12-28"
+      "updated": "2026-12-29"
     },
     {
       "theme_id": "ai-buildout-continues",
@@ -2289,14 +2310,35 @@
         }
       ],
       "hype_cycle": {
-        "phase": "peak_of_inflated_expectations",
-        "position": "late",
-        "basis": "inference",
-        "rationale": "Our inference, not Gartner's. Spending is at a record and most sources still own it, while several warn of slowing orders and overbuilding, and technology valuations have already fallen more than 40% in 2026 (Blackstone): the rubric's Peak, late. For context, Gartner's 2026 AI chart (as reported) shows foundation models sliding into the trough.",
-        "gartner_ref": "foundation-models"
+        "phase": "trough_of_disillusionment",
+        "position": "early",
+        "basis": "combined",
+        "reading_refs": [
+          "gartner-modular-data-centres",
+          "mckinsey-ai-infrastructure",
+          "bofa-semiconductors",
+          "morgan-stanley-ai-hardware",
+          "goldman-ai-stocks"
+        ],
+        "own_reading": {
+          "phase": "peak_of_inflated_expectations",
+          "position": "late"
+        },
+        "range": {
+          "low": {
+            "phase": "peak_of_inflated_expectations",
+            "position": "mid"
+          },
+          "high": {
+            "phase": "slope_of_enlightenment",
+            "position": "mid"
+          }
+        },
+        "agreement": "mixed",
+        "rationale": "Companies keep spending, but investors have stepped back. Bank of America, Morgan Stanley and Goldman Sachs all show the chip trade down by half or more from its summer high. Gartner still has ready-made data centres at the Peak, and McKinsey sees AI equipment already rolling out widely."
       },
       "first_seen": "2026-12-28",
-      "updated": "2026-12-28"
+      "updated": "2026-12-29"
     },
     {
       "theme_id": "ai-funded-by-debt",
@@ -2508,13 +2550,32 @@
         }
       ],
       "hype_cycle": {
-        "phase": "innovation_trigger",
-        "position": "late",
-        "basis": "inference",
-        "rationale": "Our inference, not Gartner's. Sources describe the scale of AI borrowing as new (BlackRock's Purnima Puri says it 'dwarfs anything we've ever seen before') and they are split on whether it is a risk or a bargain: the rubric's Innovation Trigger, late."
+        "phase": "peak_of_inflated_expectations",
+        "position": "early",
+        "basis": "combined",
+        "reading_refs": [
+          "bofa-ai-debt",
+          "fed-ai-risk"
+        ],
+        "own_reading": {
+          "phase": "innovation_trigger",
+          "position": "late"
+        },
+        "range": {
+          "low": {
+            "phase": "innovation_trigger",
+            "position": "late"
+          },
+          "high": {
+            "phase": "peak_of_inflated_expectations",
+            "position": "early"
+          }
+        },
+        "agreement": "agree",
+        "rationale": "The worry is new and still growing. In Bank of America's survey 42% name AI bonds as the likeliest source of a credit accident, the top answer. In the Federal Reserve's survey 87% name AI as a risk to the financial system, up from 50% in the spring."
       },
       "first_seen": "2026-12-28",
-      "updated": "2026-12-28"
+      "updated": "2026-12-29"
     },
     {
       "theme_id": "power-is-the-bottleneck",
@@ -2854,11 +2915,32 @@
       "hype_cycle": {
         "phase": "peak_of_inflated_expectations",
         "position": "mid",
-        "basis": "inference",
-        "rationale": "Our inference, not Gartner's. Most sources that name it favour it and it is widely owned, and warnings have begun (political risk, a forecast fall in copper, execution): the rubric's Peak."
+        "basis": "combined",
+        "reading_refs": [
+          "gartner-small-reactors",
+          "gartner-off-grid-power",
+          "morgan-stanley-power",
+          "morgan-stanley-nuclear"
+        ],
+        "own_reading": {
+          "phase": "peak_of_inflated_expectations",
+          "position": "mid"
+        },
+        "range": {
+          "low": {
+            "phase": "peak_of_inflated_expectations",
+            "position": "mid"
+          },
+          "high": {
+            "phase": "trough_of_disillusionment",
+            "position": "early"
+          }
+        },
+        "agreement": "agree",
+        "rationale": "Gartner puts small nuclear reactors and off-grid power at the Peak. Investors have started to leave: Morgan Stanley shows hedge funds' AI power holdings down by about half, and nuclear shares now bet against. That is the start of the Trough, one step ahead of our own reading."
       },
       "first_seen": "2026-12-28",
-      "updated": "2026-12-28"
+      "updated": "2026-12-29"
     },
     {
       "theme_id": "rates-stay-high",
@@ -3204,11 +3286,31 @@
       "hype_cycle": {
         "phase": "peak_of_inflated_expectations",
         "position": "early",
-        "basis": "inference",
-        "rationale": "Our inference, not Gartner's; this is not a technology. Most sources expect high or rising rates and bond markets already reflect it (the 10-year Treasury yield is near 5%), while a few expect fewer rises or a fall in yields: the rubric's Peak, early."
+        "basis": "combined",
+        "reading_refs": [
+          "bofa-bonds",
+          "bofa-short-treasuries",
+          "fed-long-rates"
+        ],
+        "own_reading": {
+          "phase": "peak_of_inflated_expectations",
+          "position": "early"
+        },
+        "range": {
+          "low": {
+            "phase": "innovation_trigger",
+            "position": "late"
+          },
+          "high": {
+            "phase": "peak_of_inflated_expectations",
+            "position": "mid"
+          }
+        },
+        "agreement": "agree",
+        "rationale": "Holding fewer bonds is still fund managers' largest underweight, and the Federal Reserve's contacts name higher long-term rates more often than in the spring. But 4% now call betting against US government bonds the most crowded trade, down from 27% in October (Bank of America)."
       },
       "first_seen": "2026-12-28",
-      "updated": "2026-12-28"
+      "updated": "2026-12-29"
     },
     {
       "theme_id": "government-debt-strain",
@@ -3423,12 +3525,31 @@
       ],
       "hype_cycle": {
         "phase": "peak_of_inflated_expectations",
-        "position": "early",
-        "basis": "inference",
-        "rationale": "Our inference, not Gartner's; this is not a technology. Most sources that name it see strain and long yields have already risen sharply (Japan's 10-year yield is up 169 basis points since the start of 2025), while a few still favour some government bonds: the rubric's Peak, early."
+        "position": "mid",
+        "basis": "combined",
+        "reading_refs": [
+          "bofa-sovereign-yields",
+          "natixis-government-debt"
+        ],
+        "own_reading": {
+          "phase": "peak_of_inflated_expectations",
+          "position": "early"
+        },
+        "range": {
+          "low": {
+            "phase": "peak_of_inflated_expectations",
+            "position": "early"
+          },
+          "high": {
+            "phase": "trough_of_disillusionment",
+            "position": "early"
+          }
+        },
+        "agreement": "agree",
+        "rationale": "Institutions surveyed by Natixis name government debt as their top economic threat (45%). Fund managers are calmer than in the autumn: 11% name a disorderly rise in bond yields as the top risk, down from 31% in October (Bank of America)."
       },
       "first_seen": "2026-12-28",
-      "updated": "2026-12-28"
+      "updated": "2026-12-29"
     },
     {
       "theme_id": "self-reliance-and-defence",
@@ -3747,14 +3868,34 @@
         }
       ],
       "hype_cycle": {
-        "phase": "plateau_of_productivity",
-        "position": "early",
-        "basis": "inference",
-        "rationale": "Our inference, not Gartner's; mostly not a technology. Many sources name it and none argues against it; they treat it as a lasting background shift: the rubric's Plateau, early. For context, Gartner (as reported) places sovereign AI, the technology slice of this theme, at the Peak.",
-        "gartner_ref": "sovereign-ai"
+        "phase": "peak_of_inflated_expectations",
+        "position": "mid",
+        "basis": "combined",
+        "reading_refs": [
+          "gartner-sovereign-ai-chart",
+          "gartner-geopatriation",
+          "natixis-defence",
+          "citi-defence"
+        ],
+        "own_reading": {
+          "phase": "plateau_of_productivity",
+          "position": "early"
+        },
+        "range": {
+          "low": {
+            "phase": "peak_of_inflated_expectations",
+            "position": "mid"
+          },
+          "high": {
+            "phase": "plateau_of_productivity",
+            "position": "early"
+          }
+        },
+        "agreement": "split",
+        "rationale": "The investor sources treat this as settled, which would put it on the Plateau. The firms do not. Gartner has sovereign AI and moving data back home at the Peak, 77% of institutions are positive on defence shares (Natixis), and Citi finds the big European names widely held again."
       },
       "first_seen": "2026-12-28",
-      "updated": "2026-12-28"
+      "updated": "2026-12-29"
     },
     {
       "theme_id": "ai-cyber-threat",
@@ -3985,13 +4126,34 @@
         }
       ],
       "hype_cycle": {
-        "phase": "innovation_trigger",
-        "position": "late",
-        "basis": "inference",
-        "rationale": "Our inference, not Gartner's. Sources describe the AI-driven attack wave as new and rising, and the first overshoot warning has already been made: the rubric's Innovation Trigger, late."
+        "phase": "peak_of_inflated_expectations",
+        "position": "mid",
+        "basis": "combined",
+        "reading_refs": [
+          "gartner-ai-soc-agents",
+          "mckinsey-cybersecurity",
+          "forrester-ai-security",
+          "infoq-agent-security"
+        ],
+        "own_reading": {
+          "phase": "innovation_trigger",
+          "position": "late"
+        },
+        "range": {
+          "low": {
+            "phase": "innovation_trigger",
+            "position": "mid"
+          },
+          "high": {
+            "phase": "slope_of_enlightenment",
+            "position": "mid"
+          }
+        },
+        "agreement": "split",
+        "rationale": "The firms disagree widely. InfoQ sees security for AI agents as brand new, Gartner has AI security agents at the Peak, and McKinsey and Forrester see security tools close to wide use. The Peak is the middle of those votes."
       },
       "first_seen": "2026-12-28",
-      "updated": "2026-12-28"
+      "updated": "2026-12-29"
     },
     {
       "theme_id": "broadening-beyond-us-megacaps",
@@ -4340,11 +4502,31 @@
       "hype_cycle": {
         "phase": "slope_of_enlightenment",
         "position": "mid",
-        "basis": "inference",
-        "rationale": "Our inference, not Gartner's; this is not a technology. After years out of favour the evidence is improving (value beat growth by about 30 points in 2026) and most sources are turning positive, with real dissent on Europe and small companies: the rubric's Slope of Enlightenment."
+        "basis": "combined",
+        "reading_refs": [
+          "bofa-international-equities",
+          "bofa-emerging-markets",
+          "natixis-emerging-markets"
+        ],
+        "own_reading": {
+          "phase": "slope_of_enlightenment",
+          "position": "mid"
+        },
+        "range": {
+          "low": {
+            "phase": "peak_of_inflated_expectations",
+            "position": "mid"
+          },
+          "high": {
+            "phase": "slope_of_enlightenment",
+            "position": "mid"
+          }
+        },
+        "agreement": "mixed",
+        "rationale": "Bank of America's fund managers name international shares as the best asset of 2027, which looks like a Peak, though they have trimmed emerging markets since October. Natixis finds 47% of institutions planning to add emerging markets, which fits the Slope and our own reading."
       },
       "first_seen": "2026-12-28",
-      "updated": "2026-12-28"
+      "updated": "2026-12-29"
     },
     {
       "theme_id": "india-earnings-recovery",
@@ -4865,11 +5047,30 @@
       "hype_cycle": {
         "phase": "slope_of_enlightenment",
         "position": "early",
-        "basis": "inference",
-        "rationale": "Our inference, not Gartner's; this is not a technology. After two years behind the rest of Asia, sources describe a recovery in earnings, Goldman Sachs has just turned positive, and foreign investors have only started to return: the rubric's Slope of Enlightenment, early."
+        "basis": "combined",
+        "reading_refs": [
+          "bofa-asia-india",
+          "natixis-india"
+        ],
+        "own_reading": {
+          "phase": "slope_of_enlightenment",
+          "position": "early"
+        },
+        "range": {
+          "low": {
+            "phase": "peak_of_inflated_expectations",
+            "position": "mid"
+          },
+          "high": {
+            "phase": "slope_of_enlightenment",
+            "position": "early"
+          }
+        },
+        "agreement": "mixed",
+        "rationale": "Fund managers are back to neutral on India after avoiding it for much of 2026 (Bank of America). That fits the start of the Slope and our own reading. Natixis shows a warmer mood: 51% of institutions expect India to become the top emerging market."
       },
       "first_seen": "2026-12-28",
-      "updated": "2026-12-28"
+      "updated": "2026-12-29"
     },
     {
       "theme_id": "energy-shock-fades",
@@ -5071,13 +5272,32 @@
         }
       ],
       "hype_cycle": {
-        "phase": "slope_of_enlightenment",
+        "phase": "peak_of_inflated_expectations",
         "position": "mid",
-        "basis": "inference",
-        "rationale": "Our inference, not Gartner's; this is not a technology. After the 2026 shock most sources now expect relief, with real dissent (Fidelity's energy manager, the risk lists at PIMCO and Deutsche Bank): the rubric's Slope of Enlightenment."
+        "basis": "combined",
+        "reading_refs": [
+          "bofa-energy",
+          "cftc-oil"
+        ],
+        "own_reading": {
+          "phase": "slope_of_enlightenment",
+          "position": "mid"
+        },
+        "range": {
+          "low": {
+            "phase": "peak_of_inflated_expectations",
+            "position": "mid"
+          },
+          "high": {
+            "phase": "slope_of_enlightenment",
+            "position": "mid"
+          }
+        },
+        "agreement": "mixed",
+        "rationale": "Most investors already lean this way. Energy is the joint most avoided sector in Bank of America's survey, and large funds' US oil position is near its lowest of the past year. Our own reading is further along. The risk is still live: Brent rose about 13% in five days in December on Gulf supply fears."
       },
       "first_seen": "2026-12-28",
-      "updated": "2026-12-28"
+      "updated": "2026-12-29"
     },
     {
       "theme_id": "gold-as-the-hedge",
@@ -5242,11 +5462,30 @@
       "hype_cycle": {
         "phase": "slope_of_enlightenment",
         "position": "early",
-        "basis": "inference",
-        "rationale": "Our inference, not Gartner's; this is not a technology. Sources are positive but their 2027 targets run from $4,000 to $5,000, one is cautious near term and one notes gold recently failed as a hedge: the rubric's Slope of Enlightenment, early."
+        "basis": "combined",
+        "reading_refs": [
+          "bofa-gold",
+          "natixis-gold"
+        ],
+        "own_reading": {
+          "phase": "slope_of_enlightenment",
+          "position": "early"
+        },
+        "range": {
+          "low": {
+            "phase": "trough_of_disillusionment",
+            "position": "late"
+          },
+          "high": {
+            "phase": "slope_of_enlightenment",
+            "position": "mid"
+          }
+        },
+        "agreement": "agree",
+        "rationale": "Gold fell in 2026, and a record net 33% of fund managers now call it undervalued (Bank of America), which fits the end of a Trough. Natixis finds 27% of institutions planning to add. Our own reading sits between the two."
       },
       "first_seen": "2026-12-28",
-      "updated": "2026-12-28"
+      "updated": "2026-12-29"
     },
     {
       "theme_id": "health-care-rebound",
@@ -5544,13 +5783,32 @@
         }
       ],
       "hype_cycle": {
-        "phase": "slope_of_enlightenment",
+        "phase": "peak_of_inflated_expectations",
         "position": "early",
-        "basis": "inference",
-        "rationale": "Our inference, not Gartner's; this is not a technology. Sources describe a sector cheap against its history where earnings are expected to speed up, with one neutral rating and one regional avoid: the rubric's Slope of Enlightenment, early."
+        "basis": "combined",
+        "reading_refs": [
+          "bofa-health-care",
+          "morgan-stanley-health-care"
+        ],
+        "own_reading": {
+          "phase": "slope_of_enlightenment",
+          "position": "early"
+        },
+        "range": {
+          "low": {
+            "phase": "peak_of_inflated_expectations",
+            "position": "early"
+          },
+          "high": {
+            "phase": "slope_of_enlightenment",
+            "position": "early"
+          }
+        },
+        "agreement": "mixed",
+        "rationale": "This sector is no longer neglected. It is fund managers' largest overweight, at a net 42% and still rising (Bank of America), and hedge funds hold their largest overweight since 2010 (Morgan Stanley). That outvotes our own reading of an early recovery."
       },
       "first_seen": "2026-12-28",
-      "updated": "2026-12-28"
+      "updated": "2026-12-29"
     },
     {
       "theme_id": "physical-ai-and-robots",
@@ -5755,14 +6013,38 @@
         }
       ],
       "hype_cycle": {
-        "phase": "peak_of_inflated_expectations",
-        "position": "early",
-        "basis": "gartner",
-        "rationale": "Physical AI is itself an entry on Gartner's chart. Gartner Japan's September 2026 infrastructure hype cycle introduced it directly at the Peak of Inflated Expectations, as reported by BigGo Finance (a secondary report, unverified).",
-        "gartner_ref": "physical-ai"
+        "phase": "innovation_trigger",
+        "position": "late",
+        "basis": "combined",
+        "reading_refs": [
+          "gartner-physical-ai-chart",
+          "gartner-physical-ai-japan",
+          "forrester-physical-ai",
+          "infoq-physical-ai",
+          "iot-analytics-physical-ai",
+          "mckinsey-robotics",
+          "pwc-smart-robots",
+          "roland-berger-humanoids"
+        ],
+        "own_reading": {
+          "phase": "innovation_trigger",
+          "position": "late"
+        },
+        "range": {
+          "low": {
+            "phase": "innovation_trigger",
+            "position": "mid"
+          },
+          "high": {
+            "phase": "peak_of_inflated_expectations",
+            "position": "mid"
+          }
+        },
+        "agreement": "agree",
+        "rationale": "Gartner, Forrester and PwC's figures put this at the Peak. McKinsey, InfoQ, IoT Analytics and Roland Berger say it is earlier: still in tests, with humanoid robots counted in dozens. The vote is close, and our own reading, just before the Peak, decides it."
       },
       "first_seen": "2026-12-28",
-      "updated": "2026-12-28"
+      "updated": "2026-12-29"
     },
     {
       "theme_id": "ai-disrupts-software-and-services",
@@ -6119,13 +6401,39 @@
       ],
       "hype_cycle": {
         "phase": "peak_of_inflated_expectations",
-        "position": "late",
-        "basis": "gartner",
-        "rationale": "AI agents are the technology behind this theme. Gartner's 2026 AI hype cycle, as reported by FourWeekMBA and Darko Pavic, draws them just past the Peak, two to five years from mainstream use (secondary reports, unverified).",
-        "gartner_ref": "ai-agents"
+        "position": "mid",
+        "basis": "combined",
+        "reading_refs": [
+          "gartner-ai-agents-chart",
+          "infoq-ai-agents",
+          "munich-re-ai-agents",
+          "gartner-agentic-ai-chart",
+          "gartner-agentic-ai-article",
+          "mckinsey-agentic-ai",
+          "hfs-agentic-ai",
+          "iot-analytics-agentic-ai",
+          "thoughtworks-agent-runtimes",
+          "thoughtworks-agent-sandboxing"
+        ],
+        "own_reading": {
+          "phase": "peak_of_inflated_expectations",
+          "position": "late"
+        },
+        "range": {
+          "low": {
+            "phase": "peak_of_inflated_expectations",
+            "position": "mid"
+          },
+          "high": {
+            "phase": "slope_of_enlightenment",
+            "position": "mid"
+          }
+        },
+        "agreement": "mixed",
+        "rationale": "Gartner, McKinsey, InfoQ, IoT Analytics and Thoughtworks all put AI agents at the Peak: many companies are testing them and few use them widely. HFS Research, which counts 20% of large companies at scale, and Munich Re see them further along."
       },
       "first_seen": "2026-12-28",
-      "updated": "2026-12-28"
+      "updated": "2026-12-29"
     },
     {
       "theme_id": "credit-stress-at-the-weak-end",
@@ -6366,13 +6674,34 @@
         }
       ],
       "hype_cycle": {
-        "phase": "innovation_trigger",
+        "phase": "peak_of_inflated_expectations",
         "position": "mid",
-        "basis": "inference",
-        "rationale": "Our inference, not Gartner's; this is not a technology. Many sources warn, but the stress has mostly not yet shown up in defaults and two large lenders dispute it. The story is still building: the rubric's Innovation Trigger."
+        "basis": "combined",
+        "reading_refs": [
+          "bofa-private-credit",
+          "goldman-private-credit",
+          "churchill-private-credit",
+          "fed-private-credit"
+        ],
+        "own_reading": {
+          "phase": "innovation_trigger",
+          "position": "mid"
+        },
+        "range": {
+          "low": {
+            "phase": "innovation_trigger",
+            "position": "mid"
+          },
+          "high": {
+            "phase": "peak_of_inflated_expectations",
+            "position": "late"
+          }
+        },
+        "agreement": "mixed",
+        "rationale": "Investors in private lending name rising defaults as their top risk in surveys by Goldman Sachs and Churchill, which puts the worry at the Peak. Fund managers rank it second and rising (Bank of America). Fewer of the Federal Reserve's contacts name it than in the spring."
       },
       "first_seen": "2026-12-28",
-      "updated": "2026-12-28"
+      "updated": "2026-12-29"
     },
     {
       "theme_id": "two-speed-consumer",
@@ -6605,13 +6934,33 @@
         }
       ],
       "hype_cycle": {
-        "phase": "plateau_of_productivity",
-        "position": "mid",
-        "basis": "inference",
-        "rationale": "Our inference, not Gartner's; this is not a technology. Sources treat the split consumer as a settled description of the economy and argue only about where to shelter inside it: the rubric's Plateau of Productivity."
+        "phase": "peak_of_inflated_expectations",
+        "position": "late",
+        "basis": "combined",
+        "reading_refs": [
+          "bofa-institute-consumer",
+          "minneapolis-fed-consumer",
+          "dallas-fed-consumer"
+        ],
+        "own_reading": {
+          "phase": "plateau_of_productivity",
+          "position": "mid"
+        },
+        "range": {
+          "low": {
+            "phase": "peak_of_inflated_expectations",
+            "position": "late"
+          },
+          "high": {
+            "phase": "plateau_of_productivity",
+            "position": "mid"
+          }
+        },
+        "agreement": "split",
+        "rationale": "Investors still treat the split as settled, but the data have turned. Bank of America's card data show lower-income spending growing faster than higher-income spending in November, and the Minneapolis and Dallas Feds find an unclear or narrower split."
       },
       "first_seen": "2026-12-28",
-      "updated": "2026-12-28"
+      "updated": "2026-12-29"
     },
     {
       "theme_id": "real-assets-replace-the-bond-hedge",
@@ -6818,11 +7167,31 @@
       "hype_cycle": {
         "phase": "slope_of_enlightenment",
         "position": "late",
-        "basis": "inference",
-        "rationale": "Our inference, not Gartner's; this is not a technology. Most sources now treat alternatives as a standard part of a portfolio and private-market prices have reset, with dissent on commodities and listed property: the rubric's Slope of Enlightenment, late."
+        "basis": "combined",
+        "reading_refs": [
+          "natixis-infrastructure",
+          "bofa-listed-property",
+          "bofa-commodities"
+        ],
+        "own_reading": {
+          "phase": "slope_of_enlightenment",
+          "position": "late"
+        },
+        "range": {
+          "low": {
+            "phase": "trough_of_disillusionment",
+            "position": "early"
+          },
+          "high": {
+            "phase": "slope_of_enlightenment",
+            "position": "late"
+          }
+        },
+        "agreement": "mixed",
+        "rationale": "In Natixis's survey 56% of institutions plan to add infrastructure, which fits the Slope and our own reading. Bank of America's fund managers are less keen on the rest: a net 21% hold less listed property than normal, and their commodity overweight has more than halved since October."
       },
       "first_seen": "2026-12-28",
-      "updated": "2026-12-28"
+      "updated": "2026-12-29"
     },
     {
       "theme_id": "ai-content-and-ad-shift",
@@ -7044,13 +7413,36 @@
       ],
       "hype_cycle": {
         "phase": "innovation_trigger",
-        "position": "early",
-        "basis": "inference",
-        "rationale": "Our inference, not Gartner's. Two public-market sources and three venture firms name it and describe it as starting: the rubric's Innovation Trigger, early. For context, Gartner (as reported) places multimodal AI, the technology that generates video and game worlds, just past the Peak.",
-        "gartner_ref": "multimodal-ai"
+        "position": "mid",
+        "basis": "combined",
+        "reading_refs": [
+          "gartner-answer-engines",
+          "gartner-genai-marketing",
+          "gartner-agentic-commerce-chart",
+          "forrester-agentic-commerce",
+          "gartner-multimodal-ai-chart",
+          "infoq-multimodal-ai",
+          "capgemini-ai-shopping"
+        ],
+        "own_reading": {
+          "phase": "innovation_trigger",
+          "position": "early"
+        },
+        "range": {
+          "low": {
+            "phase": "innovation_trigger",
+            "position": "early"
+          },
+          "high": {
+            "phase": "slope_of_enlightenment",
+            "position": "early"
+          }
+        },
+        "agreement": "split",
+        "rationale": "Getting found in AI answers is still rising on Gartner's chart, while AI-made marketing has started to slide. Capgemini counts under 1% of shop website visits coming from AI assistants. Forrester is the most hopeful: it expects AI shopping to pay off within two years."
       },
       "first_seen": "2026-12-28",
-      "updated": "2026-12-28"
+      "updated": "2026-12-29"
     },
     {
       "theme_id": "grains-and-el-nino",
@@ -7189,11 +7581,29 @@
       "hype_cycle": {
         "phase": "innovation_trigger",
         "position": "early",
-        "basis": "inference",
-        "rationale": "Our inference, not Gartner's; this is not a technology. Five public-market sources name it, some only as a risk, and none describes it as widely owned: the rubric's Innovation Trigger, early."
+        "basis": "combined",
+        "reading_refs": [
+          "cftc-grains"
+        ],
+        "own_reading": {
+          "phase": "innovation_trigger",
+          "position": "early"
+        },
+        "range": {
+          "low": {
+            "phase": "innovation_trigger",
+            "position": "early"
+          },
+          "high": {
+            "phase": "innovation_trigger",
+            "position": "early"
+          }
+        },
+        "agreement": "single",
+        "rationale": "Large funds are betting on lower corn and wheat prices in the official US futures data, so the market leans against a supply scare. Only one outside source places this theme."
       },
       "first_seen": "2026-12-28",
-      "updated": "2026-12-28"
+      "updated": "2026-12-29"
     },
     {
       "theme_id": "new-share-supply-tests-stocks",
@@ -7287,12 +7697,30 @@
       ],
       "hype_cycle": {
         "phase": "innovation_trigger",
-        "position": "mid",
-        "basis": "inference",
-        "rationale": "Our inference, not Gartner's; this is not a technology. Two sources name it, and its largest test is still ahead, in June 2027: the rubric's Innovation Trigger."
+        "position": "early",
+        "basis": "combined",
+        "reading_refs": [
+          "natixis-new-listings"
+        ],
+        "own_reading": {
+          "phase": "innovation_trigger",
+          "position": "mid"
+        },
+        "range": {
+          "low": {
+            "phase": "innovation_trigger",
+            "position": "early"
+          },
+          "high": {
+            "phase": "innovation_trigger",
+            "position": "mid"
+          }
+        },
+        "agreement": "single",
+        "rationale": "Investors lean the other way: 63% of institutions surveyed by Natixis worry that too few companies will go public, not too many. Only one firm places this theme, so the evidence is thin."
       },
       "first_seen": "2026-12-28",
-      "updated": "2026-12-28"
+      "updated": "2026-12-29"
     },
     {
       "theme_id": "live-experiences-over-digital",
@@ -7387,15 +7815,33 @@
       "hype_cycle": {
         "phase": "innovation_trigger",
         "position": "early",
-        "basis": "inference",
-        "rationale": "Our inference, not Gartner's; this is not a technology. One source names it, and that source owns businesses that would gain: the rubric's Innovation Trigger, early."
+        "basis": "combined",
+        "reading_refs": [
+          "pwc-live-events"
+        ],
+        "own_reading": {
+          "phase": "innovation_trigger",
+          "position": "early"
+        },
+        "range": {
+          "low": {
+            "phase": "innovation_trigger",
+            "position": "early"
+          },
+          "high": {
+            "phase": "innovation_trigger",
+            "position": "mid"
+          }
+        },
+        "agreement": "single",
+        "rationale": "PwC expects live music to grow 2.1% a year to 2030, so its forecasts do not show this shift yet. Only one firm places this theme, so the evidence is thin."
       },
       "first_seen": "2026-12-28",
-      "updated": "2026-12-28"
+      "updated": "2026-12-29"
     }
   ],
   "hype_cycle_reference": {
-    "note": "Gartner's Hype Cycle reports are for subscribers. The latest editions are the 2026 ones listed here. None of the placements below was read from Gartner directly: each comes from a dated third-party description of Gartner's published chart and is unverified. A theme marked 'Gartner' copies one of these entries; every other theme is placed by our own reading of the investor sources.",
+    "note": "This is our own hype cycle, not Gartner's. Each theme's place is a best guess worked out from 22 firms' free readings plus our own, with one vote per firm; a firm that drew it on a real hype-cycle chart counts twice. Gartner's full charts are for subscribers, so its rows come from its free pages, copies its clients share, or dated write-ups marked unverified. Most other firms do not use a hype cycle: a fixed table turns their own scales into our five phases, and each report says how.",
     "reports": [
       {
         "report_id": "gartner-hc-ai-2026",
@@ -7403,7 +7849,8 @@
         "publisher": "Gartner",
         "published": "2026-08-28",
         "url": "https://www.gartner.com/en/documents/8319853",
-        "access": "paywalled"
+        "access": "paywalled",
+        "kind": "hype_cycle"
       },
       {
         "report_id": "gartner-hc-emerging-tech-2026",
@@ -7411,25 +7858,362 @@
         "publisher": "Gartner",
         "published": "2026-07-23",
         "url": "https://www.gartner.com/en/documents/8163629",
-        "access": "paywalled"
+        "access": "paywalled",
+        "kind": "hype_cycle"
       },
       {
         "report_id": "gartner-hc-agentic-ai-2026",
         "title": "Hype Cycle for Agentic AI (first standalone edition)",
         "publisher": "Gartner",
         "published": "2026-04-02",
-        "access": "paywalled"
+        "access": "paywalled",
+        "kind": "hype_cycle"
       },
       {
         "report_id": "gartner-hc-japan-infrastructure-2026",
         "title": "Hype Cycle for Future-Oriented Infrastructure Technologies in Japan, 2026",
-        "publisher": "Gartner Japan",
+        "publisher": "Gartner",
         "published": "2026-09-02",
-        "access": "paywalled"
+        "access": "paywalled",
+        "kind": "hype_cycle"
+      },
+      {
+        "report_id": "gartner-hc-cloud-ai-japan-2026",
+        "title": "Hype Cycle for Cloud and AI in Japan, 2026",
+        "publisher": "Gartner",
+        "published": "2026-09-28",
+        "url": "https://www.gartner.co.jp/ja/newsroom/press-releases/2026-09-28-gartner-unveils-the-2026-hype-cycle-for-cloud-and-ai-in-japan",
+        "access": "public",
+        "kind": "hype_cycle"
+      },
+      {
+        "report_id": "gartner-hc-data-centres-2026",
+        "title": "Hype Cycle for Data Center Infrastructure Technologies, 2026 (shared by Schneider Electric)",
+        "publisher": "Gartner",
+        "published": "2026-06-09",
+        "url": "https://www.se.com/us/en/download/document/Gartner_hypecycle-DC-2026/",
+        "access": "public",
+        "kind": "hype_cycle"
+      },
+      {
+        "report_id": "gartner-hc-security-operations-2026",
+        "title": "Hype Cycle for Security Operations, 2026 (shared by Arctic Wolf)",
+        "publisher": "Gartner",
+        "published": "2026-06-05",
+        "url": "https://arcticwolf.com/wp-content/uploads/pf_pdf_upload/Report%20-%20Gartner%20Hype%20Cycle%20for%20Security%20Operations%202026.pdf",
+        "access": "public",
+        "kind": "hype_cycle"
+      },
+      {
+        "report_id": "gartner-hc-digital-advertising-2026",
+        "title": "Hype Cycle for Digital Advertising, 2026",
+        "publisher": "Gartner",
+        "published": "2026-07-02",
+        "url": "https://www.gartner.com/en/documents/8090365",
+        "access": "paywalled",
+        "kind": "hype_cycle"
+      },
+      {
+        "report_id": "mckinsey-tech-trends-2026",
+        "title": "Technology Trends Outlook 2026",
+        "publisher": "McKinsey",
+        "published": "2026-09-15",
+        "url": "https://www.mckinsey.com/~/media/mckinsey/business%20functions/mckinsey%20digital/our%20insights/the%20top%20trends%20in%20tech%202026/mckinsey%20technology%20trends%20outlook%202026.pdf",
+        "access": "public",
+        "kind": "maturity_survey",
+        "scale": "adoption_steps",
+        "scale_note": "Scored in five steps, from first experiments to fully rolled out. Testing lands late in the Trigger, piloting at the Peak and scaling on the Slope. It measures use, not mood, so it cannot show a Trough."
+      },
+      {
+        "report_id": "mckinsey-state-of-ai-2026",
+        "title": "The State of AI, 2026",
+        "publisher": "McKinsey",
+        "published": "2026-08-25",
+        "url": "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai",
+        "access": "public",
+        "kind": "maturity_survey",
+        "scale": "share_using",
+        "scale_note": "A survey share: how many already get the result or use it at scale. Under 2.5% is the Trigger, up to 16% the Peak, up to 50% the Slope, and above that the Plateau. It cannot show a Trough."
+      },
+      {
+        "report_id": "bcg-ai-value-2026",
+        "title": "AI Is Starting to Pay Off: survey of 1,330 senior leaders",
+        "publisher": "BCG",
+        "published": "2026-09-30",
+        "url": "https://www.bcg.com/press/30september2026-ai-starting-to-pay-off-companies-generate-value",
+        "access": "public",
+        "kind": "maturity_survey",
+        "scale": "share_using",
+        "scale_note": "A survey share: how many already get the result or use it at scale. Under 2.5% is the Trigger, up to 16% the Peak, up to 50% the Slope, and above that the Plateau. It cannot show a Trough."
+      },
+      {
+        "report_id": "hfs-agentic-ai-2026",
+        "title": "Agentic AI in 500 large companies (with Infosys)",
+        "publisher": "HFS Research",
+        "published": "2026-04-21",
+        "url": "https://www.infosys.com/newsroom/features/2026/enterprises-scaled-agentic-ai.html",
+        "access": "public",
+        "kind": "maturity_survey",
+        "scale": "share_using",
+        "scale_note": "A survey share: how many already get the result or use it at scale. Under 2.5% is the Trigger, up to 16% the Peak, up to 50% the Slope, and above that the Plateau. It cannot show a Trough."
+      },
+      {
+        "report_id": "pwc-manufacturing-2026",
+        "title": "Survey of more than 1,000 manufacturers on robotics (August 2026)",
+        "publisher": "PwC",
+        "published": "2026-12-15",
+        "url": "https://www.manufacturingdive.com/news/survey-shows-70-gap-between-manufacturers-physical-ai-goals-and-readiness/877362/",
+        "access": "public",
+        "kind": "maturity_survey",
+        "scale": "share_using",
+        "scale_note": "A survey share: how many already get the result or use it at scale. Under 2.5% is the Trigger, up to 16% the Peak, up to 50% the Slope, and above that the Plateau. It cannot show a Trough."
+      },
+      {
+        "report_id": "capgemini-tech-trends-2027",
+        "title": "Top Tech Trends 2027",
+        "publisher": "Capgemini",
+        "published": "2026-12",
+        "url": "https://www.capgemini.com/wp-content/uploads/2026/12/Capgemini_top_tech_trends_2027.pdf",
+        "access": "public",
+        "kind": "maturity_survey",
+        "scale": "share_using",
+        "scale_note": "A survey share: how many already get the result or use it at scale. Under 2.5% is the Trigger, up to 16% the Peak, up to 50% the Slope, and above that the Plateau. It cannot show a Trough."
+      },
+      {
+        "report_id": "forrester-emerging-tech-2026",
+        "title": "Top 10 Emerging Technologies for 2026",
+        "publisher": "Forrester",
+        "published": "2026-04-15",
+        "url": "https://www.forrester.com/blogs/forresters-top-10-emerging-technologies-for-2026-beyond-chat",
+        "access": "public",
+        "kind": "maturity_survey",
+        "scale": "years_to_value",
+        "scale_note": "Says how long until wide business value. More than five years is the Trigger, two to five years the Peak, and under two years the start of the Slope. It cannot show a Trough."
+      },
+      {
+        "report_id": "infoq-ai-trends-2026",
+        "title": "AI, ML and Data Engineering Trends Report 2026",
+        "publisher": "InfoQ",
+        "published": "2026-10-30",
+        "url": "https://www.infoq.com/articles/ai-ml-data-engineering-trends-2026",
+        "access": "public",
+        "kind": "maturity_survey",
+        "scale": "adopter_groups",
+        "scale_note": "Groups technologies by who uses them. Innovators sit in the Trigger, early adopters at the Peak, the early majority on the Slope and the late majority on the Plateau. It cannot show a Trough."
+      },
+      {
+        "report_id": "iot-analytics-industrial-tech-2026",
+        "title": "Industrial technologies ranked by maturity, 2026",
+        "publisher": "IoT Analytics",
+        "published": "2026-02-18",
+        "url": "https://iot-analytics.com/industrial-digital-technologies/",
+        "access": "public",
+        "kind": "maturity_survey",
+        "scale": "maturity_steps",
+        "scale_note": "Rates industrial technologies in five steps. 'Years out' sits in the Trigger, 'coming up' at the Peak, 'nearing maturity' on the Slope and 'fairly mature' on the Plateau. It cannot show a Trough."
+      },
+      {
+        "report_id": "roland-berger-humanoids-2026",
+        "title": "Humanoid Robots 2026: The convergence moment for a new market",
+        "publisher": "Roland Berger",
+        "published": "2026-04",
+        "url": "https://content.rolandberger.com/hubfs/07_presse/Roland_Berger_Humanoid_Robots_2026.pdf",
+        "access": "public",
+        "kind": "maturity_survey",
+        "scale": "adoption_steps",
+        "scale_note": "Scored in five steps, from first experiments to fully rolled out. Testing lands late in the Trigger, piloting at the Peak and scaling on the Slope. It measures use, not mood, so it cannot show a Trough."
+      },
+      {
+        "report_id": "munich-re-radar-2026",
+        "title": "Tech Trend Radar 2026 (with ERGO)",
+        "publisher": "Munich Re",
+        "published": "2026-04-15",
+        "url": "https://www.munichre.com/content/dam/munichre/contentlounge/website-pieces/documents/tech-trend-radar_2026.pdf/_jcr_content/renditions/original./tech-trend-radar_2026.pdf",
+        "access": "public",
+        "kind": "technology_radar",
+        "scale": "radar_rings",
+        "scale_note": "A radar with rings. 'Hold' and 'assess' sit in the Trigger, 'trial' at the Peak and 'adopt' on the Slope. It cannot show a Trough."
+      },
+      {
+        "report_id": "thoughtworks-radar-35",
+        "title": "Technology Radar, volume 35",
+        "publisher": "Thoughtworks",
+        "published": "2026-11",
+        "url": "https://www.thoughtworks.com/en-us/radar/techniques",
+        "access": "public",
+        "kind": "technology_radar",
+        "scale": "radar_rings",
+        "scale_note": "A radar with rings. 'Hold' and 'assess' sit in the Trigger, 'trial' at the Peak and 'adopt' on the Slope. It cannot show a Trough."
+      },
+      {
+        "report_id": "bofa-fund-managers-2026-12",
+        "title": "Global Fund Manager Survey, December 2026",
+        "publisher": "Bank of America",
+        "published": "2026-12-15",
+        "url": "https://atranicapital.substack.com/p/december-2026-bank-of-america-global",
+        "access": "paywalled",
+        "kind": "market_positioning",
+        "scale": "investor_mood",
+        "scale_note": "Shows how many investors hold the trade or name the worry. Few is the Trigger, a top answer is the Peak, a fall by half or more is the Trough, and coming back into favour is the Slope."
+      },
+      {
+        "report_id": "bofa-fund-managers-2026-11",
+        "title": "Global Fund Manager Survey, November 2026",
+        "publisher": "Bank of America",
+        "published": "2026-11-18",
+        "url": "https://atranicapital.substack.com/p/november-2026-bank-of-america-global",
+        "access": "paywalled",
+        "kind": "market_positioning",
+        "scale": "investor_mood",
+        "scale_note": "Shows how many investors hold the trade or name the worry. Few is the Trigger, a top answer is the Peak, a fall by half or more is the Trough, and coming back into favour is the Slope."
+      },
+      {
+        "report_id": "bofa-asia-fund-managers-2026-12",
+        "title": "Asia Fund Manager Survey, December 2026",
+        "publisher": "Bank of America",
+        "published": "2026-12-21",
+        "url": "https://www.newsminimalist.com/articles/india-fund-managers-now-worry-most-about-lack-of-reforms-bofa-survey-finds-949c5ce6",
+        "access": "paywalled",
+        "kind": "market_positioning",
+        "scale": "investor_mood",
+        "scale_note": "Shows how many investors hold the trade or name the worry. Few is the Trigger, a top answer is the Peak, a fall by half or more is the Trough, and coming back into favour is the Slope."
+      },
+      {
+        "report_id": "bofa-institute-consumer-2026-12",
+        "title": "Consumer Checkpoint, December 2026 (card and deposit data)",
+        "publisher": "Bank of America",
+        "published": "2026-12-11",
+        "url": "https://institute.bankofamerica.com/content/dam/economic-insights/consumer-checkpoint-december-2026.pdf",
+        "access": "public",
+        "kind": "data_check",
+        "scale": "story_against_data",
+        "scale_note": "Tests the story against figures. Not in the data yet is the Trigger, no longer clearly supported is past the Peak, contradicted is the Trough, and long settled is the Plateau."
+      },
+      {
+        "report_id": "natixis-institutions-2027",
+        "title": "2027 Institutional Outlook: survey of 515 institutions",
+        "publisher": "Natixis",
+        "published": "2026-11-18",
+        "url": "https://www.im.natixis.com/content/dam/natixis/website/insights/investor-sentiment/2026/2027-institutional-outlook-welcome-to-the-machine/natixis-institutional-outlook-survey-2027-rc192.pdf",
+        "access": "public",
+        "kind": "market_positioning",
+        "scale": "investor_mood",
+        "scale_note": "Shows how many investors hold the trade or name the worry. Few is the Trigger, a top answer is the Peak, a fall by half or more is the Trough, and coming back into favour is the Slope."
+      },
+      {
+        "report_id": "morgan-stanley-hedge-funds-2026",
+        "title": "Prime brokerage year-end review of hedge fund holdings",
+        "publisher": "Morgan Stanley",
+        "published": "2026-12-28",
+        "url": "https://www.investing.com/analysis/morgan-stanley-hedge-funds-favor-healthcare-short-nuclear-and-memory-200694309",
+        "access": "paywalled",
+        "kind": "market_positioning",
+        "scale": "investor_mood",
+        "scale_note": "Shows how many investors hold the trade or name the worry. Few is the Trigger, a top answer is the Peak, a fall by half or more is the Trough, and coming back into favour is the Slope."
+      },
+      {
+        "report_id": "goldman-hedge-funds-2026-12",
+        "title": "Prime brokerage data on hedge fund holdings, December 2026",
+        "publisher": "Goldman Sachs",
+        "published": "2026-12-10",
+        "url": "https://cryptobriefing.com/hedge-fund-ai-stock-exposure-lowest-since-august-2025/",
+        "access": "paywalled",
+        "kind": "market_positioning",
+        "scale": "investor_mood",
+        "scale_note": "Shows how many investors hold the trade or name the worry. Few is the Trigger, a top answer is the Peak, a fall by half or more is the Trough, and coming back into favour is the Slope."
+      },
+      {
+        "report_id": "goldman-alternatives-survey-2026",
+        "title": "2026 Global Alternatives Survey",
+        "publisher": "Goldman Sachs",
+        "published": "2026-11-12",
+        "url": "https://www.benzinga.com/markets/private-markets/26/11/63216673/private-credit-investors-are-getting-nervous-about-defaults-goldman-sachs-survey-finds",
+        "access": "public",
+        "kind": "market_positioning",
+        "scale": "investor_mood",
+        "scale_note": "Shows how many investors hold the trade or name the worry. Few is the Trigger, a top answer is the Peak, a fall by half or more is the Trough, and coming back into favour is the Slope."
+      },
+      {
+        "report_id": "churchill-private-credit-2026",
+        "title": "2026 Private Credit Survey",
+        "publisher": "Churchill Asset Management",
+        "published": "2026-12-14",
+        "url": "https://www.churchillam.com/wp-content/uploads/2026/12/Churchill-2026-Private-Credit-Survey-Two-Pager_vF.pdf",
+        "access": "public",
+        "kind": "market_positioning",
+        "scale": "investor_mood",
+        "scale_note": "Shows how many investors hold the trade or name the worry. Few is the Trigger, a top answer is the Peak, a fall by half or more is the Trough, and coming back into favour is the Slope."
+      },
+      {
+        "report_id": "citi-europe-defence-2026-12",
+        "title": "European defence investor positioning, December 2026",
+        "publisher": "Citi",
+        "published": "2026-12-09",
+        "url": "https://uk.finance.yahoo.com/news/bae-systems-rolls-royce-lead-130000363.html",
+        "access": "paywalled",
+        "kind": "market_positioning",
+        "scale": "investor_mood",
+        "scale_note": "Shows how many investors hold the trade or name the worry. Few is the Trigger, a top answer is the Peak, a fall by half or more is the Trough, and coming back into favour is the Slope."
+      },
+      {
+        "report_id": "fed-stability-survey-2026-11",
+        "title": "Financial Stability Report, November 2026: survey of market contacts",
+        "publisher": "US Federal Reserve Board",
+        "published": "2026-11-13",
+        "url": "https://www.federalreserve.gov/publications/2026-november-financial-stability-report-near-term-risks-to-the-financial-system.htm",
+        "access": "public",
+        "kind": "market_positioning",
+        "scale": "investor_mood",
+        "scale_note": "Shows how many investors hold the trade or name the worry. Few is the Trigger, a top answer is the Peak, a fall by half or more is the Trough, and coming back into favour is the Slope."
+      },
+      {
+        "report_id": "cftc-futures-positions-2026-12",
+        "title": "Commitments of Traders: large funds' futures positions, December 2026",
+        "publisher": "US CFTC",
+        "published": "2026-12-16",
+        "url": "https://www.cftc.gov/files/dea/cotarchives/2026/futures/ag_sf121626.htm",
+        "access": "public",
+        "kind": "market_positioning",
+        "scale": "investor_mood",
+        "scale_note": "Shows how many investors hold the trade or name the worry. Few is the Trigger, a top answer is the Peak, a fall by half or more is the Trough, and coming back into favour is the Slope."
+      },
+      {
+        "report_id": "minneapolis-fed-k-shape-2026",
+        "title": "Have US consumers gone K-shaped? A review of the data",
+        "publisher": "Minneapolis Fed",
+        "published": "2026-03-20",
+        "url": "https://www.minneapolisfed.org/article/2026/have-us-consumers-gone-k-shaped-a-review-of-the-data",
+        "access": "public",
+        "kind": "data_check",
+        "scale": "story_against_data",
+        "scale_note": "Tests the story against figures. Not in the data yet is the Trigger, no longer clearly supported is past the Peak, contradicted is the Trough, and long settled is the Plateau."
+      },
+      {
+        "report_id": "dallas-fed-k-shape-2026",
+        "title": "Dallas Fed Economics: spending by income group, December 2026",
+        "publisher": "Dallas Fed",
+        "published": "2026-12-22",
+        "url": "https://dallasfed.org/research/economics/2026/1222",
+        "access": "public",
+        "kind": "data_check",
+        "scale": "story_against_data",
+        "scale_note": "Tests the story against figures. Not in the data yet is the Trigger, no longer clearly supported is past the Peak, contradicted is the Trough, and long settled is the Plateau."
+      },
+      {
+        "report_id": "pwc-media-outlook-2026",
+        "title": "Global Entertainment and Media Outlook 2026 to 2030",
+        "publisher": "PwC",
+        "published": "2026-06-22",
+        "url": "https://www.pwc.com/gx/en/news-room/press-releases/2026/pwc-2026-global-entertainment-media-outlook.html",
+        "access": "public",
+        "kind": "data_check",
+        "scale": "story_against_data",
+        "scale_note": "Tests the story against figures. Not in the data yet is the Trigger, no longer clearly supported is past the Peak, contradicted is the Trough, and long settled is the Plateau."
       }
     ],
     "placements": [
       {
+        "reading_id": "gartner-agentic-commerce-chart",
         "technology_id": "agentic-commerce",
         "technology": "Agentic commerce",
         "phase": "innovation_trigger",
@@ -7441,9 +8225,12 @@
         "url": "https://darkopavic.xyz/gartner-ai-hype-cycle-2026/",
         "published": "2026-10-23",
         "retrieved": "2026-12-28",
+        "stage_in_source": "Near the beginning of the cycle, five to ten years from the plateau",
+        "mapping": "own_hype_cycle",
         "quote": "near the beginning of the cycle and estimates five to ten years to reach the plateau"
       },
       {
+        "reading_id": "gartner-artificial-general-intelligence-chart",
         "technology_id": "artificial-general-intelligence",
         "technology": "Artificial general intelligence",
         "phase": "innovation_trigger",
@@ -7454,9 +8241,12 @@
         "source_name": "FourWeekMBA",
         "url": "https://fourweekmba.com/ai-gartner-puts-genai-in-its-trough-with-3-5t-of-ai-exposure/",
         "published": "2026-10",
-        "retrieved": "2026-12-28"
+        "retrieved": "2026-12-28",
+        "stage_in_source": "Late in the Innovation Trigger, over ten years from the plateau",
+        "mapping": "own_hype_cycle"
       },
       {
+        "reading_id": "gartner-physical-ai-chart",
         "technology_id": "physical-ai",
         "technology": "Physical AI",
         "phase": "peak_of_inflated_expectations",
@@ -7468,9 +8258,12 @@
         "url": "https://finance.biggo.com/news/dae4087e-f2d7-47b5-81fa-d8b6f67a243a",
         "published": "2026-09-07",
         "retrieved": "2026-12-28",
+        "stage_in_source": "Entered the Japan infrastructure chart directly at the Peak",
+        "mapping": "own_hype_cycle",
         "quote": "debuted directly at the \"Peak of Inflated Expectations.\""
       },
       {
+        "reading_id": "gartner-sovereign-ai-chart",
         "technology_id": "sovereign-ai",
         "technology": "Sovereign AI",
         "phase": "peak_of_inflated_expectations",
@@ -7482,9 +8275,12 @@
         "url": "https://fourweekmba.com/ai-gartner-puts-genai-in-its-trough-with-3-5t-of-ai-exposure/",
         "published": "2026-10",
         "retrieved": "2026-12-28",
+        "stage_in_source": "At the top of the Peak",
+        "mapping": "own_hype_cycle",
         "quote": "sit at the peak itself"
       },
       {
+        "reading_id": "gartner-ai-engineering-chart",
         "technology_id": "ai-engineering",
         "technology": "AI engineering",
         "phase": "peak_of_inflated_expectations",
@@ -7495,9 +8291,12 @@
         "source_name": "FourWeekMBA",
         "url": "https://fourweekmba.com/ai-gartner-puts-genai-in-its-trough-with-3-5t-of-ai-exposure/",
         "published": "2026-10",
-        "retrieved": "2026-12-28"
+        "retrieved": "2026-12-28",
+        "stage_in_source": "At the top of the Peak",
+        "mapping": "own_hype_cycle"
       },
       {
+        "reading_id": "gartner-agentic-ai-chart",
         "technology_id": "agentic-ai",
         "technology": "Agentic AI",
         "phase": "peak_of_inflated_expectations",
@@ -7509,9 +8308,12 @@
         "url": "https://www.aislinconsulting.com/blog/hype-cycle-2026",
         "published": "2026-08-20",
         "retrieved": "2026-12-28",
+        "stage_in_source": "At the Peak on the first agentic AI chart",
+        "mapping": "own_hype_cycle",
         "quote": "peak of inflated expectations"
       },
       {
+        "reading_id": "gartner-machine-customers-chart",
         "technology_id": "machine-customers",
         "technology": "Machine customers",
         "phase": "peak_of_inflated_expectations",
@@ -7522,9 +8324,12 @@
         "source_name": "BigGo Finance",
         "url": "https://finance.biggo.com/news/dae4087e-f2d7-47b5-81fa-d8b6f67a243a",
         "published": "2026-09-07",
-        "retrieved": "2026-12-28"
+        "retrieved": "2026-12-28",
+        "stage_in_source": "At the Peak on the Japan infrastructure chart",
+        "mapping": "own_hype_cycle"
       },
       {
+        "reading_id": "gartner-autonomous-trucks-chart",
         "technology_id": "autonomous-trucks",
         "technology": "Autonomous trucks",
         "phase": "peak_of_inflated_expectations",
@@ -7536,9 +8341,12 @@
         "url": "https://finance.biggo.com/news/dae4087e-f2d7-47b5-81fa-d8b6f67a243a",
         "published": "2026-09-07",
         "retrieved": "2026-12-28",
+        "stage_in_source": "At the Peak, over ten years from the plateau",
+        "mapping": "own_hype_cycle",
         "quote": "Quantum computing and autonomous trucks are projected at over 10 years"
       },
       {
+        "reading_id": "gartner-ai-agents-chart",
         "technology_id": "ai-agents",
         "technology": "AI agents",
         "phase": "peak_of_inflated_expectations",
@@ -7550,9 +8358,12 @@
         "url": "https://darkopavic.xyz/gartner-ai-hype-cycle-2026/",
         "published": "2026-10-23",
         "retrieved": "2026-12-28",
+        "stage_in_source": "Just beyond the Peak, two to five years from the plateau",
+        "mapping": "own_hype_cycle",
         "quote": "just beyond the peak and estimates another two to five years before widespread productivity"
       },
       {
+        "reading_id": "gartner-multimodal-ai-chart",
         "technology_id": "multimodal-ai",
         "technology": "Multimodal AI",
         "phase": "peak_of_inflated_expectations",
@@ -7564,9 +8375,12 @@
         "url": "https://fourweekmba.com/ai-gartner-puts-genai-in-its-trough-with-3-5t-of-ai-exposure/",
         "published": "2026-10",
         "retrieved": "2026-12-28",
+        "stage_in_source": "Just past the Peak, at the start of the fall",
+        "mapping": "own_hype_cycle",
         "quote": "drawn just past the peak, at the start of the fall"
       },
       {
+        "reading_id": "gartner-foundation-models-chart",
         "technology_id": "foundation-models",
         "technology": "Foundation models",
         "phase": "trough_of_disillusionment",
@@ -7577,9 +8391,12 @@
         "source_name": "FourWeekMBA",
         "url": "https://fourweekmba.com/ai-gartner-puts-genai-in-its-trough-with-3-5t-of-ai-exposure/",
         "published": "2026-10",
-        "retrieved": "2026-12-28"
+        "retrieved": "2026-12-28",
+        "stage_in_source": "Entering the Trough",
+        "mapping": "own_hype_cycle"
       },
       {
+        "reading_id": "gartner-synthetic-data-chart",
         "technology_id": "synthetic-data",
         "technology": "Synthetic data",
         "phase": "trough_of_disillusionment",
@@ -7590,9 +8407,12 @@
         "source_name": "FourWeekMBA",
         "url": "https://fourweekmba.com/ai-gartner-puts-genai-in-its-trough-with-3-5t-of-ai-exposure/",
         "published": "2026-10",
-        "retrieved": "2026-12-28"
+        "retrieved": "2026-12-28",
+        "stage_in_source": "Entering the Trough",
+        "mapping": "own_hype_cycle"
       },
       {
+        "reading_id": "gartner-generative-ai-chart",
         "technology_id": "generative-ai",
         "technology": "Generative AI",
         "phase": "trough_of_disillusionment",
@@ -7604,9 +8424,12 @@
         "url": "https://fourweekmba.com/ai-gartner-puts-genai-in-its-trough-with-3-5t-of-ai-exposure/",
         "published": "2026-10",
         "retrieved": "2026-12-28",
+        "stage_in_source": "In the Trough, under two years from the plateau",
+        "mapping": "own_hype_cycle",
         "quote": "places generative AI in the Trough of Disillusionment"
       },
       {
+        "reading_id": "gartner-edge-ai-chart",
         "technology_id": "edge-ai",
         "technology": "Edge AI",
         "phase": "trough_of_disillusionment",
@@ -7617,9 +8440,12 @@
         "source_name": "FourWeekMBA",
         "url": "https://fourweekmba.com/ai-gartner-puts-genai-in-its-trough-with-3-5t-of-ai-exposure/",
         "published": "2026-10",
-        "retrieved": "2026-12-28"
+        "retrieved": "2026-12-28",
+        "stage_in_source": "In the Trough, under two years from the plateau",
+        "mapping": "own_hype_cycle"
       },
       {
+        "reading_id": "gartner-knowledge-graphs-chart",
         "technology_id": "knowledge-graphs",
         "technology": "Knowledge graphs",
         "phase": "slope_of_enlightenment",
@@ -7631,7 +8457,1233 @@
         "url": "https://darkopavic.xyz/gartner-ai-hype-cycle-2026/",
         "published": "2026-10-23",
         "retrieved": "2026-12-28",
+        "stage_in_source": "Close to the plateau",
+        "mapping": "own_hype_cycle",
         "quote": "close to the productivity plateau"
+      },
+      {
+        "reading_id": "gartner-genai-release",
+        "technology_id": "generative-ai",
+        "technology": "Generative AI",
+        "phase": "trough_of_disillusionment",
+        "position": "mid",
+        "time_to_plateau": "not_stated",
+        "report_id": "gartner-hc-ai-2026",
+        "evidence": "gartner_page",
+        "source_name": "Gartner",
+        "url": "https://www.gartner.com/en/newsroom/press-releases/2026-09-16-gartner-forecasts-worldwide-ai-spending-to-grow-49-point-5-percent-in-2026",
+        "published": "2026-09-16",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "Firmly in the Trough of Disillusionment in 2026",
+        "mapping": "own_hype_cycle",
+        "quote": "With GenAI firmly in the Trough of Disillusionment in 2026"
+      },
+      {
+        "reading_id": "gartner-agentic-ai-article",
+        "technology_id": "agentic-ai",
+        "technology": "Agentic AI",
+        "phase": "peak_of_inflated_expectations",
+        "position": "mid",
+        "time_to_plateau": "not_stated",
+        "report_id": "gartner-hc-agentic-ai-2026",
+        "evidence": "gartner_page",
+        "source_name": "Gartner",
+        "url": "https://gartner.com/en/articles/hype-cycle-for-agentic-ai",
+        "published": "2026-04-15",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "At the Peak of Inflated Expectations; 17% of organisations have deployed AI agents",
+        "mapping": "own_hype_cycle",
+        "quote": "Agentic AI sits at the Peak of Inflated Expectations"
+      },
+      {
+        "reading_id": "gartner-physical-ai-japan",
+        "technology_id": "physical-ai",
+        "technology": "Physical AI",
+        "phase": "peak_of_inflated_expectations",
+        "position": "mid",
+        "time_to_plateau": "not_stated",
+        "report_id": "gartner-hc-cloud-ai-japan-2026",
+        "evidence": "gartner_page",
+        "source_name": "Gartner Japan",
+        "url": "https://www.gartner.co.jp/ja/newsroom/press-releases/2026-09-28-gartner-unveils-the-2026-hype-cycle-for-cloud-and-ai-in-japan",
+        "published": "2026-09-28",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "One of five entries at the Peak on the Japan cloud and AI chart (translated from Japanese)",
+        "mapping": "own_hype_cycle"
+      },
+      {
+        "reading_id": "gartner-small-reactors",
+        "technology_id": "small-modular-reactors",
+        "technology": "Small modular nuclear reactors",
+        "phase": "peak_of_inflated_expectations",
+        "position": "mid",
+        "time_to_plateau": "not_stated",
+        "report_id": "gartner-hc-data-centres-2026",
+        "evidence": "secondary_report",
+        "source_name": "Schneider Electric",
+        "url": "https://download.se.com/doc/Gartner_hypecycle-DC-2026/Gartner_20260609_HypeCycle_DataCenterInfrastructureTech_Cecci.pdf",
+        "published": "2026-06-09",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "Listed under 'At the Peak'",
+        "mapping": "own_hype_cycle"
+      },
+      {
+        "reading_id": "gartner-off-grid-power",
+        "technology_id": "off-grid-power",
+        "technology": "Off-grid power for data centres",
+        "phase": "peak_of_inflated_expectations",
+        "position": "mid",
+        "time_to_plateau": "not_stated",
+        "report_id": "gartner-hc-data-centres-2026",
+        "evidence": "secondary_report",
+        "source_name": "Schneider Electric",
+        "url": "https://download.se.com/doc/Gartner_hypecycle-DC-2026/Gartner_20260609_HypeCycle_DataCenterInfrastructureTech_Cecci.pdf",
+        "published": "2026-06-09",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "Listed under 'At the Peak'",
+        "mapping": "own_hype_cycle"
+      },
+      {
+        "reading_id": "gartner-modular-data-centres",
+        "technology_id": "modular-data-centres",
+        "technology": "Prefabricated modular data centres",
+        "phase": "peak_of_inflated_expectations",
+        "position": "mid",
+        "time_to_plateau": "not_stated",
+        "report_id": "gartner-hc-data-centres-2026",
+        "evidence": "secondary_report",
+        "source_name": "Schneider Electric",
+        "url": "https://download.se.com/doc/Gartner_hypecycle-DC-2026/Gartner_20260609_HypeCycle_DataCenterInfrastructureTech_Cecci.pdf",
+        "published": "2026-06-09",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "Listed under 'At the Peak'",
+        "mapping": "own_hype_cycle"
+      },
+      {
+        "reading_id": "gartner-geopatriation",
+        "technology_id": "geopatriation",
+        "technology": "Geopatriation (moving data and computing back home)",
+        "phase": "peak_of_inflated_expectations",
+        "position": "mid",
+        "time_to_plateau": "not_stated",
+        "report_id": "gartner-hc-data-centres-2026",
+        "evidence": "secondary_report",
+        "source_name": "Schneider Electric",
+        "url": "https://download.se.com/doc/Gartner_hypecycle-DC-2026/Gartner_20260609_HypeCycle_DataCenterInfrastructureTech_Cecci.pdf",
+        "published": "2026-06-09",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "Listed under 'At the Peak'",
+        "mapping": "own_hype_cycle"
+      },
+      {
+        "reading_id": "gartner-ai-soc-agents",
+        "technology_id": "ai-security-agents",
+        "technology": "AI security operations agents",
+        "phase": "peak_of_inflated_expectations",
+        "position": "mid",
+        "time_to_plateau": "not_stated",
+        "report_id": "gartner-hc-security-operations-2026",
+        "evidence": "secondary_report",
+        "source_name": "Arctic Wolf",
+        "url": "https://arcticwolf.com/wp-content/uploads/pf_pdf_upload/Report%20-%20Gartner%20Hype%20Cycle%20for%20Security%20Operations%202026.pdf",
+        "published": "2026-06-05",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "Listed under 'At the Peak'",
+        "mapping": "own_hype_cycle"
+      },
+      {
+        "reading_id": "gartner-genai-marketing",
+        "technology_id": "generative-ai-marketing",
+        "technology": "Generative AI for marketing",
+        "phase": "trough_of_disillusionment",
+        "position": "early",
+        "time_to_plateau": "not_stated",
+        "report_id": "gartner-hc-digital-advertising-2026",
+        "evidence": "secondary_report",
+        "source_name": "ADIN",
+        "url": "https://www.adin.ai/marketing-radar/reports/library/hype-cycle-for-digital-advertising-2026-g00846819/",
+        "published": "2026-07-02",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "Listed under 'Sliding into the Trough'",
+        "mapping": "own_hype_cycle",
+        "quote": "Generative AI for marketing is beginning to tip beyond peak expectations"
+      },
+      {
+        "reading_id": "gartner-answer-engines",
+        "technology_id": "answer-engine-optimisation",
+        "technology": "Getting found in AI answers (answer engine optimisation)",
+        "phase": "innovation_trigger",
+        "position": "mid",
+        "time_to_plateau": "not_stated",
+        "report_id": "gartner-hc-digital-advertising-2026",
+        "evidence": "secondary_report",
+        "source_name": "ADIN",
+        "url": "https://www.adin.ai/marketing-radar/reports/library/hype-cycle-for-digital-advertising-2026-g00846819/",
+        "published": "2026-07-02",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "Listed under 'On the Rise', in its second year on the curve",
+        "mapping": "own_hype_cycle",
+        "quote": "Answer engine optimization, now in its second year on the curve, continues its steady advance"
+      },
+      {
+        "reading_id": "mckinsey-agentic-ai",
+        "technology_id": "agentic-ai",
+        "technology": "Agentic AI",
+        "phase": "peak_of_inflated_expectations",
+        "position": "mid",
+        "time_to_plateau": "not_stated",
+        "report_id": "mckinsey-tech-trends-2026",
+        "evidence": "publisher_page",
+        "source_name": "McKinsey",
+        "url": "https://www.mckinsey.com/~/media/mckinsey/business%20functions/mckinsey%20digital/our%20insights/the%20top%20trends%20in%20tech%202026/mckinsey%20technology%20trends%20outlook%202026.pdf",
+        "published": "2026-09-15",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "Adoption score 3 of 5, piloting",
+        "mapping": "translated",
+        "scale_step": "piloting"
+      },
+      {
+        "reading_id": "mckinsey-ai-infrastructure",
+        "technology_id": "ai-infrastructure",
+        "technology": "AI infrastructure and model architectures",
+        "phase": "slope_of_enlightenment",
+        "position": "mid",
+        "time_to_plateau": "not_stated",
+        "report_id": "mckinsey-tech-trends-2026",
+        "evidence": "secondary_report",
+        "source_name": "SecureWorld",
+        "url": "https://www.secureworld.io/industry-news/tech-trends-cyber-trends-mckinsey",
+        "published": "2026-09-27",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "Adoption score 4 of 5, scaling in progress",
+        "mapping": "translated",
+        "scale_step": "scaling",
+        "quote": "Adoption score: 4 (Scaling in progress)"
+      },
+      {
+        "reading_id": "mckinsey-cybersecurity",
+        "technology_id": "cybersecurity",
+        "technology": "Cybersecurity and trustworthy systems",
+        "phase": "slope_of_enlightenment",
+        "position": "mid",
+        "time_to_plateau": "not_stated",
+        "report_id": "mckinsey-tech-trends-2026",
+        "evidence": "secondary_report",
+        "source_name": "SecureWorld",
+        "url": "https://www.secureworld.io/industry-news/tech-trends-cyber-trends-mckinsey",
+        "published": "2026-09-27",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "Adoption score 4 of 5, scaling in progress",
+        "mapping": "translated",
+        "scale_step": "scaling",
+        "quote": "Adoption score: 4 (Scaling in progress)"
+      },
+      {
+        "reading_id": "mckinsey-robotics",
+        "technology_id": "robotics",
+        "technology": "Future of robotics",
+        "phase": "innovation_trigger",
+        "position": "late",
+        "time_to_plateau": "not_stated",
+        "report_id": "mckinsey-tech-trends-2026",
+        "evidence": "secondary_report",
+        "source_name": "Yochana",
+        "url": "https://www.yochana.com/14-tech-trends-to-staff-for-2027/",
+        "published": "2026-12-08",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "Adoption score 2 of 5, experimentation",
+        "mapping": "translated",
+        "scale_step": "experimentation",
+        "quote": "Experimentation (2/5)"
+      },
+      {
+        "reading_id": "mckinsey-ai-profit",
+        "technology_id": "ai-profit",
+        "technology": "AI adding to company profit",
+        "phase": "slope_of_enlightenment",
+        "position": "mid",
+        "time_to_plateau": "not_stated",
+        "report_id": "mckinsey-state-of-ai-2026",
+        "evidence": "publisher_page",
+        "source_name": "McKinsey",
+        "url": "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai",
+        "published": "2026-08-25",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "37% say AI has added to operating profit (EBIT), about the same as in 2025",
+        "mapping": "translated",
+        "scale_step": "16_to_50_percent"
+      },
+      {
+        "reading_id": "bcg-ai-value",
+        "technology_id": "ai-profit",
+        "technology": "AI adding to company value",
+        "phase": "slope_of_enlightenment",
+        "position": "mid",
+        "time_to_plateau": "not_stated",
+        "report_id": "bcg-ai-value-2026",
+        "evidence": "publisher_page",
+        "source_name": "BCG",
+        "url": "https://www.bcg.com/press/30september2026-ai-starting-to-pay-off-companies-generate-value",
+        "published": "2026-09-30",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "7.5% far ahead plus 41% scaling AI and outperforming: nearly half in all",
+        "mapping": "translated",
+        "scale_step": "16_to_50_percent"
+      },
+      {
+        "reading_id": "hfs-agentic-ai",
+        "technology_id": "agentic-ai",
+        "technology": "Agentic AI",
+        "phase": "slope_of_enlightenment",
+        "position": "mid",
+        "time_to_plateau": "not_stated",
+        "report_id": "hfs-agentic-ai-2026",
+        "evidence": "secondary_report",
+        "source_name": "Infosys",
+        "url": "https://www.infosys.com/newsroom/features/2026/enterprises-scaled-agentic-ai.html",
+        "published": "2026-04-21",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "14% scaling and 6% pioneers; 80% still exploring or emerging",
+        "mapping": "translated",
+        "scale_step": "16_to_50_percent",
+        "quote": "80% are still in the Exploring or Emerging phases of Agentic AI adoption"
+      },
+      {
+        "reading_id": "pwc-smart-robots",
+        "technology_id": "intelligent-robotics",
+        "technology": "Intelligent robotics in factories",
+        "phase": "peak_of_inflated_expectations",
+        "position": "mid",
+        "time_to_plateau": "not_stated",
+        "report_id": "pwc-manufacturing-2026",
+        "evidence": "secondary_report",
+        "source_name": "Manufacturing Dive",
+        "url": "https://www.manufacturingdive.com/news/survey-shows-70-gap-between-manufacturers-physical-ai-goals-and-readiness/877362/",
+        "published": "2026-12-15",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "4% are there today; about 74% expect to be within five years",
+        "mapping": "translated",
+        "scale_step": "2_5_to_16_percent"
+      },
+      {
+        "reading_id": "capgemini-ai-shopping",
+        "technology_id": "ai-shopping-referrals",
+        "technology": "Shoppers sent to stores by AI assistants",
+        "phase": "innovation_trigger",
+        "position": "late",
+        "time_to_plateau": "not_stated",
+        "report_id": "capgemini-tech-trends-2027",
+        "evidence": "publisher_page",
+        "source_name": "Capgemini",
+        "url": "https://www.capgemini.com/wp-content/uploads/2026/12/Capgemini_top_tech_trends_2027.pdf",
+        "published": "2026-12",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "AI referrals are under 1% of retail website traffic",
+        "mapping": "translated",
+        "scale_step": "under_2_5_percent",
+        "quote": "AI referrals still represent less than 1% of overall retail website traffic"
+      },
+      {
+        "reading_id": "forrester-physical-ai",
+        "technology_id": "physical-ai",
+        "technology": "Physical AI and robotics",
+        "phase": "peak_of_inflated_expectations",
+        "position": "mid",
+        "time_to_plateau": "not_stated",
+        "report_id": "forrester-emerging-tech-2026",
+        "evidence": "publisher_page",
+        "source_name": "Forrester",
+        "url": "https://www.forrester.com/blogs/forresters-top-10-emerging-technologies-for-2026-beyond-chat",
+        "published": "2026-04-15",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "Wide business value two to four years away",
+        "mapping": "translated",
+        "scale_step": "2_to_5_years",
+        "quote": "Broad enterprise value is still two to four years out."
+      },
+      {
+        "reading_id": "forrester-ai-security",
+        "technology_id": "ai-security",
+        "technology": "AI security and trust technologies",
+        "phase": "slope_of_enlightenment",
+        "position": "early",
+        "time_to_plateau": "not_stated",
+        "report_id": "forrester-emerging-tech-2026",
+        "evidence": "secondary_report",
+        "source_name": "Business Wire",
+        "url": "https://www.businesswire.com/news/home/20260415720030/en",
+        "published": "2026-04-15",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "Listed as paying off within two years",
+        "mapping": "translated",
+        "scale_step": "under_2_years"
+      },
+      {
+        "reading_id": "forrester-agentic-commerce",
+        "technology_id": "agentic-commerce",
+        "technology": "Agentic commerce",
+        "phase": "slope_of_enlightenment",
+        "position": "early",
+        "time_to_plateau": "not_stated",
+        "report_id": "forrester-emerging-tech-2026",
+        "evidence": "secondary_report",
+        "source_name": "Business Wire",
+        "url": "https://www.businesswire.com/news/home/20260415720030/en",
+        "published": "2026-04-15",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "Listed as paying off within two years",
+        "mapping": "translated",
+        "scale_step": "under_2_years"
+      },
+      {
+        "reading_id": "infoq-generative-ai",
+        "technology_id": "generative-ai",
+        "technology": "Generative AI and large language models",
+        "phase": "slope_of_enlightenment",
+        "position": "mid",
+        "time_to_plateau": "not_stated",
+        "report_id": "infoq-ai-trends-2026",
+        "evidence": "publisher_page",
+        "source_name": "InfoQ",
+        "url": "https://www.infoq.com/articles/ai-ml-data-engineering-trends-2026",
+        "published": "2026-10-30",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "Early majority",
+        "mapping": "translated",
+        "scale_step": "early_majority"
+      },
+      {
+        "reading_id": "infoq-ai-agents",
+        "technology_id": "ai-agents",
+        "technology": "AI agents",
+        "phase": "peak_of_inflated_expectations",
+        "position": "mid",
+        "time_to_plateau": "not_stated",
+        "report_id": "infoq-ai-trends-2026",
+        "evidence": "publisher_page",
+        "source_name": "InfoQ",
+        "url": "https://www.infoq.com/articles/ai-ml-data-engineering-trends-2026",
+        "published": "2026-10-30",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "Early adopters",
+        "mapping": "translated",
+        "scale_step": "early_adopters"
+      },
+      {
+        "reading_id": "infoq-multimodal-ai",
+        "technology_id": "multimodal-ai",
+        "technology": "Multimodal AI",
+        "phase": "peak_of_inflated_expectations",
+        "position": "mid",
+        "time_to_plateau": "not_stated",
+        "report_id": "infoq-ai-trends-2026",
+        "evidence": "publisher_page",
+        "source_name": "InfoQ",
+        "url": "https://www.infoq.com/articles/ai-ml-data-engineering-trends-2026",
+        "published": "2026-10-30",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "Early adopters",
+        "mapping": "translated",
+        "scale_step": "early_adopters"
+      },
+      {
+        "reading_id": "infoq-physical-ai",
+        "technology_id": "physical-ai",
+        "technology": "Physical and embodied AI",
+        "phase": "innovation_trigger",
+        "position": "mid",
+        "time_to_plateau": "not_stated",
+        "report_id": "infoq-ai-trends-2026",
+        "evidence": "publisher_page",
+        "source_name": "InfoQ",
+        "url": "https://www.infoq.com/articles/ai-ml-data-engineering-trends-2026",
+        "published": "2026-10-30",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "Innovators",
+        "mapping": "translated",
+        "scale_step": "innovators",
+        "quote": "Another area that continues to see more and more innovation is Physical AI."
+      },
+      {
+        "reading_id": "infoq-agent-security",
+        "technology_id": "ai-agent-security",
+        "technology": "AI agent security and governance",
+        "phase": "innovation_trigger",
+        "position": "mid",
+        "time_to_plateau": "not_stated",
+        "report_id": "infoq-ai-trends-2026",
+        "evidence": "publisher_page",
+        "source_name": "InfoQ",
+        "url": "https://www.infoq.com/articles/ai-ml-data-engineering-trends-2026",
+        "published": "2026-10-30",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "Innovators",
+        "mapping": "translated",
+        "scale_step": "innovators"
+      },
+      {
+        "reading_id": "iot-analytics-physical-ai",
+        "technology_id": "physical-ai",
+        "technology": "Physical AI",
+        "phase": "innovation_trigger",
+        "position": "mid",
+        "time_to_plateau": "not_stated",
+        "report_id": "iot-analytics-industrial-tech-2026",
+        "evidence": "publisher_page",
+        "source_name": "IoT Analytics",
+        "url": "https://iot-analytics.com/industrial-digital-technologies/",
+        "published": "2026-02-18",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "'Years out', the fourth of five steps from mature to distant",
+        "mapping": "translated",
+        "scale_step": "years_out"
+      },
+      {
+        "reading_id": "iot-analytics-agentic-ai",
+        "technology_id": "agentic-ai",
+        "technology": "Agentic AI in industry",
+        "phase": "peak_of_inflated_expectations",
+        "position": "mid",
+        "time_to_plateau": "not_stated",
+        "report_id": "iot-analytics-industrial-tech-2026",
+        "evidence": "publisher_page",
+        "source_name": "IoT Analytics",
+        "url": "https://iot-analytics.com/industrial-digital-technologies/",
+        "published": "2026-02-18",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "'Coming up', the middle of five steps",
+        "mapping": "translated",
+        "scale_step": "coming_up"
+      },
+      {
+        "reading_id": "roland-berger-humanoids",
+        "technology_id": "humanoid-robots",
+        "technology": "Humanoid robots",
+        "phase": "innovation_trigger",
+        "position": "late",
+        "time_to_plateau": "not_stated",
+        "report_id": "roland-berger-humanoids-2026",
+        "evidence": "publisher_page",
+        "source_name": "Roland Berger",
+        "url": "https://content.rolandberger.com/hubfs/07_presse/Roland_Berger_Humanoid_Robots_2026.pdf",
+        "published": "2026-04",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "Prototyping phase, with deployments counted in dozens",
+        "mapping": "translated",
+        "scale_step": "experimentation",
+        "quote": "dozens rather than thousands"
+      },
+      {
+        "reading_id": "munich-re-ai-agents",
+        "technology_id": "ai-agents",
+        "technology": "AI agents",
+        "phase": "slope_of_enlightenment",
+        "position": "mid",
+        "time_to_plateau": "not_stated",
+        "report_id": "munich-re-radar-2026",
+        "evidence": "publisher_page",
+        "source_name": "Munich Re",
+        "url": "https://www.munichre.com/content/dam/munichre/contentlounge/website-pieces/documents/tech-trend-radar_2026.pdf/_jcr_content/renditions/original./tech-trend-radar_2026.pdf",
+        "published": "2026-04-15",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "'Adopt' ring: start using it fully",
+        "mapping": "translated",
+        "scale_step": "adopt"
+      },
+      {
+        "reading_id": "thoughtworks-agent-runtimes",
+        "technology_id": "ai-agent-runtimes",
+        "technology": "Managed services that run AI agents",
+        "phase": "peak_of_inflated_expectations",
+        "position": "mid",
+        "time_to_plateau": "not_stated",
+        "report_id": "thoughtworks-radar-35",
+        "evidence": "publisher_page",
+        "source_name": "Thoughtworks",
+        "url": "https://www.thoughtworks.com/en-us/radar/techniques",
+        "published": "2026-11",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "'Trial' ring",
+        "mapping": "translated",
+        "scale_step": "trial"
+      },
+      {
+        "reading_id": "thoughtworks-agent-sandboxing",
+        "technology_id": "ai-agent-sandboxing",
+        "technology": "Safe, closed-off spaces for AI agents",
+        "phase": "slope_of_enlightenment",
+        "position": "mid",
+        "time_to_plateau": "not_stated",
+        "report_id": "thoughtworks-radar-35",
+        "evidence": "publisher_page",
+        "source_name": "Thoughtworks",
+        "url": "https://www.thoughtworks.com/en-us/radar/techniques",
+        "published": "2026-11",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "'Adopt' ring",
+        "mapping": "translated",
+        "scale_step": "adopt"
+      },
+      {
+        "reading_id": "bofa-semiconductors",
+        "technology_id": "semiconductor-stocks",
+        "technology": "Owning chip stocks",
+        "phase": "trough_of_disillusionment",
+        "position": "early",
+        "time_to_plateau": "not_stated",
+        "report_id": "bofa-fund-managers-2026-12",
+        "evidence": "secondary_report",
+        "source_name": "Atrani Capital",
+        "url": "https://atranicapital.substack.com/p/december-2026-bank-of-america-global",
+        "published": "2026-12-15",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "24% call it the most crowded trade, down from 39% in November and a record 82% in July",
+        "mapping": "translated",
+        "scale_step": "cut_by_half"
+      },
+      {
+        "reading_id": "bofa-ai-debt",
+        "technology_id": "ai-company-debt",
+        "technology": "A debt accident at the big AI spenders",
+        "phase": "peak_of_inflated_expectations",
+        "position": "early",
+        "time_to_plateau": "not_stated",
+        "report_id": "bofa-fund-managers-2026-12",
+        "evidence": "secondary_report",
+        "source_name": "Atrani Capital",
+        "url": "https://atranicapital.substack.com/p/december-2026-bank-of-america-global",
+        "published": "2026-12-15",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "42% name AI bonds as the likeliest source of a credit event, the top answer, up from 38%",
+        "mapping": "translated",
+        "scale_step": "high_and_rising"
+      },
+      {
+        "reading_id": "bofa-bonds",
+        "technology_id": "short-bonds",
+        "technology": "Holding fewer bonds",
+        "phase": "peak_of_inflated_expectations",
+        "position": "mid",
+        "time_to_plateau": "not_stated",
+        "report_id": "bofa-fund-managers-2026-12",
+        "evidence": "secondary_report",
+        "source_name": "Atrani Capital",
+        "url": "https://atranicapital.substack.com/p/december-2026-bank-of-america-global",
+        "published": "2026-12-15",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "Bonds are the largest underweight, at a net 22%, little changed on the month",
+        "mapping": "translated",
+        "scale_step": "most_held"
+      },
+      {
+        "reading_id": "bofa-short-treasuries",
+        "technology_id": "short-treasuries",
+        "technology": "Betting against US government bonds",
+        "phase": "trough_of_disillusionment",
+        "position": "early",
+        "time_to_plateau": "not_stated",
+        "report_id": "bofa-fund-managers-2026-12",
+        "evidence": "secondary_report",
+        "source_name": "Atrani Capital",
+        "url": "https://atranicapital.substack.com/p/december-2026-bank-of-america-global",
+        "published": "2026-12-15",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "4% call it the most crowded trade, down from 10% in November and 27% in October",
+        "mapping": "translated",
+        "scale_step": "cut_by_half"
+      },
+      {
+        "reading_id": "bofa-sovereign-yields",
+        "technology_id": "sovereign-yields",
+        "technology": "Fear of a disorderly rise in government bond yields",
+        "phase": "trough_of_disillusionment",
+        "position": "early",
+        "time_to_plateau": "not_stated",
+        "report_id": "bofa-fund-managers-2026-12",
+        "evidence": "secondary_report",
+        "source_name": "Atrani Capital",
+        "url": "https://atranicapital.substack.com/p/december-2026-bank-of-america-global",
+        "published": "2026-12-15",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "11% name it the top risk, down from 13% in November and 31% in October",
+        "mapping": "translated",
+        "scale_step": "cut_by_half"
+      },
+      {
+        "reading_id": "bofa-international-equities",
+        "technology_id": "international-equities",
+        "technology": "International shares as the best asset of 2027",
+        "phase": "peak_of_inflated_expectations",
+        "position": "mid",
+        "time_to_plateau": "not_stated",
+        "report_id": "bofa-fund-managers-2026-11",
+        "evidence": "secondary_report",
+        "source_name": "Atrani Capital",
+        "url": "https://atranicapital.substack.com/p/november-2026-bank-of-america-global",
+        "published": "2026-11-18",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "The top answer at 36%, ahead of US shares at 24%",
+        "mapping": "translated",
+        "scale_step": "most_held"
+      },
+      {
+        "reading_id": "bofa-emerging-markets",
+        "technology_id": "emerging-market-equities",
+        "technology": "Owning emerging-market shares",
+        "phase": "peak_of_inflated_expectations",
+        "position": "late",
+        "time_to_plateau": "not_stated",
+        "report_id": "bofa-fund-managers-2026-12",
+        "evidence": "secondary_report",
+        "source_name": "Atrani Capital",
+        "url": "https://atranicapital.substack.com/p/december-2026-bank-of-america-global",
+        "published": "2026-12-15",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "A net 19% overweight, down from 28% in November and 34% in October",
+        "mapping": "translated",
+        "scale_step": "off_the_high"
+      },
+      {
+        "reading_id": "bofa-asia-india",
+        "technology_id": "india-equities",
+        "technology": "Owning Indian shares",
+        "phase": "slope_of_enlightenment",
+        "position": "early",
+        "time_to_plateau": "not_stated",
+        "report_id": "bofa-asia-fund-managers-2026-12",
+        "evidence": "secondary_report",
+        "source_name": "News Minimalist (from Moneycontrol)",
+        "url": "https://www.newsminimalist.com/articles/india-fund-managers-now-worry-most-about-lack-of-reforms-bofa-survey-finds-949c5ce6",
+        "published": "2026-12-21",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "Neutral, after a small overweight in November, the first since January",
+        "mapping": "translated",
+        "scale_step": "coming_back",
+        "quote": "Fund managers hold India at a net zero overweight"
+      },
+      {
+        "reading_id": "bofa-energy",
+        "technology_id": "energy-stocks",
+        "technology": "Avoiding energy shares",
+        "phase": "peak_of_inflated_expectations",
+        "position": "mid",
+        "time_to_plateau": "not_stated",
+        "report_id": "bofa-fund-managers-2026-12",
+        "evidence": "secondary_report",
+        "source_name": "Atrani Capital",
+        "url": "https://atranicapital.substack.com/p/december-2026-bank-of-america-global",
+        "published": "2026-12-15",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "A net 19% underweight, up from 12%, the joint largest of any sector",
+        "mapping": "translated",
+        "scale_step": "most_held"
+      },
+      {
+        "reading_id": "bofa-gold",
+        "technology_id": "gold",
+        "technology": "Gold",
+        "phase": "trough_of_disillusionment",
+        "position": "late",
+        "time_to_plateau": "not_stated",
+        "report_id": "bofa-fund-managers-2026-12",
+        "evidence": "secondary_report",
+        "source_name": "Atrani Capital",
+        "url": "https://atranicapital.substack.com/p/december-2026-bank-of-america-global",
+        "published": "2026-12-15",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "A record net 33% call it undervalued, up from 23%",
+        "mapping": "translated",
+        "scale_step": "called_cheap"
+      },
+      {
+        "reading_id": "bofa-health-care",
+        "technology_id": "health-care-stocks",
+        "technology": "Owning health-care shares",
+        "phase": "peak_of_inflated_expectations",
+        "position": "early",
+        "time_to_plateau": "not_stated",
+        "report_id": "bofa-fund-managers-2026-12",
+        "evidence": "secondary_report",
+        "source_name": "Atrani Capital",
+        "url": "https://atranicapital.substack.com/p/december-2026-bank-of-america-global",
+        "published": "2026-12-15",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "The largest sector overweight, at a net 42%, up from 34%",
+        "mapping": "translated",
+        "scale_step": "high_and_rising"
+      },
+      {
+        "reading_id": "bofa-private-credit",
+        "technology_id": "private-credit-stress",
+        "technology": "A credit accident in private lending",
+        "phase": "innovation_trigger",
+        "position": "late",
+        "time_to_plateau": "not_stated",
+        "report_id": "bofa-fund-managers-2026-12",
+        "evidence": "secondary_report",
+        "source_name": "Atrani Capital",
+        "url": "https://atranicapital.substack.com/p/december-2026-bank-of-america-global",
+        "published": "2026-12-15",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "35% name it the likeliest source of a credit event, up from 30% and 24%, second to AI bonds",
+        "mapping": "translated",
+        "scale_step": "rising"
+      },
+      {
+        "reading_id": "bofa-listed-property",
+        "technology_id": "listed-property",
+        "technology": "Owning listed property",
+        "phase": "trough_of_disillusionment",
+        "position": "mid",
+        "time_to_plateau": "not_stated",
+        "report_id": "bofa-fund-managers-2026-12",
+        "evidence": "secondary_report",
+        "source_name": "Atrani Capital",
+        "url": "https://atranicapital.substack.com/p/december-2026-bank-of-america-global",
+        "published": "2026-12-15",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "A net 21% underweight",
+        "mapping": "translated",
+        "scale_step": "out_of_favour"
+      },
+      {
+        "reading_id": "bofa-commodities",
+        "technology_id": "commodities",
+        "technology": "Owning commodities",
+        "phase": "trough_of_disillusionment",
+        "position": "early",
+        "time_to_plateau": "not_stated",
+        "report_id": "bofa-fund-managers-2026-12",
+        "evidence": "secondary_report",
+        "source_name": "Atrani Capital",
+        "url": "https://atranicapital.substack.com/p/december-2026-bank-of-america-global",
+        "published": "2026-12-15",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "A net 9% overweight, down from 15% in November and 21% in October",
+        "mapping": "translated",
+        "scale_step": "cut_by_half"
+      },
+      {
+        "reading_id": "bofa-institute-consumer",
+        "technology_id": "k-shaped-consumer",
+        "technology": "The split between rich and poor shoppers",
+        "phase": "trough_of_disillusionment",
+        "position": "early",
+        "time_to_plateau": "not_stated",
+        "report_id": "bofa-institute-consumer-2026-12",
+        "evidence": "publisher_page",
+        "source_name": "Bank of America",
+        "url": "https://institute.bankofamerica.com/content/dam/economic-insights/consumer-checkpoint-december-2026.pdf",
+        "published": "2026-12-11",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "Card spending up 5.9% for lower incomes and 4.6% for higher incomes in November",
+        "mapping": "translated",
+        "scale_step": "data_against",
+        "quote": "the gap between higher- and lower-income households' spending has reversed, with lower-income groups now leading the way."
+      },
+      {
+        "reading_id": "minneapolis-fed-consumer",
+        "technology_id": "k-shaped-consumer",
+        "technology": "The split between rich and poor shoppers",
+        "phase": "peak_of_inflated_expectations",
+        "position": "late",
+        "time_to_plateau": "not_stated",
+        "report_id": "minneapolis-fed-k-shape-2026",
+        "evidence": "publisher_page",
+        "source_name": "Minneapolis Fed",
+        "url": "https://www.minneapolisfed.org/article/2026/have-us-consumers-gone-k-shaped-a-review-of-the-data",
+        "published": "2026-03-20",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "The available data do not line up behind the story",
+        "mapping": "translated",
+        "scale_step": "data_mixed",
+        "quote": "For now, the available data do not align to tell a clear, K-shaped story."
+      },
+      {
+        "reading_id": "dallas-fed-consumer",
+        "technology_id": "k-shaped-consumer",
+        "technology": "The split between rich and poor shoppers",
+        "phase": "peak_of_inflated_expectations",
+        "position": "late",
+        "time_to_plateau": "not_stated",
+        "report_id": "dallas-fed-k-shape-2026",
+        "evidence": "publisher_page",
+        "source_name": "Dallas Fed",
+        "url": "https://dallasfed.org/research/economics/2026/1222",
+        "published": "2026-12-22",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "The gap has partly narrowed, but lower-income households remain fragile",
+        "mapping": "translated",
+        "scale_step": "data_mixed"
+      },
+      {
+        "reading_id": "natixis-government-debt",
+        "technology_id": "government-debt",
+        "technology": "Government debt and a possible budget crisis",
+        "phase": "peak_of_inflated_expectations",
+        "position": "mid",
+        "time_to_plateau": "not_stated",
+        "report_id": "natixis-institutions-2027",
+        "evidence": "publisher_page",
+        "source_name": "Natixis",
+        "url": "https://www.im.natixis.com/content/dam/natixis/website/insights/investor-sentiment/2026/2027-institutional-outlook-welcome-to-the-machine/natixis-institutional-outlook-survey-2027-rc192.pdf",
+        "published": "2026-11-18",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "The top economic threat, named by 45%",
+        "mapping": "translated",
+        "scale_step": "most_held",
+        "quote": "Government debt and a potential fiscal crisis (45%) ranks as their top economic threat."
+      },
+      {
+        "reading_id": "natixis-defence",
+        "technology_id": "defence-stocks",
+        "technology": "Defence shares",
+        "phase": "peak_of_inflated_expectations",
+        "position": "mid",
+        "time_to_plateau": "not_stated",
+        "report_id": "natixis-institutions-2027",
+        "evidence": "publisher_page",
+        "source_name": "Natixis",
+        "url": "https://www.im.natixis.com/content/dam/natixis/website/insights/investor-sentiment/2026/2027-institutional-outlook-welcome-to-the-machine/natixis-institutional-outlook-survey-2027-rc192.pdf",
+        "published": "2026-11-18",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "77% are positive on defence shares",
+        "mapping": "translated",
+        "scale_step": "most_held",
+        "quote": "more specifically, defense stocks (77%)"
+      },
+      {
+        "reading_id": "natixis-emerging-markets",
+        "technology_id": "emerging-market-equities",
+        "technology": "Owning emerging-market shares",
+        "phase": "slope_of_enlightenment",
+        "position": "mid",
+        "time_to_plateau": "not_stated",
+        "report_id": "natixis-institutions-2027",
+        "evidence": "publisher_page",
+        "source_name": "Natixis",
+        "url": "https://www.im.natixis.com/content/dam/natixis/website/insights/investor-sentiment/2026/2027-institutional-outlook-welcome-to-the-machine/natixis-institutional-outlook-survey-2027-rc192.pdf",
+        "published": "2026-11-18",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "47% plan to add",
+        "mapping": "translated",
+        "scale_step": "being_added",
+        "quote": "47% of institutions planning to up allocations to emerging market equities"
+      },
+      {
+        "reading_id": "natixis-india",
+        "technology_id": "india-equities",
+        "technology": "India as the top emerging market",
+        "phase": "peak_of_inflated_expectations",
+        "position": "mid",
+        "time_to_plateau": "not_stated",
+        "report_id": "natixis-institutions-2027",
+        "evidence": "publisher_page",
+        "source_name": "Natixis",
+        "url": "https://www.im.natixis.com/content/dam/natixis/website/insights/investor-sentiment/2026/2027-institutional-outlook-welcome-to-the-machine/natixis-institutional-outlook-survey-2027-rc192.pdf",
+        "published": "2026-11-18",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "51% expect India to become the top emerging market",
+        "mapping": "translated",
+        "scale_step": "most_held",
+        "quote": "51% project that India will become the top EM for investment"
+      },
+      {
+        "reading_id": "natixis-gold",
+        "technology_id": "gold",
+        "technology": "Gold and precious metals",
+        "phase": "slope_of_enlightenment",
+        "position": "mid",
+        "time_to_plateau": "not_stated",
+        "report_id": "natixis-institutions-2027",
+        "evidence": "publisher_page",
+        "source_name": "Natixis",
+        "url": "https://www.im.natixis.com/content/dam/natixis/website/insights/investor-sentiment/2026/2027-institutional-outlook-welcome-to-the-machine/natixis-institutional-outlook-survey-2027-rc192.pdf",
+        "published": "2026-11-18",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "27% plan to add",
+        "mapping": "translated",
+        "scale_step": "being_added",
+        "quote": "the 27% looking to add gold/precious metals exposures"
+      },
+      {
+        "reading_id": "natixis-infrastructure",
+        "technology_id": "infrastructure",
+        "technology": "Private and listed infrastructure",
+        "phase": "slope_of_enlightenment",
+        "position": "late",
+        "time_to_plateau": "not_stated",
+        "report_id": "natixis-institutions-2027",
+        "evidence": "publisher_page",
+        "source_name": "Natixis",
+        "url": "https://www.im.natixis.com/content/dam/natixis/website/insights/investor-sentiment/2026/2027-institutional-outlook-welcome-to-the-machine/natixis-institutional-outlook-survey-2027-rc192.pdf",
+        "published": "2026-11-18",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "56% plan to add",
+        "mapping": "translated",
+        "scale_step": "most_adding",
+        "quote": "56% plan to add to infrastructure investments"
+      },
+      {
+        "reading_id": "natixis-new-listings",
+        "technology_id": "new-listings",
+        "technology": "Too many new listings",
+        "phase": "innovation_trigger",
+        "position": "early",
+        "time_to_plateau": "not_stated",
+        "report_id": "natixis-institutions-2027",
+        "evidence": "publisher_page",
+        "source_name": "Natixis",
+        "url": "https://www.im.natixis.com/content/dam/natixis/website/insights/investor-sentiment/2026/2027-institutional-outlook-welcome-to-the-machine/natixis-institutional-outlook-survey-2027-rc192.pdf",
+        "published": "2026-11-18",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "63% worry about the opposite: too few companies going public",
+        "mapping": "translated",
+        "scale_step": "other_way",
+        "quote": "a lackluster IPO market will slow the pipeline of companies going public (63%)"
+      },
+      {
+        "reading_id": "morgan-stanley-ai-hardware",
+        "technology_id": "ai-stocks",
+        "technology": "Owning AI and chip shares",
+        "phase": "trough_of_disillusionment",
+        "position": "early",
+        "time_to_plateau": "not_stated",
+        "report_id": "morgan-stanley-hedge-funds-2026",
+        "evidence": "secondary_report",
+        "source_name": "Investing.com",
+        "url": "https://www.investing.com/analysis/morgan-stanley-hedge-funds-favor-healthcare-short-nuclear-and-memory-200694309",
+        "published": "2026-12-28",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "Chip makers fell from about 19% to 9% of hedge funds' net North American holdings",
+        "mapping": "translated",
+        "scale_step": "cut_by_half"
+      },
+      {
+        "reading_id": "morgan-stanley-power",
+        "technology_id": "ai-power-stocks",
+        "technology": "Owning shares that supply AI's power",
+        "phase": "trough_of_disillusionment",
+        "position": "early",
+        "time_to_plateau": "not_stated",
+        "report_id": "morgan-stanley-hedge-funds-2026",
+        "evidence": "secondary_report",
+        "source_name": "Investing.com",
+        "url": "https://www.investing.com/analysis/morgan-stanley-hedge-funds-favor-healthcare-short-nuclear-and-memory-200694309",
+        "published": "2026-12-28",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "The AI power group fell from about 3.8% to 1.8% of net North American holdings",
+        "mapping": "translated",
+        "scale_step": "cut_by_half"
+      },
+      {
+        "reading_id": "morgan-stanley-nuclear",
+        "technology_id": "nuclear-stocks",
+        "technology": "Owning nuclear power shares",
+        "phase": "trough_of_disillusionment",
+        "position": "mid",
+        "time_to_plateau": "not_stated",
+        "report_id": "morgan-stanley-hedge-funds-2026",
+        "evidence": "secondary_report",
+        "source_name": "Investing.com",
+        "url": "https://www.investing.com/analysis/morgan-stanley-hedge-funds-favor-healthcare-short-nuclear-and-memory-200694309",
+        "published": "2026-12-28",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "From a 0.5% net holding to a 0.2% net bet against",
+        "mapping": "translated",
+        "scale_step": "out_of_favour"
+      },
+      {
+        "reading_id": "morgan-stanley-health-care",
+        "technology_id": "health-care-stocks",
+        "technology": "Owning health-care shares",
+        "phase": "peak_of_inflated_expectations",
+        "position": "early",
+        "time_to_plateau": "not_stated",
+        "report_id": "morgan-stanley-hedge-funds-2026",
+        "evidence": "secondary_report",
+        "source_name": "Investing.com",
+        "url": "https://www.investing.com/analysis/morgan-stanley-hedge-funds-favor-healthcare-short-nuclear-and-memory-200694309",
+        "published": "2026-12-28",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "About 10.8 points overweight, the largest since 2010",
+        "mapping": "translated",
+        "scale_step": "high_and_rising"
+      },
+      {
+        "reading_id": "goldman-ai-stocks",
+        "technology_id": "ai-stocks",
+        "technology": "Owning AI and chip shares",
+        "phase": "trough_of_disillusionment",
+        "position": "early",
+        "time_to_plateau": "not_stated",
+        "report_id": "goldman-hedge-funds-2026-12",
+        "evidence": "secondary_report",
+        "source_name": "Crypto Briefing",
+        "url": "https://cryptobriefing.com/hedge-fund-ai-stock-exposure-lowest-since-august-2025/",
+        "published": "2026-12-10",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "US chip shares are about 6% of hedge fund holdings, less than half the June peak",
+        "mapping": "translated",
+        "scale_step": "cut_by_half",
+        "quote": "US chip stocks now make up about 6% of hedge fund exposure, less than half of their June 2026 peak."
+      },
+      {
+        "reading_id": "goldman-private-credit",
+        "technology_id": "private-credit-stress",
+        "technology": "Rising defaults in private lending",
+        "phase": "peak_of_inflated_expectations",
+        "position": "mid",
+        "time_to_plateau": "not_stated",
+        "report_id": "goldman-alternatives-survey-2026",
+        "evidence": "secondary_report",
+        "source_name": "Benzinga",
+        "url": "https://www.benzinga.com/markets/private-markets/26/11/63216673/private-credit-investors-are-getting-nervous-about-defaults-goldman-sachs-survey-finds",
+        "published": "2026-11-12",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "53% of investors in private funds call rising defaults the biggest risk",
+        "mapping": "translated",
+        "scale_step": "most_held"
+      },
+      {
+        "reading_id": "churchill-private-credit",
+        "technology_id": "private-credit-stress",
+        "technology": "Rising defaults in private lending",
+        "phase": "peak_of_inflated_expectations",
+        "position": "mid",
+        "time_to_plateau": "not_stated",
+        "report_id": "churchill-private-credit-2026",
+        "evidence": "publisher_page",
+        "source_name": "Churchill Asset Management",
+        "url": "https://www.churchillam.com/wp-content/uploads/2026/12/Churchill-2026-Private-Credit-Survey-Two-Pager_vF.pdf",
+        "published": "2026-12-14",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "The top risk, named by 80% of institutions",
+        "mapping": "translated",
+        "scale_step": "most_held",
+        "quote": "Higher defaults top investors' risk list, cited by 80% of institutions."
+      },
+      {
+        "reading_id": "citi-defence",
+        "technology_id": "defence-stocks",
+        "technology": "European defence shares",
+        "phase": "peak_of_inflated_expectations",
+        "position": "mid",
+        "time_to_plateau": "not_stated",
+        "report_id": "citi-europe-defence-2026-12",
+        "evidence": "secondary_report",
+        "source_name": "Yahoo Finance UK",
+        "url": "https://uk.finance.yahoo.com/news/bae-systems-rolls-royce-lead-130000363.html",
+        "published": "2026-12-09",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "Rheinmetall and Dassault are back among widely held shares, with Saab, Leonardo and Thales",
+        "mapping": "translated",
+        "scale_step": "most_held"
+      },
+      {
+        "reading_id": "fed-ai-risk",
+        "technology_id": "ai-company-debt",
+        "technology": "AI as a risk to the financial system",
+        "phase": "peak_of_inflated_expectations",
+        "position": "early",
+        "time_to_plateau": "not_stated",
+        "report_id": "fed-stability-survey-2026-11",
+        "evidence": "secondary_report",
+        "source_name": "Stock Analysis",
+        "url": "https://stockanalysis.com/news/fed-financial-stability-report-ai-risk-november-2026/",
+        "published": "2026-11-13",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "The top answer: 87% name it, up from 50% in the spring",
+        "mapping": "translated",
+        "scale_step": "high_and_rising"
+      },
+      {
+        "reading_id": "fed-long-rates",
+        "technology_id": "long-term-rates",
+        "technology": "Higher long-term interest rates",
+        "phase": "innovation_trigger",
+        "position": "late",
+        "time_to_plateau": "not_stated",
+        "report_id": "fed-stability-survey-2026-11",
+        "evidence": "publisher_page",
+        "source_name": "US Federal Reserve Board",
+        "url": "https://www.federalreserve.gov/publications/2026-november-financial-stability-report-near-term-risks-to-the-financial-system.htm",
+        "published": "2026-11-13",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "48% name it, one of the biggest rises since the spring survey, behind AI",
+        "mapping": "translated",
+        "scale_step": "rising",
+        "quote": "A sustained rise in long-term Treasury yields was also widely cited."
+      },
+      {
+        "reading_id": "fed-private-credit",
+        "technology_id": "private-credit-stress",
+        "technology": "Risks in private lending",
+        "phase": "peak_of_inflated_expectations",
+        "position": "late",
+        "time_to_plateau": "not_stated",
+        "report_id": "fed-stability-survey-2026-11",
+        "evidence": "publisher_page",
+        "source_name": "US Federal Reserve Board",
+        "url": "https://www.federalreserve.gov/publications/2026-november-financial-stability-report-near-term-risks-to-the-financial-system.htm",
+        "published": "2026-11-13",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "Named by fewer market contacts than in the spring",
+        "mapping": "translated",
+        "scale_step": "off_the_high",
+        "quote": "fewer participants cited risks related to private credit"
+      },
+      {
+        "reading_id": "cftc-grains",
+        "technology_id": "grain-futures",
+        "technology": "Betting on higher corn and wheat prices",
+        "phase": "innovation_trigger",
+        "position": "early",
+        "time_to_plateau": "not_stated",
+        "report_id": "cftc-futures-positions-2026-12",
+        "evidence": "publisher_page",
+        "source_name": "US CFTC",
+        "url": "https://www.cftc.gov/files/dea/cotarchives/2026/futures/ag_sf121626.htm",
+        "published": "2026-12-16",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "Large funds are net short 186,190 corn and 81,465 wheat contracts",
+        "mapping": "translated",
+        "scale_step": "other_way"
+      },
+      {
+        "reading_id": "cftc-oil",
+        "technology_id": "oil-futures",
+        "technology": "Expecting lower oil prices",
+        "phase": "peak_of_inflated_expectations",
+        "position": "mid",
+        "time_to_plateau": "not_stated",
+        "report_id": "cftc-futures-positions-2026-12",
+        "evidence": "secondary_report",
+        "source_name": "Le Private Banker",
+        "url": "https://leprivatebanker.com/2026/12/25/crude-oil-update-brent-holds-near-91-after-a-13-rally-as-u-s-stocks-build-and-refining-margins-shrink/",
+        "published": "2026-12-25",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "Large funds' US oil position is near its lowest of the past year (6th percentile)",
+        "mapping": "translated",
+        "scale_step": "most_held"
+      },
+      {
+        "reading_id": "pwc-live-events",
+        "technology_id": "live-events",
+        "technology": "Spending on live music",
+        "phase": "innovation_trigger",
+        "position": "mid",
+        "time_to_plateau": "not_stated",
+        "report_id": "pwc-media-outlook-2026",
+        "evidence": "publisher_page",
+        "source_name": "PwC",
+        "url": "https://www.pwc.com/gx/en/news-room/press-releases/2026/pwc-2026-global-entertainment-media-outlook.html",
+        "published": "2026-06-22",
+        "retrieved": "2026-12-29",
+        "stage_in_source": "Live music forecast to grow 2.1% a year to 2030",
+        "mapping": "translated",
+        "scale_step": "not_in_data_yet",
+        "quote": "Live music, which will grow at a 2.1% CAGR, will top $41.5 billion in 2030."
       }
     ]
   }
