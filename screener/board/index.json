@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T01:59:23Z",
+  "generated_at": "2026-12-29T02:22:37Z",
   "inbox": [
     {
       "inbox_id": "INB-20261229-081",
@@ -46,6 +46,105 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-119",
+      "headline": "Venture Global Raises 2026 EBITDA Guidance",
+      "headline_en": null,
+      "url": "https://www.fool.com/earnings/takeaways/2026/12/28/venture-global-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001",
+      "source_name": "The Motley Fool",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T02:05:51Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Venture Global raised its 2026 EBITDA guidance.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Venture Global raised its 2026 EBITDA guidance.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Venture Global",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-118",
+      "headline": "Ant Unit Robbyant Raises $898 Million for Humanoid Expansion",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-29/ant-unit-robbyant-raises-898-million-for-humanoid-expansion",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T02:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Ant unit Robbyant raised $898 million for humanoid expansion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Ant unit Robbyant raised $898 million for humanoid expansion.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capital_actions",
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Ant Group",
+          "ticker": null,
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -793,6 +892,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261229-142",
+      "headline": "Bandhan Bank Reports Cyber Incident, Takes Number Of Affected Indian Lenders To Nine; Jeevansathi, Zwayam Flag Data Breach",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/business/bandhan-bank-reports-cyber-incident-takes-number-of-affected-indian-lenders-to-nine-info-edges-jeevansathi-zwayam-report-data-breach-12524064#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T01:22:12Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Bandhan Bank reports a cyber incident, contributing to a broader trend of data breaches affecting nine Indian lenders.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "Bandhan Bank reports a cyber incident, contributing to a broader trend of data breaches affecting nine Indian lenders.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Bandhan Bank",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261229-107",
       "headline": "Pentagon Delists China’s CXMT From Chinese Military Companies List",
       "headline_en": null,
@@ -1038,6 +1186,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261229-151",
+      "headline": "한화시스템, 233억 규모 '자율전투 AI' 개발 착수",
+      "headline_en": "Hanwha Systems begins 23.3 billion won 'Autonomous Combat AI' development project",
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284826",
+      "source_name": "Business Korea — All Articles (CDN)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T01:30:09Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Hanwha Systems has initiated a 23.3 billion KRW project for autonomous combat AI development.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "Hanwha Systems has initiated a 23.3 billion KRW project for autonomous combat AI development.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Hanwha Systems",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261229-113",
       "headline": "Azad Engineering shares worth ₹3,147 crore free up for trade as lock-in period ends",
       "headline_en": null,
@@ -1180,6 +1377,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-146",
+      "headline": "Keytruda SC to Gain National Health Insurance Coverage in South Korea From Jan. 1",
+      "headline_en": null,
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284829",
+      "source_name": "Business Korea — All English Articles",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T05:08:56Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Keytruda SC will receive national health insurance coverage in South Korea, likely boosting adoption and revenue.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Keytruda SC will receive national health insurance coverage in South Korea, likely boosting adoption and revenue.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Merck",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1626,345 +1872,99 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261229-102",
-      "headline": "Standard Chartered hit by second online banking outage this month across Asia, Africa",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/business/standard-chartered-hit-by-second-online-banking-outage-this-month-across-asia-africa-20061794.htm",
-      "source_name": "CNBC-TV18",
+      "inbox_id": "INB-20261229-147",
+      "headline": "[단독] 서울대생 2000여 명 개인정보 깃허브에 무방비 노출... 2년간 몰랐다",
+      "headline_en": "[Exclusive] Personal information of about 2,000 Seoul National University students exposed on GitHub... Unaware for 2 years",
+      "url": "https://www.koreaherald.com/article/10982718",
+      "source_name": "The Korea Herald — All News",
       "input_nature": "news_headline",
-      "found_at": "2026-12-29T01:22:42Z",
+      "found_at": "2026-12-29T02:12:00Z",
       "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Standard Chartered is experiencing repeated operational failures in its online banking systems.",
+      "prelim_note": "Personal data of 2,000 Seoul National University students was exposed on GitHub for two years, posing a significant operational and reputational risk.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 85,
-      "triage_reason": "Standard Chartered is experiencing repeated operational failures in its online banking systems.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Standard Chartered",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-056",
-      "headline": "American Airlines pauses Cuba flights until at least Jan. 2, following post-attack ban by FAA",
-      "headline_en": null,
-      "url": "https://www.cnbc.com/2026/12/28/cuba-flights-halted-after-us-attack.html",
-      "source_name": "CNBC",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T00:43:42Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "American Airlines pauses Cuba flights following an FAA ban after an attack, impacting route operations and revenue.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "American Airlines pauses Cuba flights following an FAA ban after an attack, impacting route operations and revenue.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "operations",
-        "macro_sector"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "American Airlines",
-          "ticker": "AAL",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-027",
-      "headline": "StanChart restores online, mobile banking services in Singapore",
-      "headline_en": null,
-      "url": "https://www.businesstimes.com.sg/companies-markets/stanchart-restores-online-mobile-banking-services-singapore",
-      "source_name": "The Business Times (Singapore)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T00:03:13Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Resolution of a service outage for a major bank.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "Resolution of a service outage for a major bank.",
-      "region": "OTHER",
+      "triage_reason": "Personal data of 2,000 Seoul National University students was exposed on GitHub for two years, posing a significant operational and reputational risk.",
+      "region": "KR",
       "relevance": "material",
       "materiality_pre_score": 50,
       "rank_factors": {
         "materiality": 50,
         "source_tier": 0,
         "scope": 6,
-        "event": 2,
-        "size": 2,
+        "event": 4,
+        "size": 0,
         "recency": 5,
         "materiality_label_floor": 20,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
         "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "large"
+        "event_id": "cybersecurity",
+        "size_bucket": "unknown"
       },
       "event_types": [
-        "operations"
+        "cybersecurity"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Standard Chartered",
+          "name": "Seoul National University",
           "ticker": null,
-          "listing_country": "GB"
+          "listing_country": "KR"
         }
       ],
-      "size_bucket": "large",
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261229-013",
-      "headline": "Hallador Energy Company Announces Resignation of Chief Financial Officer Todd E. Telesz",
+      "inbox_id": "INB-20261229-135",
+      "headline": "[Exclusive] Nearly 2,000 SNU students’ data left exposed on GitHub for almost two years",
       "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/hallador-energy-company-announces-resignation-chief-financial-officer-todd-e-telesz",
-      "source_name": "Nasdaq",
+      "url": "https://www.koreaherald.com/article/10982674",
+      "source_name": "The Korea Herald — Business",
       "input_nature": "news_headline",
-      "found_at": "2026-12-28T23:38:48Z",
+      "found_at": "2026-12-29T01:57:04Z",
       "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "CFO Todd E. Telesz resigned from Hallador Energy Company.",
+      "prelim_note": "Nearly 2,000 Seoul National University students' data was exposed on GitHub for two years, indicating a significant data security failure.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 85,
-      "triage_reason": "CFO Todd E. Telesz resigned from Hallador Energy Company.",
-      "region": "US",
+      "triage_reason": "Nearly 2,000 Seoul National University students' data was exposed on GitHub for two years, indicating a significant data security failure.",
+      "region": "KR",
       "relevance": "material",
       "materiality_pre_score": 55,
       "rank_factors": {
         "materiality": 55,
         "source_tier": 0,
         "scope": 6,
-        "event": 5,
-        "size": -1,
+        "event": 4,
+        "size": 0,
         "recency": 5,
         "materiality_label_floor": 15,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
         "source_tier_id": "news",
-        "event_id": "executive_exit",
-        "size_bucket": "small"
+        "event_id": "cybersecurity",
+        "size_bucket": "unknown"
       },
       "event_types": [
-        "executive_exit"
+        "cybersecurity"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Hallador Energy Company",
+          "name": "Seoul National University",
           "ticker": null,
-          "listing_country": "US"
+          "listing_country": null
         }
       ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-014",
-      "headline": "Bakkt, Inc. Announces Resignation of Joe Henderson",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/bakkt-inc-announces-resignation-joe-henderson",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T23:29:35Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Joe Henderson resigned from Bakkt, Inc.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "Joe Henderson resigned from Bakkt, Inc.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "executive_exit",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "executive_exit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Bakkt, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-088",
-      "headline": "Southland Holdings, Inc. Receives Acceptance of Compliance Plan from NYSE American and Delisting Determination for Warrants",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/southland-holdings-inc-receives-acceptance-compliance-plan-nyse-american-and-delisting",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T01:18:33Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "The company received a delisting determination for its warrants, indicating potential compliance issues with exchange listing standards.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 84,
-      "triage_reason": "The company received a delisting determination for its warrants, indicating potential compliance issues with exchange listing standards.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Southland Holdings, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-100",
-      "headline": "Ocean Power Technologies, Inc. Receives Notice from NYSE American Regarding Late Filing of Quarterly Report on Form 10-Q",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/ocean-power-technologies-inc-receives-notice-nyse-american-regarding-late-filing-quarterly",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T00:58:31Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Late filing of a 10-Q is a regulatory compliance issue that can lead to delisting.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 84,
-      "triage_reason": "Late filing of a 10-Q is a regulatory compliance issue that can lead to delisting.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Ocean Power Technologies, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -327245,76 +327245,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-90b902d53889",
-      "idea_version": "IDEAV-9f88737c9cd60de4",
-      "idea_version_started_at": "2026-12-27T14:44:35Z",
-      "ticker": "NVDA",
-      "company": "Nvidia",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Transitioning to a recurring revenue model via AI hardware rental and long-term chip monitoring shifts the company from a cyclical hardware seller to a platform-as-a-service provider, potentially expanding valuation multiples.",
-      "why_now": "The strategic pivot was explicitly announced by CEO Jensen Huang on 2026-12-27, signaling a fundamental change in business model.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-d7232400ae32"
-      ],
-      "primary_source_event_id": "EVT-d7232400ae32",
-      "source_headlines": [
-        "Nvidia plans to become a frontier model company, will rent out AI hardware and monitor chips for decades — Jensen Huang eyes massive recurring revenue while rivaling top customers"
-      ],
-      "source_headline": "Nvidia plans to become a frontier model company, will rent out AI hardware and monitor chips for decades — Jensen Huang eyes massive recurring revenue while rivaling top customers",
-      "source_url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-plans-to-become-a-frontier-model-company-will-rent-out-ai-hardware-and-monitor-chips-for-decades-jensen-huang-eyes-massive-recurring-revenue-while-rivaling-top-customers",
-      "source_name": "Tom's Hardware",
-      "materiality_max": 93,
-      "newest_source_at": "2026-12-27T14:00:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-27T14:44:35Z",
-      "updated_at": "2026-12-27T14:44:35Z",
-      "decay_at": "2026-12-29T02:00:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-8fe210bcc026",
       "idea_version": "IDEAV-2d40d41f58044af1",
       "idea_version_started_at": "2026-12-27T23:33:55Z",
@@ -329029,78 +328959,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-f8710fa2cf67",
-      "idea_version": "IDEAV-9ed2aa46e7e7ced3",
-      "idea_version_started_at": "2026-12-27T14:44:35Z",
-      "ticker": "MBG",
-      "company": "Mercedes-Benz Group AG",
-      "exchange": "XETRA",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A 31% plunge in China sales, the company's largest market, severely threatens margins and necessitates a costly, uncertain business model overhaul.",
-      "why_now": "The sales data and CEO commentary regarding the business model overhaul were reported on 2026-12-27.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-880ccec27131"
-      ],
-      "primary_source_event_id": "EVT-880ccec27131",
-      "source_headlines": [
-        "Mercedes-Benz CEO wants business model overhaul as China sales plunge 31%: What’s driving the change?"
-      ],
-      "source_headline": "Mercedes-Benz CEO wants business model overhaul as China sales plunge 31%: What’s driving the change?",
-      "source_url": "https://www.livemint.com/companies/news/mercedesbenz-ceo-wants-business-model-overhaul-as-china-sales-plunge-31-per-cent-what-s-driving-the-change-11798378544657.html",
-      "source_name": "Mint",
-      "materiality_max": 92,
-      "newest_source_at": "2026-12-27T14:21:30Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-27T14:44:35Z",
-      "updated_at": "2026-12-27T14:44:35Z",
-      "decay_at": "2026-12-29T02:21:30Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-ee0c7f16ca95",
       "idea_version": "IDEAV-8ead052d29b50e70",
       "idea_version_started_at": "2026-12-28T07:08:10Z",
@@ -330381,6 +330239,76 @@
       "surfaced_at": "2026-12-25T01:54:08Z",
       "updated_at": "2026-12-26T10:55:44Z",
       "decay_at": "2026-12-27T22:51:10Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-90b902d53889",
+      "idea_version": "IDEAV-9f88737c9cd60de4",
+      "idea_version_started_at": "2026-12-27T14:44:35Z",
+      "ticker": "NVDA",
+      "company": "Nvidia",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Transitioning to a recurring revenue model via AI hardware rental and long-term chip monitoring shifts the company from a cyclical hardware seller to a platform-as-a-service provider, potentially expanding valuation multiples.",
+      "why_now": "The strategic pivot was explicitly announced by CEO Jensen Huang on 2026-12-27, signaling a fundamental change in business model.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-d7232400ae32"
+      ],
+      "primary_source_event_id": "EVT-d7232400ae32",
+      "source_headlines": [
+        "Nvidia plans to become a frontier model company, will rent out AI hardware and monitor chips for decades — Jensen Huang eyes massive recurring revenue while rivaling top customers"
+      ],
+      "source_headline": "Nvidia plans to become a frontier model company, will rent out AI hardware and monitor chips for decades — Jensen Huang eyes massive recurring revenue while rivaling top customers",
+      "source_url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-plans-to-become-a-frontier-model-company-will-rent-out-ai-hardware-and-monitor-chips-for-decades-jensen-huang-eyes-massive-recurring-revenue-while-rivaling-top-customers",
+      "source_name": "Tom's Hardware",
+      "materiality_max": 93,
+      "newest_source_at": "2026-12-27T14:00:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-27T14:44:35Z",
+      "updated_at": "2026-12-27T14:44:35Z",
+      "decay_at": "2026-12-29T02:00:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -332105,6 +332033,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-f8710fa2cf67",
+      "idea_version": "IDEAV-9ed2aa46e7e7ced3",
+      "idea_version_started_at": "2026-12-27T14:44:35Z",
+      "ticker": "MBG",
+      "company": "Mercedes-Benz Group AG",
+      "exchange": "XETRA",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A 31% plunge in China sales, the company's largest market, severely threatens margins and necessitates a costly, uncertain business model overhaul.",
+      "why_now": "The sales data and CEO commentary regarding the business model overhaul were reported on 2026-12-27.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-880ccec27131"
+      ],
+      "primary_source_event_id": "EVT-880ccec27131",
+      "source_headlines": [
+        "Mercedes-Benz CEO wants business model overhaul as China sales plunge 31%: What’s driving the change?"
+      ],
+      "source_headline": "Mercedes-Benz CEO wants business model overhaul as China sales plunge 31%: What’s driving the change?",
+      "source_url": "https://www.livemint.com/companies/news/mercedesbenz-ceo-wants-business-model-overhaul-as-china-sales-plunge-31-per-cent-what-s-driving-the-change-11798378544657.html",
+      "source_name": "Mint",
+      "materiality_max": 92,
+      "newest_source_at": "2026-12-27T14:21:30Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-27T14:44:35Z",
+      "updated_at": "2026-12-27T14:44:35Z",
+      "decay_at": "2026-12-29T02:21:30Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-13978cbd4c70",
       "idea_version": "IDEAV-43c0a9a8c69e20b7",
       "idea_version_started_at": "2026-12-27T10:28:52Z",
@@ -333342,19 +333342,19 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 545,
+    "total_count": 547,
     "shown_count": 497,
-    "hidden_count": 48,
+    "hidden_count": 50,
     "side_counts": {
       "long": {
-        "total_count": 271,
+        "total_count": 272,
         "shown_count": 250,
-        "hidden_count": 21
+        "hidden_count": 22
       },
       "short": {
-        "total_count": 277,
+        "total_count": 278,
         "shown_count": 250,
-        "hidden_count": 27
+        "hidden_count": 28
       }
     },
     "retention": {
@@ -333373,6 +333373,154 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-f8710fa2cf67",
+        "idea_version": "IDEAV-9ed2aa46e7e7ced3",
+        "idea_version_started_at": "2026-12-27T14:44:35Z",
+        "ticker": "MBG",
+        "company": "Mercedes-Benz Group AG",
+        "exchange": "XETRA",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "A 31% plunge in China sales, the company's largest market, severely threatens margins and necessitates a costly, uncertain business model overhaul.",
+        "why_now": "The sales data and CEO commentary regarding the business model overhaul were reported on 2026-12-27.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-880ccec27131"
+        ],
+        "primary_source_event_id": "EVT-880ccec27131",
+        "source_headlines": [
+          "Mercedes-Benz CEO wants business model overhaul as China sales plunge 31%: What’s driving the change?"
+        ],
+        "source_headline": "Mercedes-Benz CEO wants business model overhaul as China sales plunge 31%: What’s driving the change?",
+        "source_url": "https://www.livemint.com/companies/news/mercedesbenz-ceo-wants-business-model-overhaul-as-china-sales-plunge-31-per-cent-what-s-driving-the-change-11798378544657.html",
+        "source_name": "Mint",
+        "materiality_max": 92,
+        "newest_source_at": "2026-12-27T14:21:30Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-27T14:44:35Z",
+        "updated_at": "2026-12-27T14:44:35Z",
+        "decay_at": "2026-12-29T02:21:30Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-29T02:21:30Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-90b902d53889",
+        "idea_version": "IDEAV-9f88737c9cd60de4",
+        "idea_version_started_at": "2026-12-27T14:44:35Z",
+        "ticker": "NVDA",
+        "company": "Nvidia",
+        "exchange": "NASDAQ",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Transitioning to a recurring revenue model via AI hardware rental and long-term chip monitoring shifts the company from a cyclical hardware seller to a platform-as-a-service provider, potentially expanding valuation multiples.",
+        "why_now": "The strategic pivot was explicitly announced by CEO Jensen Huang on 2026-12-27, signaling a fundamental change in business model.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-d7232400ae32"
+        ],
+        "primary_source_event_id": "EVT-d7232400ae32",
+        "source_headlines": [
+          "Nvidia plans to become a frontier model company, will rent out AI hardware and monitor chips for decades — Jensen Huang eyes massive recurring revenue while rivaling top customers"
+        ],
+        "source_headline": "Nvidia plans to become a frontier model company, will rent out AI hardware and monitor chips for decades — Jensen Huang eyes massive recurring revenue while rivaling top customers",
+        "source_url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-plans-to-become-a-frontier-model-company-will-rent-out-ai-hardware-and-monitor-chips-for-decades-jensen-huang-eyes-massive-recurring-revenue-while-rivaling-top-customers",
+        "source_name": "Tom's Hardware",
+        "materiality_max": 93,
+        "newest_source_at": "2026-12-27T14:00:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-27T14:44:35Z",
+        "updated_at": "2026-12-27T14:44:35Z",
+        "decay_at": "2026-12-29T02:00:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-29T02:00:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-c961e2c67cad",
         "idea_version": "IDEAV-a70ae1e6cabac4dd",
@@ -362281,81 +362429,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-ae2e8cf40a06",
-        "idea_version": "IDEAV-8de337ae80de47b3",
-        "idea_version_started_at": "2026-12-15T04:21:00Z",
-        "ticker": "ULTRACEMCO",
-        "company": "UltraTech Cement",
-        "exchange": "NSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company announced a significant ₹13,779 crore Phase V expansion plan, which will increase production capacity and strengthen its market dominance in the Indian cement sector.",
-        "why_now": "The expansion plan was officially announced today, December 15, 2026.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 20,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-65fa3af69c6e"
-        ],
-        "primary_source_event_id": "EVT-65fa3af69c6e",
-        "source_headlines": [
-          "UltraTech Cement shares gain after announcing ₹13,779 crore Phase V expansion plan"
-        ],
-        "source_headline": "UltraTech Cement shares gain after announcing ₹13,779 crore Phase V expansion plan",
-        "source_url": "https://www.cnbctv18.com/market/ultratech-cement-share-price-13779-crore-phase-v-expansion-plan-capex-timeline-regions-20054522.htm",
-        "source_name": "CNBC-TV18",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-15T03:58:14Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-14T19:22:51Z",
-        "updated_at": "2026-12-15T04:21:00Z",
-        "decay_at": "2026-12-16T15:58:14Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-18T04:07:10Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-2b76a1e4dc1d",
         "idea_version": "IDEAV-fe3943c09febe56c",
         "idea_version_started_at": "2026-12-15T04:41:06Z",
@@ -370240,88 +370313,12 @@
         "archived_at": "2026-12-12T00:19:08Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-fabcb8882c28",
-        "idea_version": "IDEAV-b7bcf472b4622f60",
-        "idea_version_started_at": "2026-12-09T02:02:46Z",
-        "ticker": "LT",
-        "company": "Larsen & Toubro",
-        "exchange": "NSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "Torrent Power is acquiring a 49% stake in L&T's Panipat unit, reducing L&T's ownership and control.",
-        "why_now": "The transaction was reported on December 9, 2026.",
-        "conviction": 50,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 15,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "price and market expectations",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "unknown",
-        "thesis_type": "pair_trade",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-a926ae3e964f"
-        ],
-        "primary_source_event_id": "EVT-a926ae3e964f",
-        "source_headlines": [
-          "Torrent takes 49% of L&T’s Panipat unit"
-        ],
-        "source_headline": "Torrent takes 49% of L&T’s Panipat unit",
-        "source_url": "https://timesofindia.indiatimes.com/business/india-business/torrent-takes-49-of-lts-panipat-unit/articleshow/136576596.cms",
-        "source_name": "The Times of India (Business)",
-        "materiality_max": 91,
-        "newest_source_at": "2026-12-09T00:00:49Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-09T02:02:46Z",
-        "updated_at": "2026-12-09T02:02:46Z",
-        "decay_at": "2026-12-10T12:00:49Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-12T00:19:08Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3730,
-    "live_count": 47,
+    "live_count": 45,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -370340,9 +370337,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 823,
-    "news_picked_today": 132,
-    "news_dropped_today": 449
+    "news_seen_today": 1057,
+    "news_picked_today": 173,
+    "news_dropped_today": 563
   },
   "book_momentum": {
     "live_count": 8,
