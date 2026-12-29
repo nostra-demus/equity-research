@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T14:27:19Z",
+  "generated_at": "2026-12-29T14:45:26Z",
   "inbox": [
     {
       "inbox_id": "INB-20261229-554",
@@ -785,6 +785,56 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-587",
+      "headline": "Poundstretcher to appoint administrators with thousands of jobs at risk",
+      "headline_en": null,
+      "url": "https://www.standard.co.uk/business/business-news/poundstretcher-poundland-leicestershire-andy-burnham-retail-b1310506.html",
+      "source_name": "The Standard (Evening Standard) — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T14:24:24Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Poundstretcher is set to enter administration, putting thousands of jobs at risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Poundstretcher is set to enter administration, putting thousands of jobs at risk.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "default_distress",
+        "restructuring_layoffs"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Poundstretcher",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1904,55 +1954,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-239",
-      "headline": "Himadri Speciality plans 100 GW lithium-ion battery materials capacity over the next six years",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/business/companies/himadri-speciality-chemical-lithium-ion-battery-material-capacity-alpha-article-20061870.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T04:58:38Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Himadri Speciality announced a massive 100 GW capacity expansion plan for battery materials.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Himadri Speciality announced a massive 100 GW capacity expansion plan for battery materials.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Himadri Speciality Chemical",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -328805,78 +328806,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-1df676774ae8",
-      "idea_version": "IDEAV-2d8bb177fadc0527",
-      "idea_version_started_at": "2026-12-28T03:10:07Z",
-      "ticker": "CYIENTDLM",
-      "company": "Cyient DLM",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company issued a profit and margin guidance cut, signaling significant operational headwinds that analysts expect to drive a 43% downside in share price.",
-      "why_now": "The guidance cut was reported on 2026-12-28, making the negative revision immediate news.",
-      "conviction": 80,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-f4ae3fe7c0fe"
-      ],
-      "primary_source_event_id": "EVT-f4ae3fe7c0fe",
-      "source_headlines": [
-        "Cyient DLM shares in focus after profit, margin guidance cut; JPMorgan sees 43% downside"
-      ],
-      "source_headline": "Cyient DLM shares in focus after profit, margin guidance cut; JPMorgan sees 43% downside",
-      "source_url": "https://www.cnbctv18.com/market/cyient-dlm-share-price-profit-margin-guidance-cut-fy27-q3-jpmorgan-underweight-returns-factors-20061209.htm",
-      "source_name": "CNBC-TV18",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-28T02:30:34Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-28T03:10:07Z",
-      "updated_at": "2026-12-28T03:10:07Z",
-      "decay_at": "2026-12-29T14:30:34Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-d40739d42c90",
       "idea_version": "IDEAV-bbede852602fd8dd",
       "idea_version_started_at": "2026-12-29T08:40:03Z",
@@ -331286,6 +331215,78 @@
       "surfaced_at": "2026-12-28T01:32:22Z",
       "updated_at": "2026-12-28T01:32:22Z",
       "decay_at": "2026-12-29T11:37:14Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-1df676774ae8",
+      "idea_version": "IDEAV-2d8bb177fadc0527",
+      "idea_version_started_at": "2026-12-28T03:10:07Z",
+      "ticker": "CYIENTDLM",
+      "company": "Cyient DLM",
+      "exchange": "NSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company issued a profit and margin guidance cut, signaling significant operational headwinds that analysts expect to drive a 43% downside in share price.",
+      "why_now": "The guidance cut was reported on 2026-12-28, making the negative revision immediate news.",
+      "conviction": 80,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-f4ae3fe7c0fe"
+      ],
+      "primary_source_event_id": "EVT-f4ae3fe7c0fe",
+      "source_headlines": [
+        "Cyient DLM shares in focus after profit, margin guidance cut; JPMorgan sees 43% downside"
+      ],
+      "source_headline": "Cyient DLM shares in focus after profit, margin guidance cut; JPMorgan sees 43% downside",
+      "source_url": "https://www.cnbctv18.com/market/cyient-dlm-share-price-profit-margin-guidance-cut-fy27-q3-jpmorgan-underweight-returns-factors-20061209.htm",
+      "source_name": "CNBC-TV18",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-28T02:30:34Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-28T03:10:07Z",
+      "updated_at": "2026-12-28T03:10:07Z",
+      "decay_at": "2026-12-29T14:30:34Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -333900,9 +333901,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 551,
+    "total_count": 552,
     "shown_count": 497,
-    "hidden_count": 54,
+    "hidden_count": 55,
     "side_counts": {
       "long": {
         "total_count": 276,
@@ -333910,9 +333911,9 @@
         "hidden_count": 26
       },
       "short": {
-        "total_count": 278,
+        "total_count": 279,
         "shown_count": 250,
-        "hidden_count": 28
+        "hidden_count": 29
       }
     },
     "retention": {
@@ -333931,6 +333932,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-1df676774ae8",
+        "idea_version": "IDEAV-2d8bb177fadc0527",
+        "idea_version_started_at": "2026-12-28T03:10:07Z",
+        "ticker": "CYIENTDLM",
+        "company": "Cyient DLM",
+        "exchange": "NSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company issued a profit and margin guidance cut, signaling significant operational headwinds that analysts expect to drive a 43% downside in share price.",
+        "why_now": "The guidance cut was reported on 2026-12-28, making the negative revision immediate news.",
+        "conviction": 80,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-f4ae3fe7c0fe"
+        ],
+        "primary_source_event_id": "EVT-f4ae3fe7c0fe",
+        "source_headlines": [
+          "Cyient DLM shares in focus after profit, margin guidance cut; JPMorgan sees 43% downside"
+        ],
+        "source_headline": "Cyient DLM shares in focus after profit, margin guidance cut; JPMorgan sees 43% downside",
+        "source_url": "https://www.cnbctv18.com/market/cyient-dlm-share-price-profit-margin-guidance-cut-fy27-q3-jpmorgan-underweight-returns-factors-20061209.htm",
+        "source_name": "CNBC-TV18",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-28T02:30:34Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-28T03:10:07Z",
+        "updated_at": "2026-12-28T03:10:07Z",
+        "decay_at": "2026-12-29T14:30:34Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-29T14:30:34Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-b7e145613037",
         "idea_version": "IDEAV-7fe60b79a2d7b8a3",
@@ -370798,87 +370874,12 @@
         "archived_at": "2026-12-12T22:35:34Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-dbcd29e8ecf7",
-        "idea_version": "IDEAV-c09eab9bcc974d02",
-        "idea_version_started_at": "2026-12-09T20:46:20Z",
-        "ticker": "03738",
-        "company": "Vobile Group",
-        "exchange": "HKEX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The issuance of HK$180 million in convertible bonds at a 1% coupon creates significant potential equity dilution for existing shareholders upon conversion.",
-        "why_now": "The proposal was filed on 2026-12-09, and the market typically discounts equity value immediately upon the announcement of dilutive financing.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "priced-in risk",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "priced",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-ed25a956eafa"
-        ],
-        "primary_source_event_id": "EVT-ed25a956eafa",
-        "source_headlines": [
-          "VOBILE GROUP (03738): PROPOSED ISSUE OF HK$180,000,000 1% CONVERTIBLE BONDS DUE 2028 UNDER GENERAL MANDATE"
-        ],
-        "source_headline": "VOBILE GROUP (03738): PROPOSED ISSUE OF HK$180,000,000 1% CONVERTIBLE BONDS DUE 2028 UNDER GENERAL MANDATE",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1209/2026120901456.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-09T14:55:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-09T20:46:20Z",
-        "updated_at": "2026-12-09T20:46:20Z",
-        "decay_at": "2026-12-11T02:55:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-12T15:09:06Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3751,
-    "live_count": 49,
+    "live_count": 48,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -370897,9 +370898,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 17905,
-    "news_picked_today": 1286,
-    "news_dropped_today": 11186
+    "news_seen_today": 18163,
+    "news_picked_today": 1330,
+    "news_dropped_today": 11400
   },
   "book_momentum": {
     "live_count": 8,
