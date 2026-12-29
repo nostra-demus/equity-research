@@ -71,12 +71,15 @@ export function OutputReader({ output, escapeEnabled = true }: { escapeEnabled?:
   const opened = useMemo(() => openReport(reportView.body, /(?:^|\/)final_thesis\.md$/.test(output.path ?? '')), [reportView.body, output.path])
   const [part, setPart] = useState(0)
   const shown = Math.min(part, opened.parts.length - 1)
-  const bodyRef = useRef<HTMLDivElement | null>(null), partsRef = useRef<HTMLElement | null>(null)
-  // A new part starts at its first line, with the row of parts still in reach above it.
+  const bodyRef = useRef<HTMLDivElement | null>(null), partsRef = useRef<HTMLElement | null>(null), textRef = useRef<HTMLDivElement | null>(null)
+  // A new part starts at its first line, just under the row of parts. Measured from the text: the row itself
+  // sticks to the top, so its own place moves with the scroll.
   const goToPart = (to: number) => {
     setPart(to)
-    const body = bodyRef.current, row = partsRef.current
-    if (body && row && body.scrollTop > row.offsetTop) body.scrollTop = row.offsetTop
+    const body = bodyRef.current, row = partsRef.current, text = textRef.current
+    if (!body || !row || !text) return
+    const start = body.scrollTop + text.getBoundingClientRect().top - body.getBoundingClientRect().top - row.offsetHeight
+    if (body.scrollTop > start) body.scrollTop = start
   }
 
   useEffect(() => {
@@ -452,7 +455,7 @@ export function OutputReader({ output, escapeEnabled = true }: { escapeEnabled?:
                     ))}
                   </nav>
                 )}
-                <div className="md">
+                <div className="md" ref={textRef}>
                   {shown === 0 && opened.intro && <Markdown remarkPlugins={[remarkGfm]}>{opened.intro}</Markdown>}
                   <Markdown remarkPlugins={[remarkGfm]}>{opened.parts[shown].text}</Markdown>
                 </div>

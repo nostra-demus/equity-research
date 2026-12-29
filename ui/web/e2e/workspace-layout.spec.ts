@@ -128,7 +128,7 @@ test('a thesis opens on its decision, one part at a time, with the run notes at 
       decision: 'Watchlist', suggested_action: 'Wait for a lower price.', confidence_score: 61, currency: 'USD', entry_price: 100,
       scenarios: [{ label: 'Bull', probability: 30, price_target: 130 }, { label: 'Base', probability: 40, price_target: 105 }, { label: 'Bear', probability: 30, price_target: 70 }] } })
     if (url.includes('final_thesis.md')) return route.fulfill({ json: { path: 'x', markdown: '# ACME — Investment Dossier (2026-07-25)\n\nAcme makes anvils.\n\nRun date: 2026-07-25 | Modules: earnings\n\n## Table of Contents\n\n- Part I\n\n'
-      + '# PART I — INVESTMENT COMMITTEE DECISION\n\nThe first part. ' + 'More detail.\n\n'.repeat(80) + '# PART II — CROSS-CUTTING ANALYSIS\n\nThe second part.' } })
+      + '# PART I — INVESTMENT COMMITTEE DECISION\n\nThe first part. ' + 'More detail.\n\n'.repeat(80) + '# PART II — CROSS-CUTTING ANALYSIS\n\nThe second part. ' + 'More detail.\n\n'.repeat(80) + 'Its last line.' } })
     return route.fulfill({ status: 503, json: { error: 'Fixture: service unavailable' } })
   })
   await page.setViewportSize({ width: 1440, height: 900 })
@@ -144,7 +144,10 @@ test('a thesis opens on its decision, one part at a time, with the run notes at 
   await expect(reader.getByText('Table of Contents')).toHaveCount(0)
   await reader.locator('.reader__body').evaluate((el) => { el.scrollTop = el.scrollHeight })
   await reader.getByRole('button', { name: 'Next: Whole picture' }).click()
-  await expect(reader.getByText('The second part.')).toBeInViewport()
+  await expect(reader.getByText('Its last line.')).toBeAttached()
+  const row = (await reader.locator('.reader__parts').boundingBox())!, first = (await reader.getByText('The second part.').boundingBox())!
+  expect(first.y).toBeGreaterThanOrEqual(row.y + row.height - 1)
+  expect(first.y, 'a part opens at its first line, under the row of parts').toBeLessThan(row.y + row.height + 40)
   await expect(reader.getByRole('button', { name: 'Whole picture', exact: true })).toHaveAttribute('aria-current', 'true')
   await reader.getByText('How this report was made').click()
   await expect(reader.getByText('Run date: 2026-07-25')).toBeVisible()
