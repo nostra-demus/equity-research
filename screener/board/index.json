@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T18:55:17Z",
+  "generated_at": "2026-12-29T19:13:42Z",
   "inbox": [
     {
       "inbox_id": "INB-20261229-632",
@@ -883,6 +883,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-645",
+      "headline": "J&J Moves Forward With $5.5 Billion Settlement Over Talc Lawsuits",
+      "headline_en": null,
+      "url": "https://www.wsj.com/health/pharma/j-j-moves-forward-with-5-5-billion-settlement-over-talc-lawsuits-3e665662?mod=pls_whats_news_us_business_f",
+      "source_name": "The Wall Street Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T18:54:00Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Johnson & Johnson is moving forward with a $5.5 billion settlement to resolve talc-related lawsuits.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Johnson & Johnson is moving forward with a $5.5 billion settlement to resolve talc-related lawsuits.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Johnson & Johnson",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1920,55 +1969,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-413",
-      "headline": "Yokohama to invest ₹1,000 crore in Vizag to expand passenger car tyres factory",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/companies/yokohama-to-invest-1000-crore-in-vizag-to-expand-passenger-car-tyres-factory/article71868373.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T10:40:19Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Yokohama is investing 10 billion INR to expand its passenger car tyre manufacturing capacity in Vizag.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Yokohama is investing 10 billion INR to expand its passenger car tyre manufacturing capacity in Vizag.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Yokohama Rubber",
-          "ticker": null,
-          "listing_country": "JP"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -327248,76 +327248,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-36e7982f1561",
-      "idea_version": "IDEAV-3ac1ac014757bf66",
-      "idea_version_started_at": "2026-12-28T08:18:32Z",
-      "ticker": "SONACOMS.NS",
-      "company": "Sona BLW Precision Forgings",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company received board approval for a ₹149 crore capex to expand reducer gear capacity, directly increasing its production capability for the automotive sector.",
-      "why_now": "The capex approval was announced on December 28, 2026, providing a clear signal for future revenue growth.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 61,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 15,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-cd8dcb190db6"
-      ],
-      "primary_source_event_id": "EVT-cd8dcb190db6",
-      "source_headlines": [
-        "Sona BLW shares rise 3% on ₹149 crore capex approval to expand reducer gear capacity"
-      ],
-      "source_headline": "Sona BLW shares rise 3% on ₹149 crore capex approval to expand reducer gear capacity",
-      "source_url": "https://www.cnbctv18.com/market/sona-blw-share-price-149-crore-capex-plan-approval-reducer-gear-capacity-expansion-demand-impact-20061429.htm",
-      "source_name": "CNBC-TV18",
-      "materiality_max": 95,
-      "newest_source_at": "2026-12-28T06:55:42Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-28T08:18:32Z",
-      "updated_at": "2026-12-28T08:18:32Z",
-      "decay_at": "2026-12-29T18:55:42Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-4ecf8bb31ab3",
       "idea_version": "IDEAV-084d978204252480",
       "idea_version_started_at": "2026-12-29T01:37:30Z",
@@ -330742,6 +330672,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-36e7982f1561",
+      "idea_version": "IDEAV-3ac1ac014757bf66",
+      "idea_version_started_at": "2026-12-28T08:18:32Z",
+      "ticker": "SONACOMS.NS",
+      "company": "Sona BLW Precision Forgings",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company received board approval for a ₹149 crore capex to expand reducer gear capacity, directly increasing its production capability for the automotive sector.",
+      "why_now": "The capex approval was announced on December 28, 2026, providing a clear signal for future revenue growth.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 61,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 15,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-cd8dcb190db6"
+      ],
+      "primary_source_event_id": "EVT-cd8dcb190db6",
+      "source_headlines": [
+        "Sona BLW shares rise 3% on ₹149 crore capex approval to expand reducer gear capacity"
+      ],
+      "source_headline": "Sona BLW shares rise 3% on ₹149 crore capex approval to expand reducer gear capacity",
+      "source_url": "https://www.cnbctv18.com/market/sona-blw-share-price-149-crore-capex-plan-approval-reducer-gear-capacity-expansion-demand-impact-20061429.htm",
+      "source_name": "CNBC-TV18",
+      "materiality_max": 95,
+      "newest_source_at": "2026-12-28T06:55:42Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-28T08:18:32Z",
+      "updated_at": "2026-12-28T08:18:32Z",
+      "decay_at": "2026-12-29T18:55:42Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-5dc59772f97e",
       "idea_version": "IDEAV-02626472ee85355c",
       "idea_version_started_at": "2026-12-27T01:07:49Z",
@@ -333921,14 +333921,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 554,
+    "total_count": 555,
     "shown_count": 497,
-    "hidden_count": 57,
+    "hidden_count": 58,
     "side_counts": {
       "long": {
-        "total_count": 279,
+        "total_count": 280,
         "shown_count": 250,
-        "hidden_count": 29
+        "hidden_count": 30
       },
       "short": {
         "total_count": 278,
@@ -333952,6 +333952,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-36e7982f1561",
+        "idea_version": "IDEAV-3ac1ac014757bf66",
+        "idea_version_started_at": "2026-12-28T08:18:32Z",
+        "ticker": "SONACOMS.NS",
+        "company": "Sona BLW Precision Forgings",
+        "exchange": "NSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company received board approval for a ₹149 crore capex to expand reducer gear capacity, directly increasing its production capability for the automotive sector.",
+        "why_now": "The capex approval was announced on December 28, 2026, providing a clear signal for future revenue growth.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 61,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 15,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-cd8dcb190db6"
+        ],
+        "primary_source_event_id": "EVT-cd8dcb190db6",
+        "source_headlines": [
+          "Sona BLW shares rise 3% on ₹149 crore capex approval to expand reducer gear capacity"
+        ],
+        "source_headline": "Sona BLW shares rise 3% on ₹149 crore capex approval to expand reducer gear capacity",
+        "source_url": "https://www.cnbctv18.com/market/sona-blw-share-price-149-crore-capex-plan-approval-reducer-gear-capacity-expansion-demand-impact-20061429.htm",
+        "source_name": "CNBC-TV18",
+        "materiality_max": 95,
+        "newest_source_at": "2026-12-28T06:55:42Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-28T08:18:32Z",
+        "updated_at": "2026-12-28T08:18:32Z",
+        "decay_at": "2026-12-29T18:55:42Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-29T18:55:42Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-d66f1bdd8f21",
         "idea_version": "IDEAV-903801b942ab47a6",
@@ -363678,79 +363751,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-a8adcaeff4e3",
-        "idea_version": "IDEAV-244ce3201fa6e15a",
-        "idea_version_started_at": "2026-12-15T16:44:41Z",
-        "ticker": "COR",
-        "company": "Cencora",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The $900M acquisition of EyeSouth expands Cencora's footprint in the high-margin specialty physician services market, providing a direct revenue stream from ophthalmology-focused practice management.",
-        "why_now": "The deal was officially announced as completed on 2026-12-15, allowing for immediate integration and earnings accretion.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-1766e919db6a"
-        ],
-        "primary_source_event_id": "EVT-1766e919db6a",
-        "source_headlines": [
-          "Cencora completes acquisition of EyeSouth for $900M"
-        ],
-        "source_headline": "Cencora completes acquisition of EyeSouth for $900M",
-        "source_url": "https://www.healthcaredive.com/news/cencora-completes-acquisition-of-eyesouth-for-900m/877365/",
-        "source_name": "Healthcare Dive",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-15T15:43:28Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-15T16:44:41Z",
-        "updated_at": "2026-12-15T16:44:41Z",
-        "decay_at": "2026-12-17T03:43:28Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-18T18:50:47Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-456abd25ab4c",
         "idea_version": "IDEAV-2fb76b4d56e9fd1f",
         "idea_version_started_at": "2026-12-15T11:11:51Z",
@@ -370892,7 +370892,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3754,
-    "live_count": 46,
+    "live_count": 45,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
