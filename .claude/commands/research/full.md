@@ -1172,6 +1172,11 @@ viol.extend(cgc.eval_ag_calibration_feedback_gate(_live_date, _calib_asof_live, 
 _bo_prior = cgc.find_prior_memory(os.path.dirname(os.path.abspath(run)), os.path.basename(os.path.normpath(run)), d, _live_date)
 _bo_conv = d.get("conviction") if _isnum(d.get("conviction")) else d.get("confidence_score")
 viol.extend(cgc.eval_bo_same_company_memory(_live_date, _bo_prior, body, dec, _bo_conv) or [])
+# check BU — the call must be measurable against the market (live pre-publish; mirrors eval.py check BU via the
+# same module). A blank `benchmark`, or an `entry_price` dated to a weekend or to no exact day, is frozen with the
+# record, so no later review can compute a benchmark-relative return: 11 of the 20 priced records on file at
+# landing are unscoreable for this reason. Uses `_live_date` for the same reason BO does.
+viol.extend(cgc.eval_bu_benchmark_measurable(_live_date, d) or [])
 if viol:
     banner = ("> ⚠️ **PROVISIONAL — the automated finish-gate found an integrity issue; this thesis was committed UNVERIFIED.**\n> "
               + "; ".join(viol) + "\n>\n> Resolve the flagged issue(s) before relying on these numbers — see each violation above for the required action. (CLAUDE.md §7/§10/§11/§13/§14/§21; finish-gate.)\n\n")
