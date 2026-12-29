@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T01:17:58Z",
+  "generated_at": "2026-12-29T01:24:13Z",
   "inbox": [
     {
       "inbox_id": "INB-20261229-081",
@@ -833,6 +833,55 @@
           "name": "Li Auto",
           "ticker": null,
           "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-085",
+      "headline": "Axis Bank reports cybersecurity incident, says no impact on operations",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/axis-bank-reports-cybersecurity-incident-says-no-impact-on-operations/articleshow/137125020.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T01:01:55Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Axis Bank reported a cybersecurity incident, which poses operational and reputational risk despite the claim of no impact.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Axis Bank reported a cybersecurity incident, which poses operational and reputational risk despite the claim of no impact.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Axis Bank",
+          "ticker": null,
+          "listing_country": "IN"
         }
       ],
       "size_bucket": "large",
@@ -1908,55 +1957,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-040",
-      "headline": "Banco Macro S.A. Reports Relevant Event Regarding Share Acquisition",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/banco-macro-sa-reports-relevant-event-regarding-share-acquisition-11",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T00:08:42Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Banco Macro S.A. reported a relevant event regarding share acquisition.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 73,
-      "triage_reason": "Banco Macro S.A. reported a relevant event regarding share acquisition.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "ownership_activist",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Banco Macro S.A.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -370192,9 +370192,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 590,
-    "news_picked_today": 87,
-    "news_dropped_today": 304
+    "news_seen_today": 658,
+    "news_picked_today": 92,
+    "news_dropped_today": 333
   },
   "book_momentum": {
     "live_count": 8,
