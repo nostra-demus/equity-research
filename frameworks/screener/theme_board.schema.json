@@ -138,6 +138,12 @@
         { "if": { "properties": { "basis": { "const": "source" } } }, "then": { "properties": { "source_refs": { "minItems": 1 } } } }
       ]
     },
+    "hype_slot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["phase", "position"],
+      "properties": { "phase": { "$ref": "#/definitions/phase" }, "position": { "$ref": "#/definitions/position" } }
+    },
     "theme_hype": {
       "type": "object",
       "additionalProperties": false,
@@ -147,14 +153,25 @@
         "position": { "$ref": "#/definitions/position" },
         "basis": {
           "type": "string",
-          "enum": ["gartner", "inference"],
-          "description": "gartner = the theme IS a technology Gartner places, and the phase is copied from that placement. inference = the engine's own read of where the investor story stands; it is not Gartner's view and is always shown labelled."
+          "enum": ["gartner", "inference", "combined"],
+          "description": "combined = the best guess worked out from every firm's reading named in reading_refs plus our own reading (one vote per firm, weighted median; the checker recomputes it). inference = our own read only, because no firm places the theme; always shown labelled. gartner = older boards only: the phase is copied from one Gartner placement."
         },
-        "gartner_ref": { "$ref": "#/definitions/id", "description": "The hype_cycle_reference.placements[].technology_id this theme is tied to. Required when basis is gartner; optional context when basis is inference." },
+        "reading_refs": { "type": "array", "minItems": 1, "maxItems": 20, "uniqueItems": true, "items": { "$ref": "#/definitions/id" }, "description": "The hype_cycle_reference.placements[].reading_id this theme's position is worked out from. Required when basis is combined." },
+        "own_reading": { "$ref": "#/definitions/hype_slot", "description": "Our own read of the investor sources by the rubric in THEME_BOARD.md §7. One vote among the firms." },
+        "range": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["low", "high"],
+          "description": "The earliest and the latest vote, ours included.",
+          "properties": { "low": { "$ref": "#/definitions/hype_slot" }, "high": { "$ref": "#/definitions/hype_slot" } }
+        },
+        "agreement": { "type": "string", "enum": ["agree", "mixed", "split", "single"], "description": "Derived from the range: single = only one firm places it; agree = 3 slots or fewer apart; mixed = 4 to 6; split = more." },
+        "gartner_ref": { "$ref": "#/definitions/id", "description": "Older boards only: the hype_cycle_reference.placements[].technology_id this theme is tied to. Required when basis is gartner; optional context when basis is inference." },
         "rationale": { "type": "string", "minLength": 20, "maxLength": 420 }
       },
       "allOf": [
-        { "if": { "properties": { "basis": { "const": "gartner" } } }, "then": { "required": ["gartner_ref"] } }
+        { "if": { "properties": { "basis": { "const": "gartner" } } }, "then": { "required": ["gartner_ref"] } },
+        { "if": { "properties": { "basis": { "const": "combined" } } }, "then": { "required": ["reading_refs", "own_reading", "range", "agreement"] } }
       ]
     },
     "theme": {
@@ -195,7 +212,14 @@
         "publisher": { "type": "string", "minLength": 2, "maxLength": 80 },
         "published": { "$ref": "#/definitions/loose_date" },
         "url": { "$ref": "#/definitions/https_url" },
-        "access": { "type": "string", "enum": ["paywalled", "public"], "description": "paywalled = only the title and summary are free; placements then come from dated secondary reports." }
+        "access": { "type": "string", "enum": ["paywalled", "public"], "description": "paywalled = only the title and summary are free; placements then come from dated secondary reports." },
+        "kind": {
+          "type": "string",
+          "enum": ["hype_cycle", "maturity_survey", "technology_radar", "market_positioning", "data_check"],
+          "description": "hype_cycle = the firm publishes a hype-cycle chart. maturity_survey = it scores or surveys how far a technology has come. technology_radar = adopt / trial / assess / hold rings. market_positioning = how investors hold or fear something. data_check = official or company data that tests whether a story is true."
+        },
+        "scale": { "type": "string", "pattern": "^[a-z0-9_]{2,40}$", "description": "The scale in frameworks/screener/hype_scales.json that turns this firm's words into our phases. Not used for kind hype_cycle." },
+        "scale_note": { "type": "string", "minLength": 20, "maxLength": 420, "description": "One plain sentence for the reader: how this firm's scale maps to our five phases." }
       }
     },
     "hype_placement": {
@@ -211,9 +235,13 @@
         "report_id": { "$ref": "#/definitions/id" },
         "evidence": {
           "type": "string",
-          "enum": ["gartner_page", "secondary_report"],
-          "description": "gartner_page = read on a free Gartner page. secondary_report = a dated third-party description of Gartner's chart; shown labelled as unverified."
+          "enum": ["gartner_page", "secondary_report", "publisher_page"],
+          "description": "gartner_page = read on a free Gartner page. publisher_page = read on the firm's own free page. secondary_report = a dated third-party description or copy of the firm's work; shown labelled as unverified."
         },
+        "reading_id": { "$ref": "#/definitions/id", "description": "Unique id of this row. One row = one firm's reading of one subject, so technology_id may repeat when every row carries a reading_id." },
+        "stage_in_source": { "type": "string", "minLength": 4, "maxLength": 200, "description": "What the firm itself said, in its own scale and with its number: '3 of 5, piloting' or 'net 42% overweight, up from 34%'." },
+        "mapping": { "type": "string", "enum": ["own_hype_cycle", "translated"], "description": "own_hype_cycle = the firm drew it on a hype cycle (counts double). translated = its scale was mapped to our phases through scale_step (counts once)." },
+        "scale_step": { "type": "string", "pattern": "^[a-z0-9_]{2,40}$", "description": "The step of the report's scale this row sits on. Fixes the phase and position of a translated row." },
         "source_name": { "type": "string", "minLength": 2, "maxLength": 80 },
         "url": { "$ref": "#/definitions/https_url" },
         "published": { "$ref": "#/definitions/loose_date" },
