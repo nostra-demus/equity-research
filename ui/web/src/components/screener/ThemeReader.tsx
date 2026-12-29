@@ -1,7 +1,9 @@
 // One theme, read top to bottom: what it says, who gains and who loses, the companies the sources name,
-// who says what (with their own words and links), what would change it, and where it sits on the hype
-// cycle. Everything on this page is copied from the published board — the reader adds no claim of its own.
-// A row the sources did not state is tagged "Our inference", exactly as the board marks it.
+// who says what (with their own words and links), and where it sits on the hype cycle. Everything on this
+// page is copied from the published board — the reader adds no claim of its own. A row the sources did not
+// state is tagged "Our inference", exactly as the board marks it.
+// The board also records what would change each theme (`what_would_change_it`). The page does not show it:
+// the owner asked for that section to be taken off (2026-12-29). The data is still gathered and checked.
 
 import { useMemo, useState } from 'react'
 import { useStore } from '../../lib/store'
@@ -21,7 +23,6 @@ const SECTIONS = [
   { id: 'sectors', label: 'Who gains, who loses' },
   { id: 'companies', label: 'Companies named' },
   { id: 'views', label: 'Who says what' },
-  { id: 'triggers', label: 'What would change it' },
   { id: 'hype', label: 'Hype cycle' },
 ] as const
 
@@ -270,18 +271,6 @@ export function ThemeReader({ board, theme, number, tally, numbers, tallies, pre
           ))}
         </div>
         {groups.map((g) => <ViewGroupBlock key={g.kind} group={g} filter={filter} />)}
-      </section>
-
-      <section id="treader-triggers" className="treader__section">
-        <h3>What would change it</h3>
-        <ul className="treader__triggers">
-          {theme.what_would_change_it.map((t, i) => (
-            <li key={i}>
-              <p>{t.trigger}</p>
-              <Basis basis={t.basis} refs={t.source_refs} sources={board.sources} />
-            </li>
-          ))}
-        </ul>
       </section>
 
       <section id="treader-hype" className="treader__section">
