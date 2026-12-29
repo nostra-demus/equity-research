@@ -1,6 +1,8 @@
 // Commodity pulse (news/commodity-pulse.ts) — the per-subject snapshot behind /api/swarm/pulse.
-// Tests the pure parsers (CNBC restQuote batch rows with comma-thousands numbers, CFTC COT market
-// resolution, the recurring-reports calendar with a frozen clock), config sanitization (hosts can
+// Tests the pure parsers (CNBC restQuote batch rows with comma-thousands numbers, CFTC COT rows matched on
+// the exact contract code and ranked against three years, the recurring-reports calendar with a frozen
+// clock), the reads a tile is made of (the move of a settled session, the year, tight-or-plentiful),
+// config sanitization (hosts can
 // never come from config), the shipped frameworks/commodity/pulse_sources.json shape, and the full
 // getPulse flow with injected deps: happy path, honest absence (a dead-contract row like @ALI.1, a
 // symbol missing from a good batch, unmatched COT market, null previous close → null change),
@@ -9,6 +11,7 @@
 // no network. Run: npx tsx test/commodity-pulse.test.ts
 process.env.ENGINE_ACTIVITY_LOG_DISABLED = '1'
 import assert from 'node:assert/strict'
+import { mock } from 'node:test'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -24,8 +27,15 @@ import {
   nextReports,
   buildCotUrl,
   buildCnbcQuoteUrl,
+  readCurve,
+  readTrend,
+  withSettledMove,
+  yearOutSymbols,
+  type CnbcQuote,
   type PulseDeps,
+  type PulsePrice,
 } from '../src/news/commodity-pulse'
+import { buildCnbcYearChartUrl, parseCnbcBars } from '../src/news/cnbc-quote'
 
 let passed = 0
 async function check(name: string, fn: () => void | Promise<void>): Promise<void> {
@@ -65,8 +75,9 @@ const cnbcBody = (rows: unknown) => JSON.stringify({ FormattedQuoteResult: { For
 await check('parseCnbcQuotes strips comma thousands separators and normalizes last_time to ISO UTC', () => {
   const m = parseCnbcQuotes(JSON.parse(cnbcBody([GC_ROW, SB_ROW])))
   assert.equal(m.size, 2)
-  assert.deepEqual(m.get('@GC.1'), { symbol: '@GC.1', last: 3340.5, prevClose: 3325.0, asOf: '2026-07-08T11:59:02.000Z', name: "Gold COMEX (Aug'26)" })
-  assert.deepEqual(m.get('@SB.1'), { symbol: '@SB.1', last: 14.86, prevClose: null, asOf: '2026-07-08T11:59:02.000Z', name: "Sugar #11 (Oct'26)" }, 'missing previous_day_closing → null, not 0')
+  const noSettle = { settlePrice: null, settleDate: null, expirationDate: null, settled: false }
+  assert.deepEqual(m.get('@GC.1'), { symbol: '@GC.1', last: 3340.5, prevClose: 3325.0, asOf: '2026-07-08T11:59:02.000Z', name: "Gold COMEX (Aug'26)", ...noSettle })
+  assert.deepEqual(m.get('@SB.1'), { symbol: '@SB.1', last: 14.86, prevClose: null, asOf: '2026-07-08T11:59:02.000Z', name: "Sugar #11 (Oct'26)", ...noSettle }, 'missing previous_day_closing → null, not 0')
 })
 
 await check('parseCnbcQuotes: a dead-contract row (no usable last) gets NO entry — honest absence', () => {
@@ -88,39 +99,124 @@ await check('parseCnbcQuotes: a single bare FormattedQuote object (not array) st
 
 // ---- pure parser: CFTC COT rows ----
 
-const gold = (date: string, long: string, short: string, market = 'GOLD - COMMODITY EXCHANGE INC.') => ({
-  market_and_exchange_names: market,
+const gold = (date: string, long: string, short: string, open = '500000', code = '088691') => ({
+  market_and_exchange_names: 'GOLD - COMMODITY EXCHANGE INC.',
+  cftc_contract_market_code: code,
   report_date_as_yyyy_mm_dd: `${date}T00:00:00.000`,
   m_money_positions_long_all: long,
   m_money_positions_short_all: short,
+  open_interest_all: open,
 })
 const COT_ROWS = [gold('2026-07-07', '250000', '50000'), gold('2026-06-30', '240000', '60000')]
+const dayBefore = (iso: string, days: number) => new Date(Date.parse(iso) - days * 86_400_000).toISOString().slice(0, 10)
 
-await check('parseCotRows: net from latest report, prev/change from the prior one, case-insensitive match', () => {
-  const cot = parseCotRows(COT_ROWS, 'gold - commodity exchange')
-  assert.ok(cot)
-  assert.equal(cot!.market, 'GOLD - COMMODITY EXCHANGE INC.')
-  assert.equal(cot!.managed_money_net, 200000)
-  assert.equal(cot!.prev_net, 180000)
-  assert.equal(cot!.change, 20000)
-  assert.equal(cot!.report_date, '2026-07-07')
-  assert.equal(cot!.source, 'cftc')
+await check('parseCotRows: net from latest report, prev/change from the prior one', () => {
+  const cot = parseCotRows(COT_ROWS, '088691', WED)
+  assert.deepEqual(cot, {
+    market: 'GOLD - COMMODITY EXCHANGE INC.', managed_money_net: 200000, prev_net: 180000, change: 20000,
+    report_date: '2026-07-07', source: 'cftc', net_share_pct: 40, percentile: null, weeks: 2,
+  }, 'two weeks of history cannot rank anything, so the rank is null')
 })
 
-await check('parseCotRows prefers the market that STARTS WITH the substring over a contains-only match', () => {
-  const rows = [...COT_ROWS, gold('2026-07-07', '9000', '1000', 'E-MICRO GOLD - COMMODITY EXCHANGE INC.')]
-  const cot = parseCotRows(rows, 'GOLD - COMMODITY EXCHANGE')
-  assert.equal(cot!.market, 'GOLD - COMMODITY EXCHANGE INC.', 'the e-micro distractor is not picked')
-  assert.equal(cot!.managed_money_net, 200000)
+await check('parseCotRows takes only the exact contract, however alike the names are', () => {
+  const rows = [...COT_ROWS, gold('2026-07-07', '9000', '1000', '20000', '088695')]
+  assert.equal(parseCotRows(rows, '088691', WED)!.managed_money_net, 200000)
+  assert.equal(parseCotRows(rows, '088695', WED)!.managed_money_net, 8000)
+  assert.equal(parseCotRows(COT_ROWS, '080732', WED), null)
 })
 
-await check('parseCotRows: honest nulls — single report (no prev), no match, non-array input', () => {
-  const one = parseCotRows([gold('2026-07-07', '100', '40')], 'GOLD')
+await check('parseCotRows ranks the share of open contracts, not the raw count', () => {
+  // 120 weeks at 10% net of a 100k market, then 12k net of a 400k market: the biggest count, the smallest share
+  const rows = Array.from({ length: 120 }, (_, i) => gold(dayBefore('2026-06-30', i * 7), '11000', '1000', '100000'))
+  const cot = parseCotRows([gold('2026-07-07', '13000', '1000', '400000'), ...rows], '088691', WED)!
+  assert.equal(cot.net_share_pct, 3)
+  assert.equal(cot.weeks, 121)
+  assert.equal(cot.percentile, 1, 'the lowest share of the window')
+})
+
+await check('parseCotRows: honest nulls — single report, a contract no longer reported, non-array input', () => {
+  const one = parseCotRows([gold('2026-07-07', '100', '40')], '088691', WED)
   assert.equal(one!.managed_money_net, 60)
   assert.equal(one!.prev_net, null)
   assert.equal(one!.change, null)
-  assert.equal(parseCotRows(COT_ROWS, 'SUGAR NO. 11'), null)
-  assert.equal(parseCotRows({ not: 'an array' }, 'GOLD'), null)
+  assert.equal(parseCotRows([gold('2026-05-26', '100', '40')], '088691', WED), null, 'six weeks old is not a current position')
+  assert.equal(parseCotRows({ not: 'an array' }, '088691', WED), null)
+})
+
+// ---- the reads a tile is made of ----
+
+// A real row shape (WTI, evening of 2026-10-01: the day has settled and the next session is trading).
+const CL_ROW = {
+  symbol: '@CL.1', name: "WTI Crude (Nov'26)", last: '93.01', previous_day_closing: '92.87', last_time: '2026-10-01T18:41:09.000-0400',
+  settlePrice: '92.87', settleDate: '2026-10-01', expiration_date: '2026-10-20',
+}
+const quote = (row: object) => [...parseCnbcQuotes(JSON.parse(cnbcBody([row]))).values()][0]
+
+await check('a quote knows whether its session has settled', () => {
+  assert.equal(quote(CL_ROW).settled, false, 'evening trade on the settlement date belongs to the next session')
+  assert.equal(quote({ ...CL_ROW, last_time: '2026-10-01T13:29:00.000-0400' }).settled, true, 'the same date before the close')
+  assert.equal(quote({ ...CL_ROW, last_time: '2026-10-01' }).settled, true, 'a bare date is a close')
+  assert.equal(quote({ ...CL_ROW, last_time: '2026-10-02T03:10:00.000-0400' }).settled, false, 'the next morning is live')
+  assert.equal(quote({ ...CL_ROW, settleDate: undefined }).settled, false)
+})
+
+await check('parseCnbcBars: dated closes, oldest first; no-price markers and junk are dropped', () => {
+  const bar = (tradeTime: string, close: string) => ({ tradeTime, close, tradeTimeinMills: 0 })
+  const bars = parseCnbcBars({ barData: { priceBars: [bar('20261228000000', '5,637'), bar('20261224000000', '5700.0000'), bar('20261223000000', '-9999401.0000'), { close: '1' }] } })
+  assert.deepEqual(bars, [{ date: '2026-12-24', close: 5700 }, { date: '2026-12-28', close: 5637 }])
+  assert.deepEqual(parseCnbcBars('garbage'), [])
+  assert.equal(buildCnbcYearChartUrl('@CC.1'), 'https://ts-api.cnbc.com/harmony/app/charts/1Y.json?symbol=%40CC.1')
+})
+
+const price = (over: Partial<PulsePrice> = {}): PulsePrice => ({
+  symbol: '@CC.1', last: 5637, prev_close: null, change_pct: null, unit: 'USD/t', as_of: '2026-12-28T18:29:00.000Z', source: 'cnbc',
+  settled: true, settle_date: '2026-12-28', contract_since: null, ...over,
+})
+const year = (first: number, last: number, end = '2026-12-28'): { date: string; close: number }[] =>
+  Array.from({ length: 366 }, (_, i) => ({ date: dayBefore(end, 365 - i), close: first + ((last - first) * i) / 365 }))
+
+await check('withSettledMove: a finished day is measured from the close before it', () => {
+  const bars = [{ date: '2026-12-24', close: 5700 }, { date: '2026-12-28', close: 5637 }]
+  const moved = withSettledMove(price(), bars)
+  assert.equal(moved.prev_close, 5700)
+  assert.equal(moved.change_pct, -1.11)
+  assert.equal(withSettledMove(price(), undefined).change_pct, null, 'no closes → no claim')
+  assert.equal(withSettledMove(price(), [{ date: '2026-12-15', close: 5700 }]).change_pct, null, 'a close from another week is not the one before')
+  const wed = price({ last: 110, settle_date: '2026-12-16' })
+  const mon = { date: '2026-12-14', close: 100 }
+  assert.equal(withSettledMove(wed, [mon]).change_pct, null, 'Tuesday is missing: two days are never shown as one')
+  assert.equal(withSettledMove(price(), [bars[0]]).change_pct, null, 'the closes stop before the session: a holiday and a missing day look the same')
+  assert.equal(withSettledMove(price({ settle_date: '2026-12-21' }), [{ date: '2026-12-18', close: 5700 }]).change_pct, -1.11, 'only a weekend in between')
+  assert.equal(withSettledMove(price({ contract_since: '2026-12-25' }), bars).change_pct, null, 'the step between two contracts is not a price move')
+  assert.equal(withSettledMove(price({ contract_since: '2026-12-24' }), bars).change_pct, -1.11)
+  const live = price({ settled: false, prev_close: 5700, change_pct: -1.11 })
+  assert.equal(withSettledMove(live, bars), live)
+})
+
+await check('readTrend: a year ending at the current price, or nothing', () => {
+  const t = readTrend(price(), year(6000, 5650))!
+  assert.equal(t.from, '2025-12-28')
+  assert.equal(t.change_pct, -6.05)
+  assert.ok(t.points.length <= 61)
+  assert.equal(t.points[0], 6000)
+  assert.equal(t.points.at(-1), 5637, 'the line ends where the price is')
+  assert.equal(readTrend(price(), year(6000, 5650).slice(60)), undefined, 'ten months is not a year')
+  assert.equal(readTrend(price(), year(6000, 5650, '2026-12-10')), undefined, 'closes that stopped weeks ago')
+  assert.equal(readTrend(price(), year(60, 56.5)), undefined, 'closes in another unit')
+})
+
+await check('readCurve compares the same delivery month a year apart, both settled the same day', () => {
+  const front = quote(CL_ROW)
+  const far = (settlePrice: string, over: object = {}): CnbcQuote =>
+    quote({ ...CL_ROW, symbol: '@CL.13', name: "WTI Crude (Nov'27)", settlePrice, expiration_date: '2027-10-20', ...over })
+  assert.deepEqual(readCurve(front, [far('74.30')]), { state: 'tight', spread_pct: 24.99, near: "WTI Crude (Nov'26)", far: "WTI Crude (Nov'27)", settle_date: '2026-10-01' })
+  assert.equal(readCurve(front, [far('97.00')])!.state, 'plentiful')
+  assert.equal(readCurve(front, [far('93.50')])!.state, 'balanced')
+  assert.equal(readCurve(front, [far('74.30', { settleDate: '2026-09-30' })]), undefined, 'two different days')
+  assert.equal(readCurve(front, [far('74.30', { expiration_date: '2027-08-20' })]), undefined, 'another season')
+  assert.equal(readCurve(front, [undefined]), undefined)
+  assert.deepEqual(yearOutSymbols('@CL.1', 12), ['@CL.12', '@CL.13', '@CL.14'])
+  assert.deepEqual(yearOutSymbols('@SB.1', 4), ['@SB.4', '@SB.5', '@SB.6'])
 })
 
 // ---- pure parser: the recurring-reports calendar (frozen Wednesday) ----
@@ -171,18 +267,22 @@ await check('loadPulseConfig ignores any value containing :// — hosts can neve
   fs.writeFileSync(file, JSON.stringify({
     cot_dataset: 'https://evil.example/resource/x.json',
     subjects: {
-      GOLD: { cnbc: 'https://evil.example/gc', unit: 'USD/troy oz', cot_market_contains: 'GOLD - COMMODITY EXCHANGE' },
-      SUGAR: { cnbc: '@sb.1', unit: 'US¢/lb', cot_market_contains: 'SUGAR NO. 11' },
+      GOLD: { cnbc: 'https://evil.example/gc', unit: 'USD/troy oz', cot_code: '088691' },
+      SUGAR: { cnbc: '@sb.1', unit: 'US¢/lb', cot_code: "0') OR 1=1", contracts_per_year: 99 },
     },
   }))
   const cfg = loadPulseConfig(file)
   assert.ok(cfg)
   assert.equal(cfg!.subjects.GOLD.cnbc, undefined, 'a URL-shaped symbol is dropped')
-  assert.equal(cfg!.subjects.GOLD.cotMarketContains, 'GOLD - COMMODITY EXCHANGE')
+  assert.equal(cfg!.subjects.GOLD.cotCode, '088691')
+  assert.equal(cfg!.subjects.SUGAR.cotCode, undefined, 'a contract code is quoted into the query, so only plain codes pass')
+  assert.equal(cfg!.subjects.SUGAR.contractsPerYear, undefined)
   assert.equal(cfg!.subjects.SUGAR.cnbc, '@SB.1', 'symbols normalize to CNBC uppercase')
   assert.equal(cfg!.cotResource, '/resource/72hh-3qpy.json', 'a ://-carrying dataset falls back to the default resource')
   assert.equal(loadPulseConfig(path.join(dir, 'missing.json')), null)
-  assert.ok(buildCotUrl('2026-06-17', cfg!.cotResource).startsWith('https://publicreporting.cftc.gov/resource/72hh-3qpy.json?'))
+  const cot = new URL(buildCotUrl('2026-06-17', ['088691', '067651'], cfg!.cotResource))
+  assert.equal(cot.origin + cot.pathname, 'https://publicreporting.cftc.gov/resource/72hh-3qpy.json')
+  assert.equal(cot.searchParams.get('$where'), "report_date_as_yyyy_mm_dd > '2026-06-17' AND cftc_contract_market_code in('088691','067651')")
   assert.equal(
     buildCnbcQuoteUrl(['@GC.1', '@SB.1']),
     'https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=%40GC.1%7C%40SB.1&requestMethod=itv&noform=1&partnerId=2&fund=1&output=json',
@@ -200,13 +300,14 @@ await check('the shipped frameworks/commodity/pulse_sources.json carries all 12 
     assert.ok(src.cnbc, `${s} has a CNBC symbol`)
     assert.match(src.cnbc!, /^@[A-Z0-9.]+$/, `${s} symbol looks like a CNBC front-month symbol`)
     assert.ok(src.unit, `${s} has a quote unit`)
-    assert.ok(src.cotMarketContains, `${s} has a COT market substring`)
+    assert.ok(src.group, `${s} has a heading`)
+    if (s !== 'ALUMINIUM') assert.ok(src.cotCode, `${s} has a CFTC contract code`)
   }
   assert.equal(cfg!.subjects.GOLD.cnbc, '@GC.1')
   assert.equal(cfg!.subjects.WHEAT.cnbc, '@W.1')
   assert.equal(cfg!.subjects.ALUMINIUM.cnbc, '@ALI.1', 'kept as the seed even though currently a dead contract')
-  // live-verified 2026-07-11: bare "NATURAL GAS" matches nothing — the NYMEX Henry Hub row is "NAT GAS NYME"
-  assert.equal(cfg!.subjects['NATURAL-GAS'].cotMarketContains, 'NAT GAS NYME')
+  assert.equal(cfg!.subjects['CRUDE-OIL'].cotCode, '067651', 'NYMEX WTI, the contract the price comes from — not ICE Europe WTI')
+  assert.equal(cfg!.subjects.GOLD.contractsPerYear, undefined, "gold's futures gap follows interest rates, not supply")
   assert.equal(cfg!.cotResource, '/resource/72hh-3qpy.json')
 })
 
@@ -220,9 +321,9 @@ function makeRepo(): string {
     price_source: 'cnbc',
     cot_dataset: 'publicreporting.cftc.gov/resource/72hh-3qpy.json',
     subjects: {
-      GOLD: { cnbc: '@GC.1', unit: 'USD/troy oz', cot_market_contains: 'GOLD - COMMODITY EXCHANGE' },
-      'NATURAL-GAS': { cnbc: '@NG.1', unit: 'USD/MMBtu', cot_market_contains: 'NAT GAS NYME' },
-      SUGAR: { cnbc: '@SB.1', unit: 'US¢/lb', cot_market_contains: 'SUGAR NO. 11' },
+      GOLD: { cnbc: '@GC.1', unit: 'USD/troy oz', group: 'Metals', cot_code: '088691' },
+      'NATURAL-GAS': { cnbc: '@NG.1', unit: 'USD/MMBtu', contracts_per_year: 12, cot_code: '023651' },
+      SUGAR: { cnbc: '@SB.1', unit: 'US¢/lb', contracts_per_year: 4, cot_code: '080732' },
     },
   }))
   fs.writeFileSync(path.join(fw, 'COMMODITY_PROFILES.md'), [
@@ -260,7 +361,7 @@ function makeManifest(id: string) {
 }
 
 function makeFetch() {
-  const calls = { cnbc: 0, cftc: 0 }
+  const calls = { cnbc: 0, cftc: 0, chart: 0 }
   const state = { fail: false }
   const fetchFn = (async (input: any) => {
     const url = String(input)
@@ -277,6 +378,11 @@ function makeFetch() {
       calls.cftc++
       if (state.fail) throw new Error('stub network down')
       return new Response(JSON.stringify(COT_ROWS), { status: 200 })
+    }
+    if (host === 'ts-api.cnbc.com') {
+      calls.chart++
+      if (state.fail || !url.includes('%40GC.1')) return new Response('Access Denied', { status: 403 })
+      return new Response(JSON.stringify({ barData: { priceBars: year(2900, 3325, '2026-07-07').map((b) => ({ tradeTime: `${b.date.replaceAll('-', '')}000000`, close: b.close.toFixed(4) })) } }), { status: 200 })
     }
     throw new Error(`unexpected url: ${url}`)
   }) as typeof fetch
@@ -315,11 +421,15 @@ await check('getPulse happy path: prices, COT, reports, verdict — and honest a
   assert.deepEqual(goldSub.price, {
     symbol: '@GC.1', last: 3340.5, prev_close: 3325, change_pct: 0.47,
     unit: 'USD/troy oz', as_of: '2026-07-08T11:59:02.000Z', source: 'cnbc', label: "Gold COMEX (Aug'26)",
+    settled: false, settle_date: null, contract_since: null,
   }, 'comma-separated strings parsed; change recomputed from last/prev; contract label carried')
   assert.deepEqual(goldSub.cot, {
     market: 'GOLD - COMMODITY EXCHANGE INC.', managed_money_net: 200000, prev_net: 180000,
-    change: 20000, report_date: '2026-07-07', source: 'cftc',
+    change: 20000, report_date: '2026-07-07', source: 'cftc', net_share_pct: 40, percentile: null, weeks: 2,
   })
+  assert.equal(goldSub.group, 'Metals')
+  assert.equal(goldSub.trend!.change_pct, 15.19, 'a year of closes, ending at the live price')
+  assert.equal(snap!.subjects.SUGAR.trend, undefined, 'a refused chart is an absent line, and nothing else is lost')
   assert.deepEqual(goldSub.reports, [
     { name: 'weekly CFTC COT (Fridays)', cadence: 'weekly', next: '2026-07-10' },
     { name: 'USDA WASDE (monthly)', cadence: 'monthly', next: null },
@@ -330,6 +440,7 @@ await check('getPulse happy path: prices, COT, reports, verdict — and honest a
   assert.deepEqual(sugar.price, {
     symbol: '@SB.1', last: 14.86, prev_close: null, change_pct: null,
     unit: 'US¢/lb', as_of: '2026-07-08T11:59:02.000Z', source: 'cnbc', label: "Sugar #11 (Oct'26)",
+    settled: false, settle_date: null, contract_since: null,
   }, 'null previous close → change_pct null, never a fake 0-based move')
   assert.equal(sugar.cot, undefined, 'no matching COT market → omitted')
   assert.equal(sugar.reports, undefined, 'no profile section → omitted')
@@ -431,6 +542,85 @@ await check('getPulse single-flight: two concurrent calls share ONE fetch per so
   assert.equal(f2.calls.cnbc, 1, 'one batch call for two concurrent callers')
   assert.equal(f2.calls.cftc, 1, 'one CFTC fetch for two concurrent callers')
   assert.deepEqual(a!.subjects.GOLD.price, b!.subjects.GOLD.price)
+})
+
+await check('a settled session shows its own move, not the 0% of a close compared with itself', async () => {
+  // Cocoa on 2026-12-28 as CNBC serves it that evening: last, settlement and "previous close" are one number.
+  const evening = Date.parse('2026-12-29T00:33:00Z')
+  const cocoa = {
+    symbol: '@CC.1', name: "Cocoa (Mar'27)", last: '5,637', previous_day_closing: '5,637', last_time: '2026-12-28T13:29:00.000-0500',
+    settlePrice: '5,637', settleDate: '2026-12-28', expiration_date: '2027-03-15',
+  }
+  const repo5 = makeRepo()
+  fs.writeFileSync(path.join(repo5, 'frameworks', 'commodity', 'pulse_sources.json'), JSON.stringify({ subjects: { COCOA: { cnbc: '@CC.1', unit: 'USD/t' } } }))
+  let chartUp = false
+  let charts = 0
+  const fetchFn = (async (input: any) => {
+    if (new URL(String(input)).host !== 'ts-api.cnbc.com') return new Response(cnbcBody([cocoa]), { status: 200 })
+    charts++
+    if (!chartUp) return new Response('Access Denied', { status: 403 })
+    const closes = [...year(6231, 5700, '2026-12-24'), { date: '2026-12-28', close: 5637 }]
+    return new Response(JSON.stringify({ barData: { priceBars: closes.map((b) => ({ tradeTime: `${b.date.replaceAll('-', '')}000000`, close: String(b.close) })) } }), { status: 200 })
+  }) as typeof fetch
+  const read = async (ms: number) => (await getPulse('pulse-settled', { manifest: makeManifest('pulse-settled'), fetchFn, now: at(ms), stateDir: tmpState, repoRoot: repo5 }))!.subjects.COCOA
+  const tmpState = tmp()
+
+  const first = await read(evening)
+  assert.equal(first.price!.settled, true)
+  assert.equal(first.price!.change_pct, null, 'without the close before it, the move is unknown, never 0%')
+  const asked = charts
+  await read(evening + 60_000)
+  assert.equal(charts, asked, 'a chart service that refused is not asked again on every poll')
+
+  chartUp = true
+  const later = await read(evening + PRICE_TTL_MS + 60_000)
+  assert.equal(charts, asked + 1)
+  assert.equal(later.price!.prev_close, 5700)
+  assert.equal(later.price!.change_pct, -1.11)
+  assert.equal(later.trend!.points.at(-1), 5637)
+})
+
+await check('a source that hangs costs the tile its own line, never the prices', async () => {
+  const read = async (hang: string, waitMs: number) => {
+    const id = `pulse-hang-${hang}`
+    const { fetchFn } = makeFetch()
+    let release = () => {}
+    const gate = new Promise<void>((done) => { release = done })
+    const slow = (async (input: any, init: any) => { if (new URL(String(input)).host === hang) await gate; return fetchFn(input, init) }) as typeof fetch
+    const d: PulseDeps = { manifest: makeManifest(id), fetchFn: slow, now: at(T0), stateDir: tmp(), repoRoot: makeRepo() }
+    mock.timers.enable({ apis: ['setTimeout'] })
+    try {
+      const pending = getPulse(id, d)
+      await new Promise((r) => setImmediate(r))
+      await new Promise((r) => setImmediate(r))
+      mock.timers.tick(waitMs)
+      const early = (await pending)!
+      release()
+      for (let i = 0; i < 5; i++) { await new Promise((r) => setImmediate(r)); mock.timers.tick(500) }
+      return { early, later: (await getPulse(id, d))! }
+    } finally { mock.timers.reset() }
+  }
+  const chart = await read('ts-api.cnbc.com', 3_000)
+  assert.equal(chart.early.subjects.GOLD.price!.last, 3340.5)
+  assert.equal(chart.early.subjects.GOLD.trend, undefined)
+  assert.equal(chart.later.subjects.GOLD.trend!.change_pct, 15.19, 'the late answer is kept for the next read')
+  const funds = await read('publicreporting.cftc.gov', 12_000)
+  assert.equal(funds.early.subjects.GOLD.price!.last, 3340.5)
+  assert.equal(funds.early.subjects.GOLD.cot, undefined)
+  assert.equal(funds.early.stale, true)
+  assert.equal(funds.later.subjects.GOLD.cot!.managed_money_net, 200000)
+})
+
+await check('positions saved before they were matched by contract code are read again, not shown', async () => {
+  const state6 = tmp()
+  const id = 'pulse-old-cots'
+  const old = { market: 'CRUDE OIL, LIGHT SWEET-WTI - ICE FUTURES EUROPE', managed_money_net: 1, prev_net: null, change: null, report_date: '2026-07-07', source: 'cftc' }
+  fs.writeFileSync(path.join(state6, 'commodity-pulse.json'), JSON.stringify({ [id]: { priceAt: T0, prices: {}, cotAt: T0, cots: { GOLD: old } } }))
+  const f6 = makeFetch()
+  const snap = await getPulse(id, { manifest: makeManifest(id), fetchFn: f6.fetchFn, now: at(T0), stateDir: state6, repoRoot: makeRepo() })
+  assert.equal(f6.calls.cnbc, 0, 'the saved file was read: its fresh price half is reused')
+  assert.equal(f6.calls.cftc, 1)
+  assert.equal(snap!.subjects.GOLD.cot!.managed_money_net, 200000)
 })
 
 await check('headless refresh fails closed before replacing the mutable cache when price history cannot be archived', async () => {

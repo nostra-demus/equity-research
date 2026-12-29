@@ -1,0 +1,437 @@
+{
+ "_note": "Real figures of 28-29 Dec 2026: prices, day and year moves (tradingeconomics.com), monthly averages for the year's lines (FRED), fund positions (CFTC, 21 Dec). SAMPLES, not real: every price.curve, and the two verdicts. Percentiles are null where they were not worked out.",
+ "swarm": "commodity",
+ "as_of": "2026-12-29T01:55:00.000Z",
+ "stale": false,
+ "subjects": {
+  "CRUDE-OIL": {
+   "subject": "CRUDE-OIL",
+   "group": "Energy",
+   "price": {
+    "symbol": "@CL.1",
+    "last": 80.03,
+    "prev_close": 79.8942,
+    "change_pct": 0.17,
+    "unit": "USD/bbl",
+    "source": "cnbc",
+    "as_of": "2026-12-29T01:50:00.000Z",
+    "settled": false,
+    "settle_date": "2026-12-28",
+    "contract_since": null,
+    "curve": {
+     "state": "tight",
+     "spread_pct": 6.4,
+     "near": "front month",
+     "far": "the same month a year later",
+     "settle_date": "2026-12-28"
+    }
+   },
+   "trend": {
+    "points": [57.97, 60.04, 64.51, 91.38, 100.32, 102.13, 84.81, 80.46, 83.9, 97.31, 102.07, 89.38, 80.03],
+    "from": "2025-12-29",
+    "change_pct": 38.1
+   },
+   "cot": {
+    "market": "WTI-PHYSICAL",
+    "managed_money_net": 9680,
+    "prev_net": null,
+    "change": null,
+    "report_date": "2026-12-21",
+    "source": "cftc",
+    "net_share_pct": 0.53,
+    "percentile": null,
+    "weeks": 158
+   }
+  },
+  "NATURAL-GAS": {
+   "subject": "NATURAL-GAS",
+   "group": "Energy",
+   "price": {
+    "symbol": "@NG.1",
+    "last": 2.76,
+    "prev_close": 2.77,
+    "change_pct": -0.36,
+    "unit": "USD/MMBtu",
+    "source": "cnbc",
+    "as_of": "2026-12-29T01:50:00.000Z",
+    "settled": false,
+    "settle_date": "2026-12-28",
+    "contract_since": null,
+    "curve": {
+     "state": "plentiful",
+     "spread_pct": -24.1,
+     "near": "front month",
+     "far": "the same month a year later",
+     "settle_date": "2026-12-28"
+    }
+   },
+   "trend": {
+    "points": [4.26, 7.72, 3.62, 3.04, 2.77, 2.94, 3.15, 2.89, 2.78, 2.95, 2.99, 3.03, 2.76],
+    "from": "2025-12-29",
+    "change_pct": -30.49
+   },
+   "cot": {
+    "market": "NAT GAS NYME",
+    "managed_money_net": -211586,
+    "prev_net": null,
+    "change": null,
+    "report_date": "2026-12-21",
+    "source": "cftc",
+    "net_share_pct": -14.16,
+    "percentile": null,
+    "weeks": 158
+   }
+  },
+  "GOLD": {
+   "subject": "GOLD",
+   "group": "Metals",
+   "price": {
+    "symbol": "@GC.1",
+    "last": 3601.36,
+    "prev_close": 3593.4544,
+    "change_pct": 0.22,
+    "unit": "USD/troy oz",
+    "source": "cnbc",
+    "as_of": "2026-12-29T01:50:00.000Z",
+    "settled": false,
+    "settle_date": "2026-12-28",
+    "contract_since": null
+   },
+   "cot": {
+    "market": "GOLD",
+    "managed_money_net": 105651,
+    "prev_net": null,
+    "change": null,
+    "report_date": "2026-12-21",
+    "source": "cftc",
+    "net_share_pct": 28.5,
+    "percentile": null,
+    "weeks": 158
+   },
+   "verdict": {
+    "action": "Research More",
+    "at": "2026-08-28"
+   }
+  },
+  "COPPER": {
+   "subject": "COPPER",
+   "group": "Metals",
+   "price": {
+    "symbol": "@HG.1",
+    "last": 5.48,
+    "prev_close": 5.4544,
+    "change_pct": 0.47,
+    "unit": "USD/lb (COMEX)",
+    "source": "cnbc",
+    "as_of": "2026-12-29T01:50:00.000Z",
+    "settled": false,
+    "settle_date": "2026-12-28",
+    "contract_since": null,
+    "curve": {
+     "state": "balanced",
+     "spread_pct": -1.2,
+     "near": "front month",
+     "far": "the same month a year later",
+     "settle_date": "2026-12-28"
+    }
+   },
+   "trend": {
+    "points": [5.35, 5.89, 5.87, 5.68, 5.85, 6.13, 6.15, 6.14, 6.5, 6.56, 6.58, 5.95, 5.48],
+    "from": "2025-12-29",
+    "change_pct": -6.04
+   },
+   "cot": {
+    "market": "COPPER- #1",
+    "managed_money_net": 24131,
+    "prev_net": null,
+    "change": null,
+    "report_date": "2026-12-21",
+    "source": "cftc",
+    "net_share_pct": 8.14,
+    "percentile": null,
+    "weeks": 158
+   },
+   "verdict": {
+    "action": "Hold",
+    "at": "2026-07-03"
+   }
+  },
+  "ALUMINIUM": {
+   "subject": "ALUMINIUM",
+   "group": "Metals"
+  },
+  "WHEAT": {
+   "subject": "WHEAT",
+   "group": "Grains",
+   "price": {
+    "symbol": "@W.1",
+    "last": 537.5,
+    "prev_close": 549.7034,
+    "change_pct": -2.22,
+    "unit": "US¢/bu",
+    "source": "cnbc",
+    "as_of": "2026-12-28T19:20:00.000Z",
+    "settled": true,
+    "settle_date": "2026-12-28",
+    "contract_since": null,
+    "curve": {
+     "state": "plentiful",
+     "spread_pct": -8.3,
+     "near": "front month",
+     "far": "the same month a year later",
+     "settle_date": "2026-12-28"
+    }
+   },
+   "trend": {
+    "points": [450.7, 460.8, 475.7, 527.7, 551.4, 601.2, 543.2, 622.4, 647.5, 672.0, 591.9, 534.5, 537.5],
+    "from": "2025-12-29",
+    "change_pct": 4.78
+   },
+   "cot": {
+    "market": "WHEAT-SRW",
+    "managed_money_net": -78648,
+    "prev_net": null,
+    "change": null,
+    "report_date": "2026-12-21",
+    "source": "cftc",
+    "net_share_pct": -14.2,
+    "percentile": null,
+    "weeks": 158
+   }
+  },
+  "CORN": {
+   "subject": "CORN",
+   "group": "Grains",
+   "price": {
+    "symbol": "@C.1",
+    "last": 437.5,
+    "prev_close": 445.5193,
+    "change_pct": -1.8,
+    "unit": "US¢/bu",
+    "source": "cnbc",
+    "as_of": "2026-12-28T19:20:00.000Z",
+    "settled": true,
+    "settle_date": "2026-12-28",
+    "contract_since": null,
+    "curve": {
+     "state": "plentiful",
+     "spread_pct": -4.9,
+     "near": "front month",
+     "far": "the same month a year later",
+     "settle_date": "2026-12-28"
+    }
+   },
+   "trend": {
+    "points": [521.5, 517.9, 535.0, 541.8, 544.9, 547.7, 497.4, 541.6, 562.1, 601.8, 551.0, 534.2, 437.5],
+    "from": "2025-12-29",
+    "change_pct": -0.96
+   },
+   "cot": {
+    "market": "CORN",
+    "managed_money_net": -205852,
+    "prev_net": null,
+    "change": null,
+    "report_date": "2026-12-21",
+    "source": "cftc",
+    "net_share_pct": -11.03,
+    "percentile": null,
+    "weeks": 158
+   }
+  },
+  "SOYBEANS": {
+   "subject": "SOYBEANS",
+   "group": "Grains",
+   "price": {
+    "symbol": "@S.1",
+    "last": 1258,
+    "prev_close": 1278.3254,
+    "change_pct": -1.59,
+    "unit": "US¢/bu",
+    "source": "cnbc",
+    "as_of": "2026-12-28T19:20:00.000Z",
+    "settled": true,
+    "settle_date": "2026-12-28",
+    "contract_since": null,
+    "curve": {
+     "state": "balanced",
+     "spread_pct": 0.8,
+     "near": "front month",
+     "far": "the same month a year later",
+     "settle_date": "2026-12-28"
+    }
+   },
+   "trend": {
+    "points": [1065.5, 1042.9, 1114.5, 1161.0, 1157.5, 1195.1, 1128.1, 1204.3, 1222.0, 1311.0, 1248.7, 1211.7, 1258],
+    "from": "2025-12-29",
+    "change_pct": 19.87
+   },
+   "cot": {
+    "market": "SOYBEANS",
+    "managed_money_net": 137823,
+    "prev_net": null,
+    "change": null,
+    "report_date": "2026-12-21",
+    "source": "cftc",
+    "net_share_pct": 14.11,
+    "percentile": null,
+    "weeks": 158
+   }
+  },
+  "COFFEE": {
+   "subject": "COFFEE",
+   "group": "Soft crops",
+   "price": {
+    "symbol": "@KC.1",
+    "last": 287.8,
+    "prev_close": 293.6135,
+    "change_pct": -1.98,
+    "unit": "US¢/lb",
+    "source": "cnbc",
+    "as_of": "2026-12-28T19:20:00.000Z",
+    "settled": true,
+    "settle_date": "2026-12-28",
+    "contract_since": null,
+    "curve": {
+     "state": "tight",
+     "spread_pct": 9.7,
+     "near": "front month",
+     "far": "the same month a year later",
+     "settle_date": "2026-12-28"
+    }
+   },
+   "trend": {
+    "points": [380.4, 363.9, 321.4, 334.1, 331.2, 315.1, 307.8, 359.2, 360.6, 330, 335.1, 319.7, 287.8],
+    "from": "2025-12-29",
+    "change_pct": -18.33
+   },
+   "cot": {
+    "market": "COFFEE C",
+    "managed_money_net": 7187,
+    "prev_net": null,
+    "change": null,
+    "report_date": "2026-12-21",
+    "source": "cftc",
+    "net_share_pct": 5.23,
+    "percentile": null,
+    "weeks": 158
+   }
+  },
+  "COCOA": {
+   "subject": "COCOA",
+   "group": "Soft crops",
+   "price": {
+    "symbol": "@CC.1",
+    "last": 5637,
+    "prev_close": 5689.9162,
+    "change_pct": -0.93,
+    "unit": "USD/t",
+    "source": "cnbc",
+    "as_of": "2026-12-28T19:20:00.000Z",
+    "settled": true,
+    "settle_date": "2026-12-28",
+    "contract_since": null,
+    "curve": {
+     "state": "balanced",
+     "spread_pct": 1.1,
+     "near": "front month",
+     "far": "the same month a year later",
+     "settle_date": "2026-12-28"
+    }
+   },
+   "trend": {
+    "points": [5814.9, 5018.1, 3587.2, 3241.5, 3392.1, 4143, 4395.5, 5619.2, 5990.5, 5898.1, 5741.8, 5335.4, 5637],
+    "from": "2025-12-29",
+    "change_pct": -9.53
+   },
+   "cot": {
+    "market": "COCOA",
+    "managed_money_net": -10373,
+    "prev_net": null,
+    "change": null,
+    "report_date": "2026-12-21",
+    "source": "cftc",
+    "net_share_pct": -5.92,
+    "percentile": 25,
+    "weeks": 158
+   }
+  },
+  "SUGAR": {
+   "subject": "SUGAR",
+   "group": "Soft crops",
+   "price": {
+    "symbol": "@SB.1",
+    "last": 17.09,
+    "prev_close": 17.4798,
+    "change_pct": -2.23,
+    "unit": "US¢/lb",
+    "source": "cnbc",
+    "as_of": "2026-12-28T19:20:00.000Z",
+    "settled": true,
+    "settle_date": "2026-12-28",
+    "contract_since": null,
+    "curve": {
+     "state": "tight",
+     "spread_pct": 2.6,
+     "near": "front month",
+     "far": "the same month a year later",
+     "settle_date": "2026-12-28"
+    }
+   },
+   "trend": {
+    "points": [14.9, 14.8, 14.2, 14.8, 14.1, 14.8, 13.9, 14.8, 16.8, 17.9, 20.2, 18.2, 17.09],
+    "from": "2025-12-29",
+    "change_pct": 11.99
+   },
+   "cot": {
+    "market": "SUGAR NO. 11",
+    "managed_money_net": 128215,
+    "prev_net": null,
+    "change": null,
+    "report_date": "2026-12-21",
+    "source": "cftc",
+    "net_share_pct": 11.56,
+    "percentile": null,
+    "weeks": 158
+   }
+  },
+  "COTTON": {
+   "subject": "COTTON",
+   "group": "Soft crops",
+   "price": {
+    "symbol": "@CT.1",
+    "last": 84.19,
+    "prev_close": 88.2865,
+    "change_pct": -4.64,
+    "unit": "US¢/lb",
+    "source": "cnbc",
+    "as_of": "2026-12-28T19:20:00.000Z",
+    "settled": true,
+    "settle_date": "2026-12-28",
+    "contract_since": null,
+    "curve": {
+     "state": "tight",
+     "spread_pct": 3.8,
+     "near": "front month",
+     "far": "the same month a year later",
+     "settle_date": "2026-12-28"
+    }
+   },
+   "trend": {
+    "points": [74.1, 74.5, 74, 76.9, 85.6, 92.1, 86.3, 88.8, 95.6, 95.7, 90.8, 89.9, 84.19],
+    "from": "2025-12-29",
+    "change_pct": 30.83
+   },
+   "cot": {
+    "market": "COTTON NO. 2",
+    "managed_money_net": 86185,
+    "prev_net": null,
+    "change": null,
+    "report_date": "2026-12-21",
+    "source": "cftc",
+    "net_share_pct": 24.19,
+    "percentile": null,
+    "weeks": 158
+   }
+  }
+ }
+}
