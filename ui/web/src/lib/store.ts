@@ -1933,7 +1933,11 @@ async function setIdeasHidden(set: (fn: (s: State) => Partial<State>) => void, g
   if (HARD_DOWN.has(get().health)) return get().setToast({ msg: 'Engine offline — try again once it reconnects.', tone: 'info' })
   const mark = (which: string[], hidden: boolean) => {
     const w = new Set(which)
-    set((s) => ({ scBoard: s.scBoard ? { ...s.scBoard, signals: s.scBoard.signals.map((sig) => (w.has(sig.signal_id) && !!sig.hidden !== hidden ? { ...sig, hidden } : sig)) } : s.scBoard }))
+    const flips = (sig: ScreenerBoard['signals'][number]) => w.has(sig.signal_id) && !!sig.hidden !== hidden
+    // Nothing to flip, nothing set: the list redraws only when a row really changed.
+    set((s) => (s.scBoard?.signals.some(flips)
+      ? { scBoard: { ...s.scBoard, signals: s.scBoard.signals.map((sig) => (flips(sig) ? { ...sig, hidden } : sig)) } }
+      : s))
   }
   mark(ids, hide)
   const done: string[] = []
