@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-29T10:25:27Z",
+  "generated_at": "2026-12-29T10:30:31Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261229-395",
+      "headline": "ESTUN (02715): ANNOUNCEMENT ON THE COMPLETION OF THE ACQUISITION OF 44.8601% EQUITY INTEREST IN ESTUN INTELLIGENT (JIANGSU)",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1229/2026122900934.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-29T10:22:00Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Estun completed the acquisition of a 44.86% equity interest in Estun Intelligent (Jiangsu), consolidating control.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Estun completed the acquisition of a 44.86% equity interest in Estun Intelligent (Jiangsu), consolidating control.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Estun Automation",
+          "ticker": "002747",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261229-359",
       "headline": "CLP HOLDINGS (00002): Disposal of CLP China Joint Venture Coal-Fired Portfolio",
@@ -1863,55 +1912,6 @@
           "name": "Qingdao Port International",
           "ticker": "06198",
           "listing_country": "HK"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-208",
-      "headline": "CHINA OVS PPT (02669): Connected Transaction - Disposal of Equity Interest of a Subsidiary",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1229/2026122900259.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-29T04:11:00Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "China Overseas Property is disposing of an equity interest in a subsidiary.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "China Overseas Property is disposing of an equity interest in a subsidiary.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "China Overseas Property",
-          "ticker": "02669",
-          "listing_country": "CN"
         }
       ],
       "size_bucket": "mid",
@@ -370718,9 +370718,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 15364,
-    "news_picked_today": 773,
-    "news_dropped_today": 9251
+    "news_seen_today": 15390,
+    "news_picked_today": 780,
+    "news_dropped_today": 9270
   },
   "book_momentum": {
     "live_count": 8,
