@@ -1,4 +1,5 @@
 import { expect, test, type BrowserContext, type Page } from '@playwright/test'
+import { CODEX_EXECUTION_PROFILE } from '../src/lib/testProfiles'
 
 // The tracked-ideas list in a real browser. The defect this pins: all eight tracked ideas said "overdue,
 // action required" in red, one of them a month late and seven of them four to seven months late, under 21
@@ -59,12 +60,35 @@ function boardOf(ideas: Idea[], hidden: Set<string>, others = OTHERS) {
   }
 }
 
-/** Answer the board and the hide calls. Returns what was asked of the engine, to prove nothing was deleted. */
-async function serve(context: BrowserContext, ideas: Idea[] = BOOK, others = OTHERS) {
+const thesisOf = (id: string) => `THS-${sigId(id)}-v1`
+/** The run choices the harness seeds, as the engine echoes them on a started run. */
+const PROFILES: Record<string, unknown> = { claude: { key: 'claude:opus:default', parentModel: 'opus', parentReasoning: 'default' }, codex: CODEX_EXECUTION_PROFILE }
+interface CheckAsk { thesisId: string; checkpointId: string; provider: string; expectedProfileKey?: string }
+
+/** Answer the board, the hide calls and "Check now". Returns what was asked of the engine, to prove nothing
+ *  was deleted and how many checks were started. `offer` is the ideas whose due check the engine will start
+ *  by hand; leave it out for an engine from before "Check now", which sends no such list. `refuse` makes the
+ *  engine turn a press down. No run is started anywhere: the answer to a press is written here. */
+async function serve(context: BrowserContext, ideas: Idea[] = BOOK, others = OTHERS, offer?: string[], refuse?: { error: string; code: string }) {
   const hidden = new Set<string>()
+  const running = new Set<string>()
+  const checks: CheckAsk[] = []
   const asked: { method: string; path: string; action?: string }[] = []
   await context.route('**/api/**', (route) => route.fulfill({ status: 404, json: { error: 'not in fixture' } }))
-  await context.route('**/api/screener/board', (route) => route.fulfill({ json: boardOf(ideas, hidden, others) }))
+  await context.route('**/api/screener/board', (route) => route.fulfill({ json: {
+    ...boardOf(ideas, hidden, others),
+    ...(offer ? { dueChecks: offer.filter(() => !(refuse && checks.length)).map((id) => ({ thesisId: thesisOf(id), checkpointId: 'c1', running: running.has(id) })) } : {}),
+  } }))
+  await context.route('**/api/screener/conviction/*/check', (route) => {
+    const req = route.request()
+    const thesisId = decodeURIComponent(new URL(req.url()).pathname.split('/').at(-2)!)
+    const body = req.postDataJSON() as Omit<CheckAsk, 'thesisId'> & { model?: string; reasoningLevel?: string }
+    checks.push({ thesisId, checkpointId: body.checkpointId, provider: body.provider, expectedProfileKey: body.expectedProfileKey })
+    if (refuse) return route.fulfill({ status: 409, json: refuse })
+    const id = ideas.find((i) => thesisOf(i.id) === thesisId)!.id
+    running.add(id)
+    return route.fulfill({ json: { runId: `run-${id}`, preflight: { provider: body.provider, profileKey: body.expectedProfileKey, model: body.model, reasoningLevel: body.reasoningLevel, executionProfile: PROFILES[body.provider] } } })
+  })
   await context.route('**/api/screener/signal/*/hide', (route) => {
     const req = route.request()
     const id = decodeURIComponent(new URL(req.url()).pathname.split('/').at(-2)!)
@@ -74,7 +98,7 @@ async function serve(context: BrowserContext, ideas: Idea[] = BOOK, others = OTH
     return route.fulfill({ json: { ok: true } })
   })
   context.on('request', (req) => { if (!['GET', 'POST'].includes(req.method())) asked.push({ method: req.method(), path: new URL(req.url()).pathname }) })
-  return { asked, hidden }
+  return { asked, hidden, checks }
 }
 const group = (page: Page, name: string) => page.getByRole('region', { name, exact: true })
 const rows = (page: Page, name: string) => group(page, name).getByRole('listitem')
@@ -280,8 +304,153 @@ test('in a narrow drawer the date drops under the headline and nothing is cut of
   const main = (await row.locator('.bookrow__main').boundingBox())!
   const due = (await row.locator('.bookrow__due').boundingBox())!
   expect(due.y).toBeGreaterThanOrEqual(main.y + main.height - 1)
-  await expect(row.getByRole('button', { name: 'See the check' })).toBeVisible()
+  await expect(row.getByRole('button', { name: /^Hide: Jio/ })).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
   const list = page.locator('.booklist')
   expect(await list.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true)
+})
+
+
+// ---- "Check now": a person starts an idea's due check by hand. Every answer below is written by this
+// file: no engine, no provider and no run is involved.
+const ALL = BOOK.map((i) => i.id)
+const checkNow = (page: Page, name: string) => rows(page, name).getByRole('button', { name: /^Check now: / })
+const strip = (page: Page) => page.getByRole('group', { name: /^Check now: / })
+
+test('"Check now" is on the rows the engine offers, filled only where the check is late, two buttons a row', async ({ page, context }) => {
+  await serve(context, BOOK, OTHERS, ['jio', 'tcs', 'lng'])
+  await page.goto('/e2e/runs-list.html')
+  await expect(checkNow(page, 'Late')).toHaveCount(1)
+  await expect(checkNow(page, 'Late')).toHaveClass(/btn--amber/)
+  await expect(checkNow(page, 'Gone stale')).toHaveCount(2) // the two the engine named, not all seven
+  for (const button of await checkNow(page, 'Gone stale').all()) await expect(button).toHaveClass(/btn--ghost/)
+  await expect(checkNow(page, 'Late')).toHaveText('Check now')
+  // a tracked idea's row: its check and Hide, nothing else. Its event's check is one step inside the idea.
+  await expect(rows(page, 'Late').getByRole('button')).toHaveText([/^Jio Files For Mega IPO/, 'Check now', 'Hide'])
+  await expect(page.getByRole('button', { name: 'See the check' })).toHaveCount(0)
+  await page.getByRole('button', { name: /^Other checked events/ }).click()
+  await expect(page.getByRole('button', { name: 'See the check' })).toHaveCount(3) // events with no idea keep theirs
+  await expect(page.getByRole('button', { name: /^Check now: / })).toHaveCount(3) // still three: an event with no idea is never offered a check
+})
+
+test('an engine from before "Check now" shows no such button, however late the ideas are', async ({ page, context }) => {
+  const { checks } = await serve(context)
+  await page.goto('/e2e/runs-list.html')
+  await expect(rows(page, 'Gone stale')).toHaveCount(7)
+  await expect(page.getByRole('button', { name: /^Check now/ })).toHaveCount(0)
+  expect(checks).toEqual([])
+})
+
+test('"Check now" asks first: nothing starts on the first press, on a doubled Enter, or after Cancel or Escape', async ({ page, context }) => {
+  const { checks } = await serve(context, BOOK, OTHERS, ALL)
+  await page.goto('/e2e/runs-list.html')
+  const button = checkNow(page, 'Late')
+  await button.focus()
+  await page.keyboard.press('Enter')
+  await expect(strip(page)).toBeVisible()
+  await expect(strip(page)).toContainText('Run this idea’s next check now? It is one run on your plan.')
+  await expect(strip(page).getByRole('radiogroup', { name: 'Run with' })).toBeVisible() // who runs it can be changed here
+  await expect(button).toHaveAttribute('aria-expanded', 'true')
+  // focus is on the question, not on Start: a second Enter starts nothing
+  await expect(strip(page)).toBeFocused()
+  await page.keyboard.press('Enter')
+  await page.waitForTimeout(150)
+  expect(checks).toEqual([])
+
+  // Escape closes the question and only the question: the list stays open, and focus goes back to the button
+  await page.keyboard.press('Escape')
+  await expect(strip(page)).toHaveCount(0)
+  await expect(button).toBeFocused()
+  expect(await page.evaluate(() => window.__bookStore!.getState().pipelineOpen)).toBe(true)
+
+  // one question at a time: asking on another row moves it there, and Cancel closes it
+  await button.click()
+  await checkNow(page, 'Gone stale').first().click()
+  await expect(strip(page)).toHaveCount(1)
+  await expect(strip(page)).toHaveAccessibleName(/^Check now: TCS To Take/)
+  await strip(page).getByRole('button', { name: 'Cancel' }).click()
+  await expect(strip(page)).toHaveCount(0)
+  expect(checks).toEqual([])
+})
+
+test('"Start the check" starts exactly one check, on the provider chosen in the question', async ({ page, context }) => {
+  const { checks, asked } = await serve(context, BOOK, OTHERS, ALL)
+  await page.goto('/e2e/runs-list.html')
+  await checkNow(page, 'Late').click()
+  await strip(page).getByRole('radio', { name: 'Codex' }).click()
+  await strip(page).getByRole('button', { name: 'Start the check' }).click()
+
+  await expect(page.getByRole('status')).toContainText('Check started. The idea updates here when it finishes.')
+  expect(checks).toEqual([{ thesisId: thesisOf('jio'), checkpointId: 'c1', provider: 'codex', expectedProfileKey: CODEX_EXECUTION_PROFILE.key }])
+  // the row now says a check is running and offers no second one; the other ideas keep their button
+  await expect(rows(page, 'Late')).toContainText('Checking now')
+  await expect(checkNow(page, 'Late')).toHaveCount(0)
+  await expect(strip(page)).toHaveCount(0)
+  await expect(checkNow(page, 'Gone stale')).toHaveCount(7)
+  // Activity opens on admission, and the list the person is reading stays open
+  expect(await page.evaluate(() => { const s = window.__bookStore!.getState(); return [s.activityOpen, s.workspaceView, s.pipelineOpen] })).toEqual([true, 'activity', true])
+  await page.waitForTimeout(300)
+  expect(checks).toHaveLength(1)
+  expect(asked.every((a) => a.method === 'POST')).toBe(true) // nothing was deleted or changed any other way
+})
+
+test('a question left open closes for good when the engine withdraws the offer', async ({ page, context }) => {
+  const { checks } = await serve(context, BOOK, OTHERS, ALL)
+  await page.goto('/e2e/runs-list.html')
+  await checkNow(page, 'Late').click()
+  await expect(strip(page)).toBeVisible()
+  // someone else (or the automatic checker) starts this idea's check: the board now says it is running
+  const offer = (running: boolean) => ALL.map((id) => ({ thesisId: thesisOf(id), checkpointId: 'c1', running: id === 'jio' ? running : false }))
+  let jioRunning = true
+  await context.route('**/api/screener/board', (route) => route.fulfill({ json: { ...boardOf(BOOK, new Set(), OTHERS), dueChecks: offer(jioRunning) } }))
+  await page.evaluate(() => window.__bookStore!.getState().scRefreshBoard())
+  await expect(strip(page)).toHaveCount(0)
+  await expect(rows(page, 'Late')).toContainText('Checking now')
+  // that check ends and the idea's next one comes due: the button is back, the old question is not
+  jioRunning = false
+  await page.evaluate(() => window.__bookStore!.getState().scRefreshBoard())
+  await expect(checkNow(page, 'Late')).toHaveCount(1)
+  await expect(strip(page)).toHaveCount(0)
+  expect(checks).toEqual([])
+})
+
+test('a press the engine turns down says why in its words, starts nothing, and the button goes away', async ({ page, context }) => {
+  const refusal = { error: 'A check is already running for this idea. Nothing new was started.', code: 'check_running' }
+  const { checks } = await serve(context, BOOK.slice(0, 1), OTHERS, ['jio'], refusal)
+  await page.goto('/e2e/runs-list.html')
+  await checkNow(page, 'Late').click()
+  await strip(page).getByRole('button', { name: 'Start the check' }).click()
+  await expect(page.getByRole('status')).toContainText(refusal.error)
+  await expect(checkNow(page, 'Late')).toHaveCount(0) // the board was read again and no longer offers it
+  await expect(rows(page, 'Late')).not.toContainText('Checking now')
+  expect(checks).toHaveLength(1)
+  expect(await page.evaluate(() => window.__bookStore!.getState().activityOpen)).toBe(false)
+})
+
+test('in a narrow drawer the question wraps under its row and nothing is cut off sideways', async ({ page, context }) => {
+  await page.setViewportSize({ width: 600, height: 900 })
+  await serve(context, BOOK, OTHERS, ALL)
+  await page.goto('/e2e/runs-list.html')
+  await checkNow(page, 'Gone stale').first().click()
+  const row = (await rows(page, 'Gone stale').first().boundingBox())!
+  const question = (await strip(page).boundingBox())!
+  expect(question.x).toBeGreaterThanOrEqual(row.x - 1)
+  expect(question.x + question.width).toBeLessThanOrEqual(row.x + row.width + 1)
+  await expect(strip(page).getByRole('button', { name: 'Start the check' })).toBeVisible()
+  await expect(strip(page).getByRole('button', { name: 'Cancel' })).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+  expect(await page.locator('.booklist').evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true)
+})
+
+test("a tracked idea's event check is one step inside the opened idea", async ({ page, context }) => {
+  await serve(context, BOOK, OTHERS, ALL)
+  const jio = thesisOf('jio')
+  await context.route(`**/api/screener/thesis/${jio}`, (route) => route.fulfill({ json: {
+    thesis: { meta: { thesis_id: jio, status: 'provisional' }, headline: BOOK[0].headline },
+    candidates: { candidates: [] }, handoffs: [], conviction: { state: null, events: [], checkpoints: [] },
+  } }))
+  await page.goto('/e2e/runs-list.html')
+  await rows(page, 'Late').getByRole('button', { name: /^Jio Files For Mega IPO/ }).click()
+  await page.getByRole('button', { name: 'see: the event’s check, step by step' }).click()
+  await expect.poll(() => page.evaluate(() => { const s = window.__bookStore!.getState(); return [s.scSelectedSignal, s.pipelineOpen] })).toEqual([sigId('jio'), false])
 })

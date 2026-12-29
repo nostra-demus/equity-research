@@ -5,13 +5,30 @@
 import { createRoot } from 'react-dom/client'
 import '../src/styles/global.css'
 import { PipelineBoard } from '../src/components/screener/PipelineBoard'
+import { type ProviderExecutionProfile, type ProviderProfileOption, type RunProvider } from '../src/lib/provider'
+import { CODEX_EXECUTION_PROFILE } from '../src/lib/testProfiles'
 import { useStore } from '../src/lib/store'
 
 declare global { interface Window { __ENGINE_LIVE__?: boolean; __bookStore?: typeof useStore } }
 window.__ENGINE_LIVE__ = true
 const params = new URLSearchParams(window.location.search)
 if (params.get('theme') === 'light') document.documentElement.dataset.theme = 'light'
-useStore.setState({ activeSwarm: 'screener', staticMode: false, health: 'online', pipelineOpen: true })
+// Both providers are ready, as on a healthy engine, so "Check now" can freeze the run choice. The spec
+// answers the launch itself: nothing here can reach a provider.
+const CLAUDE_PROFILE: ProviderExecutionProfile = { key: 'claude:opus:default', parentModel: 'opus', parentReasoning: 'default' }
+const option = (provider: RunProvider, profile: ProviderExecutionProfile): ProviderProfileOption => ({
+  key: profile.key, label: provider === 'claude' ? 'Opus' : 'Sol + Terra', description: '',
+  model: profile.parentModel!, reasoningLevel: profile.parentReasoning, executionProfile: profile,
+})
+const ready = (provider: RunProvider, profile: ProviderExecutionProfile) => ({
+  provider, enabled: true, available: true, checked: true, status: 'available',
+  profile, defaultProfileKey: profile.key, profiles: [option(provider, profile)],
+})
+useStore.setState({
+  activeSwarm: 'screener', staticMode: false, health: 'online', pipelineOpen: true,
+  runProvider: 'claude', runProfileKeys: { claude: CLAUDE_PROFILE.key, codex: CODEX_EXECUTION_PROFILE.key },
+  providers: { claude: ready('claude', CLAUDE_PROFILE), codex: ready('codex', CODEX_EXECUTION_PROFILE), catalogState: 'valid' },
+})
 window.__bookStore = useStore
 
 function Toast() {
