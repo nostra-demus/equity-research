@@ -22,9 +22,13 @@ Rules it enforces (frameworks/screener/THEME_BOARD.md states them for the author
      Every company is filed under a sector, and a company tied to a sub-sector names a sector row that
      this theme really has, so the companies table and the sector map can point at each other.
   8. Every theme names at least one group that gains and one that loses.
-  9. The consensus label is derived, not chosen: three or fewer public-market sources -> emerging;
-     otherwise any challenging or mixed view -> contested; otherwise consensus. Venture capital firms
-     invest in private companies, so they never add to the count, but their pushback still counts.
+  9. The consensus label is derived, not chosen, from the balance of views. Each source counts once,
+     under its least favourable stance. Three or fewer public-market sources -> emerging. Otherwise:
+     fewer than three in five agree, or at least one in four disagrees -> contested; at least four in
+     five agree and no more than one in ten disagrees -> consensus; in between -> majority. Venture
+     capital firms invest in private companies, so they never add to the count behind `emerging` and
+     can never lift a label: the balance is taken over every source and again over public-market
+     sources alone, and the theme gets the weaker of the two. Their pushback still counts.
  10. A hype-cycle position marked `combined` is worked out, not chosen: this script recomputes it from the
      readings it names (combine_readings below) and refuses any other phase, position, range or agreement.
      It must name every firm's reading of each subject it uses, so a firm that disagrees cannot be left out.
@@ -100,13 +104,45 @@ def loose_date_start(value: str) -> datetime.date:
     return datetime.date(parts[0], parts[1] if len(parts) > 1 else 1, parts[2] if len(parts) > 2 else 1)
 
 
-def derived_consensus(views: list[dict], venture_ids: frozenset[str] | set[str] = frozenset()) -> str:
-    sources = {v.get("source_id") for v in views} - venture_ids
-    if len(sources) <= EMERGING_MAX_SOURCES:
-        return "emerging"
-    if any(v.get("stance") in ("challenges", "mixed") for v in views):
+STANCE_RANK = {"supports": 0, "mixed": 1, "challenges": 2}
+BALANCE_LABELS = ("contested", "majority", "consensus")  # weakest agreement first
+
+
+def source_stances(views: list[dict]) -> dict[str, str]:
+    """One vote per source: its least favourable stance, so a source that agrees in one place and
+    disagrees in another is counted as disagreeing. Dissent is never averaged away (CLAUDE.md §3)."""
+    worst: dict[str, str] = {}
+    for view in views:
+        source, stance = view.get("source_id"), view.get("stance")
+        if not isinstance(source, str) or stance not in STANCE_RANK:
+            continue
+        if source not in worst or STANCE_RANK[stance] > STANCE_RANK[worst[source]]:
+            worst[source] = stance
+    return worst
+
+
+def balance_label(stances: list[str]) -> str:
+    """The label a set of votes earns. Whole-number arithmetic, so a share that sits exactly on a line
+    falls the same way every time: `contested` when fewer than three in five agree or at least one in
+    four disagrees; `consensus` when at least four in five agree and no more than one in ten disagrees;
+    `majority` in between. A source in two minds counts as neither agreeing nor disagreeing."""
+    total = len(stances)
+    agree = sum(1 for s in stances if s == "supports")
+    disagree = sum(1 for s in stances if s == "challenges")
+    if 5 * agree < 3 * total or 4 * disagree >= total:
         return "contested"
-    return "consensus"
+    if 5 * agree >= 4 * total and 10 * disagree <= total:
+        return "consensus"
+    return "majority"
+
+
+def derived_consensus(views: list[dict], venture_ids: frozenset[str] | set[str] = frozenset()) -> str:
+    worst = source_stances(views)
+    public = [stance for source, stance in worst.items() if source not in venture_ids]
+    if len(public) <= EMERGING_MAX_SOURCES:
+        return "emerging"
+    # Venture firms cannot lift a label: it has to hold among public-market sources alone as well.
+    return min(balance_label(list(worst.values())), balance_label(public), key=BALANCE_LABELS.index)
 
 
 def hype_slot(row: dict) -> int:
@@ -569,11 +605,37 @@ def selftest() -> int:
     expect("banned word", lambda b: theme0(b).update({"summary": theme0(b)["summary"] + " Demand is robust."}), "banned word")
     expect("duplicate theme", lambda b: b["themes"].append(copy.deepcopy(theme0(b))), "duplicate")
 
-    assert derived_consensus([{"source_id": s, "stance": "supports"} for s in "abc"]) == "emerging"
-    assert derived_consensus([{"source_id": s, "stance": "supports"} for s in "abcd"]) == "consensus"
-    assert derived_consensus([{"source_id": s, "stance": "supports"} for s in "abc"] + [{"source_id": "d", "stance": "mixed"}]) == "contested"
-    assert derived_consensus([{"source_id": s, "stance": "supports"} for s in "abcd"], {"d"}) == "emerging"
-    assert derived_consensus([{"source_id": s, "stance": "supports"} for s in "abcd"] + [{"source_id": "v", "stance": "challenges"}], {"v"}) == "contested"
+    def votes(agree: int, mixed: int = 0, disagree: int = 0, prefix: str = "s") -> list[dict]:
+        stances = ["supports"] * agree + ["mixed"] * mixed + ["challenges"] * disagree
+        return [{"source_id": f"{prefix}{i}", "stance": stance} for i, stance in enumerate(stances)]
+
+    # Too few public-market sources is `emerging`, whatever they say and however many venture firms agree.
+    assert derived_consensus(votes(3)) == "emerging"
+    assert derived_consensus(votes(2, 1)) == "emerging"
+    venture = votes(6, prefix="v")
+    assert derived_consensus(votes(3) + venture, {v["source_id"] for v in venture}) == "emerging"
+    # The balance decides the rest. One doubter among many no longer makes a theme `contested`.
+    assert derived_consensus(votes(4)) == "consensus"
+    assert derived_consensus(votes(21, 7, 3)) == "majority"      # 68% agree, 10% disagree
+    assert derived_consensus(votes(17, 3, 1)) == "consensus"     # 81% agree, 5% disagree
+    assert derived_consensus(votes(8, 5, 3)) == "contested"      # 50% agree
+    assert derived_consensus(votes(6, 0, 4)) == "contested"      # 60% agree, but 40% disagree
+    assert derived_consensus(votes(3, 1)) == "majority"          # 75% agree, none disagrees
+    # Exactly on a line: four in five and one in ten are both inside `consensus`; three in five is
+    # inside `majority`; one in four disagreeing is `contested`.
+    assert derived_consensus(votes(8, 1, 1)) == "consensus"
+    assert derived_consensus(votes(8, 0, 2)) == "majority"
+    assert derived_consensus(votes(79, 21)) == "majority"
+    assert derived_consensus(votes(3, 2)) == "majority"
+    assert derived_consensus(votes(59, 41)) == "contested"
+    assert derived_consensus(votes(3, 0, 1)) == "contested"
+    assert derived_consensus(votes(4, 0, 1)) == "majority"
+    # A source counts once, under its least favourable stance.
+    twice = votes(4) + [{"source_id": "s0", "stance": "challenges"}]
+    assert source_stances(twice)["s0"] == "challenges" and derived_consensus(twice) == "contested"
+    # Venture firms cannot lift a label, and their pushback still counts.
+    assert derived_consensus(votes(3, 2) + venture, {v["source_id"] for v in venture}) == "majority"
+    assert derived_consensus(votes(5) + votes(0, 0, 2, prefix="v"), {"v0", "v1"}) == "contested"
     assert loose_date_start("2026-12") == datetime.date(2026, 12, 1) and loose_date_start("2026") == datetime.date(2026, 1, 1)
 
     def guess(own: int, *rows) -> dict:

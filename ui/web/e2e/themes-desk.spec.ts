@@ -2,7 +2,7 @@ import { expect, test, type BrowserContext } from '@playwright/test'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { parseThemeBoard, parseTrustedSources, themeTally, type ThemeBoard } from '../../shared/theme-board'
+import { CONSENSUS_LABEL, CONSENSUS_MEANING, parseThemeBoard, parseTrustedSources, themeTally, type ConsensusLabel, type ThemeBoard, type ThemeTally } from '../../shared/theme-board'
 
 // The themes desk in a real browser, against the frozen board fixture. No engine and no network: the
 // board API is answered here, and nothing on the desk can start a run.
@@ -84,7 +84,7 @@ test('themes in the left bar, one theme at a time, with gainers, losers, named c
     await expect(views.locator('.treader__source')).toHaveCount(tally.challenges)
     await views.getByRole('button', { name: /^Everyone/ }).click()
   }
-  if (tally.venture) await expect(views.getByText('do not count toward this theme', { exact: false })).toBeVisible()
+  if (tally.venture) await expect(views.getByText('cannot lift this theme', { exact: false })).toBeVisible()
 
   // The page has these sections and no others. The board still records what would change a theme, but
   // that section was taken off the page at the owner's request.
@@ -108,6 +108,59 @@ test('themes in the left bar, one theme at a time, with gainers, losers, named c
   // The choice survives a reload.
   await page.reload()
   await expect(page.getByRole('article').getByRole('heading', { level: 2 })).toHaveText(third.title)
+})
+
+test('the agreement label follows the balance of views, with a bar of the same counts beside it', async ({ page, context }) => {
+  // The fixture re-cut so one board carries all four labels. The screen shows the label the board carries
+  // (the publish gate derives it); what is held here is that each label has its own word and that the bar
+  // beside it is drawn from the same sources the page counts.
+  const cut = structuredClone(rawBoard)
+  const soften = (theme: { views: { stance: string }[] }, n: number) => theme.views.filter((v) => v.stance === 'supports').slice(0, n).forEach((v) => { v.stance = 'mixed' })
+  const agreed = structuredClone(cut.themes[1])
+  Object.assign(agreed, { theme_id: `${agreed.theme_id}-as-published`, title: `${agreed.title} (as published)` })
+  soften(cut.themes[0], 5)
+  soften(cut.themes[1], 3)
+  cut.themes = [cut.themes[0], cut.themes[1], agreed, cut.themes[2]]
+  const labels: ConsensusLabel[] = ['contested', 'majority', 'consensus', 'emerging']
+  cut.themes.forEach((t: { consensus: string }, i: number) => { t.consensus = labels[i] })
+  const recut = parseThemeBoard(cut)
+  if (!recut.ok) throw new Error(`the re-cut board is invalid: ${recut.errors.join('; ')}`)
+  await serveBoard(context, () => ({ json: { ...okRead, board: cut } }))
+  await page.goto('/e2e/themes.html')
+
+  const words = (t: ThemeTally) => [
+    t.supports ? `${t.supports} ${t.supports === 1 ? 'agrees' : 'agree'}` : '',
+    t.mixed ? `${t.mixed} in two minds` : '',
+    t.challenges ? `${t.challenges} ${t.challenges === 1 ? 'disagrees' : 'disagree'}` : '',
+  ].filter(Boolean).join(', ')
+  const items = page.getByRole('navigation', { name: 'Investor themes' }).getByRole('listitem')
+  await expect(items.locator('.tdesk__label')).toHaveText(['Divided', 'Mostly agreed', 'Widely agreed', 'Early'])
+  expect(new Set(Object.values(CONSENSUS_LABEL)).size).toBe(labels.length) // no two labels share a word
+  const reader = page.getByRole('article')
+  for (const [i, theme] of recut.board.themes.entries()) {
+    const tally = themeTally(theme, recut.board.sources)
+    const parts = (['supports', 'mixed', 'challenges'] as const).filter((k) => tally[k] > 0)
+
+    // The left bar: one bar per theme, always agree, then in two minds, then disagree.
+    const mini = items.nth(i).locator('.agree--mini')
+    await expect(mini).toHaveAttribute('aria-label', words(tally))
+    await expect(mini.locator('.agree__part')).toHaveCount(parts.length)
+    for (const [at, key] of parts.entries()) await expect(mini.locator('.agree__part').nth(at)).toHaveClass(new RegExp(`agree__part--${key}`))
+
+    // The theme page: the same label and the same bar, the counts in words, and what the label means.
+    await items.nth(i).getByRole('button').click()
+    await expect(reader.getByRole('heading', { level: 2 })).toHaveText(theme.title)
+    const held = reader.locator('.treader__held')
+    await expect(held.locator('.tdesk__label')).toHaveText(CONSENSUS_LABEL[theme.consensus])
+    await expect(held.locator('.agree--full')).toHaveAttribute('aria-label', words(tally))
+    await expect(held.locator('.agree__counts > span')).toHaveText(parts.map((k) => new RegExp(`^${tally[k]} `)))
+    await expect(held).toContainText(CONSENSUS_MEANING[theme.consensus])
+    if (parts.length > 1) {
+      const widths = await held.locator('.agree--full .agree__part').evaluateAll((els) => els.map((el) => el.getBoundingClientRect().width))
+      const order = parts.map((k) => tally[k])
+      for (let a = 0; a < order.length; a++) for (let b = 0; b < order.length; b++) if (order[a] > order[b]) expect(widths[a]).toBeGreaterThan(widths[b])
+    }
+  }
 })
 
 test('the gain and lose map reads without colour, opens its reasons, and is tied both ways to the companies table', async ({ page, context }) => {

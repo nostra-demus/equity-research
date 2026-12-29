@@ -21,7 +21,7 @@ export const CLAIM_BASES = ['source', 'inference'] as const
 export const GICS_SECTORS = ['Energy', 'Materials', 'Industrials', 'Consumer Discretionary', 'Consumer Staples', 'Health Care', 'Financials',
   'Information Technology', 'Communication Services', 'Utilities', 'Real Estate'] as const
 export const THEME_CATEGORIES = ['technology', 'rates_and_money', 'energy_and_resources', 'geopolitics', 'credit', 'consumer', 'health', 'regions', 'portfolio'] as const
-export const CONSENSUS_LABELS = ['consensus', 'contested', 'emerging'] as const
+export const CONSENSUS_LABELS = ['consensus', 'majority', 'contested', 'emerging'] as const
 export const HYPE_PHASES = ['innovation_trigger', 'peak_of_inflated_expectations', 'trough_of_disillusionment', 'slope_of_enlightenment', 'plateau_of_productivity'] as const
 export const HYPE_POSITIONS = ['early', 'mid', 'late'] as const
 export const HYPE_BASES = ['gartner', 'inference', 'combined'] as const
@@ -507,15 +507,21 @@ export const CATEGORY_LABEL: Record<ThemeCategory, string> = {
   portfolio: 'Portfolio',
 }
 
-export const CONSENSUS_LABEL: Record<ConsensusLabel, string> = { consensus: 'Agreed', contested: 'Disputed', emerging: 'Early' }
+export const CONSENSUS_LABEL: Record<ConsensusLabel, string> = { consensus: 'Widely agreed', majority: 'Mostly agreed', contested: 'Divided', emerging: 'Early' }
 
-/** What each label means, in the words of the derivation rule (THEME_BOARD.md §3). Venture capital firms
- *  invest in private companies, so they never add to the count; their pushback still counts. */
+/** What each label means, in the words of the derivation rule (THEME_BOARD.md §3). The label follows the
+ *  balance of views: every source read on the theme counts once, under its least favourable stance. The
+ *  publish gate (scripts/validate_theme_board.py) derives it; the screen shows what the board carries. */
 export const CONSENSUS_MEANING: Record<ConsensusLabel, string> = {
-  consensus: 'Four or more public-market sources describe it and no source read disagrees.',
-  contested: 'Four or more public-market sources describe it and at least one source disagrees or is in two minds.',
-  emerging: 'Three public-market sources or fewer describe it so far. Venture capital firms do not add to the count.',
+  consensus: 'At least 4 in 5 sources agree, and no more than 1 in 10 disagrees.',
+  majority: 'At least 3 in 5 sources agree, and fewer than 1 in 4 disagrees.',
+  contested: 'Fewer than 3 in 5 sources agree, or at least 1 in 4 disagrees.',
+  emerging: '3 or fewer public-market sources describe it so far: too early to call agreement.',
 }
+
+/** Said under the label on a theme that venture capital firms speak to: what they cannot do to it. The
+ *  label must also hold among public-market sources alone (THEME_BOARD.md §1 rule 7 and §3). */
+export const CONSENSUS_COUNTING_NOTE = 'Venture capital firms cannot lift a label.'
 
 export const HYPE_PHASE_LABEL: Record<HypePhase, string> = {
   innovation_trigger: 'Innovation trigger',

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import {
-  SOURCE_KIND_GROUP_LABEL, SOURCE_STATUS_LABEL, boardAgeDays, boardCounts, checkThemeBoardRead, clickGlide, foldedCount, glideBehavior, sourceGroups, sourceNames, stanceLine, viewsBySourceKind,
+  SOURCE_KIND_GROUP_LABEL, SOURCE_STATUS_LABEL, agreementWords, boardAgeDays, boardCounts, checkThemeBoardRead, clickGlide, foldedCount, glideBehavior, sourceGroups, sourceNames, stanceLine, viewsBySourceKind,
 } from './themeDesk'
 import {
   SOURCE_KINDS, SOURCE_STATUSES, parseThemeBoard, parseTrustedSources, themeTally, type InvestorTheme, type ThemeBoard, type ThemeSource,
@@ -93,7 +93,9 @@ for (const theme of board.themes) {
   assert.deepEqual([groups[0].supports, groups[0].challenges, groups[0].mixed], [1, 1, 1])
   assert.equal(groups[2].countsTowardLabel, false)
   assert.equal(groups.flatMap((g) => g.sources).length, 5, 'a view from a source the board does not carry is left out')
-  assert.equal(stanceLine(groups[0]), '1 agrees · 1 disagrees · 1 in two minds')
+  assert.equal(stanceLine(groups[0]), '1 agrees · 1 in two minds · 1 disagrees', 'in the order of the agreement bar')
+  assert.equal(agreementWords({ supports: 21, challenges: 3, mixed: 7 }), '21 agree, 7 in two minds, 3 disagree')
+  assert.equal(agreementWords({ supports: 0, challenges: 0, mixed: 0 }), '')
   assert.equal(stanceLine({ supports: 12, challenges: 0, mixed: 0 }), '12 agree')
   assert.equal(stanceLine({ supports: 0, challenges: 2, mixed: 0 }), '2 disagree')
   assert.equal(stanceLine({ supports: 0, challenges: 0, mixed: 0 }), '')

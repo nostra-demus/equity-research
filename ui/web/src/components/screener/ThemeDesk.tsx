@@ -16,6 +16,7 @@ import {
   CATEGORY_LABEL, CONSENSUS_LABEL, formatLooseDate, themeTally, type InvestorTheme, type ThemeBoard, type ThemeBoardRead, type TrustedSource,
 } from '../../../../shared/theme-board'
 import { WireProvider } from '../wire/WireContext'
+import { AgreementBar } from './AgreementBar'
 import { CompanyView } from './CompanyView'
 import { EventDetail } from './EventDetail'
 import { HypeCycleView } from './HypeCycleView'
@@ -268,8 +269,11 @@ function Desk({ swarmId, board, trusted, refreshCommand, loadedAt, refreshFailur
                   <span className="tdesk__num" aria-hidden>{i + 1}</span>
                   <span className="tdesk__itemtext">
                     <span className="tdesk__itemtitle">{t.title}</span>
-                    <span className="tdesk__itemmeta">
+                    <span className="tdesk__lean">
+                      <AgreementBar tally={tally} size="mini" />
                       <span className={`tdesk__label tdesk__label--${t.consensus}`}>{CONSENSUS_LABEL[t.consensus]}</span>
+                    </span>
+                    <span className="tdesk__itemmeta">
                       <span>{tally.sources} {tally.sources === 1 ? 'source' : 'sources'}</span>
                       <span>{CATEGORY_LABEL[t.category]}</span>
                     </span>
