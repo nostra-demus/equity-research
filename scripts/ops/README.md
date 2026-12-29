@@ -349,9 +349,10 @@ The watcher publishes its view for the cockpit in `ui/server/.state/deployment-s
 `data_only` — a *current* program, no lag clock — so the engine's own publications never show as a pending
 production update, even while a research run holds the deploy barrier and the marker cannot advance. Only a
 real program change starts the clock. The cockpit says nothing about it for the first 30 minutes, because
-waiting for checks and a build is how every release goes. After that the dot on the Status menu turns red
-and the menu names the specific blocker (checks not green, dirty checkout, local divergence, failed build,
-stuck audit) instead of a one-size "delayed". It is never a bar across the page.
+waiting for checks and a build is how every release goes. After that the Status menu, once opened, names the
+specific blocker (checks not green, dirty checkout, local divergence, failed build, stuck audit) instead of a
+one-size "delayed". Nothing outside that menu points at it, because the people using the cockpit cannot act
+on it: whoever looks after the app checks the menu or `deployment-status.json`.
 
 The first rollout is intentionally different: the installed watcher still understands only explicit manual
 receipts, so it cannot authorize its own upgrade. Grant the GitHub App `Actions: read`, then perform one

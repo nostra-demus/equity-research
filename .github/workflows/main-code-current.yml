@@ -5,9 +5,10 @@ name: Main code current
 # rule counts research data too, which the engine publishes straight to `main` every few minutes, so it kept
 # restarting finished checks. scripts/ops/main-code-current.py explains how the answer is worked out.
 #
-# It is asked when a pull request's CI ends, again for every open pull request when code lands on `main`, and
-# every 15 minutes to repair anything a failed or missed run left wrong. Every event runs the copy of the
-# script that is on `main`, never a pull request's own files.
+# It is asked when a pull request's CI ends, and again for every open pull request when code lands on `main`.
+# A question GitHub does not answer is asked again for a few minutes. The timer is only a backstop for a run
+# that never started: GitHub starts timers late, here often by hours. Every event runs the copy of the script
+# that is on `main`, never a pull request's own files.
 on:
   workflow_run:
     workflows: ["CI"]
@@ -29,6 +30,11 @@ permissions:
   contents: read
   pull-requests: read
   statuses: write
+
+# Give up on a frozen code download and try again, as in ci.yml.
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 30
 
 jobs:
   main-code-current:

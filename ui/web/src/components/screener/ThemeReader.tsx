@@ -8,6 +8,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useStore } from '../../lib/store'
 import { HypePlot } from './HypePlot'
+import { HypeRangeStrip, HypeReadingsTable } from './HypeReadings'
 import { AgreementBar, AgreementCounts } from './AgreementBar'
 import { SizeProof } from './LeadingCompanies'
 import { PriceOutlookSection } from './PriceOutlook'
@@ -15,6 +16,7 @@ import { COMPANY_SIDE_GLYPH, COMPANY_SIDE_LABEL, SectorMap } from './SectorMap'
 import { companyRowIndex, mapRowKey } from '../../lib/sectorMap'
 import { changeWords, formatPrice, middleOf, priceCalls } from '../../lib/priceOutlook'
 import { clickGlide, countingNotes, foldedCount, sourceMix, sourceNames, stanceLine, STANCE_LABEL, viewsBySourceKind, type SourceViews, type ViewGroup } from '../../lib/themeDesk'
+import { HYPE_AGREEMENT_LABEL, HYPE_AGREEMENT_MEANING, isCombinedBoard, placeBasisWords, rangeWidth, rangeWords, readingsCountWords, themeReadings } from '../../lib/hypeReadings'
 import {
   CATEGORY_LABEL, KEPT_APART_NOTE, CONSENSUS_LABEL, CONSENSUS_MEANING, HYPE_PHASE_LABEL, TIME_TO_PLATEAU_LABEL, formatLooseDate, withHypeCycle,
   type InvestorTheme, type ThemeBoard, type ThemeTally, type ViewStance,
@@ -144,6 +146,9 @@ export function ThemeReader({ board, theme, number, tally, numbers, tallies, pre
   const prices = theme.price_outlook ?? []
   const leading = theme.companies.some((c) => c.proof_of_scale)
   const sections = SECTIONS.filter((s) => (s.id === 'hype' ? hype : s.id === 'prices' ? prices.length > 0 : true))
+  // Our own hype cycle: the firms' readings behind this theme's place. Empty for any other kind of place.
+  const combinedBoard = !!hypeBoard && isCombinedBoard(hypeBoard)
+  const readings = hypeBoard && hype?.basis === 'combined' ? themeReadings({ hype_cycle: hype }, hypeBoard.hype_cycle_reference) : []
   const jump = (id: string, behavior: ScrollBehavior) => document.getElementById(`treader-${id}`)?.scrollIntoView({ block: 'start', behavior })
 
   const filters: { id: 'all' | ViewStance; label: string; n: number }[] = [
@@ -177,10 +182,18 @@ export function ThemeReader({ board, theme, number, tally, numbers, tallies, pre
               {tally.sources} {tally.sources === 1 ? 'source' : 'sources'}: {sourceMix(tally.counted, tally.apart, board.sources)}.
             </dd>
           </div>
-          {hype && (
+          {hype && hypeBoard && (
             <div>
               <dt>On the hype cycle</dt>
-              <dd>{HYPE_PHASE_LABEL[hype.phase]}, {hype.position} in the phase ({hype.basis === 'gartner' ? 'copied from Gartner’s chart, as reported' : 'our own reading'}).</dd>
+              {hype.basis === 'combined' ? (
+                <dd className="treader__hypecard">
+                  <span>{HYPE_PHASE_LABEL[hype.phase]}, {hype.position} in the phase.</span>
+                  <HypeRangeStrip hype={hype} />
+                  <span className="treader__heldwhy">{placeBasisWords({ hype_cycle: hype }, hypeBoard)}.</span>
+                </dd>
+              ) : (
+                <dd>{HYPE_PHASE_LABEL[hype.phase]}, {hype.position} in the phase ({hype.basis === 'gartner' ? 'copied from Gartner’s chart, as reported' : combinedBoard ? 'our own reading alone: no firm places it' : 'our own reading'}).</dd>
+              )}
             </div>
           )}
           {prices.length > 0 && (
@@ -309,24 +322,41 @@ export function ThemeReader({ board, theme, number, tally, numbers, tallies, pre
 
       {hype && hypeBoard && <section id="treader-hype" className="treader__section">
         <h3>Where it sits on the hype cycle</h3>
-        <p><strong>{HYPE_PHASE_LABEL[hype.phase]}</strong>, {hype.position} in the phase.</p>
+        <p>
+          <strong>{HYPE_PHASE_LABEL[hype.phase]}</strong>, {hype.position} in the phase.
+          {hype.basis === 'combined' && hype.agreement && <> <span className={`hype__agree hype__agree--${hype.agreement}`}>{HYPE_AGREEMENT_LABEL[hype.agreement]}</span></>}
+        </p>
         <div className="treader__hypeplot">
           <ul className="hype__legend" aria-label="How to read the markers">
-            <li><span className="hype__key hype__key--current" aria-hidden>{number}</span> This theme</li>
+            <li><span className="hype__key hype__key--current" aria-hidden>{number}</span> This theme{hype.basis === 'combined' ? ', at our best guess' : ''}</li>
+            {hype.range && rangeWidth(hype.range) > 0 && <li><span className="hype__rangekey" aria-hidden /> From the earliest to the latest vote</li>}
             {others > 0 && (
               <li><span className="hype__key hype__key--other" aria-hidden>n</span> {others === 1 ? 'The other theme. Select it to open it.' : `The other ${others} themes. Select one to open it.`}</li>
             )}
           </ul>
-          <HypePlot board={hypeBoard} numbers={numbers} tallies={tallies} onOpenTheme={onOpenTheme} currentId={theme.theme_id} />
+          <HypePlot board={hypeBoard} numbers={numbers} tallies={tallies} onOpenTheme={onOpenTheme} currentId={theme.theme_id} lane={hype.basis === 'combined'} />
         </div>
-        {hype.basis === 'gartner' && placement ? (
+        {hype.basis === 'combined' ? (
+          <>
+            <p className="treader__basis">
+              Our own best guess, not Gartner’s chart: worked out from {readingsCountWords(readings)} and our own reading.
+              {hype.range && <> {rangeWidth(hype.range) === 0 ? `Every vote lands on the same place: ${rangeWords(hype.range)}.` : `The votes run from ${rangeWords(hype.range)}.`}</>}
+              {hype.agreement && <> {HYPE_AGREEMENT_MEANING[hype.agreement]}</>}
+            </p>
+            <HypeReadingsTable readings={readings} own={hype.own_reading} caption={`What each firm said about theme ${number}`} />
+            <p className="hype__rule">
+              One vote per firm. A firm with several readings votes with its middle one, so a reading can sit outside the range. A firm that drew the theme on
+              its own hype-cycle chart counts twice. The place is where half the votes are reached, never an average.
+            </p>
+          </>
+        ) : hype.basis === 'gartner' && placement ? (
           <p className="treader__basis">
             Copied from where Gartner’s chart puts “{placement.technology}” (time to plateau: {TIME_TO_PLATEAU_LABEL[placement.time_to_plateau]}), as reported by{' '}
             <a href={placement.url} target="_blank" rel="noreferrer">{placement.source_name} ↗</a> on {formatLooseDate(placement.published)}. Gartner’s charts are for subscribers, so this was not read from Gartner directly and is unverified.
           </p>
         ) : (
           <p className="treader__basis">
-            <span className="treader__inference">Our inference</span> from the investor sources. Gartner does not chart this theme itself.
+            <span className="treader__inference">Our inference</span> from the investor sources. {combinedBoard ? 'None of the firms we read places this theme.' : 'Gartner does not chart this theme itself.'}
             {placement && <> The nearest technology on Gartner’s charts is “{placement.technology}” ({HYPE_PHASE_LABEL[placement.phase].toLowerCase()}, as reported by {placement.source_name}).</>}
           </p>
         )}

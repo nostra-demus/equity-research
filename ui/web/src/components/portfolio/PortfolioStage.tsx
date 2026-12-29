@@ -177,6 +177,7 @@ export function PortfolioStage() {
   return (
     <motion.div
       className="fundbook"
+      data-holds-reload={tab !== 'holdings' || openImport || undefined}
       initial={reduced ? false : { opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: reduced ? 0 : 0.26, ease: [0.23, 1, 0.32, 1] }}
@@ -1305,14 +1306,11 @@ export function Performance({ perf, cashShare }: { perf: PortfolioPerformance; c
           perf.periods.some((p) => p.benchmark !== null) ? (
             <div className="fundbook__foot">
               No SINCE-INCEPTION benchmark comparison: {bm.unavailable}. The periods above still compare
-              where the feed covers that shorter window. Drop daily closes for <b>{bm.symbol}</b> into
-              <b> data/_market/&lt;provider&gt;/</b> as <b>date,symbol,close</b>, back to the book's own
-              start, to fill the rest.
+              where the feed covers that shorter window.
             </div>
           ) : (
             <div className="fundbook__foot">
-              No benchmark comparison: {bm.unavailable}. Drop daily closes for <b>{bm.symbol}</b> into
-              <b> data/_market/&lt;provider&gt;/</b> as <b>date,symbol,close</b> and it appears here.
+              No benchmark comparison: {bm.unavailable}.
             </div>
           )
         )}

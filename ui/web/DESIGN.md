@@ -95,13 +95,20 @@ Every async surface ships all three from its first version:
 - **Empty** — honest: name what was searched or filtered and what would fill it. "No events match
   scope: filings" beats "Nothing here".
 - **Error** — recoverable: say what failed and give a retry affordance.
-- **The full-width bar means "you cannot use the cockpit right now"**: the engine is unreachable, your
-  connection dropped, your sign-in expired. Nothing else gets one. Our own upkeep belongs in the Status
-  menu (`upkeepNote`): the small dot turns red and the menu says what is wrong, in plain words.
-  - Shipping a new version is silent, whatever the watcher reports: every merge waits a few minutes for
-    checks and a build, and nobody using the cockpit can act on that. It is mentioned only after 30
-    minutes (`UPDATE_STUCK_MS`).
-  - A data feed that stopped is mentioned there, and the screen that uses the data says how old it is.
+- **A message is for the person who can act on it.** Someone using the cockpit is told what they can do
+  something about, and how old or incomplete the numbers in front of them are. How the app is being run
+  (a release, a feed job, the scanner's queue, a provider on hold) is never put in front of them: no bar,
+  no button that changes its words, no coloured dot or count. It is written down where whoever looks after
+  the app goes looking: the Status menu (`upkeepNote`) and the News scanner panel.
+  - The full-width bar and the red Status dot mean "you cannot use the cockpit right now": the engine is
+    unreachable, your connection dropped, your sign-in expired. Nothing else gets either.
+  - Shipping a new version is silent. An open tab moves to it by itself at a moment nobody would notice
+    (`lib/freshVersion.ts`) and comes back to the same place. A panel whose store flag ends in `Open` holds
+    that off while it is open, with nothing to wire. A choice kept only inside a component (a filter, a
+    sub-tab, a picked row) marks its element `data-holds-reload`. Unsent text and work in flight always hold.
+  - A release that is stuck is mentioned in the Status menu only after 30 minutes (`UPDATE_STUCK_MS`).
+  - A data feed that stopped is mentioned there too, and the screen that uses the data says how old it is
+    or why a comparison is missing, without repair steps.
 - Degraded results (fallback provider, partial fetch) are never cached as final — refetch on the
   next natural trigger.
 - Background refresh keeps the last successful content mounted. Only an explicit lane/filter change
@@ -127,7 +134,7 @@ merging.**
 | `src/components/wire/*` — `WireSurface`, `WireContext`, `SubjectChips`, `SubjectPulse`, `WireLaunchBar` | the shared, config-driven wire surface (§7) | screener, commodity |
 | `src/components/screener/{EventRail,EventDetail,ThemesView,FeedFilters,CompanyView,LiveFeed,PulseMap,SendToResearchMenu}.tsx` | the wire's organs — screener-named for history, cross-swarm in effect | screener, commodity |
 | `src/lib/{dedup,scope,taxonomy,themes,wire}.ts` | wire data plumbing: dedup clusters, event scope, taxonomy, theme grouping, wire config | screener, commodity |
-| `src/components/screener/{ThemeDesk,ThemeReader,HypeCycleView,PriceOutlook,LeadingCompanies,ThemeSourcesView}.tsx` + `themedesk.css`, `src/lib/{themeDesk,hypeCurve,priceOutlook,leadingCompanies}.ts`, `ui/shared/theme-board.ts` | the themes desk (§10) — for any swarm whose manifest declares `theme_board:`: the front page of a flow swarm, the Themes tab of a swarm on the wire surface | screener, commodity |
+| `src/components/screener/{ThemeDesk,ThemeReader,HypeCycleView,HypePlot,HypeReadings,SectorMap,AgreementBar,PriceOutlook,LeadingCompanies,ThemeSourcesView}.tsx` + `themedesk.css`, `src/lib/{themeDesk,hypeCurve,hypeReadings,sectorMap,priceOutlook,leadingCompanies}.ts`, `ui/shared/theme-board.ts` | the themes desk (§10) — for any swarm whose manifest declares `theme_board:`: the front page of a flow swarm, the Themes tab of a swarm on the wire surface | screener, commodity |
 | `src/components/LaunchConfirm.tsx` | the launch confirm dialog | all swarms |
 | `src/components/CommandBar.tsx` | top bar: swarm switcher, theme toggle, status | all swarms |
 | `src/components/datalibrary/*` — `DataLibrary`, `DataLibraryFilters` | the cross-swarm data-pipeline library: connector registry + pool freshness + recommended-to-add (guarded by `ui/server/test/datalibrary-purity.test.ts`) | all swarms |
@@ -278,10 +285,41 @@ in the pane, then the companies the sources name inside that theme.
   (phase, and early / mid / late) is the only thing plotted (`src/lib/hypeCurve.ts`). Themes that share
   a slot stack straight up and are never nudged sideways. Markers are HTML buttons over the SVG so they
   stay 26px with a 2px surface ring at any width; the plot scrolls sideways below 900px instead of
-  shrinking them. Filled = placement copied from Gartner's chart as a dated third party reports it;
+  shrinking them. On a board from before our own hype cycle (every place `gartner` or `inference`):
+  filled = placement copied from Gartner's chart as a dated third party reports it;
   hollow = our own reading. The row under the curve names the technologies on Gartner's own charts,
   phase by phase. Hover and keyboard focus show the same tooltip, and nothing depends on it: "Themes by
   phase" and the Gartner reference table repeat every mark in words, with links and dates.
+- **Our own hype cycle.** When any theme's place is `combined`, the board is our own hype cycle: each
+  place is a best guess the publish gate worked out from what several firms publish, plus our own
+  reading (`frameworks/screener/THEME_BOARD.md` §7). The screen shows that result and never works it
+  out again (`src/lib/hypeReadings.ts`, `HypeReadings.tsx`), and it says in the first line that this is
+  not Gartner's chart. What each mark means:
+  - *A marker's look says how sure its place is*: solid = the firms agree, ring = they differ (`mixed`
+    and `split`), dashed ring = one firm or none places it. Fill and line carry it, never colour alone,
+    and the legend lists only the looks on show, each with its count of themes.
+  - *The range is a thick stretch of the curve itself* (`hypeRangePath`), from the earliest to the
+    latest vote, drawn under the thin line. It follows the curve and is never a straight line across
+    it. All themes' ranges at once would lie on top of each other on one curve, so the all-themes view
+    draws the range of the theme under the pointer or the keyboard focus only; one theme's own section
+    always draws its own. A theme whose votes share one place has no stretch. The words say "vote",
+    not "reading", for the range: a firm with several readings votes with its middle one, so one of
+    its readings can sit outside the stretch, and the line under the table says so.
+  - *Every firm reading is a dot under the place it lands on* (all-themes view): a diamond was drawn on
+    the firm's own hype-cycle chart, a round dot was translated from the firm's own scale. Pointing at
+    a theme lights the readings it was worked out from. Dots are not tab stops (there can be a hundred);
+    the folded table of all readings names each one, so nothing depends on pointing at a dot.
+  - *The strip* (`HypeRangeStrip`): the curve's 15 places in five groups of three, tinted from the
+    earliest to the latest vote, with the best guess as the one tall, solid cell. It stands beside every
+    theme in "Themes by phase" and in the theme page's top card, so a range never depends on hover.
+  - *One theme's section* names who puts the theme where in a row under the curve (firms as solid dots,
+    our own reading hollow, each a tab stop with the firm's own words), then a table with one row per
+    reading: the firm, what it was describing, its own words, where that lands on our curve, and where
+    it was read. A copy hosted by someone else reads "reported by <source>, unverified". Our own reading
+    is the last row. The rule is stated under the table in two sentences; the sum is never repeated.
+  - "Where the readings come from" shows the firms as chips with their count of readings; the
+    publications and the full list of readings are folded (`<details>`), because the picture is the
+    answer and the tables are the proof.
 - **Price outlook.** The second angle of a board that has no hype cycle (`PriceOutlook.tsx`, data in
   `src/lib/priceOutlook.ts`). The job of the picture is "how far from today's price, and which way", so
   every scale is percent change from the latest price and the latest price is the one strong line. Inside a
@@ -340,7 +378,7 @@ in the pane, then the companies the sources name inside that theme.
   label covers no other marker (order inside a stack carries no meaning). Below 900px the drawing
   scrolls sideways and the pointed-out marker is brought to the middle by moving that scroll only,
   never the page. Gartner's own technologies stay on the all-themes view.
-- **Tests.** Pure logic: `src/lib/{themeDesk,hypeCurve,sectorMap}.test.ts`. Browser:
+- **Tests.** Pure logic: `src/lib/{themeDesk,hypeCurve,hypeReadings,sectorMap}.test.ts`. Browser:
   `e2e/themes-desk.spec.ts` (frozen fixture `frameworks/screener/fixtures/theme_board.json`), including
   the real App with and without the manifest field. Server: `ui/server/test/theme-board.test.ts`
   (which also holds the Python publish gate to being at least as strict as the serve gate on blank

@@ -68,7 +68,7 @@ export function CalendarView() {
   const regionsPresent = useMemo(() => new Set((snap?.events || []).map((e) => e.region)), [snap])
 
   return (
-    <div className="calview">
+    <div className="calview" data-holds-reload={region !== 'all' || kind !== 'all' || undefined}>
       <header className="calview__head">
         <div className="calview__titlerow">
           <span className="calview__title">Upcoming</span>

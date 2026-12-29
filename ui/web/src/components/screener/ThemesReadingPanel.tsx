@@ -86,7 +86,7 @@ export function ThemesReadingPanel({ viewport }: { viewport: RefObject<HTMLEleme
   const stale = !!index && themes.length > 0 && (error !== null || themeStageIsStale(index.generated_at))
   const queued = index?.formation_queue?.total || 0
 
-  return <ReadingAnchor viewport={viewport} view={sector}><section role="tabpanel" id="ideas-themes-panel" aria-labelledby="ideas-themes-tab" aria-busy={!index && loading}>
+  return <ReadingAnchor viewport={viewport} view={sector}><section role="tabpanel" id="ideas-themes-panel" aria-labelledby="ideas-themes-tab" aria-busy={!index && loading} data-holds-reload={sector !== 'all' || undefined}>
     <div className="discovery-filters theme-reading__filters"><label>Sector <select aria-label="Theme sector" value={sector} onChange={(e) => setSector(e.target.value)}>
       <option value="all">All sectors · {themes.length}</option>{GICS_SECTORS.map((name) => <option key={name} value={name}>{name} · {tagged.filter((row) => row.sectors.includes(name)).length}</option>)}
       <option value="unclassified">Unclassified · {tagged.filter((row) => !row.sectors.length).length}</option>
