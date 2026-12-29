@@ -8,6 +8,7 @@
 
 import { useMemo } from 'react'
 import { useStore } from '../../lib/store'
+import { subjectName } from '../../lib/pulseTile'
 import { WIRE_OTHER } from '../../lib/wire'
 import { useWireConfig } from './WireContext'
 
@@ -49,7 +50,7 @@ export function SubjectChips({ counts, total, sel, onChange }: {
         const tone = verdictTone(verdict?.action)
         const running = activeRuns.has(id)
         const title = [
-          id === WIRE_OTHER ? 'On this wire, but not one of the tracked subjects' : id,
+          id === WIRE_OTHER ? 'On this wire, but not one of the tracked subjects' : subjectName(id),
           verdict ? `last run: ${verdict.action}` : 'no dossier yet',
           running ? 'a full run is in flight' : '',
           on ? 'tap to remove' : 'tap to add',
@@ -58,7 +59,7 @@ export function SubjectChips({ counts, total, sel, onChange }: {
           <button key={id} type="button" className={`evscope__chip evscope__chip--broad${on ? ' evscope__chip--on' : ''}`} onClick={() => toggle(id)} aria-pressed={on} title={title}>
             {on && <span className="evscope__tick" aria-hidden>✓</span>}
             {running && <span className="subjectchips__run" aria-hidden />}
-            {id === WIRE_OTHER ? 'Other' : id}
+            {id === WIRE_OTHER ? 'Other' : subjectName(id)}
             {tone && <span className={`subjectchips__verdict subjectchips__verdict--${tone}`} aria-hidden />}
             <span className="evscope__n">{n}</span>
           </button>

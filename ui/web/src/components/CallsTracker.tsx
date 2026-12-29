@@ -546,10 +546,10 @@ function CallCard({ c, historical, busy, staticMode, onUpdate, onFileDue, onOpen
         )}
       </div>
 
-      <div className="tl">
-        <div className="tl__base" style={{ left: `${inset}%`, width: `${span}%` }} />
-        <div className="tl__fill" style={{ left: `${inset}%`, width: `${fillW}%` }} />
-        <div className="tl__row">
+      <div className="calltl">
+        <div className="calltl__base" style={{ left: `${inset}%`, width: `${span}%` }} />
+        <div className="calltl__fill" style={{ left: `${inset}%`, width: `${fillW}%` }} />
+        <div className="calltl__row">
           {nodes.map((node, i) => (
             <div
               key={i}

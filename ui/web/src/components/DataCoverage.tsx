@@ -1,68 +1,71 @@
 import type { CoverageGroup } from '../lib/types'
+import { documentAge, documentBands, documentBar, gapCounts, gapLine } from '../lib/documents'
 
-// Plain-English age for a present doc, from the server's ageMonths (null => unknown date).
-function ageLabel(ageMonths: number | null): string {
-  if (ageMonths == null) return ''
-  if (ageMonths < 1) return '<1mo'
-  if (ageMonths < 12) return `${Math.round(ageMonths)}mo`
-  return `${(ageMonths / 12).toFixed(1)}yr`
+function Gap({ g }: { g: CoverageGroup }) {
+  return (
+    <li className="cov__gap" data-old={g.present ? 'true' : undefined}>
+      <span className="cov__label">{g.label}</span>
+      <span className="cov__why">{gapLine(g)}</span>
+    </li>
+  )
 }
 
-const TIER_LABEL: Record<string, string> = { critical: 'crit', core: 'core', recommended: 'rec', optional: 'opt' }
-
-// The upload-aligned data-coverage list — organised around the SOURCE DOCUMENTS a person uploads, in
-// four tiers (critical → core → recommended → optional). Presence is computed server-side
-// (dataStatus.coverage), file-type / filename / tab-aware. Two modes:
-//  • 'panel' — a ticker that HAS data: each present row names the satisfying file (+ tab, age/staleness)
-//    and the facets it bundles; absent rows show the precise doc + consequence. A Critical gap (e.g. no
-//    current price) is flagged red.
-//  • 'guide' — a COLD ticker / zero folders: the same groups, all unmet, as an "upload these first"
-//    guide carrying the exact quantity/recency each module needs.
+// The documents list, organised around the SOURCE DOCUMENTS a person uploads. It answers one question:
+// what should I add next? So it opens with what is missing or old, in order of how much it matters, and
+// folds away what is already in place. Presence is computed server-side (dataStatus.coverage).
+//  • 'panel' — a company that has documents.
+//  • 'guide' — a new company with none: the same list as an "upload these first" guide.
 // Never a gate (CLAUDE.md §11 — a thin pool caps conviction, it does not block a run).
 export function DataCoverage({ coverage, mode }: { coverage: CoverageGroup[]; mode: 'panel' | 'guide' }) {
   if (!coverage?.length) return null
-  const present = coverage.filter((g) => g.present).length
+  const inPlace = coverage.filter((g) => g.present)
+  const bands = documentBands(coverage)
 
   return (
     <div className="cov" data-mode={mode}>
       <div className="cov__head">
-        <span className="cov__title">{mode === 'guide' ? 'Upload to begin' : 'Data coverage'}</span>
-        {mode === 'panel' && <span className="cov__count">{present}/{coverage.length}</span>}
+        <span className="cov__title">{mode === 'guide' ? 'What to add' : 'Documents'}</span>
+        {mode === 'panel' && <span className="cov__count"><b>{inPlace.length}</b> of {coverage.length}</span>}
+      </div>
+      {mode === 'panel' && (
+        <div className="cov__bar" aria-hidden>
+          {documentBar(coverage).map((part, i) => <i key={i} data-part={part} />)}
+        </div>
+      )}
+
+      <div className="cov__scroll">
+        {bands.map((band) => band.need === 'nice' ? (
+          <details className="cov__fold" key={band.need}>
+            <summary><span>{band.label}</span><span className="cov__n">{gapCounts(band.gaps)}</span></summary>
+            <ul className="cov__gaps" data-need={band.need}>{band.gaps.map((g) => <Gap key={g.key} g={g} />)}</ul>
+          </details>
+        ) : (
+          <section className="cov__band" key={band.need}>
+            <h4 data-need={band.need}><span>{band.label}</span><span className="cov__n">{gapCounts(band.gaps)}</span></h4>
+            <ul className="cov__gaps" data-need={band.need}>{band.gaps.map((g) => <Gap key={g.key} g={g} />)}</ul>
+          </section>
+        ))}
+        {inPlace.length > 0 && (
+          <details className="cov__fold">
+            <summary><span>✓ In place</span><span className="cov__n">{inPlace.length} of {coverage.length}</span></summary>
+            <ul className="cov__have">
+              {inPlace.map((g) => {
+                const inside = g.covers?.filter((c) => c.present).map((c) => c.label) ?? []
+                const file = `${g.filename ?? ''}${g.sheet ? `, ${g.sheet} tab` : ''}`
+                return (
+                  <li key={g.key}>
+                    <span className="cov__label">{g.label}</span>
+                    {documentAge(g.ageMonths) && <span className="cov__age" data-stale={g.stale ? 'true' : undefined}>{documentAge(g.ageMonths)}</span>}
+                    <span className="cov__why">{file}{inside.length ? ` (${inside.join(', ')})` : ''}</span>
+                  </li>
+                )
+              })}
+            </ul>
+          </details>
+        )}
       </div>
 
-      <div className="cov__rows">
-        {coverage.map((g) => {
-          const missCrit = g.tier === 'critical' && !g.present
-          const haveCovers = g.covers?.filter((c) => c.present).map((c) => c.label) ?? []
-          // panel + present: prefer "covers a · b" when the group bundles facets, else name the file (+ tab).
-          const detail =
-            mode === 'panel' && g.present
-              ? haveCovers.length
-                ? `covers ${haveCovers.join(' · ')}`
-                : `${g.filename ?? ''}${g.sheet ? ` · ${g.sheet} tab` : ''}`
-              : g.helps
-          return (
-            <div className="cov__row" data-present={g.present ? 'true' : 'false'} data-crit={missCrit ? 'true' : 'false'} key={g.key}>
-              <span className="cov__mark">{g.present ? '✓' : '○'}</span>
-              <div className="cov__main">
-                <div className="cov__top">
-                  <span className="cov__label">{g.label}</span>
-                  <span className="cov__tier" data-tier={g.tier}>{TIER_LABEL[g.tier] ?? g.tier}</span>
-                  {mode === 'panel' && g.present && (g.ageMonths != null || g.stale) && (
-                    <span className="cov__age" data-stale={g.stale ? 'true' : 'false'}>
-                      {g.stale ? 'stale · ' : ''}
-                      {ageLabel(g.ageMonths)}
-                    </span>
-                  )}
-                </div>
-                <div className="cov__sub" title={mode === 'panel' && g.present ? g.filename ?? detail : g.helps}>{detail}</div>
-              </div>
-            </div>
-          )
-        })}
-      </div>
-
-      {mode === 'guide' && <div className="cov__foot">Drop these into the synced Drive folder — the swarm wakes the moment they land.</div>}
+      {mode === 'guide' && <div className="cov__foot">Put these in the company’s Google Drive folder. This page updates by itself when they arrive.</div>}
     </div>
   )
 }

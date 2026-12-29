@@ -99,7 +99,8 @@ Every async surface ships all three from its first version:
   something about, and how old or incomplete the numbers in front of them are. How the app is being run
   (a release, a feed job, the scanner's queue, a provider on hold) is never put in front of them: no bar,
   no button that changes its words, no coloured dot or count. It is written down where whoever looks after
-  the app goes looking: the Status menu (`upkeepNote`) and the News scanner panel.
+  the app goes looking: the Status menu (`upkeepNote`, and `MemoryEngineRow` for the memory engine's own
+  counters) and the News scanner panel.
   - The full-width bar and the red Status dot mean "you cannot use the cockpit right now": the engine is
     unreachable, your connection dropped, your sign-in expired. Nothing else gets either.
   - Shipping a new version is silent. An open tab moves to it by itself at a moment nobody would notice
@@ -139,7 +140,7 @@ merging.**
 | `src/components/{RunPopup,LaunchConfirm,ResumeConfirm}.tsx` | the popup shell, and the two dialogs that use it: a new run and a continued one | all swarms |
 | `src/components/CommandBar.tsx` | top bar: swarm switcher, theme toggle, status | all swarms |
 | `src/components/datalibrary/*` — `DataLibrary`, `DataLibraryFilters` | the cross-swarm data-pipeline library: connector registry + pool freshness + recommended-to-add (guarded by `ui/server/test/datalibrary-purity.test.ts`) | all swarms |
-| `src/components/memory/*` — `MemoryExplorer` | one read-only, plain-English timeline over shared research memory; one global `Memory` button shows Research, Screener, and Commodity history together | all current swarms |
+| `src/components/memory/*` — `MemoryExplorer` | one read-only, plain-English timeline over shared research memory; one global `Memory` button shows Research, Screener, and Commodity history together. It opens on the search box; the engine's counters are `MemoryEngineRow`, in the Status menu | all current swarms |
 | `src/styles/tokens.css` + `src/styles/global.css` | the theming contract + every component class | all swarms |
 | `src/styles/computed-card.css` + `src/components/chat/computed.tsx` | the what-if / target-reprice card — ONE component + stylesheet rendered by BOTH the desktop ChatPanel and the mobile chat | all swarms, both surfaces |
 | `m/**` + `src/mobile/**` + `public/m/**` | the phone chat shell served at `/m/` — consumes `tokens.css`, `api.ts`, `types.ts`, `format.ts` | all swarms |
@@ -407,3 +408,25 @@ every word on it. The reader is someone who trades or follows the market, not so
   ▲ / ▼. Supply and funds stay in plain text ink: tight supply is good for a holder and bad for a buyer. Never
   use `--good` for a rise; it follows the swarm's accent. An unchanged price has no color and no arrow.
 - The order and headings come from the pulse config (`group`), not from the component.
+
+## 12. Lists, labels and answers
+
+Agreed on 2026-12-29 after a sweep of every screen. Each rule names the screen that broke it.
+
+- **A label earns its place by telling rows apart.** If nearly every row carries the same word, the word is
+  wrong or belongs above the list. (The news list wore "RSS" and "first-party" on almost every line.)
+- **One row, one line of facts.** A list row is: how much it matters, what happened, and one short line of
+  what, who and when. Everything else is in the row's tooltip or in the detail it opens. (`EventRail`,
+  `lib/eventRow.ts`; memory cards, `memoryCardFacts`.) Two rows that read the same must say what makes them two.
+- **Say what is missing, not what is there.** A checklist shows a short bar for the whole, then only the
+  missing and the old items, grouped by how much they matter. What is in place is one folded line.
+  (`DataCoverage`, `lib/documents.ts`: "Must have", "Should have", "Nice to have".)
+- **Filters wait behind one button.** A list opens on search, order and "Filter · N". The panel holds every
+  filter, and while it is closed one line says what the list is narrowed to, with Clear. A hidden filter
+  must never look like an empty or complete list.
+- **A tab a person can press has a name.** The selected swarm tab keeps its name at every width. The app
+  name gives way first (1200px), then the names of the tabs you are not on (1100px).
+- **Never cut a card to fit.** A card in a scrolling column keeps its height (`flex: none`), and the column
+  says how many more are below. Cutting text in half is not a layout.
+- **One class name, one owner.** Every stylesheet is on the page at once, so a name used in two files mixes
+  two designs. `lib/styleClashes.test.ts` fails the build on it.

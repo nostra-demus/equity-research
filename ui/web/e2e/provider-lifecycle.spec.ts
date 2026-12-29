@@ -264,10 +264,14 @@ for (const provider of ['claude', 'codex'] as const) {
 
     // Deploy skew: an older server can park a chained run on a non-empty parser warning. The browser never
     // asks the user to override it; it makes one safe pre-spend recheck attempt, then stays visibly in
-    // compatibility recovery while exact status polling continues.
+    // compatibility recovery while exact status polling continues. The attempt is one per page, so the open
+    // page is left first: on a slow machine it would spend its own attempt before the reload, and be counted.
+    const lifecycleUrl = page.url()
+    await page.goto('about:blank')
     const legacy = await request.post('http://127.0.0.1:8899/api/e2e/block-legacy-nonempty')
     expect(legacy.ok()).toBeTruthy()
-    await reloadReady(page)
+    await page.goto(lifecycleUrl)
+    await expect(page.getByTestId('lifecycle-harness')).toHaveAttribute('data-ready', 'yes')
     await expect(page.locator('.rdg')).toHaveCount(0)
     await expect(page.getByText(/waiting for the engine to finish updating/i).first()).toBeVisible()
     fixture = await waitForState(request, (value) => value.readinessDecisionPosts === 1)

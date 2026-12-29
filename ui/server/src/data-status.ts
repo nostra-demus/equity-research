@@ -964,8 +964,9 @@ export function evaluateModules(files: ClassifiedFile[], moduleNames: string[]):
 // ---- source-document coverage (the upload-aligned view) ----
 // A human uploads SOURCE DOCUMENTS, not internal FileTypes. These groups model the actual upload set,
 // derived from what each module's triage DECLARES it needs (audited from the orbs/MODULE_RULES). Each
-// group carries a TIER (how much a gap costs) and a precise quantity/recency in `helps` (e.g. "3-5yr +
-// 8 quarters", "latest only ≤18mo"), so the guide says exactly what to drop in — not a vague "filings".
+// group carries a TIER (how much a gap costs) and a precise quantity/recency in `helps` ("3 to 5 years and
+// the last 8 quarters"), so the guide says exactly what to drop in — not a vague "filings". `helps` is read
+// by a person in a 300px panel: one or two short plain sentences, shown whole and never cut off.
 //
 // Presence is detected file-type / filename / tab-aware: a group is satisfied by a file of a matching
 // type, OR a filename pattern (so a "Credit Health Panel" / "Events Calendar" lands in the right group
@@ -983,7 +984,7 @@ interface CoverageGroupDef extends CoverageSpec {
   key: string
   label: string
   tier: CoverageTier
-  helps: string // precise: how much / how recent + the consequence if absent
+  helps: string // plain and short: how much / how recent + the consequence if absent
   staleAfterMonths?: number // present-but-old threshold; omitted => never flagged stale
   covers?: ({ key: string; label: string } & CoverageSpec)[]
 }
@@ -1000,22 +1001,22 @@ const PRICE_RE = /^(?!.*(?:target[\s_-]?price|price[\s_-]?target|estimate|consen
 
 const COVERAGE_GROUPS: CoverageGroupDef[] = [
   { key: 'price', label: 'Current price', tier: 'critical',
-    helps: 'a dated quote, ≤ a few days old — reverse-DCF + margin-of-safety; without it valuation confidence caps at 55',
+    helps: 'A quote from the last few days. Without it, confidence in the valuation cannot go above 55.',
     name: PRICE_RE, tab: PRICE_RE, staleAfterMonths: 1 },
   { key: 'annual', label: 'Annual report', tier: 'core',
-    helps: 'the latest audited annual only (≤18mo) — the spine every module reads; more annuals optional (history)',
+    helps: 'The latest audited one, no more than 18 months old. Every part of the research reads it.',
     types: ['annual_filing'], staleAfterMonths: 18 },
   { key: 'interim', label: 'Interim / quarterly', tier: 'core',
-    helps: 'the latest interim/quarterly (≤~6mo) — recent trend & earnings',
+    helps: 'The latest quarter or half year, no more than 6 months old. It shows the recent trend.',
     types: ['quarterly_filing'], tab: /quarter|interim/i, staleAfterMonths: 6 },
   { key: 'transcript', label: 'Earnings transcript', tier: 'core',
-    helps: 'the latest ~2 earnings calls — guidance, drivers & candor; a sell-side "Earnings Call Insight" works as a verdict-stripped proxy when no verbatim transcript exists',
+    helps: 'The last two earnings calls. A broker summary of the call works when there is no transcript.',
     types: ['transcript', 'sell_side_earnings_note'], staleAfterMonths: 6 },
   { key: 'estimates', label: 'Consensus estimates', tier: 'core',
-    helps: 'current consensus + revisions (90/60/30d) — the bar to beat; without it earnings consensus caps at 30',
+    helps: 'What analysts expect now, and how that moved over 90 days. Without it the consensus score cannot go above 30.',
     types: ['consensus_estimates'], tab: /consensus|estimate|revision|trend|surprise|analyst[\s_]?coverage/i },
   { key: 'governance', label: 'Ownership & governance', tier: 'core',
-    helps: 'latest proxy/AGM + shareholding + insider trades (12mo) — pay, board, holdings',
+    helps: 'The latest AGM notice or proxy, the shareholders, and a year of insider trades.',
     types: ['proxy_comp', 'ownership_insider'], name: /professional|holding|ownership|insider|proxy/i,
     tab: /ownership|insider|holding|board|director|remuneration/i,
     covers: [
@@ -1024,13 +1025,13 @@ const COVERAGE_GROUPS: CoverageGroupDef[] = [
       { key: 'insider', label: 'insider', name: /insider/i },
     ] },
   { key: 'financials', label: 'Financials extract', tier: 'recommended',
-    helps: '3–5yr annual + last 8 quarters (income · balance sheet · cash flow) — earnings & valuation base',
+    helps: '3 to 5 years and the last 8 quarters of income, balance sheet and cash flow.',
     types: ['financials'], prefer: /financ/i, tab: /income|balance|cash[\s_]?flow|p&l|profit[\s_]?&[\s_]?loss/i },
   { key: 'peers', label: 'Peer comps & multiples', tier: 'recommended',
-    helps: 'current peer multiples + 3–5yr own-history bands — relative & own-history valuation',
+    helps: 'What similar companies trade at now, and this one over 3 to 5 years.',
     types: ['peer_comps', 'multiples_export'], tab: /peer|comparable|comps|multiple/i },
   { key: 'balance-credit', label: 'Balance-sheet & credit', tier: 'recommended',
-    helps: 'debt note + maturity schedule (5yr) + covenants + latest rating — leverage & solvency',
+    helps: 'When the debt falls due, its conditions, and the latest credit rating.',
     name: /credit[\s_]?health|credit[\s_]?rating|rating[\s_]?rationale|covenant|debenture|indenture|credit[\s_]?agreement|crisil|icra|moody|fitch/i,
     tab: /solvency|liquidity[\s_]?metric|credit[\s_]?health|covenant|maturit/i,
     covers: [
@@ -1041,13 +1042,13 @@ const COVERAGE_GROUPS: CoverageGroupDef[] = [
       { key: 'debt-terms', label: 'debt terms', name: /covenant|debenture|indenture|credit[\s_]?agreement/i, tab: /maturit|covenant/i },
     ] },
   { key: 'catalyst', label: 'Catalyst calendar', tier: 'optional',
-    helps: 'dated events over the next 12 months — results, AGM, dividend, maturities',
+    helps: 'Dates for the next 12 months: results, AGM, dividend, debt due.',
     name: /events?[\s_]?calendar|calendar/i, tab: /events?[\s_]?calendar|calendar/i },
   { key: 'deck', label: 'Investor deck', tier: 'optional',
-    helps: 'clearer segment splits & KPI slides than the filings',
+    helps: 'Often splits the business more clearly than the filings do.',
     types: ['investor_deck'] },
   { key: 'relationships', label: 'Suppliers & customers', tier: 'optional',
-    helps: 'the Capital IQ Suppliers + Customers exports — the only source that NAMES who the company trades with; feeds the value-chain read, the related-party check, and the Ideas board’s chain lane',
+    helps: 'The Capital IQ exports that name who the company buys from and sells to.',
     types: ['business_relationships'], tab: /^suppliers?$|^customers?$|relationship/i },
 ]
 

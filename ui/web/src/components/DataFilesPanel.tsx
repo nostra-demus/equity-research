@@ -23,11 +23,9 @@ const TYPE_LABEL: Record<string, string> = {
   other: 'Other',
 }
 
-// The data-pool inspector. Lists every file the cockpit classified, and — the point —
-// expands a multi-tab workbook into its tabs so you can see nothing was left behind. Below the
-// file list, the source-document coverage (DataCoverage) shows what's present (with the satisfying
-// file named, tab/content-aware) vs what could be added — proactive and non-gating, so a thin pool
-// is caught before the run, not after.
+// The data-pool inspector. It opens on what is missing or old (DataCoverage) — proactive and non-gating, so a
+// thin pool is caught before the run, not after. Every file the cockpit classified is one fold below, with a
+// multi-tab workbook expanding into its tabs so you can see nothing was left behind.
 // Populated only in live mode (the static showcase ships an empty file list).
 export function DataFilesPanel() {
   const dataStatus = useStore((s) => s.dataStatus)
@@ -39,6 +37,7 @@ export function DataFilesPanel() {
   const intakeAnalyzing = useStore((s) => s.intakeAnalyzing)
   const analyzeIntake = useStore((s) => s.analyzeIntake)
   const [open, setOpen] = useState(false) // collapsed by default — just the pill; click the header to expand
+  const [listOpen, setListOpen] = useState(false)
   const openedScan = useRef<string | null>(null)
   const [expanded, setExpanded] = useState<Record<string, boolean>>({})
   // Bumped by e.g. the news-bridge chip after it selects the subject holding the newest routed note — a
@@ -47,7 +46,7 @@ export function DataFilesPanel() {
   // respected (this does not run again until the next bump).
   const expandRequest = useStore((s) => s.dataPoolExpandRequest)
   useEffect(() => {
-    if (expandRequest > 0) setOpen(true)
+    if (expandRequest > 0) { setOpen(true); setListOpen(true) } // the note it points at is in the file list
   }, [expandRequest])
   useEffect(() => {
     if (dataScan?.stage === 'ready' && openedScan.current !== dataScan.scanId) {
@@ -95,6 +94,9 @@ export function DataFilesPanel() {
         // one scroller for the list + coverage together: the dock is a rail child now, so a long pool
         // has to scroll INSIDE it rather than grow the column into the dock above
         <div className="datafiles__body">
+          <DataCoverage coverage={dataStatus.coverage} mode="panel" />
+          <details className="cov__fold datafiles__all" open={listOpen || !dataStatus.coverage?.length} onToggle={(event) => setListOpen(event.currentTarget.open)}>
+            <summary><span>Every file in the folder</span><span className="cov__n">{files.length}</span></summary>
           <div className="datafiles__list">
             {files.map((f, i) => {
               const tabs = f.sheets ?? []
@@ -152,8 +154,7 @@ export function DataFilesPanel() {
               )
             })}
           </div>
-
-          <DataCoverage coverage={dataStatus.coverage} mode="panel" />
+          </details>
         </div>
       )}
     </motion.div>
