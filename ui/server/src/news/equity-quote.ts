@@ -430,7 +430,7 @@ export function priceBand(
   // span, so "above/below the band" and outside_by_pct are meaningless (it would read as "above its own best
   // case" off a single level). This is the degenerate §10 collapsed-scenario set — refuse it, don't warn on it.
   if (low === high) return null
-  const isShort = /short/i.test(String(basket ?? ''))
+  const isShort = isShortBasket(basket)
   if (livePrice > high) {
     return {
       low, high, state: 'above',
@@ -452,6 +452,14 @@ export function priceBand(
   return { low, high, state: 'inside', outside_by_pct: 0, note: '' }
 }
 
+const isShortBasket = (basket: unknown): boolean => /short/i.test(String(basket ?? ''))
+
+/** Where a call says the price goes. Its expected return is the return on the POSITION, so a short that
+ *  expects +57% expects the price to FALL 57%. Unrounded. */
+export function impliedTarget(entryPrice: number, expectedReturnPct: number, basket?: string | null): number {
+  return entryPrice * (1 + (isShortBasket(basket) ? -expectedReturnPct : expectedReturnPct) / 100)
+}
+
 /**
  * Re-base a frozen call onto the live price. Returns null unless BOTH anchors are real and positive —
  * a zero or missing entry price makes every ratio here meaningless (and would divide by zero), so
@@ -464,15 +472,15 @@ export function callVsLive(args: {
   currency: string
   entryPriceTimestamp?: string | null
   scenarios?: unknown // decision_record.scenarios — for the band check; absent → band null
-  basket?: string | null // the position, so the band's MEANING is direction-aware
+  basket?: string | null // the position: which way the target lies, and what leaving the band means
 }): CallVsLive | null {
   const { entryPrice: E, expectedReturnPct: R, livePrice: P } = args
   if (typeof E !== 'number' || !Number.isFinite(E) || E <= 0) return null
   if (typeof R !== 'number' || !Number.isFinite(R)) return null
   if (typeof P !== 'number' || !Number.isFinite(P) || P <= 0) return null
 
-  const target = E * (1 + R / 100) // carried UNROUNDED into the ratio below; rounded only for display
-  const liveReturn = (target / P - 1) * 100
+  const target = impliedTarget(E, R, args.basket) // carried UNROUNDED into the ratio below; rounded only for display
+  const liveReturn = (target / P - 1) * (isShortBasket(args.basket) ? -100 : 100)
   return {
     entry_price: E,
     entry_price_timestamp: args.entryPriceTimestamp ?? null,

@@ -297,17 +297,19 @@ check('surviving needs show a quiet integrity warning when other entries were dr
   assert.match(html, /Monthly unit growth by segment/)
 })
 
-check('only a v2 empty set claims there is no active data gap', () => {
-  const common = {
-    needs: [], integrityWarnings: [], open: true, searchByNeed: {},
-    onToggle: () => {}, onSearch: () => {},
-  }
-  const v2 = renderToStaticMarkup(createElement(DataNeedsPanel, { ...common, schemaVersion: '2.0' }))
-  const legacy = renderToStaticMarkup(createElement(DataNeedsPanel, common))
-  assert.match(v2, /did not identify an active data gap/)
-  assert.match(legacy, /older call did not produce structured data guidance/)
-  assert.match(legacy, /Rerun to generate it/)
-  assert.doesNotMatch(legacy, /did not identify an active data gap/)
+check('with nothing to add, nothing is shown', () => {
+  const html = renderToStaticMarkup(createElement(DataNeedsPanel, {
+    needs: [], integrityWarnings: [], open: true, searchByNeed: {}, onToggle: () => {}, onSearch: () => {},
+  }))
+  assert.equal(html, '')
+})
+
+check('closed, it says how many things would help and nothing more', () => {
+  const closed = (needs: DataNeed[]) => renderToStaticMarkup(createElement(DataNeedsPanel, {
+    needs, integrityWarnings: [], open: false, searchByNeed: {}, onToggle: () => {}, onSearch: () => {},
+  })).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+  assert.equal(closed([v2Need]), '1 thing would improve this call ▸')
+  assert.equal(closed([v2Need, { ...v2Need, need_id: 'other' }]), '2 things would improve this call ▸')
 })
 
 check('historical orb routes remain visible but are clearly not rerunnable', () => {
@@ -353,12 +355,9 @@ check('old lookup truth is visibly dated and stale rather than timeless', () => 
   assert.match(absent, />Search again</)
 })
 
-check('dock layout reserves the measured decision strip and scrolls its own body', () => {
+check('it sits in the answer page and floats over nothing', () => {
   const css = readFileSync(new URL('./DataNeedsDock.css', import.meta.url), 'utf8')
-  assert.match(css, /z-index:\s*19/)
-  assert.match(css, /max-height:\s*calc\(100% - 56px - var\(--dneeds-bottom-reserve, 18px\)\)/)
-  assert.match(css, /\.dneeds__body\s*\{[^}]*min-height:\s*0[^}]*flex:\s*1 1 auto[^}]*overflow-y:\s*auto/s)
-  assert.match(css, /max-height:\s*calc\(100dvh - 52px - var\(--dneeds-bottom-reserve, 18px\)\)/)
+  assert.doesNotMatch(css, /\.dneeds\s*\{[^}]*(?:position|z-index)/)
 })
 
 console.log(`DataNeedsDock: ${passed} checks passed${process.exitCode ? ' (with failures)' : ''}`)

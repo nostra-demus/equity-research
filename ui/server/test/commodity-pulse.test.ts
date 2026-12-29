@@ -343,7 +343,7 @@ function makeRepo(): string {
   ].join('\n'))
   const run = path.join(repo, 'commodity', 'runs', 'GOLD')
   fs.mkdirSync(run, { recursive: true })
-  fs.writeFileSync(path.join(run, 'decision_record.json'), JSON.stringify({ action: 'Hold', decision_date: '2026-07-01' }))
+  fs.writeFileSync(path.join(run, 'decision_record.json'), JSON.stringify({ action: 'Hold', post_mortem_action: 'Trim', decision_date: '2026-07-01' }))
   return repo
 }
 
@@ -434,7 +434,7 @@ await check('getPulse happy path: prices, COT, reports, verdict — and honest a
     { name: 'weekly CFTC COT (Fridays)', cadence: 'weekly', next: '2026-07-10' },
     { name: 'USDA WASDE (monthly)', cadence: 'monthly', next: null },
   ])
-  assert.deepEqual(goldSub.verdict, { action: 'Hold', at: '2026-07-01' })
+  assert.deepEqual(goldSub.verdict, { action: 'Trim', at: '2026-07-01' }, 'the call after the second look, as on its own page')
 
   const sugar = snap!.subjects.SUGAR
   assert.deepEqual(sugar.price, {

@@ -35,6 +35,7 @@ import path from 'node:path'
 import { createHash } from 'node:crypto'
 import { NEWS, STATE_DIR, REPO_ROOT } from '../config'
 import { canonicalJsonText } from '../canonical-json'
+import { resolveDisplayFields } from '../ledger-corrections'
 import { swarmById, runRootForSubject } from '../swarms'
 import type { SwarmManifest } from '../types'
 import { BROWSER_UA, buildCnbcQuoteUrl, buildCnbcYearChartUrl, parseCnbcBars, parseCnbcRows, type CnbcBar, type CnbcRow } from './cnbc-quote'
@@ -363,11 +364,12 @@ export function nextReports(sectionText: string, now: Date): PulseReport[] {
 // ---- verdict (last engine run for the subject) ----
 
 // Reads <repoRoot>/<runRoot>/decision_record.json per frameworks/commodity/decision_record.schema.json:
-// the verdict is its `action` enum and `decision_date`. Any problem (no run yet, bad JSON) → undefined.
+// the verdict is its `action` enum (or the lower one a second look cut it to) and `decision_date`. Any problem (no run yet, bad JSON) → undefined.
 function readVerdict(repoRoot: string, runRoot: string): { action: string; at: string } | undefined {
   try {
     const j = JSON.parse(fs.readFileSync(path.join(repoRoot, runRoot, 'decision_record.json'), 'utf8'))
-    const action = typeof j?.action === 'string' && j.action.trim() ? j.action.trim() : null
+    // the call as it stands, after a second look cut it: the same one the subject's own page shows
+    const action = resolveDisplayFields(j, { verdictField: 'action' }).decision?.trim() || null
     const at = typeof j?.decision_date === 'string' && j.decision_date.trim() ? j.decision_date.trim() : null
     return action && at ? { action, at } : undefined
   } catch {
