@@ -94,6 +94,12 @@ export interface ThemeCompany {
   name: string
   ticker: string | null
   exchange: string | null
+  /** The standard industry group the board files the company under. The board's own filing, not a source's
+   *  statement. Absent only on a board published before this field existed. */
+  sector?: GicsSector
+  /** Set when the company falls under one of this theme's sector rows: that row's `sub_sector`, word for
+   *  word, with `sector` equal to that row's sector. */
+  sub_sector?: string
   side: CompanySide
   note: string
   source_refs: string[]
@@ -302,8 +308,14 @@ function parseSector(c: Check, v: unknown, where: string): SectorRow | null {
 function parseCompany(c: Check, v: unknown, where: string): ThemeCompany | null {
   const o = c.obj(v, where)
   if (!o) return null
+  // The sector is optional here so a board published before the field existed still loads; the publish gate
+  // (scripts/validate_theme_board.py) requires it on every new board.
+  const sector = o.sector === undefined ? undefined : c.oneOf(o, 'sector', where, GICS_SECTORS)
+  const sub = o.sub_sector === undefined ? undefined : c.str(o, 'sub_sector', where)
+  if (sub !== undefined && sector === undefined) c.fail(where, 'a company tied to a sub-sector must name its sector')
   return {
     name: c.str(o, 'name', where), ticker: c.nullableStr(o, 'ticker', where), exchange: c.nullableStr(o, 'exchange', where),
+    ...(sector ? { sector } : {}), ...(sector && sub ? { sub_sector: sub } : {}),
     side: c.oneOf(o, 'side', where, COMPANY_SIDES), note: c.str(o, 'note', where), source_refs: c.ids(o, 'source_refs', where),
   }
 }
@@ -437,6 +449,12 @@ export function parseThemeBoard(value: unknown): { ok: true; board: ThemeBoard }
     }
     const refs = [...t.sectors, ...t.companies, ...t.what_would_change_it].flatMap((r) => r.source_refs)
     for (const r of refs) if (!docsBySource.has(r)) c.fail(where, `cites an unknown source ${r}`)
+    // A company's tie to the sector map is a reference too: it must land on a row this theme has.
+    for (const co of t.companies) {
+      if (co.sub_sector && !t.sectors.some((r) => r.sector === co.sector && r.sub_sector === co.sub_sector)) {
+        c.fail(where, `${co.name} is tied to "${co.sector}: ${co.sub_sector}", which is not a sector row of this theme`)
+      }
+    }
     if (t.hype_cycle.gartner_ref && !byTech.has(t.hype_cycle.gartner_ref)) c.fail(where, `names an unknown Gartner placement ${t.hype_cycle.gartner_ref}`)
     for (const r of t.hype_cycle.reading_refs || []) if (!readingIds.has(r)) c.fail(where, `names an unknown reading ${r}`)
   }

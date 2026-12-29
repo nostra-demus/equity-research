@@ -67,6 +67,14 @@ Every theme names **at least one group that gains and one that loses** (`side: b
 
 `companies` lists companies **a read source itself named** in connection with the theme, with what it said. The board never adds a company of its own: turning a theme into a list of stocks is the next step of the screener, with its own evidence rules (`SWARM.md` §5). A ticker is given only with its exchange; a company with no listing carries `null` for both. No text field anywhere on the board may be blank (absent information is `null` or a missing key): the server and the browser re-check the board and refuse it whole on a blank required field, so the validator refuses blank text first. `side: mixed` is for a company a source cites on both sides or as a caution.
 
+**Every company is filed under a sector, and tied to the sector map where it belongs there.** The reader studies the sectors first and the companies second, so each company row says which sector it sits in and, where the theme's own sector map names its industry, which row.
+
+- `sector` is required: one of the eleven standard sectors (the same list the sector rows use).
+- `sub_sector` is given only when the company falls under one of **this theme's** sector rows. It copies that row's `sub_sector` word for word, and the company's `sector` is then that row's sector. The clearest case is a row whose mechanism cites the company. The row need not be on the company's own side: a company a source is in two minds about can sit under a row that gains or one that loses.
+- When no row of this theme names the company's industry, give `sector` alone: the standard group of the company's main business. Do not stretch a row to fit, and do not add a sector row to have somewhere to file a company; a sector row needs its own source or its own labelled inference (§4).
+- This filing is the board's own classification, not something a source said (CLAUDE.md §3: label inference). The screen says so above the companies table. A tied company can therefore carry the sector of the theme's row and not the sector an index provider gives the listed company: a maker of advertising software is filed under Communication Services when the theme's row for advertising technology sits there.
+- The validator refuses a company with no sector, and a tie to a row the theme does not have. The screen refuses a dangling tie too. A board published before this field existed still loads; its companies then show no sector.
+
 ## 6. What would change it
 
 Each theme lists observable developments that would weaken or break it (§8, §17), from the sources where they give one (`basis: source`) and from the engine's reasoning where they do not (`basis: inference`). Prefer a level or an event to an adjective.
