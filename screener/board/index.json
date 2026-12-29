@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T16:37:07Z",
+  "generated_at": "2026-12-29T16:42:01Z",
   "inbox": [
     {
       "inbox_id": "INB-20261229-632",
@@ -834,6 +834,56 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-633",
+      "headline": "Kwality Wall's approves $49 million ECB from Mizuho Bank to fund SKKY Desserts acquisition",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/stocks/kwality-walls-share-price-approves-49-million-ecb-from-mizuho-bank-to-fund-skky-desserts-acquisition-20062361.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T16:36:52Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Kwality Wall's is acquiring SKKY Desserts using a $49 million external commercial borrowing facility.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Kwality Wall's is acquiring SKKY Desserts using a $49 million external commercial borrowing facility.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna",
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Kwality Wall's",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1909,55 +1959,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-377",
-      "headline": "Yokohama to invest ₹1,000 crore in Vizag, raise India's annual tyre capacity by 38%",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/business/yokohama-to-invest-rs-1000-crore-in-vizag-raise-indias-annual-tyre-capacity-by-38-20062188.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T09:43:08Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Yokohama is investing 1,000 crore INR to increase its annual tyre production capacity in India by 38%.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Yokohama is investing 1,000 crore INR to increase its annual tyre production capacity in India by 38%.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Yokohama Rubber",
-          "ticker": null,
-          "listing_country": "JP"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -370905,9 +370906,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 19645,
-    "news_picked_today": 1530,
-    "news_dropped_today": 12562
+    "news_seen_today": 19696,
+    "news_picked_today": 1535,
+    "news_dropped_today": 12608
   },
   "book_momentum": {
     "live_count": 8,
