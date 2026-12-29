@@ -112,6 +112,8 @@ a { color: inherit; }
 /* the engine's own counters, in the Status menu */
 .memengine { border-top: 1px solid var(--hairline); margin-top: 5px; color: var(--text-muted); font-size: 11px; }
 .memengine > summary { padding: 9px 9px; cursor: pointer; }
+/* a long list of unmet targets scrolls here, so the rows under it stay on the screen */
+.memengine__body { max-height: min(320px, 38vh); overflow-y: auto; overscroll-behavior: contain; }
 .memengine dl { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; margin: 0; padding: 0 9px 9px; }
 .memengine dl > div { display: flex; justify-content: space-between; gap: 8px; }
 .memengine dt { color: var(--text-muted); }

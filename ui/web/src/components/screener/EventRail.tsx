@@ -131,7 +131,7 @@ function EventRow({ group, subject, selected, shelved, fresh, unread, onPick, on
   const about = [
     [it.source_name, fmtStampLocal(it.ts)].filter(Boolean).join(', '),
     company ? [company.name, company.ticker, it.size_bucket && it.size_bucket !== 'unknown' ? plainSize(it.size_bucket) : null].filter(Boolean).join(' · ') : null,
-    [...it.event_types.map(plainTheme), ...(it.topics || []).map(topicLabel), ...(it.scheduled_events || []).map(scheduledEventLabel)].join(', '),
+    [...(it.event_types || []).map(plainTheme), ...(it.topics || []).map(topicLabel), ...(it.scheduled_events || []).map(scheduledEventLabel)].join(', '),
   ]
   const otherSources = group.sources.slice(1)
   const dupLabel = otherSources.length
@@ -653,36 +653,35 @@ export function EventRail() {
         </div>
 
         {/* One row: find, order, narrow. Everything that narrows the list sits behind Filter, and what is
-            switched on is said in words under the row, so a short list is never a mystery. */}
-        {listActive && (
-          <div className="evrail__find">
-            <input
-              type="search"
-              className="evrail__search"
-              value={filters.text}
-              placeholder="Search"
-              aria-label="Search the news"
-              title="Search the words in a headline, over all history. Type a ticker and it is read as that company."
-              onFocus={ensureFacets}
-              onPointerDown={ensureFacets}
-              onChange={(e) => { ensureFacets(); setFilters({ ...filters, text: e.target.value }) }}
-            />
-            <select className="evrail__order" aria-label="Order of the list" value={sort} onChange={(e) => pickSort(e.target.value as SortKey)}>
-              <option value="top">Top</option>
-              <option value="newest">Newest</option>
-            </select>
-            <button type="button" className={`evrail__filterbtn${filterCount ? ' evrail__filterbtn--on' : ''}`} aria-expanded={filtersOpen} onClick={toggleFilters}>
-              Filter{filterCount ? ` · ${filterCount}` : ''}
-            </button>
-          </div>
-        )}
-        {listActive && !filtersOpen && filterCount > 0 && (
+            switched on is said in words under the row, so a short list is never a mystery. The list stays
+            beside every tab (Themes reads its place and subject too), so the row does as well. */}
+        <div className="evrail__find">
+          <input
+            type="search"
+            className="evrail__search"
+            value={filters.text}
+            placeholder="Search"
+            aria-label="Search the news"
+            title="Search the words in a headline, over all history. Type a ticker and it is read as that company."
+            onFocus={ensureFacets}
+            onPointerDown={ensureFacets}
+            onChange={(e) => { ensureFacets(); setFilters({ ...filters, text: e.target.value }) }}
+          />
+          <select className="evrail__order" aria-label="Order of the list" value={sort} onChange={(e) => pickSort(e.target.value as SortKey)}>
+            <option value="top">Top</option>
+            <option value="newest">Newest</option>
+          </select>
+          <button type="button" className={`evrail__filterbtn${filterCount ? ' evrail__filterbtn--on' : ''}`} aria-expanded={filtersOpen} onClick={toggleFilters}>
+            Filter{filterCount ? ` · ${filterCount}` : ''}
+          </button>
+        </div>
+        {!filtersOpen && filterCount > 0 && (
           <div className="evrail__narrowed">
             <span>{[narrowing.length ? `Only ${narrowing.join(', ')}` : '', leftOut.length ? `${narrowing.length ? 'without' : 'Without'} ${leftOut.join(' or ')}` : ''].filter(Boolean).join(', ')}</span>
             <button type="button" onClick={clearAll}>Clear</button>
           </div>
         )}
-        {listActive && filtersOpen && (
+        {filtersOpen && (
         <div className="evrail__panel">
         {/* SCOPE filter — tap to add/remove (multi-select); company-specific vs broad context.
             Subject-grouped wires show their canonical SUBJECT chips instead (same look, same rules). */}
@@ -746,8 +745,7 @@ export function EventRail() {
           </select>
         </div>
         {/* COMPANY — a primary question alongside Where, not an advanced refinement. The autocomplete's
-            matching contract is unchanged; only its placement is promoted so it never disappears behind
-            the Filters disclosure. */}
+            matching contract is unchanged. */}
         <div className="evscope evscope--company-filter" role="group" aria-label="Filter by company or ticker" aria-busy={facetsLoading || undefined} onFocusCapture={ensureFacets} onPointerDown={ensureFacets} onClick={ensureFacets}>
           <span className="evscope__dim" aria-hidden>Company</span>
           <CompanyFilter

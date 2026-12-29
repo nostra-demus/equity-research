@@ -33,12 +33,12 @@ export function MemoryEngineRow() {
       {failed && <p>Could not read it. Close and open this to try again.</p>}
       {!failed && !runtime && <p>Reading…</p>}
       {runtime && (
-        <>
+        <div className="memengine__body">
           <dl>{rows.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{typeof value === 'number' ? value.toLocaleString() : value}</dd></div>)}</dl>
           {switches.map((line) => <p key={line}>{line}</p>)}
           {runtime.alerts.map((alert) => <p data-severity={alert.severity} key={alert.code}>{alert.message}</p>)}
           {runtime.slos.filter((slo) => slo.status !== 'met').map((slo) => <p key={slo.name}>{slo.name}: {slo.status}, target {slo.target}</p>)}
-        </>
+        </div>
       )}
     </details>
   )

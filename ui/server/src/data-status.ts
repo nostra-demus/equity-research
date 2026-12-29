@@ -1001,7 +1001,7 @@ const PRICE_RE = /^(?!.*(?:target[\s_-]?price|price[\s_-]?target|estimate|consen
 
 const COVERAGE_GROUPS: CoverageGroupDef[] = [
   { key: 'price', label: 'Current price', tier: 'critical',
-    helps: 'A quote from the last few days. Without it the valuation score cannot go above 55.',
+    helps: 'A quote from the last few days. Without it, confidence in the valuation cannot go above 55.',
     name: PRICE_RE, tab: PRICE_RE, staleAfterMonths: 1 },
   { key: 'annual', label: 'Annual report', tier: 'core',
     helps: 'The latest audited one, no more than 18 months old. Every part of the research reads it.',

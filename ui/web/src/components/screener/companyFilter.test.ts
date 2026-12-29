@@ -4,6 +4,7 @@
 // matches an item tagged with that exact ticker OR named in its headline/company blob.
 // Run: npx tsx src/components/screener/companyFilter.test.ts
 import assert from 'node:assert/strict'
+import { useStore } from '../../lib/store'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { archiveFiltersActive, clearPanelFilters, emptyFilters, FeedFilters, filtersActive, keywordReadAsNote, matchesFilters, type Filterable, type FeedFilterState } from './FeedFilters'
@@ -28,6 +29,17 @@ check('a surface can promote the company picker without leaving a duplicate in a
 
   const standard = renderToStaticMarkup(createElement(FeedFilters, common))
   assert.match(standard, /Filter by company/, 'other FeedFilters surfaces keep the company picker by default')
+})
+
+check('search and filters stay beside the list on every tab, Themes included, which reads the place and the subject', () => {
+  const before = useStore.getState().themesView
+  useStore.setState({ themesView: 'board' })
+  ;(globalThis as any).localStorage = { getItem: (key: string) => (key === 'nsw.filterPanelOpen' ? '1' : null), setItem: () => {} }
+  const rail = renderToStaticMarkup(createElement(EventRail))
+  delete (globalThis as any).localStorage
+  useStore.setState({ themesView: before })
+  assert.ok(rail.includes('evrail__filterbtn') && rail.includes('aria-label="Filter by geography'), 'the country picker is one press away on Themes')
+  assert.ok(rail.includes('aria-label="Search the news"'), 'the news list beside the themes can still be searched')
 })
 
 check('the rail opens on search, order and Filter; the panel holds one company picker after geography', () => {
