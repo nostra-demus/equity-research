@@ -137,7 +137,7 @@ Pull from the decision record: `decision`, `basket`, `entry_price`, `entry_price
 
 Use WebSearch/WebFetch ONLY for current/review prices, benchmark/sector returns, or specific outcome facts (did the catalyst happen, did the risk materialize). If web access is unavailable, the review is **still created** with `null` return fields and a clear caveat in `lessons` plus an entry in the record's-gaps narrative.
 
-**Benchmark leg — price change against price change (check **BV**).** The stock leg is a raw price change
+**Benchmark leg — price change against price change (check BV).** The stock leg is a raw price change
 that excludes dividends, so its comparator is the **price** index, which excludes them too. Never leave the
 benchmark `null` because the index "excludes dividends" or "is not a total return": that is the basis this
 review requires. For a frozen S&P 500 benchmark, run this before searching the web:
