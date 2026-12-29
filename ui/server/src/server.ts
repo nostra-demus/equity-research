@@ -2047,6 +2047,7 @@ app.get('/api/runs/:runId', async (req, reply) => {
     executionProfile: run.executionProfile,
     profileKey: run.profileKey,
     model: run.model,
+    modelId: run.modelId,
     reasoningLevel: run.reasoningLevel,
     cliVersion: run.cliVersion,
     status: run.status,
@@ -4429,7 +4430,7 @@ app.get('/api/runs', async (req) => {
         runId: r.runId, kind: r.kind, ticker: r.ticker, module: r.module, status: r.status,
         continuation: r.continuation,
         swarmId: r.swarmId, unit: r.unit, startedAt: r.startedAt,
-        provider: r.provider, executionProfile: r.executionProfile,
+        provider: r.provider, executionProfile: r.executionProfile, modelId: r.modelId,
         publicationPhase: r.publicationPhase,
       })),
   }

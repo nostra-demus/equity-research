@@ -425,6 +425,26 @@ export function providerLabel(provider: RunProvider): string {
   return provider === 'codex' ? 'Codex' : 'Claude'
 }
 
+/** "claude-opus-5-6" is "Opus 5.6", "gpt-6.2-sol" is "GPT-6.2 Sol". Any other name is shown as it came. */
+function modelName(id: string): string {
+  const cased = (word: string) => word[0].toUpperCase() + word.slice(1)
+  const claude = id.match(/^claude-([a-z]+)-(\d+)(?:-(\d{1,2}))?(?!\d)/)
+  const gpt = id.match(/^gpt-([\d.]+)-([a-z]+)$/)
+  if (claude) return `${cased(claude[1])} ${claude[2]}${claude[3] ? `.${claude[3]}` : ''}`
+  return gpt ? `GPT-${gpt[1]} ${cased(gpt[2])}` : cased(id)
+}
+
+/** Which models a run used, by the names people know, for every list and panel that shows a run. */
+export function runModelText(run: { provider?: RunProvider; profileKey?: string; executionProfile?: { key: string }; modelId?: string; model?: string }): string {
+  if (!run.provider) return 'Model not recorded'
+  const key = run.profileKey || run.executionProfile?.key || ''
+  // A Codex key names every model of the run. A Claude key names only the family, so its own answer comes first.
+  const ids = key.startsWith('codex|') ? key.split('|').slice(1).map((part) => part.split(':')[0])
+    : [run.modelId || run.model || key.split(':')[1]]
+  const names = [...new Set(ids.filter((id): id is string => !!id).map(modelName))]
+  return [providerLabel(run.provider), names.join(' + ')].filter(Boolean).join(' · ')
+}
+
 /** Manual resume is the one intentional mixed-provider boundary. Return copy only when the user must
  * explicitly acknowledge a provider change or an unattributed original attempt. */
 export interface RecordedRunExecution {
@@ -501,25 +521,4 @@ export function manualResumeConfirmation(records: readonly RecordedRunExecution[
 export function providerUsagePercentText(utilization: number | undefined): string | null {
   if (utilization == null || !Number.isFinite(utilization)) return null
   return `${Math.round(Math.max(0, Math.min(1, utilization)) * 100)}%`
-}
-
-export function providerUsageUnavailableText(usage: Pick<import('./types').Usage, 'checked' | 'utilization'> | null | undefined): string | null {
-  if (!usage?.checked) return 'not checked'
-  return providerUsagePercentText(usage.utilization) === null ? 'Usage unavailable' : null
-}
-
-export function executionProfileText(p: ProviderExecutionProfile | undefined): string {
-  if (!p) return 'Unknown profile'
-  if (p.parentModel && p.specialistModel && p.parentModel !== p.specialistModel) {
-    return `${p.parentModel}${p.parentReasoning ? ` ${p.parentReasoning}` : ''} · ${p.specialistModel}${p.specialistReasoning ? ` ${p.specialistReasoning}` : ''}`
-  }
-  return `${p.parentModel || p.key}${p.parentReasoning ? ` ${p.parentReasoning}` : ''}`
-}
-
-export function executionProfileLabel(status: ProviderStatus | undefined, selectedProfileKey?: string): string {
-  const option = selectedProviderProfile(status, selectedProfileKey)
-  if (option) return option.label
-  const p = status?.profile
-  if (!p) return providerLabel(status?.provider || 'claude')
-  return executionProfileText(p)
 }

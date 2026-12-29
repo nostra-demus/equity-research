@@ -8,7 +8,7 @@ import { EdgeLayer } from '../swarm/EdgeLayer'
 import { AgentTooltip } from '../AgentTooltip'
 import { Switchyard } from './Switchyard'
 import { ProviderMiniSelector } from '../ProviderMiniSelector'
-import { providerLabel } from '../../lib/provider'
+import { runModelText } from '../../lib/provider'
 
 // The live shell paints before the discovered screener graph arrives. Keep that cold-start interval honest
 // and useful: this skeleton follows the eventual left-to-right gauntlet shape, while the existing graph,
@@ -189,7 +189,7 @@ export function ScreenerField() {
               {sig?.source_name && <span className="scsignal__src">{sig.source_name}</span>}
               {sigDate && <span>{sigDate}</span>}
               {sig?.status && <span className="scsignal__outcome">{plainRoute(sig.status)}</span>}
-              {liveRun?.provider && <span className="scsignal__outcome">{providerLabel(liveRun.provider)} · {liveRun.profileKey || liveRun.executionProfile?.key || 'profile unknown'}</span>}
+              {liveRun?.provider && <span className="scsignal__outcome">{runModelText(liveRun)}</span>}
             </div>
             {!anyLive && !resumable && !overridable && (
               <div className="scsignal__hint">Not the live wire on the left — open an event to run a new check.</div>

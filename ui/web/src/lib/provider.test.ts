@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { automaticResumeMatches, executionProfileLabel, freezeProviderLaunch, launchProviderReceiptMatches, manualResumeConfirmation, normalizeProvidersRead, optionalNestedLaunchResponseMatches, providerBlockedReason, providerCatalogFallback, providerCatalogForError, providerCatalogUnknown, providerIsBlocked, providerLaunchBlockedReason, providerNeedsCheck, providerUsagePercentText, providerUsageUnavailableText, readRunProfileKey, readRunProvider, resumeExecutionDisposition, RUN_PROFILE_STORAGE_PREFIX, RUN_PROVIDER_STORAGE_KEY, saveRunProfileKey, saveRunProvider, selectedProviderProfile, trackedLaunchResponseMatches } from './provider'
+import { automaticResumeMatches, freezeProviderLaunch, launchProviderReceiptMatches, manualResumeConfirmation, normalizeProvidersRead, optionalNestedLaunchResponseMatches, providerBlockedReason, providerCatalogFallback, providerCatalogForError, providerCatalogUnknown, providerIsBlocked, providerLaunchBlockedReason, providerNeedsCheck, providerUsagePercentText, readRunProfileKey, readRunProvider, resumeExecutionDisposition, runModelText, RUN_PROFILE_STORAGE_PREFIX, RUN_PROVIDER_STORAGE_KEY, saveRunProfileKey, saveRunProvider, selectedProviderProfile, trackedLaunchResponseMatches } from './provider'
 import { CODEX_EXECUTION_PROFILE, CODEX_SOL_ONLY_EXECUTION_PROFILE } from './testProfiles'
 
 const CLAUDE_PROFILE = { key: 'claude:opus:default', parentModel: 'opus', parentReasoning: 'default' }
@@ -46,17 +46,19 @@ assert.equal(values.get(`${RUN_PROFILE_STORAGE_PREFIX}claude`), CLAUDE_SONNET_PR
 assert.equal(readRunProfileKey('claude', storage), CLAUDE_SONNET_PROFILE.key, 'Claude model choice is sticky')
 assert.equal(readRunProfileKey('codex', storage), CODEX_SOL_ONLY_EXECUTION_PROFILE.key, 'Codex model choice is sticky')
 
-assert.equal(executionProfileLabel({
-  provider: 'codex', enabled: true, available: true, checked: true,
-  profile: { key: 'quality', parentModel: 'gpt-6.2-sol', parentReasoning: 'max', specialistModel: 'gpt-6.1-terra', specialistReasoning: 'xhigh' },
-}), 'gpt-6.2-sol max · gpt-6.1-terra xhigh')
+// A run says which model it used by the name people know, from whatever its record holds.
+assert.equal(runModelText({ provider: 'claude', profileKey: 'claude:opus:default', model: 'opus', modelId: 'claude-opus-5-6' }), 'Claude · Opus 5.6')
+assert.equal(runModelText({ provider: 'claude', modelId: 'claude-haiku-4-5-20251001' }), 'Claude · Haiku 4.5')
+assert.equal(runModelText({ provider: 'claude', profileKey: 'claude:opus:default', model: 'opus' }), 'Claude · Opus', 'an older record names only the family')
+assert.equal(runModelText({ provider: 'codex', profileKey: 'codex|gpt-6.2-sol:max|gpt-6.1-terra:xhigh', modelId: 'gpt-6.2-sol' }), 'Codex · GPT-6.2 Sol + GPT-6.1 Terra')
+assert.equal(runModelText({ provider: 'codex', executionProfile: { key: 'codex|gpt-6.2-sol:max|gpt-6.2-sol:max' } }), 'Codex · GPT-6.2 Sol')
+assert.equal(runModelText({ provider: 'claude' }), 'Claude')
+assert.equal(runModelText({}), 'Model not recorded')
 
 assert.equal(providerUsagePercentText(undefined), null, 'missing telemetry is unavailable, not 0%')
 assert.equal(providerUsagePercentText(Number.NaN), null, 'malformed telemetry is unavailable')
 assert.equal(providerUsagePercentText(0), '0%', 'a recorded zero remains a real zero')
 assert.equal(providerUsagePercentText(0.743), '74%')
-assert.equal(providerUsageUnavailableText({ checked: true, utilization: undefined }), 'Usage unavailable')
-assert.equal(providerUsageUnavailableText({ checked: true, utilization: 0 }), null, 'a recorded zero is not unavailable')
 
 const catalog = normalizeProvidersRead({ providers: [
   providerRow('claude', 'available'),
@@ -70,7 +72,6 @@ assert.equal(catalog.codex.profiles?.length, 2)
 assert.equal(selectedProviderProfile(catalog.claude, CLAUDE_SONNET_PROFILE.key)?.label, 'Sonnet')
 assert.equal(selectedProviderProfile(catalog.claude, 'claude:removed-model:default'), null,
   'an explicit unknown model never silently substitutes the default')
-assert.equal(executionProfileLabel(catalog.codex, CODEX_SOL_ONLY_EXECUTION_PROFILE.key), 'Sol only')
 
 const authMissing = normalizeProvidersRead({ providers: [
   providerRow('claude', 'available'),

@@ -1438,6 +1438,7 @@ export interface ActiveRunLite {
   executionProfile?: import('./provider').ProviderExecutionProfile
   profileKey?: string
   model?: string
+  modelId?: string // the exact model the CLI said it started; `model` only names the family
   reasoningLevel?: string
   cliVersion?: string
   chainId?: string
@@ -3311,6 +3312,7 @@ export interface ActivityRow {
   provider?: import('./provider').RunProvider
   executionProfile?: import('./provider').ProviderExecutionProfile
   profileKey?: string
+  modelId?: string
   reasoningLevel?: string
   cliVersion?: string
   launchedAt: number

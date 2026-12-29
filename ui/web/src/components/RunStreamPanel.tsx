@@ -5,7 +5,7 @@ import { fmtCost } from '../lib/format'
 import { collectSamples, expectedDurations, expectedFor, fmtClock, fmtEtaLeft, fmtSpan, isOrblessRun, orbClass, orbProgress, scopeTiming, type ScopeOrb } from '../lib/eta'
 import { LIVEISH, pendingForScope, runLabel, runsForScope } from '../lib/runScope'
 import { Spin } from './Spin'
-import { providerLabel } from '../lib/provider'
+import { runModelText } from '../lib/provider'
 import type { RunPublicationPhase } from '../lib/types'
 
 const dotColor: Record<string, string> = {
@@ -14,11 +14,6 @@ const dotColor: Record<string, string> = {
   failed: 'var(--bad)',
   queued: 'var(--accent-deep)',
 }
-
-const runExecutionLabel = (run: { provider?: 'claude' | 'codex'; profileKey?: string; executionProfile?: { key: string }; model?: string; reasoningLevel?: string }): string =>
-  run.provider
-    ? `${providerLabel(run.provider)} · ${run.profileKey || run.executionProfile?.key || (run.model ? `${run.model}${run.reasoningLevel ? `:${run.reasoningLevel}` : ''}` : 'profile unknown')}`
-    : 'Provider/profile unknown'
 
 // what the system is doing right now, in plain words — from the run's server status
 const PHASE_LABEL: Record<string, string> = {
@@ -171,7 +166,7 @@ export function RunNowSection() {
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <div style={{ minWidth: 0, flex: 1 }}>
                   <div className="sidepanel__title" style={{ fontSize: 13 }}>{request.action === 'continue' ? 'Complete old run' : 'Full run'} · {request.ticker}</div>
-                  <div className="sidepanel__meta">{state} · {providerLabel(request.provider)} · {request.expectedProfileKey || 'profile unknown'}</div>
+                  <div className="sidepanel__meta">{state} · {runModelText({ provider: request.provider, profileKey: request.expectedProfileKey, model: request.model })}</div>
                 </div>
                 {(request.status === 'waiting_for_update' || request.status === 'needs_attention') && (
                   <button className="btn btn--danger" style={{ height: 26, padding: '0 9px', fontSize: 12 }} onClick={() => void cancelPendingAdmission(request.requestId)}>Cancel</button>
@@ -238,7 +233,7 @@ export function RunNowSection() {
                         // the heartbeat line below carries the live detail.
                         ? (running ? `${run.kind === 'doc-intake' ? 'reading' : 'scanning'} · ${fmtClock(elapsedMs)}` : run.status)
                         : `${done}/${total} orbs · ${running ? `${fmtClock(elapsedMs)} · ${etaText}` : run.status}`}
-                    {` · ${runExecutionLabel(run)}`}
+                    {` · ${runModelText(run)}`}
                   </div>
                 </div>
                 {run.willCommitToMain && <span className="chip" style={{ color: 'var(--accent-bright)', borderColor: 'var(--accent-deep)' }}>commits main</span>}
@@ -279,7 +274,7 @@ export function RunNowSection() {
                       <div className="streamrow__body">
                         <div className="streamrow__name">
                           {r.name}
-                          <span className="streamrow__mod">{r.module} · L{r.layer} · {runExecutionLabel(run)}</span>
+                          <span className="streamrow__mod">{r.module} · L{r.layer} · {runModelText(run)}</span>
                         </div>
                         {r.verdict && (
                           <div className="streamrow__verdict">{r.verdict}{r.status === 'done' && dur && <span className="streamrow__dur"> · {dur}</span>}</div>
@@ -317,7 +312,7 @@ export function RunNowSection() {
                 <motion.div key={r.key} layout initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} className="streamrow">
                   <span className="streamrow__dot" style={{ background: dotColor[r.status] || 'var(--neutral)' }} />
                   <div className="streamrow__body">
-                    <div className="streamrow__name">{r.name}<span className="streamrow__mod">{r.module} · L{r.layer} · {owner ? runExecutionLabel(owner) : 'Provider/profile unknown'}</span></div>
+                    <div className="streamrow__name">{r.name}<span className="streamrow__mod">{r.module} · L{r.layer} · {runModelText(owner ?? {})}</span></div>
                     {r.verdict && <div className="streamrow__verdict">{r.verdict}{dur && <span className="streamrow__dur"> · {dur}</span>}</div>}
                   </div>
                 </motion.div>
