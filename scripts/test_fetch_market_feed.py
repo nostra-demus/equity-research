@@ -573,6 +573,78 @@ def test_deterministic_wrappers_reject_unknown_lock_ages() -> None:
     assert not errors, "\n".join(errors)
 
 
+CLOSES = {"2026-07-01": 7000.0, "2026-07-02": 7010.0, "2026-10-07": 7200.0, "2026-10-08": 7210.0}
+
+
+def test_benchmark_leg_is_accepted_by_the_real_scorer() -> None:
+    import calibrate
+    for frozen in ("S&P 500", "S&P 500 (SPX)", "S&P 500 (SPY)"):
+        out = M.benchmark_leg(frozen, "2026-07-01", "2026-10-08", CLOSES, "fixture")
+        record = {"ticker": "T", "exchange": "NYSE", "currency": "USD", "benchmark": frozen, "entry_price": 100.0,
+                  "entry_price_timestamp": "2026-07-01", "entry_price_source": "CIQ close"}
+        review = {"review_date": "2026-10-09", "review_window": "90d",
+                  "benchmark_return_pct": out["benchmark_return_pct"], "return_measurement": {
+                      "schema_version": "reported-return-points/v1", "anchor_kind": "entry_price",
+                      "return_basis": "price_return_ex_distributions_and_costs",
+                      "stock": {"id": "T", "venue": "NYSE", "currency": "USD", "level_basis": "unadjusted_price",
+                                "start": {"date": "2026-07-01", "value": 100.0, "source": "CIQ close"},
+                                "end": {"date": "2026-10-08", "value": 109.0, "source": "exchange close"}},
+                      "benchmark": out["benchmark"], "sector": None}}
+        got = calibrate.resolve_return_measurement(record, review, [review])
+        assert (got["state"], got["benchmark_return_pct"], got["relative_return_pct"]) == \
+            ("reported_consistent", 3.0, 6.0), (frozen, got)
+
+
+def test_benchmark_leg_never_fills_a_missing_session() -> None:
+    saturday = M.benchmark_leg("S&P 500", "2026-07-04", "2026-10-08", CLOSES, "fixture")
+    assert saturday["benchmark"] is None and "not a US trading session" in saturday["comparison_gap"], saturday
+    assert "use_end" not in saturday, "a bad start is the frozen anchor and must never be moved"
+    late = M.benchmark_leg("S&P 500", "2026-07-01", "2026-10-09", CLOSES, "fixture")
+    assert late["benchmark"] is None and late["use_end"] == "2026-10-08" and "latest 2026-10-08" in late["comparison_gap"]
+    early = M.benchmark_leg("S&P 500", "2016-01-04", "2026-10-08", CLOSES, "fixture")
+    assert "does not reach back" in early["comparison_gap"], early
+    assert M.benchmark_leg("S&P 500", "2026-10-08", "2026-10-08", CLOSES, "fixture")["benchmark"] is None
+
+
+def test_only_the_named_index_is_matched() -> None:
+    from market_prices import comparator_series
+    for name in ("S&P 500", " s&p 500 index", "The S&P 500", "S&P 500 (SPX)", "S&P 500 (^GSPC)", "S&P 500 (SPY)"):
+        assert comparator_series(name) == "SP500", name
+    for name in ("S&P 500 Total Return", "S&P 500 Health Care", "S&P 500 Equal Weight Index", "S&P 400", "SPY",
+                 "NIFTY 50", "", None, 500):
+        assert comparator_series(name) is None, name
+
+
+def _leg_cli(root: str, fetch, start="2026-08-21", end="2026-08-24", name="S&P 500") -> tuple[int, dict]:
+    import contextlib
+    import io
+    held, out = M.fetch_bytes, io.StringIO()
+    M.fetch_bytes = fetch
+    try:
+        with contextlib.redirect_stdout(out):
+            code = M.print_benchmark_leg(name, start, end, root)
+    finally:
+        M.fetch_bytes = held
+    return code, json.loads(out.getvalue())
+
+
+def test_benchmark_leg_reads_the_pool_then_fred_then_says_why() -> None:
+    def refuse(*_a, **_k):
+        raise RuntimeError("no network")
+    live = lambda *_a, **_k: b"observation_date,SP500\n2026-08-21,7674.37\n2026-08-24,7652.86\n"  # noqa: E731
+    with tempfile.TemporaryDirectory() as root:
+        code, out = _leg_cli(root, refuse)
+        assert code == 3 and "FRED could not be read (RuntimeError)" in out["comparison_gap"], out
+        code, out = _leg_cli(root, live)
+        assert code == 0 and "retrieved" in out["benchmark"]["end"]["source"] and not os.listdir(root), out
+        M.write_feed(root, [("2026-08-21", 7674.37), ("2026-08-24", 7652.86)])
+        code, out = _leg_cli(root, refuse)
+        assert code == 0 and "pool file" in out["benchmark"]["end"]["source"], out
+        assert _leg_cli(root, refuse, name="NIFTY 50")[0] == 3
+        assert _leg_cli(root, refuse, start="2026-8-21")[0] == 2
+        assert _leg_cli(root, refuse, end=None)[0] == 2
+
+
 def main() -> int:
     check("a market holiday is dropped, never filled", test_holiday_is_dropped_not_filled)
     check("junk rows are skipped and the series is sorted", test_junk_is_skipped_and_order_forced)
@@ -584,6 +656,10 @@ def main() -> int:
     check("the rate series writes its own file and its own rights", test_the_rate_series_writes_its_own_file_and_its_own_rights)
     check("both series are fetched, and one failing does not cost the other",
           test_both_series_are_fetched_and_one_failure_does_not_cost_the_other)
+    check("the benchmark leg is accepted by the real scorer", test_benchmark_leg_is_accepted_by_the_real_scorer)
+    check("a missing session is reported, never filled", test_benchmark_leg_never_fills_a_missing_session)
+    check("only the named index is matched", test_only_the_named_index_is_matched)
+    check("the benchmark leg reads the pool, then FRED, then says why", test_benchmark_leg_reads_the_pool_then_fred_then_says_why)
     check("the source host is pinned to the SSRF allowlist", test_the_host_is_pinned)
     check("a failed fetch is reported as failed, not as a skip", test_a_failed_fetch_reports_itself)
     check("the pool path is redacted from the published refresh status", test_pool_path_is_redacted_from_refresh_status)

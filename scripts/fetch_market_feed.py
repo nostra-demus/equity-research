@@ -25,6 +25,8 @@ morning.
 
     python3 scripts/fetch_market_feed.py            # write data/_market/fred/{sp500,dtb3}_<as_of>.csv
     python3 scripts/fetch_market_feed.py --verify   # check the parsers, fetch nothing
+    python3 scripts/fetch_market_feed.py --benchmark-leg "S&P 500" --start 2026-07-01 --end 2026-10-08
+                                                    # print one outcome review's benchmark leg; writes nothing
 """
 from __future__ import annotations
 
@@ -42,6 +44,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.append(HERE)
 from connector_fetch_support import fetch_bytes  # noqa: E402
+from market_prices import comparator_series, load_feed  # noqa: E402
 
 SYMBOL = "SP500"
 SOURCE_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500"
@@ -187,8 +190,87 @@ def write_feed(data_root: str, observations: list[tuple[str, float]], series: Se
     return path
 
 
+def benchmark_leg(frozen_id: str, start: str, end: str, closes: dict[str, float], origin: str) -> dict:
+    """The `return_measurement.benchmark` leg for one review window, or the reason there is none.
+
+    Exact sessions only. A carried-forward close would give the index a different interval from the stock's,
+    which `calibrate.resolve_return_measurement` refuses, so a missing session is reported and never filled.
+    """
+    from decimal import Decimal
+    from calibrate import _canonical_return  # the scorer's own rounding, so the two can never disagree
+    days = sorted(closes)
+    if end <= start:
+        return {"benchmark": None, "comparison_gap": f"The window {start} to {end} is empty or reversed."}
+    for label, day in (("start", start), ("end", end)):
+        if day in closes:
+            continue
+        if not days or day < days[0]:
+            why = f"the S&P 500 series read here does not reach back to {day}"
+        elif day > days[-1]:
+            why = f"no S&P 500 close is published for {day} yet (latest {days[-1]})"
+        else:
+            why = f"{day} was not a US trading session, so no S&P 500 close exists for it"
+        gap = {"benchmark": None, "comparison_gap": f"The {label} date has no index close: {why}."}
+        earlier = [d for d in days if start < d <= end]
+        if label == "end" and earlier:
+            gap["use_end"] = earlier[-1]  # the last session both sides can have; the start anchor never moves
+        return gap
+
+    def point(day: str) -> dict:
+        return {"date": day, "value": closes[day],
+                "source": f"FRED series SP500, S&P 500 daily close (price index), observation {day}, {origin}"}
+
+    leg = {"id": "S&P 500", "currency": "USD", "level_basis": "price_index",
+           "start": point(start), "end": point(end)}
+    if " ".join(frozen_id.split()).lower() != "s&p 500":
+        leg["identity_mapping"] = {
+            "frozen_id": frozen_id, "reported_id": "S&P 500",
+            "source": "scripts/market_prices.py comparator_series: the frozen name states the S&P 500; FRED "
+                      "series SP500 is that index's daily close"}
+    change = (Decimal(str(closes[end])) / Decimal(str(closes[start])) - 1) * 100
+    return {"benchmark": leg, "benchmark_return_pct": _canonical_return(change)}
+
+
+def print_benchmark_leg(frozen_id: str, start: str | None, end: str | None, data_root: str) -> int:
+    """0: a leg was printed. 3: none is available, with the reason. 2: the request itself is malformed."""
+    try:
+        for day in (start, end):
+            if dt.date.fromisoformat(day or "").isoformat() != day:
+                raise ValueError
+    except ValueError:
+        print(json.dumps({"error": "--benchmark-leg needs --start and --end as YYYY-MM-DD"}))
+        return 2
+    if comparator_series(frozen_id) is None:
+        print(json.dumps({"benchmark": None, "comparison_gap":
+                          f"No automated index series covers the frozen benchmark {frozen_id!r}."}))
+        return 3
+    # The pool copy first. A review often runs in a checkout with no pool attached, so the same series is
+    # then read from FRED directly. The two endpoints always come from one read, never one from each.
+    try:
+        closes = load_feed(os.path.join(data_root, "_market")).series_of(SYMBOL, PROVIDER_SLUG)
+    except ValueError:  # conflicting same-provider rows: the pool copy cannot be trusted
+        closes = {}
+    origin = "pool file data/_market/fred"
+    unreachable = ""
+    if start not in closes or end not in closes:
+        try:
+            live = dict(parse(fetch_bytes(SOURCE_URL, SOURCE, max_bytes=MAX_BYTES, timeout=30)))
+            closes, origin = live, f"{SOURCE_URL}, retrieved {dt.datetime.now(dt.timezone.utc).date().isoformat()}"
+        except Exception as exc:  # noqa: BLE001 — an unreachable source is a stated gap, not a crash
+            unreachable = f"The pool copy does not cover the window and FRED could not be read ({type(exc).__name__})."
+    result = benchmark_leg(frozen_id, start, end, closes, origin)
+    if unreachable and result["benchmark"] is None:
+        result = {"benchmark": None, "comparison_gap": unreachable}
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+    return 0 if result["benchmark"] else 3
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
+    parser.add_argument("--benchmark-leg", metavar="FROZEN_BENCHMARK", default=None,
+                        help="print one outcome review's benchmark leg (with --start/--end); writes nothing")
+    parser.add_argument("--start", default=None, help="the stock's own start date, YYYY-MM-DD")
+    parser.add_argument("--end", default=None, help="the stock's own end date, YYYY-MM-DD")
     parser.add_argument("--data-root", default=None, help="repo data/ directory (default: the repo's own)")
     parser.add_argument("--verify", action="store_true", help="check the parser, fetch nothing")
     args = parser.parse_args()
@@ -202,6 +284,8 @@ def main() -> int:
         return 0
 
     data_root = args.data_root or os.path.join(os.path.dirname(HERE), "data")
+    if args.benchmark_leg is not None:
+        return print_benchmark_leg(args.benchmark_leg, args.start, args.end, data_root)
     # Each series is fetched and written on its own: a hiccup on one must not cost the day's refresh of
     # the other, so both are attempted and the exit code reports whether either failed.
     failed = 0

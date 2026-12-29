@@ -127,8 +127,8 @@ Pull from the decision record: `decision`, `basket`, `entry_price`, `entry_price
   - **First, look for an anchor already established.** Glob the run's prior review files (`analyses/<run>/reviews/*_decision_review*.json`), read each, and if any earlier review carries a `tracking_price` block, **reuse the EARLIEST one verbatim** (same price, source, as_of) — so every window measures from one fixed anchor, not a moving one.
   - **Only if none exists**, and this review found a usable price, establish a new `tracking_price` block: `{ price, source, as_of, currency, established_at_window }`, labelled source+date (indicative/unverified is fine). **Prefer the market feed if present:** `python3 scripts/market_prices.py` reports whether a `data/_market/` feed exists; when it does, `market_prices.close_dated_sourced_on(<symbol>, <decision_date>)` returns `(close, as_of_date, source_provider)` — use all three to fill `tracking_price.price`, `tracking_price.as_of`, and `tracking_price.source`, so the anchor is fully auditable (see `frameworks/EXTERNAL_DATA.md` §7A) — cleaner than a fresh web quote. (`close_on(...)` returns only the price and would leave `source`/`as_of` unfilled — prefer the sourced helper.) Fall back to a labelled web quote only when no feed covers the symbol.
   - Then compute `absolute_return_pct` = (review_price − tracking_price.price) / tracking_price.price × 100, flag `lessons` "tracking-price basis (no pool entry price existed)", and keep every `entry_price`-derived field `null`.
-  - **Also gather the benchmark (and sector-benchmark) total return over the SAME tracking window** — from the market feed if present (`market_prices.total_return(<benchmark_symbol>, tracking_price.as_of, <review_date>)`), else a labelled web quote — and populate `benchmark_return_pct` (and `sector_return_pct`), then set `benchmark_relative_return_pct` = `absolute_return_pct` − `benchmark_return_pct` (and `sector_relative_return_pct` likewise). This is what makes a null-entry call actually SCOREABLE: `/research:calibrate` scores the benchmark-relative return (never the raw one, §9), so a `tracking_price` and `absolute_return_pct` WITHOUT a benchmark return still drops out of the hit-rate and cohort math. If the benchmark return cannot be sourced, set these fields `null`, say so in `lessons`, and accept the call is not yet benchmark-scoreable — never substitute the raw absolute return for the benchmark-relative one. Still review thesis status, forecast status, missing data, and process quality regardless.
-- **If `entry_price` exists:** attempt to gather, via WebSearch/WebFetch, a current/review price for the ticker as of `<REVIEW_DATE>`, plus benchmark and sector-benchmark total returns over the same window. Compute:
+  - **Also gather the benchmark (and sector-benchmark) price change over the SAME tracking window** — run the benchmark-leg helper below first, else use a labelled web quote — and populate `benchmark_return_pct` (and `sector_return_pct`), then set `benchmark_relative_return_pct` = `absolute_return_pct` − `benchmark_return_pct` (and `sector_relative_return_pct` likewise). This is what makes a null-entry call actually SCOREABLE: `/research:calibrate` scores the benchmark-relative return (never the raw one, §9), so a `tracking_price` and `absolute_return_pct` WITHOUT a benchmark return still drops out of the hit-rate and cohort math. If the benchmark return cannot be sourced, set these fields `null`, say so in `lessons`, and accept the call is not yet benchmark-scoreable — never substitute the raw absolute return for the benchmark-relative one. Still review thesis status, forecast status, missing data, and process quality regardless.
+- **If `entry_price` exists:** attempt to gather, via WebSearch/WebFetch, a current/review price for the ticker as of `<REVIEW_DATE>`, plus the benchmark and sector-benchmark **price change** over the same window (benchmark-leg helper below). Compute:
   - `absolute_return_pct` = (review_price − entry_price) / entry_price × 100
   - `benchmark_relative_return_pct` = `absolute_return_pct` − `benchmark_return_pct`
   - `sector_relative_return_pct` = `absolute_return_pct` − `sector_return_pct`
@@ -136,6 +136,27 @@ Pull from the decision record: `decision`, `basket`, `entry_price`, `entry_price
   - **Label every web-sourced value** with its source and date in `lessons` (e.g. "review price $X via <source>, <date>, indicative/unverified"). If a value cannot be verified, set that field `null` and explain in `lessons`; never publish an unsourced number.
 
 Use WebSearch/WebFetch ONLY for current/review prices, benchmark/sector returns, or specific outcome facts (did the catalyst happen, did the risk materialize). If web access is unavailable, the review is **still created** with `null` return fields and a clear caveat in `lessons` plus an entry in the record's-gaps narrative.
+
+**Benchmark leg — price change against price change (check **BV**).** The stock leg is a raw price change
+that excludes dividends, so its comparator is the **price** index, which excludes them too. Never leave the
+benchmark `null` because the index "excludes dividends" or "is not a total return": that is the basis this
+review requires. For a frozen S&P 500 benchmark, run this before searching the web:
+
+```bash
+python3 scripts/fetch_market_feed.py --benchmark-leg "<record benchmark, verbatim>" --start <stock start date> --end <stock end date>
+```
+
+- `--start` is the anchor's own date; `--end` is the date of the stock close you are using, not the date you
+  are writing. It reads the pool feed, then FRED, and writes nothing.
+- Exit 0: copy `benchmark` into `return_measurement.benchmark` and `benchmark_return_pct` into the review.
+- Exit 3: copy `comparison_gap` into `return_measurement`. If it also prints `use_end`, the index has no close
+  for your end date yet: re-run with that date, and use the stock's close for **that same session** as
+  `review_price` and `stock.end`. Take that date as given; never try several end dates and keep one.
+- Any other benchmark (NIFTY 50, DFM General, STOXX Europe 600, …) has no automated series. Look for the index's
+  two closes on the stock's exact dates from a dated, labelled source, under the same price-to-price rule.
+
+Whenever the comparison is incomplete, `return_measurement.comparison_gap` names the fact that is missing: the
+session, the series, or the stock close. Do not null a leg you do have because the other one is missing.
 
 **Reported-point evidence — extend Step 5, do not replace the frozen anchor.** Every newly authored or
 corrected full review also carries `return_measurement` under `DECISION_LEDGER.md` §8:
@@ -145,9 +166,8 @@ corrected full review also carries `return_measurement` under `DECISION_LEDGER.m
 Use only facts the existing source/helper actually supplies. Record the helper-returned date, value
 and source; never turn the requested date into the actual observation date. A function named
 `market_prices.total_return` that computes a close ratio supplies a **price change**, not proof of
-dividend-inclusive total return. The genuine-total-return requests above remain source requirements;
-do not compare a stock's price-only change with a dividend-inclusive benchmark or relabel this new
-raw-price family as economic total/net return.
+dividend-inclusive total return. Do not compare a stock's price-only change with a dividend-inclusive
+benchmark or relabel this new raw-price family as economic total/net return.
 
 - `stock` has `{id, venue, currency, level_basis, start, end}`. The id/venue/currency match the frozen
   listing and anchor through existing source evidence; `level_basis` is `unadjusted_price`.
@@ -190,7 +210,8 @@ When facts are absent, emit an explicit unknown block rather than inventing them
   "stock": null,
   "benchmark": null,
   "sector": null,
-  "sector_gap": "No matched sector observations were supplied."
+  "sector_gap": "No matched sector observations were supplied.",
+  "comparison_gap": "No NSE close dated on or before the review date was found."
 }
 ```
 
@@ -407,7 +428,7 @@ Write the file to the Step-4 output path with the Write tool (or a Bash heredoc 
 python3 -m json.tool "<review_file>" >/tmp/review_check.json && echo "OK valid JSON" || echo "FAIL invalid JSON"
 ```
 
-Then check that the review settles what it says it settles (check **BT**). It joins the file to this run's `decision_record.json` and to the reviews already filed:
+Then check that the review settles what it says it settles (check **BT**) and can be compared with the market or says why not (check **BV**, reviews dated on/after 2026-12-31). It joins the file to this run's `decision_record.json` and to the reviews already filed:
 
 ```bash
 python3 scripts/decision_publication_gate.py --repo . --check "<review_file>" --publication-path "<review_file>" && echo "OK review settles"
@@ -417,7 +438,9 @@ python3 scripts/decision_publication_gate.py --repo . --check "<review_file>" --
 - leaves a forecast or kill criterion without its own row, or repeats, mis-indexes or mislabels one (`forecast_index` / `criterion_index` start at 1);
 - uses a `status` outside the listed words. Put nuance ("not triggered for the first pair; later pairs open") in `evidence`, and pick the word that is true of the criterion as a whole;
 - changes a forecast an earlier review settled without `supersedes_prior_resolution` naming that verdict;
-- records a `triggered` kill criterion under a thesis that is not `broken` or `at-risk`.
+- records a `triggered` kill criterion under a thesis that is not `broken` or `at-risk`;
+- has no `return_measurement` block, or one the scorer would drop as contradictory (dates that do not match, a scalar that disagrees with its own points);
+- has no usable stock-versus-benchmark comparison and no `comparison_gap`, or turns down the S&P 500 for excluding dividends.
 
 If either check fails, fix the file you just wrote and run both again before continuing. Correct the row from the evidence. Never pick a status, add a `reason`, or drop a row only to make the check pass: if a fact is missing, `not assessable` with what is missing is a valid row. The same check runs again when the review is published, where a refusal discards the whole run's publication and can no longer be corrected in place.
 

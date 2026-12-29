@@ -118,6 +118,9 @@ RETROSPECTIVE_ONLY = {
         "(scripts/decision_publication_gate.py: the review command's Step 12, the cockpit before it "
         "seals, and commit-run.sh). A review is filed weeks after the thesis is published, so it has "
         "no place in the per-thesis finish gate.",
+    "eval_bv_review_comparison":
+        "DECISION_LEDGER.md §8 outcome-review contract — live at the publication gate beside BT, for the "
+        "same reason: a review is filed weeks after the thesis is published.",
     "eval_bs_audit_drift":
         "CLAUDE.md §3 re-audit consistency check — live in the audit commands themselves "
         "(pre-mortem.md / expectations-gap.md run `research_audit_outcome.py --drift` on the report "

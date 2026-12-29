@@ -156,6 +156,12 @@ what it did** in `~/.nostra-ops/market-feed.json` (`{at, outcome, detail}`, outc
 beside the connector supervisor's own status file — a skip that only reached a log is how this feed once went
 weeks without refreshing while looking no different from a healthy one.
 
+**One read-only use.** `python3 scripts/fetch_market_feed.py --benchmark-leg "S&P 500" --start D --end D` prints
+the benchmark leg of one outcome review (`/research:review-decisions` Step 5). It uses the pool's `SP500` rows
+when they cover both dates and otherwise reads the same FRED series directly, because reviews often run in a
+checkout with no pool attached. It writes nothing, never carries a close forward, and states the gap when a
+session is missing.
+
 Every OTHER symbol this feed contract supports (a sector benchmark, a non-US index such as NIFTY 50 or
 NIFTY Healthcare, a stock's own history) still has **no automated fetcher** — drop it yourself, or add
 a fetcher of your own next to `fetch_market_feed.py` under the same provider-folder contract. Run
