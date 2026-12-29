@@ -14,7 +14,9 @@ const PLACE_KEY = 'nsw.reload.place'
 const TRIED_KEY = 'nsw.reload.for'
 const PLACE_MAX_AGE_MS = 60_000
 
-export interface Place { swarm: string; ticker: string | null; runRoot: string | null; view: string | null; activityOpen: boolean }
+/** `tickerSwarm` owns the ticker: a company stays selected behind the screener. `tab` is the open wire tab. */
+export interface Place { swarm: string; ticker: string | null; tickerSwarm: string; runRoot: string | null; signal: string | null
+  view: string | null; tab: Record<string, unknown>; activityOpen: boolean }
 
 /** True when the engine serves a different page from the one this tab loaded. */
 export function isNewerVersion(served: unknown, loaded: unknown = (globalThis as { __WEB_BUILD__?: unknown }).__WEB_BUILD__): served is string {
@@ -26,9 +28,9 @@ export function isBusy(state: Record<string, unknown>): boolean {
   return ['launchPending', 'uploading', 'chatStreaming', 'newsChatStreaming', 'intakeAnalyzing'].some((key) => !!state[key])
 }
 
-// A reload brings these two back by itself. Every other `…Open` flag in the store is something the person has
-// in front of them, so a panel added later holds the reload off without anyone wiring it here.
-const COMES_BACK = new Set(['ideasOpen', 'activityOpen'])
+// A reload brings these back by itself: they are part of the saved place. Every other `…Open` flag in the store
+// is something the person has in front of them, so a panel added later holds the reload off without wiring here.
+const COMES_BACK = new Set(['ideasOpen', 'calendarOpen', 'activityOpen'])
 
 /** Something on screen that a reload would close. */
 export function hasSomethingOpen(state: Record<string, unknown>): boolean {
@@ -104,6 +106,7 @@ export function takeSavedPlace(now = Date.now()): Place | null {
     const p = raw ? JSON.parse(raw) : null
     if (!p || typeof p.swarm !== 'string' || !(now - p.at < PLACE_MAX_AGE_MS)) return null
     const text = (v: unknown) => (typeof v === 'string' && v ? v : null)
-    return { swarm: p.swarm, ticker: text(p.ticker), runRoot: text(p.runRoot), view: text(p.view), activityOpen: p.activityOpen === true }
+    return { swarm: p.swarm, ticker: text(p.ticker), tickerSwarm: text(p.tickerSwarm) ?? p.swarm, runRoot: text(p.runRoot), signal: text(p.signal),
+      view: text(p.view), tab: p.tab && typeof p.tab === 'object' ? p.tab : {}, activityOpen: p.activityOpen === true }
   } catch { return null }
 }

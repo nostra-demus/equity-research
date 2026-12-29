@@ -1445,22 +1445,44 @@ async function discoverSwarms(staticMode: boolean): Promise<void> {
   }
 }
 
+// The tabs a wire can stand on, with every value this version knows: the saved one was written by another.
+const WIRE_TAB = {
+  ideasOpen: [true, false], calendarOpen: [true, false], themesView: [null, 'map', 'board'], universeView: ['events', 'model'],
+  ideasLane: ['themes', 'events', 'long', 'short', 'chain', 'archives'],
+} as const satisfies { [K in 'ideasOpen' | 'calendarOpen' | 'themesView' | 'universeView' | 'ideasLane']: readonly State[K][] }
+
+// A company or commodity that was selected behind the screener when this tab reloaded itself. Its own swarm
+// loads it on the way back; until then it stays part of the saved place.
+let heldSelection: Pick<Place, 'ticker' | 'tickerSwarm' | 'runRoot'> | null = null
+
 const placeOf = (s: State): Place => ({
-  swarm: s.activeSwarm, ticker: s.selectedTicker, runRoot: s.requestedResearchRun, view: s.researchView, activityOpen: s.activityOpen,
+  swarm: s.activeSwarm, signal: s.scSelectedSignal, view: s.researchView, activityOpen: s.activityOpen,
+  ticker: s.selectedTicker, tickerSwarm: s.constellationSwarm, runRoot: s.requestedResearchRun, ...heldSelection,
+  tab: { themesWindow: s.themesWindow, ...Object.fromEntries(Object.keys(WIRE_TAB).map((key) => [key, s[key as keyof typeof WIRE_TAB]])) },
 })
 
 /** After this tab reloaded itself onto a newer version, put the person back where they were. */
 function returnToSavedPlace(): void {
   const place = takeSavedPlace()
   if (!place) return
-  const { swarms, activeSwarm, webglOK, _enterSwarm, selectTicker, openActivity } = useStore.getState()
-  if (!swarms.some((swarm) => swarm.id === place.swarm)) return
+  const { swarms, activeSwarm, webglOK, _enterSwarm, selectTicker, scSelectSignal, openThemes, openActivity } = useStore.getState()
+  const swarm = swarms.find((candidate) => candidate.id === place.swarm)
+  if (!swarm) return
   if (isResearchView(place.view)) useStore.setState({ researchView: coerceViewForWebgl(place.view, webglOK) })
   if (place.swarm !== activeSwarm) {
     useStore.setState({ activeSwarm: place.swarm })
     _enterSwarm(place.swarm)
   }
-  if (place.ticker) void selectTicker(place.ticker, place.runRoot ?? undefined).catch(() => {})
+  if (place.ticker && place.tickerSwarm === place.swarm) void selectTicker(place.ticker, place.runRoot ?? undefined).catch(() => {})
+  else if (place.ticker) heldSelection = { ticker: place.ticker, tickerSwarm: place.tickerSwarm, runRoot: place.runRoot }
+  if (place.signal) void scSelectSignal(place.signal)
+  if (swarm.layout === 'flow' || swarm.wire) {
+    const known = Object.fromEntries(Object.entries(WIRE_TAB)
+      .filter(([key, values]) => (values as readonly unknown[]).includes(place.tab[key])).map(([key]) => [key, place.tab[key]])) as Partial<State>
+    if (typeof place.tab.themesWindow === 'number') useStore.setState({ themesWindow: place.tab.themesWindow })
+    if (known.themesView) void openThemes(known.themesView) // loads the themes; the tabs around them follow
+    useStore.setState(known)
+  }
   if (place.activityOpen) openActivity()
 }
 
@@ -5224,6 +5246,9 @@ export const useStore = create<State>((set, get) => ({
         readinessGate: null, readinessGateQueue: [], readinessRecovery: {}, ...CHAT_RESET,
       })
     }
+    const held = heldSelection
+    heldSelection = null
+    if (held?.ticker && held.tickerSwarm === to) void get().selectTicker(held.ticker, held.runRoot ?? undefined).catch(() => {})
     if (to !== 'research') void get().loadSwarmSubjects(to)
     // a constellation swarm that DECLARES a wire (manifest `wire:` block) boots the shared wire surface
     // too: reset the wire's view state to this owner, backfill + attach the one shared news stream, and

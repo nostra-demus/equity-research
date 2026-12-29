@@ -22,7 +22,7 @@ const fresh = useStore.getInitialState() as unknown as Record<string, unknown>
 check('a cockpit with nothing open can reload; whatever the person opened holds it', () => {
   assert.equal(hasSomethingOpen(fresh), false)
   assert.equal(isBusy(fresh), false)
-  assert.equal(hasSomethingOpen({ ...fresh, ideasOpen: true, activityOpen: true }), false, 'both come back by themselves')
+  assert.equal(hasSomethingOpen({ ...fresh, ideasOpen: true, calendarOpen: true, activityOpen: true }), false, 'these come back by themselves')
   for (const change of [{ openOutput: { title: 'x' } }, { chatOpen: true }, { someFuturePanelOpen: true }, { watchComposer: { open: true } }, { launchConfirm: {} }]) {
     assert.equal(hasSomethingOpen({ ...fresh, ...change }), true, JSON.stringify(change))
   }
@@ -49,8 +49,9 @@ check('the saved place is used once, only right after a reload, and junk is igno
   const kept = new Map<string, string>()
   Object.assign(globalThis, { sessionStorage: { getItem: (k: string) => kept.get(k) ?? null, removeItem: (k: string) => { kept.delete(k) }, setItem: (k: string, v: string) => { kept.set(k, v) } } })
   const save = (v: unknown) => kept.set('nsw.reload.place', typeof v === 'string' ? v : JSON.stringify(v))
-  save({ swarm: 'research', ticker: 'AMZN', runRoot: null, view: 'portfolio', activityOpen: true, at: 1_000 })
-  assert.deepEqual(takeSavedPlace(2_000), { swarm: 'research', ticker: 'AMZN', runRoot: null, view: 'portfolio', activityOpen: true })
+  const place = { swarm: 'screener', ticker: 'AMZN', tickerSwarm: 'research', runRoot: null, signal: 'SIG-1', view: 'portfolio', tab: { calendarOpen: true }, activityOpen: true }
+  save({ ...place, at: 1_000 })
+  assert.deepEqual(takeSavedPlace(2_000), place)
   assert.equal(takeSavedPlace(2_000), null, 'gone after one read')
   save({ swarm: 'research', at: 1_000 }); assert.equal(takeSavedPlace(120_000), null, 'an old one')
   for (const junk of ['{', 'null', '{}', '{"swarm":3,"at":1000}']) { save(junk); assert.equal(takeSavedPlace(2_000), null, junk) }

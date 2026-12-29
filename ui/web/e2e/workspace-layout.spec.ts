@@ -300,3 +300,51 @@ test('a tab on an old version moves to the new one when nobody would notice, and
     return `${s.activeSwarm} ${s.selectedTicker} ${s.graph?.masterSynthesizer.name} ${s.tickers.length} ${s.newVersionReady}`
   })).toBe('commodity GOLD commodity 1 false')
 })
+
+test('the open tab and a commodity selected behind the screener survive the move to a new version', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.assign(window, { __ENGINE_LIVE__: true, __WEB_BUILD__: sessionStorage.getItem('nsw.reload.for') ?? 'old' })
+  })
+  await page.route('**/api/health', (route) => route.fulfill({ json: { ok: true, webBuild: 'new' } }))
+  await page.route('**/api/swarms', (route) => route.fulfill({ json: [
+    { id: 'screener', label: 'Screener', unit: 'signal', order: 0, layout: 'flow' },
+    { id: 'research', label: 'Research', unit: 'ticker', order: 1, layout: 'constellation' },
+    { id: 'commodity', label: 'Commodity', unit: 'commodity', order: 2, layout: 'constellation' } ] }))
+  await page.route('**/api/swarm?swarm=commodity*', (route) => route.fulfill({ json: {
+    modules: [], masterSynthesizer: { name: 'commodity', description: '' }, totals: { modules: 0, agents: 0, specialists: 0 } } }))
+  await page.goto('/')
+  const read = () => page.evaluate(async () => {
+    const s = (await import('/src/lib/store.ts')).useStore.getState()
+    const { __WEB_BUILD__: version } = window as Window & { __WEB_BUILD__?: string }
+    return [version, s.activeSwarm, s.scSelectedSignal, s.themesView, s.calendarOpen, s.ideasOpen, s.universeView, s.selectedTicker].join(' ')
+  }).catch(() => 'reloading')
+  await expect.poll(() => page.evaluate(async () => (await import('/src/lib/store.ts')).useStore.getState().swarms.length)).toBe(3)
+
+  // GOLD was picked before going to the screener, and a check was opened there. Each stop is a tab one can be on.
+  await page.evaluate(async () => {
+    const { useStore } = await import('/src/lib/store.ts')
+    useStore.setState({ activeSwarm: 'screener', scSelectedSignal: 'SIG-1', constellationSwarm: 'commodity', selectedTicker: 'GOLD' })
+  })
+  for (const [tab, back] of [
+    [{ themesView: 'board', calendarOpen: false, ideasOpen: false, universeView: 'events' }, 'SIG-1 board false false events'],
+    [{ themesView: null, calendarOpen: true, ideasOpen: false, universeView: 'events' }, 'SIG-1  true false events'],
+    [{ themesView: null, calendarOpen: false, ideasOpen: false, universeView: 'model' }, 'SIG-1  false false model'],
+  ] as const) {
+    await page.evaluate(async (tab) => {
+      const { useStore } = await import('/src/lib/store.ts')
+      sessionStorage.removeItem('nsw.reload.for')
+      Object.assign(window, { __WEB_BUILD__: 'old' })
+      useStore.setState(tab)
+      Object.defineProperty(document, 'hidden', { configurable: true, get: () => true })
+      document.dispatchEvent(new Event('visibilitychange'))
+      void useStore.getState()._tickHealth()
+    }, tab)
+    await expect.poll(read).toBe(`new screener ${back} `)
+  }
+
+  await page.evaluate(async () => { (await import('/src/lib/store.ts')).useStore.getState().switchSwarm('commodity') })
+  await expect.poll(() => page.evaluate(async () => {
+    const s = (await import('/src/lib/store.ts')).useStore.getState()
+    return `${s.activeSwarm} ${s.constellationSwarm} ${s.selectedTicker} ${s.graph?.masterSynthesizer.name}`
+  })).toBe('commodity commodity GOLD commodity')
+})
