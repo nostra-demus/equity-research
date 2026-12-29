@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-29T14:13:09Z",
+  "generated_at": "2026-12-29T14:25:21Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261229-554",
+      "headline": "CIRC (01763): DISCLOSEABLE TRANSACTION ENTERING INTO THE CAPITAL INCREASE AGREEMENT",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1229/2026122901559.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-29T14:16:00Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "CIRC announced a discloseable transaction involving a capital increase agreement.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "CIRC announced a discloseable transaction involving a capital increase agreement.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "CIRC",
+          "ticker": "01763",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261229-516",
       "headline": "SC 14D9 - SPORTSMAN'S WAREHOUSE HOLDINGS, INC. (0001132105) (Subject)",
@@ -1904,56 +1953,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-223",
-      "headline": "China Vanke shares hit record low on $1.9bn debt restructuring plan",
-      "headline_en": null,
-      "url": "https://asia.nikkei.com/business/markets/china-debt-crunch/china-vanke-shares-hit-record-low-on-1.9bn-debt-restructuring-plan",
-      "source_name": "Nikkei Asia",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T04:26:45Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "China Vanke shares hit a record low following a $1.9bn debt restructuring plan.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "China Vanke shares hit a record low following a $1.9bn debt restructuring plan.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "default_distress",
-        "restructuring_layoffs"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "China Vanke Co Ltd",
-          "ticker": null,
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -329595,78 +329594,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-b7e145613037",
-      "idea_version": "IDEAV-7fe60b79a2d7b8a3",
-      "idea_version_started_at": "2026-12-28T03:10:07Z",
-      "ticker": "352820",
-      "company": "Hybe",
-      "exchange": "KRX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The chairman is being questioned by prosecutors over alleged fraudulent trading, creating significant governance risk and potential management instability.",
-      "why_now": "The investigation news broke on 2026-12-28, introducing immediate legal and reputational risk.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 18,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "governance_turnaround",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-e6d274dc40b8"
-      ],
-      "primary_source_event_id": "EVT-e6d274dc40b8",
-      "source_headlines": [
-        "Hybe chairman questioned by prosecutors over alleged fraudulent trading"
-      ],
-      "source_headline": "Hybe chairman questioned by prosecutors over alleged fraudulent trading",
-      "source_url": "https://en.yna.co.kr/view/AEN20261228003500315",
-      "source_name": "Yonhap News Agency — All News (English)",
-      "materiality_max": 89,
-      "newest_source_at": "2026-12-28T02:23:18Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-28T03:10:07Z",
-      "updated_at": "2026-12-28T03:10:07Z",
-      "decay_at": "2026-12-29T14:23:18Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-d66f1bdd8f21",
       "idea_version": "IDEAV-903801b942ab47a6",
       "idea_version_started_at": "2026-12-28T06:00:37Z",
@@ -332954,6 +332881,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-b7e145613037",
+      "idea_version": "IDEAV-7fe60b79a2d7b8a3",
+      "idea_version_started_at": "2026-12-28T03:10:07Z",
+      "ticker": "352820",
+      "company": "Hybe",
+      "exchange": "KRX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The chairman is being questioned by prosecutors over alleged fraudulent trading, creating significant governance risk and potential management instability.",
+      "why_now": "The investigation news broke on 2026-12-28, introducing immediate legal and reputational risk.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 18,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "governance_turnaround",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-e6d274dc40b8"
+      ],
+      "primary_source_event_id": "EVT-e6d274dc40b8",
+      "source_headlines": [
+        "Hybe chairman questioned by prosecutors over alleged fraudulent trading"
+      ],
+      "source_headline": "Hybe chairman questioned by prosecutors over alleged fraudulent trading",
+      "source_url": "https://en.yna.co.kr/view/AEN20261228003500315",
+      "source_name": "Yonhap News Agency — All News (English)",
+      "materiality_max": 89,
+      "newest_source_at": "2026-12-28T02:23:18Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-28T03:10:07Z",
+      "updated_at": "2026-12-28T03:10:07Z",
+      "decay_at": "2026-12-29T14:23:18Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-64fa09ef0b79",
       "idea_version": "IDEAV-28fe246bb972e352",
       "idea_version_started_at": "2026-12-28T00:29:30Z",
@@ -333901,9 +333900,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 550,
+    "total_count": 551,
     "shown_count": 497,
-    "hidden_count": 53,
+    "hidden_count": 54,
     "side_counts": {
       "long": {
         "total_count": 276,
@@ -333911,9 +333910,9 @@
         "hidden_count": 26
       },
       "short": {
-        "total_count": 277,
+        "total_count": 278,
         "shown_count": 250,
-        "hidden_count": 27
+        "hidden_count": 28
       }
     },
     "retention": {
@@ -333932,6 +333931,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-b7e145613037",
+        "idea_version": "IDEAV-7fe60b79a2d7b8a3",
+        "idea_version_started_at": "2026-12-28T03:10:07Z",
+        "ticker": "352820",
+        "company": "Hybe",
+        "exchange": "KRX",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The chairman is being questioned by prosecutors over alleged fraudulent trading, creating significant governance risk and potential management instability.",
+        "why_now": "The investigation news broke on 2026-12-28, introducing immediate legal and reputational risk.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 18,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "governance_turnaround",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-e6d274dc40b8"
+        ],
+        "primary_source_event_id": "EVT-e6d274dc40b8",
+        "source_headlines": [
+          "Hybe chairman questioned by prosecutors over alleged fraudulent trading"
+        ],
+        "source_headline": "Hybe chairman questioned by prosecutors over alleged fraudulent trading",
+        "source_url": "https://en.yna.co.kr/view/AEN20261228003500315",
+        "source_name": "Yonhap News Agency — All News (English)",
+        "materiality_max": 89,
+        "newest_source_at": "2026-12-28T02:23:18Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-28T03:10:07Z",
+        "updated_at": "2026-12-28T03:10:07Z",
+        "decay_at": "2026-12-29T14:23:18Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-29T14:23:18Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-3b189d417db2",
         "idea_version": "IDEAV-b03beb793e1f824b",
@@ -370799,86 +370873,12 @@
         "archived_at": "2026-12-12T15:09:06Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-b9a9e6885046",
-        "idea_version": "IDEAV-82c91348a5a05734",
-        "idea_version_started_at": "2026-12-09T15:13:56Z",
-        "ticker": "1818",
-        "company": "Zhaojin Mining",
-        "exchange": "HKEX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "Zhaojin Mining announced proposed registrations to issue up to RMB 12.0 billion in total corporate and renewable bonds, significantly increasing leverage and potential cost-of-capital risks.",
-        "why_now": "Official HKEX regulatory filing was posted on December 9, 2026, outlining the bond issuances and extraordinary general meeting.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "balance_sheet_survival",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-c1f792e5adcc"
-        ],
-        "primary_source_event_id": "EVT-c1f792e5adcc",
-        "source_headlines": [
-          "ZHAOJIN MINING (01818): PROPOSED APPOINTMENT OF EXECUTIVE DIRECTOR AND MAJOR TRANSACTIONS AND CONTINUING CONNECTED TRANSACTIONS RENEWAL OF FINANCIAL SERVICES AGREEMENTS AND PROPOSED REGISTRATION AND ISSUANCE OF CORPORATE BONDS OF NOT MORE THAN RMB7.0 BILLION IN THE PRC AND PROPOSED REGISTRATION AND ISSUANCE OF RENEWABLE CORPORATE BONDS OF NOT MORE THAN RMB5.0 BILLION IN THE PRC AND NOTICE OF 2026 THIRD EXTRAORDINARY GENERAL MEETING"
-        ],
-        "source_headline": "ZHAOJIN MINING (01818): PROPOSED APPOINTMENT OF EXECUTIVE DIRECTOR AND MAJOR TRANSACTIONS AND CONTINUING CONNECTED TRANSACTIONS RENEWAL OF FINANCIAL SERVICES AGREEMENTS AND PROPOSED REGISTRATION AND ISSUANCE OF CORPORATE BONDS OF NOT MORE THAN RMB7.0 BILLION IN THE PRC AND PROPOSED REGISTRATION AND ISSUANCE OF RENEWABLE CORPORATE BONDS OF NOT MORE THAN RMB5.0 BILLION IN THE PRC AND NOTICE OF 2026 THIRD EXTRAORDINARY GENERAL MEETING",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1209/2026120901213.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-09T12:43:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-09T15:13:56Z",
-        "updated_at": "2026-12-09T15:13:56Z",
-        "decay_at": "2026-12-11T00:43:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-12T13:07:35Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3751,
-    "live_count": 50,
+    "live_count": 49,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -370897,9 +370897,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 17700,
-    "news_picked_today": 1248,
-    "news_dropped_today": 11043
+    "news_seen_today": 17905,
+    "news_picked_today": 1286,
+    "news_dropped_today": 11186
   },
   "book_momentum": {
     "live_count": 8,
