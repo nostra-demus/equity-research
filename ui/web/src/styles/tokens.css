@@ -102,6 +102,11 @@
   --neutral: #6b6b73;
   --bad: #c9514e;
   --bad-wash: rgba(201, 81, 78, 0.12);
+  /* a price went up / a price went down, and nothing else. --good cannot say this: it follows each swarm's
+     accent, so a rise would be amber in one swarm and violet in the next. Always paired with ▲ / ▼. The two
+     stay apart for color-blind readers and clear WCAG AA 4.5:1 as text on --surface-1. */
+  --price-up: #4fc79a;
+  --price-down: #e05a56;
   /* "affected by new data — needs a scoped re-run": the intake surface's own colour for the orbs a
      newly-landed doc bears on + the impact beams pointing at them. A dedicated VIOLET, distinct from
      --accent (running/done), --bad (failed) and --live, so a to-be-reheated orb pops instead of blending
@@ -285,6 +290,8 @@
   --neutral: #6b6b73;
   --bad: #b5342b;
   --bad-wash: rgba(181, 52, 43, 0.11);
+  --price-up: #0b8468;
+  --price-down: #a3241c;
   --conv-warn: #b9740c;
   --live: #0c7048;
   --rerun: #5b46c9; /* darkened violet for light-mode contrast — matches --provider-or */
