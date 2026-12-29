@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T12:38:45Z",
+  "generated_at": "2026-12-29T12:49:05Z",
   "inbox": [
     {
       "inbox_id": "INB-20261229-451",
@@ -540,6 +540,56 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-492",
+      "headline": "Liberty Global to Sell Stake in Belgium’s Wyre for €711 Million",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-29/liberty-global-to-sell-stake-in-belgium-s-wyre-for-711-million",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T12:25:41Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Liberty Global agreed to sell its stake in Belgium's Wyre for €711 million.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Liberty Global agreed to sell its stake in Belgium's Wyre for €711 million.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 78,
+      "rank_factors": {
+        "materiality": 78,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 7,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna",
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Liberty Global",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1907,56 +1957,6 @@
           "name": "Digital Realty",
           "ticker": null,
           "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-057",
-      "headline": "US Removes Chinese Memory Linchpin CXMT from Pentagon Blacklist",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-29/us-removes-chinese-memory-linchpin-cxmt-from-pentagon-blacklist",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T00:23:31Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "The US removed CXMT from the Pentagon blacklist, a major reversal in trade restrictions for a key Chinese memory chipmaker.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "The US removed CXMT from the Pentagon blacklist, a major reversal in trade restrictions for a key Chinese memory chipmaker.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "regulatory",
-        "macro_sector"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "ChangXin Memory Technologies",
-          "ticker": null,
-          "listing_country": "CN"
         }
       ],
       "size_bucket": "large",
@@ -329969,150 +329969,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-4704f08aa537",
-      "idea_version": "IDEAV-6ab01238669f2470",
-      "idea_version_started_at": "2026-12-28T00:49:31Z",
-      "ticker": "IRCON",
-      "company": "Ircon International Limited",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The stock price typically adjusts downward on the ex-dividend date to reflect the cash outflow from the company's balance sheet.",
-      "why_now": "The ex-date for the dividend is confirmed for December 31, 2026.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 10,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-38e0eb430e38"
-      ],
-      "primary_source_event_id": "EVT-38e0eb430e38",
-      "source_headlines": [
-        "Ircon International Limited - Ex-Date: 31-Dec-2026"
-      ],
-      "source_headline": "Ircon International Limited - Ex-Date: 31-Dec-2026",
-      "source_url": "https://www.nseindia.com/companies-listing/corporate-filings-actions",
-      "source_name": "NSE India — Corporate Actions (RSS)",
-      "materiality_max": 65,
-      "newest_source_at": "2026-12-28T00:42:14Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-28T00:49:31Z",
-      "updated_at": "2026-12-28T00:49:31Z",
-      "decay_at": "2026-12-29T12:42:14Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-a13d28210d5b",
-      "idea_version": "IDEAV-ceb370d065f706cc",
-      "idea_version_started_at": "2026-12-28T00:49:31Z",
-      "ticker": "RVNL",
-      "company": "Rail Vikas Nigam Limited",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The stock price typically adjusts downward on the ex-dividend date to reflect the cash outflow from the company's balance sheet.",
-      "why_now": "The ex-date for the dividend is confirmed for December 31, 2026.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 10,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-d3a18f1158b4"
-      ],
-      "primary_source_event_id": "EVT-d3a18f1158b4",
-      "source_headlines": [
-        "Rail Vikas Nigam Limited - Ex-Date: 31-Dec-2026"
-      ],
-      "source_headline": "Rail Vikas Nigam Limited - Ex-Date: 31-Dec-2026",
-      "source_url": "https://www.nseindia.com/companies-listing/corporate-filings-actions",
-      "source_name": "NSE India — Corporate Actions (RSS)",
-      "materiality_max": 65,
-      "newest_source_at": "2026-12-28T00:42:14Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-28T00:49:31Z",
-      "updated_at": "2026-12-28T00:49:31Z",
-      "decay_at": "2026-12-29T12:42:14Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-a03514da97e9",
       "idea_version": "IDEAV-5ad6f69ae286b73b",
       "idea_version_started_at": "2026-12-29T02:31:14Z",
@@ -333684,6 +333540,150 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-4704f08aa537",
+      "idea_version": "IDEAV-6ab01238669f2470",
+      "idea_version_started_at": "2026-12-28T00:49:31Z",
+      "ticker": "IRCON",
+      "company": "Ircon International Limited",
+      "exchange": "NSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The stock price typically adjusts downward on the ex-dividend date to reflect the cash outflow from the company's balance sheet.",
+      "why_now": "The ex-date for the dividend is confirmed for December 31, 2026.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 10,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-38e0eb430e38"
+      ],
+      "primary_source_event_id": "EVT-38e0eb430e38",
+      "source_headlines": [
+        "Ircon International Limited - Ex-Date: 31-Dec-2026"
+      ],
+      "source_headline": "Ircon International Limited - Ex-Date: 31-Dec-2026",
+      "source_url": "https://www.nseindia.com/companies-listing/corporate-filings-actions",
+      "source_name": "NSE India — Corporate Actions (RSS)",
+      "materiality_max": 65,
+      "newest_source_at": "2026-12-28T00:42:14Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-28T00:49:31Z",
+      "updated_at": "2026-12-28T00:49:31Z",
+      "decay_at": "2026-12-29T12:42:14Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-a13d28210d5b",
+      "idea_version": "IDEAV-ceb370d065f706cc",
+      "idea_version_started_at": "2026-12-28T00:49:31Z",
+      "ticker": "RVNL",
+      "company": "Rail Vikas Nigam Limited",
+      "exchange": "NSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The stock price typically adjusts downward on the ex-dividend date to reflect the cash outflow from the company's balance sheet.",
+      "why_now": "The ex-date for the dividend is confirmed for December 31, 2026.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 10,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-d3a18f1158b4"
+      ],
+      "primary_source_event_id": "EVT-d3a18f1158b4",
+      "source_headlines": [
+        "Rail Vikas Nigam Limited - Ex-Date: 31-Dec-2026"
+      ],
+      "source_headline": "Rail Vikas Nigam Limited - Ex-Date: 31-Dec-2026",
+      "source_url": "https://www.nseindia.com/companies-listing/corporate-filings-actions",
+      "source_name": "NSE India — Corporate Actions (RSS)",
+      "materiality_max": 65,
+      "newest_source_at": "2026-12-28T00:42:14Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-28T00:49:31Z",
+      "updated_at": "2026-12-28T00:49:31Z",
+      "decay_at": "2026-12-29T12:42:14Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-535e529d3ef7",
       "idea_version": "IDEAV-683a4d73a2c30b81",
       "idea_version_started_at": "2026-12-27T04:54:39Z",
@@ -333839,9 +333839,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 549,
+    "total_count": 551,
     "shown_count": 497,
-    "hidden_count": 52,
+    "hidden_count": 54,
     "side_counts": {
       "long": {
         "total_count": 275,
@@ -333849,9 +333849,9 @@
         "hidden_count": 25
       },
       "short": {
-        "total_count": 277,
+        "total_count": 279,
         "shown_count": 250,
-        "hidden_count": 27
+        "hidden_count": 29
       }
     },
     "retention": {
@@ -333870,6 +333870,156 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-4704f08aa537",
+        "idea_version": "IDEAV-6ab01238669f2470",
+        "idea_version_started_at": "2026-12-28T00:49:31Z",
+        "ticker": "IRCON",
+        "company": "Ircon International Limited",
+        "exchange": "NSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The stock price typically adjusts downward on the ex-dividend date to reflect the cash outflow from the company's balance sheet.",
+        "why_now": "The ex-date for the dividend is confirmed for December 31, 2026.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 10,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "priced-in risk",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "priced",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-38e0eb430e38"
+        ],
+        "primary_source_event_id": "EVT-38e0eb430e38",
+        "source_headlines": [
+          "Ircon International Limited - Ex-Date: 31-Dec-2026"
+        ],
+        "source_headline": "Ircon International Limited - Ex-Date: 31-Dec-2026",
+        "source_url": "https://www.nseindia.com/companies-listing/corporate-filings-actions",
+        "source_name": "NSE India — Corporate Actions (RSS)",
+        "materiality_max": 65,
+        "newest_source_at": "2026-12-28T00:42:14Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-28T00:49:31Z",
+        "updated_at": "2026-12-28T00:49:31Z",
+        "decay_at": "2026-12-29T12:42:14Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-29T12:42:14Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-a13d28210d5b",
+        "idea_version": "IDEAV-ceb370d065f706cc",
+        "idea_version_started_at": "2026-12-28T00:49:31Z",
+        "ticker": "RVNL",
+        "company": "Rail Vikas Nigam Limited",
+        "exchange": "NSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The stock price typically adjusts downward on the ex-dividend date to reflect the cash outflow from the company's balance sheet.",
+        "why_now": "The ex-date for the dividend is confirmed for December 31, 2026.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 10,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "priced-in risk",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "priced",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-d3a18f1158b4"
+        ],
+        "primary_source_event_id": "EVT-d3a18f1158b4",
+        "source_headlines": [
+          "Rail Vikas Nigam Limited - Ex-Date: 31-Dec-2026"
+        ],
+        "source_headline": "Rail Vikas Nigam Limited - Ex-Date: 31-Dec-2026",
+        "source_url": "https://www.nseindia.com/companies-listing/corporate-filings-actions",
+        "source_name": "NSE India — Corporate Actions (RSS)",
+        "materiality_max": 65,
+        "newest_source_at": "2026-12-28T00:42:14Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-28T00:49:31Z",
+        "updated_at": "2026-12-28T00:49:31Z",
+        "decay_at": "2026-12-29T12:42:14Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-29T12:42:14Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-b30b911c186b",
         "idea_version": "IDEAV-6562b618ffb77eb5",
@@ -370663,162 +370813,12 @@
         "archived_at": "2026-12-12T11:06:33Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-2d1a25035096",
-        "idea_version": "IDEAV-bd68c7b6ecf1f423",
-        "idea_version_started_at": "2026-12-09T13:46:17Z",
-        "ticker": "NEX",
-        "company": "Nexans",
-        "exchange": "EPA",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The market is reacting negatively to the $4.4 billion acquisition of Viakable, likely due to concerns over dilution or the premium paid for the asset.",
-        "why_now": "The deal was announced and market reaction is live as of 2026-12-09.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-9763fdc54cce"
-        ],
-        "primary_source_event_id": "EVT-9763fdc54cce",
-        "source_headlines": [
-          "Nexans Shares Fall After $4.4 Billion Deal to Buy Cable Maker Viakable"
-        ],
-        "source_headline": "Nexans Shares Fall After $4.4 Billion Deal to Buy Cable Maker Viakable",
-        "source_url": "https://www.wsj.com/business/earnings/nexans-to-buy-cable-maker-viakable-in-4-4-billion-deal-365c306a?mod=pls_whats_news_us_business_f",
-        "source_name": "The Wall Street Journal",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-09T09:41:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-09T13:46:17Z",
-        "updated_at": "2026-12-09T13:46:17Z",
-        "decay_at": "2026-12-10T21:41:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-12T11:06:33Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-d12fbea60f39",
-        "idea_version": "IDEAV-41080be77b0d5d64",
-        "idea_version_started_at": "2026-12-09T13:46:17Z",
-        "ticker": "BKG",
-        "company": "Berkeley Group",
-        "exchange": "LSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company reported a 30% decline in profits, signaling significant margin pressure in the current UK housing market environment.",
-        "why_now": "The earnings release occurred on 2026-12-09, confirming the negative trend.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-88e7e2f3adc3"
-        ],
-        "primary_source_event_id": "EVT-88e7e2f3adc3",
-        "source_headlines": [
-          "Berkeley reveals 30% profits tumble in ‘exceptionally’ tough market"
-        ],
-        "source_headline": "Berkeley reveals 30% profits tumble in ‘exceptionally’ tough market",
-        "source_url": "https://www.standard.co.uk/business/business-news/berkeley-group-london-berkeley-south-east-government-b1308274.html",
-        "source_name": "The Standard (Evening Standard) — Business",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-09T08:11:11Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-09T13:46:17Z",
-        "updated_at": "2026-12-09T13:46:17Z",
-        "decay_at": "2026-12-10T20:11:11Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-12T08:22:12Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3747,
-    "live_count": 50,
+    "live_count": 48,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
