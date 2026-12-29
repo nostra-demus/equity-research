@@ -256,15 +256,26 @@ export function readCurve(front: CnbcQuote, candidates: (CnbcQuote | undefined)[
   }
 }
 
+/** No trading day is missing between two closes: nothing but a weekend lies between them. */
+function onlyWeekendBetween(a: string, b: string): boolean {
+  for (let d = Date.parse(a) + 86_400_000; d < Date.parse(b); d += 86_400_000) {
+    if (new Date(d).getUTCDay() % 6 !== 0) return false
+  }
+  return true
+}
+
 /**
  * Fill in the move of a session that is already over, from the close before it. Withheld (never shown as
- * zero) when that close is missing, is more than a week older, or belongs to the previous contract: on the
- * day the front month changes, the step between two contracts is not a price move.
+ * zero) when that close is missing or belongs to the previous contract: on the day the front month changes,
+ * the step between two contracts is not a price move. Closes read before this session ended (or kept because
+ * the chart service failed) may stop a day short, and then two days would pass for one. So a gap longer than a
+ * weekend counts only when the closes run up to this session itself, which shows the market was shut.
  */
 export function withSettledMove(price: PulsePrice, bars: CnbcBar[] | undefined): PulsePrice {
-  if (!price.settled || price.prev_close !== null || !price.settle_date) return price
-  const before = bars?.filter((b) => b.date < price.settle_date!).at(-1)
+  if (!price.settled || price.prev_close !== null || !price.settle_date || !bars) return price
+  const before = bars.filter((b) => b.date < price.settle_date!).at(-1)
   if (!before || daysBetween(before.date, price.settle_date) > 7) return price
+  if (!onlyWeekendBetween(before.date, price.settle_date) && !bars.some((b) => b.date === price.settle_date)) return price
   if (price.contract_since && before.date < price.contract_since) return price
   return { ...price, prev_close: before.close, change_pct: round2((price.last / before.close - 1) * 100) }
 }
@@ -408,6 +419,7 @@ interface CacheEntry {
   price: HalfState<PulsePrice>
   cot: HalfState<PulseCot>
   history: HalfState<CnbcBar[]>
+  historyInflight: Promise<void> | null
   historyTriedAt: number // the year of closes is optional, so a failing chart service must not be asked on every poll
   inflight: Promise<void> | null
 }
@@ -469,7 +481,7 @@ function archivePriceHistory(stateDir: string, swarmId: string, entry: CacheEntr
 function loadPersisted(stateDir: string, swarmId: string): CacheEntry {
   const half = <T>(at: unknown, data: unknown): HalfState<T> =>
     ({ at: Number(at) || 0, data: data && typeof data === 'object' ? data as Record<string, T> : {} })
-  const empty: CacheEntry = { price: half(0, null), cot: half(0, null), history: half(0, null), historyTriedAt: 0, inflight: null }
+  const empty: CacheEntry = { price: half(0, null), cot: half(0, null), history: half(0, null), historyTriedAt: 0, historyInflight: null, inflight: null }
   try {
     const j = JSON.parse(fs.readFileSync(persistFile(stateDir), 'utf8'))
     const e = j?.[swarmId]
@@ -565,6 +577,16 @@ async function refreshCot(entry: CacheEntry, cfg: PulseSourcesConfig, fetchFn: t
   entry.cot = { at: nowMs, data }
 }
 
+// The cockpit gives up on a read after 15 seconds (ui/web lib/api.ts). One slow source must not cost it the
+// others, so a cockpit read waits this long at most and answers with what has arrived.
+const REFRESH_WAIT_MS = 12_000
+const HISTORY_WAIT_MS = 3_000
+
+const atMost = (work: Promise<void>, ms: number): Promise<void> => new Promise((done) => {
+  const timer = setTimeout(done, ms)
+  void work.catch(() => {}).then(() => { clearTimeout(timer); done() })
+})
+
 // One chart call per subject. A subject whose call fails keeps its last good closes; readTrend and
 // withSettledMove check their dates, so an old series drops out by itself instead of misleading.
 async function refreshHistory(entry: CacheEntry, cfg: PulseSourcesConfig, fetchFn: typeof fetch, now: () => Date, timeoutMs: number): Promise<void> {
@@ -572,7 +594,8 @@ async function refreshHistory(entry: CacheEntry, cfg: PulseSourcesConfig, fetchF
   entry.historyTriedAt = nowMs
   const fetched = await Promise.all(Object.entries(cfg.subjects).filter(([, s]) => s.cnbc).map(async ([subject, src]) => {
     const text = await fetchText(fetchFn, buildCnbcYearChartUrl(src.cnbc!), timeoutMs, BROWSER_UA)
-    try { return [subject, parseCnbcBars(JSON.parse(text ?? ''))] as const } catch { return [subject, []] as const }
+    if (text === null) return [subject, []] as const
+    try { return [subject, parseCnbcBars(JSON.parse(text))] as const } catch { return [subject, []] as const }
   }))
   const good = fetched.filter(([, bars]) => bars.length)
   if (good.length) entry.history = { at: nowMs, data: { ...entry.history.data, ...Object.fromEntries(good) } }
@@ -614,21 +637,31 @@ export async function getPulse(swarmId: string, deps: PulseDeps = {}): Promise<P
     // A headless research call needs the price alone, so it never waits on the year of closes.
     const historyDue = !deps.requirePriceHistory && nowMs - entry.history.at > NEWS.pulseHistoryTtlHours * 3_600_000
       && nowMs - entry.historyTriedAt > priceTtlMs
-    if (priceStale || cotStale || historyDue) {
+    // The year of closes is optional, so it gets a moment and no more: a chart service that hangs must not hold
+    // back prices that are ready. A late answer is kept for the next call.
+    if (historyDue && !entry.historyInflight) {
+      const e = entry
+      e.historyInflight = refreshHistory(e, cfg, fetchFn, now, NEWS.pulseTimeoutMs)
+        .then(() => persist(stateDir, manifest.id, e, false))
+        .catch(() => {})
+        .finally(() => { e.historyInflight = null })
+    }
+    const historyMoment = entry.historyInflight && !deps.requirePriceHistory ? atMost(entry.historyInflight, HISTORY_WAIT_MS) : null
+    if (priceStale || cotStale) {
       // single-flight: concurrent calls share ONE refresh; each stale half refetches independently
       if (!entry.inflight) {
         const e = entry
         const tasks: Promise<void>[] = []
         if (priceStale) tasks.push(refreshPrices(e, cfg, fetchFn, now, NEWS.pulseTimeoutMs))
         if (cotStale) tasks.push(refreshCot(e, cfg, fetchFn, now, NEWS.pulseTimeoutMs))
-        if (historyDue) tasks.push(refreshHistory(e, cfg, fetchFn, now, NEWS.pulseTimeoutMs))
         e.inflight = Promise.all(tasks)
           .then(() => persist(stateDir, manifest.id, e, deps.requirePriceHistory === true))
           .catch((error) => { if (deps.requirePriceHistory) throw error })
           .finally(() => { e.inflight = null })
       }
-      await entry.inflight
+      await (deps.requirePriceHistory ? entry.inflight : atMost(entry.inflight!, REFRESH_WAIT_MS))
     }
+    await historyMoment
     // A within-TTL refresh may only read a legacy mutable warm-start file. Archive that exact price
     // half too, so the /commodity:full preflight always leaves a point-in-time snapshot behind.
     archivePriceHistory(stateDir, manifest.id, entry, deps.requirePriceHistory === true)

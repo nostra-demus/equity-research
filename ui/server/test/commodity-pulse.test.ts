@@ -11,6 +11,7 @@
 // no network. Run: npx tsx test/commodity-pulse.test.ts
 process.env.ENGINE_ACTIVITY_LOG_DISABLED = '1'
 import assert from 'node:assert/strict'
+import { mock } from 'node:test'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -181,6 +182,11 @@ await check('withSettledMove: a finished day is measured from the close before i
   assert.equal(moved.change_pct, -1.11)
   assert.equal(withSettledMove(price(), undefined).change_pct, null, 'no closes → no claim')
   assert.equal(withSettledMove(price(), [{ date: '2026-12-15', close: 5700 }]).change_pct, null, 'a close from another week is not the one before')
+  const wed = price({ last: 110, settle_date: '2026-12-16' })
+  const mon = { date: '2026-12-14', close: 100 }
+  assert.equal(withSettledMove(wed, [mon]).change_pct, null, 'Tuesday is missing: two days are never shown as one')
+  assert.equal(withSettledMove(price(), [bars[0]]).change_pct, null, 'the closes stop before the session: a holiday and a missing day look the same')
+  assert.equal(withSettledMove(price({ settle_date: '2026-12-21' }), [{ date: '2026-12-18', close: 5700 }]).change_pct, -1.11, 'only a weekend in between')
   assert.equal(withSettledMove(price({ contract_since: '2026-12-25' }), bars).change_pct, null, 'the step between two contracts is not a price move')
   assert.equal(withSettledMove(price({ contract_since: '2026-12-24' }), bars).change_pct, -1.11)
   const live = price({ settled: false, prev_close: 5700, change_pct: -1.11 })
@@ -572,6 +578,37 @@ await check('a settled session shows its own move, not the 0% of a close compare
   assert.equal(later.price!.prev_close, 5700)
   assert.equal(later.price!.change_pct, -1.11)
   assert.equal(later.trend!.points.at(-1), 5637)
+})
+
+await check('a source that hangs costs the tile its own line, never the prices', async () => {
+  const read = async (hang: string, waitMs: number) => {
+    const id = `pulse-hang-${hang}`
+    const { fetchFn } = makeFetch()
+    let release = () => {}
+    const gate = new Promise<void>((done) => { release = done })
+    const slow = (async (input: any, init: any) => { if (new URL(String(input)).host === hang) await gate; return fetchFn(input, init) }) as typeof fetch
+    const d: PulseDeps = { manifest: makeManifest(id), fetchFn: slow, now: at(T0), stateDir: tmp(), repoRoot: makeRepo() }
+    mock.timers.enable({ apis: ['setTimeout'] })
+    try {
+      const pending = getPulse(id, d)
+      await new Promise((r) => setImmediate(r))
+      await new Promise((r) => setImmediate(r))
+      mock.timers.tick(waitMs)
+      const early = (await pending)!
+      release()
+      for (let i = 0; i < 5; i++) { await new Promise((r) => setImmediate(r)); mock.timers.tick(500) }
+      return { early, later: (await getPulse(id, d))! }
+    } finally { mock.timers.reset() }
+  }
+  const chart = await read('ts-api.cnbc.com', 3_000)
+  assert.equal(chart.early.subjects.GOLD.price!.last, 3340.5)
+  assert.equal(chart.early.subjects.GOLD.trend, undefined)
+  assert.equal(chart.later.subjects.GOLD.trend!.change_pct, 15.19, 'the late answer is kept for the next read')
+  const funds = await read('publicreporting.cftc.gov', 12_000)
+  assert.equal(funds.early.subjects.GOLD.price!.last, 3340.5)
+  assert.equal(funds.early.subjects.GOLD.cot, undefined)
+  assert.equal(funds.early.stale, true)
+  assert.equal(funds.later.subjects.GOLD.cot!.managed_money_net, 200000)
 })
 
 await check('positions saved before they were matched by contract code are read again, not shown', async () => {
