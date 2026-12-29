@@ -269,7 +269,9 @@ test('a tab on an old version moves to the new one when nobody would notice, and
   // In use: the tab stays as it is, and the menu offers the reload.
   await check()
   await page.locator('.barmenu__trigger', { hasText: 'Status' }).click()
-  await expect(page.getByRole('button', { name: /Load the newest version/ })).toBeVisible()
+  const offer = page.getByRole('button', { name: /Load the newest version/ })
+  await expect(offer).toBeVisible()
+  expect(await offer.evaluate((el) => el.scrollWidth <= el.clientWidth), 'the row fits its menu').toBe(true)
   // A report left open holds it off even when the tab is hidden, and so does an update still being installed.
   await hide(true); await check()
   expect(await version()).toBe('old')

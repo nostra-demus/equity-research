@@ -48,7 +48,7 @@ export function NewVersionRow() {
   return (
     <button className="barmenu__item" onClick={reload}>
       <b>Load the newest version</b>
-      <span>This tab is a version behind. It catches up by itself once you step away.</span>
+      <span>This tab is a version behind</span>
     </button>
   )
 }

@@ -166,15 +166,14 @@ function PipelineChip() {
   const openDiagnostics = useStore((s) => s.openDiagnostics)
   const backlog = status?.backlog?.count ?? 0
   const readOnly = !!status?.readOnly
-  const alert = backlog > 0 || readOnly
-  const label = readOnly ? 'View only' : backlog > 0 ? `${backlog.toLocaleString()} waiting` : 'Scanner'
+  const label = readOnly ? 'View only' : backlog > 0 ? `Scanner · ${backlog.toLocaleString()} waiting` : 'Scanner'
   const title = readOnly
     ? 'This copy is not running the scanner. Click to see its status.'
     : backlog > 0
       ? `${backlog.toLocaleString()} item${backlog === 1 ? '' : 's'} waiting to be checked. Click to see why.`
       : 'News scanner status — see whether it is working, keeping up, or missing anything.'
   return (
-    <button className={`diagpill${alert ? ' diagpill--alert' : ''}`} onClick={() => void openDiagnostics()} title={title}>
+    <button className={`diagpill${readOnly ? ' diagpill--alert' : ''}`} onClick={() => void openDiagnostics()} title={title}>
       <span className="diagpill__icon" aria-hidden>▚</span>
       {label}
     </button>
