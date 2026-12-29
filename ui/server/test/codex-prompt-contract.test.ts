@@ -3,6 +3,7 @@ process.env.ENGINE_ACTIVITY_LOG_DISABLED = '1'
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import fs from 'node:fs'
+import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import fg from 'fast-glob'
@@ -119,6 +120,25 @@ for (const file of commandFiles) {
 
 const agents = discoverCanonicalAgents(repoRoot)
 assert.ok(agents.length >= 100, 'canonical dynamic agent roster unexpectedly collapsed')
+
+// `stage_label` is a module's own plain name for the cockpit. It is display text and never reaches a
+// provider prompt, so the whole contract is: one short line. Anything else stops the program loading.
+{
+  const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'stage-label-'))
+  try {
+    const file = path.join(scratch, '.claude', 'agents', 'demo', '99_demo-synthesis.md')
+    fs.mkdirSync(path.dirname(file), { recursive: true })
+    const write = (label: string) => fs.writeFileSync(file, `---\nname: demo-synthesis\ndescription: fixture\ntools: Read\nlayer: 1\nstage_label: ${label}\n---\n\n# ROLE\n`)
+    write('stress test')
+    assert.deepEqual(discoverCanonicalAgents(scratch).map((agent) => agent.name), ['demo-synthesis'])
+    for (const bad of ['7', '""', '[stress, test]', `"${'x'.repeat(41)}"`, '"two\\nlines"']) {
+      write(bad)
+      assert.throws(() => discoverCanonicalAgents(scratch), /'stage_label' must be one short line of text/, `stage_label: ${bad} must be refused`)
+    }
+  } finally {
+    fs.rmSync(scratch, { recursive: true, force: true })
+  }
+}
 assert.equal(new Set(agents.map((agent) => agent.name)).size, agents.length, 'canonical agent names must be globally unique')
 for (const agent of agents) {
   const nativeTaskName = codexNativeTaskName(agent.name)

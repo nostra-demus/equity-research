@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { computeLayout, type PlacedNode } from '../../lib/layout'
 import { collectSamples, expectedDurations, expectedFor, fmtClock, fmtEtaLeft, orbClass, scopeTiming, type ScopeOrb } from '../../lib/eta'
-import { displayHeadline, originalHeadline, plainRoute, plainStage } from '../../lib/plain'
+import { displayHeadline, originalHeadline, plainRoute, stageName } from '../../lib/plain'
+import { buildRunPath, type PathModule, type PathStep } from '../../lib/runPath'
 import { useStore } from '../../lib/store'
 import { AgentNode } from '../swarm/AgentNode'
 import { EdgeLayer } from '../swarm/EdgeLayer'
 import { AgentTooltip } from '../AgentTooltip'
 import { Switchyard } from './Switchyard'
+import { RunPath } from './RunPath'
 import { ProviderMiniSelector } from '../ProviderMiniSelector'
 import { runModelText } from '../../lib/provider'
 
@@ -38,11 +40,19 @@ function ScreenerFieldLoading() {
 // swarm's orb/edge components and ETA machinery wholesale — only the semantics differ: the unit is
 // a SIGNAL, modules are pipeline stages gated by routing, and the terminal is the routing
 // switchyard (not a Memo core). Cyan comes free from the [data-swarm] token scope.
+//
+// Two views of the same run. While checks are RUNNING the constellation shows every check at work. Once a
+// check has FINISHED the stage shows its result as a path of steps — what passed, where it stopped and why
+// (RunPath, DESIGN.md §10, "The event check") — and the constellation stays one button away ("How it ran"), because that is
+// where each single check's report opens. Both read the outcome from lib/runPath, never from the status
+// saved when the idea was locked: a later step can reject a locked idea without rewriting that status.
 export function ScreenerField() {
   const graph = useStore((s) => s.scGraph)
   const runtime = useStore((s) => s.scRuntime)
   const selectedSignal = useStore((s) => s.scSelectedSignal)
   const routed = useStore((s) => s.scRouted)
+  const runFacts = useStore((s) => s.scRunFacts)
+  const busySubjects = useStore((s) => s.activeRunsByTicker)
   const board = useStore((s) => s.scBoard)
   const nodeStatus = useStore((s) => s.scNodeStatus)
   const openScreenerOutput = useStore((s) => s.openScreenerOutput)
@@ -62,6 +72,9 @@ export function ScreenerField() {
   const [size, setSize] = useState({ w: 1200, h: 760 })
   const [hover, setHover] = useState<{ node: PlacedNode; x: number; y: number } | null>(null)
   const [hoverModule, setHoverModule] = useState<string | null>(null)
+  // "How it ran": the constellation for a finished check. Per signal — a newly opened check shows its result.
+  const [showChecks, setShowChecks] = useState(false)
+  useEffect(() => setShowChecks(false), [selectedSignal])
 
   useEffect(() => {
     if (!ref.current) return
@@ -86,6 +99,28 @@ export function ScreenerField() {
   }, [runtime])
 
   const anyLive = activeModules.size > 0
+  // A run that starts takes the stage; when it ends the stage shows how it ended, not the view left open before.
+  useEffect(() => { if (anyLive) setShowChecks(false) }, [anyLive])
+
+  // The pipeline's steps in order, each with its own plain name, and how the selected run went through them.
+  const stages = useMemo(() => (graph?.modules || []).slice().sort((a, b) => a.order - b.order), [graph])
+  const stageNames = useMemo(() => new Map(stages.map((m) => [m.name, stageName(m)])), [stages])
+  const path = useMemo(() => buildRunPath(stages.map<PathModule>((m) => {
+    const agents = Object.values(m.layers).flat()
+    const synthesis = agents.find((a) => a.isSynthesis)
+    return {
+      name: m.name,
+      label: stageName(m),
+      reportKey: synthesis && runtime[synthesis.key]?.outputPath ? synthesis.key : null,
+      ran: !!routed[m.name] || (!!synthesis && runtime[synthesis.key]?.status === 'done'),
+      started: agents.some((a) => !!runtime[a.key]),
+    }
+  }), routed, runFacts), [stages, runtime, routed, runFacts])
+  // The exit the run actually took. The saved status lights "early idea" for an idea a later step rejected.
+  const exitRouted = useMemo(
+    () => (path.exitRoute ? { ...routed, __thesis__: { route: path.exitRoute, terminal: true } } : routed),
+    [routed, path.exitRoute],
+  )
 
   // the runId of the live gauntlet (the running/queued orbs all carry it) — what the Stop button cancels
   const liveRunId = useMemo(() => {
@@ -96,6 +131,9 @@ export function ScreenerField() {
 
   // resumable = a signal that's stopped mid-gauntlet (some orbs done, not all) and did NOT end at a real
   // terminal gate (a PARK/LOG/watchlist exit is a complete result, not a stop). Drives the Continue button.
+  // "Stopped mid-gauntlet" is the path's own `partial`, which follows the engine's rule for the same run
+  // (deriveSignalState, listResumableSignals): a run that picked its companies is finished even when an
+  // older step has no report, and a run a step turned down is finished.
   const resumable = useMemo(() => {
     if (!selectedSignal || anyLive) return false
     const total = nodesByKey.size
@@ -103,9 +141,12 @@ export function ScreenerField() {
     let done = 0
     for (const v of Object.values(runtime)) if (v.status === 'done') done++
     if (done === 0 || done >= total) return false
-    const endedAtGate = Object.entries(routed).some(([k, r]) => k !== '__thesis__' && r.terminal)
-    return !endedAtGate
-  }, [selectedSignal, anyLive, runtime, routed, nodesByKey])
+    if (path.kind !== 'partial') return false
+    // A first-gate hold that a person ran past stays on disk. It is lifted for good only once the idea is
+    // locked; before that a plain Continue would stop at the same gate again, so it is not offered.
+    const ranPastAHold = Object.entries(routed).some(([k, r]) => k !== '__thesis__' && r.terminal)
+    return !ranPastAHold || runFacts?.thesisLocked === true
+  }, [selectedSignal, anyLive, runtime, routed, path.kind, runFacts, nodesByKey])
 
   // overridable = the gauntlet CULLED the signal at the first-checks promotion gate (a PARK "set aside" or
   // LOG "noted, no action"), so downstream stages never ran. A human can override that gate and run the
@@ -145,13 +186,13 @@ export function ScreenerField() {
       if (!hasHover && activeModules.size && (activeModules.has(e.fromModule) || activeModules.has(e.toModule))) s.add(e.id)
     }
     // the taken exit rail stays lit once the thesis routed
-    const thesisRoute = routed['__thesis__']?.route
+    const thesisRoute = exitRouted['__thesis__']?.route
     if (thesisRoute) {
       const exitId = thesisRoute === 'provisional' ? 'provisional' : thesisRoute === 'full_machine' ? 'full_machine' : 'watchlist'
       s.add(`exit:${exitId}`)
     }
     return s
-  }, [hover, hoverModule, activeModules, layout, routed])
+  }, [hover, hoverModule, activeModules, layout, exitRouted])
   const anyHover = !!(hover || hoverModule)
 
   if (!graph || !layout) return <div className="swarm" ref={ref}><ScreenerFieldLoading /></div>
@@ -166,8 +207,77 @@ export function ScreenerField() {
   // surface what it actually is so the tie-up is unmistakable: which news, from where, when it ran,
   // its outcome, and whether it's running now or a finished past result.
   const sig = board?.signals.find((s) => s.signal_id === selectedSignal)
+  const thesis = board?.theses.find((t) => t.signal_id === selectedSignal)
   const sigWhen = sig?.processed_at ? new Date(sig.processed_at) : null
   const sigDate = sigWhen && !isNaN(sigWhen.getTime()) ? sigWhen.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : null
+  // The news itself. A board row can carry no headline (the idea's own row or the run's intake still has it).
+  const headlined = sig?.headline ? sig : thesis?.headline ? thesis : runFacts?.headline ? { headline: runFacts.headline } : null
+  const headline = displayHeadline(headlined)
+  // The saved run is final only once nothing is running it. A run the engine still lists is not finished,
+  // even in the gap after its last check and before its results are saved, and neither is one whose saved
+  // facts have not been read back since it started (the store clears them when a run begins).
+  const finished = !!selectedSignal && !anyLive && !busySubjects.has(selectedSignal) && !!runFacts
+  // How it ended, once it has ended. A check that is running, or stopped partway, keeps the saved status.
+  const settled = finished && (path.kind === 'rejected' || path.kind === 'held' || path.kind === 'backed')
+  const outcome = settled ? path.chip : sig?.status ? plainRoute(sig.status) : ''
+  // A finished check shows its result; "How it ran" swaps to the constellation and back.
+  const hasResult = finished && path.kind !== 'empty'
+  const showResult = hasResult && !showChecks
+
+  const actions = (anyLive && liveRunId) || resumable || overridable ? (
+    <div className="scsignal__actions">
+      {(resumable || overridable) && <ProviderMiniSelector />}
+      {anyLive && liveRunId && (
+        <button type="button" className="scsignal__act scsignal__act--stop" disabled={!!stoppingRuns[liveRunId]} onClick={() => void cancelRun(liveRunId)} title="Stop the run — finished checks are saved so you can continue later">
+          <span className="scsignal__act-glyph" aria-hidden>■</span> {stoppingRuns[liveRunId] ? 'Stopping…' : 'Stop'}
+        </button>
+      )}
+      {resumable && (
+        <button type="button" className="scsignal__act scsignal__act--continue" disabled={launchPending?.key === `continue:${selectedSignal}`} onClick={() => void continueSignal(selectedSignal!)} title="Resume from where it stopped — choose Claude or Codex and a model; finished checks are reused">
+          {launchPending?.key === `continue:${selectedSignal}` ? 'Resuming…' : 'Continue'} <span className="scsignal__act-glyph" aria-hidden>▸</span>
+        </button>
+      )}
+      {overridable && (
+        <button type="button" className="scsignal__act scsignal__act--continue" disabled={launchPending?.key === `continue:${selectedSignal}`} onClick={() => void continueSignal(selectedSignal!, undefined, true)} title="Override the promotion gate and run the rest with the provider/model you choose — finished checks are reused, not redone">
+          {launchPending?.key === `continue:${selectedSignal}` ? 'Running…' : 'Override & run forward'} <span className="scsignal__act-glyph" aria-hidden>▸</span>
+        </button>
+      )}
+    </div>
+  ) : null
+
+  if (showResult) {
+    const openStep = (step: PathStep) => {
+      const node = step.reportKey ? nodesByKey.get(step.reportKey) : undefined
+      if (node) openScreenerOutput(node)
+    }
+    // A person can move an idea by hand after the check turned it down. The check's own result stands on
+    // this screen; the later move is said beside it, only when the board says it is the one in force.
+    const moved = path.kind === 'rejected' && thesis?.override && !thesis.override_stale && thesis.effective_status === thesis.override.to_status
+      ? `After this check it was moved by hand to “${plainRoute(thesis.override.to_status)}”.`
+      : null
+    return (
+      <div className="swarm" ref={ref}>
+        <RunPath
+          path={path}
+          headline={headline}
+          original={originalHeadline(headlined)}
+          facts={[sig?.source_name || '', sigDate ? `Checked ${sigDate}` : ''].filter(Boolean)}
+          onOpenStep={openStep}
+          tools={(
+            <>
+              {path.stop?.reportKey && (
+                <button type="button" className="btn" onClick={() => openStep(path.stop!)}>{path.why?.fromReview ? 'Read the review' : 'Read the report'}</button>
+              )}
+              <button type="button" className="btn btn--ghost" onClick={() => setShowChecks(true)} title="Every single check of this run, each with its own report">How it ran</button>
+            </>
+          )}
+          actions={actions}
+          hint={overridable ? 'You can override this and run the rest. Your finished checks are reused, not redone.' : resumable && path.kind === 'partial' ? 'Your finished checks are saved.' : null}
+          after={moved}
+        />
+      </div>
+    )
+  }
 
   return (
     <div className="swarm" ref={ref} onClick={() => setHover(null)}>
@@ -184,14 +294,14 @@ export function ScreenerField() {
                 'Most recent check'
               )}
             </div>
-            {sig?.headline && <div className="scsignal__headline" title={originalHeadline(sig) || undefined}>{displayHeadline(sig)}</div>}
+            {headline && <div className="scsignal__headline" title={originalHeadline(headlined) || undefined}>{headline}</div>}
             <div className="scsignal__meta">
               {sig?.source_name && <span className="scsignal__src">{sig.source_name}</span>}
               {sigDate && <span>{sigDate}</span>}
-              {sig?.status && <span className="scsignal__outcome">{plainRoute(sig.status)}</span>}
+              {outcome && <span className={`scsignal__outcome${settled && path.kind === 'rejected' ? ' scsignal__outcome--bad' : ''}`}>{outcome}</span>}
               {liveRun?.provider && <span className="scsignal__outcome">{runModelText(liveRun)}</span>}
             </div>
-            {!anyLive && !resumable && !overridable && (
+            {!anyLive && !resumable && !overridable && !hasResult && (
               <div className="scsignal__hint">Not the live wire on the left — open an event to run a new check.</div>
             )}
             {resumable && (
@@ -200,26 +310,14 @@ export function ScreenerField() {
             {overridable && (
               <div className="scsignal__hint">Set aside at the first checks. You can override the gate and run the rest — your finished checks are reused, not redone.</div>
             )}
-            {(anyLive && liveRunId) || resumable || overridable ? (
+            {actions}
+            {hasResult && (
               <div className="scsignal__actions">
-                {(resumable || overridable) && <ProviderMiniSelector />}
-                {anyLive && liveRunId && (
-                  <button type="button" className="scsignal__act scsignal__act--stop" disabled={!!stoppingRuns[liveRunId]} onClick={() => void cancelRun(liveRunId)} title="Stop the run — finished checks are saved so you can continue later">
-                    <span className="scsignal__act-glyph" aria-hidden>■</span> {stoppingRuns[liveRunId] ? 'Stopping…' : 'Stop'}
-                  </button>
-                )}
-                {resumable && (
-                  <button type="button" className="scsignal__act scsignal__act--continue" disabled={launchPending?.key === `continue:${selectedSignal}`} onClick={() => void continueSignal(selectedSignal)} title="Resume from where it stopped — choose Claude or Codex and a model; finished checks are reused">
-                    {launchPending?.key === `continue:${selectedSignal}` ? 'Resuming…' : 'Continue'} <span className="scsignal__act-glyph" aria-hidden>▸</span>
-                  </button>
-                )}
-                {overridable && (
-                  <button type="button" className="scsignal__act scsignal__act--continue" disabled={launchPending?.key === `continue:${selectedSignal}`} onClick={() => void continueSignal(selectedSignal, undefined, true)} title="Override the promotion gate and run the rest with the provider/model you choose — finished checks are reused, not redone">
-                    {launchPending?.key === `continue:${selectedSignal}` ? 'Running…' : 'Override & run forward'} <span className="scsignal__act-glyph" aria-hidden>▸</span>
-                  </button>
-                )}
+                <button type="button" className="scsignal__act" onClick={() => setShowChecks(false)}>
+                  <span className="scsignal__act-glyph" aria-hidden>◂</span> Back to the result
+                </button>
               </div>
-            ) : null}
+            )}
           </>
         ) : (
           <button className="btn btn--amber" onClick={openSignalIntake}>Check a news event ▸</button>
@@ -230,6 +328,10 @@ export function ScreenerField() {
       {layout.clusters.map((c) => {
         const live = activeModules.has(c.module)
         const r = routed[c.module]
+        // For a finished check the label says where this step stands on the path: the step that turned the
+        // idea down is marked as that, and a step the run never reached is not "waiting" for anything.
+        const step = finished ? path.steps.find((s) => s.module === c.module) : undefined
+        const turnedDown = step?.state === 'broke'
         const mt = live
           ? scopeTiming(
               layout.nodes
@@ -241,7 +343,7 @@ export function ScreenerField() {
           : null
         return (
           <div key={c.module} className={`cluster__label${live ? ' cluster__label--live' : ''}`} style={{ left: c.labelX, top: c.labelY }} onMouseEnter={() => setHoverModule(c.module)} onMouseLeave={() => setHoverModule(null)}>
-            <div className="cluster__name">{plainStage(c.module)}</div>
+            <div className="cluster__name">{stageNames.get(c.module) ?? c.module}</div>
             {live && mt ? (
               <div className="cluster__timer">
                 <div className="cluster__timer-line">
@@ -258,9 +360,9 @@ export function ScreenerField() {
                 <div className="cluster__flow"><div className="cluster__flow-fill" style={{ ['--frac' as any]: mt.total ? mt.done / mt.total : 0 }} /></div>
               </div>
             ) : r ? (
-              <div className={`cluster__route${r.terminal ? ' cluster__route--terminal' : ''}`}>{plainRoute(r.route)}</div>
+              <div className={`cluster__route${r.terminal ? ' cluster__route--terminal' : ''}${turnedDown ? ' cluster__route--stop' : ''}`}>{plainRoute(r.route)}</div>
             ) : (
-              <div className="cluster__status" style={{ color: 'var(--text-faint)' }}>{selectedSignal ? 'waiting' : 'idle'}</div>
+              <div className="cluster__status" style={{ color: 'var(--text-faint)' }}>{step?.state === 'unreached' ? step.note.toLowerCase() : selectedSignal ? 'waiting' : 'idle'}</div>
             )}
           </div>
         )
@@ -289,7 +391,7 @@ export function ScreenerField() {
         })}
       </div>
 
-      <Switchyard layout={layout} routed={routed} onClick={openPipeline} />
+      <Switchyard layout={layout} routed={exitRouted} onClick={openPipeline} />
 
       {hover && <AgentTooltip node={hover.node} status={nodeStatus(hover.node.key)} verdict={runtime[hover.node.key]?.verdict} startedAt={runtime[hover.node.key]?.startedAt} endedAt={runtime[hover.node.key]?.endedAt} expectedMs={expectedFor(orbClass(hover.node), exp)} now={now} screenX={hover.x} screenY={hover.y} />}
     </div>

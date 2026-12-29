@@ -4,6 +4,7 @@ depends_on: [edge-definition]
 description: Reads the module's adversarial attack, writes the append-only thesis_integrity_review.json, and routes — Proceed (the pipeline continues to candidate-surfacing) or watchlist_integrity_downgrade / watchlist_integrity_broken (a real, terminal rejection, recorded and never averaged away). The screener-scoped twin of research/pre-mortem's finish-gate role.
 tools: Read, Glob, Grep, Bash, Write
 layer: 2
+stage_label: stress test
 ---
 
 # ROLE

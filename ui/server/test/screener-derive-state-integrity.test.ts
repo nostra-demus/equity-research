@@ -139,7 +139,26 @@ const OVERRIDE_PARTIAL = 'SIG-20260701-ffffffff'
   fs.writeFileSync(path.join(dir, 'thesis_record.json'), JSON.stringify(mkThesisRecord('provisional')) + '\n')
 }
 
-const { deriveSignalState } = await import('../src/screener')
+// The run view's one-line reason comes from the review file itself. The review is append-only (a re-run
+// writes _v2, _v3), so the highest version is the one that stands.
+function writeReview(sigId: string, name: string, body: unknown): void {
+  fs.writeFileSync(path.join(runsDir, sigId, name), typeof body === 'string' ? body : JSON.stringify(body) + '\n')
+}
+writeReview(BROKEN, 'thesis_integrity_review.json', {
+  verdict: 'Thesis broken', routing: 'watchlist_integrity_broken', reviewed_at: '2026-07-01T10:00:00Z',
+  confidence_note: '  The one test built to prove this idea wrong could never be failed.  ',
+  routing_reason: 'M0_5 kill switch is fireproof (is_fireproof: true)', bear_case_steelman: 'long prose the screen never needs',
+})
+// Case D: a first review let the idea through, a later one broke it. The later one must be the one read,
+// including past v9 (a plain name sort would put _v10 before _v2).
+writeReview(BROKEN_AFTER_SURFACING, 'thesis_integrity_review.json', { verdict: 'Survives', routing: 'Proceed', reviewed_at: '2026-07-01T10:00:00Z' })
+writeReview(BROKEN_AFTER_SURFACING, 'thesis_integrity_review_v2.json', { verdict: 'Survives with haircut', routing: 'Proceed', reviewed_at: '2026-07-02T10:00:00Z' })
+writeReview(BROKEN_AFTER_SURFACING, 'thesis_integrity_review_v10.json', { verdict: 'Thesis broken', routing: 'watchlist_integrity_broken', reviewed_at: '2026-07-09T10:00:00Z' })
+// A half-written review, and one with no routing: nothing to show, never a guess.
+writeReview(PENDING, 'thesis_integrity_review.json', '{"verdict": "Thesis bro')
+writeReview(OVERRIDE_PARTIAL, 'thesis_integrity_review.json', { verdict: 'Thesis broken', confidence_note: 'no routing value' })
+
+const { deriveSignalState, screenerRunManifest } = await import('../src/screener')
 
 let passed = 0
 function check(name: string, fn: () => void) {
@@ -175,6 +194,28 @@ check('an overridden PARK that ran to completion still reads complete (spent gat
 check('an overridden LOG interrupted mid-run still reads partial (keeps its Continue)', () => {
   const r = deriveSignalState(OVERRIDE_PARTIAL)
   assert.equal(r.state, 'partial', `expected 'partial', got '${r.state}'`)
+})
+
+check('the saved run carries what the review concluded, in the few plain fields the screen shows', () => {
+  assert.deepEqual(screenerRunManifest(BROKEN).integrityReview, {
+    file: 'thesis_integrity_review.json', verdict: 'Thesis broken', routing: 'watchlist_integrity_broken',
+    reviewed_at: '2026-07-01T10:00:00Z', confidence_note: 'The one test built to prove this idea wrong could never be failed.',
+  })
+})
+
+check('a re-run review replaces the earlier one: the highest version is the one read', () => {
+  const review = screenerRunManifest(BROKEN_AFTER_SURFACING).integrityReview
+  assert.equal(review?.file, 'thesis_integrity_review_v10.json')
+  assert.equal(review?.routing, 'watchlist_integrity_broken')
+  assert.equal(review?.confidence_note, null) // no plain sentence was written: the screen falls back, it does not invent one
+})
+
+check('no review, a half-written review and a review with no routing all read as no review', () => {
+  assert.equal(screenerRunManifest(COMPLETE).integrityReview, null)
+  assert.equal(screenerRunManifest(PENDING).integrityReview, null)
+  assert.equal(screenerRunManifest(OVERRIDE_PARTIAL).integrityReview, null)
+  // and an unreadable review never takes the rest of the saved run down with it
+  assert.equal(deriveSignalState(PENDING).state, 'partial')
 })
 
 try { fs.rmSync(root, { recursive: true, force: true }) } catch { /* ignore */ }

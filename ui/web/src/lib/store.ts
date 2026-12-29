@@ -9,7 +9,8 @@ import { moduleLabel, preferRunRoot, resolveVerdict } from './format'
 import { coerceViewForWebgl, isPersistableView, isResearchView, normalizeStoredView, type ResearchView } from './researchView'
 import { isNewerVersion, reloadIfUnnoticed, reloadNow, takeSavedPlace, watchPresence, type Place } from './freshVersion'
 import type { WatchMessagesRead, WatchRowInput, WatchlistRead } from './types'
-import { displayHeadline, originalHeadline, plainRoute, plainStage } from './plain'
+import { displayHeadline, originalHeadline, plainRoute, stageName } from './plain'
+import { isTerminalRoute, runFactsOf, type RunFacts } from './runPath'
 import type { Theme, ThemesIndex, ThemeCompilerHealth, ThemeDetail, ThemeBrief, ThemeFormationQueue, ThemeRemoval } from './themes'
 import { compareBriefingThemes, intensityWindowForHours, normalizeThemeCompilerHealth, normalizeThemeFormationQueue, themeSurfaceStatus, themeWindowForView } from './themes'
 import { deriveWireConfig, type WireConfig, type WirePulseSubject } from './wire'
@@ -903,6 +904,9 @@ interface State {
   // an eternally-empty Ideas tab. Preserve the last good board but expose whether it is still refreshing.
   scBoardFetch: { status: 'idle' | 'loading' | 'refreshing' | 'ready' | 'error'; error: string | null; lastSuccessAt: number | null }
   scRouted: Record<string, { route: string; terminal: boolean }> // module -> latest routing (lights the switchyard)
+  /** What the selected signal's saved run says about how it ended (lib/runPath). Null until it is read, and
+   *  again from the moment a run starts for that signal: the saved run is not final until it is read back. */
+  scRunFacts: RunFacts | null
   signalIntakeOpen: boolean
   signalIntakeSeed: SignalIntakeInput | null
   pipelineOpen: boolean
@@ -2059,6 +2063,7 @@ export const useStore = create<State>((set, get) => ({
   scBoard: null,
   scBoardFetch: { status: 'idle', error: null, lastSuccessAt: null },
   scRouted: {},
+  scRunFacts: null,
   signalIntakeOpen: false,
   signalIntakeSeed: null,
   pipelineOpen: false,
@@ -2589,7 +2594,7 @@ export const useStore = create<State>((set, get) => ({
         const { runId } = out
         const rt: Record<string, NodeRuntime> = {}
         for (const k of get().scNodesByKey.keys()) rt[k] = done[k]?.status === 'done' ? done[k] : { status: 'queued', runId }
-        set({ resumeConfirm: null, scSelectedSignal: sigId, scRuntime: rt, pipelineOpen: false })
+        set({ resumeConfirm: null, scSelectedSignal: sigId, scRuntime: rt, scRunFacts: null, pipelineOpen: false })
         connectScreenerRun(get, runId, sigId)
         void get().refreshActiveRuns()
         void get().refreshResumable()
@@ -5304,7 +5309,7 @@ export const useStore = create<State>((set, get) => ({
       else set({
         // Fail closed until a non-screener flow declares its own graph/board adapter. Never show the
         // previous screener's gauntlet, selected signal, or board under a different swarm's identity.
-        scGraph: null, scNodesByKey: new Map(), scRuntime: {}, scRouted: {}, scSelectedSignal: null,
+        scGraph: null, scNodesByKey: new Map(), scRuntime: {}, scRouted: {}, scRunFacts: null, scSelectedSignal: null,
         scBoard: null, scBoardFetch: { status: 'idle', error: null, lastSuccessAt: null },
       })
       return
@@ -6216,7 +6221,7 @@ export const useStore = create<State>((set, get) => ({
           const done = { ...get().scRuntime }
           const rt: Record<string, NodeRuntime> = {}
           for (const k of get().scNodesByKey.keys()) rt[k] = done[k]?.status === 'done' ? done[k] : { status: 'queued', runId }
-          set({ scRuntime: rt })
+          set({ scRuntime: rt, scRunFacts: null })
           connectScreenerRun(get, runId, r.sigId)
         }
       } catch (e: any) {
@@ -6259,7 +6264,7 @@ export const useStore = create<State>((set, get) => ({
     // on to another one (cross-run answer contamination: wrong SIG context + wrong saved thread/id).
     chatPendingBaseline = null
     chatAbort?.abort(); chatAbort = null
-    set({ scSelectedSignal: sigId, scRuntime: {}, scRouted: {}, ...CHAT_RESET, ...(navigate && sigId ? { ideasOpen: false, themesView: null, calendarOpen: false, universeView: 'events' as const } : {}) })
+    set({ scSelectedSignal: sigId, scRuntime: {}, scRouted: {}, scRunFacts: null, ...CHAT_RESET, ...(navigate && sigId ? { ideasOpen: false, themesView: null, calendarOpen: false, universeView: 'events' as const } : {}) })
     if (!sigId) return
     try {
       const m = await api.screenerRun(sigId)
@@ -6275,11 +6280,13 @@ export const useStore = create<State>((set, get) => ({
       // thesis status is the authoritative switchyard light once Phase 1 locked
       const status = m?.thesisRecord?.meta?.status
       if (status) routed['__thesis__'] = { route: status, terminal: true }
-      set({ scRuntime: seed, scRouted: routed })
+      // …but a later step can reject a locked idea without rewriting that status. The run's own facts go to
+      // the stage with it, and lib/runPath works out from both where the path really ended.
+      set({ scRuntime: seed, scRouted: routed, scRunFacts: runFactsOf(m) })
       if (stillOwnsRequest() && screenerSignalHydrationPending === sigId) screenerSignalHydrationPending = null
     } catch (error) {
       if (!stillOwnsRequest()) return
-      set({ scRuntime: {}, scRouted: {} })
+      set({ scRuntime: {}, scRouted: {}, scRunFacts: null })
       // An authoritative client error (for example, a genuinely missing saved run) ends hydration. Keep
       // intent only for network/gateway/rate-limit and Access-session failures that may heal later.
       if (!shouldPreserveSwarmDiscovery(false, error) && screenerSignalHydrationPending === sigId) {
@@ -6486,7 +6493,7 @@ export const useStore = create<State>((set, get) => ({
       const { runId, preflight } = out
       set({ signalIntakeOpen: false, signalIntakeSeed: null, universeView: 'events' })
       const sigId = preflight.ticker
-      set({ scSelectedSignal: sigId, scRuntime: {}, scRouted: {} })
+      set({ scSelectedSignal: sigId, scRuntime: {}, scRouted: {}, scRunFacts: null })
       beginScreenerRun(set, get, runId, { subject: sigId, swarmId: 'screener', execution })
       get().setToast({ msg: `Checks started for ${sigId} — watch them run left to right`, tone: 'good' })
     } catch (e: any) {
@@ -6511,7 +6518,7 @@ export const useStore = create<State>((set, get) => ({
       const out = await api.launchSignal(execution, { sigId })
       requireLaunchProviderReceipt(out, execution, get().providers.catalogState)
       const { runId } = out
-      set({ scSelectedSignal: sigId, scRuntime: {}, scRouted: {}, pipelineOpen: false })
+      set({ scSelectedSignal: sigId, scRuntime: {}, scRouted: {}, scRunFacts: null, pipelineOpen: false })
       beginScreenerRun(set, get, runId, { subject: sigId, swarmId: 'screener', execution })
       get().setToast({ msg: `Re-running the checks for ${sigId}`, tone: 'good' })
     } catch (e: any) {
@@ -7155,7 +7162,7 @@ export const useStore = create<State>((set, get) => ({
       requireLaunchProviderReceipt(out, execution, get().providers.catalogState)
       const { runId, preflight } = out
       const sigId = preflight.ticker
-      set({ scSelectedSignal: sigId, scRuntime: {}, scRouted: {}, pipelineOpen: false })
+      set({ scSelectedSignal: sigId, scRuntime: {}, scRouted: {}, scRunFacts: null, pipelineOpen: false })
       beginScreenerRun(set, get, runId, { subject: sigId, swarmId: 'screener', execution })
       get().setToast({ msg: `Checks started for ${sigId} — watch them run left to right`, tone: 'good' })
       void get().scRefreshBoard()
@@ -7316,7 +7323,7 @@ export const useStore = create<State>((set, get) => ({
         if (!ownsSelectedSignal) break
         const scRouted = { ...get().scRouted, [e.module]: { route: e.route, terminal: e.terminal } }
         set({ scRouted })
-        if (e.terminal) get().setToast({ msg: `Stopped at "${plainStage(e.module)}": ${plainRoute(e.route)}. A normal outcome, not a failure.`, tone: 'info' })
+        if (e.terminal) get().setToast({ msg: `Stopped at "${stageName(get().scGraph?.modules.find((m) => m.name === e.module) ?? { name: e.module })}": ${plainRoute(e.route)}. A normal outcome, not a failure.`, tone: 'info' })
         break
       }
       case 'run-heartbeat': {
@@ -8236,13 +8243,6 @@ function plainReason(reason?: string, message?: string, provider?: RunProvider):
 }
 let warpTimer: any = null
 
-// Terminal routing values mirror the SWARM.md routing contract. Kept as a display heuristic only —
-// the server's module-routed events carry the authoritative `terminal` flag; this covers seeding
-// from saved run folders where only the routing string is known.
-const TERMINAL_ROUTES = new Set(['log', 'park', 'suppress', 'watchlist_no_source', 'watchlist_no_world_change', 'return_to_m0_2', 'watchlist_no_edge', 'watchlist_integrity_downgrade', 'watchlist_integrity_broken'])
-function isTerminalRoute(route: string): boolean {
-  return TERMINAL_ROUTES.has(String(route).toLowerCase())
-}
 
 function connectScreenerRun(get: () => State, runId: string, subject?: string) {
   const resolvedSubject = subject || get().activeRuns[runId]?.ticker

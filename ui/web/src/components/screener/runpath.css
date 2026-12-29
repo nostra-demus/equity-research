@@ -1,0 +1,115 @@
+/* A finished event check as a path of steps (DESIGN.md §10, "The event check"). Tokens only. The only motion is the press
+   feedback on a button; a step never animates in, because the result is already known when it is drawn. */
+
+.runpath {
+  position: absolute; inset: 0; overflow-y: auto; scrollbar-gutter: stable;
+  display: flex; flex-direction: column; gap: 30px;
+  padding: clamp(22px, 5vh, 48px) clamp(20px, 4vw, 60px) 36px;
+  color: var(--text);
+}
+
+/* ---------- what happened, and to which news ---------- */
+.runpath__head { display: flex; align-items: flex-start; gap: 18px; }
+.runpath__lead { flex: 1; min-width: 0; }
+.runpath__line { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 13px; line-height: 1.3; color: var(--text-muted); }
+.runpath__chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: var(--r-pill);
+  font-size: 13px; font-weight: var(--type-weight-semibold); line-height: 1.2; white-space: nowrap;
+}
+.runpath__chipmark { display: inline-grid; margin-left: -3px; }
+.runpath__chipmark svg { width: 13px; height: 13px; stroke-width: 2.8; }
+/* red on its own wash is too dim for small type: lift it toward the text ink, in either theme */
+.runpath__chip--bad { background: var(--bad-wash); color: color-mix(in srgb, var(--bad) 70%, var(--text)); }
+.runpath__chip--good { background: var(--accent-wash); color: var(--accent-bright); }
+.runpath__chip--hold, .runpath__chip--quiet { background: var(--surface-3); color: var(--text); }
+.runpath__headline {
+  margin: 12px 0 0; max-width: 62ch; font-size: clamp(17px, 1.7cqi, 21px); line-height: 1.3;
+  font-weight: var(--type-weight-metric); letter-spacing: -0.2px; text-wrap: balance;
+}
+.runpath__tools { flex: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+
+/* ---------- the path ---------- */
+.runpath__steps {
+  --dot: 44px;
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(var(--steps, 5), minmax(0, 1fr));
+}
+.runpath__step { position: relative; min-width: 0; padding: 0 6px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+/* the line INTO a step, from the edge of the step before it: its look says how the run arrived here */
+.runpath__step + .runpath__step::before {
+  content: ''; position: absolute; top: calc(var(--dot) / 2 - 1px); height: 2px; border-radius: 1px;
+  left: calc(-50% + var(--dot) / 2); right: calc(50% + var(--dot) / 2);
+  background: var(--accent);
+}
+.runpath__step + .runpath__step--broke::before { background: linear-gradient(90deg, var(--accent), var(--bad)); }
+.runpath__step + .runpath__step--held::before { background: linear-gradient(90deg, var(--accent), var(--hairline-strong)); }
+.runpath__step + .runpath__step--unreached::before,
+.runpath__step + .runpath__step--todo::before { height: 0; background: none; border-radius: 0; border-top: 2px dashed var(--hairline-strong); }
+
+.runpath__dot {
+  position: relative; z-index: 1; flex: none; width: var(--dot); height: var(--dot); border-radius: 50%;
+  display: grid; place-items: center; padding: 0; border: 0; font: inherit;
+  background: var(--accent); color: var(--accent-ink);
+}
+button.runpath__dot { cursor: pointer; transition: transform var(--dur-fast) var(--ease-out); }
+button.runpath__dot:active { transform: scale(0.97); }
+button.runpath__dot:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 3px; }
+/* the mark is cut out of the red in the page's own colour: readable on --bad in both themes */
+.runpath__step--broke .runpath__dot { background: var(--bad); color: var(--bg); }
+.runpath__step--held .runpath__dot { background: var(--surface-3); color: var(--text); box-shadow: inset 0 0 0 2px var(--hairline-strong); }
+.runpath__step--unreached .runpath__dot,
+.runpath__step--todo .runpath__dot { background: var(--bg); color: var(--text-muted); border: 2px dashed var(--hairline-strong); }
+.runpath__num { font-size: 14px; font-weight: var(--type-weight-semibold); line-height: 1; }
+
+.runpath__name { margin-top: 14px; font-size: 14px; line-height: 1.3; font-weight: var(--type-weight-semibold); overflow-wrap: anywhere; }
+.runpath__note { margin-top: 4px; font-size: 13px; line-height: 1.35; color: var(--text-muted); }
+.runpath__step--broke .runpath__name { color: color-mix(in srgb, var(--bad) 70%, var(--text)); }
+.runpath__step--unreached .runpath__name,
+.runpath__step--todo .runpath__name { color: var(--text-muted); }
+
+/* ---------- why it stopped ---------- */
+.runpath__why { max-width: 92ch; padding: 18px 22px; border-radius: var(--r-lg); border: 1px solid var(--hairline); background: var(--surface-1); }
+.runpath__why h3 { margin: 0 0 6px; font-size: 14px; line-height: 1.3; font-weight: var(--type-weight-semibold); }
+.runpath__why p { margin: 0; font-size: 14px; line-height: 1.55; }
+.runpath__why p.runpath__after { color: var(--text-muted); }
+.runpath__why p + p.runpath__after { margin-top: 10px; }
+
+/* ---------- what can be done next (only for a check that can go on) ---------- */
+.runpath__next { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.runpath__hint { margin: 0; font-size: 13px; line-height: 1.4; color: var(--text-muted); }
+.runpath__next .scsignal__actions { margin-top: 0; justify-content: flex-start; }
+
+/* "How it ran" (the constellation) for an idea that was turned down: the header outcome, and the call of
+   the step that turned it down, read as a rejection instead of in the faint grey of a quiet stop */
+.scsignal__outcome.scsignal__outcome--bad,
+.cluster__route.cluster__route--stop { color: color-mix(in srgb, var(--bad) 70%, var(--text)); }
+
+@media (hover: hover) and (pointer: fine) {
+  button.runpath__dot:hover { box-shadow: 0 0 0 4px var(--accent-wash); }
+  .runpath__step--broke button.runpath__dot:hover { box-shadow: 0 0 0 4px var(--bad-wash); }
+  .runpath__step--held button.runpath__dot:hover { box-shadow: inset 0 0 0 2px var(--hairline-strong), 0 0 0 4px var(--accent-wash); }
+}
+@media (prefers-reduced-motion: reduce) {
+  button.runpath__dot { transition: none; }
+  button.runpath__dot:active { transform: none; }
+}
+
+/* A narrow pane (a report open beside it): the path runs down the page, one step to a line. The stage is
+   the container (global.css `.stage`), so this follows the pane's own width, not the window's. */
+@container (max-width: 720px) {
+  .runpath__head { flex-direction: column; }
+  .runpath__tools { justify-content: flex-start; }
+  .runpath__steps { --dot: 36px; grid-template-columns: minmax(0, 1fr); row-gap: 18px; }
+  .runpath__step { display: grid; grid-template-columns: var(--dot) minmax(0, 1fr); column-gap: 14px; align-items: center; padding: 0; text-align: left; }
+  .runpath__dot { grid-row: 1 / span 2; }
+  .runpath__name { margin-top: 0; grid-column: 2; align-self: end; }
+  .runpath__note { margin-top: 2px; grid-column: 2; align-self: start; }
+  .runpath__step + .runpath__step::before {
+    top: -18px; bottom: auto; left: calc(var(--dot) / 2 - 1px); right: auto; width: 2px; height: 18px;
+    background: var(--accent);
+  }
+  .runpath__step + .runpath__step--broke::before { background: linear-gradient(180deg, var(--accent), var(--bad)); }
+  .runpath__step + .runpath__step--held::before { background: linear-gradient(180deg, var(--accent), var(--hairline-strong)); }
+  .runpath__step + .runpath__step--unreached::before,
+  .runpath__step + .runpath__step--todo::before { width: 0; height: 18px; background: none; border-top: 0; border-left: 2px dashed var(--hairline-strong); }
+}

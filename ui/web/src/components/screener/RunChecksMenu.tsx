@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { isLaunchHealthBlocked, useStore } from '../../lib/store'
-import { plainStage } from '../../lib/plain'
+import { stageName } from '../../lib/plain'
 import { Spin } from '../Spin'
 import type { FeedItem, SignalState } from '../../lib/types'
 import type { ReportMenuAnchor } from '../ActivityReportMenu'
@@ -197,7 +197,7 @@ export function RunChecksMenu({ it }: Props) {
                 </button>
                 {remaining.length > 0 && remaining.map((m) => (
                   <button key={m.name} className="reportpop__item" role="menuitem" disabled={launchBlocked} title={launchProblem || undefined} onClick={closeThen(() => resumeThrough(m.name))}>
-                    <b>Continue through “{plainStage(m.name)}”</b>
+                    <b>Continue through “{stageName(m)}”</b>
                     <span>Run up to here, then stop again</span>
                   </button>
                 ))}
@@ -230,7 +230,7 @@ export function RunChecksMenu({ it }: Props) {
                 {nonTerminal.length > 0 && <div className="reportpop__label" style={{ marginTop: 2 }}>Or stop after…</div>}
                 {nonTerminal.map((m) => (
                   <button key={m.name} className="reportpop__item" role="menuitem" disabled={launchBlocked} title={launchProblem || undefined} onClick={closeThen(() => startThrough(m.name))}>
-                    <b>{plainStage(m.name)}</b>
+                    <b>{stageName(m)}</b>
                     <span>Run through here, then stop — Continue the rest later</span>
                   </button>
                 ))}
