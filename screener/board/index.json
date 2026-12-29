@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T10:58:36Z",
+  "generated_at": "2026-12-29T11:03:30Z",
   "inbox": [
     {
       "inbox_id": "INB-20261229-396",
@@ -540,6 +540,56 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-415",
+      "headline": "NHAI-Sponsored Raajmarg Infra InvIT Plans ₹7,500 Crore FPO To Acquire Nine Highway Assets, Draft Filing Expected Soon",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/nhai-sponsored-raajmarg-infra-invit-plans-7500-crore-fpo-to-acquire-nine-highway-assets-draft-filing-expected-soon",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T10:46:00Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Raajmarg Infra InvIT plans a ₹7,500 crore FPO to acquire nine highway assets.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Raajmarg Infra InvIT plans a ₹7,500 crore FPO to acquire nine highway assets.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna",
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Raajmarg Infra InvIT",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1866,49 +1916,6 @@
         "size": 0,
         "recency": 5,
         "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "geopolitical",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-174",
-      "headline": "US Military Strikes On Cuba Draw Global Condemnation As Canada, Brazil, Mexico, EU And African Union Urge Restraint",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/world/us-military-strikes-on-cuba-draw-global-condemnation-as-canada-brazil-mexico-eu-and-african-union-urge-restraint",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T02:30:40Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "A US military strike on Cuba is a military escalation that drew condemnation from Canada, Brazil, Mexico, the EU and the African Union, so it raises geopolitical risk across markets.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "A US military strike on Cuba is a military escalation that drew condemnation from Canada, Brazil, Mexico, the EU and the African Union, so it raises geopolitical risk across markets.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 72,
-      "rank_factors": {
-        "materiality": 72,
-        "source_tier": 0,
-        "scope": 9,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 13,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "geopolitical",
@@ -326992,76 +326999,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-996ced4a593f",
-      "idea_version": "IDEAV-bf2b09d72793288d",
-      "idea_version_started_at": "2026-12-27T23:09:16Z",
-      "ticker": "RKLB",
-      "company": "Rocket Lab USA, Inc.",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The closing of the $8 billion acquisition of Iridium significantly expands Rocket Lab's revenue base and service capabilities beyond launch into high-margin satellite communications.",
-      "why_now": "The deal has just officially closed as of December 27, 2026, triggering the immediate consolidation of financials and operational integration.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-a26bf30d3d0c"
-      ],
-      "primary_source_event_id": "EVT-a26bf30d3d0c",
-      "source_headlines": [
-        "Rocket Lab Just Closed Its $8 Billion Iridium Deal. Here's What the Combined Company Earns -- and What I'd Pay for the Stock."
-      ],
-      "source_headline": "Rocket Lab Just Closed Its $8 Billion Iridium Deal. Here's What the Combined Company Earns -- and What I'd Pay for the Stock.",
-      "source_url": "https://www.fool.com/investing/2026/12/27/rocket-lab-just-closed-its-8-billion-iridium-deal-heres-what-the-combined-company-earns-and-what-id-pay-for-the-stock/?source=iedfolrf0000001",
-      "source_name": "The Motley Fool",
-      "materiality_max": 96,
-      "newest_source_at": "2026-12-27T23:00:02Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-27T23:09:16Z",
-      "updated_at": "2026-12-27T23:09:16Z",
-      "decay_at": "2026-12-29T11:00:02Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-8fe210bcc026",
       "idea_version": "IDEAV-2d40d41f58044af1",
       "idea_version_started_at": "2026-12-27T23:33:55Z",
@@ -330998,6 +330935,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-996ced4a593f",
+      "idea_version": "IDEAV-bf2b09d72793288d",
+      "idea_version_started_at": "2026-12-27T23:09:16Z",
+      "ticker": "RKLB",
+      "company": "Rocket Lab USA, Inc.",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The closing of the $8 billion acquisition of Iridium significantly expands Rocket Lab's revenue base and service capabilities beyond launch into high-margin satellite communications.",
+      "why_now": "The deal has just officially closed as of December 27, 2026, triggering the immediate consolidation of financials and operational integration.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-a26bf30d3d0c"
+      ],
+      "primary_source_event_id": "EVT-a26bf30d3d0c",
+      "source_headlines": [
+        "Rocket Lab Just Closed Its $8 Billion Iridium Deal. Here's What the Combined Company Earns -- and What I'd Pay for the Stock."
+      ],
+      "source_headline": "Rocket Lab Just Closed Its $8 Billion Iridium Deal. Here's What the Combined Company Earns -- and What I'd Pay for the Stock.",
+      "source_url": "https://www.fool.com/investing/2026/12/27/rocket-lab-just-closed-its-8-billion-iridium-deal-heres-what-the-combined-company-earns-and-what-id-pay-for-the-stock/?source=iedfolrf0000001",
+      "source_name": "The Motley Fool",
+      "materiality_max": 96,
+      "newest_source_at": "2026-12-27T23:00:02Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-27T23:09:16Z",
+      "updated_at": "2026-12-27T23:09:16Z",
+      "decay_at": "2026-12-29T11:00:02Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-905257f7a80a",
       "idea_version": "IDEAV-fe99db4cb6a1af4b",
       "idea_version_started_at": "2026-12-27T00:31:37Z",
@@ -333729,14 +333736,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 542,
+    "total_count": 543,
     "shown_count": 497,
-    "hidden_count": 45,
+    "hidden_count": 46,
     "side_counts": {
       "long": {
-        "total_count": 273,
+        "total_count": 274,
         "shown_count": 250,
-        "hidden_count": 23
+        "hidden_count": 24
       },
       "short": {
         "total_count": 272,
@@ -333760,6 +333767,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-996ced4a593f",
+        "idea_version": "IDEAV-bf2b09d72793288d",
+        "idea_version_started_at": "2026-12-27T23:09:16Z",
+        "ticker": "RKLB",
+        "company": "Rocket Lab USA, Inc.",
+        "exchange": "NASDAQ",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The closing of the $8 billion acquisition of Iridium significantly expands Rocket Lab's revenue base and service capabilities beyond launch into high-margin satellite communications.",
+        "why_now": "The deal has just officially closed as of December 27, 2026, triggering the immediate consolidation of financials and operational integration.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-a26bf30d3d0c"
+        ],
+        "primary_source_event_id": "EVT-a26bf30d3d0c",
+        "source_headlines": [
+          "Rocket Lab Just Closed Its $8 Billion Iridium Deal. Here's What the Combined Company Earns -- and What I'd Pay for the Stock."
+        ],
+        "source_headline": "Rocket Lab Just Closed Its $8 Billion Iridium Deal. Here's What the Combined Company Earns -- and What I'd Pay for the Stock.",
+        "source_url": "https://www.fool.com/investing/2026/12/27/rocket-lab-just-closed-its-8-billion-iridium-deal-heres-what-the-combined-company-earns-and-what-id-pay-for-the-stock/?source=iedfolrf0000001",
+        "source_name": "The Motley Fool",
+        "materiality_max": 96,
+        "newest_source_at": "2026-12-27T23:00:02Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-27T23:09:16Z",
+        "updated_at": "2026-12-27T23:09:16Z",
+        "decay_at": "2026-12-29T11:00:02Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-29T11:00:02Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-58ee02405050",
         "idea_version": "IDEAV-742bcb0705ce7b9d",
@@ -362817,80 +362897,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-8f476378f9e6",
-        "idea_version": "IDEAV-154935da43fd3741",
-        "idea_version_started_at": "2026-12-15T04:41:06Z",
-        "ticker": "PSQ.AX",
-        "company": "Pacific Smiles Group",
-        "exchange": "ASX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The court has approved the scheme of arrangement, which is a key step in the acquisition process.",
-        "why_now": "The court approval was granted on December 15, 2026.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 20,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-3c7b98ce02e6"
-        ],
-        "primary_source_event_id": "EVT-3c7b98ce02e6",
-        "source_headlines": [
-          "PPC: COURT APPROVES SCHEME OF ARRANGEMENT [price-sensitive]"
-        ],
-        "source_headline": "PPC: COURT APPROVES SCHEME OF ARRANGEMENT [price-sensitive]",
-        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.PPC?key=2924-03174914-6A1360641",
-        "source_name": "ASX (Australia Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-15T04:23:37Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-15T04:41:06Z",
-        "updated_at": "2026-12-15T04:41:06Z",
-        "decay_at": "2026-12-16T16:23:37Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-18T04:38:35Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-64c294dd306d",
         "idea_version": "IDEAV-c18807449f6da433",
         "idea_version_started_at": "2026-12-15T04:41:06Z",
@@ -370705,7 +370711,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3745,
-    "live_count": 56,
+    "live_count": 55,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -370724,9 +370730,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 15641,
-    "news_picked_today": 845,
-    "news_dropped_today": 9435
+    "news_seen_today": 15696,
+    "news_picked_today": 865,
+    "news_dropped_today": 9470
   },
   "book_momentum": {
     "live_count": 8,
