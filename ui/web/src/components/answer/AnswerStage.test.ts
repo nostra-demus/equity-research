@@ -42,7 +42,9 @@ check('a call answers: what, worth, why, what breaks it, what next', () => {
 check('a price fetched for another company is never drawn on this call', () => {
   const other = { ticker: 'OTHER', reason: null, call: null, quote: { ticker: 'OTHER', symbol: 'OTHER', name: 'Other', exchange: null, currency: 'USD', price: 999, as_of: null, as_of_is_close: false, delayed: false, source: 'cnbc' } }
   assert.ok(!show(AnswerStage, { decision: call, liveQuote: other }).includes('$999'))
-  assert.ok(show(AnswerStage, { decision: call, liveQuote: { ...other, ticker: 'DEMO' } }).includes('$999'))
+  const mine = { ...other, ticker: 'DEMO' }
+  assert.ok(show(AnswerStage, { decision: call, liveQuote: mine }).includes('$999'))
+  assert.ok(show(AnswerStage, { decision: { ...call, scenarios: undefined }, liveQuote: mine }).includes('$999'), 'a call with no scenario prices has no line, and still says the price')
 })
 
 check('a call cut by a second look shows the lower one, from any swarm', () => {
@@ -62,6 +64,8 @@ check('under the map, the call is one line and the way back to it', () => {
   assert.ok(bar.includes('Watchlist') && bar.includes('See the answer'))
   assert.ok(!bar.includes('Conviction') && !bar.includes('expected'), 'the call is told once')
   assert.equal(show(DecisionBanner, {}).trim(), '')
+  const unproven = show(DecisionBanner, { activeSwarm: 'metals', constellationSwarm: 'metals', decision: { action: 'Buy', decision_date: '2026-09-01' } })
+  assert.ok(unproven.includes('Research More') && !/\bBuy\b/.test(unproven), 'the two tabs never name two different calls')
 })
 
 console.log(`\nAnswerStage.test.ts: ${passed} passed`)

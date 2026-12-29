@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { commodityDecisionProjection } from './commodityDecision'
+import { commodityCall, commodityDecisionProjection } from './commodityDecision'
 
 const evidence = [{ conclusion: 'Real yields dominate.', cluster_ids: ['macro.real-yields'], source_vintage_ids: [`sha256:${'a'.repeat(64)}`] }]
 const source = {
@@ -60,5 +60,11 @@ assert.equal(commodityDecisionProjection({
 
 assert.equal(commodityDecisionProjection({ ...source, action: 'Avoid' }), null,
   'the stored action must match the mechanical horizon matrix')
+
+// the word shown for a call, the same on the answer and under the map
+assert.deepEqual([commodityCall(source, source.action).word, commodityCall(source, source.action).unproven], [result!.action, false])
+assert.equal(commodityCall({ decision_date: '2026-07-03', action: 'Hold' }, 'Trim').word, 'Trim', 'a call from before the two-horizon forecast keeps its own word')
+assert.deepEqual(commodityCall({ decision_date: '2026-08-10', action: 'Buy' }, 'Buy'), { projection: null, unproven: true, word: 'Research More' },
+  'a call that should carry the forecast and does not shows no direction')
 
 console.log('commodityDecision.test.ts: action-first dual-horizon projection passed')

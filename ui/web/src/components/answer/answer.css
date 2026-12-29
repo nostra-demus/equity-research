@@ -47,6 +47,8 @@
 .ans__acts .tierbtn:hover { color: var(--accent-bright); background: var(--accent-wash); }
 
 .ans__facts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 22px; margin-top: 18px !important; color: var(--text-muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+/* a record with neither an expected return nor a live price has no line here */
+.ans__facts:empty { display: none; }
 .ans__facts b { color: var(--text); font-weight: 650; }
 .ans__facts b[data-tone] { font-size: 14.5px; }
 .ans__facts b[data-tone='good'] { color: var(--live); }

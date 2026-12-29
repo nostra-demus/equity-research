@@ -5,7 +5,7 @@ import {
   pricePicture, priceText, watchPoints, weightedTarget, type CheckRow, type ForceRow,
 } from '../../lib/answer'
 import { ABSENT_PRICE_COPY, decisionColor, livePriceLabel, livePriceTitle, resolveConfidence, resolveVerdict, resolveVerdictOriginal, shortDay, stampDayUTC, verdictIsCapped } from '../../lib/format'
-import { commodityDecisionProjection } from '../../lib/commodityDecision'
+import { commodityCall } from '../../lib/commodityDecision'
 import { intakeResting } from '../../lib/intake'
 import type { QuoteAbsentReason } from '../../lib/types'
 import { DataFilesPanel } from '../DataFilesPanel'
@@ -116,8 +116,8 @@ function CheckNext({ points }: { points: ReturnType<typeof watchPoints> }) {
     <section className="anscard">
       <h2>What to check next</h2>
       <ul className="ansnext">
-        {(all ? points : points.slice(0, SHOWN)).map((point) => (
-          <li key={point.what}>{point.what}{point.note && <span>{point.note}</span>}</li>
+        {(all ? points : points.slice(0, SHOWN)).map((point, i) => (
+          <li key={i}>{point.what}{point.note && <span>{point.note}</span>}</li>
         ))}
       </ul>
       {points.length > SHOWN && (
@@ -168,9 +168,7 @@ export function AnswerStage() {
   const priceNote = quote ? (quote.stale ? 'Last price that came through' : livePriceLabel(quote)) : null
   const picture = pricePicture(decision, verdict, quote && priceNote ? { price: quote.price, name: priceNote } : null)
 
-  const commodity = !isResearch ? commodityDecisionProjection(decision) : null
-  // A record that should carry the two-horizon forecast and does not hold a valid one shows no direction.
-  const unproven = !isResearch && !commodity && typeof madeOn === 'string' && madeOn >= '2026-08-10'
+  const { projection: commodity, unproven, word } = isResearch ? { projection: null, unproven: false, word: verdict } : commodityCall(decision, verdict)
 
   const expected = isResearch && typeof decision.expected_return_pct === 'number' ? decision.expected_return_pct as number : null
   const entry = typeof decision.entry_price === 'number' ? decision.entry_price as number : null
@@ -182,7 +180,6 @@ export function AnswerStage() {
   const forces = isResearch ? [] : forceRows(decision)
   const risk = biggestRisk(decision)
   const next = watchPoints(decision)
-  const word = unproven ? 'Research More' : commodity?.action ?? verdict
   // The new-data dock says two different things: "there is something to do", which leads, and "nothing
   // new", which is only the answer to having asked and stays with the files.
   const nothingNew = intakeResting(intake) === 'up-to-date' && !intake?.new_docs?.length
@@ -232,7 +229,7 @@ export function AnswerStage() {
             </>
           )}
 
-          {!commodity && !unproven && (expected !== null || (entry !== null && picture)) && (
+          {!commodity && !unproven && (
             <p className="ans__facts">
               {expected !== null && (
                 <span title={target !== null ? `The cases weighted by their chances come to ${priceText(currency, target, true)}.` : undefined}>
@@ -246,6 +243,7 @@ export function AnswerStage() {
                   {quote.stale ? ' from the last price that came through' : quote.as_of_is_close ? ' from the last close' : ' from today’s price'}, same target
                 </span>
               )}
+              {quote && !picture && <span title={livePriceTitle(quote, call)}><b>{priceText(quote.currency, quote.price)}</b> {priceNote}</span>}
               {!quote && read?.reason && entry !== null && <span className="ans__faint" title={ABSENT_PRICE_COPY[read.reason as QuoteAbsentReason]}>No current price</span>}
             </p>
           )}

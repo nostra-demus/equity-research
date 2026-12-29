@@ -171,6 +171,8 @@ let thesisPriceSeq = 0
 // Full/rerun estimates and provider re-prices share one last-choice-wins generation. It is intentionally
 // separate from thesis pricing: the two dialogs can never make each other's valid response stale.
 let launchPriceSeq = 0
+// The newest live-price request. An older answer that lands later never overwrites it: they can be two runs.
+let quoteAsked = 0
 let providerCatalogSeq = 0
 const providerCheckSeq: Record<RunProvider, number> = { claude: 0, codex: 0 }
 let providerChecksInFlight = 0
@@ -3806,16 +3808,18 @@ export const useStore = create<State>((set, get) => ({
     const at = get().liveQuoteAt
     if (!force && at && Date.now() - at < 60_000) return
     const token = get().selectToken
+    const asked = ++quoteAsked
     try {
       // the SAME runRoot the banner's decision came from — a ticker-only fetch could re-base against a
       // different run's entry price than the one displayed beside it. An EXPLICIT root (e.g. a run that
       // just finished) wins over the store's `runRoot`, which a concurrent manifest callback may not have
       // updated yet — otherwise the new run's call re-bases against the previous run's entry price.
-      const read = await api.quote(t, preferRunRoot(runRoot, get().runRoot))
-      if (get().selectToken !== token) return // a newer selection superseded this fetch
+      // Before the manifest is in, a run picked from the history is known only as the request.
+      const read = await api.quote(t, preferRunRoot(runRoot, get().runRoot ?? get().requestedResearchRun))
+      if (get().selectToken !== token || asked !== quoteAsked) return // a newer selection or a newer ask superseded this fetch
       set({ liveQuote: read, liveQuoteAt: Date.now() })
     } catch {
-      if (get().selectToken === token) set({ liveQuote: null }) // fail to null, never fabricate
+      if (get().selectToken === token && asked === quoteAsked) set({ liveQuote: null }) // fail to null, never fabricate
     }
   },
 

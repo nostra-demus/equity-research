@@ -236,6 +236,17 @@ await check('callVsLive: an unmoved price reproduces the original return exactly
   assert.equal(r!.expected_return_delta_pp, 0)
 })
 
+await check('callVsLive: a short expects the price to fall, and its return is measured on the short', () => {
+  // analyses/TSLA_2026-07-25/decision_record.json: entry 319.69, expected return +56.57% on the short. Its
+  // scenario prices weighted by their chances come to 138.83 (CLAUDE.md §10), not to a rise to 500.54.
+  const r = callVsLive({ entryPrice: 319.69, expectedReturnPct: 56.57, livePrice: 319.69, currency: 'USD', basket: 'Short' })
+  assert.equal(r!.implied_target, 138.84)
+  assert.equal(r!.live_expected_return_pct, 56.6, 'an unmoved price leaves the return on the short unchanged')
+  const up = callVsLive({ entryPrice: 319.69, expectedReturnPct: 56.57, livePrice: 358.22, currency: 'USD', basket: 'Short' })
+  assert.equal(up!.live_expected_return_pct, 61.2, 'the same target pays a short more from a higher price')
+  assert.equal(up!.move_since_call_pct, 12.1, 'the move itself is the price, whichever side was taken')
+})
+
 await check('callVsLive: absence, never a fabricated or infinite number', () => {
   // BG_2026-06-01 ships with expected_return_pct but NO entry_price — the re-basing has no anchor.
   assert.equal(callVsLive({ entryPrice: null, expectedReturnPct: -11.5, livePrice: 123.88, currency: 'USD' }), null)

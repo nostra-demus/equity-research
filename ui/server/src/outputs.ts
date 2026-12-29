@@ -11,6 +11,7 @@ import {
 import { diffDecisionRecords } from './run-diff'
 import { publishedGitCommit, publishedTreeAuthority, type PublishedTreeAuthority } from './published-git'
 import { listSwarms } from './swarms'
+import { impliedTarget } from './news/equity-quote'
 import { buildCallsScorecard, type ActionNowLabel } from './call-learning'
 
 // Output markdown is always an engine-authored repo-relative artifact. The strict segment allowlist makes
@@ -1393,7 +1394,7 @@ async function projectAllCalls(authority: PublishedTreeAuthority) {
       currency: d?.currency ?? null,
       exchange: typeof d?.exchange === 'string' && d.exchange ? d.exchange : null,
       expected_return_pct: exp,
-      implied_target: entry != null && exp != null ? Math.round(entry * (1 + exp / 100) * 100) / 100 : null,
+      implied_target: entry != null && exp != null ? Math.round(impliedTarget(entry, exp, disp.basket) * 100) / 100 : null,
       downside_risk_pct: finiteNumber(d?.downside_risk_pct),
       kill_criteria_count: Array.isArray(d?.kill_criteria) ? d.kill_criteria.length : 0,
       forecasts: fc,

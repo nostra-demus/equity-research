@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { useStore } from '../lib/store'
+import { commodityCall } from '../lib/commodityDecision'
 import { decisionColor, resolveVerdict, shortDay } from '../lib/format'
 import { NewerRunStrip, ReportButtons } from './answer/DecisionParts'
 import { useStageView } from './answer/useStageView'
@@ -47,7 +48,10 @@ export function DecisionBanner() {
   const dockRef = useDockMeasure()
   const reduce = useReducedMotion()
   const isResearch = useStore((s) => s.constellationSwarm === 'research')
-  const verdict = useStore((s) => resolveVerdict(s.decision, s.swarms.find((w) => w.id === s.constellationSwarm)?.verdictField))
+  const verdict = useStore((s) => {
+    const own = resolveVerdict(s.decision, s.swarms.find((w) => w.id === s.constellationSwarm)?.verdictField)
+    return s.constellationSwarm === 'research' ? own : commodityCall(s.decision, own).word
+  })
   const madeOn = useStore((s) => s.decision?.decision_date as string | undefined)
   const ticker = useStore((s) => s.selectedTicker)
   const runRoot = useStore((s) => s.runRoot)
