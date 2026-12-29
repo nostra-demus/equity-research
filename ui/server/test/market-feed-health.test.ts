@@ -19,9 +19,10 @@ const noRefresh = () => null
 
 await check('trading days skip the weekend, so a Friday close is not stale on Monday', () => {
   // 2026-09-11 is a Friday, 2026-09-14 the Monday after it.
-  assert.equal(tradingDaysBetween('2026-09-11', '2026-09-14'), 1)
+  assert.equal(tradingDaysBetween('2026-09-11', '2026-09-14'), 0, 'Monday has not closed yet, so nothing is missing')
+  assert.equal(tradingDaysBetween('2026-09-11', '2026-09-15'), 1)
   assert.equal(tradingDaysBetween('2026-09-11', '2026-09-11'), 0)
-  assert.equal(tradingDaysBetween('2026-09-11', '2026-09-18'), 5)
+  assert.equal(tradingDaysBetween('2026-09-11', '2026-09-18'), 4)
   assert.equal(tradingDaysBetween('2026-09-18', '2026-09-11'), null, 'a date before the close is not an age')
   assert.equal(tradingDaysBetween('nonsense', '2026-09-11'), null)
 })
@@ -33,11 +34,25 @@ await check('a series whose newest close is a day or two back is healthy', async
   assert.match(h.detail, /SP500 to 2026-09-15/)
 })
 
-await check('a series that stops more than three trading days back is stale, and says where it stops', async () => {
+await check('a holiday week with the publisher closed is not a stale feed', async () => {
+  // What the cockpit reported as broken on 2026-12-29: FRED's own newest S&P 500 close was 23 December. The
+  // 24th was not published yet (US federal offices were closed), the 25th is Christmas, the 28th had only
+  // just ended, and the 29th — which the old count included — had not opened.
+  const christmas = closes({ SP500: ['2026-12-22', '2026-12-23'] })
+  const h = await marketFeedHealth(['SP500'], '2026-12-29', { closes: christmas, refresh: noRefresh })
+  assert.equal(h.state, 'healthy')
+  assert.equal(h.series[0]!.tradingDaysBehind, 3)
+  // One more weekday with nothing new, and it really has stopped.
+  const later = await marketFeedHealth(['SP500'], '2026-12-30', { closes: christmas, refresh: noRefresh })
+  assert.equal(later.state, 'stale')
+})
+
+await check('a series missing more than three weekdays is stale, and says where it stops', async () => {
   const h = await marketFeedHealth(['SP500'], '2026-09-16', { closes: closes({ SP500: ['2026-09-09'] }), refresh: noRefresh })
   assert.equal(h.state, 'stale')
-  assert.equal(h.series[0]!.tradingDaysBehind, 5)
-  assert.match(h.detail, /SP500 stops at 2026-09-09, 5 trading days back/)
+  assert.equal(h.series[0]!.tradingDaysBehind, 4)
+  assert.match(h.detail, /SP500 stops at 2026-09-09\./)
+  assert.doesNotMatch(h.detail, /days back/, 'the count can include a holiday, so it is never quoted as a fact')
 })
 
 await check('no history at all is missing, not merely stale — and it says the timer may never have run', async () => {
@@ -94,7 +109,7 @@ await check('a future-dated close is excluded, not treated as the newest — and
   const h = await marketFeedHealth(['SP500'], '2026-09-16', { closes: rows, refresh: noRefresh })
   assert.equal(h.state, 'stale', 'the future row must be ignored in favour of the real newest close')
   assert.equal(h.series[0]!.lastClose, '2026-09-09')
-  assert.equal(h.series[0]!.tradingDaysBehind, 5)
+  assert.equal(h.series[0]!.tradingDaysBehind, 4)
 
   // If EVERY row is future-dated there is no valid observation at all — that is 'missing', not 'healthy'.
   const onlyFuture = await marketFeedHealth(['SP500'], '2026-09-16', { closes: closes({ SP500: ['2099-01-01'] }), refresh: noRefresh })

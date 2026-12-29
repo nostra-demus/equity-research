@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T00:19:31Z",
+  "generated_at": "2026-12-29T00:33:39Z",
   "inbox": [
     {
       "inbox_id": "INB-20261229-016",
@@ -242,6 +242,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-034",
+      "headline": "Aave proposal seeks to accelerate $477M leveraged ETH unwind",
+      "headline_en": null,
+      "url": "https://cointelegraph.com/news/aave-proposal-seeks-to-accelerate-477m-leveraged-eth-unwind?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source_name": "Cointelegraph",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T00:20:45Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Aave is proposing to unwind $477M in leveraged ETH positions, which could impact liquidity and market stability for the protocol.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "Aave is proposing to unwind $477M in leveraged ETH positions, which could impact liquidity and market stability for the protocol.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Aave",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -780,6 +829,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261229-032",
+      "headline": "SPX: Becoming a substantial holder from MUFG",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.SPX?key=2924-03179029-3A709884",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-29T00:15:40Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "MUFG has become a substantial holder in News Corp, indicating a significant change in ownership structure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 77,
+      "triage_reason": "MUFG has become a substantial holder in News Corp, indicating a significant change in ownership structure.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "ownership_activist",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "News Corp",
+          "ticker": "NWS",
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261229-001",
       "headline": "LI AUTO-W (02015): VOLUNTARY ANNOUNCEMENT AMENDMENT OF THE 2021 SHARE INCENTIVE PLAN AND PROPOSED SURRENDER OF CEO AWARD SHARES",
       "headline_en": null,
@@ -927,6 +1025,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261229-035",
+      "headline": "Gold Edges Higher as Traders Look Beyond US Airstrikes on Cuba",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-29/gold-edges-higher-as-traders-look-beyond-us-airstrikes-on-cuba",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T00:07:45Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "US airstrikes on Cuba represent a significant geopolitical escalation, driving safe-haven assets like gold higher.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 68,
+      "triage_reason": "US airstrikes on Cuba represent a significant geopolitical escalation, driving safe-haven assets like gold higher.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": -22,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "commodity",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261229-024",
       "headline": "Compass Minerals International, Inc. Enters Into Amendment and Restatement Agreement for Revolving Credit Facility",
       "headline_en": null,
@@ -971,6 +1112,49 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-038",
+      "headline": "Iran war live: Oil prices fall below $90 as markets weigh US-Iran diplomatic prospects",
+      "headline_en": null,
+      "url": "https://www.arabianbusiness.com/abnews/iran-war-latest-us-israel-live-blog",
+      "source_name": "Arabian Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T00:15:49Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Oil prices fell below $90 as financial markets assessed US-Iran diplomatic prospects surrounding regional military tensions.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 58,
+      "triage_reason": "Oil prices fell below $90 as financial markets assessed US-Iran diplomatic prospects surrounding regional military tensions.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": -22,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "commodity",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1167,6 +1351,49 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-036",
+      "headline": "What’s behind the US attack on Cuba",
+      "headline_en": null,
+      "url": "https://www.businesstimes.com.sg/international/global/whats-behind-us-attack-cuba",
+      "source_name": "The Business Times (Singapore)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T00:23:01Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "The US attack on Cuba is a major geopolitical event with potential for regional instability and market volatility.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 47,
+      "triage_reason": "The US attack on Cuba is a major geopolitical event with potential for regional instability and market volatility.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "macro",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1424,6 +1651,55 @@
       ],
       "issuer_linkage": "macro",
       "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-033",
+      "headline": "VZMORE stellt AX9 Max Gen 2 auf der CES 2027 vor und bringt LPCAMM2-Arbeitsspeicher in Mini-PCs",
+      "headline_en": "VZMORE introduces AX9 Max Gen 2 at CES 2027 and brings LPCAMM2 memory to mini-PCs",
+      "url": "https://www.prnewswire.com/news-releases/vzmore-stellt-ax9-max-gen-2-auf-der-ces-2027-vor-und-bringt-lpcamm2-arbeitsspeicher-in-mini-pcs-302975582.html",
+      "source_name": "PR Newswire — All News Releases",
+      "input_nature": "company_press_release",
+      "found_at": "2026-12-29T00:23:00Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "VZMORE is launching a new product, the AX9 Max Gen 2, at CES 2027, which is a material product development.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 45,
+      "triage_reason": "VZMORE is launching a new product, the AX9 Max Gen 2, at CES 2027, which is a material product development.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": -36,
+        "scope": 6,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "company",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "product"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "VZMORE",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -327776,78 +328052,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-87cbb3009f6f",
-      "idea_version": "IDEAV-caecd615d34c356f",
-      "idea_version_started_at": "2026-12-27T13:26:33Z",
-      "ticker": "YESBANK",
-      "company": "Yes Bank",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The potential acquisition by Sumitomo Mitsui Financial Group for $8.1 billion provides a significant valuation floor and premium potential for Yes Bank shareholders.",
-      "why_now": "The report of the acquisition emerged on 2026-12-27, creating an immediate catalyst for price adjustment.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-8bdc8a698791"
-      ],
-      "primary_source_event_id": "EVT-8bdc8a698791",
-      "source_headlines": [
-        "Japan's Sumitomo Mitsui Plans To Acquire Yes Bank For $8.1 Billion: Report"
-      ],
-      "source_headline": "Japan's Sumitomo Mitsui Plans To Acquire Yes Bank For $8.1 Billion: Report",
-      "source_url": "https://www.ndtvprofit.com/markets/japans-sumitomo-mitsui-plans-to-acquire-yes-bank-for-8-1-billion-report-12518075#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-27T12:20:49Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-27T13:26:33Z",
-      "updated_at": "2026-12-27T13:26:33Z",
-      "decay_at": "2026-12-29T00:20:49Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-3f40e2d5c554",
       "idea_version": "IDEAV-5d8438ab3cee0931",
       "idea_version_started_at": "2026-12-28T11:10:17Z",
@@ -330341,6 +330545,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-87cbb3009f6f",
+      "idea_version": "IDEAV-caecd615d34c356f",
+      "idea_version_started_at": "2026-12-27T13:26:33Z",
+      "ticker": "YESBANK",
+      "company": "Yes Bank",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The potential acquisition by Sumitomo Mitsui Financial Group for $8.1 billion provides a significant valuation floor and premium potential for Yes Bank shareholders.",
+      "why_now": "The report of the acquisition emerged on 2026-12-27, creating an immediate catalyst for price adjustment.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-8bdc8a698791"
+      ],
+      "primary_source_event_id": "EVT-8bdc8a698791",
+      "source_headlines": [
+        "Japan's Sumitomo Mitsui Plans To Acquire Yes Bank For $8.1 Billion: Report"
+      ],
+      "source_headline": "Japan's Sumitomo Mitsui Plans To Acquire Yes Bank For $8.1 Billion: Report",
+      "source_url": "https://www.ndtvprofit.com/markets/japans-sumitomo-mitsui-plans-to-acquire-yes-bank-for-8-1-billion-report-12518075#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-27T12:20:49Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-27T13:26:33Z",
+      "updated_at": "2026-12-27T13:26:33Z",
+      "decay_at": "2026-12-29T00:20:49Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-192883ff2edc",
       "idea_version": "IDEAV-f6d4a5b9308ef567",
       "idea_version_started_at": "2026-12-27T12:57:44Z",
@@ -332662,14 +332938,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 546,
+    "total_count": 547,
     "shown_count": 497,
-    "hidden_count": 49,
+    "hidden_count": 50,
     "side_counts": {
       "long": {
-        "total_count": 271,
+        "total_count": 272,
         "shown_count": 250,
-        "hidden_count": 21
+        "hidden_count": 22
       },
       "short": {
         "total_count": 278,
@@ -332693,6 +332969,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-87cbb3009f6f",
+        "idea_version": "IDEAV-caecd615d34c356f",
+        "idea_version_started_at": "2026-12-27T13:26:33Z",
+        "ticker": "YESBANK",
+        "company": "Yes Bank",
+        "exchange": "NSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The potential acquisition by Sumitomo Mitsui Financial Group for $8.1 billion provides a significant valuation floor and premium potential for Yes Bank shareholders.",
+        "why_now": "The report of the acquisition emerged on 2026-12-27, creating an immediate catalyst for price adjustment.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-8bdc8a698791"
+        ],
+        "primary_source_event_id": "EVT-8bdc8a698791",
+        "source_headlines": [
+          "Japan's Sumitomo Mitsui Plans To Acquire Yes Bank For $8.1 Billion: Report"
+        ],
+        "source_headline": "Japan's Sumitomo Mitsui Plans To Acquire Yes Bank For $8.1 Billion: Report",
+        "source_url": "https://www.ndtvprofit.com/markets/japans-sumitomo-mitsui-plans-to-acquire-yes-bank-for-8-1-billion-report-12518075#publisher=newsstand",
+        "source_name": "NDTV Profit",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-27T12:20:49Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-27T13:26:33Z",
+        "updated_at": "2026-12-27T13:26:33Z",
+        "decay_at": "2026-12-29T00:20:49Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-29T00:20:49Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-409903d96751",
         "idea_version": "IDEAV-5d738a6822aae1f6",
@@ -361671,82 +362022,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-c1ab81091f2e",
-        "idea_version": "IDEAV-e2121e316c4fe42c",
-        "idea_version_started_at": "2026-12-15T02:56:57Z",
-        "ticker": "YATRA",
-        "company": "Yatra Online",
-        "exchange": "NSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company is being acquired by ixigo (Le Travenues Technology) in a deal valued at ₹1,408 crore, providing a clear exit or valuation floor for shareholders.",
-        "why_now": "Specific deal terms and the five key investor takeaways were publicized on December 15, 2026, following the acquisition announcement.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 20,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "priced-in risk",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "priced",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-f2fc3dfcb54d"
-        ],
-        "primary_source_event_id": "EVT-f2fc3dfcb54d",
-        "source_headlines": [
-          "ixigo-Yatra deal: Five things investors need to know about the ₹1,408-crore acquisition"
-        ],
-        "source_headline": "ixigo-Yatra deal: Five things investors need to know about the ₹1,408-crore acquisition",
-        "source_url": "https://www.cnbctv18.com/market/ixigo-yatra-deal-five-things-investors-need-to-know-about-the-1408-crore-acquisition-20054546.htm",
-        "source_name": "CNBC-TV18",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-15T02:48:21Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-15T02:56:57Z",
-        "updated_at": "2026-12-15T02:56:57Z",
-        "decay_at": "2026-12-16T14:48:21Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-18T03:18:28Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-0a95f9cbd8ef",
         "idea_version": "IDEAV-fee54368f5a248d3",
         "idea_version_started_at": "2026-12-15T02:56:57Z",
@@ -369639,7 +369914,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3724,
-    "live_count": 44,
+    "live_count": 43,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -369649,7 +369924,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6637,
+    "inbox_unconsumed": 6643,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -369658,7 +369933,7 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 193,
+    "news_seen_today": 220,
     "news_picked_today": 31,
     "news_dropped_today": 112
   },
