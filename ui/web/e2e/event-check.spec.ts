@@ -40,7 +40,7 @@ const REJECTED = savedRun(
   { 'signal-gate': 'PROMOTE', 'thesis-structure': 'Proceed', 'edge-definition': 'provisional', 'thesis-integrity': 'watchlist_integrity_broken' },
   {
     signalPayload: { routing: 'PROMOTE', materiality_score: 86 }, thesisRecord: LOCKED,
-    integrityReview: { file: 'thesis_integrity_review.json', verdict: 'Thesis broken', routing: 'watchlist_integrity_broken', reviewed_at: '2026-08-05T00:00:00Z', confidence_note: NOTE },
+    integrityReview: { file: 'thesis_integrity_review.json', verdict: 'Thesis broken', routing: 'watchlist_integrity_broken', reviewed_at: '2026-08-05T00:00:00Z', confidence_note: NOTE, reviewer: 'screener-thesis-integrity-synthesis' },
   },
 )
 // The published board as it really is for this run: the signal row has no headline and still carries the
@@ -216,6 +216,45 @@ test('a check set aside at the first step is held, not rejected, and can be run 
   await expect(result.getByRole('button', { name: /Override & run forward/ })).toBeVisible()
   await result.getByRole('button', { name: 'How it ran' }).click()
   await expect(page.locator('.switchyard__exit--lit')).toHaveCount(0) // set aside is not on the watchlist
+})
+
+test('a step cut off after its first check is not called passed', async ({ page, context }) => {
+  // Only the first check of the first step saved its output, with its own "proceed". The step never decided.
+  const run = { ...savedRun({}, {}), modules: { 'signal-gate': [{ agentKey: 'signal-gate/01_check-a', name: 'check-a', verdict: null, routing: 'Proceed' }] } }
+  const board = { ...BOARD, signals: [{ ...BOARD.signals[0], headline: HEADLINE, status: '', thesis_id: null }], theses: [] }
+  await serve(context, run, { board })
+  await page.goto(`/e2e/event-check.html?sig=${SIG}`)
+
+  const result = page.getByRole('region', { name: 'How this check ended' })
+  await expect(result.getByTestId('runpath-outcome')).toHaveText('Stopped partway')
+  expect(await stepStates(page)).toEqual(['todo', 'todo', 'todo', 'todo', 'todo'])
+  await expect(steps(page).nth(0)).toContainText('Stopped partway')
+  await expect(result.getByText('Passed')).toHaveCount(0)
+  await expect(steps(page).nth(0).getByRole('button')).toHaveCount(0) // no report was saved for the step
+  await expect(result.getByRole('button', { name: /^Continue/ })).toBeVisible()
+
+  // The constellation says the same: no "passed" under a step that never decided.
+  await result.getByRole('button', { name: 'How it ran' }).click()
+  await expect(page.locator('.cluster__label').nth(0)).toContainText('stopped partway')
+  await expect(page.locator('.cluster__route')).toHaveCount(0)
+})
+
+test('a review that rejects an idea after its companies were picked still ends the path at the stress test', async ({ page, context }) => {
+  // The static showcase reads no step calls at all (every routing is null), and here every step has a
+  // report. The review names the check that wrote it; that is how its step is found.
+  const all = Object.fromEntries(STEPS.map((step) => [step, '']))
+  const base = savedRun(all, { signalPayload: { routing: 'PROMOTE', materiality_score: 86 }, thesisRecord: LOCKED, candidates: { candidates: [{}, {}, {}] }, integrityReview: (REJECTED as any).integrityReview })
+  const run = { ...base, modules: Object.fromEntries(Object.entries(base.modules).map(([mod, agents]) => [mod, agents.map((a) => ({ ...a, routing: null }))])) }
+  await serve(context, run)
+  await page.goto(`/e2e/event-check.html?sig=${SIG}`)
+
+  const result = page.getByRole('region', { name: 'How this check ended' })
+  await expect(result.getByTestId('runpath-outcome')).toHaveText('Rejected in the stress test')
+  expect(await stepStates(page)).toEqual(['passed', 'passed', 'passed', 'broke', 'unreached'])
+  await expect(steps(page).nth(4)).toContainText('Done before this')
+  await expect(result.getByTestId('runpath-why')).toHaveText(NOTE)
+  await result.getByRole('button', { name: 'Read the review' }).click()
+  expect(await openedReport(page)).toBe(`screener/runs/${SIG}/thesis-integrity/99_thesis-integrity-synthesis.md`)
 })
 
 test('a check the engine is still running is never shown as a result', async ({ page, context }) => {

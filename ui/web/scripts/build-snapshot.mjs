@@ -133,7 +133,7 @@ function latestIntegrityReview(runAbs) {
   const review = file ? loadJSON(path.join(runAbs, file)) : null
   if (!review || typeof review.routing !== 'string' || !review.routing.trim()) return null
   const text = (v) => (typeof v === 'string' && v.trim() ? v.trim() : null)
-  return { file, verdict: text(review.verdict), routing: review.routing.trim(), reviewed_at: text(review.reviewed_at), confidence_note: text(review.confidence_note) }
+  return { file, verdict: text(review.verdict), routing: review.routing.trim(), reviewed_at: text(review.reviewed_at), confidence_note: text(review.confidence_note), reviewer: text(review.reviewer) }
 }
 function buildSwarmGraph(rootDir = AGENTS, swarmMeta = null) {
   const moduleDirs = fs.readdirSync(rootDir).filter((d) => isDir(path.join(rootDir, d)) && fs.readdirSync(path.join(rootDir, d)).some((f) => /^99_.*-synthesis\.md$/.test(f)))

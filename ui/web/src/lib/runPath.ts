@@ -29,8 +29,9 @@ const HOLDS = new Set(['park', 'log'])
 const BROKE = 'watchlist_integrity_broken'
 const DID_NOT_HOLD = 'watchlist_integrity_downgrade'
 
-/** What the post-lock review concluded. `note` is the one plain sentence it wrote for a person. */
-export interface RunReview { routing: string; verdict: string | null; note: string | null }
+/** What the post-lock review concluded. `note` is the one plain sentence it wrote for a person, and
+ *  `reviewer` the name of the check that wrote the review (null from a server that does not send it). */
+export interface RunReview { routing: string; verdict: string | null; note: string | null; reviewer: string | null }
 
 /** The few facts of a saved run the path needs, read once from the server's saved-run answer. */
 export interface RunFacts {
@@ -58,7 +59,7 @@ export function runFactsOf(manifest: unknown): RunFacts | null {
   if (!manifest || typeof manifest !== 'object') return null
   const m = manifest as Record<string, any>
   const review = m.integrityReview && typeof m.integrityReview === 'object' && text(m.integrityReview.routing)
-    ? { routing: text(m.integrityReview.routing)!, verdict: text(m.integrityReview.verdict), note: text(m.integrityReview.confidence_note) }
+    ? { routing: text(m.integrityReview.routing)!, verdict: text(m.integrityReview.verdict), note: text(m.integrityReview.confidence_note), reviewer: text(m.integrityReview.reviewer) }
     : null
   const picked = m.candidates && Array.isArray(m.candidates.candidates) ? m.candidates.candidates.length : null
   return {
@@ -81,10 +82,13 @@ export interface PathModule {
   label: string
   /** The step's own report (its synthesis), when one is saved. */
   reportKey: string | null
-  /** The step finished: it has a routing call or a saved synthesis. */
+  /** The step reached its own decision: its report is saved, or one of its checks ended the run. A call
+   *  from a check partway through the step ("proceed") is not the step's decision. */
   ran: boolean
   /** At least one of its checks has saved output. */
   started: boolean
+  /** The names of the step's checks, to find the step a saved review belongs to. */
+  agents?: string[]
 }
 
 export type StepState = 'passed' | 'broke' | 'held' | 'unreached' | 'todo'
@@ -137,13 +141,19 @@ export function buildRunPath(
   // No step carries a terminal call: a report's routing line could not be read, or this is the static
   // showcase, which does not parse reports. The run's own saved facts still say how it ended. Take the one
   // furthest along — the review, then the idea's saved status, then the first gate's call when no idea was
-  // built and nothing ran after it — and end the path at the last step that ran.
+  // built and nothing ran after it. A rejection by the review ends the path at the review's own step, which
+  // the review names by the check that wrote it: a review can be re-run after the companies were picked,
+  // and then the last step that ran is not the step that turned the idea down. Anything else, and a review
+  // that names no check in this pipeline, ends the path at the last step that ran.
   if (stopIndex < 0 && facts) {
     const lastRan = modules.reduce((at, m, i) => (m.ran ? i : at), -1)
     const onlyTheGateRan = modules.filter((m) => m.ran || m.started).length === 1
     const gateHeld = !facts.thesisStatus && onlyTheGateRan ? facts.gateRoute : null
-    const saved = [facts.review?.routing, facts.thesisStatus, gateHeld].find((r) => !!r && isTerminalRoute(code(r)))
-    if (saved && lastRan >= 0) { stopIndex = lastRan; stopRoute = saved }
+    const review = facts.review && isTerminalRoute(code(facts.review.routing)) ? facts.review : null
+    const saved = review?.routing ?? [facts.thesisStatus, gateHeld].find((r) => !!r && isTerminalRoute(code(r)))
+    const reviewStep = review?.reviewer ? modules.findIndex((m) => (m.ran || m.started) && !!m.agents?.includes(review.reviewer!)) : -1
+    const at = reviewStep >= 0 ? reviewStep : lastRan
+    if (saved && at >= 0) { stopIndex = at; stopRoute = saved }
   }
 
   const stopCode = code(stopRoute)

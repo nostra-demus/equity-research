@@ -112,8 +112,12 @@ export function ScreenerField() {
       name: m.name,
       label: stageName(m),
       reportKey: synthesis && runtime[synthesis.key]?.outputPath ? synthesis.key : null,
-      ran: !!routed[m.name] || (!!synthesis && runtime[synthesis.key]?.status === 'done'),
+      // The step decided once its own report is saved, or once one of its checks ended the run. A call
+      // from a check partway through ("proceed" at its first gate) is not the step's decision: a step cut
+      // off after that check must not read as passed.
+      ran: (!!synthesis && runtime[synthesis.key]?.status === 'done') || routed[m.name]?.terminal === true,
       started: agents.some((a) => !!runtime[a.key]),
+      agents: agents.map((a) => a.name),
     }
   }), routed, runFacts), [stages, runtime, routed, runFacts])
   // The exit the run actually took. The saved status lights "early idea" for an idea a later step rejected.
@@ -332,6 +336,9 @@ export function ScreenerField() {
         // idea down is marked as that, and a step the run never reached is not "waiting" for anything.
         const step = finished ? path.steps.find((s) => s.module === c.module) : undefined
         const turnedDown = step?.state === 'broke'
+        // …and a step that never reached its own decision shows where it stands, not the call of a check
+        // partway through it.
+        const call = step && (step.state === 'todo' || step.state === 'unreached') ? undefined : r
         const mt = live
           ? scopeTiming(
               layout.nodes
@@ -359,10 +366,10 @@ export function ScreenerField() {
                 </div>
                 <div className="cluster__flow"><div className="cluster__flow-fill" style={{ ['--frac' as any]: mt.total ? mt.done / mt.total : 0 }} /></div>
               </div>
-            ) : r ? (
-              <div className={`cluster__route${r.terminal ? ' cluster__route--terminal' : ''}${turnedDown ? ' cluster__route--stop' : ''}`}>{plainRoute(r.route)}</div>
+            ) : call ? (
+              <div className={`cluster__route${call.terminal ? ' cluster__route--terminal' : ''}${turnedDown ? ' cluster__route--stop' : ''}`}>{plainRoute(call.route)}</div>
             ) : (
-              <div className="cluster__status" style={{ color: 'var(--text-faint)' }}>{step?.state === 'unreached' ? step.note.toLowerCase() : selectedSignal ? 'waiting' : 'idle'}</div>
+              <div className="cluster__status" style={{ color: 'var(--text-faint)' }}>{step ? step.note.toLowerCase() : selectedSignal ? 'waiting' : 'idle'}</div>
             )}
           </div>
         )

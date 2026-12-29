@@ -37,6 +37,7 @@ for (const [sig, run] of Object.entries(snapshot.screenerRuns ?? {})) {
   const onDisk = JSON.parse(readFileSync(path.join(repoRoot, 'screener', 'runs', sig, run.integrityReview.file), 'utf8'))
   assert.equal(run.integrityReview.routing, onDisk.routing, `${sig}: the static review must carry the review's own routing`)
   assert.equal(run.integrityReview.confidence_note, typeof onDisk.confidence_note === 'string' ? onDisk.confidence_note.trim() : null)
+  assert.equal(run.integrityReview.reviewer, typeof onDisk.reviewer === 'string' ? onDisk.reviewer.trim() : null, `${sig}: the static review must name the check that wrote it`)
 }
 
 console.log('build-snapshot.test.mjs: static exact-resume, stage-label and review truth passed')

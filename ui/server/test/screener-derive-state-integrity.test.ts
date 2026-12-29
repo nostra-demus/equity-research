@@ -146,6 +146,7 @@ function writeReview(sigId: string, name: string, body: unknown): void {
 }
 writeReview(BROKEN, 'thesis_integrity_review.json', {
   verdict: 'Thesis broken', routing: 'watchlist_integrity_broken', reviewed_at: '2026-07-01T10:00:00Z',
+  reviewer: 'screener-thesis-integrity-synthesis',
   confidence_note: '  The one test built to prove this idea wrong could never be failed.  ',
   routing_reason: 'M0_5 kill switch is fireproof (is_fireproof: true)', bear_case_steelman: 'long prose the screen never needs',
 })
@@ -200,6 +201,7 @@ check('the saved run carries what the review concluded, in the few plain fields 
   assert.deepEqual(screenerRunManifest(BROKEN).integrityReview, {
     file: 'thesis_integrity_review.json', verdict: 'Thesis broken', routing: 'watchlist_integrity_broken',
     reviewed_at: '2026-07-01T10:00:00Z', confidence_note: 'The one test built to prove this idea wrong could never be failed.',
+    reviewer: 'screener-thesis-integrity-synthesis', // the check that wrote it: how the screen finds the review's step
   })
 })
 
@@ -208,6 +210,7 @@ check('a re-run review replaces the earlier one: the highest version is the one 
   assert.equal(review?.file, 'thesis_integrity_review_v10.json')
   assert.equal(review?.routing, 'watchlist_integrity_broken')
   assert.equal(review?.confidence_note, null) // no plain sentence was written: the screen falls back, it does not invent one
+  assert.equal(review?.reviewer, null) // nor is an author invented for a review that names none
 })
 
 check('no review, a half-written review and a review with no routing all read as no review', () => {

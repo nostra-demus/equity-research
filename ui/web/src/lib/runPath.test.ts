@@ -16,6 +16,7 @@ function run(calls: Calls, started: string[] = []) {
   const modules: PathModule[] = PIPELINE.map((m) => ({
     name: m.name, label: stageName(m), reportKey: m.name in calls ? `${m.name}/99_${m.name}-synthesis` : null,
     ran: m.name in calls, started: m.name in calls || started.includes(m.name),
+    agents: [`screener-${m.name}-check`, `screener-${m.name}-synthesis`],
   }))
   const routed = Object.fromEntries(Object.entries(calls).map(([mod, route]) => [mod, { route, terminal: isTerminalRoute(route) }]))
   return { modules, routed }
@@ -41,7 +42,7 @@ const GRAB_NOTE = 'The one test built to prove this idea wrong asks for a bigger
 const GRAB_CALLS = { 'signal-gate': 'PROMOTE', 'thesis-structure': 'Proceed', 'edge-definition': 'provisional', 'thesis-integrity': 'watchlist_integrity_broken' }
 const GRAB_FACTS = facts({
   thesisStatus: 'provisional', thesisLocked: true, edgeScore: 67, materiality: 86,
-  review: { routing: 'watchlist_integrity_broken', verdict: 'Thesis broken', note: GRAB_NOTE },
+  review: { routing: 'watchlist_integrity_broken', verdict: 'Thesis broken', note: GRAB_NOTE, reviewer: 'screener-thesis-integrity-synthesis' },
 })
 
 check('an idea the stress test broke ends at that step, is called rejected, and gives the review\'s own sentence', () => {
@@ -58,18 +59,18 @@ check('an idea the stress test broke ends at that step, is called rejected, and 
 })
 
 check('without the review (an older server, or a review with no plain sentence) the reason falls back to plain words, never a guess', () => {
-  for (const review of [null, { routing: 'watchlist_integrity_broken', verdict: 'Thesis broken', note: null }]) {
+  for (const review of [null, { routing: 'watchlist_integrity_broken', verdict: 'Thesis broken', note: null, reviewer: null }]) {
     const p = path(GRAB_CALLS, { ...GRAB_FACTS, review })
     assert.equal(p.chip, 'Rejected in the stress test')
     assert.deepEqual(p.why, { title: 'Why it broke', text: 'The idea broke under its own stress test.', fromReview: false })
   }
   // A review that says something ELSE than where the run stopped is not this stop's reason.
-  const other = path(GRAB_CALLS, { ...GRAB_FACTS, review: { routing: 'Proceed', verdict: 'Survives', note: 'It held.' } })
+  const other = path(GRAB_CALLS, { ...GRAB_FACTS, review: { routing: 'Proceed', verdict: 'Survives', note: 'It held.', reviewer: null } })
   assert.equal(other.why?.fromReview, false)
 })
 
 check('a downgrade is a rejection too, in its own words', () => {
-  const p = path({ ...GRAB_CALLS, 'thesis-integrity': 'watchlist_integrity_downgrade' }, { ...GRAB_FACTS, review: { routing: 'watchlist_integrity_downgrade', verdict: 'Does not survive — downgrade', note: 'Two of its three legs did not hold.' } })
+  const p = path({ ...GRAB_CALLS, 'thesis-integrity': 'watchlist_integrity_downgrade' }, { ...GRAB_FACTS, review: { reviewer: null, routing: 'watchlist_integrity_downgrade', verdict: 'Does not survive — downgrade', note: 'Two of its three legs did not hold.' } })
   assert.equal(p.chip, 'Rejected in the stress test')
   assert.equal(p.steps[3].note, 'The idea did not hold up')
   assert.deepEqual(p.why, { title: 'Why it did not hold up', text: 'Two of its three legs did not hold.', fromReview: true })
@@ -204,6 +205,29 @@ check('the static showcase reads no step calls at all: the saved facts alone sti
   assert.equal(finished.kind, 'backed')
 })
 
+check('a review re-run that rejects an idea after its companies were picked still ends the path at the review\'s own step', () => {
+  const bare = (f: RunFacts) => buildRunPath(run(Object.fromEntries(PIPELINE.map((m) => [m.name, 'x']))).modules, {}, f)
+  const picked = { ...GRAB_FACTS, hasCandidates: true, candidateCount: 5 }
+  // The review names the check that wrote it, so its step is found without any step carrying a call.
+  const p = bare(picked)
+  assert.equal(p.kind, 'rejected')
+  assert.equal(p.stop?.module, 'thesis-integrity')
+  assert.deepEqual(states(p), ['passed', 'passed', 'passed', 'broke', 'unreached'])
+  assert.equal(p.steps[4].note, 'Done before this') // the picks are stale, not the outcome
+  assert.equal(p.why?.text, GRAB_NOTE)
+  // An older server sends no reviewer, and a reviewer that is no check of this pipeline finds no step:
+  // the path ends at the last step that ran, as before. Still rejected, never "early idea".
+  for (const reviewer of [null, 'someone-else']) {
+    const old = bare({ ...picked, review: { ...picked.review!, reviewer } })
+    assert.equal(old.kind, 'rejected')
+    assert.equal(old.chip, 'Rejected in the stress test')
+    assert.equal(old.stop?.module, 'candidate-surfacing')
+  }
+  // A review that let the idea through is not a stop, whoever wrote it.
+  const through = bare({ ...picked, review: { ...picked.review!, routing: 'Proceed' } })
+  assert.equal(through.kind, 'backed')
+})
+
 check('nothing saved yet: no path at all', () => {
   assert.equal(path({}, null).kind, 'empty')
   assert.equal(path({}, facts({})).steps.length, 0)
@@ -228,13 +252,15 @@ check('facts are matched positively: a missing or malformed field is "not known"
     thesisRecord: { meta: { status: 'provisional', locked: true }, M0_6_6: { final_score: 67 } },
     candidates: { candidates: [{}, {}] },
     intake: { headline: '  Grab lifts forecasts  ' },
-    integrityReview: { file: 'thesis_integrity_review.json', verdict: 'Thesis broken', routing: 'watchlist_integrity_broken', reviewed_at: '2026-08-05T00:00:00Z', confidence_note: GRAB_NOTE },
+    integrityReview: { file: 'thesis_integrity_review.json', verdict: 'Thesis broken', routing: 'watchlist_integrity_broken', reviewed_at: '2026-08-05T00:00:00Z', confidence_note: GRAB_NOTE, reviewer: ' screener-thesis-integrity-synthesis ' },
   })!
   assert.deepEqual(full, {
     gateRoute: 'PROMOTE', thesisStatus: 'provisional', thesisLocked: true, hasCandidates: true, candidateCount: 2,
     edgeScore: 67, materiality: 86, headline: 'Grab lifts forecasts',
-    review: { routing: 'watchlist_integrity_broken', verdict: 'Thesis broken', note: GRAB_NOTE },
+    review: { routing: 'watchlist_integrity_broken', verdict: 'Thesis broken', note: GRAB_NOTE, reviewer: 'screener-thesis-integrity-synthesis' },
   })
+  // an older server sends no reviewer: not known, never guessed
+  assert.equal(runFactsOf({ integrityReview: { routing: 'watchlist_integrity_broken', reviewer: 7 } })!.review!.reviewer, null)
   // wrong types never become facts
   const odd = runFactsOf({ signalPayload: { routing: 7, materiality_score: '86' }, thesisRecord: { meta: { status: '', locked: 'yes' }, M0_6_6: { final_score: 670 } }, integrityReview: { confidence_note: 'no routing' } })!
   assert.deepEqual(odd, facts({ gateRoute: null }))

@@ -399,7 +399,10 @@ the same run, and both tell the same ending.
   the rejection in grey. `src/lib/runPath.ts` reads each step's own call in pipeline order, the way the
   server's `deriveSignalState` does: the path ends at the last terminal call; a first-gate hold a person
   ran past is spent; a run that picked its companies is finished. Header, path, lit exit and the Continue
-  button all read that one model.
+  button all read that one model. A step has decided only when its own report is saved or one of its
+  checks ended the run: a "proceed" from a check partway through a step is not "passed". When no step
+  carries a readable call (the static showcase reads none), the saved facts decide, and a rejection by the
+  review ends the path at the step of the check the review names as its `reviewer`.
 - **The reason is the review's own sentence.** `/api/screener/run` carries `integrityReview` (the highest
   version of the run's review file, a few plain fields). Its `confidence_note` is the one line shown. A
   server that does not send it (§5), or a review with no such sentence, falls back to the plain words for
