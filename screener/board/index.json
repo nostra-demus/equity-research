@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T05:36:12Z",
+  "generated_at": "2026-12-29T05:38:21Z",
   "inbox": [
     {
       "inbox_id": "INB-20261229-219",
@@ -787,6 +787,49 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-254",
+      "headline": "'Homeland Or Death, We Will Prevail!': Cuba President Díaz-Canel Leads Hundreds In Havana Protest Against US Military Strikes | Watch",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/world/homeland-or-death-we-will-prevail-cuba-president-daz-canel-leads-hundreds-in-havana-protest-against-us-military-strikes-watch",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T05:13:58Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Escalating tensions and protests following US military strikes in Cuba signal geopolitical instability.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Escalating tensions and protests following US military strikes in Cuba signal geopolitical instability.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1881,55 +1924,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-142",
-      "headline": "Bandhan Bank Reports Cyber Incident, Takes Number Of Affected Indian Lenders To Nine; Jeevansathi, Zwayam Flag Data Breach",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/business/bandhan-bank-reports-cyber-incident-takes-number-of-affected-indian-lenders-to-nine-info-edges-jeevansathi-zwayam-report-data-breach-12524064#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T01:22:12Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Bandhan Bank reports a cyber incident, contributing to a broader trend of data breaches affecting nine Indian lenders.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "Bandhan Bank reports a cyber incident, contributing to a broader trend of data breaches affecting nine Indian lenders.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "cybersecurity"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Bandhan Bank",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -370734,9 +370728,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 5085,
-    "news_picked_today": 346,
-    "news_dropped_today": 3517
+    "news_seen_today": 5191,
+    "news_picked_today": 360,
+    "news_dropped_today": 3609
   },
   "book_momentum": {
     "live_count": 8,
