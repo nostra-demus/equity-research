@@ -204,7 +204,7 @@ These are the enforcement layer — they bind every contributor. Do them once in
 3. Do not turn on GitHub's merge queue while the engine publishes data straight to `main`: every direct push rebuilds the whole queue, which is the same restart problem again.
 4. **Settings → Code security and analysis** — enable for production-level safety:
    - **Dependabot alerts** + **Dependabot security updates**.
-   - **CodeQL** (default setup) — static security analysis on every PR.
+   - **CodeQL** — static security analysis on every PR and code push, and weekly in full, run by `.github/workflows/codeql.yml`. Keep GitHub's own CodeQL **default setup** off: it cannot skip research pushes, and GitHub rejects the workflow's results while it is on.
    - **Secret scanning** + **Push protection**.
 5. Keep **`.github/CODEOWNERS`** to route the right review. Do not claim human Code Owner approval is required unless the active ruleset actually enforces it.
 
