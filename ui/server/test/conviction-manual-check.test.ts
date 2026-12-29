@@ -79,6 +79,7 @@ check('one idea is never checked twice at once, and the claim is given back when
   assert.deepEqual(running(), [chk('a', 1)], 'and the page is told one is running for it')
   assert.equal(refused('a', 1), 'check_running')
   if (!first.ok) return
+  assert.deepEqual([first.thesisId, first.checkpointId], [thesis('a'), chk('a', 1)], 'the claim names the check by the ledger’s ids')
   first.release()
   assert.deepEqual(offered(), [chk('a', 1), chk('b', 1)])
   const second = claimManualCheck(thesis('a'), chk('a', 1))
@@ -141,7 +142,9 @@ check('the route claims before it launches, launches what the person chose, and 
   const refusal = route.indexOf('if (!claim.ok) return reply.code(409)')
   const launch = route.indexOf('await launch({')
   assert.ok(claim >= 0 && claim < refusal && refusal < launch, 'claim, then refuse, then launch')
-  assert.match(route, /kind: 'conviction', thesisId, checkpointId: parsed\.data\.checkpointId/)
+  assert.match(route, /kind: 'conviction', thesisId: claim\.thesisId, checkpointId: claim\.checkpointId/,
+    'the run is started with the ledger’s ids for the claimed check, not with the request’s strings')
+  assert.doesNotMatch(route.slice(launch), /(?<![.\w])thesisId,|checkpointId: parsed/, 'no id from the request reaches the launcher')
   assert.match(route, /provider: parsed\.data\.provider, reasoningLevel: parsed\.data\.reasoningLevel, model: parsed\.data\.model/)
   assert.match(route, /expectedProfileKey: parsed\.data\.expectedProfileKey/)
   assert.match(route, /user, userVia, onTerminal: \(\) => claim\.release\(\)/, 'the claim ends with the run, under the person’s name')

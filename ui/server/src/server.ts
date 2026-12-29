@@ -7592,8 +7592,9 @@ app.post('/api/screener/conviction/:id/check', { config: { rateLimit: { max: 60,
   const claim = claimManualCheck(thesisId, parsed.data.checkpointId)
   if (!claim.ok) return reply.code(409).send({ error: MANUAL_CHECK_REFUSALS[claim.code], code: claim.code })
   try {
+    // the ledger's own ids for the claimed check, never the request's strings
     return await launch({
-      kind: 'conviction', thesisId, checkpointId: parsed.data.checkpointId,
+      kind: 'conviction', thesisId: claim.thesisId, checkpointId: claim.checkpointId,
       provider: parsed.data.provider, reasoningLevel: parsed.data.reasoningLevel, model: parsed.data.model,
       expectedProfileKey: parsed.data.expectedProfileKey,
       user, userVia, onTerminal: () => claim.release() })

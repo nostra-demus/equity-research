@@ -188,24 +188,30 @@ export function manualChecks(): { thesisId: string; checkpointId: string; runnin
  *  running manual check counts toward the loop's concurrency cap. It does not need the loop to be on and
  *  does not draw on its daily cap: those bound unattended spending, and this is one person's own click,
  *  which the tracked launcher still admits or refuses. The caller releases the claim when the run ends
- *  or was never admitted. */
+ *  or was never admitted.
+ *
+ *  What the request sent only PICKS a check, by exact match. The claim answers with the ledger's own ids
+ *  for it, and the caller launches with those, so a string from a request never becomes part of a run's
+ *  folder or command. */
 export function claimManualCheck(thesisId: string, checkpointId: string):
-  | { ok: true; release: () => void }
+  | { ok: true; thesisId: string; checkpointId: string; release: () => void }
   | { ok: false; code: ManualCheckRefusal } {
   const due = dueCheckpoints().find((c) => c.thesisId === thesisId)
   if (!due) return { ok: false, code: 'no_due_check' }
   if (due.checkpointId !== checkpointId) return { ok: false, code: 'check_moved' }
-  if (inflightTheses.has(thesisId) || inflightCheckpoints.has(checkpointId)) return { ok: false, code: 'check_running' }
-  inflightCheckpoints.add(checkpointId)
-  inflightTheses.add(thesisId)
+  if (inflightTheses.has(due.thesisId) || inflightCheckpoints.has(due.checkpointId)) return { ok: false, code: 'check_running' }
+  inflightCheckpoints.add(due.checkpointId)
+  inflightTheses.add(due.thesisId)
   let released = false
   return {
     ok: true,
+    thesisId: due.thesisId,
+    checkpointId: due.checkpointId,
     release: () => {
       if (released) return
       released = true
-      inflightCheckpoints.delete(checkpointId)
-      inflightTheses.delete(thesisId)
+      inflightCheckpoints.delete(due.checkpointId)
+      inflightTheses.delete(due.thesisId)
     },
   }
 }
