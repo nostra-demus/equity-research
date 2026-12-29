@@ -1,8 +1,8 @@
 // The hype cycle drawing rules (lib/hypeCurve.ts). Run: npx tsx src/lib/hypeCurve.test.ts
 import assert from 'node:assert/strict'
 import {
-  ALL_SLOTS, HYPE_BASELINE_Y, HYPE_BOX, PHASE_SPAN, SLOT_T, hypeCurvePath, hypeHeight, hypeLift, hypeX, hypeY, inPhaseOrder, phaseColumnWidths, placeOnCurve,
-  pointedOutLast, slotT,
+  ALL_SLOTS, HYPE_BASELINE_Y, HYPE_BOX, PHASE_SPAN, SLOT_T, hypeCurvePath, hypeHeight, hypeLift, hypeRangePath, hypeX, hypeY, inPhaseOrder, phaseColumnWidths,
+  placeOnCurve, pointedOutLast, slotIndex, slotT,
 } from './hypeCurve'
 import { HYPE_PHASES, HYPE_POSITIONS, type HypePhase } from '../../../shared/theme-board'
 
@@ -101,5 +101,23 @@ assert.deepEqual(order.map((o) => o.id), [2, 4, 1], 'early, then mid, then late;
 const widths = phaseColumnWidths()
 assert.equal(widths.length, 7, 'left margin, five phases, right margin')
 assert.ok(Math.abs(widths.reduce((s, w) => s + w, 0) - HYPE_BOX.width) < 1e-9, 'the columns add up to the full width, so they line up with the phase bands')
+
+// ---- the 15 places in order, and the stretch of the curve between two of them ----
+assert.deepEqual(ALL_SLOTS.map(slotIndex), Array.from({ length: 15 }, (_, i) => i), 'the places count 0 to 14, left to right')
+assert.equal(slotIndex({ phase: 'peak_of_inflated_expectations', position: 'mid' }), 4)
+const peakMid = { phase: 'peak_of_inflated_expectations', position: 'mid' } as const
+const slopeMid = { phase: 'slope_of_enlightenment', position: 'mid' } as const
+const stretch = hypeRangePath(peakMid, slopeMid, 40)!
+const stretchPoints = stretch.split(/[ML]/).filter(Boolean).map((pair) => pair.trim().split(' ').map(Number))
+assert.equal(stretchPoints.length, 41)
+assert.ok(Math.abs(stretchPoints[0][0] - hypeX(slotT('peak_of_inflated_expectations', 'mid'))) < 0.06, 'the stretch starts at the earlier place')
+assert.ok(Math.abs(stretchPoints[40][0] - hypeX(slotT('slope_of_enlightenment', 'mid'))) < 0.06, 'and ends at the later one')
+for (const [x, y] of stretchPoints) {
+  const t = (x - HYPE_BOX.left) / (HYPE_BOX.width - HYPE_BOX.left - HYPE_BOX.right)
+  assert.ok(Math.abs(y - hypeY(t)) < 0.3, 'every point of the stretch lies on the curve, never on a straight line across it')
+}
+assert.ok(Math.max(...stretchPoints.map(([, y]) => y)) > hypeY(slotT('slope_of_enlightenment', 'mid')) + 20, 'so a stretch from the peak to the slope dips through the trough')
+assert.equal(hypeRangePath(peakMid, peakMid), null, 'one place is not a stretch')
+assert.equal(hypeRangePath(slopeMid, peakMid), null, 'a range given the wrong way round draws nothing')
 
 console.log('hypeCurve: ok')
