@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T21:13:01Z",
+  "generated_at": "2026-12-29T21:14:19Z",
   "inbox": [
     {
       "inbox_id": "INB-20261229-662",
@@ -326675,6 +326675,75 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-40df51a831bb",
+      "idea_version": "IDEAV-468be037c9313766",
+      "idea_version_started_at": "2026-12-29T21:13:36Z",
+      "ticker": "FNWD",
+      "company": "Finward Bancorp",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Finward Bancorp is being acquired, which typically results in a premium paid to shareholders.",
+      "why_now": "The merger was announced on December 29, 2026.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 76,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-c250fde0db9c"
+      ],
+      "primary_source_event_id": "EVT-c250fde0db9c",
+      "source_headlines": [
+        "ECA2026-1002 - Information Regarding the Merger of Finward Bancorp (FNWD)"
+      ],
+      "source_headline": "ECA2026-1002 - Information Regarding the Merger of Finward Bancorp (FNWD)",
+      "source_url": "http://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2026-1002",
+      "source_name": "Nasdaq Trader — Current Headlines / Market Alerts",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-29T21:00:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-29T21:13:36Z",
+      "updated_at": "2026-12-29T21:13:36Z",
+      "decay_at": "2026-12-31T09:00:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-336e9c9e4e5f",
       "idea_version": "IDEAV-489c75bb09251bd5",
       "idea_version_started_at": "2026-12-28T19:28:38Z",
@@ -370877,8 +370946,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3754,
-    "live_count": 42,
+    "surfaced_total": 3755,
+    "live_count": 43,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
