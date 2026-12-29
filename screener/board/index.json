@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T19:19:45Z",
+  "generated_at": "2026-12-29T19:28:48Z",
   "inbox": [
     {
       "inbox_id": "INB-20261229-632",
@@ -932,6 +932,55 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-646",
+      "headline": "Indorama Egypt Fertilizers raises Sokhna project investments to $1bn",
+      "headline_en": null,
+      "url": "https://dailynewsegypt.com/2026/12/29/indorama-egypt-fertilizers-raises-sokhna-project-investments-to-1bn/",
+      "source_name": "Daily News Egypt — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T18:38:48Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Indorama Egypt Fertilizers is increasing its Sokhna project investment to $1bn, representing a significant capital expenditure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Indorama Egypt Fertilizers is increasing its Sokhna project investment to $1bn, representing a significant capital expenditure.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Indorama Egypt Fertilizers",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1919,56 +1968,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-415",
-      "headline": "NHAI-Sponsored Raajmarg Infra InvIT Plans ₹7,500 Crore FPO To Acquire Nine Highway Assets, Draft Filing Expected Soon",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/nhai-sponsored-raajmarg-infra-invit-plans-7500-crore-fpo-to-acquire-nine-highway-assets-draft-filing-expected-soon",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T10:46:00Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Raajmarg Infra InvIT plans a ₹7,500 crore FPO to acquire nine highway assets.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Raajmarg Infra InvIT plans a ₹7,500 crore FPO to acquire nine highway assets.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna",
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Raajmarg Infra InvIT",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -370911,9 +370910,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 21227,
-    "news_picked_today": 1693,
-    "news_dropped_today": 13933
+    "news_seen_today": 21309,
+    "news_picked_today": 1705,
+    "news_dropped_today": 14003
   },
   "book_momentum": {
     "live_count": 8,
