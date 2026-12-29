@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T20:35:48Z",
+  "generated_at": "2026-12-29T20:41:04Z",
   "inbox": [
     {
       "inbox_id": "INB-20261229-632",
@@ -883,6 +883,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-661",
+      "headline": "J&J moves forward with $5.5 billion talc settlement",
+      "headline_en": null,
+      "url": "https://www.cbsnews.com/news/johnson-johnson-talc-settlement-ovarian-cancer-claims/",
+      "source_name": "CBS MoneyWatch",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T20:16:12Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "J&J is moving ahead with a $5.5 billion talc settlement, a sized liability; the headline does not say whether this is new or a step in an existing deal, so the surprise element is unclear.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "J&J is moving ahead with a $5.5 billion talc settlement, a sized liability; the headline does not say whether this is new or a step in an existing deal, so the surprise element is unclear.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 13,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Johnson & Johnson",
+          "ticker": "JNJ",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1908,55 +1957,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-424",
-      "headline": "Discounter retailer Poundstretcher on brink of administration",
-      "headline_en": null,
-      "url": "https://www.bbc.co.uk/news/articles/cq999y8ezkxxo?at_medium=RSS&at_campaign=rss",
-      "source_name": "BBC News — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T11:34:35Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Retailer Poundstretcher is on the brink of administration, a major insolvency event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Retailer Poundstretcher is on the brink of administration, a major insolvency event.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Poundstretcher",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -329100,77 +329100,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-f4a0ac692ffe",
-      "idea_version": "IDEAV-16b3c8f7b4057fc0",
-      "idea_version_started_at": "2026-12-28T08:58:36Z",
-      "ticker": "544066",
-      "company": "Sundaram-Clayton Ltd",
-      "exchange": "BSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "SEBI's intervention regarding governance lapses in the appointment of the company secretary creates significant regulatory uncertainty and potential for management turnover or fines.",
-      "why_now": "The exchange issued a formal clarification request on 2026-12-28, and the company's pending response creates immediate headline risk.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 16,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "governance_turnaround",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-bbe9bba31090"
-      ],
-      "primary_source_event_id": "EVT-bbe9bba31090",
-      "source_headlines": [
-        "Sundaram Clayton Limited: The Exchange has sought clarification from Sundaram Clayton Limited with respect to recent news item captioned SEBI Flags Lapses In Sundaram-Clayton's Company Secretary Appointment, Seeks Removal. The response from the Company is awaited."
-      ],
-      "source_headline": "Sundaram Clayton Limited: The Exchange has sought clarification from Sundaram Clayton Limited with respect to recent news item captioned SEBI Flags Lapses In Sundaram-Clayton's Company Secretary Appointment, Seeks Removal. The response from the Company is awaited.",
-      "source_url": "https://www.nseindia.com/companies-listing/corporate-filings-announcements?symbol=SUNCLAY&seq=106899877",
-      "source_name": "BSE / NSE Exchange Filing",
-      "materiality_max": 94,
-      "newest_source_at": "2026-12-28T08:37:05Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-28T08:58:36Z",
-      "updated_at": "2026-12-28T08:58:36Z",
-      "decay_at": "2026-12-29T20:37:05Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-ab82153bc578",
       "idea_version": "IDEAV-f12356ebf5ab8004",
       "idea_version_started_at": "2026-12-29T01:57:54Z",
@@ -332024,6 +331953,77 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-f4a0ac692ffe",
+      "idea_version": "IDEAV-16b3c8f7b4057fc0",
+      "idea_version_started_at": "2026-12-28T08:58:36Z",
+      "ticker": "544066",
+      "company": "Sundaram-Clayton Ltd",
+      "exchange": "BSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "SEBI's intervention regarding governance lapses in the appointment of the company secretary creates significant regulatory uncertainty and potential for management turnover or fines.",
+      "why_now": "The exchange issued a formal clarification request on 2026-12-28, and the company's pending response creates immediate headline risk.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 16,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "governance_turnaround",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-bbe9bba31090"
+      ],
+      "primary_source_event_id": "EVT-bbe9bba31090",
+      "source_headlines": [
+        "Sundaram Clayton Limited: The Exchange has sought clarification from Sundaram Clayton Limited with respect to recent news item captioned SEBI Flags Lapses In Sundaram-Clayton's Company Secretary Appointment, Seeks Removal. The response from the Company is awaited."
+      ],
+      "source_headline": "Sundaram Clayton Limited: The Exchange has sought clarification from Sundaram Clayton Limited with respect to recent news item captioned SEBI Flags Lapses In Sundaram-Clayton's Company Secretary Appointment, Seeks Removal. The response from the Company is awaited.",
+      "source_url": "https://www.nseindia.com/companies-listing/corporate-filings-announcements?symbol=SUNCLAY&seq=106899877",
+      "source_name": "BSE / NSE Exchange Filing",
+      "materiality_max": 94,
+      "newest_source_at": "2026-12-28T08:37:05Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-28T08:58:36Z",
+      "updated_at": "2026-12-28T08:58:36Z",
+      "decay_at": "2026-12-29T20:37:05Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-68ad580c40b0",
       "idea_version": "IDEAV-47b1707c52d48488",
       "idea_version_started_at": "2026-12-28T05:39:53Z",
@@ -333909,9 +333909,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 557,
+    "total_count": 558,
     "shown_count": 497,
-    "hidden_count": 60,
+    "hidden_count": 61,
     "side_counts": {
       "long": {
         "total_count": 281,
@@ -333919,9 +333919,9 @@
         "hidden_count": 31
       },
       "short": {
-        "total_count": 279,
+        "total_count": 280,
         "shown_count": 250,
-        "hidden_count": 29
+        "hidden_count": 30
       }
     },
     "retention": {
@@ -333940,6 +333940,80 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-f4a0ac692ffe",
+        "idea_version": "IDEAV-16b3c8f7b4057fc0",
+        "idea_version_started_at": "2026-12-28T08:58:36Z",
+        "ticker": "544066",
+        "company": "Sundaram-Clayton Ltd",
+        "exchange": "BSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "SEBI's intervention regarding governance lapses in the appointment of the company secretary creates significant regulatory uncertainty and potential for management turnover or fines.",
+        "why_now": "The exchange issued a formal clarification request on 2026-12-28, and the company's pending response creates immediate headline risk.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 16,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "governance_turnaround",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-bbe9bba31090"
+        ],
+        "primary_source_event_id": "EVT-bbe9bba31090",
+        "source_headlines": [
+          "Sundaram Clayton Limited: The Exchange has sought clarification from Sundaram Clayton Limited with respect to recent news item captioned SEBI Flags Lapses In Sundaram-Clayton's Company Secretary Appointment, Seeks Removal. The response from the Company is awaited."
+        ],
+        "source_headline": "Sundaram Clayton Limited: The Exchange has sought clarification from Sundaram Clayton Limited with respect to recent news item captioned SEBI Flags Lapses In Sundaram-Clayton's Company Secretary Appointment, Seeks Removal. The response from the Company is awaited.",
+        "source_url": "https://www.nseindia.com/companies-listing/corporate-filings-announcements?symbol=SUNCLAY&seq=106899877",
+        "source_name": "BSE / NSE Exchange Filing",
+        "materiality_max": 94,
+        "newest_source_at": "2026-12-28T08:37:05Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-28T08:58:36Z",
+        "updated_at": "2026-12-28T08:58:36Z",
+        "decay_at": "2026-12-29T20:37:05Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-29T20:37:05Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-efd5a3f6ec78",
         "idea_version": "IDEAV-69fffb7fdfdc96c5",
@@ -370800,87 +370874,12 @@
         "archived_at": "2026-12-13T03:26:17Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-2e922cb72f4a",
-        "idea_version": "IDEAV-6f836cf42d29b703",
-        "idea_version_started_at": "2026-12-10T04:24:24Z",
-        "ticker": "SAIL",
-        "company": "Steel Authority of India",
-        "exchange": "NSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "Government share sale of up to 7% creates significant equity supply and downward price pressure.",
-        "why_now": "Announced on December 10, 2026.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-81f014d25886"
-        ],
-        "primary_source_event_id": "EVT-81f014d25886",
-        "source_headlines": [
-          "Govt to sell up to 7% in SAIL for Rs 4,280 crore"
-        ],
-        "source_headline": "Govt to sell up to 7% in SAIL for Rs 4,280 crore",
-        "source_url": "https://timesofindia.indiatimes.com/business/india-business/govt-to-sell-up-to-7-in-sail-for-rs-4280-crore/articleshow/136608560.cms",
-        "source_name": "The Times of India (Business)",
-        "materiality_max": 98,
-        "newest_source_at": "2026-12-10T01:43:53Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-10T04:24:24Z",
-        "updated_at": "2026-12-10T04:24:24Z",
-        "decay_at": "2026-12-11T13:43:53Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-13T01:58:38Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3754,
-    "live_count": 43,
+    "live_count": 42,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -370899,9 +370898,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 23104,
-    "news_picked_today": 1744,
-    "news_dropped_today": 15601
+    "news_seen_today": 23242,
+    "news_picked_today": 1751,
+    "news_dropped_today": 15732
   },
   "book_momentum": {
     "live_count": 8,
