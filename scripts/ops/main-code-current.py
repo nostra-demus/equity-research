@@ -13,9 +13,9 @@ of their trees is the same Git object, so one small API read per commit answers 
 
 ``--head SHA`` answers for one pull request, when its CI ends. ``--open-pulls`` answers for all of them: when
 code lands on ``main``, and on a timer. A pull request that cannot be answered is marked ``error``, which
-blocks it like a failure does, so an old pass never outlives a check that broke. The timer then replaces
-that mark, and repairs whatever a run that never started left behind. A status is only posted when it
-changes, because GitHub keeps at most 1,000 of them per commit.
+blocks it like a failure does, so an old pass never outlives a check that broke. The same run then asks again
+for a few minutes, because GitHub starts timers late, often by hours: the timer is only there for a run that
+never started. A status is only posted when it changes, because GitHub keeps at most 1,000 of them per commit.
 """
 
 from __future__ import annotations
@@ -38,6 +38,7 @@ REPOSITORY_RE = re.compile(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\Z")
 MAX_DESCRIPTION = 140
 API_ATTEMPTS = 4
 SETTLE_ATTEMPTS = 5
+ASK_AGAIN_AFTER = (20, 60, 120)  # seconds; the workflow's own limit is ten minutes
 
 Api = Callable[..., Any]
 Entries = dict[str, tuple[str, str]]
@@ -158,7 +159,7 @@ class CodeCurrency:
         except RuntimeError as error:
             print(f"::error::{head}: {error}", file=sys.stderr)
         try:
-            self.post(head, "error", "Could not compare this branch with main. It is tried again every 15 minutes.")
+            self.post(head, "error", "Could not compare this branch with main. If this stays, re-run this branch's CI.")
         except RuntimeError as error:
             print(f"::error::{head}: could not be blocked either: {error}", file=sys.stderr)
         return False
@@ -182,8 +183,18 @@ def main(argv: list[str] | None = None) -> int:
     target.add_argument("--open-pulls", action="store_true", help="every open pull request into main")
     args = parser.parse_args(argv)
     checker = CodeCurrency(os.environ["GITHUB_REPOSITORY"], target_url=os.environ.get("RUN_URL", ""))
-    heads = [args.head] if args.head else checker.open_pulls()
-    return 0 if all([checker.answer(head) for head in heads]) else 1  # a list: one bad branch never stops the rest
+    unanswered = [args.head] if args.head else None  # None: the open pull requests are not listed yet
+    for wait in (0, *ASK_AGAIN_AFTER):
+        time.sleep(wait)
+        try:
+            heads = checker.open_pulls() if unanswered is None else unanswered
+        except RuntimeError as error:
+            print(f"::error::{error}", file=sys.stderr)
+            continue
+        unanswered = [head for head in heads if not checker.answer(head)]
+        if not unanswered:
+            return 0
+    return 1
 
 
 if __name__ == "__main__":

@@ -161,9 +161,23 @@ github.push("code", ui="ui2")
 github.broken = {f"statuses/{first}", f"compare/{github.main}...{second}"}
 os.environ["GITHUB_REPOSITORY"] = REPO
 real, mcc.CodeCurrency = mcc.CodeCurrency, lambda repository, target_url="": checker
+waits: list[int] = []
+real_sleep, mcc.time.sleep = mcc.time.sleep, waits.append
 assert mcc.main(["--open-pulls"]) == 1
-mcc.CodeCurrency = real
 assert [github.state(one) for one in (first, second, third)] == [None, "error", "failure"], github.statuses
+assert waits == [0, *mcc.ASK_AGAIN_AFTER] and sum(waits) < 300, waits
+
+# GitHub recovering while the run is still going puts the truth back in that same run, and only then stops asking.
+# That includes not being able to list the pull requests at all, which would leave every old pass standing.
+mcc.time.sleep = lambda seconds: (waits.append(seconds), len(waits) == 3 and github.broken.clear())
+for broken in (github.broken, {"pulls?"}):
+    waits.clear()
+    github.broken = set(broken)
+    github.push(f"more-code-{len(broken)}", ui=f"ui-{len(broken)}")
+    github.statuses = {one: {"state": "success"} for one in (first, second, third)}
+    assert mcc.main(["--open-pulls"]) == 0 and len(waits) == 3, waits
+    assert [github.state(one) for one in (first, second, third)] == ["failure"] * 3, github.statuses
+mcc.CodeCurrency, mcc.time.sleep = real, real_sleep
 
 # More than one page of open pull requests is read in full.
 github.open = [sha(f"p{number}") for number in range(205)]
@@ -199,5 +213,12 @@ assert "pull_request_target" not in workflow and "ref:" not in workflow
 assert re.search(r'^    - cron: "\d+,\d+,\d+,\d+ \* \* \* \*"$', workflow, re.M), "a missed run must repair itself"
 assert 'workflows: ["CI"]' in workflow and (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8").startswith("name: CI\n")
 assert "statuses: write" in workflow and "contents: write" not in workflow
+
+# Nothing a pull request waits for can freeze: a stalled download is dropped, and every job has a time limit.
+for text in (workflow, scan, (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")):
+    before, jobs = text.split("\njobs:\n")
+    assert "\n  GIT_HTTP_LOW_SPEED_LIMIT: 1000\n  GIT_HTTP_LOW_SPEED_TIME: 30\n" in before
+    assert len(re.findall(r"^    timeout-minutes: \d+$", jobs, re.M)) == len(re.findall(r"^  [a-z-]+:$", jobs, re.M)) > 0
+    assert len(re.findall(r"\bgit (?:-c \S+ )?fetch ", jobs)) == jobs.count("fetch || fetch\n"), "a dropped download is tried again"
 
 print("test-main-code-current.py: data never makes a branch stale, code always does, and races end on the truth")
