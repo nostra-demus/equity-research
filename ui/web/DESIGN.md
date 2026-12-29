@@ -95,13 +95,19 @@ Every async surface ships all three from its first version:
 - **Empty** — honest: name what was searched or filtered and what would fill it. "No events match
   scope: filings" beats "Nothing here".
 - **Error** — recoverable: say what failed and give a retry affordance.
-- **The full-width bar means "you cannot use the cockpit right now"**: the engine is unreachable, your
-  connection dropped, your sign-in expired. Nothing else gets one. Our own upkeep belongs in the Status
-  menu (`upkeepNote`): the small dot turns red and the menu says what is wrong, in plain words.
-  - Shipping a new version is silent, whatever the watcher reports: every merge waits a few minutes for
-    checks and a build, and nobody using the cockpit can act on that. It is mentioned only after 30
-    minutes (`UPDATE_STUCK_MS`).
-  - A data feed that stopped is mentioned there, and the screen that uses the data says how old it is.
+- **A message is for the person who can act on it.** Someone using the cockpit is told what they can do
+  something about, and how old or incomplete the numbers in front of them are. How the app is being run
+  (a release, a feed job, the scanner's queue, a provider on hold) is never put in front of them: no bar,
+  no button that changes its words, no coloured dot or count. It is written down where whoever looks after
+  the app goes looking: the Status menu (`upkeepNote`) and the News scanner panel.
+  - The full-width bar and the red Status dot mean "you cannot use the cockpit right now": the engine is
+    unreachable, your connection dropped, your sign-in expired. Nothing else gets either.
+  - Shipping a new version is silent. An open tab moves to it by itself at a moment nobody would notice
+    (`lib/freshVersion.ts`) and comes back to the same place. A panel whose store flag ends in `Open` holds
+    that off while it is open, with nothing to wire; unsent text and work in flight always do.
+  - A release that is stuck is mentioned in the Status menu only after 30 minutes (`UPDATE_STUCK_MS`).
+  - A data feed that stopped is mentioned there too, and the screen that uses the data says how old it is
+    or why a comparison is missing, without repair steps.
 - Degraded results (fallback provider, partial fetch) are never cached as final — refetch on the
   next natural trigger.
 - Background refresh keeps the last successful content mounted. Only an explicit lane/filter change

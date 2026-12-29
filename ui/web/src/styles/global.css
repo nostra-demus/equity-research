@@ -88,10 +88,8 @@ a { color: inherit; }
 .barmenu { position: relative; }
 .barmenu__trigger { display: inline-flex; align-items: center; gap: 7px; }
 .barmenu__trigger > span:last-child { color: var(--text-faint); font-size: 9px; }
-.barmenu__trigger em { min-width: 21px; padding: 1px 5px; border-radius: var(--r-pill); color: var(--accent-bright); background: var(--accent-wash); font-size: 8.5px; font-style: normal; text-align: center; }
 .barmenu__trigger--alert { border-color: var(--accent-deep); }
 .barmenu__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--good); box-shadow: 0 0 6px color-mix(in srgb, var(--good) 55%, transparent); }
-.barmenu__dot.is-updating { background: var(--accent); box-shadow: none; }
 .barmenu__dot.is-bad { background: var(--bad); box-shadow: 0 0 6px color-mix(in srgb, var(--bad) 55%, transparent); }
 .barmenu__panel { position: absolute; top: 41px; right: 0; z-index: 45; width: 292px; padding: 7px; border: 1px solid var(--hairline-strong); border-radius: var(--r-lg); background: var(--surface-1); box-shadow: var(--shadow-2); animation: dlmenu-in 160ms var(--ease-out) both; }
 .barmenu__panel[hidden] { display: none; }
@@ -3104,10 +3102,8 @@ a { color: inherit; }
 .evrail__scandot--live { background: var(--live); box-shadow: 0 0 6px var(--live); animation: evpulse 1.9s var(--ease-out) infinite; }
 @media (prefers-reduced-motion: reduce) { .evrail__scandot--live { animation: none; } }
 
-/* ---- scan status: what the scanner is doing right now (rail strip + watch-live block) ---- */
-.scanstat { display: flex; flex-direction: column; gap: 3px; margin-top: 6px; font-variant-numeric: tabular-nums; }
-.scanstat--rail { font-size: 10.5px; }
-.scanstat--panel { font-size: 11.5px; margin-top: 4px; gap: 4px; }
+/* ---- scan status: what the scanner is doing right now (the watch-live block) ---- */
+.scanstat { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; font-size: 11.5px; font-variant-numeric: tabular-nums; }
 .scanstat__row { display: flex; align-items: center; gap: 6px; }
 .scanstat__pulse { width: 6px; height: 6px; border-radius: 50%; background: var(--text-faint); flex-shrink: 0; transition: background var(--dur-fast) var(--ease-out); }
 .scanstat__pulse--on { background: var(--live); box-shadow: 0 0 6px var(--live); animation: evpulse 1.6s var(--ease-out) infinite; }
@@ -3117,24 +3113,8 @@ a { color: inherit; }
 .scanstat__last { color: var(--text-faint); }
 .scanstat__last b { color: var(--text-muted); font-weight: 600; }
 .scanstat__last .scanstat__kept { color: var(--accent-bright); }
-/* LOCAL primary brain readout in the EVENTS strip / watch-live — the live token throughput of the unlimited $0
-   model. Azure to match its provider token; flips to the warning colour when the box is offline. */
-.scanstat__local { display: flex; align-items: center; gap: 6px; color: var(--provider-local); }
-.scanstat__local b { color: var(--provider-local); font-weight: 700; }
-.scanstat__local--down, .scanstat__local--down b { color: var(--bad); }
-.scanstat__localdot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; background: var(--text-faint); }
-.scanstat__localdot[data-tone="live"] { background: var(--provider-local); box-shadow: 0 0 6px color-mix(in srgb, var(--provider-local) 60%, transparent); }
-.scanstat__localdot[data-tone="bad"] { background: var(--bad); box-shadow: 0 0 6px color-mix(in srgb, var(--bad) 55%, transparent); }
-.scanstat__localinf { opacity: 0.6; }
 .scanstat__loglocal { color: var(--provider-local); }
 .scanstat__loglocal--down { color: var(--bad); }
-/* the warning row — the "988 items not scored (LLM hiccup)" note the cockpit used to hide entirely */
-.scanstat__note {
-  display: flex; align-items: baseline; gap: 5px;
-  color: var(--warn, #d8a656); font-size: 10.5px; line-height: 1.35;
-  background: color-mix(in srgb, var(--warn, #d8a656) 10%, transparent);
-  border-radius: var(--r-sm); padding: 3px 7px; margin-top: 1px;
-}
 .scanstat__sources { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
 .scanstat__src {
   display: inline-flex; align-items: center; gap: 5px; padding: 1px 8px; border-radius: var(--r-pill);

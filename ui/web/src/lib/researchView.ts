@@ -37,6 +37,8 @@ export function normalizeStoredView(raw: unknown): ResearchView {
   return VIEWS.includes(raw as ResearchView) ? (raw as ResearchView) : 'constellation'
 }
 
+export const isResearchView = (v: unknown): v is ResearchView => VIEWS.includes(v as ResearchView)
+
 /** Which views are worth remembering between visits. The cross-company views are not (see above). */
 export function isPersistableView(v: ResearchView): boolean {
   return !CROSS_COMPANY.includes(v)

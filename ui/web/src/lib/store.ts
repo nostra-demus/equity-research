@@ -6,7 +6,8 @@ import { api, ensureMode, EXACT_DECISION_LAUNCH_CONTRACT, isQueuedLaunchResponse
 import type { ArchiveQuery, FeedFacets, SearchCursor } from './api'
 import { downstreamCascade, type CascadeNode } from './cascade'
 import { moduleLabel, preferRunRoot, resolveVerdict } from './format'
-import { coerceViewForWebgl, isPersistableView, normalizeStoredView, type ResearchView } from './researchView'
+import { coerceViewForWebgl, isPersistableView, isResearchView, normalizeStoredView, type ResearchView } from './researchView'
+import { isNewerVersion, reloadIfUnnoticed, reloadNow, takeSavedPlace, watchPresence, type Place } from './freshVersion'
 import type { WatchMessagesRead, WatchRowInput, WatchlistRead } from './types'
 import { displayHeadline, originalHeadline, plainRoute, plainStage } from './plain'
 import type { Theme, ThemesIndex, ThemeCompilerHealth, ThemeDetail, ThemeBrief, ThemeFormationQueue, ThemeRemoval } from './themes'
@@ -715,6 +716,9 @@ interface State {
   // deploymentLag, only updated on a proven-`ok` poll so a transient miss does not blank out the last
   // known reading.
   marketFeed: MarketFeedStatus | null
+  // The engine serves a newer web app than this tab runs, and no unnoticed moment to reload has come yet.
+  newVersionReady: boolean
+  reloadToNewVersion: () => void
   healthFailCount: number
   lastHealthOkAt: number | null
   staticMode: boolean
@@ -1419,6 +1423,7 @@ async function discoverSwarms(staticMode: boolean): Promise<void> {
       if (useStore.getState().activeSwarm === 'screener' && activeSwarm !== 'screener') invalidateScreenerBootstrap()
       useStore.setState({ swarms, activeSwarm })
       if (activeSwarm === 'screener') void useStore.getState().scInit()
+      returnToSavedPlace()
     } catch (error) {
       if (shouldPreserveSwarmDiscovery(staticMode, error)) {
         // Keep the live HTML marker's screener seed. A transient failure or expired session is absence
@@ -1438,6 +1443,25 @@ async function discoverSwarms(staticMode: boolean): Promise<void> {
   } finally {
     if (swarmDiscoveryPromise === attempt) swarmDiscoveryPromise = null
   }
+}
+
+const placeOf = (s: State): Place => ({
+  swarm: s.activeSwarm, ticker: s.selectedTicker, runRoot: s.requestedResearchRun, view: s.researchView, activityOpen: s.activityOpen,
+})
+
+/** After this tab reloaded itself onto a newer version, put the person back where they were. */
+function returnToSavedPlace(): void {
+  const place = takeSavedPlace()
+  if (!place) return
+  const { swarms, activeSwarm, webglOK, _enterSwarm, selectTicker, openActivity } = useStore.getState()
+  if (!swarms.some((swarm) => swarm.id === place.swarm)) return
+  if (isResearchView(place.view)) useStore.setState({ researchView: coerceViewForWebgl(place.view, webglOK) })
+  if (place.swarm !== activeSwarm) {
+    useStore.setState({ activeSwarm: place.swarm })
+    _enterSwarm(place.swarm)
+  }
+  if (place.ticker) void selectTicker(place.ticker, place.runRoot ?? undefined).catch(() => {})
+  if (place.activityOpen) openActivity()
 }
 
 function clearScreenerInitRetry(): void {
@@ -1768,6 +1792,7 @@ export const useStore = create<State>((set, get) => ({
   health: 'connecting',
   deploymentLag: null,
   marketFeed: null,
+  newVersionReady: false,
   healthFailCount: 0,
   lastHealthOkAt: null,
   staticMode: false,
@@ -4676,6 +4701,7 @@ export const useStore = create<State>((set, get) => ({
       healthListenersBound = true
       // bring EVERYTHING back to live the instant the visitor's network returns or the tab refocuses —
       // health probe + scanner status + a news-stream reconnect, not just the health probe.
+      watchPresence()
       window.addEventListener('online', () => get().revive())
       window.addEventListener('offline', () => set({ health: 'your-network', connected: false, newsStreamOnline: false }))
       document.addEventListener('visibilitychange', () => { if (!document.hidden) get().revive() })
@@ -4690,6 +4716,8 @@ export const useStore = create<State>((set, get) => ({
     healthAbort?.abort()
     healthAbort = null
   },
+
+  reloadToNewVersion: () => reloadNow(placeOf(get())),
 
   checkHealthNow: async () => {
     if (!healthLoopRunning) return
@@ -4712,6 +4740,7 @@ export const useStore = create<State>((set, get) => ({
     let deploymentPending = false
     let deploymentLag: DeploymentLag | null = null
     let marketFeed: MarketFeedStatus | null = null
+    let servedVersion: unknown = null
     try {
       // Access redirects an expired session to another origin. Following that redirect makes the
       // browser throw a CORS error before we can identify sign-in expiry; manual keeps it observable.
@@ -4723,6 +4752,7 @@ export const useStore = create<State>((set, get) => ({
         const j = await r.json().catch(() => null)
         outcome = j && j.ok === true ? 'ok' : 'engine' // {ok:true}=live; {ok:false}=worker offline marker
         deploymentPending = outcome === 'ok' && j?.deploymentPending === true
+        servedVersion = outcome === 'ok' ? j?.webBuild : null
         const deployment = j?.deployment
         if (outcome === 'ok' && deployment?.status === 'pending'
           && typeof deployment.targetSha === 'string' && /^[0-9a-f]{40}(?:[0-9a-f]{24})?$/.test(deployment.targetSha)
@@ -4770,7 +4800,12 @@ export const useStore = create<State>((set, get) => ({
       // Every proven-healthy poll repairs ONLY missing bootstrap pieces. This must not depend on a health
       // transition: /api/swarms can return an auth response while health was already online. The health
       // cadence bounds these attempts, and the underlying calls coalesce.
-      if (!deploymentPending) healMissingLiveBootstrap('health', reconnected)
+      if (!deploymentPending) {
+        healMissingLiveBootstrap('health', reconnected)
+        const newer = isNewerVersion(servedVersion)
+        set({ newVersionReady: newer })
+        if (newer) reloadIfUnnoticed(servedVersion as string, get() as unknown as Record<string, unknown>, placeOf(get()))
+      }
     } else if (outcome === 'session') {
       outageStartedAt = 0 // an Access/session issue, not an engine outage
       clearSwarmDiscoveryRetry() // sign-in recovery owns the next attempt; never hammer Access every 3s

@@ -168,24 +168,63 @@ test('new admission attention reveals Activity once, while subsequent polling pr
   await expect(page.locator('.adock')).toBeHidden()
 })
 
-test('our own upkeep never puts a bar across the page; a real problem shows inside the Status menu', async ({ page }) => {
+test('people see a message only when they can act on it; upkeep is written down inside the Status menu', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
-  const setUpdate = (reason: string, waitedMinutes: number) => page.evaluate(async ([reason, minutes]) => {
+  const set = (state: Record<string, unknown>) => page.evaluate(async (state) => {
     const { useStore } = await import('/src/lib/store.ts')
-    useStore.setState({ health: 'online', deploymentLag: { targetSha: 'a'.repeat(40), deployedSha: 'b'.repeat(40),
-      pendingSince: Date.now() - Number(minutes) * 60_000, checkedAt: Date.now(), reason: String(reason) } })
-  }, [reason, waitedMinutes] as const)
+    useStore.setState(state)
+  }, state)
+  const waiting = (reason: string, minutes: number) => ({ health: 'online', marketFeed: null, deploymentLag: {
+    targetSha: 'a'.repeat(40), deployedSha: 'b'.repeat(40), pendingSince: Date.now() - minutes * 60_000, checkedAt: Date.now(), reason } })
+  // A scanner with work left over, a provider on hold, and the note its last look left behind.
+  const newsStatus = { enabled: true, running: false, intervalMin: 5, model: 'm', rssEnabled: true, lastCycleAt: new Date().toISOString(), nextCycleAt: null,
+    lastNote: 'cycle error: provider timed out', budget: { requests: 0, tokens: 0, reqCap: 0, tokenCap: 0 }, backlog: { count: 27 },
+    today: { read: 40, kept: 9, dropped: 31, cycles: 5, durablyCommitted: true, totalsLowerBound: true, incompleteCycles: 1 },
+    local: { model: 'm', tokens: 0, requests: 0, health: 'cooling', cooldownRemainingMs: 60_000 } }
   const bar = page.locator('.offlinebar')
   const trigger = page.locator('.barmenu__trigger', { hasText: 'Status' })
-  await trigger.click()
   const pill = page.locator('.estatus')
-
-  await setUpdate('ci_not_green', 1)
+  const note = page.locator('.barmenu__note')
+  await trigger.click()
+  await set({ ...waiting('ci_not_green', 1), newsStatus })
   await expect(pill).toHaveText('Live')
-  await expect(bar).toHaveCount(0)
+  await expect(note).toHaveCount(0)
+  const calm = await trigger.evaluate((el) => el.outerHTML)
 
-  // The dot must LOOK different once stuck, in every theme and swarm (the healthy dot is the accent colour).
-  // Polled, because even a clamped colour transition reports the previous colour for one frame.
+  // None of our own upkeep changes the button or puts a bar on the page. The menu says what it is.
+  for (const reason of ['ci_not_green', 'dirty_nondata', 'local_diverged', 'build_failed', 'audit_pending', 'observed']) {
+    await set(waiting(reason, 95))
+    await expect(pill).toHaveText(/^Live · update /)
+    await expect(note).toContainText('The app works normally, but its newest version has waited 1h 35m.')
+    await within(page, note)
+    expect(await trigger.evaluate((el) => el.outerHTML), reason).toBe(calm)
+    await expect(bar).toHaveCount(0)
+  }
+  for (const state of ['stale', 'missing'] as const) {
+    await set({ health: 'online', deploymentLag: null, marketFeed: { state, detail: 'SP500 stops at 2026-09-09.' } })
+    await expect(pill).toHaveText(/^Live · index prices /)
+    await expect(note).toContainText('SP500 stops at 2026-09-09.')
+    await within(page, note)
+    expect(await trigger.evaluate((el) => el.outerHTML), state).toBe(calm)
+    await expect(bar).toHaveCount(0)
+  }
+  await set({ health: 'updating', marketFeed: null })
+  await expect(pill).toHaveText('Updating…')
+  expect(await trigger.evaluate((el) => el.outerHTML), 'updating').toBe(calm)
+
+  // The events panel says how fresh the list is and what was read. How the scanner is coping stays out of it.
+  await page.evaluate(async (newsStatus) => {
+    const { useStore } = await import('/src/lib/store.ts')
+    useStore.setState({ health: 'online', activeSwarm: 'screener', scInit: async () => {}, scEnsureNewsStream: async () => {}, refreshNewsStatus: async () => {}, newsStatus: newsStatus as never })
+  }, newsStatus)
+  const events = page.locator('.evrail__head')
+  await expect(events).toContainText('Watching · last look 0m ago')
+  await expect(events).toContainText('today · at least 40 checked · at least 9 kept · at least 31 ignored')
+  await expect(events).not.toContainText(/timed out|provider|backlog|did not finish|⚠/i)
+
+  // What the person can act on, or needs to know because nothing works: the dot turns red in every theme and
+  // swarm (the healthy dot is the accent colour) and the bar says it. Polled, because even a clamped colour
+  // transition reports the previous colour for one frame.
   const dotIsRed = () => trigger.locator('.barmenu__dot').evaluate((el) => {
     const probe = document.createElement('i')
     probe.style.cssText = 'transition: none; background: var(--bad)'
@@ -195,41 +234,53 @@ test('our own upkeep never puts a bar across the page; a real problem shows insi
     return getComputedStyle(el).backgroundColor === red
   })
   for (const theme of ['dark', 'light']) for (const swarm of ['research', 'commodity', 'screener']) {
-    await page.evaluate(async ([theme, activeSwarm]) => {
-      const { useStore } = await import('/src/lib/store.ts')
-      useStore.setState({ activeSwarm, scInit: async () => {}, scEnsureNewsStream: async () => {} })
-      document.documentElement.dataset.theme = theme
-    }, [theme, swarm])
-    await setUpdate('ci_not_green', 1)
-    await expect(pill).toHaveText('Live')
+    await page.evaluate((theme) => { document.documentElement.dataset.theme = theme }, theme)
+    await set({ activeSwarm: swarm, health: 'online' })
     await expect.poll(dotIsRed, `${theme} ${swarm} healthy`).toBe(false)
-    await setUpdate('ci_not_green', 95)
-    await expect(pill).toHaveText('Live · update waiting')
-    await expect.poll(dotIsRed, `${theme} ${swarm} stuck`).toBe(true)
+    await set({ health: 'engine-offline' })
+    await expect.poll(dotIsRed, `${theme} ${swarm} offline`).toBe(true)
+    await expect(bar).toContainText('Engine offline')
   }
+})
 
-  for (const reason of ['ci_not_green', 'dirty_nondata', 'local_diverged', 'build_failed', 'audit_pending', 'observed']) {
-    await setUpdate(reason, 95)
-    await expect(pill).toHaveText(/^Live · update /)
-    await expect(page.locator('.barmenu__note')).toContainText('The app works normally, but its newest version has waited 1h 35m.')
-    await within(page, page.locator('.barmenu__note'))
-    await expect(bar).toHaveCount(0)
-  }
+test('a tab on an old version moves to the new one when nobody would notice, and comes back to the same place', async ({ page }) => {
+  // The page is "old" until it has reloaded once for the served version, like a real release.
+  await page.addInitScript(() => {
+    Object.assign(window, { __ENGINE_LIVE__: true, __WEB_BUILD__: sessionStorage.getItem('nsw.reload.for') ?? 'old' })
+  })
+  let pending = false
+  await page.route('**/api/health', (route) => route.fulfill({ json: { ok: true, webBuild: 'new', deploymentPending: pending } }))
+  await page.route('**/api/swarms', (route) => route.fulfill({ json: [
+    { id: 'research', label: 'Research', unit: 'ticker', order: 1, layout: 'constellation' },
+    { id: 'commodity', label: 'Commodity', unit: 'commodity', order: 2, layout: 'constellation' } ] }))
+  await page.goto('/')
+  const version = () => page.evaluate(() => (window as Window & { __WEB_BUILD__?: string }).__WEB_BUILD__).catch(() => 'reloading')
+  const check = () => page.evaluate(async () => { const { useStore } = await import('/src/lib/store.ts'); await useStore.getState()._tickHealth() }).catch(() => {})
+  const hide = (hidden: boolean) => page.evaluate((hidden) => {
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => hidden })
+    document.dispatchEvent(new Event('visibilitychange'))
+  }, hidden)
+  await expect.poll(() => page.evaluate(async () => (await import('/src/lib/store.ts')).useStore.getState().swarms.length)).toBe(2)
+  await page.evaluate(async () => {
+    const { useStore } = await import('/src/lib/store.ts')
+    useStore.setState({ activeSwarm: 'commodity', constellationSwarm: 'commodity', selectedTicker: 'GOLD', openOutput: { title: 'Gold thesis', body: '# Gold' } })
+  })
 
-  // The same for a price feed that stopped.
-  for (const state of ['stale', 'missing'] as const) {
-    await page.evaluate(async (state) => {
-      const { useStore } = await import('/src/lib/store.ts')
-      useStore.setState({ health: 'online', deploymentLag: null, marketFeed: { state, detail: 'SP500 stops at 2026-09-09.' } })
-    }, state)
-    await expect(pill).toHaveText(/^Live · index prices /)
-    await expect(page.locator('.barmenu__note')).toContainText('SP500 stops at 2026-09-09.')
-    await within(page, page.locator('.barmenu__note'))
-    await expect.poll(dotIsRed, state).toBe(true)
-    await expect(bar).toHaveCount(0)
-  }
+  // In use: the tab stays as it is, and the menu offers the reload.
+  await check()
+  await page.locator('.barmenu__trigger', { hasText: 'Status' }).click()
+  await expect(page.getByRole('button', { name: /Load the newest version/ })).toBeVisible()
+  // A report left open holds it off even when the tab is hidden, and so does an update still being installed.
+  await hide(true); await check()
+  expect(await version()).toBe('old')
+  await page.evaluate(async () => { const { useStore } = await import('/src/lib/store.ts'); useStore.setState({ openOutput: null }) })
+  pending = true; await check()
+  expect(await version()).toBe('old')
 
-  // The bar itself still works for a problem the person looking at the page can see.
-  await page.evaluate(async () => { const { useStore } = await import('/src/lib/store.ts'); useStore.setState({ health: 'engine-offline' }) })
-  await expect(bar).toContainText('Engine offline')
+  pending = false; await check()
+  await expect.poll(version).toBe('new')
+  await expect.poll(() => page.evaluate(async () => {
+    const s = (await import('/src/lib/store.ts')).useStore.getState()
+    return `${s.activeSwarm} ${s.selectedTicker} ${s.newVersionReady}`
+  })).toBe('commodity GOLD false')
 })

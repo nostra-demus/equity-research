@@ -1305,14 +1305,11 @@ export function Performance({ perf, cashShare }: { perf: PortfolioPerformance; c
           perf.periods.some((p) => p.benchmark !== null) ? (
             <div className="fundbook__foot">
               No SINCE-INCEPTION benchmark comparison: {bm.unavailable}. The periods above still compare
-              where the feed covers that shorter window. Drop daily closes for <b>{bm.symbol}</b> into
-              <b> data/_market/&lt;provider&gt;/</b> as <b>date,symbol,close</b>, back to the book's own
-              start, to fill the rest.
+              where the feed covers that shorter window.
             </div>
           ) : (
             <div className="fundbook__foot">
-              No benchmark comparison: {bm.unavailable}. Drop daily closes for <b>{bm.symbol}</b> into
-              <b> data/_market/&lt;provider&gt;/</b> as <b>date,symbol,close</b> and it appears here.
+              No benchmark comparison: {bm.unavailable}.
             </div>
           )
         )}

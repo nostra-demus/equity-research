@@ -2,7 +2,7 @@
 // desktop one. The dangerous failure is silent — /moo serving the mobile bundle, or /m/history serving
 // the desktop one, is no error anywhere, just the wrong app. Run: npx tsx test/static-shell.test.ts
 import assert from 'node:assert/strict'
-import { liveDesktopShell, shellForUrl } from '../src/static-shell'
+import { liveDesktopShell, shellForUrl, stampWebBuild, webBuildId } from '../src/static-shell'
 
 let passed = 0
 function check(name: string, fn: () => void) {
@@ -20,6 +20,15 @@ check('paths that merely START with m stay on the desktop shell', () => {
   for (const u of ['/', '/moo', '/mx', '/mobile', '/market', '/m2', '/am', '/screener/m']) {
     assert.equal(shellForUrl(u), 'desktop', u)
   }
+})
+
+check('the page names its own build, and only a different build changes the name', () => {
+  const html = (js: string) => `<!doctype html><html><head><script src="/assets/${js}.js"></script></head><body></body></html>`
+  const id = webBuildId(html('index-abc'))
+  assert.match(id, /^[0-9a-f]{16}$/)
+  assert.equal(webBuildId(html('index-abc')), id)
+  assert.notEqual(webBuildId(html('index-def')), id)
+  assert.ok(stampWebBuild(html('index-abc')).includes(`<head><script>window.__WEB_BUILD__='${id}'</script>`))
 })
 
 check('global events are readable without JS, untrusted text stays inert, and a missing snapshot cannot claim an empty feed', () => {

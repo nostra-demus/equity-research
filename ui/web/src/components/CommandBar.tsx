@@ -6,7 +6,7 @@ import type { ProviderParityCanaryStatus } from '../lib/api'
 import { captureAskOpener } from '../lib/askFocus'
 import { decisionColor, fmtAgo, fmtMinutes, nextSweepLabel, resetIn, resolveVerdict, usageColor, usageLabel } from '../lib/format'
 import { plainKind } from '../lib/plain'
-import { EngineStatusPill, upkeepNote } from './EngineStatus'
+import { EngineStatusPill, NewVersionRow } from './EngineStatus'
 import { todayOutcomeCopy } from './screener/pipelineDiagnosticsView'
 import { ThemeToggle } from './ThemeToggle'
 import { RunHistory } from './RunHistory'
@@ -826,27 +826,23 @@ function WorkspaceMenu({ screenerMode, hasData }: { screenerMode: boolean; hasDa
 }
 
 function StatusMenu({ screenerMode, showScanner, showBridge, onOpenPerformance }: { screenerMode: boolean; showScanner: boolean; showBridge: boolean; onOpenPerformance: () => void }) {
-  const health = useStore((s) => s.health)
-  const status = useStore((s) => s.newsStatus)
-  const backlog = status?.backlog?.count ?? 0
-  const bad = health === 'engine-offline' || health === 'your-network' || health === 'session-expired'
-  const updating = health === 'updating'
-  // The whole outside-the-menu signal for our own upkeep: this dot turns red. Not the accent colour —
-  // --good IS the accent in every theme, so that would look the same as healthy.
-  const needsUpkeep = useStore((s) => upkeepNote(s) !== null)
+  // The button changes only for what this person can act on: no connection, an expired sign-in, an engine
+  // that is off. An update being installed, items the scanner still has to read, or an old feed never show
+  // here (DESIGN.md §4); whoever looks after the app finds them inside.
+  const bad = useStore((s) => isEngineUnavailable(s.health))
   return (
     <BarMenu
-      alert={bad || backlog > 0}
+      alert={bad}
       closeOnNavigation
       title="Engine, provider and background scanner status"
       label={<>
-        <span className={`barmenu__dot${bad || needsUpkeep ? ' is-bad' : updating ? ' is-updating' : ''}`} />
-        {updating ? 'Updating…' : 'Status'}
-        {backlog > 0 && <em>{backlog > 999 ? `${Math.round(backlog / 1000)}k` : backlog}</em>}
+        <span className={`barmenu__dot${bad ? ' is-bad' : ''}`} />
+        Status
       </>}
     >
       <div className="barmenu__label">System</div>
       <div className="barmenu__statusrow"><EngineStatusPill /></div>
+      <NewVersionRow />
       <div className="barmenu__statusrow" data-menu-nav><PerformanceStatusChip onOpen={onOpenPerformance} /></div>
       {!screenerMode && <div className="barmenu__statusrow"><ReadinessStrip /></div>}
       <div className="barmenu__statusrow barmenu__statusrow--provider"><ProviderSelector /></div>
