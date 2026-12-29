@@ -161,6 +161,7 @@ export function ThemeReader({ board, theme, number, tally, numbers, tallies, pre
   const canOpenResearch = researchSwarm !== null && researchSwarm !== activeSwarm
 
   const hype = theme.hype_cycle
+  const others = board.themes.length - 1 // the themes drawn beside this one on the hype cycle
   const placement = hype.gartner_ref ? board.hype_cycle_reference.placements.find((p) => p.technology_id === hype.gartner_ref) ?? null : null
   const jump = (id: string) => document.getElementById(`treader-${id}`)?.scrollIntoView({ block: 'start' })
 
@@ -289,7 +290,9 @@ export function ThemeReader({ board, theme, number, tally, numbers, tallies, pre
         <div className="treader__hypeplot">
           <ul className="hype__legend" aria-label="How to read the markers">
             <li><span className="hype__key hype__key--current" aria-hidden>{number}</span> This theme</li>
-            <li><span className="hype__key hype__key--other" aria-hidden>n</span> The other {board.themes.length - 1} themes. Select one to open it.</li>
+            {others > 0 && (
+              <li><span className="hype__key hype__key--other" aria-hidden>n</span> {others === 1 ? 'The other theme. Select it to open it.' : `The other ${others} themes. Select one to open it.`}</li>
+            )}
           </ul>
           <HypePlot board={board} numbers={numbers} tallies={tallies} onOpenTheme={onOpenTheme} currentId={theme.theme_id} />
         </div>

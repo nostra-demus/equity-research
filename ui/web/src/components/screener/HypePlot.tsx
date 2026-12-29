@@ -52,6 +52,7 @@ export function HypePlot({ board, numbers, tallies, onOpenTheme, currentId, lane
   // A tall stack, or the label over the pointed-out marker, may climb past the top of the box; grow the
   // drawing upward by exactly that much.
   const lift = hypeLift(themes, MARKER_CLEAR, current, PIN_CLEAR)
+  const band = current ? PHASE_SPAN[current.item.phase] : null // the pointed-out theme's phase, lit behind the curve
   const height = HYPE_BOX.height + lift
   const pctX = (x: number) => (x / HYPE_BOX.width) * 100
   const pctY = (y: number) => ((y + lift) / height) * 100
@@ -100,10 +101,7 @@ export function HypePlot({ board, numbers, tallies, onOpenTheme, currentId, lane
               viewBox={`0 ${-lift} ${HYPE_BOX.width} ${height}`} role="img"
               aria-label={`The hype cycle curve: expectations rise to a peak, fall into a trough, then climb slowly to a plateau.${current ? ` This theme sits in the ${placedIn(current.item.theme)}.` : ''}`}
             >
-              {current && (() => {
-                const [from, to] = PHASE_SPAN[current.item.phase]
-                return <rect className="hype__band" x={hypeX(from)} width={hypeX(to) - hypeX(from)} y={-lift + 8} height={HYPE_BASELINE_Y + lift - 8} />
-              })()}
+              {band && <rect className="hype__band" x={hypeX(band[0])} width={hypeX(band[1]) - hypeX(band[0])} y={-lift + 8} height={HYPE_BASELINE_Y + lift - 8} />}
               {HYPE_PHASES.slice(1).map((phase) => (
                 <line key={phase} className="hype__divider" x1={hypeX(PHASE_SPAN[phase][0])} x2={hypeX(PHASE_SPAN[phase][0])} y1={-lift + 8} y2={HYPE_BASELINE_Y} />
               ))}
