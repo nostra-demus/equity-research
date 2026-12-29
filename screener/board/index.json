@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T03:21:02Z",
+  "generated_at": "2026-12-29T03:26:55Z",
   "inbox": [
     {
       "inbox_id": "INB-20261229-081",
@@ -329598,6 +329598,78 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-e2df8bb11a50",
+      "idea_version": "IDEAV-dce94f131c7558d4",
+      "idea_version_started_at": "2026-12-29T03:25:54Z",
+      "ticker": "STAN",
+      "company": "Standard Chartered",
+      "exchange": "LSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Repeated online banking outages in December suggest systemic IT infrastructure issues that threaten customer trust and invite regulatory penalties.",
+      "why_now": "The latest outage was reported on 2026-12-29, marking a recurring operational failure that increases reputational risk.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 14,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-faaee3354454"
+      ],
+      "primary_source_event_id": "EVT-faaee3354454",
+      "source_headlines": [
+        "Standard Chartered faces another online banking outage in December: What happened and which services were affected?"
+      ],
+      "source_headline": "Standard Chartered faces another online banking outage in December: What happened and which services were affected?",
+      "source_url": "https://www.livemint.com/companies/standard-chartered-faces-another-online-banking-outage-in-december-what-happened-and-which-services-were-affected-11798513321683.html",
+      "source_name": "Mint",
+      "materiality_max": 87,
+      "newest_source_at": "2026-12-29T03:07:25Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-29T03:25:54Z",
+      "updated_at": "2026-12-29T03:25:54Z",
+      "decay_at": "2026-12-30T15:07:25Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-154422e5621e",
       "idea_version": "IDEAV-a0486609986472c9",
       "idea_version_started_at": "2026-12-29T02:31:14Z",
@@ -331668,78 +331740,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-fbd2ba9846b5",
-      "idea_version": "IDEAV-f8a8ac15477b6d52",
-      "idea_version_started_at": "2026-12-26T03:30:28Z",
-      "ticker": "7267",
-      "company": "Honda Motor Co.",
-      "exchange": "TSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Honda's management transition follows a US$2.6 billion electric vehicle write-down, pressuring near-term operating margins and earnings.",
-      "why_now": "The CEO replacement was announced on December 26, 2026, marking an immediate leadership shakeup following the massive financial loss.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 23,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-4c3dfcccd4d6"
-      ],
-      "primary_source_event_id": "EVT-4c3dfcccd4d6",
-      "source_headlines": [
-        "Honda replaces CEO following US$2.6 billion loss on electric cars"
-      ],
-      "source_headline": "Honda replaces CEO following US$2.6 billion loss on electric cars",
-      "source_url": "https://www.businesstimes.com.sg/companies-markets/honda-replaces-ceo-following-us2-6-billion-loss-electric-cars",
-      "source_name": "The Business Times (Singapore)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-26T03:18:05Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-26T03:30:28Z",
-      "updated_at": "2026-12-26T03:30:28Z",
-      "decay_at": "2026-12-27T15:18:05Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-4063eaebd6fd",
       "idea_version": "IDEAV-4789b7af3589d428",
       "idea_version_started_at": "2026-12-27T10:28:52Z",
@@ -333552,9 +333552,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 545,
+    "total_count": 544,
     "shown_count": 497,
-    "hidden_count": 48,
+    "hidden_count": 47,
     "side_counts": {
       "long": {
         "total_count": 271,
@@ -333562,23 +333562,23 @@
         "hidden_count": 21
       },
       "short": {
-        "total_count": 277,
+        "total_count": 276,
         "shown_count": 250,
-        "hidden_count": 27
+        "hidden_count": 26
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 3139,
-      "oldest_retained_at": "2026-12-08T15:26:59Z",
+      "evicted_count": 3140,
+      "oldest_retained_at": "2026-12-08T16:46:37Z",
       "side_counts": {
         "long": {
           "evicted_count": 1968,
           "oldest_retained_at": "2026-12-15T23:40:26Z"
         },
         "short": {
-          "evicted_count": 1175,
-          "oldest_retained_at": "2026-12-08T15:26:59Z"
+          "evicted_count": 1176,
+          "oldest_retained_at": "2026-12-08T16:46:37Z"
         }
       }
     },
@@ -337088,8 +337088,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-27T15:18:05Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-29T03:26:08Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -370527,8 +370527,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3735,
-    "live_count": 50,
+    "surfaced_total": 3736,
+    "live_count": 51,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -370547,7 +370547,7 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1309,
+    "news_seen_today": 1327,
     "news_picked_today": 225,
     "news_dropped_today": 739
   },
