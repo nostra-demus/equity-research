@@ -491,11 +491,10 @@ export function automaticResumeMatches(records: readonly RecordedRunExecution[],
   return resumeExecutionDisposition(records, selected).disposition === 'exact'
 }
 
-/** "gpt-6.2-sol" and "opus" as people know them. */
+/** The models of one saved profile, as people know them. */
 function modelNames(profile: ProviderExecutionProfile | undefined): string {
-  const name = (id: string) => id.replace(/^gpt-/, 'GPT-').replace(/(^|(?<=\d)-)([a-z])/g, (_all, dash, letter) => `${dash ? ' ' : ''}${letter.toUpperCase()}`)
   const ids = [profile?.parentModel, profile?.specialistModel].filter((id): id is string => !!id)
-  return [...new Set(ids)].map(name).join(' + ')
+  return [...new Set(ids)].map(modelName).join(' + ')
 }
 
 /** What a person must know before a saved run is finished by something other than what started it. */

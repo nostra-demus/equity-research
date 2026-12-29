@@ -172,8 +172,7 @@ export interface ProviderAdapter {
   buildLaunch(context: ProviderLaunchContext): Promise<ProviderLaunchSpec>
   parseStreamLine(line: string): ProviderStreamEvent[]
   classifyExit(context: ProviderExitContext): ProviderExitClassification
-  /** null means the provider exposes no reliable plan-usage reading; never coerce it to zero. */
-  /** Read the plan without spending anything. null: this sign-in cannot be read that way. */
+  /** Read the plan without spending anything. null: this sign-in cannot be read that way; never coerce it to zero. */
   readUsage?(): Promise<CreditPreflight | null>
   /** The same reading when a person asks for it. It may cost one word to the smallest model. */
   checkUsage(): Promise<CreditPreflight | null>

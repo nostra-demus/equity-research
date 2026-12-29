@@ -88,8 +88,8 @@ function pastRuns(rows: ActivityRow[], input: EstimateInput): PastRun[] {
 /**
  * What past runs say this one will cost and take. It answers from the closest history there is and says how
  * close that is: the same run on the same model, then the same run on an earlier version of that model, then
- * other runs scaled by their number of steps, this tab's own runs first. A new model therefore starts from its predecessor's history and
- * moves to its own as runs finish. With no history at all it answers nothing.
+ * other runs scaled by their number of steps, this tab's own runs first. A new model therefore starts from its
+ * predecessor's history and moves to its own as runs finish. With no history at all it answers nothing.
  */
 export function estimateRun(input: EstimateInput): RunEstimate {
   const swarm = input.swarm || 'research'
