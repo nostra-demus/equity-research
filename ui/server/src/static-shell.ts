@@ -14,13 +14,16 @@ export function shellForUrl(url: string): 'mobile' | 'desktop' {
 import { isDiscoveryPage, type DiscoveryPage } from '../../shared/ideas-workspace'
 
 /** Names the web app a built index.html belongs to. Its script and style names carry content hashes, so the
- *  id changes exactly when the app does. */
-export const webBuildId = (indexHtml: string): string => createHash('sha256').update(indexHtml).digest('hex').slice(0, 16)
+ *  id changes exactly when the app does. Null for a file a build is still writing: half a page is not a version. */
+export const webBuildId = (indexHtml: string): string | null =>
+  /<\/html>\s*$/i.test(indexHtml) ? createHash('sha256').update(indexHtml).digest('hex').slice(0, 16) : null
 
 /** Tell the page which build it is. /api/health repeats the current id, and a tab that finds the two apart is
  *  running an old copy (ui/web/src/lib/freshVersion.ts). */
-export const stampWebBuild = (indexHtml: string): string =>
-  indexHtml.replace('<head>', () => `<head><script>window.__WEB_BUILD__='${webBuildId(indexHtml)}'</script>`)
+export const stampWebBuild = (indexHtml: string): string => {
+  const id = webBuildId(indexHtml)
+  return id ? indexHtml.replace('<head>', () => `<head><script>window.__WEB_BUILD__='${id}'</script>`) : indexHtml
+}
 
 const escapeHtml = (v: string) => v.replace(/[&<>"']/g, c =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)

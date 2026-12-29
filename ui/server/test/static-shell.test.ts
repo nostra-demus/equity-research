@@ -25,7 +25,11 @@ check('paths that merely START with m stay on the desktop shell', () => {
 check('the page names its own build, and only a different build changes the name', () => {
   const html = (js: string) => `<!doctype html><html><head><script src="/assets/${js}.js"></script></head><body></body></html>`
   const id = webBuildId(html('index-abc'))
-  assert.match(id, /^[0-9a-f]{16}$/)
+  assert.match(String(id), /^[0-9a-f]{16}$/)
+  for (const half of ['', html('index-abc').slice(0, 60)]) {
+    assert.equal(webBuildId(half), null, 'a file a build is still writing is not a version')
+    assert.equal(stampWebBuild(half), half)
+  }
   assert.equal(webBuildId(html('index-abc')), id)
   assert.notEqual(webBuildId(html('index-def')), id)
   assert.ok(stampWebBuild(html('index-abc')).includes(`<head><script>window.__WEB_BUILD__='${id}'</script>`))
