@@ -120,12 +120,24 @@ export function itemOnWire(it: FeedItem, cfg: WireConfig): boolean {
 
 // ---- pulse (GET /api/swarm/pulse) ----------------------------------------------------------------
 
-export interface WirePulsePrice { symbol: string; last: number; prev_close: number | null; change_pct: number | null; unit: string; as_of: string; source: string }
-export interface WirePulseCot { market: string; managed_money_net: number; prev_net: number | null; change: number | null; report_date: string; source: string }
+/** The fields marked optional are absent on an older engine and on data it saved before it knew them. */
+export interface WirePulsePrice {
+  symbol: string; last: number; prev_close: number | null; change_pct: number | null; unit: string; as_of: string; source: string
+  settled?: boolean // the session this price belongs to has ended, so change_pct is that day's move
+  curve?: WirePulseCurve
+}
+export interface WirePulseCurve { state: 'tight' | 'balanced' | 'plentiful'; spread_pct: number; near: string; far: string; settle_date: string }
+export interface WirePulseTrend { points: number[]; from: string; change_pct: number } // a year, ending at the current price
+export interface WirePulseCot {
+  market: string; managed_money_net: number; prev_net: number | null; change: number | null; report_date: string; source: string
+  net_share_pct?: number | null; percentile?: number | null; weeks?: number
+}
 export interface WirePulseReport { name: string; cadence: string; next: string | null }
 export interface WirePulseSubject {
   subject: string
+  group?: string
   price?: WirePulsePrice
+  trend?: WirePulseTrend
   cot?: WirePulseCot
   reports?: WirePulseReport[]
   verdict?: { action: string; at: string }

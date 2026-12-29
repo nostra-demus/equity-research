@@ -1,11 +1,13 @@
 // The commodity PULSE — a per-subject structured snapshot behind /api/swarm/pulse, for any swarm whose
 // manifest declares `wire.pulse` (today: the commodity swarm's 12 subjects). Why it exists: the wire
-// shows a commodity's NEWS, but a reader also wants the three numbers that frame every headline — where
-// the price is (latest future + % change), which way the speculators lean (weekly CFTC COT managed-money
-// net length), and what scheduled report hits next — plus the engine's own last verdict for the subject.
-// All of it is plain keyless HTTP + date math: CNBC's quote REST service for prices (ONE batch call
-// for all subjects), the CFTC Socrata API for COT, the recurring-reports line of COMMODITY_PROFILES.md
-// for the calendar, and the run folder's decision_record.json for the verdict. ZERO LLM spend, and
+// shows a commodity's NEWS, but a reader also wants what a commodity desk checks first — where the price
+// is and how it has moved today and over a year, whether supply is tight or plentiful (what the market pays
+// for delivery now against a year out), and which way the big funds lean (weekly CFTC COT managed-money net
+// length, against its own last three years) — plus the next scheduled report and the engine's own last
+// verdict. All of it is plain keyless HTTP + date math: CNBC's quote service for prices (ONE batch call for
+// every contract), its chart service for a year of closes (one call per subject, a few times a day), the
+// CFTC Socrata API for COT, the recurring-reports line of COMMODITY_PROFILES.md for the calendar, and the
+// run folder's decision_record.json for the verdict. ZERO LLM spend, and
 // honest absence throughout: a field that can't be fetched or derived is OMITTED, never faked (§3).
 //
 // Why CNBC (live-verified 2026-07-11): stooq's CSV quote endpoint 404s for every symbol and its history
@@ -15,16 +17,17 @@
 // restQuote answers keylessly from Node, batches all symbols in one call, and each row carries the
 // front-month contract label (e.g. "Gold COMEX (Aug'26)") as a bonus.
 //
-// Caching: prices and COT refresh independently on their own TTLs (NEWS.pulsePriceTtlMin /
-// pulseCotTtlHours), with a single-flight guard so concurrent requests share one fetch, and the last
+// Caching: prices, COT and the year of closes refresh independently on their own TTLs
+// (NEWS.pulsePriceTtlMin / pulseCotTtlHours / pulseHistoryTtlHours), with a single-flight guard so concurrent requests share one fetch, and the last
 // good snapshot persisted under STATE_DIR so a restart doesn't open with an empty pulse. On a fetch
 // failure the previous data for that half is kept and the snapshot says `stale: true`. Reports and
 // verdicts are recomputed every call (pure local reads, cheap). UI calls never throw; the headless
 // research refresh fails when it cannot preserve the exact price snapshot needed at decision time.
 //
-// Security posture: the HOSTS are hardcoded here (quote.cnbc.com, publicreporting.cftc.gov).
+// Security posture: the HOSTS are hardcoded (quote.cnbc.com and ts-api.cnbc.com in cnbc-quote.ts,
+// publicreporting.cftc.gov here).
 // The config file (frameworks/commodity/pulse_sources.json, path declared by the swarm manifest's
-// `wire.pulse`) supplies only SYMBOLS / market substrings / units — any config value containing '://'
+// `wire.pulse`) supplies only SYMBOLS / contract codes / units — any config value containing '://'
 // is ignored, so a poisoned config can never redirect the fetch. Verified live by scripts/verify-pulse.ts.
 
 import fs from 'node:fs'
@@ -34,14 +37,38 @@ import { NEWS, STATE_DIR, REPO_ROOT } from '../config'
 import { canonicalJsonText } from '../canonical-json'
 import { swarmById, runRootForSubject } from '../swarms'
 import type { SwarmManifest } from '../types'
-import { BROWSER_UA, buildCnbcQuoteUrl, parseCnbcRows } from './cnbc-quote'
+import { BROWSER_UA, buildCnbcQuoteUrl, buildCnbcYearChartUrl, parseCnbcBars, parseCnbcRows, type CnbcBar, type CnbcRow } from './cnbc-quote'
 
 // ---- public snapshot shapes (the /api/swarm/pulse contract) ----
 
-export interface PulsePrice { symbol: string; last: number; prev_close: number | null; change_pct: number | null; unit: string; as_of: string; source: 'cnbc'; label?: string }
-export interface PulseCot { market: string; managed_money_net: number; prev_net: number | null; change: number | null; report_date: string; source: 'cftc' }
+/**
+ * `change_pct` is always last ÷ prev_close, and prev_close is always the close BEFORE the session the price
+ * belongs to. `settled` says that session is over, so the move is that day's and not a live one.
+ */
+export interface PulsePrice {
+  symbol: string; last: number; prev_close: number | null; change_pct: number | null; unit: string; as_of: string; source: 'cnbc'; label?: string
+  settled: boolean
+  settle_date: string | null
+  /** the first session this contract was seen as the front month (null = since before we started looking) */
+  contract_since: string | null
+  curve?: PulseCurve
+}
+/**
+ * What buyers pay for delivery now against the same delivery month a year out, both at one day's official
+ * settlement. Paying more for now means supply is short; paying more for later means it is ample.
+ */
+export interface PulseCurve { state: 'tight' | 'balanced' | 'plentiful'; spread_pct: number; near: string; far: string; settle_date: string }
+/** A year of front-month closes ending at the current price, thinned for drawing. */
+export interface PulseTrend { points: number[]; from: string; change_pct: number }
+export interface PulseCot {
+  market: string; managed_money_net: number; prev_net: number | null; change: number | null; report_date: string; source: 'cftc'
+  /** net position as a share of all open contracts, and where that share ranks in its own last `weeks` weeks (0–100) */
+  net_share_pct: number | null
+  percentile: number | null
+  weeks: number
+}
 export interface PulseReport { name: string; cadence: string; next: string | null }
-export interface PulseSubject { subject: string; price?: PulsePrice; cot?: PulseCot; reports?: PulseReport[]; verdict?: { action: string; at: string } }
+export interface PulseSubject { subject: string; group?: string; price?: PulsePrice; trend?: PulseTrend; cot?: PulseCot; reports?: PulseReport[]; verdict?: { action: string; at: string } }
 export interface PulseSnapshot { swarm: string; as_of: string; stale: boolean; subjects: Record<string, PulseSubject> }
 
 // Injectable seams for tests: a stub fetch, a frozen clock, isolated state/repo roots, and a manifest
@@ -59,7 +86,7 @@ export interface PulseDeps {
 
 // ---- config (frameworks/commodity/pulse_sources.json) ----
 
-export interface PulseSubjectSource { cnbc?: string; unit?: string; cotMarketContains?: string }
+export interface PulseSubjectSource { cnbc?: string; unit?: string; group?: string; contractsPerYear?: number; cotCode?: string }
 export interface PulseSourcesConfig {
   subjects: Record<string, PulseSubjectSource>
   cotResource: string // path-only, e.g. '/resource/72hh-3qpy.json' — the host is never configurable
@@ -68,8 +95,9 @@ export interface PulseSourcesConfig {
 const DEFAULT_COT_RESOURCE = '/resource/72hh-3qpy.json'
 
 /**
- * Load + sanitize the pulse source config. Symbols/substrings/units only: any value containing '://'
- * is dropped (hosts live in code, not config), CNBC symbols must look like symbols (@GC.1, @W.1 …),
+ * Load + sanitize the pulse source config. Symbols/codes/units only: any value containing '://' is
+ * dropped (hosts live in code, not config), CNBC symbols must look like symbols (@GC.1, @W.1 …), CFTC
+ * codes must be plain alphanumerics (they are quoted into the query),
  * and the COT dataset is reduced to its `/resource/<id>.json` path against the hardcoded Socrata host.
  * Extra fields (notes, confidence flags) are tolerated and ignored. Null on any read/parse problem.
  */
@@ -86,7 +114,9 @@ export function loadPulseConfig(file: string): PulseSourcesConfig | null {
       subjects[key] = {
         cnbc: rawSym && /^[@a-z0-9.-]+$/i.test(rawSym) ? rawSym.toUpperCase() : undefined,
         unit: safe(v.unit),
-        cotMarketContains: safe(v.cot_market_contains),
+        group: safe(v.group),
+        contractsPerYear: Number.isInteger(v.contracts_per_year) && v.contracts_per_year >= 1 && v.contracts_per_year <= 12 ? v.contracts_per_year : undefined,
+        cotCode: /^[A-Z0-9]{6}$/i.test(safe(v.cot_code) ?? '') ? safe(v.cot_code) : undefined,
       }
     }
     if (!Object.keys(subjects).length) return null
@@ -104,18 +134,18 @@ export function loadPulseConfig(file: string): PulseSourcesConfig | null {
 
 // ---- pure parsers + URL builders (exported for tests and scripts/verify-pulse.ts) ----
 
-export interface CnbcQuote { symbol: string; last: number; prevClose: number | null; asOf: string | null; name: string | null }
+export type CnbcQuote = Pick<CnbcRow, 'symbol' | 'last' | 'prevClose' | 'asOf' | 'name' | 'settlePrice' | 'settleDate' | 'expirationDate' | 'settled'>
 
 // The CNBC transport (URL shape, browser UA, comma-thousands parsing) is shared with the equity quote
 // lane and lives in ONE place — news/cnbc-quote.ts. Re-exported here so this module's own public surface
 // (and its tests, and scripts/verify-pulse.ts) is unchanged.
 export { buildCnbcQuoteUrl } from './cnbc-quote'
 
-/** CFTC Socrata pull: last-N-days disaggregated futures rows, four columns, one call for all subjects. */
-export function buildCotUrl(sinceIsoDate: string, resourcePath: string = DEFAULT_COT_RESOURCE): string {
+/** CFTC Socrata pull: the named contracts' weekly disaggregated futures rows, one call for all subjects. */
+export function buildCotUrl(sinceIsoDate: string, codes: string[], resourcePath: string = DEFAULT_COT_RESOURCE): string {
   const qs = new URLSearchParams({
-    $where: `report_date_as_yyyy_mm_dd > '${sinceIsoDate}'`,
-    $select: 'market_and_exchange_names,report_date_as_yyyy_mm_dd,m_money_positions_long_all,m_money_positions_short_all',
+    $where: `report_date_as_yyyy_mm_dd > '${sinceIsoDate}' AND cftc_contract_market_code in(${codes.map((c) => `'${c}'`).join(',')})`,
+    $select: 'market_and_exchange_names,cftc_contract_market_code,report_date_as_yyyy_mm_dd,m_money_positions_long_all,m_money_positions_short_all,open_interest_all',
     $limit: '5000',
   })
   return `https://publicreporting.cftc.gov${resourcePath}?${qs.toString()}`
@@ -131,7 +161,7 @@ export function buildCotUrl(sinceIsoDate: string, resourcePath: string = DEFAULT
  * `name` carries the front-month contract label. change_pct is deliberately NOT read from CNBC — the
  * caller recomputes it from last/prev so the math is always internally consistent (§15).
  *
- * The parsing itself is the shared one (cnbc-quote.parseCnbcRows); this narrows it to the five fields a
+ * The parsing itself is the shared one (cnbc-quote.parseCnbcRows); this narrows it to the fields a
  * commodity subject uses. The narrowing is deliberate and load-bearing: the pulse snapshot shape is a
  * published contract, so the extra equity fields (currency, exchange, market status) must NOT leak into
  * it just because the shared parser now reads them.
@@ -139,58 +169,122 @@ export function buildCotUrl(sinceIsoDate: string, resourcePath: string = DEFAULT
 export function parseCnbcQuotes(json: unknown): Map<string, CnbcQuote> {
   const out = new Map<string, CnbcQuote>()
   for (const [symbol, r] of parseCnbcRows(json)) {
-    out.set(symbol, { symbol: r.symbol, last: r.last, prevClose: r.prevClose, asOf: r.asOf, name: r.name })
+    out.set(symbol, {
+      symbol: r.symbol, last: r.last, prevClose: r.prevClose, asOf: r.asOf, name: r.name,
+      settlePrice: r.settlePrice, settleDate: r.settleDate, expirationDate: r.expirationDate, settled: r.settled,
+    })
   }
   return out
 }
 
+const COT_HISTORY_DAYS = 3 * 365 + 7
+const COT_MIN_WEEKS = 100 // fewer than about two years of weeks cannot say what is normal for this market
+const COT_MAX_AGE_DAYS = 28 // weekly report; older than this and the contract is no longer reported
+
 /**
- * Reduce the raw Socrata rows to ONE subject's COT read via a case-insensitive substring match on
- * market_and_exchange_names. When the substring matches several markets (e.g. 'NATURAL GAS' also hits
- * e-minis), the pick is deterministic: prefer names that START with the substring, then the market with
- * the latest report date, then the one with the most rows in the window (a real weekly market), then
- * alphabetical. Net = managed-money long − short; prev/change come from the SAME market's prior report.
+ * Reduce the raw Socrata rows to ONE subject's COT read, matched on the exact CFTC contract code. Net =
+ * managed-money long − short; prev/change come from the same contract's prior report. The rank compares the
+ * net position's share of all open contracts (so growth of the market itself does not read as a bigger bet)
+ * with every weekly report in the window. A contract the CFTC has stopped reporting yields null.
  */
-export function parseCotRows(json: unknown, marketContains: string): PulseCot | null {
+export function parseCotRows(json: unknown, code: string, now: Date): PulseCot | null {
   if (!Array.isArray(json)) return null
-  const needle = String(marketContains || '').trim().toLowerCase()
-  if (!needle) return null
-  const byMarket = new Map<string, { date: string; net: number }[]>()
+  const byDate = new Map<string, { date: string; market: string; net: number; share: number | null }>()
   for (const r of json as any[]) {
-    const market = String(r?.market_and_exchange_names ?? '').trim()
-    if (!market || !market.toLowerCase().includes(needle)) continue
+    if (!code || r?.cftc_contract_market_code !== code) continue
     const date = String(r?.report_date_as_yyyy_mm_dd ?? '').slice(0, 10)
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) continue
     const long = Number(r?.m_money_positions_long_all)
     const short = Number(r?.m_money_positions_short_all)
     if (!Number.isFinite(long) || !Number.isFinite(short)) continue
-    const rows = byMarket.get(market) || []
-    rows.push({ date, net: long - short })
-    byMarket.set(market, rows)
+    const open = Number(r?.open_interest_all)
+    const net = long - short
+    byDate.set(date, { date, market: String(r?.market_and_exchange_names ?? '').trim(), net, share: open > 0 ? (net / open) * 100 : null })
   }
-  if (!byMarket.size) return null
-  const latestOf = (name: string) => byMarket.get(name)!.reduce((m, r) => (r.date > m ? r.date : m), '')
-  const names = [...byMarket.keys()]
-  const starting = names.filter((n) => n.toLowerCase().startsWith(needle))
-  const pool = (starting.length ? starting : names).sort((a, b) => {
-    const la = latestOf(a), lb = latestOf(b)
-    if (la !== lb) return la < lb ? 1 : -1
-    const ca = byMarket.get(a)!.length, cb = byMarket.get(b)!.length
-    if (ca !== cb) return cb - ca
-    return a.localeCompare(b)
-  })
-  const market = pool[0]
-  const rows = byMarket.get(market)!.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))
-  const latest = rows[0]
-  const prev = rows.find((r) => r.date < latest.date) || null
+  const rows = [...byDate.values()].sort((a, b) => (a.date < b.date ? 1 : -1))
+  const [latest, prev] = rows
+  if (!latest || now.getTime() - Date.parse(latest.date) > COT_MAX_AGE_DAYS * 86_400_000) return null
+  const shares = rows.map((r) => r.share).filter((v): v is number => v !== null)
+  const ranked = latest.share !== null && shares.length >= COT_MIN_WEEKS
   return {
-    market,
+    market: latest.market,
     managed_money_net: latest.net,
     prev_net: prev ? prev.net : null,
     change: prev ? latest.net - prev.net : null,
     report_date: latest.date,
     source: 'cftc',
+    net_share_pct: latest.share === null ? null : round2(latest.share),
+    percentile: ranked ? Math.round((shares.filter((v) => v <= latest.share!).length / shares.length) * 100) : null,
+    weeks: shares.length,
   }
+}
+
+/** The session a quote belongs to, or (between sessions) the first day the next one can carry. */
+function sessionDate(q: CnbcQuote): string | null {
+  if (!q.settleDate || q.settled) return q.settleDate
+  return new Date(Date.parse(q.settleDate) + 86_400_000).toISOString().slice(0, 10)
+}
+
+const daysBetween = (a: string, b: string): number => Math.round((Date.parse(b) - Date.parse(a)) / 86_400_000)
+
+/** The symbols around the contract one year out: '@CL.1' with 12 a year → @CL.12, @CL.13, @CL.14. */
+export function yearOutSymbols(front: string, contractsPerYear: number): string[] {
+  const m = /^(.*\.)1$/.exec(front)
+  return m ? [0, 1, 2].map((i) => `${m[1]}${contractsPerYear + i}`) : []
+}
+
+const CURVE_BAND_PCT = 2 // a gap smaller than this over a year is too small to call either way
+
+/**
+ * The tight-or-plentiful read. The far contract must expire a year after the front one, give or take three
+ * weeks: that is the same delivery month, so a harvest or a heating season cannot masquerade as a shortage.
+ * Both prices are official settlements of the SAME day — far contracts trade rarely, and their last trade can
+ * be days old. Anything short of that is null, never a guess.
+ */
+export function readCurve(front: CnbcQuote, candidates: (CnbcQuote | undefined)[]): PulseCurve | undefined {
+  if (!front.settlePrice || !front.settleDate || !front.expirationDate) return undefined
+  const [far] = candidates
+    .filter((q): q is CnbcQuote => !!q?.settlePrice && !!q.expirationDate && q.settleDate === front.settleDate)
+    .map((q) => ({ q, off: Math.abs(daysBetween(front.expirationDate!, q.expirationDate!) - 365) }))
+    .filter((c) => c.off <= 21)
+    .sort((a, b) => a.off - b.off)
+  if (!far) return undefined
+  const spread = round2((front.settlePrice / far.q.settlePrice! - 1) * 100)
+  return {
+    state: spread >= CURVE_BAND_PCT ? 'tight' : spread <= -CURVE_BAND_PCT ? 'plentiful' : 'balanced',
+    spread_pct: spread, near: front.name ?? front.symbol, far: far.q.name ?? far.q.symbol, settle_date: front.settleDate,
+  }
+}
+
+/**
+ * Fill in the move of a session that is already over, from the close before it. Withheld (never shown as
+ * zero) when that close is missing, is more than a week older, or belongs to the previous contract: on the
+ * day the front month changes, the step between two contracts is not a price move.
+ */
+export function withSettledMove(price: PulsePrice, bars: CnbcBar[] | undefined): PulsePrice {
+  if (!price.settled || price.prev_close !== null || !price.settle_date) return price
+  const before = bars?.filter((b) => b.date < price.settle_date!).at(-1)
+  if (!before || daysBetween(before.date, price.settle_date) > 7) return price
+  if (price.contract_since && before.date < price.contract_since) return price
+  return { ...price, prev_close: before.close, change_pct: round2((price.last / before.close - 1) * 100) }
+}
+
+const TREND_POINTS = 60
+
+/** The year's line and move, or undefined when the closes do not cover a year or do not fit the price. */
+export function readTrend(price: PulsePrice, bars: CnbcBar[] | undefined): PulseTrend | undefined {
+  if (!bars?.length) return undefined
+  const day = price.as_of.slice(0, 10)
+  const first = bars[0]
+  const latest = bars.at(-1)!
+  if (daysBetween(first.date, day) < 350 || daysBetween(latest.date, day) > 10) return undefined
+  if (Math.abs(price.last / latest.close - 1) > 0.25) return undefined // another unit or another contract
+  const closes = [...bars.filter((b) => b.date < day).map((b) => b.close), price.last]
+  const step = Math.max(1, (closes.length - 1) / (TREND_POINTS - 1))
+  const points: number[] = []
+  for (let i = 0; i < closes.length - 1; i += step) points.push(closes[Math.floor(i)])
+  points.push(price.last)
+  return { points, from: first.date, change_pct: round2((price.last / first.close - 1) * 100) }
 }
 
 // Weekday detection for the recurring-reports parser. Full names match as a prefix (so 'Fridays'
@@ -313,6 +407,8 @@ interface HalfState<T> { at: number; data: Record<string, T> }
 interface CacheEntry {
   price: HalfState<PulsePrice>
   cot: HalfState<PulseCot>
+  history: HalfState<CnbcBar[]>
+  historyTriedAt: number // the year of closes is optional, so a failing chart service must not be asked on every poll
   inflight: Promise<void> | null
 }
 
@@ -371,16 +467,17 @@ function archivePriceHistory(stateDir: string, swarmId: string, entry: CacheEntr
 }
 
 function loadPersisted(stateDir: string, swarmId: string): CacheEntry {
-  const empty: CacheEntry = { price: { at: 0, data: {} }, cot: { at: 0, data: {} }, inflight: null }
+  const half = <T>(at: unknown, data: unknown): HalfState<T> =>
+    ({ at: Number(at) || 0, data: data && typeof data === 'object' ? data as Record<string, T> : {} })
+  const empty: CacheEntry = { price: half(0, null), cot: half(0, null), history: half(0, null), historyTriedAt: 0, inflight: null }
   try {
     const j = JSON.parse(fs.readFileSync(persistFile(stateDir), 'utf8'))
     const e = j?.[swarmId]
     if (!e || typeof e !== 'object') return empty
-    return {
-      price: { at: Number(e.priceAt) || 0, data: e.prices && typeof e.prices === 'object' ? e.prices : {} },
-      cot: { at: Number(e.cotAt) || 0, data: e.cots && typeof e.cots === 'object' ? e.cots : {} },
-      inflight: null,
-    }
+    // Positions saved before they carried their three-year rank were matched on a market's name, which for
+    // crude oil was the wrong contract. Keep them out rather than show them until their own refresh is due.
+    const ranked = Object.values<any>(e.cots ?? {}).every((c) => typeof c?.weeks === 'number')
+    return { ...empty, price: half(e.priceAt, e.prices), cot: ranked ? half(e.cotAt, e.cots) : empty.cot, history: half(e.historyAt, e.histories) }
   } catch {
     return empty
   }
@@ -391,7 +488,10 @@ function persist(stateDir: string, swarmId: string, entry: CacheEntry, requirePr
     fs.mkdirSync(stateDir, { recursive: true })
     let j: Record<string, unknown> = {}
     try { j = JSON.parse(fs.readFileSync(persistFile(stateDir), 'utf8')) || {} } catch { /* first write */ }
-    j[swarmId] = { priceAt: entry.price.at, prices: entry.price.data, cotAt: entry.cot.at, cots: entry.cot.data }
+    j[swarmId] = {
+      priceAt: entry.price.at, prices: entry.price.data, cotAt: entry.cot.at, cots: entry.cot.data,
+      historyAt: entry.history.at, histories: entry.history.data,
+    }
     if (requirePriceHistory) persistPriceHistory(stateDir, swarmId, entry)
     atomicJsonReplace(persistFile(stateDir), j)
   } catch (error) {
@@ -400,7 +500,7 @@ function persist(stateDir: string, swarmId: string, entry: CacheEntry, requirePr
   }
 }
 
-// ---- the two refreshes (each replaces its WHOLE half only on a successful fetch) ----
+// ---- the refreshes (each replaces its half only on a successful fetch) ----
 
 const round2 = (n: number) => Math.round(n * 100) / 100
 
@@ -412,47 +512,70 @@ async function refreshPrices(entry: CacheEntry, cfg: PulseSourcesConfig, fetchFn
   const wanted = Object.entries(cfg.subjects).filter(([, s]) => s.cnbc)
   const nowMs = now().getTime()
   if (!wanted.length) { entry.price = { at: nowMs, data: {} }; return } // nothing configured — absence, not failure
-  const symbols = [...new Set(wanted.map(([, s]) => s.cnbc!))].sort()
+  const yearOut = (s: PulseSubjectSource) => (s.contractsPerYear ? yearOutSymbols(s.cnbc!, s.contractsPerYear) : [])
+  const symbols = [...new Set(wanted.flatMap(([, s]) => [s.cnbc!, ...yearOut(s)]))].sort()
   const text = await fetchText(fetchFn, buildCnbcQuoteUrl(symbols), timeoutMs, BROWSER_UA)
   if (text === null) return // batch failed — keep the previous half (caller reports stale)
   let quotes: Map<string, CnbcQuote>
   try { quotes = parseCnbcQuotes(JSON.parse(text)) } catch { return } // not JSON — keep the previous half
-  if (!quotes.size) return // 200 but nothing usable (shape change / block page) — keep the previous half
+  if (!wanted.some(([, s]) => quotes.has(s.cnbc!))) return // 200 but nothing usable (shape change / block page) — keep the previous half
   const data: Record<string, PulsePrice> = {}
   for (const [subject, src] of wanted) {
     const q = quotes.get(src.cnbc!)
     if (!q) continue // absent/unusable in a good batch (dead contract) → omit, never fake
-    const prev = q.prevClose !== null && q.prevClose !== 0 ? q.prevClose : null
+    // Once a session settles, CNBC's previous close IS that session's settlement: comparing with it always
+    // reads 0.00%. Store no move at all then; withSettledMove fills it from the close before, at read time.
+    const ownSettle = q.settled && (q.prevClose === q.settlePrice || q.prevClose === q.last)
+    const prev = !ownSettle && q.prevClose !== 0 ? q.prevClose : null
+    const before = entry.price.data[subject]
+    const curve = readCurve(q, yearOut(src).map((s) => quotes.get(s)))
     data[subject] = {
       symbol: src.cnbc!,
       last: q.last,
-      prev_close: q.prevClose,
+      prev_close: prev,
       change_pct: prev !== null ? round2(((q.last - prev) / prev) * 100) : null,
       unit: src.unit || '',
       as_of: q.asOf ?? new Date(nowMs).toISOString(),
       source: 'cnbc',
       ...(q.name ? { label: q.name } : {}), // the front-month contract label, when CNBC names it
+      settled: q.settled,
+      settle_date: q.settleDate,
+      contract_since: !before?.label || before.label === q.name ? before?.contract_since ?? null : sessionDate(q),
+      ...(curve ? { curve } : {}),
     }
   }
   entry.price = { at: nowMs, data }
 }
 
 async function refreshCot(entry: CacheEntry, cfg: PulseSourcesConfig, fetchFn: typeof fetch, now: () => Date, timeoutMs: number): Promise<void> {
-  const wanted = Object.entries(cfg.subjects).filter(([, s]) => s.cotMarketContains)
+  const wanted = Object.entries(cfg.subjects).filter(([, s]) => s.cotCode)
   const nowMs = now().getTime()
   if (!wanted.length) { entry.cot = { at: nowMs, data: {} }; return }
-  const since = new Date(nowMs - 21 * 86_400_000).toISOString().slice(0, 10)
-  const text = await fetchText(fetchFn, buildCotUrl(since, cfg.cotResource), timeoutMs)
+  const since = new Date(nowMs - COT_HISTORY_DAYS * 86_400_000).toISOString().slice(0, 10)
+  const text = await fetchText(fetchFn, buildCotUrl(since, wanted.map(([, s]) => s.cotCode!), cfg.cotResource), timeoutMs)
   if (text === null) return
   let rows: unknown
   try { rows = JSON.parse(text) } catch { return } // not JSON — keep the previous half
-  if (!Array.isArray(rows)) return
+  if (!Array.isArray(rows) || !rows.length) return
   const data: Record<string, PulseCot> = {}
   for (const [subject, src] of wanted) {
-    const cot = parseCotRows(rows, src.cotMarketContains!)
+    const cot = parseCotRows(rows, src.cotCode!, new Date(nowMs))
     if (cot) data[subject] = cot // an unmatched market is honest absence, not a failure
   }
   entry.cot = { at: nowMs, data }
+}
+
+// One chart call per subject. A subject whose call fails keeps its last good closes; readTrend and
+// withSettledMove check their dates, so an old series drops out by itself instead of misleading.
+async function refreshHistory(entry: CacheEntry, cfg: PulseSourcesConfig, fetchFn: typeof fetch, now: () => Date, timeoutMs: number): Promise<void> {
+  const nowMs = now().getTime()
+  entry.historyTriedAt = nowMs
+  const fetched = await Promise.all(Object.entries(cfg.subjects).filter(([, s]) => s.cnbc).map(async ([subject, src]) => {
+    const text = await fetchText(fetchFn, buildCnbcYearChartUrl(src.cnbc!), timeoutMs, BROWSER_UA)
+    try { return [subject, parseCnbcBars(JSON.parse(text ?? ''))] as const } catch { return [subject, []] as const }
+  }))
+  const good = fetched.filter(([, bars]) => bars.length)
+  if (good.length) entry.history = { at: nowMs, data: { ...entry.history.data, ...Object.fromEntries(good) } }
 }
 
 // ---- the public entry point ----
@@ -488,13 +611,17 @@ export async function getPulse(swarmId: string, deps: PulseDeps = {}): Promise<P
     const cotTtlMs = NEWS.pulseCotTtlHours * 3_600_000
     const priceStale = nowMs - entry.price.at > priceTtlMs
     const cotStale = nowMs - entry.cot.at > cotTtlMs
-    if (priceStale || cotStale) {
+    // A headless research call needs the price alone, so it never waits on the year of closes.
+    const historyDue = !deps.requirePriceHistory && nowMs - entry.history.at > NEWS.pulseHistoryTtlHours * 3_600_000
+      && nowMs - entry.historyTriedAt > priceTtlMs
+    if (priceStale || cotStale || historyDue) {
       // single-flight: concurrent calls share ONE refresh; each stale half refetches independently
       if (!entry.inflight) {
         const e = entry
         const tasks: Promise<void>[] = []
         if (priceStale) tasks.push(refreshPrices(e, cfg, fetchFn, now, NEWS.pulseTimeoutMs))
         if (cotStale) tasks.push(refreshCot(e, cfg, fetchFn, now, NEWS.pulseTimeoutMs))
+        if (historyDue) tasks.push(refreshHistory(e, cfg, fetchFn, now, NEWS.pulseTimeoutMs))
         e.inflight = Promise.all(tasks)
           .then(() => persist(stateDir, manifest.id, e, deps.requirePriceHistory === true))
           .catch((error) => { if (deps.requirePriceHistory) throw error })
@@ -514,10 +641,16 @@ export async function getPulse(swarmId: string, deps: PulseDeps = {}): Promise<P
     }
 
     const subjects: Record<string, PulseSubject> = {}
-    for (const subject of Object.keys(cfg.subjects)) {
+    for (const [subject, src] of Object.entries(cfg.subjects)) {
       const s: PulseSubject = { subject }
+      if (src.group) s.group = src.group
       const price = entry.price.data[subject]
-      if (price) s.price = price
+      if (price) {
+        const bars = entry.history.data[subject]
+        s.price = withSettledMove(price, bars)
+        const trend = readTrend(price, bars)
+        if (trend) s.trend = trend
+      }
       const cot = entry.cot.data[subject]
       if (cot) s.cot = cot
       const section = sections?.get(subject)
