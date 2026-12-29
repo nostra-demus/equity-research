@@ -108,7 +108,7 @@ It is **our own hype cycle**: a best guess worked out from every reputable firm 
 
 **Working out the position** (`basis: combined`). The curve is 15 slots: five phases, each early, mid and late.
 
-1. Each firm is reduced to one slot. If it has several readings of the theme, take the middle one; its own hype-cycle chart outranks its other scales.
+1. `reading_refs` names the readings used. Once a theme uses one firm's reading of a subject, it must use every firm's reading of that subject, so a firm that disagrees cannot be left out. Each firm is then reduced to one slot. If it has several readings of the theme, take the middle one; its own hype-cycle chart outranks its other scales.
 2. A firm that drew the theme on a hype-cycle chart counts twice. Every other firm counts once. Our own reading counts once.
 3. The position is the slot where half the votes are reached, counting from the start of the curve. It is never an average: a firm at the peak and a firm on the slope would average out to a trough neither of them described. A tie takes the earlier slot, because saying a story has matured needs more proof than saying it has not.
 4. `range` is the earliest and the latest vote, ours included. `agreement` is `single` when only one firm places the theme; otherwise `agree` (3 slots apart or fewer), `mixed` (4 to 6) or `split` (more).

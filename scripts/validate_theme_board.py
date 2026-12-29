@@ -25,6 +25,7 @@ Rules it enforces (frameworks/screener/THEME_BOARD.md states them for the author
      invest in private companies, so they never add to the count, but their pushback still counts.
  10. A hype-cycle position marked `combined` is worked out, not chosen: this script recomputes it from the
      readings it names (combine_readings below) and refuses any other phase, position, range or agreement.
+     It must name every firm's reading of each subject it uses, so a firm that disagrees cannot be left out.
      One marked `gartner` (older boards) copies the Gartner entry it names; an `inference` one may name a
      related entry but never borrows a firm's authority.
  11. A "gartner_page" links to Gartner's own site and a "publisher_page" to the site of its report.
@@ -252,6 +253,11 @@ def theme_hype_errors(hype: dict, as_of: datetime.date, reports: dict, by_techno
         if age > MAX_DOCUMENT_AGE_DAYS:
             errors.append(f".reading_refs — {reading_id!r} was published {reading['published']}, {age} days before as_of; the limit is {MAX_DOCUMENT_AGE_DAYS}")
         named.append(reading)
+    # Leaving a firm out would move the theme and hide the disagreement without any new evidence.
+    subjects = {reading["technology_id"] for reading in named}
+    left_out = [rid for rid, reading in readings.items() if reading["technology_id"] in subjects and rid not in hype["reading_refs"]]
+    if left_out:
+        errors.append(f".reading_refs — leaves out {', '.join(left_out)}, which place the same subject; name every firm's reading of it")
     if errors or any("mapping" not in reading or reading["report_id"] not in reports for reading in named):
         return errors  # the readings themselves are broken and already reported
     expected = combine_readings([(reports[reading["report_id"]]["publisher"], reading) for reading in named], hype["own_reading"])
@@ -532,6 +538,7 @@ def selftest() -> int:
     expect_combined("combined: range that hides a firm", lambda r, h: h["range"].update({"high": h["own_reading"]}), ".range — ")
     expect_combined("combined: agreement overstated", lambda r, h: h.update({"agreement": "agree"}), "work out to 'mixed'")
     expect_combined("combined: unknown reading", lambda r, h: h.update({"reading_refs": ["r-ghost"]}), "is not a listed reading")
+    expect_combined("combined: a firm that disagrees is left out", lambda r, h: h.update({"reading_refs": ["r-firm"]}), "leaves out r-gartner")
     expect_combined("combined: no own reading", lambda r, h: h.pop("own_reading"), "own_reading")
     expect_combined("combined: stale reading", lambda r, h: r["placements"][-1].update({"published": "2001"}), "days before as_of")
     expect_combined("combined fields on an inference", lambda r, h: h.update({"basis": "inference"}), "only belong to a combined position")

@@ -28,6 +28,11 @@ export const HYPE_BASES = ['gartner', 'inference', 'combined'] as const
 export const TIME_TO_PLATEAU = ['under_2_years', '2_to_5_years', '5_to_10_years', 'over_10_years', 'not_stated'] as const
 export const HYPE_EVIDENCE = ['gartner_page', 'secondary_report', 'publisher_page'] as const
 export const REPORT_ACCESS = ['paywalled', 'public'] as const
+/** What a firm publishes: its own hype-cycle chart, or something its scale turns into one of our phases. */
+export const HYPE_REPORT_KINDS = ['hype_cycle', 'maturity_survey', 'technology_radar', 'market_positioning', 'data_check'] as const
+export const HYPE_MAPPINGS = ['own_hype_cycle', 'translated'] as const
+/** How far apart the firms are. Derived by the publish gate, never chosen (THEME_BOARD.md §7). */
+export const HYPE_AGREEMENTS = ['agree', 'mixed', 'split', 'single'] as const
 export const FREE_ACCESS = ['free', 'partly_free', 'paywalled'] as const
 
 export type SourceKind = (typeof SOURCE_KINDS)[number]
@@ -45,6 +50,9 @@ export type HypePosition = (typeof HYPE_POSITIONS)[number]
 export type HypeBasis = (typeof HYPE_BASES)[number]
 export type TimeToPlateau = (typeof TIME_TO_PLATEAU)[number]
 export type HypeEvidence = (typeof HYPE_EVIDENCE)[number]
+export type HypeReportKind = (typeof HYPE_REPORT_KINDS)[number]
+export type HypeMapping = (typeof HYPE_MAPPINGS)[number]
+export type HypeAgreement = (typeof HYPE_AGREEMENTS)[number]
 export type FreeAccess = (typeof FREE_ACCESS)[number]
 
 export interface ThemeDocument {
@@ -95,11 +103,19 @@ export interface ChangeTrigger {
   basis: ClaimBasis
   source_refs: string[]
 }
-export interface ThemeHype {
+/** One of the 15 places on the curve: a phase, and how far into it. */
+export interface HypeSlot {
   phase: HypePhase
   position: HypePosition
+}
+export interface ThemeHype extends HypeSlot {
   basis: HypeBasis
   gartner_ref?: string
+  /** `combined` only: the firms' readings it was worked out from, our own vote, and how far they spread. */
+  reading_refs?: string[]
+  own_reading?: HypeSlot
+  range?: { low: HypeSlot; high: HypeSlot }
+  agreement?: HypeAgreement
   rationale: string
 }
 export interface InvestorTheme {
@@ -125,8 +141,12 @@ export interface HypeReport {
   published: string
   url?: string
   access: (typeof REPORT_ACCESS)[number]
+  kind?: HypeReportKind
+  scale_note?: string
 }
+/** One firm's reading of one subject. Several firms may read the same one: then each row has a reading_id. */
 export interface HypePlacement {
+  reading_id?: string
   technology_id: string
   technology: string
   phase: HypePhase
@@ -138,6 +158,8 @@ export interface HypePlacement {
   url: string
   published: string
   retrieved: string
+  stage_in_source?: string
+  mapping?: HypeMapping
   quote?: string
 }
 export interface ThemeBoard {
@@ -292,14 +314,25 @@ function parseTrigger(c: Check, v: unknown, where: string): ChangeTrigger | null
   return { trigger: c.str(o, 'trigger', where), basis: c.oneOf(o, 'basis', where, CLAIM_BASES), source_refs: c.ids(o, 'source_refs', where) }
 }
 
+function parseSlot(c: Check, v: unknown, where: string): HypeSlot {
+  const o = c.obj(v, where) || {}
+  return { phase: c.oneOf(o, 'phase', where, HYPE_PHASES), position: c.oneOf(o, 'position', where, HYPE_POSITIONS) }
+}
+
 function parseHype(c: Check, v: unknown, where: string): ThemeHype {
   const o = c.obj(v, where) || {}
   const basis = c.oneOf(o, 'basis', where, HYPE_BASES)
   const ref = c.optStr(o, 'gartner_ref', where)
   if (basis === 'gartner' && !ref) c.fail(where, 'a Gartner placement must name its reference (gartner_ref)')
+  const hype: ThemeHype = { ...parseSlot(c, v, where), basis, ...(ref ? { gartner_ref: ref } : {}), rationale: c.str(o, 'rationale', where) }
+  if (basis !== 'combined') return hype
+  const reading_refs = c.ids(o, 'reading_refs', where)
+  if (Array.isArray(o.reading_refs) && !reading_refs.length) c.fail(where, 'a combined position must name the readings it was worked out from')
+  const range = c.obj(o.range, `${where}.range`) || {}
   return {
-    phase: c.oneOf(o, 'phase', where, HYPE_PHASES), position: c.oneOf(o, 'position', where, HYPE_POSITIONS), basis,
-    ...(ref ? { gartner_ref: ref } : {}), rationale: c.str(o, 'rationale', where),
+    ...hype, reading_refs, own_reading: parseSlot(c, o.own_reading, `${where}.own_reading`),
+    range: { low: parseSlot(c, range.low, `${where}.range.low`), high: parseSlot(c, range.high, `${where}.range.high`) },
+    agreement: c.oneOf(o, 'agreement', where, HYPE_AGREEMENTS),
   }
 }
 
@@ -328,6 +361,8 @@ function parseReport(c: Check, v: unknown, where: string): HypeReport | null {
   return {
     report_id: c.str(o, 'report_id', where, ID), title: c.str(o, 'title', where), publisher: c.str(o, 'publisher', where),
     published: c.str(o, 'published', where, LOOSE_DATE), ...(url && HTTPS.test(url) ? { url } : {}), access: c.oneOf(o, 'access', where, REPORT_ACCESS),
+    ...(o.kind === undefined ? {} : { kind: c.oneOf(o, 'kind', where, HYPE_REPORT_KINDS) }),
+    ...(o.scale_note === undefined ? {} : { scale_note: c.str(o, 'scale_note', where) }),
   }
 }
 
@@ -336,6 +371,9 @@ function parsePlacement(c: Check, v: unknown, where: string): HypePlacement | nu
   if (!o) return null
   const quote = c.optStr(o, 'quote', where)
   return {
+    ...(o.reading_id === undefined ? {} : { reading_id: c.str(o, 'reading_id', where, ID) }),
+    ...(o.stage_in_source === undefined ? {} : { stage_in_source: c.str(o, 'stage_in_source', where) }),
+    ...(o.mapping === undefined ? {} : { mapping: c.oneOf(o, 'mapping', where, HYPE_MAPPINGS) }),
     technology_id: c.str(o, 'technology_id', where, ID), technology: c.str(o, 'technology', where),
     phase: c.oneOf(o, 'phase', where, HYPE_PHASES), position: c.oneOf(o, 'position', where, HYPE_POSITIONS),
     time_to_plateau: c.oneOf(o, 'time_to_plateau', where, TIME_TO_PLATEAU), report_id: c.str(o, 'report_id', where, ID),
@@ -376,10 +414,15 @@ export function parseThemeBoard(value: unknown): { ok: true; board: ThemeBoard }
     docsBySource.set(s.source_id, new Set(s.documents.map((d) => d.doc_id)))
   }
   const reportIds = new Set(reports.map((r) => r.report_id))
-  const techIds = new Set<string>()
+  // Several firms may place one technology, but then every row needs its own reading_id to be told apart.
+  const byTech = new Map<string, HypePlacement[]>()
+  const readingIds = new Set<string>()
   for (const p of placements) {
-    if (techIds.has(p.technology_id)) c.fail('hype_cycle_reference', `duplicate technology ${p.technology_id}`)
-    techIds.add(p.technology_id)
+    const rows = byTech.get(p.technology_id) || []
+    byTech.set(p.technology_id, [...rows, p])
+    if (rows.length && [...rows, p].some((r) => !r.reading_id)) c.fail('hype_cycle_reference', `duplicate technology ${p.technology_id}`)
+    if (p.reading_id && readingIds.has(p.reading_id)) c.fail('hype_cycle_reference', `duplicate reading ${p.reading_id}`)
+    if (p.reading_id) readingIds.add(p.reading_id)
     if (!reportIds.has(p.report_id)) c.fail('hype_cycle_reference', `placement ${p.technology_id} names an unknown report ${p.report_id}`)
   }
   const themeIds = new Set<string>()
@@ -394,7 +437,8 @@ export function parseThemeBoard(value: unknown): { ok: true; board: ThemeBoard }
     }
     const refs = [...t.sectors, ...t.companies, ...t.what_would_change_it].flatMap((r) => r.source_refs)
     for (const r of refs) if (!docsBySource.has(r)) c.fail(where, `cites an unknown source ${r}`)
-    if (t.hype_cycle.gartner_ref && !techIds.has(t.hype_cycle.gartner_ref)) c.fail(where, `names an unknown Gartner placement ${t.hype_cycle.gartner_ref}`)
+    if (t.hype_cycle.gartner_ref && !byTech.has(t.hype_cycle.gartner_ref)) c.fail(where, `names an unknown Gartner placement ${t.hype_cycle.gartner_ref}`)
+    for (const r of t.hype_cycle.reading_refs || []) if (!readingIds.has(r)) c.fail(where, `names an unknown reading ${r}`)
   }
   return c.errors.length ? { ok: false, errors: c.errors } : { ok: true, board }
 }
