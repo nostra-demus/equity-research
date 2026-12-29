@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { api } from '../../lib/api'
 import { useStore } from '../../lib/store'
 import type { DataNeed, IntakeRerunCommand } from '../../lib/types'
@@ -41,8 +41,7 @@ export function DataNeedsDock() {
   const openUploader = useStore((s) => s.openUploader)
   const setToast = useStore((s) => s.setToast)
   const refreshDataNeeds = useStore((s) => s.refreshDataNeeds)
-  const decisionDockHeight = useStore((s) => s.stageDockH)
-  const [open, setOpen] = useState(true)
+  const [open, setOpen] = useState(false)
   const [searchByNeed, setSearchByNeed] = useState<Record<string, NeedSearchState>>({})
   const [uploadByNeed, setUploadByNeed] = useState<Record<string, NeedUploadState>>({})
   const [uploadPollEpoch, setUploadPollEpoch] = useState(0)
@@ -285,9 +284,7 @@ export function DataNeedsDock() {
     <DataNeedsPanel
       needs={needs}
       integrityWarnings={read.widened}
-      schemaVersion={read.data_needs_schema_version}
       open={open}
-      style={{ '--dneeds-bottom-reserve': `${Math.max(18, decisionDockHeight + 12)}px` } as CSSProperties}
       searchByNeed={searchByNeed}
       uploadByNeed={uploadProjection}
       canUploadFiling={read.swarm === 'research' && driveEnabled}

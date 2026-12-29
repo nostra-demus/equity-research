@@ -32,12 +32,12 @@ check('a surface can promote the company picker without leaving a duplicate in a
 })
 
 check('search and filters stay beside the list on every tab, Themes included, which reads the place and the subject', () => {
-  const before = useStore.getState().themesView
-  useStore.setState({ themesView: 'board' })
+  const initial = useStore.getInitialState(), before = initial.themesView // what a server render reads
+  initial.themesView = 'board'
   ;(globalThis as any).localStorage = { getItem: (key: string) => (key === 'nsw.filterPanelOpen' ? '1' : null), setItem: () => {} }
   const rail = renderToStaticMarkup(createElement(EventRail))
   delete (globalThis as any).localStorage
-  useStore.setState({ themesView: before })
+  initial.themesView = before
   assert.ok(rail.includes('evrail__filterbtn') && rail.includes('aria-label="Filter by geography'), 'the country picker is one press away on Themes')
   assert.ok(rail.includes('aria-label="Search the news"'), 'the news list beside the themes can still be searched')
 })
