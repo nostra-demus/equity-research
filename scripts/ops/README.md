@@ -316,7 +316,10 @@ for the same program. Every 120s `deploy.sh` publishes writer intent only after
 that proof. An already-running
 research/scanner lifecycle finishes safely, but no new provider lifecycle is admitted ahead of the pending
 deployment; this bounds convergence to the current lifecycle plus one deploy tick instead of letting the
-one-minute backlog drain starve releases indefinitely. The deployer then:
+one-minute backlog drain starve releases indefinitely. The tick waits up to `DEPLOY_DRAIN_WAIT_SECS`
+(default 60) for that lifecycle to finish, so a news scan in progress costs seconds and not another two
+minutes. If another code PR merges during the wait, the tick still installs the commit it has just proven,
+and the newer one follows once its own checks pass. The deployer then:
 1. `git fetch`; if `origin/main` is ahead, **fast-forward only** (never resets — an unpushed local data
    commit makes it *skip*, never discard). The launchd interval is the default merge debounce; there is no
    additional quiet-period delay unless an operator explicitly configures one;
