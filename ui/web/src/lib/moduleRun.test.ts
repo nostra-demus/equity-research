@@ -64,16 +64,17 @@ assert.deepEqual(declaredInputs, ['business-model', 'earnings', 'balance-sheet-s
   'confirmation inputs include transitive required ancestors and the target module’s direct optional reads')
 const confirmationCopy = moduleRunConfirmation(
   'management-governance',
+  'KAR',
   affordance.unfinishedSpecialists,
   declaredInputs,
 )
-assert.equal(confirmationCopy.title, 'Run Management Governance?')
-assert.equal(confirmationCopy.emptyValue, '6 visible now')
-assert.equal(confirmationCopy.savedInputsValue,
-  'Business Model, Earnings, and Balance Sheet Survival — reused if available; may not include newest source data')
-assert.match(confirmationCopy.relatedValue, /empty orb/i)
-assert.match(confirmationCopy.summaryValue, /always refreshed/i)
-assert.equal(confirmationCopy.actionLabel, 'Run Governance')
+assert.equal(confirmationCopy.title, 'Run Management Governance on KAR')
+assert.equal(confirmationCopy.sub, '6 steps still to do, then a fresh summary. Finished work is kept.')
+assert.deepEqual(confirmationCopy.facts, [
+  'Builds on the saved Business Model, Earnings, and Balance Sheet Survival, which may be older than your newest documents.',
+  'A finished step runs again only if a new one changes what it is based on.',
+])
+assert.equal(confirmationCopy.action, 'Run Governance')
 
 for (const node of nodes) statuses.set(node.key, 'done')
 const completeAffordance = moduleRunAffordance(nodes, (key) => statuses.get(key)!)
@@ -176,8 +177,10 @@ try {
     agentLaunchCalls++
     throw new Error('module heading must not use the blunt /api/launch path')
   }
-  api.estimate = async () => {
-    estimateCalls++
+  const moduleEstimates: unknown[] = []
+  api.estimate = async (kind, _ticker, _selection, module, _agent, _swarm, _exact, steps) => {
+    if (kind === 'module') moduleEstimates.push([module, steps])
+    else estimateCalls++
     throw new Error('a competing full/rerun estimate must not start')
   }
 
@@ -224,8 +227,9 @@ try {
   assert.deepEqual(
     { planCalls, resumeCalls, publicationCalls, agentLaunchCalls, estimateCalls },
     { planCalls: 0, resumeCalls: 0, publicationCalls: 0, agentLaunchCalls: 0, estimateCalls: 0 },
-    'the first heading click performs no GET, POST, estimate, publication, or run',
+    'the first heading click performs no plan GET, POST, publication, or run',
   )
+  assert.deepEqual(moduleEstimates, [['management-governance', 7]], 'it only reads what the 6 open steps and the summary are likely to cost')
   useStore.getState().cancelLaunch()
   assert.equal(useStore.getState().launchConfirm, null)
   assert.equal(planCalls, 0, 'Cancel closes the confirmation without reading the plan')

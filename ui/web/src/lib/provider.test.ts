@@ -169,8 +169,9 @@ assert.deepEqual(sonnetSelection, {
   executionProfile: CLAUDE_SONNET_PROFILE,
 }, 'Claude Sonnet selection freezes independently from the Opus default')
 assert.match(manualResumeConfirmation([{ provider: 'claude', executionProfile: CLAUDE_PROFILE }], codexSelection) || '', /Mixed \(Claude → Codex\)/)
-assert.match(manualResumeConfirmation([{ provider: 'codex' }], codexSelection) || '', /original exact provider\/profile is unknown/)
-assert.match(manualResumeConfirmation([{ provider: 'claude', executionProfile: { key: 'claude:sonnet:default', parentModel: 'sonnet', parentReasoning: 'default' } }], claudeSelection) || '', /profile changed|now configured/i)
+assert.match(manualResumeConfirmation([{ provider: 'codex', executionProfile: { ...CODEX_EXECUTION_PROFILE, key: 'codex|gpt-5.6-sol:max|gpt-5.6-terra:xhigh', parentModel: 'gpt-5.6-sol', specialistModel: 'gpt-5.6-terra' } }], codexSelection) || '', /started on GPT-5.6 Sol \+ GPT-5.6 Terra and would finish on GPT-6.2 Sol \+ GPT-6.1 Terra/)
+assert.match(manualResumeConfirmation([{ provider: 'codex' }], codexSelection) || '', /not recorded which model started this run/)
+assert.equal(manualResumeConfirmation([{ provider: 'claude', executionProfile: { key: 'claude:sonnet:default', parentModel: 'sonnet', parentReasoning: 'default' } }], claudeSelection), 'This run started on Sonnet and would finish on Opus. The report is marked as made by more than one model.')
 assert.equal(resumeExecutionDisposition([
   exactCodexRecord,
   { provider: 'codex', executionProfile: { ...CODEX_EXECUTION_PROFILE, specialistReasoning: 'high' } },

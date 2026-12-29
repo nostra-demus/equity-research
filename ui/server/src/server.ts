@@ -1090,6 +1090,7 @@ function boundLaunchEstimate(
   rawPlanPath?: unknown,
   rawPlanSha256?: unknown,
   rawSourceDecisionFingerprint?: unknown,
+  rawSteps?: unknown,
 ) {
   const parsed = ExactDecisionEstimateQuery.safeParse({
     runRoot: rawRunRoot,
@@ -1104,7 +1105,9 @@ function boundLaunchEstimate(
     if (runRoot || decisionFingerprint || planPath || planSha256 || sourceDecisionFingerprint) {
       return reply.code(400).send({ error: 'exact call binding is rerun-only' })
     }
-    return estimate(kind, subject, selection.provider, module, agent, swarm, selection.model, selection.reasoningLevel, selection.expectedProfileKey)
+    // A module that reuses finished work is priced for the steps it still has to do.
+    const steps = kind === 'module' && /^[1-9]\d?$/.test(String(rawSteps)) ? Number(rawSteps) : undefined
+    return estimate(kind, subject, selection.provider, module, agent, swarm, selection.model, selection.reasoningLevel, selection.expectedProfileKey, steps)
   }
   const binding = exactDecisionLaunchBinding(swarm || RESEARCH_SWARM_ID, subject, runRoot, decisionFingerprint)
   if (!binding) return reply.code(409).send({ error: 'selected_decision_required' })
@@ -1144,7 +1147,7 @@ app.get('/api/launch/estimate', async (req, reply) => {
     if ((kind === 'agent' || (kind === 'rerun' && q.agent))
         && !agentNamesForModule(q.module, swarm).includes(q.agent)) return reply.code(400).send({ error: 'unknown agent for module' })
     return boundLaunchEstimate(reply, selection, kind, subject, q.module, q.agent, swarm, q.runRoot, q.decisionFingerprint,
-      q.planPath, q.planSha256, q.sourceDecisionFingerprint)
+      q.planPath, q.planSha256, q.sourceDecisionFingerprint, q.steps)
   }
   const researchKinds = ['full', 'module', 'agent', 'rerun', 'review', 'track']
   const screenerKinds = ['signal', 'sweep', 'screener-agent', 'handoff']
@@ -1152,7 +1155,7 @@ app.get('/api/launch/estimate', async (req, reply) => {
   if (researchKinds.includes(kind)) {
     if (!TICKER_RE.test(q.ticker || '')) return reply.code(400).send({ error: 'bad ticker' })
     return boundLaunchEstimate(reply, selection, kind, q.ticker, q.module, q.agent, undefined, q.runRoot, q.decisionFingerprint,
-      q.planPath, q.planSha256, q.sourceDecisionFingerprint)
+      q.planPath, q.planSha256, q.sourceDecisionFingerprint, q.steps)
   }
   if (kind === 'screener-agent' && !SIG_RE.test(q.ticker || '')) return reply.code(400).send({ error: 'bad signal id' })
   if (kind === 'handoff' && !TICKER_RE.test(q.ticker || '')) return reply.code(400).send({ error: 'bad ticker' })

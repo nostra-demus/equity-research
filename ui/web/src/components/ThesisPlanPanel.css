@@ -9,7 +9,7 @@
   max-height: min(88vh, 900px);
   display: flex; flex-direction: column;
 }
-.tpp .modal__head, .tpp .tpp__price, .tpp .modal__actions, .tpp .tpp__saving, .tpp .tpp__carry, .tpp .tpp__hint { flex: none; }
+.tpp .modal__head, .tpp .modal__actions, .tpp .tpp__carry, .tpp .tpp__hint { flex: none; }
 
 /* ---- module rows ------------------------------------------------------------------------------- */
 .tpp__list { display: flex; flex-direction: column; padding-top: 6px; padding-bottom: 6px; min-height: 0; overflow-y: auto; }
@@ -104,16 +104,9 @@ button.tpp__badge--pressable[aria-busy='true'] { opacity: 1; } /* the launching 
 .tpp__carry + .tpp__carry { margin-top: 6px; }
 .tpp__carry--warn { color: var(--conv-warn); }
 
-/* ---- price block ---------------------------------------------------------------------------------- */
-/* Re-pricing after a toggle: the OLD number stays legible and just dims. A priced button must never flash
-   an empty or wrong value — the user is about to spend money against it. */
-.tpp__price { transition: opacity var(--dur-fast) var(--ease-out); }
-.tpp__price--pricing { opacity: 0.45; }
-
-.tpp__saving {
-  padding: 10px 20px 0;
-  font-size: 11.5px; line-height: 1.5; color: var(--text-muted);
-}
+/* ---- who runs it, what it costs, how full the plan is ------------------------------------------------ */
+.tpp__run { display: flex; flex-direction: column; gap: 14px; flex: none; padding: 12px 20px 14px; border-top: 1px solid var(--hairline); }
+.tpp__saving { font-size: 12px; line-height: 1.5; color: var(--text-muted); }
 .tpp__saving b { color: var(--text); font-weight: 600; }
 
 /* ---- error ---------------------------------------------------------------------------------------- */

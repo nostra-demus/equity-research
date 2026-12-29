@@ -202,7 +202,7 @@ export function ScreenerField() {
             )}
             {(anyLive && liveRunId) || resumable || overridable ? (
               <div className="scsignal__actions">
-                {(resumable || overridable) && <ProviderMiniSelector agentCount={graph.totals.agents} duration="duration shown live" />}
+                {(resumable || overridable) && <ProviderMiniSelector />}
                 {anyLive && liveRunId && (
                   <button type="button" className="scsignal__act scsignal__act--stop" disabled={!!stoppingRuns[liveRunId]} onClick={() => void cancelRun(liveRunId)} title="Stop the run — finished checks are saved so you can continue later">
                     <span className="scsignal__act-glyph" aria-hidden>■</span> {stoppingRuns[liveRunId] ? 'Stopping…' : 'Stop'}

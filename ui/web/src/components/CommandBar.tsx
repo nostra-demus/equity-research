@@ -10,10 +10,11 @@ import { EngineStatusPill, upkeepNote } from './EngineStatus'
 import { todayOutcomeCopy } from './screener/pipelineDiagnosticsView'
 import { ThemeToggle } from './ThemeToggle'
 import { RunHistory } from './RunHistory'
-import { executionProfileLabel, providerBlockedReason, providerIsBlocked, providerLabel, providerNeedsCheck, providerUsagePercentText, type RunProvider } from '../lib/provider'
+import { providerLabel, selectedProviderProfile, type RunProvider } from '../lib/provider'
+import { planRows, providerNotice, providerStateText } from '../lib/runPopup'
 import { codexParityCanarySelection, providerParityCanaryPrefill, providerParityCanaryResponseMatches, providerParityCanaryRunRootIsValid, providerParityCanarySubject } from '../lib/parityCanary'
 import { Spin } from './Spin'
-import { ProviderProfileSelector } from './ProviderProfileSelector'
+import { PlanUsage, RunChoice } from './RunPopup'
 import { PerformancePanel, PerformanceStatusChip } from './PerformancePanel'
 
 function BrandMark() {
@@ -488,16 +489,13 @@ function ReadinessStrip() {
   return <span className="readiness__label" title={tip}>{ready}/{statuses.length} ready</span>
 }
 
-const windowOrder = (t: string) => (t === 'five_hour' ? 0 : t.startsWith('seven_day') && !t.includes('opus') ? 1 : t.includes('opus') ? 2 : 3)
-
 function ProviderSelector() {
   const selected = useStore((s) => s.runProvider)
   const setSelected = useStore((s) => s.setRunProvider)
   const providers = useStore((s) => s.providers)
   const profileKey = useStore((s) => s.runProfileKeys[selected])
   const setProfile = useStore((s) => s.setRunProfile)
-  const checking = useStore((s) => s.providersChecking)
-  const check = useStore((s) => s.refreshProviders)
+  const readyProvider = useStore((s) => s.readyProvider)
   const staticMode = useStore((s) => s.staticMode)
   const refreshActiveRuns = useStore((s) => s.refreshActiveRuns)
   const setToast = useStore((s) => s.setToast)
@@ -568,35 +566,18 @@ function ProviderSelector() {
   // static showcase has no Claude usage to report — the "read-only showcase" chip already says so
   if (staticMode) return null
 
-  const current = providers[selected]
-  const currentProblem = providerBlockedReason(current)
-  const credit = current.usage
-  const windows = credit?.windows ? Object.entries(credit.windows).sort((a, b) => windowOrder(a[0]) - windowOrder(b[0])) : []
-  // headline a real window if we have one (binding window preferred, else highest utilization)
-  const headline = windows.find(([t]) => t === credit?.rateLimitType) || [...windows].sort((a, b) => (b[1].utilization ?? 0) - (a[1].utilization ?? 0))[0]
-  let dotColor = 'var(--text-faint)'
-  if (currentProblem) {
-    dotColor = 'var(--bad)'
-  } else if (headline) {
-    const [, w] = headline
-    const pct = providerUsagePercentText(w.utilization)
-    dotColor = pct === null ? 'var(--text-faint)' : usageColor(w.status, w.utilization)
-  } else if (credit?.checked && (credit.status === 'rejected' || credit.status === 'blocked')) {
-    dotColor = 'var(--bad)'
-  } else if (current.available) {
-    dotColor = 'var(--accent)'
+  const used = (provider: RunProvider) => {
+    const profile = selectedProviderProfile(providers[provider], provider === selected ? profileKey : undefined)
+    return Math.max(-1, ...planRows(providers[provider].usage, profile?.label).map((row) => row.percent ?? 100))
   }
-
   const compact = (provider: RunProvider): string => {
-    const status = providers[provider]
-    if (status.checking) return 'checking'
-    if (providerNeedsCheck(status)) return 'check'
-    if (providerBlockedReason(status)) return 'off'
-    const providerWindows = Object.values(status.usage?.windows || {})
-    const utilization = providerWindows.map((w) => w.utilization).filter((v): v is number => typeof v === 'number')
-    if (utilization.length) return `${Math.round(Math.max(...utilization) * 100)}%`
-    return status.available ? 'ready' : 'unknown'
+    const state = providerStateText(provider, providers)
+    return state.tone === 'good' && used(provider) >= 0 ? `${used(provider)}%` : state.text.toLowerCase()
   }
+  const notice = providerNotice(selected, providers)
+  const dotColor = notice ? (notice.tone === 'bad' ? 'var(--bad)' : 'var(--text-faint)')
+    : usageColor(providers[selected].usage?.status, Math.max(0, used(selected)) / 100)
+  const choose = (provider: RunProvider) => { setSelected(provider); readyProvider(provider) }
 
   const canarySubject = providerParityCanarySubject(canaryRunRoot)
   const canaryReady = canLaunchCanary && providerParityCanaryRunRootIsValid(canaryRunRoot)
@@ -638,61 +619,24 @@ function ProviderSelector() {
   return (
     <div className="tickerpick providerpick">
       <div className="providerseg providerseg--top" role="radiogroup" aria-label="Run new work with">
-        {(['claude', 'codex'] as RunProvider[]).map((provider) => {
-          const status = providers[provider]
-          const problem = providerBlockedReason(status)
-          return <button key={provider} role="radio" aria-checked={selected === provider} className={`providerseg__btn${selected === provider ? ' providerseg__btn--on' : ''}`} disabled={providerIsBlocked(status)} title={problem || (providerNeedsCheck(status) ? `Check ${providerLabel(provider)} status` : `Run new work with ${providerLabel(provider)}`)} onClick={() => { setSelected(provider); if (providerNeedsCheck(status) && !status.checking) void check(provider) }}>
+        {(['claude', 'codex'] as RunProvider[]).map((provider) => (
+          <button key={provider} role="radio" aria-checked={selected === provider} className={`providerseg__btn${selected === provider ? ' providerseg__btn--on' : ''}`} disabled={providers[provider].checked && !providers[provider].enabled} title={used(provider) >= 0 ? `${used(provider)}% of the plan is used` : undefined} onClick={() => choose(provider)}>
             <span>{providerLabel(provider)}</span><small>{compact(provider)}</small>
           </button>
-        })}
+        ))}
       </div>
-      <button className="creditbadge creditbadge--details" aria-label="Provider status details" aria-expanded={open} onClick={() => { setOpen((o) => !o); if (providerNeedsCheck(current) && !current.checking) void check(selected) }} title={currentProblem || `Details for ${providerLabel(selected)}`}>
-        <span className="creditbadge__dot" style={{ background: dotColor }} />{checking ? '…' : 'Usage'}<span aria-hidden>▾</span>
+      <button className="creditbadge creditbadge--details" aria-label="Model and plan usage" aria-expanded={open} onClick={() => { setOpen((o) => !o); if (!open) readyProvider(selected) }} title="Model and plan usage">
+        <span className="creditbadge__dot" style={{ background: dotColor }} />Usage<span aria-hidden>▾</span>
       </button>
       {open && (
         <>
           <div style={{ position: 'fixed', inset: 0, zIndex: 39 }} onClick={() => setOpen(false)} />
-          <div className="tickerpick__menu" style={{ minWidth: 320, padding: '10px 12px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
-              <span style={{ fontSize: 11, letterSpacing: '0.4px', textTransform: 'uppercase', color: 'var(--text-muted)' }}>Run new work with</span>
-              <button className="btn btn--ghost" style={{ height: 24, padding: '0 8px', fontSize: 11 }} onClick={() => void check(selected)}>{checking ? 'checking…' : 'refresh'}</button>
-            </div>
-            <div className="providerseg" role="radiogroup" aria-label="Run provider">
-              {(['claude', 'codex'] as RunProvider[]).map((provider) => {
-                const status = providers[provider]
-                const problem = providerBlockedReason(status)
-                return <button key={provider} role="radio" aria-checked={selected === provider} className={`providerseg__btn${selected === provider ? ' providerseg__btn--on' : ''}`} disabled={providerIsBlocked(status)} title={problem || (providerNeedsCheck(status) ? `Check ${providerLabel(provider)} status` : `Run new work with ${providerLabel(provider)}`)} onClick={() => { setSelected(provider); if (providerNeedsCheck(status) && !status.checking) void check(provider) }}>
-                  <span className="creditbadge__dot" style={{ background: status.available ? 'var(--good)' : providerNeedsCheck(status) ? 'var(--text-faint)' : 'var(--bad)' }} />{status.checking ? 'checking…' : providerLabel(provider)}
-                </button>
-              })}
-            </div>
-            <div style={{ margin: '9px 2px 5px' }}>
-              <ProviderProfileSelector status={current} profileKey={profileKey} onChange={(key) => setProfile(selected, key)} />
-            </div>
-            <div style={{ margin: '8px 2px', fontSize: 11, color: current.available ? 'var(--text-muted)' : 'var(--bad)' }}>
-              {current.available ? executionProfileLabel(current, profileKey) : currentProblem || (providerNeedsCheck(current) ? current.reason || 'Status unknown — choose the provider to check again' : 'Unavailable')}
-            </div>
-            {windows.length ? (
-              windows.map(([type, w]) => {
-                const pct = providerUsagePercentText(w.utilization)
-                const reset = resetIn(w.resetsAt)
-                return (
-                  <div key={type} className="usagerow">
-                    <div className="usagerow__top">
-                      <span>{usageLabel(type)}</span>
-                      <span style={{ color: 'var(--text-muted)', fontFamily: 'var(--font-mono)', fontSize: 11 }}>{pct ?? 'Usage unavailable'}{reset ? ` · resets ${reset}` : ''}</span>
-                    </div>
-                    {pct !== null && <div className="usagebar"><div className="usagebar__fill" style={{ width: pct, background: usageColor(w.status, w.utilization) }} /></div>}
-                  </div>
-                )
-              })
-            ) : (
-              <div style={{ padding: '8px 2px', fontSize: 12, color: 'var(--text-faint)' }}>{checking ? 'checking…' : 'Usage unavailable'}</div>
-            )}
-            <div style={{ marginTop: 8, fontSize: 10.5, color: 'var(--text-faint)', lineHeight: 1.5 }}>
-              Provider and model are remembered for new work. A run already in progress keeps its frozen execution profile.
-              {credit?.isUsingOverage && <div style={{ color: 'var(--accent-bright)', marginTop: 3 }}>Currently using paid overage.</div>}
-            </div>
+          <div className="tickerpick__menu providermenu">
+            <span className="runpop__k">New runs use</span>
+            <RunChoice provider={selected} profileKey={profileKey} onProvider={choose} onProfile={(key) => setProfile(selected, key)} />
+            <PlanUsage provider={selected} profileKey={profileKey} />
+            {providers[selected].usage?.isUsingOverage && <div className="planuse__warn">Runs are using paid extra usage right now.</div>}
+            <span className="planuse__none">Your choice is remembered. A run that is already going keeps the model it started with.</span>
           </div>
         </>
       )}
@@ -713,7 +657,7 @@ function ProviderSelector() {
                 <input className="modal__input" style={{ letterSpacing: 0, marginTop: 5 }} value={canaryFreeze} disabled={canaryAttempted} onChange={(event) => { setCanaryFreeze(event.target.value); setCanaryError(null) }} autoComplete="off" spellCheck={false} />
               </label>
               <div className="modal__row"><span className="modal__k">Provider</span><span className="modal__v">Codex · ChatGPT plan</span></div>
-              <div className="modal__row"><span className="modal__k">Profile</span><span className="modal__v" style={{ maxWidth: 330, textAlign: 'right' }}>Sol max · Terra xhigh</span></div>
+              <div className="modal__row"><span className="modal__k">Profile</span><span className="modal__v" style={{ maxWidth: 330, textAlign: 'right' }}>{providers.codex.profiles?.find((profile) => profile.key === providers.codex.defaultProfileKey)?.label}</span></div>
               <div className="modal__row"><span className="modal__k">Publication</span><span className="modal__v">stamp only · no Git</span></div>
               {canaryStatus && (
                 <div style={{ marginTop: 12, padding: 10, border: '1px solid var(--hairline)', borderRadius: 8, fontSize: 12, lineHeight: 1.5 }}>

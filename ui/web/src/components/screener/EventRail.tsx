@@ -36,6 +36,7 @@ import { useWireConfig } from '../wire/WireContext'
 import { SubjectChips } from '../wire/SubjectChips'
 import { CompanyFilter } from './CompanyFilter'
 import { ProviderMiniSelector } from '../ProviderMiniSelector'
+import { useRunPrice } from '../RunPopup'
 import { providerLaunchBlockedReason } from '../../lib/provider'
 
 // a multi-select dropdown for a broad scope with dynamic sub-values (Sector, Commodity). "All X" =
@@ -285,8 +286,8 @@ export function EventRail() {
   const staticMode = useStore((s) => s.staticMode)
   const runProvider = useStore((s) => s.runProvider)
   const providers = useStore((s) => s.providers)
-  const scGraph = useStore((s) => s.scGraph)
   const providerProblem = providerLaunchBlockedReason(providers[runProvider], providers.catalogState)
+  const scanPrice = useRunPrice('sweep')
   // archive search — the whole-history, server-filtered read the rail switches to when a filter is set
   const archiveResults = useStore((s) => s.scArchiveResults)
   const archiveLoading = useStore((s) => s.scArchiveLoading)
@@ -623,7 +624,7 @@ export function EventRail() {
           </div>
         )}
         {status?.enabled && <ScanStatus variant="rail" />}
-        {!staticMode && ownsScreenerActions && <ProviderMiniSelector agentCount={scGraph?.totals.agents} duration="duration shown live" />}
+        {!staticMode && ownsScreenerActions && <ProviderMiniSelector />}
         {status?.enabled && (
           <div className="evrail__scan">
             <button type="button" className="evrail__scanbtn" onClick={() => void openNewsFeed()} title="The live wire — everything the scanner read today, kept and dropped, with the reason for each">
@@ -639,7 +640,7 @@ export function EventRail() {
               <button
                 type="button"
                 className={`evrail__scanbtn evrail__scanbtn--primary${armScan ? ' evrail__scanbtn--armed' : ''}`}
-                disabled={sweepStarting || !!providerProblem}
+                disabled={sweepStarting}
                 onClick={() => {
                   if (!armScan) {
                     setArmScan(true)
@@ -649,9 +650,9 @@ export function EventRail() {
                   setArmScan(false)
                   void runSweep()
                 }}
-                title={providerProblem || (runProvider === 'codex' ? 'A manual top-up scan using the selected Codex plan. Click once to confirm, again to start.' : 'A manual top-up scan by the paid engine (~$2–12). Usually unnecessary — the free auto-scan already runs every few minutes. Click once to confirm the cost, again to start.')}
+                title={providerProblem || `An extra scan by the paid engine${scanPrice ? ` (past scans: ${scanPrice})` : ''}. Usually unnecessary: the free auto-scan already runs every few minutes. Click once to confirm, again to start.`}
               >
-                {sweepStarting ? 'Starting the scan…' : armScan ? `Confirm · scan now${runProvider === 'codex' ? ' · Codex plan' : ' (~$2–12)'}` : `Scan now · ${runProvider === 'codex' ? 'Codex plan' : '~$2–12'}`}
+                {sweepStarting ? 'Starting the scan…' : armScan ? 'Click again to scan' : `Scan now${scanPrice ? ` · ${scanPrice}` : ''}`}
               </button>
             )}
           </div>

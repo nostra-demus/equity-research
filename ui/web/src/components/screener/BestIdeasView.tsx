@@ -1053,11 +1053,11 @@ function PromoteButton({ idea, onAction }: { idea: BoardIdea; onAction?: () => P
   const runProvider = useStore((s) => s.runProvider)
   const providers = useStore((s) => s.providers)
   const health = useStore((s) => s.health)
-  const agentCount = useStore((s) => s.scGraph?.totals.agents)
   const providerProblem = providerLaunchBlockedReason(providers[runProvider], providers.catalogState)
-  const launchProblem = isLaunchHealthBlocked(health)
+  const healthProblem = isLaunchHealthBlocked(health)
     ? health === 'updating' ? 'Engine update in progress — new runs become available when it finishes' : 'Engine offline — live runs are paused'
-    : providerProblem
+    : null
+  const launchProblem = healthProblem || providerProblem
   const [phase, setPhase] = useState<'idle' | 'armed' | 'sending'>('idle')
   const [err, setErr] = useState<string | null>(null)
   const armTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -1093,13 +1093,13 @@ function PromoteButton({ idea, onAction }: { idea: BoardIdea; onAction?: () => P
       <button
         type="button"
         className={`bidea__cta${phase === 'armed' ? ' bidea__cta--armed' : ''}`}
-        disabled={!!launchProblem}
+        disabled={!!healthProblem}
         onClick={onClick}
         title={launchProblem || (phase === 'armed' ? `Click again to launch with ${runProvider === 'codex' ? 'the selected Codex plan' : 'Claude'}` : 'Send this idea into the full paid screener gauntlet for a deep check')}
       >
         {label}
       </button>
-      <ProviderMiniSelector agentCount={agentCount} duration="duration shown live" />
+      <ProviderMiniSelector />
       {err && <span className="bidea__err" role="alert">{err}</span>}
     </span>
   )

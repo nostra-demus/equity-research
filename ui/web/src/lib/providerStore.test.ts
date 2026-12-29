@@ -131,8 +131,12 @@ try {
   useStore.setState({ providers: codexRefused })
   useStore.getState().setRunProvider('claude')
   assert.equal(useStore.getState().runProvider, 'claude')
+  useStore.setState({ providers: { ...codexRefused, codex: { ...codexRefused.codex, enabled: false } } })
   useStore.getState().setRunProvider('codex')
-  assert.equal(useStore.getState().runProvider, 'claude', 'a checked unavailable choice cannot be selected')
+  assert.equal(useStore.getState().runProvider, 'claude', 'a provider that is switched off cannot be selected')
+  useStore.setState({ providers: codexRefused })
+  useStore.getState().setRunProvider('codex')
+  assert.equal(useStore.getState().runProvider, 'codex', 'one that cannot run right now can, so its reason can be read and checked again')
 
   // --- a Run click opens the popup at once; the provider is checked behind it ---
   const option = (executionProfile: any) => ({

@@ -471,20 +471,29 @@ export function automaticResumeMatches(records: readonly RecordedRunExecution[],
   return resumeExecutionDisposition(records, selected).disposition === 'exact'
 }
 
+/** "gpt-6.2-sol" and "opus" as people know them. */
+function modelNames(profile: ProviderExecutionProfile | undefined): string {
+  const name = (id: string) => id.replace(/^gpt-/, 'GPT-').replace(/(^|(?<=\d)-)([a-z])/g, (_all, dash, letter) => `${dash ? ' ' : ''}${letter.toUpperCase()}`)
+  const ids = [profile?.parentModel, profile?.specialistModel].filter((id): id is string => !!id)
+  return [...new Set(ids)].map(name).join(' + ')
+}
+
+/** What a person must know before a saved run is finished by something other than what started it. */
 export function manualResumeConfirmation(records: readonly RecordedRunExecution[], selected: FrozenProviderLaunch): string | null {
   const result = resumeExecutionDisposition(records, selected)
   if (result.disposition === 'exact') return null
-  const selectedLabel = providerLabel(selected.provider)
+  const to = providerLabel(selected.provider)
   if (result.disposition === 'conflict') {
-    return `The saved provider/profile records for this run disagree. Resume with ${selectedLabel}? The continuation will be recorded as mixed or partially observed.`
+    return `The saved records disagree on which model started this run. If you finish it with ${to}, the report is marked as made by more than one model.`
   }
   if (result.disposition === 'unknown') {
-    return `This run's original exact provider/profile is unknown. Resume with ${selectedLabel}? The continuation will be recorded as potentially mixed-provider.`
+    return `It is not recorded which model started this run. If you finish it with ${to}, the report is marked as possibly made by more than one model.`
   }
   if (result.disposition === 'profile-drift') {
-    return `This run used ${result.recordedProfile?.key || providerLabel(result.recordedProvider || selected.provider)}, but ${selectedLabel} is now configured as ${selected.expectedProfileKey || 'an unverified profile'}. Resume with the new profile? The continuation will be recorded as mixed-profile.`
+    return `This run started on ${modelNames(result.recordedProfile)} and would finish on ${modelNames(selected.executionProfile)}. The report is marked as made by more than one model.`
   }
-  return `Resume this ${providerLabel(result.recordedProvider!)} run with ${selectedLabel}? The completed run will be recorded as Mixed (${providerLabel(result.recordedProvider!)} → ${selectedLabel}).`
+  const from = providerLabel(result.recordedProvider!)
+  return `This run started with ${from} and would finish with ${to}. The report is marked as Mixed (${from} → ${to}).`
 }
 
 /** A missing subscription utilization is an absence, never zero usage. Kept pure so every meter can
