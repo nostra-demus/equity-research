@@ -1301,7 +1301,7 @@ Populate each field as follows. All of these come from work you have already don
 | schema_version | hardcode `"1.0"` |
 | ticker | run ticker / metadata |
 | company_name | final thesis / raw data / module outputs if available |
-| exchange | raw data / metadata if available |
+| exchange | **required, never blank** (check BU): the listing venue of the rated line, from raw data / metadata |
 | currency | price/financial data source if available |
 | decision_date | exact `YYYY-MM-DD` suffix of `<RUN_ROOT>`; the final candidate must copy it exactly |
 | run_root | actual run root path |

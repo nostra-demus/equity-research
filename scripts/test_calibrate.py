@@ -1541,7 +1541,7 @@ def test_publication_gate_matches_what_the_return_scorer_needs():
           "a record BU passes is scoreable against its benchmark")
     for field, value in (("benchmark", ""), ("entry_price_timestamp", "2026-06-02T14:26:00-05:00"),
                          ("entry_price_timestamp", "2026-06 (early June snapshot)"),
-                         ("entry_price_source", ""), ("currency", "")):
+                         ("entry_price_source", ""), ("currency", ""), ("exchange", "")):
         broken = {**record, field: value}
         check(len(bu(BU_DATE, broken)) == 1
               and C.resolve_return_measurement(broken, review, reviews=[review])["relative_return_pct"] is None,

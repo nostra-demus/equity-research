@@ -2053,6 +2053,8 @@ if scope=="selftest":
         (BU_DATE,_bu(entry_price_timestamp=20260828),["not a plain YYYY-MM-DD"]),
         (BU_DATE,_bu(entry_price_source=" "),["entry_price_source is blank"]),
         (BU_DATE,_bu(currency="US Dollar"),["not a three-letter code"]),
+        (BU_DATE,_bu(exchange=""),["exchange is blank"]),
+        (BU_DATE,_bu(exchange="",entry_price=None),["exchange is blank"]),            # a later tracking price cannot supply it
         (BU_DATE,_bu(benchmark="",entry_price_timestamp="2026-08-29"),["names no comparator","is a Saturday"]),
     ]
     for dt_,rec_,exp in bucases:

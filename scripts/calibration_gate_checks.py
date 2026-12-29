@@ -515,7 +515,7 @@ def eval_bo_same_company_memory(judged_date, prior_memory, thesis_text, decision
 #     EMAAR_2026-07-03, EMAAR_2026-07-10, NU_2026-08-31, NU_2026-09-01 ("No same-date SPY base close exists");
 #   - date the resolver refuses as ambiguous: HCG_2026-06-01 ("2026-05 (late-May ...)"), ORCL_2026-08-14
 #     (an intraday timestamp).
-# The date/source/currency rules restate what `calibrate.resolve_return_measurement` demands of a frozen
+# The venue/date/source/currency rules restate what `calibrate.resolve_return_measurement` demands of a frozen
 # anchor (scripts/test_calibrate.py pins the two together); the weekend rule is additional.
 # It does NOT check that the benchmark is a good choice, that the price is right, or exchange holidays.
 BU_DATE = "2026-12-28"
@@ -545,6 +545,9 @@ def eval_bu_benchmark_measurable(judged_date, record):
         v.append(f"decision_record.json benchmark={record.get('benchmark')!r} names no comparator — this call could "
                  f"never be scored against the market, and a benchmark cannot be added after the outcome is known; "
                  f"name the broad price index for the rated line's venue and currency (DECISION_LEDGER.md §4)")
+    if not text("exchange"):
+        v.append("decision_record.json exchange is blank — the return scorer cannot tell which listed line the call "
+                 "belongs to; name the venue of the rated line (CLAUDE.md §16)")
     price = record.get("entry_price")
     if price is None:
         return v  # §4: no price, no paper trade; the first review sets its own dated tracking anchor
