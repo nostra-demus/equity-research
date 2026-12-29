@@ -21,8 +21,8 @@ const CLAUDE_PROFILE = {
   key: 'claude:opus:default', parentModel: 'opus', parentReasoning: 'default',
 }
 const CODEX_PROFILE = {
-  key: 'codex|gpt-5.6-sol:max|gpt-5.6-terra:xhigh', parentModel: 'gpt-5.6-sol', parentReasoning: 'max',
-  specialistModel: 'gpt-5.6-terra', specialistReasoning: 'xhigh',
+  key: 'codex|gpt-6.2-sol:max|gpt-6.1-terra:xhigh', parentModel: 'gpt-6.2-sol', parentReasoning: 'max',
+  specialistModel: 'gpt-6.1-terra', specialistReasoning: 'xhigh',
 }
 
 interface ActivityRow {
@@ -153,6 +153,8 @@ function preflight(provider: Provider, agentCount: number) {
     estimateEvidence: {
       source: 'comparable_completed_runs', provider, profileKey: fields.profileKey,
       durationSampleSize: 3, costSampleSize: provider === 'claude' ? 3 : 0,
+      time: { runs: 3, scope: 'same', model: 'same' },
+      ...(provider === 'claude' ? { cost: { runs: 3, scope: 'same', model: 'same' } } : {}),
     },
     willCommitToMain: true, estCommits: 2, requiresTypedConfirm: true,
     creditPreflight: { ok: true, checked: true },

@@ -23,7 +23,7 @@ export function useChatModelChoices(model: string): readonly ChatModelChoice[] {
       try {
         const read = await api.chatModels()
         if (cancelled) return
-        const available = chatModelChoices(read.models)
+        const available = chatModelChoices(read.models, read.labels)
         const currentModel = modelRef.current
         const current = chatModelChoices([currentModel])[0]
         // Never switch the user's selected model behind their back. If the host stops admitting it, retain

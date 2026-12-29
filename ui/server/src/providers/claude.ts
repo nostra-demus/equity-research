@@ -8,6 +8,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { CLAUDE_BIN, DATA_DIR, PUBLICATION_SOCKET_ROOT, REPO_ROOT, STATE_DIR } from '../config'
 import type { CreditPreflight } from '../types'
+import { claudePlanQuestionArgs, readClaudeSelfReport, type ClaudeOfferedModel, type ClaudeSelfReport } from './claude-control'
 import { moduleWorker } from '../module-worker'
 import { askAgainIfInconclusive, checkInconclusive, isCheckInconclusive, wasCutOff } from './inconclusive'
 import { registerProviderAdapter } from './registry'
@@ -822,6 +823,13 @@ async function proveAvailability(): Promise<ProviderAvailability> {
   const auth = await askClaude(['auth', 'status', '--json'], env)
   let parsed: unknown
   try { parsed = JSON.parse(auth.stdout || '') } catch { parsed = null }
+  if (!parsed) {
+    // Signed out still answers in JSON. Anything else means the program itself is broken, and signing in won't help.
+    return {
+      available: false, availability: 'unavailable', cliVersion: String(version.stdout || '').trim() || undefined,
+      reason: `Claude Code could not answer about its sign-in. ${String(auth.stderr || '').trim().split('\n')[0].slice(0, 300)}`.trim(),
+    }
+  }
   if (auth.failed || auth.exitCode !== 0 || !isClaudeSubscriptionAuth(parsed, env)) {
     return {
       available: false,
@@ -854,8 +862,12 @@ function refreshAvailability(): Promise<ProviderAvailability> {
   // Explicit checks and launch preflights share only an already-running probe. A completed result is
   // useful for display, but launch-time callers still re-prove first-party Max auth.
   availabilityProbe ??= probeAvailability().then((result) => {
+    // An updated CLI can have other options, so they are read again.
+    if (result.cliVersion !== availability?.cliVersion) supportedFlags = null
     availability = result
     availabilityCheckedAt = Date.now()
+    // Learn which exact models this CLI runs today. It never holds up, or decides, the check itself.
+    if (result.available) void readSelfReport()
     return result
   }).finally(() => { availabilityProbe = null })
   return availabilityProbe
@@ -874,10 +886,40 @@ async function getAvailability(options: { refresh?: boolean } = {}): Promise<Pro
 }
 
 export const CLAUDE_DEFAULT_RUN_MODEL = 'opus'
+// A run names the family, never a version: the installed Claude Code turns "opus" into the newest Opus it
+// has. So a new version needs no change here, and the exact name shown always comes from the CLI itself.
 export const CLAUDE_RUN_MODELS = [
-  { model: 'opus', label: 'Opus', description: 'Highest quality · Opus across the research swarm' },
-  { model: 'sonnet', label: 'Sonnet', description: 'Balanced · Sonnet swarm with Opus memo roles' },
+  { model: 'opus', label: 'Opus', description: 'Best quality' },
+  { model: 'sonnet', label: 'Sonnet', description: 'Cheaper and faster. The memos still use Opus' },
 ] as const
+
+let offeredModels: ClaudeOfferedModel[] = []
+let selfReport: Promise<ClaudeSelfReport | null> | null = null
+
+/** The exact model a family name means on this machine today, once the CLI has said. */
+export function claudeOfferedModel(alias: string): ClaudeOfferedModel | null {
+  return offeredModels.find((model) => model.alias === alias) ?? null
+}
+
+/** One free question to the CLI, shared by everyone who asks while it is running. */
+function readSelfReport(): Promise<ClaudeSelfReport | null> {
+  selfReport ??= (async () => {
+    try {
+      const report = await readClaudeSelfReport({
+        command: CLAUDE_BIN, cwd: REPO_ROOT, env: claudeChildEnv(process.env), flags: await detectClaudeFlags(),
+      })
+      if (report?.models.length) offeredModels = report.models
+      return report
+    } catch {
+      return null
+    }
+  })().finally(() => { selfReport = null })
+  return selfReport
+}
+
+async function readUsage(): Promise<CreditPreflight | null> {
+  return (await readSelfReport())?.usage ?? null
+}
 
 function resolveProfile(request: { model?: string; reasoningLevel?: string; profileKey?: string }): ResolvedProviderProfile {
   const requestedModel = String(request.model || '').trim().toLowerCase()
@@ -1006,15 +1048,28 @@ async function buildLaunch(context: ProviderLaunchContext): Promise<ProviderLaun
 }
 
 function creditFromRateLimit(info: any): CreditPreflight {
+  // Newer CLIs send every plan window with its percentage on each run. Older ones name only the window
+  // that binds, often without a number.
+  const windows: NonNullable<CreditPreflight['windows']> = {}
+  for (const [name, window] of Object.entries<any>(info.unifiedWindows ?? {})) {
+    if (typeof window?.utilization !== 'number') continue
+    windows[name] = {
+      utilization: window.utilization,
+      ...(typeof window.resetsAt === 'number' ? { resetsAt: window.resetsAt } : {}),
+      ...(typeof window.status === 'string' ? { status: window.status } : {}),
+    }
+  }
+  const binding = windows[info.rateLimitType]
   return {
     ok: info.status !== 'rejected' && info.status !== 'blocked',
     checked: true,
     status: info.status,
     rateLimitType: info.rateLimitType,
-    utilization: typeof info.utilization === 'number' ? info.utilization : undefined,
-    resetsAt: typeof info.resetsAt === 'number' ? info.resetsAt : undefined,
+    utilization: typeof info.utilization === 'number' ? info.utilization : binding?.utilization,
+    resetsAt: typeof info.resetsAt === 'number' ? info.resetsAt : binding?.resetsAt,
     isUsingOverage: info.isUsingOverage,
     reason: info.overageDisabledReason || info.status,
+    ...(Object.keys(windows).length ? { windows } : {}),
   }
 }
 
@@ -1025,7 +1080,8 @@ function parseStreamLine(line: string): ProviderStreamEvent[] {
   try { value = JSON.parse(text) } catch { return [] }
 
   if (value.type === 'system' && value.subtype === 'init' && typeof value.session_id === 'string') {
-    return [{ type: 'session', sessionId: value.session_id }]
+    const model = typeof value.model === 'string' ? value.model.replace(/\[1m\]$/, '') : ''
+    return [{ type: 'session', sessionId: value.session_id, ...(model ? { model } : {}) }]
   }
   if (value.type === 'assistant' && Array.isArray(value.message?.content)) {
     return value.message.content.flatMap((block: any): ProviderStreamEvent[] => {
@@ -1076,12 +1132,13 @@ function classifyExit(context: ProviderExitContext): ProviderExitClassification 
 }
 
 async function checkUsage(): Promise<CreditPreflight | null> {
+  // The plan can be read for free with a full sign-in. A setup-token cannot read it, so only then ask with
+  // one word to the smallest model: its reply carries the plan's numbers.
+  const free = await readUsage()
+  if (free) return free
   try {
     const flags = await detectClaudeFlags()
-    const args: string[] = ['--print', 'ok', '--output-format', 'stream-json', '--verbose', '--model', 'haiku']
-    args.push('--tools', '')
-    if (flags.has('--max-turns')) args.push('--max-turns', '1')
-    const child = execa(CLAUDE_BIN, args, {
+    const child = execa(CLAUDE_BIN, claudePlanQuestionArgs(flags), {
       cwd: REPO_ROOT, env: claudeChildEnv(process.env), extendEnv: false, reject: false, timeout: 30_000,
     })
     const { stdout } = await child
@@ -1116,13 +1173,15 @@ export const claudeProviderAdapter: ProviderAdapter = {
     label: 'Claude',
     description: 'Run the cockpit through Claude Code.',
     defaultProfileKey: `claude:${CLAUDE_DEFAULT_RUN_MODEL}:default`,
-    profiles: CLAUDE_RUN_MODELS.map(({ model, label, description }) => {
-      const resolved = resolveProfile({ model })
-      return {
-        key: resolved.profileKey, label, description, model: resolved.model,
-        reasoningLevel: resolved.reasoningLevel, executionProfile: resolved.executionProfile,
-      }
-    }),
+    get profiles() {
+      return CLAUDE_RUN_MODELS.map(({ model, label, description }) => {
+        const resolved = resolveProfile({ model })
+        return {
+          key: resolved.profileKey, label: claudeOfferedModel(model)?.label ?? label, description, model: resolved.model,
+          reasoningLevel: resolved.reasoningLevel, executionProfile: resolved.executionProfile,
+        }
+      })
+    },
     supportsUsage: true,
   },
   resolveProfile,
@@ -1130,6 +1189,7 @@ export const claudeProviderAdapter: ProviderAdapter = {
   buildLaunch,
   parseStreamLine,
   classifyExit,
+  readUsage,
   checkUsage,
   warmup: async () => {
     await getAvailability()

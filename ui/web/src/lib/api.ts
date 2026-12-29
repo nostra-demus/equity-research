@@ -1181,6 +1181,11 @@ export const api = {
     if (!status) throw new Error(`Invalid ${provider} provider status`)
     return status
   },
+  providerUsage: async (provider: RunProvider): Promise<Usage | null> => {
+    if ((await ensureMode()) === 'static') return null
+    const { usage } = await post<{ usage: Usage | null }>(`/api/providers/${provider}/usage`)
+    return usage ?? null
+  },
   estimate: async (
     kind: LaunchableRunKind,
     ticker: string,
@@ -1195,6 +1200,8 @@ export const api = {
       planSha256?: string
       sourceDecisionFingerprint?: string
     },
+    /** Steps a module run still has to do, so finished work is not priced again. */
+    steps?: number,
   ): Promise<LaunchPreflight> => {
     if ((await ensureMode()) === 'static') throw STATIC_ERR()
     const fields = providerLaunchFields(selection)
@@ -1205,6 +1212,7 @@ export const api = {
     if (module) qs.set('module', module)
     if (agent) qs.set('agent', agent)
     if (swarm) qs.set('swarm', swarm)
+    if (steps) qs.set('steps', String(steps))
     if (exactDecision) {
       qs.set('runRoot', exactDecision.runRoot)
       qs.set('decisionFingerprint', exactDecision.decisionFingerprint)

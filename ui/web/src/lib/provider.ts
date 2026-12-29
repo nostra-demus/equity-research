@@ -20,9 +20,11 @@ export function saveRunProvider(provider: RunProvider, storage: Pick<Storage, 's
   try { storage?.setItem(RUN_PROVIDER_STORAGE_KEY, provider) } catch { /* private mode */ }
 }
 
+// Empty means "the server's own default". Codex keys carry a version, so naming one here would go stale the
+// day a new model comes out.
 export const DEFAULT_RUN_PROFILE_KEYS: Record<RunProvider, string> = {
   claude: 'claude:opus:default',
-  codex: 'codex|gpt-5.6-sol:max|gpt-5.6-terra:xhigh',
+  codex: '',
 }
 
 export function readRunProfileKey(
@@ -47,22 +49,6 @@ export interface ProviderExecutionProfile {
   parentReasoning?: string
   specialistModel?: string
   specialistReasoning?: string
-}
-
-export const CODEX_EXECUTION_PROFILE: Required<ProviderExecutionProfile> = {
-  key: 'codex|gpt-5.6-sol:max|gpt-5.6-terra:xhigh',
-  parentModel: 'gpt-5.6-sol',
-  parentReasoning: 'max',
-  specialistModel: 'gpt-5.6-terra',
-  specialistReasoning: 'xhigh',
-}
-
-export const CODEX_SOL_ONLY_EXECUTION_PROFILE: Required<ProviderExecutionProfile> = {
-  key: 'codex|gpt-5.6-sol:max|gpt-5.6-sol:max',
-  parentModel: 'gpt-5.6-sol',
-  parentReasoning: 'max',
-  specialistModel: 'gpt-5.6-sol',
-  specialistReasoning: 'max',
 }
 
 export interface ProviderProfileOption {
@@ -205,14 +191,17 @@ export function normalizeExecutionProfile(raw: unknown): ProviderExecutionProfil
   }
 }
 
-/** Validate a complete provider-owned execution profile. Claude's model is configurable, so its key is
- * checked relationally; Codex is a release contract and therefore must match every pinned field exactly. */
+/** Validate a complete provider-owned execution profile. The key must name exactly the models beside it. Which
+ * models exist is the server's answer alone: a list here would refuse every model that comes out later. */
 export function normalizeProviderExecutionProfile(provider: RunProvider, raw: unknown): ProviderExecutionProfile | null {
   const profile = normalizeExecutionProfile(raw)
   if (!profile?.parentModel || !profile.parentReasoning) return null
   if (provider === 'codex') {
-    return [CODEX_EXECUTION_PROFILE, CODEX_SOL_ONLY_EXECUTION_PROFILE]
-      .some((candidate) => JSON.stringify(profile) === JSON.stringify(candidate)) ? profile : null
+    const { parentModel, parentReasoning, specialistModel, specialistReasoning } = profile
+    return specialistModel && specialistReasoning
+      && [parentModel, specialistModel].every((model) => /^gpt-[a-z0-9.-]{1,40}$/.test(model))
+      && [parentReasoning, specialistReasoning].every((level) => /^[a-z]{1,12}$/.test(level))
+      && profile.key === `codex|${parentModel}:${parentReasoning}|${specialistModel}:${specialistReasoning}` ? profile : null
   }
   if (profile.parentReasoning !== 'default'
       || profile.key !== `claude:${profile.parentModel}:default`
@@ -291,15 +280,23 @@ export function selectedProviderProfile(
   return status.profiles.find((profile) => profile.key === status.defaultProfileKey) || null
 }
 
-/** Freeze the exact execution profile selected by the user. Every paid request is derived from this one
- * value, so an await, catalogue refresh, or toggle cannot silently change model/reasoning mid-launch. */
-export function freezeProviderLaunch(
+/** A saved choice after its model moved on: "5.6 Sol only" becomes "6.2 Sol only", never another kind of
+ * choice. Used to repair a preference and to follow the list, never to change a launch already frozen. */
+export function currentProviderProfile(status: ProviderStatus | undefined, savedKey?: string): ProviderProfileOption | null {
+  const family = (key: string) => key.replace(/gpt-[\d.]+-/g, '')
+  return selectedProviderProfile(status, savedKey)
+    || (savedKey && status?.profiles?.find((profile) => family(profile.key) === family(savedKey)))
+    || selectedProviderProfile(status)
+}
+
+/** What a run popup shows and prices. It needs the server's model list, not a finished safety check: the
+ * launch button has its own gate, and the server proves the provider again before anything is paid. */
+export function previewProviderLaunch(
   status: ProviderStatus | undefined,
   catalogState?: ProvidersRead['catalogState'],
   selectedProfileKey?: string,
 ): FrozenProviderLaunch | null {
-  if (catalogState !== 'valid' || providerLaunchBlockedReason(status, catalogState)) return null
-  if (!status) return null
+  if (catalogState !== 'valid' || !status) return null
   const option = selectedProviderProfile(status, selectedProfileKey)
   const profile = normalizeProviderExecutionProfile(status.provider, option?.executionProfile)
   if (!option || !profile) return null
@@ -310,6 +307,16 @@ export function freezeProviderLaunch(
     ...(option.reasoningLevel ? { reasoningLevel: option.reasoningLevel } : {}),
     executionProfile: profile,
   }
+}
+
+/** Freeze the exact execution profile selected by the user. Every paid request is derived from this one
+ * value, so an await, catalogue refresh, or toggle cannot silently change model/reasoning mid-launch. */
+export function freezeProviderLaunch(
+  status: ProviderStatus | undefined,
+  catalogState?: ProvidersRead['catalogState'],
+  selectedProfileKey?: string,
+): FrozenProviderLaunch | null {
+  return providerLaunchBlockedReason(status, catalogState) ? null : previewProviderLaunch(status, catalogState, selectedProfileKey)
 }
 
 /** The exact CAS fields understood by every tracked launch/estimate route. Full executionProfile remains
@@ -418,6 +425,26 @@ export function providerLabel(provider: RunProvider): string {
   return provider === 'codex' ? 'Codex' : 'Claude'
 }
 
+/** "claude-opus-5-6" is "Opus 5.6", "gpt-6.2-sol" is "GPT-6.2 Sol". Any other name is shown as it came. */
+function modelName(id: string): string {
+  const cased = (word: string) => word[0].toUpperCase() + word.slice(1)
+  const claude = id.match(/^claude-([a-z]+)-(\d+)(?:-(\d{1,2}))?(?!\d)/)
+  const gpt = id.match(/^gpt-([\d.]+)-([a-z]+)$/)
+  if (claude) return `${cased(claude[1])} ${claude[2]}${claude[3] ? `.${claude[3]}` : ''}`
+  return gpt ? `GPT-${gpt[1]} ${cased(gpt[2])}` : cased(id)
+}
+
+/** Which models a run used, by the names people know, for every list and panel that shows a run. */
+export function runModelText(run: { provider?: RunProvider; profileKey?: string; executionProfile?: { key: string }; modelId?: string; model?: string }): string {
+  if (!run.provider) return 'Model not recorded'
+  const key = run.profileKey || run.executionProfile?.key || ''
+  // A Codex key names every model of the run. A Claude key names only the family, so its own answer comes first.
+  const ids = key.startsWith('codex|') ? key.split('|').slice(1).map((part) => part.split(':')[0])
+    : [run.modelId || run.model || key.split(':')[1]]
+  const names = [...new Set(ids.filter((id): id is string => !!id).map(modelName))]
+  return [providerLabel(run.provider), names.join(' + ')].filter(Boolean).join(' · ')
+}
+
 /** Manual resume is the one intentional mixed-provider boundary. Return copy only when the user must
  * explicitly acknowledge a provider change or an unattributed original attempt. */
 export interface RecordedRunExecution {
@@ -464,20 +491,28 @@ export function automaticResumeMatches(records: readonly RecordedRunExecution[],
   return resumeExecutionDisposition(records, selected).disposition === 'exact'
 }
 
+/** The models of one saved profile, as people know them. */
+function modelNames(profile: ProviderExecutionProfile | undefined): string {
+  const ids = [profile?.parentModel, profile?.specialistModel].filter((id): id is string => !!id)
+  return [...new Set(ids)].map(modelName).join(' + ')
+}
+
+/** What a person must know before a saved run is finished by something other than what started it. */
 export function manualResumeConfirmation(records: readonly RecordedRunExecution[], selected: FrozenProviderLaunch): string | null {
   const result = resumeExecutionDisposition(records, selected)
   if (result.disposition === 'exact') return null
-  const selectedLabel = providerLabel(selected.provider)
+  const to = providerLabel(selected.provider)
   if (result.disposition === 'conflict') {
-    return `The saved provider/profile records for this run disagree. Resume with ${selectedLabel}? The continuation will be recorded as mixed or partially observed.`
+    return `The saved records disagree on which model started this run. If you finish it with ${to}, the report is marked as made by more than one model.`
   }
   if (result.disposition === 'unknown') {
-    return `This run's original exact provider/profile is unknown. Resume with ${selectedLabel}? The continuation will be recorded as potentially mixed-provider.`
+    return `It is not recorded which model started this run. If you finish it with ${to}, the report is marked as possibly made by more than one model.`
   }
   if (result.disposition === 'profile-drift') {
-    return `This run used ${result.recordedProfile?.key || providerLabel(result.recordedProvider || selected.provider)}, but ${selectedLabel} is now configured as ${selected.expectedProfileKey || 'an unverified profile'}. Resume with the new profile? The continuation will be recorded as mixed-profile.`
+    return `This run started on ${modelNames(result.recordedProfile)} and would finish on ${modelNames(selected.executionProfile)}. The report is marked as made by more than one model.`
   }
-  return `Resume this ${providerLabel(result.recordedProvider!)} run with ${selectedLabel}? The completed run will be recorded as Mixed (${providerLabel(result.recordedProvider!)} → ${selectedLabel}).`
+  const from = providerLabel(result.recordedProvider!)
+  return `This run started with ${from} and would finish with ${to}. The report is marked as Mixed (${from} → ${to}).`
 }
 
 /** A missing subscription utilization is an absence, never zero usage. Kept pure so every meter can
@@ -485,25 +520,4 @@ export function manualResumeConfirmation(records: readonly RecordedRunExecution[
 export function providerUsagePercentText(utilization: number | undefined): string | null {
   if (utilization == null || !Number.isFinite(utilization)) return null
   return `${Math.round(Math.max(0, Math.min(1, utilization)) * 100)}%`
-}
-
-export function providerUsageUnavailableText(usage: Pick<import('./types').Usage, 'checked' | 'utilization'> | null | undefined): string | null {
-  if (!usage?.checked) return 'not checked'
-  return providerUsagePercentText(usage.utilization) === null ? 'Usage unavailable' : null
-}
-
-export function executionProfileText(p: ProviderExecutionProfile | undefined): string {
-  if (!p) return 'Unknown profile'
-  if (p.parentModel && p.specialistModel && p.parentModel !== p.specialistModel) {
-    return `${p.parentModel}${p.parentReasoning ? ` ${p.parentReasoning}` : ''} · ${p.specialistModel}${p.specialistReasoning ? ` ${p.specialistReasoning}` : ''}`
-  }
-  return `${p.parentModel || p.key}${p.parentReasoning ? ` ${p.parentReasoning}` : ''}`
-}
-
-export function executionProfileLabel(status: ProviderStatus | undefined, selectedProfileKey?: string): string {
-  const option = selectedProviderProfile(status, selectedProfileKey)
-  if (option) return option.label
-  const p = status?.profile
-  if (!p) return providerLabel(status?.provider || 'claude')
-  return executionProfileText(p)
 }

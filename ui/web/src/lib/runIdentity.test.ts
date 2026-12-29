@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { CODEX_EXECUTION_PROFILE } from './provider'
+import { CODEX_EXECUTION_PROFILE } from './testProfiles'
 import { normalizeRunSnapshotIdentity, reconcileRunIdentity, sseFrameForRun, type ImmutableRunIdentity } from './runIdentity'
 
 const adopted = {

@@ -17,6 +17,7 @@ import multipart from '@fastify/multipart'
 import { execa } from 'execa'
 import Fastify, { type FastifyInstance, type FastifyReply, type FastifyRequest } from 'fastify'
 import { z } from 'zod'
+import { startCliUpdates } from './cli-updates'
 import { providerDeployIntentPath, providerDeployPending, readDeploymentStatus } from './deploy-barrier'
 import { readActivity, ACTIVITY_FILTER_KINDS, ACTIVITY_FILTER_STATUSES } from './activity-log'
 import { recordDataChange, syncingState, SYNC_WINDOW_MS } from './data-activity'
@@ -28,7 +29,7 @@ import { dataScans } from './data-scan'
 import { ensureCompanyFolder, ensureCompanyIdentity, uploadToCompany, deleteDriveFile, deleteDriveFileStrict, driveErrorMessage, GDRIVE_ENABLED, readWatchlistFile, uploadToWatchlist } from './drive'
 import { attachmentExists, attachmentPath, deleteAttachment, readAttachment, saveAttachment, watchlistFilesAvailable } from './watchlist-files'
 import {
-  assertClaudeCli, assertProviderAvailable, cancel, cancelAll, cancelSubject, checkProviderUsage,
+  assertClaudeCli, assertProviderAvailable, cancel, cancelAll, cancelSubject, readPlanUsage,
   creditCheck, decideReadiness, drainProviderRunsForShutdown, estimate, isSealedResearchRun, launch,
   getParityCanaryChainStatus, queuePublicationIntent, reapDeadSubjectRuns, reconcileOrphanedProviderGroups, recoverReadyPublications, listReadyPublicationFailures, listSupersededReadyPublications, sigIdFor,
   isRecoverableParityInterruptionReason, moduleTerminalOutcome, subjectChainActive, todayDate, warmLaunchProbes,
@@ -194,6 +195,7 @@ import { createMemoryReader } from './memory'
 import { createMemoryRuntimeReader } from './memory-runtime'
 import { researchMemoryMode } from './research-memory'
 import { purgeReelTempDirs, ReelTranscriptError, transcribeInstagramReel, type ReelTranscriptProgressEvent } from './reel-transcript'
+import { claudeOfferedModel } from './providers/claude'
 import { getProviderAdapter, isProviderEnabled, isRunProvider, listProviderAdapters, providerDisabledReason } from './providers/registry'
 import type { RunProvider } from './providers/types'
 import { PerformanceTelemetry, normalizeServerOperation, performanceOutcomeForResponse, validateBrowserPerformanceSamples } from './performance-telemetry'
@@ -903,16 +905,13 @@ app.get('/api/data-readiness/:ticker', async (req, reply) => {
 app.get('/api/credit', async () => getCreditStatus('claude'))
 app.post('/api/credit-check', async () => creditCheck())
 
-async function providerStatus(provider: RunProvider, checkUsage = false) {
+async function providerStatus(provider: RunProvider, refresh = false) {
   const adapter = getProviderAdapter(provider)
   const enabled = isProviderEnabled(provider)
   const availability = enabled
-    ? await adapter.getAvailability({ refresh: checkUsage })
+    ? await adapter.getAvailability({ refresh })
     : { available: false, availability: 'unavailable' as const, reason: providerDisabledReason(provider) }
-  let usage = enabled && getCreditStatus(provider).checked ? getCreditStatus(provider) : null
-  if (checkUsage && enabled && availability.available) {
-    try { usage = await checkProviderUsage(provider) } catch { /* availability remains authoritative */ }
-  }
+  const usage = enabled && getCreditStatus(provider).checked ? getCreditStatus(provider) : null
   const resolved = adapter.resolveProfile({})
   return {
     provider,
@@ -940,6 +939,16 @@ app.post('/api/providers/:provider/check', async (req, reply) => {
   const provider = (req.params as any).provider
   if (!isRunProvider(provider)) return reply.code(404).send({ error: 'unknown provider' })
   return providerStatus(provider, true)
+})
+
+// The run popup asks this when it opens. It never waits on, or decides, whether the provider can run.
+app.post('/api/providers/:provider/usage', async (req, reply) => {
+  if (!originAllowed(req)) return reply.code(403).send({ error: 'cross-origin request blocked' })
+  const provider = (req.params as any).provider
+  if (!isRunProvider(provider)) return reply.code(404).send({ error: 'unknown provider' })
+  if (!isProviderEnabled(provider)) return { usage: null }
+  const usage = await readPlanUsage(provider)
+  return { usage: usage.checked ? usage : null }
 })
 
 // ---------- identity + activity log ----------
@@ -1085,6 +1094,7 @@ function boundLaunchEstimate(
   rawPlanPath?: unknown,
   rawPlanSha256?: unknown,
   rawSourceDecisionFingerprint?: unknown,
+  rawSteps?: unknown,
 ) {
   const parsed = ExactDecisionEstimateQuery.safeParse({
     runRoot: rawRunRoot,
@@ -1099,7 +1109,9 @@ function boundLaunchEstimate(
     if (runRoot || decisionFingerprint || planPath || planSha256 || sourceDecisionFingerprint) {
       return reply.code(400).send({ error: 'exact call binding is rerun-only' })
     }
-    return estimate(kind, subject, selection.provider, module, agent, swarm, selection.model, selection.reasoningLevel, selection.expectedProfileKey)
+    // A module that reuses finished work is priced for the steps it still has to do.
+    const steps = kind === 'module' && /^[1-9]\d?$/.test(String(rawSteps)) ? Number(rawSteps) : undefined
+    return estimate(kind, subject, selection.provider, module, agent, swarm, selection.model, selection.reasoningLevel, selection.expectedProfileKey, steps)
   }
   const binding = exactDecisionLaunchBinding(swarm || RESEARCH_SWARM_ID, subject, runRoot, decisionFingerprint)
   if (!binding) return reply.code(409).send({ error: 'selected_decision_required' })
@@ -1139,7 +1151,7 @@ app.get('/api/launch/estimate', async (req, reply) => {
     if ((kind === 'agent' || (kind === 'rerun' && q.agent))
         && !agentNamesForModule(q.module, swarm).includes(q.agent)) return reply.code(400).send({ error: 'unknown agent for module' })
     return boundLaunchEstimate(reply, selection, kind, subject, q.module, q.agent, swarm, q.runRoot, q.decisionFingerprint,
-      q.planPath, q.planSha256, q.sourceDecisionFingerprint)
+      q.planPath, q.planSha256, q.sourceDecisionFingerprint, q.steps)
   }
   const researchKinds = ['full', 'module', 'agent', 'rerun', 'review', 'track']
   const screenerKinds = ['signal', 'sweep', 'screener-agent', 'handoff']
@@ -1147,7 +1159,7 @@ app.get('/api/launch/estimate', async (req, reply) => {
   if (researchKinds.includes(kind)) {
     if (!TICKER_RE.test(q.ticker || '')) return reply.code(400).send({ error: 'bad ticker' })
     return boundLaunchEstimate(reply, selection, kind, q.ticker, q.module, q.agent, undefined, q.runRoot, q.decisionFingerprint,
-      q.planPath, q.planSha256, q.sourceDecisionFingerprint)
+      q.planPath, q.planSha256, q.sourceDecisionFingerprint, q.steps)
   }
   if (kind === 'screener-agent' && !SIG_RE.test(q.ticker || '')) return reply.code(400).send({ error: 'bad signal id' })
   if (kind === 'handoff' && !TICKER_RE.test(q.ticker || '')) return reply.code(400).send({ error: 'bad ticker' })
@@ -2035,6 +2047,7 @@ app.get('/api/runs/:runId', async (req, reply) => {
     executionProfile: run.executionProfile,
     profileKey: run.profileKey,
     model: run.model,
+    modelId: run.modelId,
     reasoningLevel: run.reasoningLevel,
     cliVersion: run.cliVersion,
     status: run.status,
@@ -4417,7 +4430,7 @@ app.get('/api/runs', async (req) => {
         runId: r.runId, kind: r.kind, ticker: r.ticker, module: r.module, status: r.status,
         continuation: r.continuation,
         swarmId: r.swarmId, unit: r.unit, startedAt: r.startedAt,
-        provider: r.provider, executionProfile: r.executionProfile,
+        provider: r.provider, executionProfile: r.executionProfile, modelId: r.modelId,
         publicationPhase: r.publicationPhase,
       })),
   }
@@ -6099,7 +6112,7 @@ const ChatBody = z.object({
   })).min(1).max(40),
 })
 app.get('/api/chat/models', { config: { rateLimit: { max: 600, timeWindow: '1 minute' } } }, async () => (
-  publicChatModelCatalogue(CHAT.allowedModels, CHAT.defaultModel)
+  publicChatModelCatalogue(CHAT.allowedModels, CHAT.defaultModel, (family) => claudeOfferedModel(family)?.label)
 ))
 app.post('/api/chat', async (req, reply) => {
   if (!originAllowed(req)) return reply.code(403).send({ error: 'cross-origin request blocked' })
@@ -8378,6 +8391,7 @@ async function start() {
     void warmFacets(REPO_ROOT, { archiveDir: NEWS.newsArchiveDir })
     // warm the once-per-process claude CLI probes so the FIRST launch click doesn't pay them (~1-4s)
     void warmLaunchProbes()
+    startCliUpdates()
     // Warm Codex Ask's local feature contract without starting a model turn or spending usage. The cache
     // remains bound to the executable identity, so an in-place CLI update is re-verified on the next Ask.
     if (CHAT.allowedModels.some((model) => model.startsWith('codex:'))) {

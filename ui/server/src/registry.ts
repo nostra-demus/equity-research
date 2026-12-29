@@ -145,6 +145,8 @@ export interface RunState {
   lastActivity?: RunActivity // the orchestrator's most recent tool call (heartbeat payload)
   activity: RunActivity[] // bounded ring of recent tool calls — replayed on subscribe (see ACTIVITY_RING)
   sessionId?: string
+  /** The exact model the CLI said it started. `model` only names the family. */
+  modelId?: string
   resumeSessionId?: string
   /** Number of fresh Codex processes added inside this one admitted logical run. Zero/absent is the first. */
   automaticContinuationCount?: number
@@ -396,6 +398,7 @@ export function finishRun(run: RunState, status: RunStatus) {
       model: run.model,
       reasoningLevel: run.reasoningLevel,
       cliVersion: run.cliVersion,
+      modelId: run.modelId,
       status,
       costUsd: run.costUsd,
       durationMs: run.durationMs ?? (run.endedAt - run.startedAt),

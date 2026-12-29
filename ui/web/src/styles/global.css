@@ -1,5 +1,6 @@
 @import './tokens.css';
 @import './computed-card.css';
+@import './run-parts.css';
 @import '../components/PerformancePanel.css';
 
 * { box-sizing: border-box; }
@@ -169,15 +170,11 @@ a { color: inherit; }
 .provider-mini { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
 .provider-mini .providerseg { display: flex; flex: none; }
 .provider-mini .providerseg__btn { height: 24px; padding: 0 7px; font-size: 10.5px; }
-.provider-mini__status { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-faint); font-size: 10px; }
+.provider-mini__status { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); font-size: 11px; }
 .provider-mini__status--bad { color: var(--bad); }
-.profilepick { display: inline-flex; flex-direction: column; align-items: flex-end; gap: 3px; min-width: 0; }
-.profilepick select { max-width: 240px; height: 30px; padding: 0 28px 0 10px; border: 1px solid var(--hairline); border-radius: var(--r-pill); background: var(--surface-2); color: var(--text); font: 600 11px/1 var(--font-sans); cursor: pointer; }
-.profilepick select:disabled { cursor: default; opacity: .55; }
-.profilepick__hint { max-width: 310px; color: var(--text-faint); font-size: 9.5px; line-height: 1.25; text-align: right; }
-.profilepick--compact { flex-direction: row; align-items: center; }
-.profilepick--compact select { max-width: 112px; height: 24px; padding-inline: 7px 22px; font-size: 10px; }
-.profilepick--compact .profilepick__hint { display: none; }
+.provider-mini__model { max-width: 190px; height: 24px; padding: 0 22px 0 9px; border: 1px solid var(--hairline); border-radius: var(--r-pill); background: var(--surface-2); color: var(--text); font: 600 10.5px/1 var(--font-sans); cursor: pointer; }
+.provider-mini__again { padding: 0; border: 0; background: none; color: var(--accent-bright); font: inherit; font-size: 11px; text-decoration: underline; cursor: pointer; }
+.tickerpick__menu.providermenu { display: flex; flex-direction: column; gap: 14px; width: min(400px, 92vw); max-height: min(80vh, 640px); padding: 14px; }
 
 /* theme toggle (light/dark) — icon pill matching the top-bar control language */
 /* .iconbtn shares the theme toggle's compact 32x30 icon box, so any square icon-only top-bar control
@@ -238,8 +235,6 @@ a { color: inherit; }
 /* plan-usage rows */
 .usagerow { padding: 7px 2px; }
 .usagerow__top { display: flex; align-items: baseline; justify-content: space-between; font-size: 12px; margin-bottom: 5px; }
-.usagebar { height: 5px; background: var(--surface-3); border-radius: var(--r-pill); overflow: hidden; }
-.usagebar__fill { height: 100%; border-radius: var(--r-pill); transition: width var(--dur) var(--ease); }
 
 /* ---------- main split ---------- */
 .main { position: relative; z-index: 1; flex: 1; display: flex; min-height: 0; }
@@ -570,12 +565,17 @@ a { color: inherit; }
 .modal__actions { display: flex; gap: 10px; justify-content: flex-end; padding: 0 20px 20px; }
 .warn { color: var(--accent-bright); }
 .danger { color: var(--bad); }
-.resumeconfirm { width: min(500px, calc(100vw - 28px)); }
-.resumeconfirm__eyebrow { margin-bottom: 5px; color: var(--accent-bright); font-size: 9px; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; }
-.resumeconfirm__original { max-width: 290px; overflow-wrap: anywhere; text-align: right; }
-.resumeconfirm__note { margin: 4px 20px 16px; padding: 11px 12px; border: 1px solid var(--hairline); border-radius: var(--r-md); background: var(--surface-2); color: var(--text-muted); font-size: 12px; line-height: 1.45; }
-.resumeconfirm__note--warn { border-color: var(--hairline-strong); color: var(--accent-bright); }
-.resumeconfirm__problem { padding: 0 20px 12px; color: var(--bad); font-size: 12px; }
+/* ---------- run popup (components/RunPopup.tsx): every way of starting or finishing a run ---------- */
+.modal.runpop { display: flex; flex-direction: column; width: min(500px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); }
+.runpop__body { display: flex; flex-direction: column; gap: 16px; min-height: 0; padding: 4px 20px 16px; overflow-y: auto; }
+.runpop__foot { flex: none; padding: 14px 20px 20px; border-top: 1px solid var(--hairline); }
+.runpop__type { display: block; margin-bottom: 14px; color: var(--text-muted); font-size: 13px; }
+.runpop__type b { color: var(--text); }
+.runpop__actions { display: flex; justify-content: flex-end; gap: 10px; }
+.runpop__actions .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.runpop__facts { margin: 0; padding-left: 16px; color: var(--text-muted); font-size: 12px; line-height: 1.5; }
+.runpop__steps { max-height: 96px; margin: 6px 0 0; padding-left: 22px; overflow-y: auto; color: var(--text); font-size: 12px; line-height: 1.6; }
+
 
 /* ---------- output reader ---------- */
 .reader {
@@ -952,11 +952,11 @@ a { color: inherit; }
   /* Action + Company lead the card and own their own lines; the rest flow as a wrapping meta line. */
   .ahistory .atable td:nth-child(3) { display: block; margin-right: 0; }
   .ahistory .atable td:nth-child(4) { display: block; margin-right: 0; font-weight: 600; max-width: 100%; }
-  .ahistory .atable td:nth-child(9) { float: right; margin-right: 0; }
+  .ahistory .atable td:nth-child(10) { float: right; margin-right: 0; }
   .ahistory .atable__num { text-align: left; }
   /* A bare number is ambiguous once its column header is gone — name it. */
-  .ahistory .atable td:nth-child(7):not(:empty)::before { content: 'cost '; color: var(--text-faint); }
-  .ahistory .atable td:nth-child(8):not(:empty)::before { content: 'took '; color: var(--text-faint); }
+  .ahistory .atable td:nth-child(8):not(:empty)::before { content: 'cost '; color: var(--text-faint); }
+  .ahistory .atable td:nth-child(9):not(:empty)::before { content: 'took '; color: var(--text-faint); }
   .ahistory .atable__who { max-width: 46vw; }
   /* a step inside a run keeps reading as nested once the table's indent column is gone */
   .ahistory .atable tr.achild { border-left: 2px solid var(--hairline-strong); padding-left: 18px; }
@@ -1801,7 +1801,8 @@ a { color: inherit; }
 .switchyard__exit--lit .switchyard__exit-label { color: var(--accent-bright); }
 
 /* ================= signal intake modal ================= */
-.intake { width: min(560px, 94vw); padding: 20px 22px 18px; }
+/* .modal.intake, not .intake: the New-data dock (IntakeDock.css) owns that name and would stretch this popup. */
+.modal.intake { display: block; width: min(560px, 94vw); max-height: calc(100dvh - 24px); padding: 20px 22px 18px; overflow-y: auto; border-color: var(--hairline-strong); border-radius: var(--r-lg); background: var(--surface-1); }
 .intake__title { font-size: 16px; font-weight: 600; }
 .intake__sub { font-size: 12px; color: var(--text-muted); margin: 4px 0 14px; line-height: 1.5; }
 .intake__label { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.4px; text-transform: uppercase; color: var(--text-muted); margin: 12px 0 6px; }
@@ -1812,7 +1813,8 @@ a { color: inherit; }
 .intake__input { width: 100%; box-sizing: border-box; background: var(--bg-2); border: 1px solid var(--hairline-strong); border-radius: var(--r-md); color: var(--text); font-size: 13px; font-family: var(--font-sans); padding: 9px 11px; resize: vertical; }
 .intake__input:focus { outline: none; border-color: var(--accent-deep); box-shadow: 0 0 0 3px var(--accent-wash-soft); }
 .intake__actions { display: flex; align-items: center; gap: 10px; margin-top: 16px; justify-content: flex-end; }
-.intake__est { font-size: 11px; color: var(--text-faint); margin-right: auto; font-family: var(--font-mono); }
+.intake__actions .btn { flex: none; white-space: nowrap; }
+.intake__est { font-size: 12px; line-height: 1.4; color: var(--text-muted); margin-right: auto; }
 
 /* ================= idea pipeline board ================= */
 .pipeline { position: absolute; top: 0; right: 0; bottom: 0; width: min(1040px, 96%); z-index: 50; background: var(--surface-1); border-left: 1px solid var(--hairline-strong); box-shadow: var(--shadow-2); display: flex; flex-direction: column; }
@@ -2799,7 +2801,7 @@ a { color: inherit; }
 .evdetail__actions { display: flex; flex-direction: column; gap: 16px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--hairline); }
 .evdetail__actions-bar { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .evdetail__run { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
-.evdetail__est { font-size: 11px; color: var(--text-faint); line-height: 1.45; }
+.evdetail__est { font-size: 11px; color: var(--text-muted); line-height: 1.45; }
 .evdetail__utility { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 /* ---- 👍 / 👎 rating — the reader's feedback control ------------------------------------------------- */
 /* Two thumbs in one quiet segmented shell: tapping one opens its reason popover; once rated, that thumb

@@ -1,0 +1,57 @@
+/* Who runs it, what it costs and how full the plan is: components/RunParts.tsx, on the desktop popups and on
+   the phone. A separate file because the phone never imports global.css. Tokens only (DESIGN.md §1). */
+.runpop__k { color: var(--text-muted); font-size: 12px; }
+
+.runchoice { display: flex; flex-direction: column; gap: 10px; }
+.runchoice__who { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.runchoice button { border: 1px solid var(--hairline-strong); border-radius: var(--r-md); background: var(--surface-2); color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: transform var(--dur-fast) var(--ease); }
+.runchoice button:active:not(:disabled) { transform: scale(0.98); }
+.runchoice button:disabled { cursor: default; opacity: 0.6; }
+.runchoice button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.runchoice button[aria-checked='true'] { border-color: var(--accent); background: var(--accent-wash); }
+.runchoice__provider { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 0 14px; }
+.runchoice__provider b { font-size: 14px; font-weight: 600; }
+.runchoice__state { display: inline-flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: 11px; }
+.runchoice__state::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--text-muted); }
+.runchoice__state--good::before { background: var(--live); }
+.runchoice__state--bad::before { background: var(--bad); }
+.runchoice__models { display: flex; flex-direction: column; gap: 6px; }
+.runchoice__model { display: grid; grid-template-columns: 16px 1fr; align-items: start; gap: 10px; padding: 9px 14px; }
+.runchoice__model b { display: block; font-size: 13px; font-weight: 600; }
+.runchoice__model small { display: block; margin-top: 2px; color: var(--text-muted); font-size: 11.5px; line-height: 1.4; }
+.runchoice__mark { width: 14px; height: 14px; margin-top: 2px; border: 1.5px solid var(--text-muted); border-radius: 50%; }
+[aria-checked='true'] > .runchoice__mark { border: 4px solid var(--accent); }
+
+.runnotice { padding: 10px 12px; border: 1px solid var(--hairline-strong); border-radius: var(--r-md); background: var(--surface-2); color: var(--text-muted); font-size: 12.5px; line-height: 1.45; }
+.runnotice--bad { border-color: transparent; background: var(--bad-wash); color: var(--text); }
+.runnotice__do { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.runnotice__do button { padding: 5px 11px; border-radius: var(--r-pill); background: var(--surface-1); font-size: 12px; }
+.runnotice details { margin-top: 8px; color: var(--text-muted); font-size: 11px; overflow-wrap: anywhere; }
+.runnotice summary { cursor: pointer; }
+
+.runest { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.runest__tile { display: flex; flex-direction: column; gap: 3px; min-width: 0; padding: 10px 14px 12px; border: 1px solid var(--hairline); border-radius: var(--r-md); }
+.runest__tile b { font-size: 19px; font-weight: 600; letter-spacing: -0.2px; }
+.runest__tile b.runest__unknown { color: var(--text-muted); font-size: 15px; line-height: 24px; }
+.runest__tile small { color: var(--text-muted); font-size: 11px; line-height: 1.4; }
+.runest__basis { grid-column: 1 / -1; color: var(--text-muted); font-size: 12px; line-height: 1.4; }
+.runest__wait { position: relative; height: 20px; margin: 4px 0 20px; overflow: hidden; border-radius: var(--r-sm); background: var(--surface-3); }
+.runest__wait::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, var(--hairline-strong), transparent); animation: runest-wait 1.4s var(--ease) infinite; }
+
+@keyframes runest-wait { to { transform: translateX(100%); } }
+
+.planuse { display: flex; flex-direction: column; gap: 9px; }
+.planuse__head { display: flex; align-items: baseline; justify-content: space-between; }
+.planuse__head small { color: var(--text-muted); font-size: 11px; }
+.planuse__row { display: grid; grid-template-columns: 1fr auto; gap: 5px 12px; font-size: 12.5px; }
+.planuse__row > span:nth-child(2) { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.planuse__bar { grid-column: 1 / -1; height: 6px; overflow: hidden; border-radius: var(--r-pill); background: var(--surface-3); }
+.planuse__fill { height: 100%; border-radius: var(--r-pill); background: var(--accent); }
+.planuse__fill--full { background: var(--bad); }
+.planuse__none { color: var(--text-muted); font-size: 12px; line-height: 1.45; }
+.planuse__none button { padding: 0; border: 0; background: none; color: var(--accent-bright); font: inherit; text-decoration: underline; cursor: pointer; }
+.planuse__warn { color: var(--bad); font-size: 12.5px; line-height: 1.45; }
+@media (prefers-reduced-motion: reduce) {
+  .runchoice button { transition: none; }
+  .runest__wait::after { animation: none; }
+}

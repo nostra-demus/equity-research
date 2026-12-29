@@ -1438,6 +1438,7 @@ export interface ActiveRunLite {
   executionProfile?: import('./provider').ProviderExecutionProfile
   profileKey?: string
   model?: string
+  modelId?: string // the exact model the CLI said it started; `model` only names the family
   reasoningLevel?: string
   cliVersion?: string
   chainId?: string
@@ -2530,6 +2531,14 @@ export interface IntensityStats {
   hourly: { t: string; fetched: number }[]
 }
 
+/** What an estimate rests on (server: ui/server/src/types.ts). */
+export interface EstimateBasis {
+  runs: number
+  scope: 'same' | 'scaled'
+  model: 'same' | 'earlier'
+  modelLabel?: string
+}
+
 export interface LaunchPreflight {
   kind: RunKind
   ticker: string
@@ -2545,6 +2554,8 @@ export interface LaunchPreflight {
     profileKey: string
     durationSampleSize: number
     costSampleSize: number
+    cost?: EstimateBasis
+    time?: EstimateBasis
   }
   willCommitToMain: boolean
   estCommits: number
@@ -3301,6 +3312,7 @@ export interface ActivityRow {
   provider?: import('./provider').RunProvider
   executionProfile?: import('./provider').ProviderExecutionProfile
   profileKey?: string
+  modelId?: string
   reasoningLevel?: string
   cliVersion?: string
   launchedAt: number
@@ -3465,6 +3477,7 @@ export interface Usage {
   utilization?: number
   resetsAt?: number
   isUsingOverage?: boolean
+  checkedAt?: number // ms since epoch
   windows?: Record<string, UsageWindow>
 }
 

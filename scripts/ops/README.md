@@ -169,6 +169,12 @@ remains accepted when the macOS Keychain is available, but unattended operation 
 GUI session and can never fall through to API-key billing. The no-model sandbox proof mirrors that scrubbed
 nested-tool environment while separately proving the parent subscription authentication.
 
+**Both CLIs update themselves.** New models need a new CLI, so a minute after it starts and then every six
+hours the installed engine runs `claude update` and `codex update`, only while no run is active and no
+deployment is waiting. Each line in the log that starts with `[cli-update]` is one change. A new version that
+cannot start runs is replaced by the one before it. `ENGINE_CLI_AUTO_UPDATE=0` in `providers.env` turns this
+off, and new models then wait until somebody updates the CLIs by hand.
+
 **Connector repair boundary.** The fifteen-minute connector sweep only fetches a series when its manifest release
 clock is due, through the staged publication
 contract in `frameworks/EXTERNAL_DATA.md`; it does not run a coding agent. Automatic connector build and

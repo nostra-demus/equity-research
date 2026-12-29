@@ -82,7 +82,8 @@ try {
   // One failed check must not stand for the life of the engine: an old failure is re-proved behind the read.
   const missing = await claudeProviderAdapter.getAvailability({ refresh: true })
   assert.equal(missing.availability, 'unavailable')
-  const claudeBin = executable('claude', '#!/bin/sh\n[ "$1" = --version ] && echo fixture\n')
+  // Installed and signed out, which the real CLI answers in JSON.
+  const claudeBin = executable('claude', '#!/bin/sh\ncase "$1" in --version) echo fixture;; auth) echo \'{"loggedIn":false}\'; exit 1;; esac\n')
   assert.equal((await claudeProviderAdapter.getAvailability()).reason, missing.reason, 'a recent failure is not re-run')
   const realNow = Date.now
   Date.now = () => realNow() + 61_000

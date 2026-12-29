@@ -785,7 +785,7 @@ try {
   const firstResumeGate = new Promise<void>((resolve) => { releaseFirstResume = resolve })
   const resumedSubjects: string[] = []
   const claudeExecutionProfile = { key: 'claude:opus:default', parentModel: 'opus', parentReasoning: 'default' }
-  const codexExecutionProfile = { key: 'codex|gpt-5.6-sol:max|gpt-5.6-terra:xhigh', parentModel: 'gpt-5.6-sol', parentReasoning: 'max', specialistModel: 'gpt-5.6-terra', specialistReasoning: 'xhigh' }
+  const codexExecutionProfile = { key: 'codex|gpt-6.2-sol:max|gpt-6.1-terra:xhigh', parentModel: 'gpt-6.2-sol', parentReasoning: 'max', specialistModel: 'gpt-6.1-terra', specialistReasoning: 'xhigh' }
   api.launchSignal = async (selection, input) => {
     resumedSubjects.push(input.sigId || '')
     if (resumedSubjects.length === 1) { markFirstResumeStarted(); await firstResumeGate }
@@ -808,7 +808,7 @@ try {
       codex: {
         provider: 'codex', enabled: true, available: true, checked: true, status: 'available', profile: codexExecutionProfile,
         defaultProfileKey: codexExecutionProfile.key,
-        profiles: [{ key: codexExecutionProfile.key, label: 'Sol + Terra', description: 'Balanced', model: 'gpt-5.6-sol', reasoningLevel: 'max', executionProfile: codexExecutionProfile }],
+        profiles: [{ key: codexExecutionProfile.key, label: 'Sol + Terra', description: 'Balanced', model: 'gpt-6.2-sol', reasoningLevel: 'max', executionProfile: codexExecutionProfile }],
       },
       catalogState: 'valid',
     },

@@ -5,7 +5,7 @@ import { api, isStatic } from '../lib/api'
 import { fmtAbsolute, fmtAgo, fmtCost, fmtDuration, moduleLabel } from '../lib/format'
 import type { ActivityResult, ActivityRow, ResumableRunInfo, RunKind, Whoami } from '../lib/types'
 import { ActivityReportMenu, type ReportMenuAnchor } from './ActivityReportMenu'
-import { providerLabel } from '../lib/provider'
+import { providerLabel, runModelText } from '../lib/provider'
 import { buildActivityUnits, exactResumableForActivity, type ActivityRunGroup as RunGroup } from '../lib/activityGroups'
 
 type RangeKey = 'all' | '24h' | '7d' | '30d' | 'custom'
@@ -310,7 +310,7 @@ export function ActivityHistory({ onLoaded }: { onLoaded?: (s: { runCount: numbe
         </td>
         <td style={{ color: 'var(--text-muted)' }}>{inGroup ? stepLabel(r) : targetOf(r)}</td>
         <td title={r.note || undefined}>{statusPill(r.status, r.note ? ' ⚠' : undefined)}</td>
-        <td>{r.provider ? `${providerLabel(r.provider)} · ${r.profileKey || r.executionProfile?.key || (r.model ? `${r.model}${r.reasoningLevel ? `:${r.reasoningLevel}` : ''}` : 'profile unknown')}` : 'Provider/profile unknown'}</td>
+        <td>{runModelText(r)}</td>
         <td className="atable__num">{r.provider === 'codex' ? 'Plan' : fmtCost(r.costUsd)}</td>
         <td className="atable__num">{fmtDuration(r.durationMs)}</td>
         <td className="atable__num">{actionCell(r, resumable, hasReport(r), 'Open reports for this run')}</td>
@@ -355,7 +355,7 @@ export function ActivityHistory({ onLoaded }: { onLoaded?: (s: { runCount: numbe
             </div>
           </td>
           <td title={g.running ? 'a step is still running' : displayStatus}>{statusPill(displayStatus)}</td>
-          <td>{g.provider === 'mixed' ? `Mixed · ${g.profileKey === 'mixed' ? 'mixed profiles' : g.profileKey}` : g.provider === 'unknown' ? 'Provider/profile unknown' : `${providerLabel(g.provider)} · ${g.profileKey === 'unknown' ? 'profile unknown' : g.profileKey === 'mixed' ? 'mixed profiles' : g.profileKey}`}</td>
+          <td>{[...new Set(g.children.map(runModelText))].join(', ')}</td>
           <td className="atable__num">{g.provider === 'mixed' ? 'Mixed' : g.provider === 'codex' ? 'Plan' : fmtCost(g.costUsd)}</td>
           <td className="atable__num" title="wall-clock: first launch → last finish">{fmtDuration(g.durationMs)}</td>
           <td className="atable__num" onClick={(e) => e.stopPropagation()}>{actionCell(proxy, resumable, hasReport(proxy), 'Open this run’s reports')}</td>
@@ -443,7 +443,7 @@ export function ActivityHistory({ onLoaded }: { onLoaded?: (s: { runCount: numbe
               <table className="atable">
                 <thead>
                   <tr>
-                    <th>When</th><th>Who</th><th>Action</th><th>Company</th><th>Target</th><th>Status</th><th>Provider</th><th className="atable__num">Cost</th><th className="atable__num">Duration</th><th className="atable__num">Reports</th>
+                    <th>When</th><th>Who</th><th>Action</th><th>Company</th><th>Target</th><th>Status</th><th>Model</th><th className="atable__num">Cost</th><th className="atable__num">Duration</th><th className="atable__num">Reports</th>
                   </tr>
                 </thead>
                 {units.map((u) => (u.kind === 'group' ? renderGroupBody(u.group) : <tbody key={u.row.runId}>{renderRow(u.row)}</tbody>))}

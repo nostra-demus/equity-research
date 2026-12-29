@@ -2,17 +2,20 @@
    Motion budget: transform/opacity only, every UI transition <300ms, custom easing (--ease-out).
    The modal itself stays centered (it is not anchored to a trigger); only popovers are origin-aware. */
 
-/* A swarm can declare any number of modules, so this list has no fixed length. Cap the dialog and let the
-   MODULE LIST scroll — the title, the price, and the Run button must never be pushed off a short viewport. */
+/* A swarm can declare any number of modules, so this panel has no fixed length. Cap the dialog and scroll the
+   whole middle as one piece: the modules, who runs them, the price and the plan. The title and the buttons
+   stay put, so nothing is ever squashed to nothing or pushed off a short screen. */
 .tpp {
   width: 560px; max-width: calc(100vw - 32px);
   max-height: min(88vh, 900px);
   display: flex; flex-direction: column;
 }
-.tpp .modal__head, .tpp .tpp__price, .tpp .modal__actions, .tpp .tpp__saving, .tpp .tpp__carry, .tpp .tpp__hint { flex: none; }
+.tpp .modal__head, .tpp .modal__actions { flex: none; }
+.tpp .modal__actions { border-top: 1px solid var(--hairline); padding-top: 14px; }
+.tpp__scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-bottom: 14px; }
 
 /* ---- module rows ------------------------------------------------------------------------------- */
-.tpp__list { display: flex; flex-direction: column; padding-top: 6px; padding-bottom: 6px; min-height: 0; overflow-y: auto; }
+.tpp__list { display: flex; flex-direction: column; padding-top: 6px; padding-bottom: 6px; }
 
 .tpp__row {
   display: grid;
@@ -77,7 +80,7 @@
    row stays inert, so the ONE thing that spends money is the one thing that looks pressable. Reset the
    button chrome (it inherits the badge look), then add the press/hover/focus the interaction bar wants. */
 button.tpp__badge--pressable {
-  font: inherit; letter-spacing: 0.4px; /* keep the badge type, drop the UA button font */
+  font-family: inherit; /* the badge sets the size and weight; only the UA button font has to go */
   border: 0; cursor: pointer;
   display: inline-grid; place-items: center; min-width: 44px; min-height: 20px; /* holds width when label→spinner */
   transition: transform var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out), filter var(--dur-fast) var(--ease-out);
@@ -104,17 +107,13 @@ button.tpp__badge--pressable[aria-busy='true'] { opacity: 1; } /* the launching 
 .tpp__carry + .tpp__carry { margin-top: 6px; }
 .tpp__carry--warn { color: var(--conv-warn); }
 
-/* ---- price block ---------------------------------------------------------------------------------- */
-/* Re-pricing after a toggle: the OLD number stays legible and just dims. A priced button must never flash
-   an empty or wrong value — the user is about to spend money against it. */
-.tpp__price { transition: opacity var(--dur-fast) var(--ease-out); }
-.tpp__price--pricing { opacity: 0.45; }
-
-.tpp__saving {
-  padding: 10px 20px 0;
-  font-size: 11.5px; line-height: 1.5; color: var(--text-muted);
-}
+/* ---- who runs it, what it costs, how full the plan is ------------------------------------------------ */
+.tpp__run { display: flex; flex-direction: column; gap: 14px; margin-top: 12px; padding: 14px 20px 0; border-top: 1px solid var(--hairline); }
+.tpp__saving { font-size: 12px; line-height: 1.5; color: var(--text-muted); }
 .tpp__saving b { color: var(--text); font-weight: 600; }
+
+/* The price stays beside the button that spends it, however far the list above is scrolled. */
+.tpp__price { align-self: center; margin-right: auto; font-size: 12px; font-variant-numeric: tabular-nums; color: var(--text-muted); }
 
 /* ---- error ---------------------------------------------------------------------------------------- */
 .tpp__error { padding: 6px 20px 4px; }

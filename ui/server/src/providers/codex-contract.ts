@@ -17,56 +17,197 @@ export const CODEX_TOOL_MAP = {
 export type CanonicalClaudeTool = keyof typeof CODEX_TOOL_MAP
 
 export interface CodexModelContract {
-  profileKey: 'sol-max' | 'terra-xhigh'
-  model: 'gpt-5.6-sol' | 'gpt-5.6-terra'
-  reasoningLevel: 'max' | 'xhigh'
+  model: string
+  reasoningLevel: string
+  /** The exact name people see, such as "GPT-6.2 Sol". */
   label: string
-  aliases: readonly string[]
 }
 
-export const CODEX_MODEL_CONTRACTS: readonly CodexModelContract[] = [
-  {
-    profileKey: 'sol-max',
-    model: 'gpt-5.6-sol',
-    reasoningLevel: 'max',
-    label: 'GPT-5.6 Sol · Max',
-    aliases: ['sol', 'sol-max', 'gpt-5.6-sol'],
-  },
-  {
-    profileKey: 'terra-xhigh',
-    model: 'gpt-5.6-terra',
-    reasoningLevel: 'xhigh',
-    label: 'GPT-5.6 Terra · Extra high',
-    aliases: ['terra', 'terra-xhigh', 'gpt-5.6-terra'],
-  },
-] as const
+/** One choice in the run popup: the model that leads and checks, and the model that does the research. */
+export interface CodexExecutionOption {
+  key: string
+  label: string
+  description: string
+  parent: CodexModelContract
+  specialist: CodexModelContract
+}
 
-export const CODEX_PARENT_CONTRACT = CODEX_MODEL_CONTRACTS[0]
-export const CODEX_SPECIALIST_CONTRACT = CODEX_MODEL_CONTRACTS[1]
-export const CODEX_EXECUTION_PROFILE_KEY = 'codex|gpt-5.6-sol:max|gpt-5.6-terra:xhigh'
-export const CODEX_SOL_ONLY_PROFILE_KEY = 'codex|gpt-5.6-sol:max|gpt-5.6-sol:max'
+/** The fields of one `codex debug models` row that decide whether research can run on it. */
+export interface CodexCatalogueModel {
+  slug?: unknown
+  visibility?: unknown
+  supported_in_api?: unknown
+  priority?: unknown
+  upgrade?: unknown
+  supported_reasoning_levels?: unknown
+  multi_agent_version?: unknown
+  supports_search_tool?: unknown
+  supports_parallel_tool_calls?: unknown
+}
+
 export const CODEX_SPECIALIST_LOADER = 'claude-specialist-loader'
-export const CODEX_SOL_SPECIALIST_LOADER = 'claude-sol-specialist-loader'
 export const CODEX_ADJUDICATOR_LOADER = 'claude-adjudicator-loader'
+/** Every project loader and the role that decides which model it is pinned to at launch. */
+export const CODEX_LOADER_ROLES = {
+  [CODEX_SPECIALIST_LOADER]: 'specialist',
+  [CODEX_ADJUDICATOR_LOADER]: 'adjudicator',
+  synthesizer: 'adjudicator',
+} as const
 
-export const CODEX_EXECUTION_PROFILES = [
-  {
-    key: CODEX_EXECUTION_PROFILE_KEY,
-    label: 'Sol + Terra',
-    description: 'Balanced · Sol adjudication with Terra specialists',
-    aliases: ['balanced', 'quality', CODEX_EXECUTION_PROFILE_KEY],
-    parent: CODEX_PARENT_CONTRACT,
-    specialist: CODEX_SPECIALIST_CONTRACT,
-  },
-  {
-    key: CODEX_SOL_ONLY_PROFILE_KEY,
-    label: 'Sol only',
-    description: 'Highest quality · Sol at max reasoning for every stage',
-    aliases: ['sol-only', 'max-quality', CODEX_SOL_ONLY_PROFILE_KEY],
-    parent: CODEX_PARENT_CONTRACT,
-    specialist: CODEX_PARENT_CONTRACT,
-  },
-] as const
+const CODEX_MODEL_SLUG_RE = /^gpt-(\d+(?:\.\d+)*)-([a-z][a-z0-9]*)$/
+const CODEX_REASONING_ORDER = ['low', 'medium', 'high', 'xhigh', 'max'] as const
+/** Research is led by the Sol family and carried out by the Terra family. Which Sol and which Terra is never
+ * written down: it is the newest one the signed-in account offers today (codexOptionsFromCatalogue). */
+const LEAD_TIER = 'sol'
+const RESEARCH_TIER = 'terra'
+const LEAD_REASONING = 'max'
+const RESEARCH_REASONING = 'xhigh'
+
+function parseCodexModelSlug(slug: unknown): { version: number[]; tier: string } | null {
+  const match = typeof slug === 'string' ? slug.match(CODEX_MODEL_SLUG_RE) : null
+  return match ? { version: match[1].split('.').map(Number), tier: match[2] } : null
+}
+
+export function codexModelLabel(slug: string): string {
+  const parsed = parseCodexModelSlug(slug)
+  return parsed ? `GPT-${parsed.version.join('.')} ${parsed.tier[0].toUpperCase()}${parsed.tier.slice(1)}` : slug
+}
+
+function compareVersions(left: readonly number[], right: readonly number[]): number {
+  for (let index = 0; index < Math.max(left.length, right.length); index += 1) {
+    const difference = (left[index] ?? 0) - (right[index] ?? 0)
+    if (difference) return difference
+  }
+  return 0
+}
+
+export function codexReasoningLevels(model: CodexCatalogueModel): string[] {
+  if (!Array.isArray(model.supported_reasoning_levels)) return []
+  return model.supported_reasoning_levels
+    .map((level: any) => typeof level?.effort === 'string' ? level.effort : '')
+    .filter(Boolean)
+}
+
+/** Why this model cannot run the research program, or null when it can. */
+export function codexModelProblem(model: CodexCatalogueModel, reasoningLevel?: string): string | null {
+  const name = codexModelLabel(String(model.slug ?? 'unknown'))
+  if (model.visibility !== 'list' || model.supported_in_api !== true) {
+    return `${name} is not offered to this ChatGPT account.`
+  }
+  if (reasoningLevel && !codexReasoningLevels(model).includes(reasoningLevel)) {
+    return `${name} does not offer the '${reasoningLevel}' reasoning level.`
+  }
+  if (model.multi_agent_version !== 'v2') return `${name} cannot run several agents at once.`
+  if (model.supports_search_tool !== true) return `${name} cannot search the web.`
+  // Newer Codex releases stopped listing this field for every model, so only an explicit "no" counts.
+  if (model.supports_parallel_tool_calls !== undefined && model.supports_parallel_tool_calls !== true) {
+    return `${name} cannot use several tools at once.`
+  }
+  return null
+}
+
+function contractFor(model: CodexCatalogueModel, wanted: string): CodexModelContract | null {
+  const offered = codexReasoningLevels(model)
+  const ceiling = CODEX_REASONING_ORDER.indexOf(wanted as never)
+  const reasoningLevel = [...CODEX_REASONING_ORDER].slice(0, ceiling + 1).reverse().find((level) => offered.includes(level))
+  return reasoningLevel ? { model: String(model.slug), reasoningLevel, label: codexModelLabel(String(model.slug)) } : null
+}
+
+function executionKey(parent: CodexModelContract, specialist: CodexModelContract): string {
+  return `codex|${parent.model}:${parent.reasoningLevel}|${specialist.model}:${specialist.reasoningLevel}`
+}
+
+function mixedOption(parent: CodexModelContract, specialist: CodexModelContract): CodexExecutionOption {
+  return {
+    key: executionKey(parent, specialist),
+    label: `${parent.label} + ${specialist.label}`,
+    description: `${parent.label} leads and checks the work. ${specialist.label} does the research.`,
+    parent,
+    specialist,
+  }
+}
+
+function singleOption(model: CodexModelContract, lead: CodexModelContract): CodexExecutionOption {
+  return {
+    key: executionKey(model, model),
+    label: `${model.label} only`,
+    description: model === lead
+      ? `${model.label} does everything. It is likely to use your plan faster.`
+      : `${model.label} does everything. OpenAI ranks it above ${lead.label}, and it is likely to use your plan fastest.`,
+    parent: model,
+    specialist: model,
+  }
+}
+
+/** Everything the cockpit needs to know about the models one ChatGPT account offers today. */
+export interface CodexLineup {
+  /** The choices in the run popup. The first one is the default. */
+  options: readonly CodexExecutionOption[]
+  /** The newest model of each family, such as { sol: 'gpt-6.2-sol' }. */
+  newest: Readonly<Record<string, string>>
+}
+
+/**
+ * Turn the account's own live model list into the choices the cockpit offers. Only the newest model of each
+ * family is ever offered, so a new release is picked up on the next check with nobody editing this file, and
+ * a retired one (OpenAI marks it with an `upgrade`) drops out. Returns null when nothing offered can run research.
+ */
+export function codexLineupFromCatalogue(models: readonly CodexCatalogueModel[]): CodexLineup | null {
+  const newest = new Map<string, { row: CodexCatalogueModel; version: number[]; rank: number }>()
+  for (const row of models) {
+    const parsed = parseCodexModelSlug(row.slug)
+    if (!parsed || row.upgrade || codexModelProblem(row)) continue
+    const current = newest.get(parsed.tier)
+    if (current && compareVersions(parsed.version, current.version) <= 0) continue
+    newest.set(parsed.tier, {
+      row, version: parsed.version, rank: typeof row.priority === 'number' ? row.priority : Number.MAX_SAFE_INTEGER,
+    })
+  }
+  const ranked = [...newest.values()].sort((left, right) => left.rank - right.rank)
+  // Should OpenAI drop the Sol name, its highest-ranked model leads. Without a Terra, the lead does everything:
+  // a smaller model is never put in charge of research silently.
+  const leadRow = newest.get(LEAD_TIER) ?? ranked[0]
+  const lead = leadRow ? contractFor(leadRow.row, LEAD_REASONING) : null
+  if (!leadRow || !lead) return null
+  const researchRow = newest.get(RESEARCH_TIER)
+  const research = researchRow && researchRow !== leadRow ? contractFor(researchRow.row, RESEARCH_REASONING) : null
+  return {
+    options: [
+      ...(research ? [mixedOption(lead, research)] : []),
+      singleOption(lead, lead),
+      ...ranked
+        .filter((entry) => entry.rank < leadRow.rank)
+        .flatMap((entry) => contractFor(entry.row, LEAD_REASONING) ?? [])
+        .map((contract) => singleOption(contract, lead)),
+    ],
+    newest: Object.fromEntries([...newest].map(([tier, entry]) => [tier, String(entry.row.slug)])),
+  }
+}
+
+const namedContract = (model: string, reasoningLevel: string): CodexModelContract => (
+  { model, reasoningLevel, label: codexModelLabel(model) }
+)
+const BUILT_IN_LEAD = namedContract('gpt-6.2-sol', LEAD_REASONING)
+
+/** Used only until this computer has read the account's own list once. Never a limit on what can run. */
+export const CODEX_BUILT_IN_LINEUP: CodexLineup = {
+  options: [
+    mixedOption(BUILT_IN_LEAD, namedContract('gpt-6.1-terra', RESEARCH_REASONING)),
+    singleOption(BUILT_IN_LEAD, BUILT_IN_LEAD),
+    singleOption(namedContract('gpt-6.3-astra', LEAD_REASONING), BUILT_IN_LEAD),
+  ],
+  newest: { sol: 'gpt-6.2-sol', terra: 'gpt-6.1-terra', luna: 'gpt-6-luna', astra: 'gpt-6.3-astra' },
+}
+
+let currentLineup: CodexLineup = CODEX_BUILT_IN_LINEUP
+
+export function codexLineup(): CodexLineup {
+  return currentLineup
+}
+
+export function setCodexLineup(lineup: CodexLineup): void {
+  currentLineup = lineup
+}
 
 const CANONICAL_AGENT_NAME_RE = /^[a-z0-9][a-z0-9-]*$/
 const CODEX_NATIVE_TASK_PREFIX = 'nostra_'
@@ -93,10 +234,8 @@ export function canonicalAgentNameFromCodexNativePath(agentPath: unknown): strin
   return CANONICAL_AGENT_NAME_RE.test(canonicalName) ? canonicalName : null
 }
 
-/** Models named by the canonical Claude prompt-program, not by a cockpit provider picker. */
-export const CLAUDE_AGENT_MODEL_MAP = {
-  opus: { model: 'gpt-5.6-sol', reasoningLevel: 'max' },
-} as const
+/** Model names the canonical Claude prompt-program may declare. Each one means "the lead model of this run". */
+const CANONICAL_LEAD_MODELS: readonly string[] = ['opus']
 
 function badProfile(message: string): never {
   const error: any = new Error(message)
@@ -105,32 +244,46 @@ function badProfile(message: string): never {
   throw error
 }
 
+const CODEX_EXECUTION_KEY_RE = new RegExp(
+  `^codex\\|(gpt-[a-z0-9.-]+):(${CODEX_REASONING_ORDER.join('|')})\\|(gpt-[a-z0-9.-]+):(${CODEX_REASONING_ORDER.join('|')})$`,
+)
+
+/**
+ * A complete key names its own models, so it stays valid after OpenAI releases newer ones: a run that began on
+ * GPT-6.2 finishes on GPT-6.2. Whether the account still offers those models is proved at launch, never here.
+ */
+function parseExecutionKey(key: string): Pick<CodexExecutionOption, 'key' | 'parent' | 'specialist'> | null {
+  const match = key.match(CODEX_EXECUTION_KEY_RE)
+  return match ? {
+    key,
+    parent: namedContract(match[1], match[2]),
+    specialist: namedContract(match[3], match[4]),
+  } : null
+}
+
 export function resolveCodexProfile(request: { model?: string; reasoningLevel?: string; profileKey?: string }): ResolvedProviderProfile {
   const requestedModel = String(request.model || '').trim().toLowerCase()
   const requestedKey = String(request.profileKey || '').trim().toLowerCase()
+  const { options } = codexLineup()
   const selectedByKey = requestedKey
-    ? CODEX_EXECUTION_PROFILES.find((profile) => profile.key === requestedKey || profile.aliases.includes(requestedKey as never))
+    ? options.find((option) => option.key === requestedKey) ?? parseExecutionKey(requestedKey)
     : undefined
   if (requestedKey && !selectedByKey) {
     badProfile(`Unsupported Codex execution profile '${request.profileKey}'.`)
   }
-  const parentAliases = [...CODEX_PARENT_CONTRACT.aliases, CODEX_EXECUTION_PROFILE_KEY, 'quality']
-  const selectedByAlias = !selectedByKey && requestedModel
-    ? CODEX_EXECUTION_PROFILES.find((profile) => profile.aliases.includes(requestedModel as never))
+  const selectedByModel = !selectedByKey && requestedModel
+    ? options.find((option) => option.parent.model === requestedModel)
     : undefined
-  const selected = selectedByKey || selectedByAlias || CODEX_EXECUTION_PROFILES[0]
+  const selected = selectedByKey || selectedByModel || options[0]
   if (selectedByKey && requestedModel && requestedModel !== selected.parent.model) {
     badProfile('Codex model and execution-profile key disagree.')
   }
-  if (requestedModel && !parentAliases.includes(requestedModel) && !selectedByAlias) {
-    badProfile(
-      `Unsupported Codex parent model '${request.model}'. Cockpit adjudication is pinned to `
-      + `${CODEX_PARENT_CONTRACT.model}; ${CODEX_SPECIALIST_CONTRACT.model} is assigned to specialists automatically.`,
-    )
+  if (!selectedByKey && requestedModel && !selectedByModel) {
+    badProfile(`Unsupported Codex model '${request.model}'. Offered now: ${options.map((option) => option.label).join('; ')}.`)
   }
   if (request.reasoningLevel && request.reasoningLevel !== selected.parent.reasoningLevel) {
     badProfile(
-      `${selected.parent.model} is pinned to reasoning '${selected.parent.reasoningLevel}' for cockpit research; `
+      `${selected.parent.label} runs at '${selected.parent.reasoningLevel}' reasoning for cockpit research; `
       + `received '${request.reasoningLevel}'.`,
     )
   }
@@ -149,11 +302,6 @@ export function resolveCodexProfile(request: { model?: string; reasoningLevel?: 
   }
 }
 
-export function mapCanonicalAgentModel(model: unknown): { model: string; reasoningLevel: string } | null {
-  if (model === undefined || model === null || model === '') return null
-  return CLAUDE_AGENT_MODEL_MAP[String(model).trim().toLowerCase() as keyof typeof CLAUDE_AGENT_MODEL_MAP] ?? null
-}
-
 export function codexAgentExecutionProfile(
   agent: { name: string; sourcePath: string; model?: string },
   executionProfile: ResolvedProviderProfile = resolveCodexProfile({}),
@@ -163,43 +311,46 @@ export function codexAgentExecutionProfile(
   role: 'specialist' | 'adjudicator'
 } {
   const basename = agent.sourcePath.replaceAll('\\', '/').split('/').at(-1) || ''
-  const mappedModel = mapCanonicalAgentModel(agent.model)
-  if (agent.model && !mappedModel) {
+  const declaresLead = Boolean(agent.model) && CANONICAL_LEAD_MODELS.includes(String(agent.model).trim().toLowerCase())
+  if (agent.model && !declaresLead) {
     const error: any = new Error(
       `${agent.sourcePath}: canonical model alias '${agent.model}' has no Codex compatibility mapping.`,
     )
     error.code = 'CODEX_AGENT_MODEL_UNMAPPED'
     throw error
   }
-  // Canonical model declarations are authoritative. In particular, an opus memo remains Sol/max; the
-  // memo-only Terra convention applies only when the canonical agent does not explicitly choose a tier.
-  if (mappedModel) return { ...CODEX_PARENT_CONTRACT, role: 'adjudicator' }
+  // Canonical model declarations are authoritative. In particular, an opus memo stays on the lead model; the
+  // memo-only specialist convention applies only when the canonical agent does not explicitly choose a tier.
   const memoOnly = agent.name === 'memo-writer'
     || agent.name === 'module-memo-writer'
     || /(?:^|[-_])memo-writer(?:\.md)?$/i.test(basename)
-  if (memoOnly) {
-    return {
-      model: executionProfile.executionProfile.specialistModel!,
-      reasoningLevel: executionProfile.executionProfile.specialistReasoning!,
-      role: 'specialist',
-    }
-  }
-  const adjudicator = agent.name === 'synthesizer' || /^99_/.test(basename)
+  const adjudicator = declaresLead || (!memoOnly && (agent.name === 'synthesizer' || /^99_/.test(basename)))
+  const models = executionProfile.executionProfile
   return adjudicator
-    ? { model: executionProfile.executionProfile.parentModel!, reasoningLevel: executionProfile.executionProfile.parentReasoning!, role: 'adjudicator' }
-    : { model: executionProfile.executionProfile.specialistModel!, reasoningLevel: executionProfile.executionProfile.specialistReasoning!, role: 'specialist' }
+    ? { model: models.parentModel!, reasoningLevel: models.parentReasoning!, role: 'adjudicator' }
+    : { model: models.specialistModel!, reasoningLevel: models.specialistReasoning!, role: 'specialist' }
 }
 
 export function codexAgentLoaderName(
   agent: { name: string; sourcePath: string; model?: string },
   executionProfile: ResolvedProviderProfile = resolveCodexProfile({}),
 ): string {
-  const role = codexAgentExecutionProfile(agent, executionProfile)
-  if (role.role === 'adjudicator') return CODEX_ADJUDICATOR_LOADER
-  return role.model === executionProfile.executionProfile.parentModel
-      && role.reasoningLevel === executionProfile.executionProfile.parentReasoning
-    ? CODEX_SOL_SPECIALIST_LOADER
+  return codexAgentExecutionProfile(agent, executionProfile).role === 'adjudicator'
+    ? CODEX_ADJUDICATOR_LOADER
     : CODEX_SPECIALIST_LOADER
+}
+
+/** Pin one project loader to this run's exact model. The loader files themselves name no model. */
+export function pinCodexLoader(source: string, loader: string, executionProfile: ResolvedProviderProfile): string {
+  const role = CODEX_LOADER_ROLES[loader as keyof typeof CODEX_LOADER_ROLES]
+  if (!role) throw new Error(`Unknown Codex loader '${loader}'.`)
+  const models = executionProfile.executionProfile
+  const model = role === 'adjudicator' ? models.parentModel! : models.specialistModel!
+  const reasoning = role === 'adjudicator' ? models.parentReasoning! : models.specialistReasoning!
+  if (/^\s*model(?:_reasoning_effort)?\s*=/m.test(source)) {
+    throw new Error(`Codex loader '${loader}' must not name a model; the launch pins the newest one.`)
+  }
+  return `model = ${JSON.stringify(model)}\nmodel_reasoning_effort = ${JSON.stringify(reasoning)}\n${source}`
 }
 
 const CODEX_COMPATIBILITY_PREAMBLE_TEMPLATE = `
@@ -216,10 +367,10 @@ Task compatibility is dynamic and path-based. When the program requests Task(sub
 1. Find exactly one markdown file under .claude/agents/** whose YAML frontmatter name equals NAME.
 2. Fail closed on zero matches or duplicate matches. Never substitute a similarly named agent.
 3. Resolve the execution tier by convention, never by module name. Canonical model declarations take
-   precedence: model: opus always uses gpt-5.6-sol at max, including memo roles. When no model is declared,
+   precedence: model: opus always uses __PARENT_MODEL__ at __PARENT_REASONING__, including memo roles. When no model is declared,
    memo-only roles (memo-writer and module-memo-writer), specialists, and triage use __SPECIALIST_MODEL__ at __SPECIALIST_REASONING__.
-   Every 99_*.md synthesis and the root synthesizer/terminal adjudicator use gpt-5.6-sol at max.
-4. Choose the project-scoped generic loader by the same convention: use __SPECIALIST_LOADER__ for
+   Every 99_*.md synthesis and the root synthesizer/terminal adjudicator use __PARENT_MODEL__ at __PARENT_REASONING__.
+4. Choose the project-scoped generic loader by the same convention: use claude-specialist-loader for
    every specialist, triage, or memo-only role; use claude-adjudicator-loader for every 99_*.md synthesis,
    the root synthesizer, and terminal adjudication. Spawn that loader with the exact model and reasoning
    tier above. In its message, provide the resolved
@@ -252,7 +403,7 @@ SUBAGENT COMPLETION BARRIER — MANDATORY:
   synthesis/terminal record present. If a wait times out, wait again. If collaboration status is unavailable,
   fail explicitly and leave the run resumable; never say that work is "still in flight" and then end the turn.
 
-Canonical agent frontmatter model alias opus means gpt-5.6-sol at max reasoning without a role exception.
+Canonical agent frontmatter model alias opus means __PARENT_MODEL__ at __PARENT_REASONING__ reasoning without a role exception.
 An absent model follows the path-based role policy above.
 No other Claude model alias may be guessed.
 
@@ -263,11 +414,10 @@ Do not simplify, summarize, shorten, or reinterpret the canonical prompt-program
 export function codexCompatibilityPreamble(
   executionProfile: ResolvedProviderProfile = resolveCodexProfile({}),
 ): string {
+  const models = executionProfile.executionProfile
   return CODEX_COMPATIBILITY_PREAMBLE_TEMPLATE
-    .replaceAll('__SPECIALIST_MODEL__', executionProfile.executionProfile.specialistModel!)
-    .replaceAll('__SPECIALIST_REASONING__', executionProfile.executionProfile.specialistReasoning!)
-    .replaceAll('__SPECIALIST_LOADER__', executionProfile.executionProfile.specialistModel === executionProfile.executionProfile.parentModel
-      ? CODEX_SOL_SPECIALIST_LOADER : CODEX_SPECIALIST_LOADER)
+    .replaceAll('__PARENT_MODEL__', models.parentModel!)
+    .replaceAll('__PARENT_REASONING__', models.parentReasoning!)
+    .replaceAll('__SPECIALIST_MODEL__', models.specialistModel!)
+    .replaceAll('__SPECIALIST_REASONING__', models.specialistReasoning!)
 }
-
-export const CODEX_COMPATIBILITY_PREAMBLE = codexCompatibilityPreamble()

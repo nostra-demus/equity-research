@@ -11,18 +11,21 @@ export interface ChatModelChoice {
 export const CHAT_MODEL_STORAGE_KEY = 'nsw.chatModel'
 export const DEFAULT_CHAT_MODEL = 'sonnet'
 
+// These labels stand only until the server has said which exact model each choice means today.
 export const CHAT_MODELS: readonly ChatModelChoice[] = [
   { id: 'sonnet', provider: 'claude', label: 'Sonnet', sub: 'fast · strong default' },
   { id: 'opus', provider: 'claude', label: 'Opus', sub: 'deepest Claude reasoning' },
   { id: 'haiku', provider: 'claude', label: 'Haiku', sub: 'fastest · lightest' },
-  { id: 'codex:gpt-5.6-sol', provider: 'codex', label: 'GPT-5.6 Sol', sub: 'strongest GPT · max reasoning' },
-  { id: 'codex:gpt-5.6-terra', provider: 'codex', label: 'GPT-5.6 Terra', sub: 'balanced GPT · medium reasoning' },
-  { id: 'codex:gpt-5.6-luna', provider: 'codex', label: 'GPT-5.6 Luna', sub: 'fastest GPT · light reasoning' },
+  { id: 'codex:gpt-5.6-sol', provider: 'codex', label: 'GPT Sol', sub: 'strongest GPT · max reasoning' },
+  { id: 'codex:gpt-5.6-terra', provider: 'codex', label: 'GPT Terra', sub: 'balanced GPT · medium reasoning' },
+  { id: 'codex:gpt-5.6-luna', provider: 'codex', label: 'GPT Luna', sub: 'fastest GPT · light reasoning' },
 ] as const
 
 export interface ChatModelsRead {
   models: string[]
   defaultModel: string | null
+  /** The exact model each choice means today, such as { opus: 'Opus 5.6' }. */
+  labels?: Record<string, string>
 }
 
 export function chatModelsReadAfterFailure(error: unknown, previous: ChatModelsRead | null): ChatModelsRead | null {
@@ -43,7 +46,11 @@ export function normalizeChatModelsRead(value: unknown): ChatModelsRead | null {
   const defaultModel = typeof read.defaultModel === 'string' && models.includes(read.defaultModel)
     ? read.defaultModel
     : models[0] ?? null
-  return { models, defaultModel }
+  const named = read.labels && typeof read.labels === 'object' ? Object.entries(read.labels) : []
+  const labels = Object.fromEntries(named.filter((entry): entry is [string, string] => (
+    models.includes(entry[0]) && typeof entry[1] === 'string' && /^[\w .()-]{1,60}$/.test(entry[1])
+  )))
+  return { models, defaultModel, ...(Object.keys(labels).length ? { labels } : {}) }
 }
 
 export function isChatModel(value: unknown): value is string {
@@ -56,10 +63,10 @@ export function isChatModel(value: unknown): value is string {
   )
 }
 
-export function chatModelChoices(ids: readonly string[]): ChatModelChoice[] {
+export function chatModelChoices(ids: readonly string[], labels: Record<string, string> = {}): ChatModelChoice[] {
   return ids.flatMap((id) => {
     const reviewed = CHAT_MODELS.find((choice) => choice.id === id)
-    if (reviewed) return [reviewed]
+    if (reviewed) return [{ ...reviewed, label: labels[id] ?? reviewed.label }]
     if (!isChatModel(id)) return []
     const codex = id.startsWith('codex:')
     return [{

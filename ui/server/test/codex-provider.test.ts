@@ -15,7 +15,7 @@ import {
   assertCodexPythonRuntime,
   assertChatGptLogin,
   assertCodexCredentialSandboxBoundary,
-  assertRequiredCodexModels,
+  assertCodexModelsOffered,
   buildCodexLaunchSpec,
   classifyCodexExit,
   clearCodexCatalogueReceiptForRefresh,
@@ -88,37 +88,38 @@ async function createTestPublicationTransport(
 }
 
 assert.deepEqual(codexProviderAdapter.resolveProfile({}), {
-  provider: 'codex', profileKey: 'codex|gpt-5.6-sol:max|gpt-5.6-terra:xhigh', model: 'gpt-5.6-sol', reasoningLevel: 'max',
+  provider: 'codex', profileKey: 'codex|gpt-6.2-sol:max|gpt-6.1-terra:xhigh', model: 'gpt-6.2-sol', reasoningLevel: 'max',
   executionProfile: {
-    key: 'codex|gpt-5.6-sol:max|gpt-5.6-terra:xhigh', parentModel: 'gpt-5.6-sol', parentReasoning: 'max',
-    specialistModel: 'gpt-5.6-terra', specialistReasoning: 'xhigh',
+    key: 'codex|gpt-6.2-sol:max|gpt-6.1-terra:xhigh', parentModel: 'gpt-6.2-sol', parentReasoning: 'max',
+    specialistModel: 'gpt-6.1-terra', specialistReasoning: 'xhigh',
   },
 })
 assert.deepEqual(codexProviderAdapter.resolveProfile({
-  profileKey: 'codex|gpt-5.6-sol:max|gpt-5.6-sol:max',
-  model: 'gpt-5.6-sol',
+  profileKey: 'codex|gpt-6.2-sol:max|gpt-6.2-sol:max',
+  model: 'gpt-6.2-sol',
   reasoningLevel: 'max',
 }), {
-  provider: 'codex', profileKey: 'codex|gpt-5.6-sol:max|gpt-5.6-sol:max', model: 'gpt-5.6-sol', reasoningLevel: 'max',
+  provider: 'codex', profileKey: 'codex|gpt-6.2-sol:max|gpt-6.2-sol:max', model: 'gpt-6.2-sol', reasoningLevel: 'max',
   executionProfile: {
-    key: 'codex|gpt-5.6-sol:max|gpt-5.6-sol:max', parentModel: 'gpt-5.6-sol', parentReasoning: 'max',
-    specialistModel: 'gpt-5.6-sol', specialistReasoning: 'max',
+    key: 'codex|gpt-6.2-sol:max|gpt-6.2-sol:max', parentModel: 'gpt-6.2-sol', parentReasoning: 'max',
+    specialistModel: 'gpt-6.2-sol', specialistReasoning: 'max',
   },
 })
-assert.equal(codexProviderAdapter.profile.defaultProfileKey, 'codex|gpt-5.6-sol:max|gpt-5.6-terra:xhigh')
+assert.equal(codexProviderAdapter.profile.defaultProfileKey, 'codex|gpt-6.2-sol:max|gpt-6.1-terra:xhigh')
 assert.deepEqual(codexProviderAdapter.profile.profiles.map((profile) => profile.key), [
-  'codex|gpt-5.6-sol:max|gpt-5.6-terra:xhigh',
-  'codex|gpt-5.6-sol:max|gpt-5.6-sol:max',
+  'codex|gpt-6.2-sol:max|gpt-6.1-terra:xhigh',
+  'codex|gpt-6.2-sol:max|gpt-6.2-sol:max',
+  'codex|gpt-6.3-astra:max|gpt-6.3-astra:max',
 ])
 assert.throws(
-  () => codexProviderAdapter.resolveProfile({ profileKey: 'codex|gpt-5.6-sol:max|gpt-5.6-sol:max', model: 'terra' }),
+  () => codexProviderAdapter.resolveProfile({ profileKey: 'codex|gpt-6.2-sol:max|gpt-6.2-sol:max', model: 'terra' }),
   /disagree/,
 )
-assert.throws(() => codexProviderAdapter.resolveProfile({ model: 'terra' }), /pinned to gpt-5.6-sol/)
-assert.throws(() => codexProviderAdapter.resolveProfile({ model: 'sonnet' }), /Unsupported Codex parent model/)
+assert.throws(() => codexProviderAdapter.resolveProfile({ model: 'gpt-6.1-terra' }), /Unsupported Codex model/)
+assert.throws(() => codexProviderAdapter.resolveProfile({ model: 'sonnet' }), /Unsupported Codex model/)
 assert.throws(
-  () => codexProviderAdapter.resolveProfile({ model: 'gpt-5.6-sol', reasoningLevel: 'xhigh' }),
-  /pinned to reasoning 'max'/,
+  () => codexProviderAdapter.resolveProfile({ model: 'gpt-6.2-sol', reasoningLevel: 'xhigh' }),
+  /GPT-6.2 Sol runs at 'max' reasoning/,
 )
 
 const scrubbed = codexChildEnv({
@@ -548,18 +549,18 @@ assert.equal(passiveFailureCalls, 2, 'an expired display failure is retried with
 const catalogue = JSON.stringify({
   models: [
     {
-      slug: 'gpt-5.6-sol', visibility: 'list', supported_in_api: true,
+      slug: 'gpt-6.2-sol', visibility: 'list', supported_in_api: true,
       supported_reasoning_levels: [{ effort: 'low' }, { effort: 'max' }],
       multi_agent_version: 'v2', supports_search_tool: true, supports_parallel_tool_calls: true,
     },
     {
-      slug: 'gpt-5.6-terra', visibility: 'list', supported_in_api: true,
+      slug: 'gpt-6.1-terra', visibility: 'list', supported_in_api: true,
       supported_reasoning_levels: [{ effort: 'medium' }, { effort: 'xhigh' }],
       multi_agent_version: 'v2', supports_search_tool: true, supports_parallel_tool_calls: true,
     },
   ],
 })
-assert.doesNotThrow(() => assertRequiredCodexModels(parseCodexCatalog(catalogue)))
+assert.doesNotThrow(() => assertCodexModelsOffered(parseCodexCatalog(catalogue), codexProviderAdapter.resolveProfile({})))
 assert.throws(() => parseCodexCatalog('{'), /not valid JSON/)
 assert.throws(() => parseCodexCatalog('{"models":[]}'), /empty or malformed/)
 assert.throws(
@@ -578,34 +579,29 @@ assert.throws(
   () => parseCodexCatalog(JSON.stringify({ ...JSON.parse(catalogue), warning: 'fallback to bundled cache' })),
   /unknown metadata/,
 )
+const launchProfile = codexProviderAdapter.resolveProfile({})
 assert.throws(
-  () => assertRequiredCodexModels(parseCodexCatalog(JSON.stringify({ models: [JSON.parse(catalogue).models[0]] }))),
-  /exactly one gpt-5.6-terra/,
+  () => assertCodexModelsOffered(parseCodexCatalog(JSON.stringify({ models: [JSON.parse(catalogue).models[0]] })), launchProfile),
+  /GPT-6.1 Terra is not offered/,
 )
-for (const capability of ['multi_agent_version', 'supports_search_tool', 'supports_parallel_tool_calls']) {
+for (const [capability, reason] of [
+  ['multi_agent_version', /several agents/], ['supports_search_tool', /search the web/],
+  ['supported_reasoning_levels', /'max' reasoning level/],
+] as const) {
   const broken = JSON.parse(catalogue)
   delete broken.models[0][capability]
-  assert.throws(() => assertRequiredCodexModels(parseCodexCatalog(JSON.stringify(broken))), /capability/)
+  assert.throws(() => assertCodexModelsOffered(broken.models, launchProfile), reason)
 }
-const codex0149Catalogue = JSON.parse(catalogue)
-for (const model of codex0149Catalogue.models) delete model.supports_parallel_tool_calls
-assert.doesNotThrow(() => assertRequiredCodexModels(
-  parseCodexCatalog(JSON.stringify(codex0149Catalogue)),
-  'codex-cli 0.149.0',
-), 'the exact 0.149.0 catalogue omission is accepted after every remaining live capability gate')
-assert.throws(() => assertRequiredCodexModels(
-  parseCodexCatalog(JSON.stringify(codex0149Catalogue)),
-  'codex-cli 0.149.1',
-), /parallel-tool capability/, 'the omission does not silently expand to later CLI versions')
-const codex0149False = JSON.parse(catalogue)
-codex0149False.models[0].supports_parallel_tool_calls = false
-assert.throws(() => assertRequiredCodexModels(
-  parseCodexCatalog(JSON.stringify(codex0149False)),
-  'codex-cli 0.149.0',
-), /parallel-tool capability/, 'an explicit negative capability never passes the version exception')
+// Codex 0.149.0 and every release after it leave this field out for every model. Refusing that made an
+// updated Codex unusable, so only an explicit "no" counts.
+const omitted = JSON.parse(catalogue)
+for (const model of omitted.models) delete model.supports_parallel_tool_calls
+assert.doesNotThrow(() => assertCodexModelsOffered(omitted.models, launchProfile))
+omitted.models[0].supports_parallel_tool_calls = false
+assert.throws(() => assertCodexModelsOffered(omitted.models, launchProfile), /several tools/)
 const duplicate = JSON.parse(catalogue)
 duplicate.models.push({ ...duplicate.models[0] })
-assert.throws(() => assertRequiredCodexModels(parseCodexCatalog(JSON.stringify(duplicate))), /exactly one gpt-5.6-sol/)
+assert.throws(() => assertCodexModelsOffered(duplicate.models, launchProfile), /more than once/)
 
 const receiptHome = fs.mkdtempSync(path.join(os.tmpdir(), 'nostra-codex-receipt-'))
 try {
@@ -614,12 +610,12 @@ try {
   fs.writeFileSync(path.join(receiptHome, 'models_cache.json'), JSON.stringify({
     fetched_at: new Date(now).toISOString(), etag: 'W/"account-catalogue"', client_version: 'test', models,
   }))
-  assert.doesNotThrow(() => assertFreshCodexCatalogueReceipt(receiptHome, models, now - 1_000, now))
+  assert.doesNotThrow(() => assertFreshCodexCatalogueReceipt(receiptHome, models, now - 1_000, ['gpt-6.2-sol'], now))
   const stale = { fetched_at: new Date(now - 60_000).toISOString(), etag: 'etag', models }
   fs.writeFileSync(path.join(receiptHome, 'models_cache.json'), JSON.stringify(stale))
-  assert.throws(() => assertFreshCodexCatalogueReceipt(receiptHome, models, now - 1_000, now), /fresh non-bundled refresh/)
+  assert.throws(() => assertFreshCodexCatalogueReceipt(receiptHome, models, now - 1_000, ['gpt-6.2-sol'], now), /fresh non-bundled refresh/)
   fs.writeFileSync(path.join(receiptHome, 'models_cache.json'), JSON.stringify({ ...stale, fetched_at: new Date(now).toISOString(), etag: '' }))
-  assert.throws(() => assertFreshCodexCatalogueReceipt(receiptHome, models, now - 1_000, now), /account ETag/)
+  assert.throws(() => assertFreshCodexCatalogueReceipt(receiptHome, models, now - 1_000, ['gpt-6.2-sol'], now), /account ETag/)
 } finally { fs.rmSync(receiptHome, { recursive: true, force: true }) }
 
 const refreshHome = fs.mkdtempSync(path.join(os.tmpdir(), 'nostra-codex-refresh-'))
@@ -706,7 +702,7 @@ try {
   const context: ProviderLaunchContext = {
     prompt: '/research:full AAPL',
     kind: 'full',
-    profile: codexProviderAdapter.resolveProfile({ model: 'gpt-5.6-sol' }),
+    profile: codexProviderAdapter.resolveProfile({ model: 'gpt-6.2-sol' }),
     cwd: repoRoot,
     additionalWritableDataRoot: dataRoot,
     writablePaths: [writableOutputRoot],
@@ -755,11 +751,20 @@ try {
   const solOnlyProbe = launchProbe(launchAuthHome)
   solOnlySpec = buildCodexLaunchSpec({
     ...context,
-    profile: codexProviderAdapter.resolveProfile({ profileKey: 'codex|gpt-5.6-sol:max|gpt-5.6-sol:max' }),
+    profile: codexProviderAdapter.resolveProfile({ profileKey: 'codex|gpt-6.2-sol:max|gpt-6.2-sol:max' }),
   }, solOnlyProbe)
-  assert.ok(solOnlySpec.args.includes('agents.default_subagent_model="gpt-5.6-sol"'))
+  assert.ok(solOnlySpec.args.includes('agents.default_subagent_model="gpt-6.2-sol"'))
   assert.ok(solOnlySpec.args.includes('agents.default_subagent_reasoning_effort="max"'))
-  assert.match(solOnlySpec.input || '', /use claude-sol-specialist-loader/)
+  const pinned = (built: typeof spec, loader: string) => {
+    const flag = built.args.find((arg) => arg.startsWith(`agents.${loader}.config_file=`))
+    assert.ok(flag, `${loader} must be pinned by the launch itself`)
+    return fs.readFileSync(JSON.parse(flag.slice(flag.indexOf('=') + 1)), 'utf8')
+  }
+  assert.match(pinned(spec, 'claude-specialist-loader'), /^model = "gpt-6\.1-terra"\nmodel_reasoning_effort = "xhigh"\nname = /)
+  for (const loader of ['claude-adjudicator-loader', 'synthesizer']) {
+    assert.match(pinned(spec, loader), /^model = "gpt-6\.2-sol"\nmodel_reasoning_effort = "max"\nname = /)
+  }
+  assert.match(pinned(solOnlySpec, 'claude-specialist-loader'), /^model = "gpt-6\.2-sol"\nmodel_reasoning_effort = "max"\nname = /)
   assert.ok(!spec.args.includes('--approve-for-me'), 'legacy workspace-write shorthand would override the named permission profile')
   assert.ok(!spec.args.includes('--sandbox'), 'legacy sandbox flags would override the named permission profile')
   assert.ok(!spec.args.includes('--ignore-user-config'), 'the isolated sanitized config is the credential boundary and must be loaded')
@@ -790,7 +795,7 @@ try {
   assert.ok(spec.args.includes('model_reasoning_effort="max"'))
   assert.ok(spec.args.includes('model_provider="openai"'))
   assert.ok(spec.args.includes('agents.enabled=true'))
-  assert.ok(spec.args.includes('agents.default_subagent_model="gpt-5.6-terra"'))
+  assert.ok(spec.args.includes('agents.default_subagent_model="gpt-6.1-terra"'))
   assert.ok(spec.args.includes('agents.default_subagent_reasoning_effort="xhigh"'))
   assert.ok(spec.args.includes('shell_environment_policy.inherit="none"'), 'model-issued Bash inherits no parent/auth environment')
   assert.ok(!spec.args.some((arg) => arg.startsWith('shell_environment_policy.set.CODEX_HOME=')))
@@ -1190,8 +1195,8 @@ assert.equal(normalizeCodexRateLimits({ rateLimits: { primary: { usedPercent: 10
 assert.deepEqual(normalizeCodexRateLimits({
   rateLimits: rateLimitFixture.rateLimits,
   rateLimitsByLimitId: {
-    'gpt-5.6-sol': {
-      limitId: 'gpt-5.6-sol',
+    'gpt-6.2-sol': {
+      limitId: 'gpt-6.2-sol',
       limitName: 'Sol',
       primary: { usedPercent: 88, windowDurationMins: 300, resetsAt: 222 },
       secondary: null,
@@ -1209,7 +1214,7 @@ assert.deepEqual(normalizeCodexRateLimits({
   windows: {
     five_hour: { utilization: 0.14, resetsAt: 1_787_322_000, status: 'allowed' },
     seven_day: { utilization: 0.74, resetsAt: 1_787_600_000, status: 'allowed' },
-    named_sol_gpt_5_6_sol_five_hour: { utilization: 0.88, resetsAt: 222, status: 'rejected' },
+    named_sol_gpt_6_2_sol_five_hour: { utilization: 0.88, resetsAt: 222, status: 'rejected' },
   },
 }, 'named App Server buckets must be preserved without changing the backward-compatible headline')
 assert.equal(normalizeCodexRateLimits({

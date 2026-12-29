@@ -5,7 +5,8 @@ import { ActivityDock } from '../src/components/ActivityDock'
 import { LaunchConfirm } from '../src/components/LaunchConfirm'
 import { ReadinessWarnings } from '../src/components/ReadinessWarnings'
 import { ResumeConfirm } from '../src/components/ResumeConfirm'
-import { CODEX_EXECUTION_PROFILE, type ProviderExecutionProfile, type ProviderProfileOption, type RunProvider } from '../src/lib/provider'
+import { type ProviderExecutionProfile, type ProviderProfileOption, type RunProvider } from '../src/lib/provider'
+import { CODEX_EXECUTION_PROFILE } from '../src/lib/testProfiles'
 import { useStore } from '../src/lib/store'
 
 declare global { interface Window { __ENGINE_LIVE__?: boolean } }

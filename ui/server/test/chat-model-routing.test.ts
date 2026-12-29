@@ -10,6 +10,7 @@ import {
   resolveChatModel,
   resolveChatRequestModel,
 } from '../src/chat-models'
+import { CODEX_BUILT_IN_LINEUP, setCodexLineup } from '../src/providers/codex-contract'
 import { buildCodexChatArgs, classifyCodexChatLine, codexChatFeatureDisables, runChatTurn } from '../src/chat-llm'
 
 const ids = CHAT_MODEL_SPECS.map((choice) => choice.id)
@@ -40,16 +41,25 @@ assert.equal(resolveChatRequestModel(undefined, ['sonnet'], 'sonnet')?.id, 'sonn
 assert.equal(resolveChatRequestModel(undefined, ['opus'], 'sonnet')?.id, 'opus',
   'an omitted choice uses the published allowed fallback when the configured default is excluded')
 assert.deepEqual(publicChatModelCatalogue(['sonnet', 'haiku'], 'opus'), {
-  models: ['sonnet', 'haiku'], defaultModel: 'sonnet',
+  models: ['sonnet', 'haiku'], defaultModel: 'sonnet', labels: {},
 }, 'the browser receives only reviewed models admitted by this host')
 assert.deepEqual(publicChatModelCatalogue(['claude-sonnet-4-6-20260801'], 'claude-sonnet-4-6-20260801'), {
-  models: ['claude-sonnet-4-6-20260801'], defaultModel: 'claude-sonnet-4-6-20260801',
+  models: ['claude-sonnet-4-6-20260801'], defaultModel: 'claude-sonnet-4-6-20260801', labels: {},
 }, 'a host-pinned concrete Claude model remains selectable instead of emptying the picker')
 assert.deepEqual(publicChatModelCatalogue(['Sonnet', 'Claude-Sonnet-4-6-20260801'], 'SONNET'), {
-  models: ['sonnet', 'claude-sonnet-4-6-20260801'], defaultModel: 'sonnet',
+  models: ['sonnet', 'claude-sonnet-4-6-20260801'], defaultModel: 'sonnet', labels: {},
 }, 'the published catalogue normalizes mixed-case direct configuration at the admission boundary')
-assert.deepEqual(publicChatModelCatalogue(['unreviewed:model'], 'unreviewed:model'), { models: [], defaultModel: null },
+assert.deepEqual(publicChatModelCatalogue(['unreviewed:model'], 'unreviewed:model'), { models: [], defaultModel: null, labels: {} },
   'the public response cannot invalidate the complete picker contract with an unreviewed id')
+
+setCodexLineup({ ...CODEX_BUILT_IN_LINEUP, newest: { sol: 'gpt-7.4-sol', terra: 'gpt-7-terra' } })
+assert.equal(resolveAllowedChatModel('codex:gpt-5.6-sol', ids)?.model, 'gpt-7.4-sol',
+  'a saved GPT choice always runs the newest model of its family')
+assert.deepEqual(publicChatModelCatalogue(ids, 'opus', (family) => ({ opus: 'Opus 5.6' })[family]), {
+  models: ['sonnet', 'opus', 'haiku', 'codex:gpt-5.6-sol', 'codex:gpt-5.6-terra'], defaultModel: 'opus',
+  labels: { opus: 'Opus 5.6', 'codex:gpt-5.6-sol': 'GPT-7.4 Sol', 'codex:gpt-5.6-terra': 'GPT-7 Terra' },
+}, 'the browser gets exact names, and a family the account no longer offers is not offered')
+setCodexLineup(CODEX_BUILT_IN_LINEUP)
 
 const sol = resolveChatModel('codex:gpt-5.6-sol')!
 const root = '/tmp/nostra-chat-contract'

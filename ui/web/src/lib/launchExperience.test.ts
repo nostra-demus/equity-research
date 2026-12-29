@@ -72,8 +72,11 @@ const resumeConfirm = readFileSync(fileURLToPath(new URL('../components/ResumeCo
 const commandBar = readFileSync(fileURLToPath(new URL('../components/CommandBar.tsx', import.meta.url)), 'utf8')
 const appSource = readFileSync(fileURLToPath(new URL('../App.tsx', import.meta.url)), 'utf8')
 assert.match(appSource, /<ResumeConfirm\s*\/>/, 'the universal manual-resume chooser must stay mounted')
-assert.match(resumeConfirm, /Continue with/, 'Resume must expose provider choice at the final action boundary')
-assert.match(resumeConfirm, /ProviderProfileSelector/, 'Resume must expose the server-reviewed model catalogue')
+// Every popup that starts or finishes a run is built from the same parts, so none of them can say less.
+for (const [popup, source] of Object.entries({ launchConfirm, resumeConfirm, thesisPanel })) {
+  for (const part of ['RunChoice', 'RunEstimate', 'PlanUsage']) assert.match(source, new RegExp(`<${part}\\b`), `${popup} shows ${part}`)
+  assert.doesNotMatch(source, /Writes to main|Allowance impact|Estimate unavailable/, `${popup} speaks to a person, not an engineer`)
+}
 assert.match(commandBar, /Complete old run/, 'the selected company must expose saved completion beside Run full')
 assert.doesNotMatch(commandBar, />\s*Launch release canary…\s*</,
   'operator release calibration must not appear in the normal research-user provider menu')

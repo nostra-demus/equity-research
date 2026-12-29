@@ -1,16 +1,13 @@
-import { useEffect, useRef } from 'react'
+import { useEffect } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { useStore } from '../lib/store'
 import { moduleLabel } from '../lib/format'
 import { Spin } from './Spin'
 import type { ModulePlanEntry, ThesisPlan } from '../lib/types'
 import './ThesisPlanPanel.css'
-import { providerBlockedReason, providerIsBlocked, providerLabel, providerLaunchBlockedReason, providerNeedsCheck, type RunProvider } from '../lib/provider'
-import { ProviderProfileSelector } from './ProviderProfileSelector'
-
-/** Historical ranges are evidence, not quotes. Round their observed endpoints so the UI does not imply
- * precision beyond the completed comparable runs that produced them. */
-const band = ([lo, hi]: [number, number]) => `${Math.round(lo)}–${Math.round(hi)}`
+import { providerLaunchBlockedReason } from '../lib/provider'
+import { costTile, priceLine } from '../lib/runPopup'
+import { PlanUsage, RunChoice, RunEstimate } from './RunParts'
 
 /** "2026-07-03" → "Jul 3". Falls back to the raw string for anything unexpected. */
 function shortDate(iso?: string | null): string {
@@ -43,12 +40,12 @@ function rowCopy(m: ModulePlanEntry, willRerun: boolean, locked: boolean, newest
       : { badge: 'Keep', tone: 'reuse', note: `kept despite newer data — ${m.staleReason || 'this module never read it'}` }
   }
   if (m.state === 'partial') {
-    if (m.blockedBy.length) return { badge: 'Run', tone: 'run', note: `${m.doneAgents} of ${m.totalAgents} orbs done — waits on ${blockerList(m.blockedBy)} first` }
-    if (m.staleReason) return { badge: 'Run', tone: 'run', note: `started ${shortDate(m.sourceDate)}; newer data landed ${shortDate(newestDate)} — runs all ${m.totalAgents} orbs fresh` }
-    return { badge: 'Run', tone: 'run', note: `${m.doneAgents} of ${m.totalAgents} orbs done from ${shortDate(m.sourceDate)} — resumes the last ${m.willRunAgents}` }
+    if (m.blockedBy.length) return { badge: 'Run', tone: 'run', note: `${m.doneAgents} of ${m.totalAgents} steps done — waits on ${blockerList(m.blockedBy)} first` }
+    if (m.staleReason) return { badge: 'Run', tone: 'run', note: `started ${shortDate(m.sourceDate)}; newer data landed ${shortDate(newestDate)} — runs all ${m.totalAgents} steps fresh` }
+    return { badge: 'Run', tone: 'run', note: `${m.doneAgents} of ${m.totalAgents} steps done from ${shortDate(m.sourceDate)} — resumes the last ${m.willRunAgents}` }
   }
   if (m.blockedBy.length) return { badge: 'Run', tone: 'run', note: `waits on ${blockerList(m.blockedBy)} to run first` }
-  return { badge: 'Run', tone: 'run', note: `never run — runs all ${m.totalAgents} orbs` }
+  return { badge: 'Run', tone: 'run', note: `never run — runs all ${m.totalAgents} steps` }
 }
 
 function ModuleRow({ m, plan, i }: { m: ModulePlanEntry; plan: ThesisPlan; i: number }) {
@@ -106,8 +103,8 @@ function ModuleRow({ m, plan, i }: { m: ModulePlanEntry; plan: ThesisPlan; i: nu
           }}
           title={providerProblem || (
             m.state === 'partial' && !m.staleReason
-              ? `Run ${moduleLabel(m.module)} now — resumes the ${m.willRunAgents} remaining orb${m.willRunAgents === 1 ? '' : 's'}`
-              : `Run ${moduleLabel(m.module)} now — ${m.willRunAgents} orb${m.willRunAgents === 1 ? '' : 's'}`
+              ? `Run ${moduleLabel(m.module)} now — resumes the ${m.willRunAgents} remaining step${m.willRunAgents === 1 ? '' : 's'}`
+              : `Run ${moduleLabel(m.module)} now — ${m.willRunAgents} step${m.willRunAgents === 1 ? '' : 's'}`
           )}
         >
           {pillPending ? <Spin /> : badge}
@@ -146,8 +143,6 @@ export function ThesisPlanPanel() {
   const profileKey = useStore((s) => s.runProfileKeys[provider])
   const setProfile = useStore((s) => s.setRunProfile)
   const providers = useStore((s) => s.providers)
-  const checkProvider = useStore((s) => s.refreshProviders)
-  const providerChoiceGeneration = useRef(0)
   const providerProblem = providerLaunchBlockedReason(providers[provider], providers.catalogState)
   // The CSS handles the row stagger / press / skeleton under prefers-reduced-motion, but the modal's own
   // entrance is JS-driven and never sees that media query. Keep the opacity fade (it aids comprehension),
@@ -185,10 +180,7 @@ export function ThesisPlanPanel() {
   }
   const p = plan?.preflight
   const full = plan?.fullPreflight
-  const costEstimated = p?.estimateEvidence?.source === 'comparable_completed_runs' && p.estCostUsdRange[1] > 0
-  const timeEstimated = p?.estimateEvidence?.source === 'comparable_completed_runs' && p.estMinutesRange[1] > 0
-  const fullCostEstimated = full?.estimateEvidence?.source === 'comparable_completed_runs' && full.estCostUsdRange[1] > 0
-  const fullTimeEstimated = full?.estimateEvidence?.source === 'comparable_completed_runs' && full.estMinutesRange[1] > 0
+  const fullCost = costTile(full, null)
 
   // Launching a completion is research-only for now. Match POSITIVELY on 'research': during a deploy the new
   // bundle can talk to the old engine, and a field that is merely absent must never read as "allowed".
@@ -245,13 +237,14 @@ export function ThesisPlanPanel() {
 
         {!loading && !error && plan && (
           <>
+            <div className="tpp__scroll">
             {!intake && canRun && staleCount > 0 && (
               <div className="tpp__intake tpp__intake--cta">
                 <div className="tpp__intake-lede">
                   <span className="tpp__intake-mark" aria-hidden />
                   <div className="tpp__intake-copy">
                     <div className="tpp__intake-head">Newer data landed — scope it before re-running everything</div>
-                    <div className="tpp__intake-note">Let intake read the new documents and re-run only the orbs they actually change.</div>
+                    <div className="tpp__intake-note">Let intake read the new documents and re-run only the steps they actually change.</div>
                   </div>
                 </div>
                 <button className="tpp__intake-reset" title={providerProblem || undefined} onClick={async () => { await analyzeThenScope(); await reopen() }} disabled={analyzing || busyOnTicker}>
@@ -285,7 +278,7 @@ export function ThesisPlanPanel() {
                 </span>
                 <span className="tpp__text">
                   <span className="tpp__name">the memo</span>
-                  <span className="tpp__note">the master synthesizer — runs last, once every module is in</span>
+                  <span className="tpp__note">the final report — written last, once every module is in</span>
                 </span>
                 <span className="tpp__badge tpp__badge--run">Run</span>
               </div>
@@ -298,7 +291,7 @@ export function ThesisPlanPanel() {
               <div className="tpp__hint">Click a module marked <b>Reuse</b> or <b>Keep</b> to rebuild it instead.</div>
             )}
             {plan.modules.some((m) => m.runnable) && (
-              <div className="tpp__hint">Click a <b>Run</b> pill to run just that module now, resuming any orbs already done.</div>
+              <div className="tpp__hint">Click a <b>Run</b> pill to run just that module now, resuming any steps already done.</div>
             )}
 
             {plan.carry.length > 0 && (
@@ -317,67 +310,19 @@ export function ThesisPlanPanel() {
               </div>
             )}
 
-            {/* Estimates are evidence from comparable completed runs. Thin history stays unavailable. */}
             {canRun && (
-              <>
-                <div className="modal__body">
-                  <div className="modal__row"><span className="modal__k">Run with</span><span className="modal__v">
-                    <span className="providerseg" role="radiogroup" aria-label="Run provider">
-                      {(['claude', 'codex'] as RunProvider[]).map((choice) => {
-                        const problem = providerBlockedReason(providers[choice])
-                        const status = providers[choice]
-                        return <button key={choice} role="radio" aria-checked={provider === choice} className={`providerseg__btn${provider === choice ? ' providerseg__btn--on' : ''}`} disabled={pricing || busyOnTicker || providerIsBlocked(status)} title={problem || (providerNeedsCheck(status) ? `Check ${providerLabel(choice)} status` : `Run with ${providerLabel(choice)}`)} onClick={() => void (async () => {
-                          const generation = ++providerChoiceGeneration.current
-                          if (providerNeedsCheck(status)) {
-                            await checkProvider(choice)
-                            if (generation !== providerChoiceGeneration.current) return
-                            if (providerLaunchBlockedReason(useStore.getState().providers[choice], useStore.getState().providers.catalogState)) return
-                          }
-                          if (generation !== providerChoiceGeneration.current) return
-                          setProvider(choice)
-                          await reopen()
-                        })()}>{status.checking ? 'checking…' : providerLabel(choice)}</button>
-                      })}
-                    </span>
-                  </span></div>
-                  <div className="modal__row"><span className="modal__k">Model</span><span className="modal__v">
-                    <ProviderProfileSelector status={providers[provider]} profileKey={profileKey} disabled={pricing || busyOnTicker} onChange={(key) => void (async () => {
-                      ++providerChoiceGeneration.current
-                      setProfile(provider, key)
-                      await reopen()
-                    })()} />
-                  </span></div>
-                </div>
-
-                {providerProblem && <div className="tpp__carry tpp__carry--warn">{providerProblem}. Choose an available provider to continue.</div>}
-                <div className={`modal__body tpp__price${pricing ? ' tpp__price--pricing' : ''}`}>
-                  <div className="modal__row">
-                    <span className="modal__k">Runs</span>
-                    <span className="modal__v">{runCount} module{runCount === 1 ? '' : 's'} + the memo · {p!.agentCount} orbs</span>
-                  </div>
-                  {provider === 'claude' ? <div className="modal__row">
-                    <span className="modal__k">Est. cost</span>
-                    <span className="modal__v">{costEstimated ? `$${band(p!.estCostUsdRange)}` : 'Estimate unavailable'}</span>
-                  </div> : <div className="modal__row"><span className="modal__k">Allowance impact</span><span className="modal__v">{p!.agentCount} orbs · exact allowance change unavailable</span></div>}
-                  <div className="modal__row">
-                    <span className="modal__k">Est. time</span>
-                    <span className="modal__v">{timeEstimated ? `${band(p!.estMinutesRange)} min` : 'Estimate unavailable'}</span>
-                  </div>
-                  {p!.estimateEvidence?.source === 'comparable_completed_runs' && <div className="modal__row"><span className="modal__k">Estimate basis</span><span className="modal__v">same {providerLabel(provider)} model · {Math.max(p!.estimateEvidence.durationSampleSize, p!.estimateEvidence.costSampleSize)} completed runs</span></div>}
-                  <div className="modal__row">
-                    <span className="modal__k">Writes to main</span>
-                    <span className="modal__v warn">{p!.estCommits} commit{p!.estCommits === 1 ? '' : 's'} · pushed</span>
-                  </div>
-                </div>
-
+              <div className="tpp__run">
+                <RunChoice provider={provider} profileKey={profileKey} disabled={busyOnTicker} onProvider={(choice) => { setProvider(choice); void reopen() }} onProfile={(key) => { setProfile(provider, key); void reopen() }} />
+                <RunEstimate provider={provider} preflight={p} pricing={pricing} />
+                <PlanUsage provider={provider} profileKey={profileKey} />
                 <div className="tpp__saving">
                   {reuseCount > 0 ? (
-                    <>Reusing finished work skips <b>{full!.agentCount - p!.agentCount} orbs</b>. {provider === 'claude' && fullCostEstimated ? <>A comparable full run cost <b>${band(full!.estCostUsdRange)}</b>. </> : null}{fullTimeEstimated ? <>Comparable full runs took <b>{band(full!.estMinutesRange)} min</b>.</> : 'There is not enough comparable history to estimate this exact subset.'}</>
+                    <>{p!.agentCount} steps run. Keeping the finished work saves the other {full!.agentCount - p!.agentCount}{fullCost.known && provider === 'claude' ? <>; a full run is <b>{fullCost.value.replace(/^About/, 'about')}</b></> : null}.</>
                   ) : (
-                    <>Nothing is being reused, so this is a full run — the next step asks you to type <b>{ticker}</b> to confirm. Click a module above to keep its existing output instead.</>
+                    <>Nothing is being kept, so this is a full run of {p!.agentCount} steps. The next step asks you to type <b>{ticker}</b> to confirm. Click a module above to keep its existing work instead.</>
                   )}
                 </div>
-              </>
+              </div>
             )}
 
             {!canRun && (
@@ -392,7 +337,10 @@ export function ThesisPlanPanel() {
               </div>
             )}
 
+            </div>
+
             <div className="modal__actions">
+              {canRun && !pricing && priceLine(p) && <span className="tpp__price">To finish: {priceLine(p)}</span>}
               <button className="btn btn--ghost" disabled={starting} onClick={close}>{canRun ? 'Cancel' : 'Close'}</button>
               {canRun && exactSourceRequired && exactSavedRun && (
                 <button className="btn btn--ghost" disabled={busyOnTicker} onClick={() => { close(); void resumeRun(exactSavedRun) }}>

@@ -135,7 +135,8 @@ export interface ProviderCliResult {
 
 /** Provider JSONL normalized before it reaches the common run-state/event machinery. */
 export type ProviderStreamEvent =
-  | { type: 'session'; sessionId: string }
+  /** `model` is the exact model the CLI says it started, when it says. */
+  | { type: 'session'; sessionId: string; model?: string }
   | { type: 'assistant-message'; message: string }
   | { type: 'tool-use'; tool: string; toolUseId?: string; input?: unknown }
   | { type: 'tool-progress'; tool: string; toolUseId?: string; input?: unknown }
@@ -165,12 +166,15 @@ export type ProviderExitClassification =
 export interface ProviderAdapter {
   readonly profile: ProviderProfile
   resolveProfile(request: { model?: string; reasoningLevel?: string; profileKey?: string }): ResolvedProviderProfile
-  /** `refresh:false` is a non-blocking status read; launch and explicit checks request a fresh proof. */
-  getAvailability(options?: { refresh?: boolean; proofId?: string }): Promise<ProviderAvailability>
+  /** `refresh:false` is a non-blocking status read; launch and explicit checks request a fresh proof. A launch
+   * proof (`proofId`) also names the exact profile it is for. */
+  getAvailability(options?: { refresh?: boolean; proofId?: string; profileKey?: string }): Promise<ProviderAvailability>
   buildLaunch(context: ProviderLaunchContext): Promise<ProviderLaunchSpec>
   parseStreamLine(line: string): ProviderStreamEvent[]
   classifyExit(context: ProviderExitContext): ProviderExitClassification
-  /** null means the provider exposes no reliable plan-usage reading; never coerce it to zero. */
+  /** Read the plan without spending anything. null: this sign-in cannot be read that way; never coerce it to zero. */
+  readUsage?(): Promise<CreditPreflight | null>
+  /** The same reading when a person asks for it. It may cost one word to the smallest model. */
   checkUsage(): Promise<CreditPreflight | null>
   warmup?(): Promise<void>
 }

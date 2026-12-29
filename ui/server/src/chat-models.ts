@@ -1,3 +1,5 @@
+import { codexLineup, codexModelLabel } from './providers/codex-contract'
+
 export type ChatModelProvider = 'claude' | 'codex'
 export type CodexReasoningEffort = 'low' | 'medium' | 'high' | 'xhigh' | 'max'
 
@@ -10,14 +12,16 @@ export interface ChatModelSpec {
 }
 
 // Chat ids are provider-qualified only where the underlying model name could otherwise be confused with
-// a Claude alias. The three legacy Claude ids stay unchanged so saved conversations remain resumable.
-export const CHAT_MODEL_SPECS: readonly ChatModelSpec[] = [
+// a Claude alias. An id is only a name for the choice, kept so saved conversations remain resumable: the
+// version in the Codex ids is where each choice started, not what answers. The Claude names mean the newest
+// model of that family to the installed CLI, and `family` does the same for Codex (resolveChatModel).
+export const CHAT_MODEL_SPECS: readonly (Omit<ChatModelSpec, 'model'> & { model?: string; family?: string })[] = [
   { id: 'sonnet', provider: 'claude', model: 'sonnet' },
   { id: 'opus', provider: 'claude', model: 'opus' },
   { id: 'haiku', provider: 'claude', model: 'haiku' },
-  { id: 'codex:gpt-5.6-sol', provider: 'codex', model: 'gpt-5.6-sol', reasoningLevel: 'max', parserReasoningLevel: 'low' },
-  { id: 'codex:gpt-5.6-terra', provider: 'codex', model: 'gpt-5.6-terra', reasoningLevel: 'medium', parserReasoningLevel: 'medium' },
-  { id: 'codex:gpt-5.6-luna', provider: 'codex', model: 'gpt-5.6-luna', reasoningLevel: 'low', parserReasoningLevel: 'low' },
+  { id: 'codex:gpt-5.6-sol', provider: 'codex', family: 'sol', reasoningLevel: 'max', parserReasoningLevel: 'low' },
+  { id: 'codex:gpt-5.6-terra', provider: 'codex', family: 'terra', reasoningLevel: 'medium', parserReasoningLevel: 'medium' },
+  { id: 'codex:gpt-5.6-luna', provider: 'codex', family: 'luna', reasoningLevel: 'low', parserReasoningLevel: 'low' },
 ] as const
 
 export const DEFAULT_CHAT_MODEL_ID = 'sonnet'
@@ -25,7 +29,11 @@ export const DEFAULT_CHAT_MODEL_IDS = CHAT_MODEL_SPECS.map((choice) => choice.id
 
 export function resolveChatModel(value: unknown): ChatModelSpec | null {
   const id = typeof value === 'string' ? value.trim().toLowerCase() : ''
-  return CHAT_MODEL_SPECS.find((choice) => choice.id === id) ?? null
+  const found = CHAT_MODEL_SPECS.find((choice) => choice.id === id)
+  if (!found) return null
+  const { family, ...choice } = found
+  const model = family ? codexLineup().newest[family] : choice.model
+  return model ? { ...choice, model } : null // null: the account no longer offers this family at all
 }
 
 // Reviewed catalogue ids get their explicit provider route. A host may also pin a concrete Claude model
@@ -53,10 +61,16 @@ export function resolveChatRequestModel(
   return effectiveDefault ? resolveAllowedChatModel(effectiveDefault, allowedModels) : null
 }
 
-/** The reviewed catalogue the browser may truthfully offer for this host configuration. */
-export function publicChatModelCatalogue(allowedModels: readonly string[], defaultModel: string): {
+/** The reviewed catalogue the browser may truthfully offer for this host configuration, with the exact name
+ * of the model each choice means today where it is known. */
+export function publicChatModelCatalogue(
+  allowedModels: readonly string[],
+  defaultModel: string,
+  claudeName: (family: string) => string | undefined = () => undefined,
+): {
   models: string[]
   defaultModel: string | null
+  labels: Record<string, string>
 } {
   const models = [...new Set(allowedModels.flatMap((id) => {
     const choice = resolveAllowedChatModel(id, allowedModels)
@@ -66,8 +80,14 @@ export function publicChatModelCatalogue(allowedModels: readonly string[], defau
       : []
   }))]
   const normalizedDefault = defaultModel.trim().toLowerCase()
+  const labels = models.flatMap((id) => {
+    const choice = resolveChatModel(id)
+    const label = choice && (choice.provider === 'codex' ? codexModelLabel(choice.model) : claudeName(choice.model))
+    return label ? [[id, label]] : []
+  })
   return {
     models,
+    labels: Object.fromEntries(labels),
     defaultModel: models.includes(normalizedDefault) ? normalizedDefault : models[0] ?? null,
   }
 }

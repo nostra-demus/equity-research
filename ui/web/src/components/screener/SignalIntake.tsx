@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useStore } from '../../lib/store'
 import { Spin } from '../Spin'
-import { ProviderProfileSelector } from '../ProviderProfileSelector'
-import { providerBlockedReason, providerIsBlocked, providerLabel, providerLaunchBlockedReason, providerNeedsCheck, type RunProvider } from '../../lib/provider'
+import { RunChoice, useRunPrice } from '../RunParts'
+import { providerLaunchBlockedReason } from '../../lib/provider'
 
 // The Phase 0.1 intake doc's input_nature enum — kept verbatim so the agent-side schema validates.
 const NATURES = [
@@ -38,7 +38,8 @@ export function SignalIntake() {
   const profileKey = useStore((s) => s.runProfileKeys[provider])
   const setProfile = useStore((s) => s.setRunProfile)
   const providers = useStore((s) => s.providers)
-  const checkProvider = useStore((s) => s.refreshProviders)
+  const readyProvider = useStore((s) => s.readyProvider)
+  const price = useRunPrice('signal', open)
   const providerProblem = providerLaunchBlockedReason(providers[provider], providers.catalogState)
   const [nature, setNature] = useState<string>('news_headline')
   const [headline, setHeadline] = useState('')
@@ -59,11 +60,9 @@ export function SignalIntake() {
     setNote(seed?.human_prompt_note || seed?.body_text || '')
   }, [open, seed])
 
-  // The start button below stays off while the provider is refused, so re-check an old refusal on opening
-  // instead of leaving a dead button until the page is reloaded. Only `open` may trigger it: the check itself
-  // changes the refusal text, so depending on that would check again after every answer, without end.
+  // The start button below stays off while the provider is refused, so an old refusal is checked again on opening.
   useEffect(() => {
-    if (open && providerProblem) void checkProvider(provider)
+    if (open) readyProvider(provider)
   }, [open])
 
   const onSubmit = () => {
@@ -94,16 +93,7 @@ export function SignalIntake() {
             <div className="intake__sub">Paste one event. The system checks it step by step, then decides: drop it, watch it, or turn it into an investment idea. Most events get dropped — that is normal, and it is cheap.</div>
 
             <label className="intake__label">Run with</label>
-            <div className="providerseg" role="radiogroup" aria-label="Run provider">
-              {(['claude', 'codex'] as RunProvider[]).map((choice) => {
-                const problem = providerBlockedReason(providers[choice])
-                const status = providers[choice]
-                return <button key={choice} role="radio" aria-checked={provider === choice} className={`providerseg__btn${provider === choice ? ' providerseg__btn--on' : ''}`} disabled={providerIsBlocked(status)} title={problem || (providerNeedsCheck(status) ? `Check ${providerLabel(choice)} status` : `Run with ${providerLabel(choice)}`)} onClick={() => { setProvider(choice); if (providerNeedsCheck(status) && !status.checking) void checkProvider(choice) }}>{status.checking ? 'checking…' : providerLabel(choice)}</button>
-              })}
-            </div>
-            <label className="intake__label">Model</label>
-            <ProviderProfileSelector status={providers[provider]} profileKey={profileKey} onChange={(key) => setProfile(provider, key)} />
-            {providerProblem && <div className="intake__hint" style={{ color: 'var(--bad)' }}>{providerProblem}. Choose an available provider to continue.</div>}
+            <RunChoice provider={provider} profileKey={profileKey} disabled={starting} onProvider={(choice) => { setProvider(choice); readyProvider(choice) }} onProfile={(key) => setProfile(provider, key)} />
 
             <label className="intake__label">What kind of event is this?</label>
             <div className="intake__natures">
@@ -135,7 +125,7 @@ export function SignalIntake() {
             <textarea className="intake__input" rows={3} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Optional" />
 
             <div className="intake__actions">
-              <span className="intake__est">{provider === 'codex' ? 'uses your Codex plan · stops early when a check says no' : 'costs about $8–45 · stops early (and cheaper) if a check says no'}</span>
+              <span className="intake__est">{price && `Past checks: ${price}. `}Stops early when a check says no.</span>
               <button className="btn btn--ghost" onClick={close}>Cancel</button>
               <button className="btn btn--amber" disabled={!valid || starting || !!providerProblem} title={providerProblem || undefined} onClick={onSubmit}>{starting ? <><Spin /> Starting…</> : <>Start the checks ▸</>}</button>
             </div>

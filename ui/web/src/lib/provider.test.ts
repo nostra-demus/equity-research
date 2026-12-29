@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
-import { automaticResumeMatches, CODEX_EXECUTION_PROFILE, CODEX_SOL_ONLY_EXECUTION_PROFILE, executionProfileLabel, freezeProviderLaunch, launchProviderReceiptMatches, manualResumeConfirmation, normalizeProvidersRead, optionalNestedLaunchResponseMatches, providerBlockedReason, providerCatalogFallback, providerCatalogForError, providerCatalogUnknown, providerIsBlocked, providerLaunchBlockedReason, providerNeedsCheck, providerUsagePercentText, providerUsageUnavailableText, readRunProfileKey, readRunProvider, resumeExecutionDisposition, RUN_PROFILE_STORAGE_PREFIX, RUN_PROVIDER_STORAGE_KEY, saveRunProfileKey, saveRunProvider, selectedProviderProfile, trackedLaunchResponseMatches } from './provider'
+import { automaticResumeMatches, freezeProviderLaunch, launchProviderReceiptMatches, manualResumeConfirmation, normalizeProvidersRead, optionalNestedLaunchResponseMatches, providerBlockedReason, providerCatalogFallback, providerCatalogForError, providerCatalogUnknown, providerIsBlocked, providerLaunchBlockedReason, providerNeedsCheck, providerUsagePercentText, readRunProfileKey, readRunProvider, resumeExecutionDisposition, runModelText, RUN_PROFILE_STORAGE_PREFIX, RUN_PROVIDER_STORAGE_KEY, saveRunProfileKey, saveRunProvider, selectedProviderProfile, trackedLaunchResponseMatches } from './provider'
+import { CODEX_EXECUTION_PROFILE, CODEX_SOL_ONLY_EXECUTION_PROFILE } from './testProfiles'
 
 const CLAUDE_PROFILE = { key: 'claude:opus:default', parentModel: 'opus', parentReasoning: 'default' }
 const CLAUDE_SONNET_PROFILE = { key: 'claude:sonnet:default', parentModel: 'sonnet', parentReasoning: 'default' }
@@ -9,8 +10,8 @@ const profileOptions = {
     { key: CLAUDE_SONNET_PROFILE.key, label: 'Sonnet', description: 'Balanced', model: 'sonnet', reasoningLevel: 'default', executionProfile: CLAUDE_SONNET_PROFILE },
   ],
   codex: [
-    { key: CODEX_EXECUTION_PROFILE.key, label: 'Sol + Terra', description: 'Balanced', model: 'gpt-5.6-sol', reasoningLevel: 'max', executionProfile: CODEX_EXECUTION_PROFILE },
-    { key: CODEX_SOL_ONLY_EXECUTION_PROFILE.key, label: 'Sol only', description: 'Highest quality', model: 'gpt-5.6-sol', reasoningLevel: 'max', executionProfile: CODEX_SOL_ONLY_EXECUTION_PROFILE },
+    { key: CODEX_EXECUTION_PROFILE.key, label: 'Sol + Terra', description: 'Balanced', model: 'gpt-6.2-sol', reasoningLevel: 'max', executionProfile: CODEX_EXECUTION_PROFILE },
+    { key: CODEX_SOL_ONLY_EXECUTION_PROFILE.key, label: 'Sol only', description: 'Highest quality', model: 'gpt-6.2-sol', reasoningLevel: 'max', executionProfile: CODEX_SOL_ONLY_EXECUTION_PROFILE },
   ],
 }
 const providerRow = (provider: 'claude' | 'codex', availability: 'available' | 'unavailable' | 'unknown', overrides: Record<string, unknown> = {}) => ({
@@ -38,24 +39,26 @@ assert.equal(readRunProvider(storage), 'codex', 'the provider choice is sticky')
 values.set(RUN_PROVIDER_STORAGE_KEY, 'invalid')
 assert.equal(readRunProvider(storage), 'claude', 'malformed preferences fail safely to Claude')
 assert.equal(readRunProfileKey('claude', storage), CLAUDE_PROFILE.key, 'Claude defaults to highest-quality Opus')
-assert.equal(readRunProfileKey('codex', storage), CODEX_EXECUTION_PROFILE.key, 'Codex defaults to its reviewed balanced profile')
+assert.equal(readRunProfileKey('codex', storage), '', 'with nothing saved, Codex follows the server default instead of a version written down here')
 saveRunProfileKey('claude', CLAUDE_SONNET_PROFILE.key, storage)
 saveRunProfileKey('codex', CODEX_SOL_ONLY_EXECUTION_PROFILE.key, storage)
 assert.equal(values.get(`${RUN_PROFILE_STORAGE_PREFIX}claude`), CLAUDE_SONNET_PROFILE.key)
 assert.equal(readRunProfileKey('claude', storage), CLAUDE_SONNET_PROFILE.key, 'Claude model choice is sticky')
 assert.equal(readRunProfileKey('codex', storage), CODEX_SOL_ONLY_EXECUTION_PROFILE.key, 'Codex model choice is sticky')
 
-assert.equal(executionProfileLabel({
-  provider: 'codex', enabled: true, available: true, checked: true,
-  profile: { key: 'quality', parentModel: 'gpt-5.6-sol', parentReasoning: 'max', specialistModel: 'gpt-5.6-terra', specialistReasoning: 'xhigh' },
-}), 'gpt-5.6-sol max · gpt-5.6-terra xhigh')
+// A run says which model it used by the name people know, from whatever its record holds.
+assert.equal(runModelText({ provider: 'claude', profileKey: 'claude:opus:default', model: 'opus', modelId: 'claude-opus-5-6' }), 'Claude · Opus 5.6')
+assert.equal(runModelText({ provider: 'claude', modelId: 'claude-haiku-4-5-20251001' }), 'Claude · Haiku 4.5')
+assert.equal(runModelText({ provider: 'claude', profileKey: 'claude:opus:default', model: 'opus' }), 'Claude · Opus', 'an older record names only the family')
+assert.equal(runModelText({ provider: 'codex', profileKey: 'codex|gpt-6.2-sol:max|gpt-6.1-terra:xhigh', modelId: 'gpt-6.2-sol' }), 'Codex · GPT-6.2 Sol + GPT-6.1 Terra')
+assert.equal(runModelText({ provider: 'codex', executionProfile: { key: 'codex|gpt-6.2-sol:max|gpt-6.2-sol:max' } }), 'Codex · GPT-6.2 Sol')
+assert.equal(runModelText({ provider: 'claude' }), 'Claude')
+assert.equal(runModelText({}), 'Model not recorded')
 
 assert.equal(providerUsagePercentText(undefined), null, 'missing telemetry is unavailable, not 0%')
 assert.equal(providerUsagePercentText(Number.NaN), null, 'malformed telemetry is unavailable')
 assert.equal(providerUsagePercentText(0), '0%', 'a recorded zero remains a real zero')
 assert.equal(providerUsagePercentText(0.743), '74%')
-assert.equal(providerUsageUnavailableText({ checked: true, utilization: undefined }), 'Usage unavailable')
-assert.equal(providerUsageUnavailableText({ checked: true, utilization: 0 }), null, 'a recorded zero is not unavailable')
 
 const catalog = normalizeProvidersRead({ providers: [
   providerRow('claude', 'available'),
@@ -69,7 +72,6 @@ assert.equal(catalog.codex.profiles?.length, 2)
 assert.equal(selectedProviderProfile(catalog.claude, CLAUDE_SONNET_PROFILE.key)?.label, 'Sonnet')
 assert.equal(selectedProviderProfile(catalog.claude, 'claude:removed-model:default'), null,
   'an explicit unknown model never silently substitutes the default')
-assert.equal(executionProfileLabel(catalog.codex, CODEX_SOL_ONLY_EXECUTION_PROFILE.key), 'Sol only')
 
 const authMissing = normalizeProvidersRead({ providers: [
   providerRow('claude', 'available'),
@@ -154,7 +156,7 @@ const solOnlySelection = freezeProviderLaunch(catalog.codex, 'valid', CODEX_SOL_
 assert.deepEqual(solOnlySelection, {
   provider: 'codex',
   expectedProfileKey: CODEX_SOL_ONLY_EXECUTION_PROFILE.key,
-  model: 'gpt-5.6-sol',
+  model: 'gpt-6.2-sol',
   reasoningLevel: 'max',
   executionProfile: CODEX_SOL_ONLY_EXECUTION_PROFILE,
 }, 'Sol-only selection freezes the exact parent and specialist profile')
@@ -168,8 +170,9 @@ assert.deepEqual(sonnetSelection, {
   executionProfile: CLAUDE_SONNET_PROFILE,
 }, 'Claude Sonnet selection freezes independently from the Opus default')
 assert.match(manualResumeConfirmation([{ provider: 'claude', executionProfile: CLAUDE_PROFILE }], codexSelection) || '', /Mixed \(Claude → Codex\)/)
-assert.match(manualResumeConfirmation([{ provider: 'codex' }], codexSelection) || '', /original exact provider\/profile is unknown/)
-assert.match(manualResumeConfirmation([{ provider: 'claude', executionProfile: { key: 'claude:sonnet:default', parentModel: 'sonnet', parentReasoning: 'default' } }], claudeSelection) || '', /profile changed|now configured/i)
+assert.match(manualResumeConfirmation([{ provider: 'codex', executionProfile: { ...CODEX_EXECUTION_PROFILE, key: 'codex|gpt-5.6-sol:max|gpt-5.6-terra:xhigh', parentModel: 'gpt-5.6-sol', specialistModel: 'gpt-5.6-terra' } }], codexSelection) || '', /started on GPT-5.6 Sol \+ GPT-5.6 Terra and would finish on GPT-6.2 Sol \+ GPT-6.1 Terra/)
+assert.match(manualResumeConfirmation([{ provider: 'codex' }], codexSelection) || '', /not recorded which model started this run/)
+assert.equal(manualResumeConfirmation([{ provider: 'claude', executionProfile: { key: 'claude:sonnet:default', parentModel: 'sonnet', parentReasoning: 'default' } }], claudeSelection), 'This run started on Sonnet and would finish on Opus. The report is marked as made by more than one model.')
 assert.equal(resumeExecutionDisposition([
   exactCodexRecord,
   { provider: 'codex', executionProfile: { ...CODEX_EXECUTION_PROFILE, specialistReasoning: 'high' } },

@@ -9,12 +9,9 @@ export interface ModuleRunAffordance {
 
 export interface ModuleRunConfirmation {
   title: string
-  subtitle: string
-  emptyValue: string
-  savedInputsValue: string
-  relatedValue: string
-  summaryValue: string
-  actionLabel: string
+  sub: string
+  facts: string[]
+  action: string
 }
 
 function displayModuleName(module: string): string {
@@ -68,20 +65,22 @@ export function moduleRunInputModules(
 /** Plain-language copy for the confirmation shown before a smart module resume reads the server plan. */
 export function moduleRunConfirmation(
   module: string,
+  subject: string,
   unfinishedSpecialists: number,
   inputModules: string[] = [],
 ): ModuleRunConfirmation {
   const name = displayModuleName(module)
   return {
-    title: `Run ${name}?`,
-    subtitle: `After you confirm, the engine checks saved work and runs only what ${name} still needs.`,
-    emptyValue: unfinishedSpecialists === 1 ? '1 visible now' : `${unfinishedSpecialists} visible now`,
-    savedInputsValue: inputModules.length
-      ? `${joinModuleNames(inputModules)} — reused if available; may not include newest source data`
-      : 'None',
-    relatedValue: 'only if an empty orb affects them',
-    summaryValue: 'always refreshed',
-    actionLabel: module === 'management-governance' ? 'Run Governance' : `Run ${name}`,
+    title: `Run ${name} on ${subject}`,
+    sub: unfinishedSpecialists
+      ? `${unfinishedSpecialists} step${unfinishedSpecialists === 1 ? '' : 's'} still to do, then a fresh summary. Finished work is kept.`
+      : 'Every step is done. This writes a fresh summary and keeps the finished work.',
+    facts: [
+      ...(inputModules.length
+        ? [`Builds on the saved ${joinModuleNames(inputModules)}, which may be older than your newest documents.`] : []),
+      ...(unfinishedSpecialists ? ['A finished step runs again only if a new one changes what it is based on.'] : []),
+    ],
+    action: module === 'management-governance' ? 'Run Governance' : `Run ${name}`,
   }
 }
 

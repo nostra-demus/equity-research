@@ -266,7 +266,7 @@ export function createUniverseEngine(stateDir: string, deps: {
         await load()
         if (loadError) throw new Error(loadError)
         const choice = state.model ? resolveAllowedChatModel(state.model, CHAT.allowedModels)
-          : CHAT_MODEL_SPECS.find((m) => m.provider === 'codex' && resolveAllowedChatModel(m.id, CHAT.allowedModels))
+          : CHAT_MODEL_SPECS.map((m) => resolveAllowedChatModel(m.id, CHAT.allowedModels)).find((m) => m?.provider === 'codex')
         if (!choice || choice.provider !== 'codex') throw new Error('An allowed Codex subscription model is required. No external API fallback will be used.')
         state.enabled = true; state.model = choice.id; state.run_id ??= randomUUID(); state.next_at = 0; state.error = null
         if (retry) for (const [key, record] of Object.entries(state.records)) if (record.error) delete state.records[key]

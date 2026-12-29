@@ -16,7 +16,8 @@ let nativeConfirms = 0
 ;(globalThis as any).localStorage = { getItem: () => null, setItem: () => {} }
 
 const { api } = await import('./api')
-const { CODEX_EXECUTION_PROFILE, manualResumeConfirmation, resumeExecutionDisposition } = await import('./provider')
+const { manualResumeConfirmation, resumeExecutionDisposition } = await import('./provider')
+const { CODEX_EXECUTION_PROFILE } = await import('./testProfiles')
 const { useStore } = await import('./store')
 
 const opusProfile = { key: 'claude:opus:default', parentModel: 'opus', parentReasoning: 'default' }
@@ -120,7 +121,7 @@ try {
   assert.equal(dialog?.kind, 'run')
   assert.equal(dialog?.selection.expectedProfileKey, opusProfile.key, 'the chooser starts on the current reviewed profile')
   assert.equal(resumeExecutionDisposition(dialog!.records, dialog!.selection).disposition, 'profile-drift')
-  assert.match(manualResumeConfirmation(dialog!.records, dialog!.selection) || '', /mixed-profile/i)
+  assert.match(manualResumeConfirmation(dialog!.records, dialog!.selection) || '', /more than one model/)
 
   await useStore.getState().changeResumeProfile(sonnetProfile.key)
   dialog = useStore.getState().resumeConfirm
@@ -275,7 +276,7 @@ try {
   assert.equal(signalLaunches, 0)
   assert.equal(dialog?.kind, 'signal')
   assert.equal(resumeExecutionDisposition(dialog!.records, dialog!.selection).disposition, 'conflict')
-  assert.match(manualResumeConfirmation(dialog!.records, dialog!.selection) || '', /records.*disagree|mixed or partially observed/i)
+  assert.match(manualResumeConfirmation(dialog!.records, dialog!.selection) || '', /records disagree/)
   await useStore.getState().confirmResume()
   assert.equal(signalLaunches, 1)
   assert.equal(signalSelection.provider, 'codex')
