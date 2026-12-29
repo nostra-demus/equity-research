@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T04:45:13Z",
+  "generated_at": "2026-12-29T04:46:52Z",
   "inbox": [
     {
       "inbox_id": "INB-20261229-219",
@@ -327632,6 +327632,149 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-153e6c9cb03c",
+      "idea_version": "IDEAV-5c9f4167a460db84",
+      "idea_version_started_at": "2026-12-29T04:45:41Z",
+      "ticker": "01585",
+      "company": "Yadea Group Holdings Ltd",
+      "exchange": "HKEX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company issued a profit warning, signaling significant deterioration in margins or revenue growth that will likely lead to downward earnings revisions.",
+      "why_now": "The profit warning was filed on 2026-12-29, making it a live catalyst for immediate repricing.",
+      "conviction": 80,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-6bc10a067c0d"
+      ],
+      "primary_source_event_id": "EVT-6bc10a067c0d",
+      "source_headlines": [
+        "YADEA (01585): PROFIT WARNING"
+      ],
+      "source_headline": "YADEA (01585): PROFIT WARNING",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1229/2026122900275.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-29T04:21:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-29T04:45:41Z",
+      "updated_at": "2026-12-29T04:45:41Z",
+      "decay_at": "2026-12-30T16:21:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-947c379538bb",
+      "idea_version": "IDEAV-8e63971a0b6fed5a",
+      "idea_version_started_at": "2026-12-29T04:45:41Z",
+      "ticker": "02202",
+      "company": "China Vanke Co Ltd",
+      "exchange": "HKEX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company is undergoing a $1.9 billion debt restructuring plan, which indicates severe liquidity stress and potential dilution or impairment for equity holders.",
+      "why_now": "The restructuring plan was reported on 2026-12-29, confirming the company's ongoing balance sheet distress.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-b7fa027bb18f"
+      ],
+      "primary_source_event_id": "EVT-b7fa027bb18f",
+      "source_headlines": [
+        "China Vanke shares hit record low on $1.9bn debt restructuring plan"
+      ],
+      "source_headline": "China Vanke shares hit record low on $1.9bn debt restructuring plan",
+      "source_url": "https://asia.nikkei.com/business/markets/china-debt-crunch/china-vanke-shares-hit-record-low-on-1.9bn-debt-restructuring-plan",
+      "source_name": "Nikkei Asia",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-29T04:26:45Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-29T04:45:41Z",
+      "updated_at": "2026-12-29T04:45:41Z",
+      "decay_at": "2026-12-30T16:26:45Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-889682dac10c",
       "idea_version": "IDEAV-01685669da0b149e",
       "idea_version_started_at": "2026-12-29T03:46:46Z",
@@ -333297,78 +333440,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-4e13044da814",
-      "idea_version": "IDEAV-28b4ca1df86a3947",
-      "idea_version_started_at": "2026-12-26T05:45:09Z",
-      "ticker": "MAHABANK",
-      "company": "Bank of Maharashtra",
-      "exchange": "BSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A major cybersecurity breach involving the freezing of 20 crore rupees and a multi-state police investigation creates significant operational risk and potential reputational damage for the bank.",
-      "why_now": "The investigation is active and spreading across 12 states as of today, December 26, 2026.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 16,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-98343e05333c"
-      ],
-      "primary_source_event_id": "EVT-98343e05333c",
-      "source_headlines": [
-        "Bank Of Maharashtra Cyberattack: Police Freeze Rs 20 Crore, Probe Spreads To 12 States"
-      ],
-      "source_headline": "Bank Of Maharashtra Cyberattack: Police Freeze Rs 20 Crore, Probe Spreads To 12 States",
-      "source_url": "https://www.ndtvprofit.com/india/bank-of-maharashtra-cyberattack-police-freeze-rs-20-crore-probe-spreads-to-12-states-12513882#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "materiality_max": 84,
-      "newest_source_at": "2026-12-26T04:45:04Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-26T05:45:09Z",
-      "updated_at": "2026-12-26T05:45:09Z",
-      "decay_at": "2026-12-27T16:45:04Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-675f9fa696a1",
       "idea_version": "IDEAV-1bd6fa7bb64fa577",
       "idea_version_started_at": "2026-12-26T08:29:45Z",
@@ -333597,9 +333668,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 545,
+    "total_count": 544,
     "shown_count": 497,
-    "hidden_count": 48,
+    "hidden_count": 47,
     "side_counts": {
       "long": {
         "total_count": 271,
@@ -333607,23 +333678,23 @@
         "hidden_count": 21
       },
       "short": {
-        "total_count": 277,
+        "total_count": 276,
         "shown_count": 250,
-        "hidden_count": 27
+        "hidden_count": 26
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 3140,
-      "oldest_retained_at": "2026-12-08T16:46:37Z",
+      "evicted_count": 3141,
+      "oldest_retained_at": "2026-12-08T16:51:36Z",
       "side_counts": {
         "long": {
           "evicted_count": 1968,
           "oldest_retained_at": "2026-12-15T23:40:26Z"
         },
         "short": {
-          "evicted_count": 1176,
-          "oldest_retained_at": "2026-12-08T16:46:37Z"
+          "evicted_count": 1177,
+          "oldest_retained_at": "2026-12-08T16:51:36Z"
         }
       }
     },
@@ -337131,8 +337202,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-27T16:45:04Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-29T04:46:03Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -370571,8 +370642,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3737,
-    "live_count": 51,
+    "surfaced_total": 3739,
+    "live_count": 53,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
