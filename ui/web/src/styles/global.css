@@ -4633,9 +4633,9 @@ a { color: inherit; }
 .subjectchips__verdict--bad { background: var(--bad); }
 .subjectchips__verdict--mid { background: var(--text-faint); }
 
-/* the pulse strip — one compact card per subject above the resting main view */
+/* the pulse strip — one tile per subject, under its group's heading, above the resting main view */
 .subjectpulse {
-  display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; padding: 10px 14px 10px;
+  display: flex; flex-wrap: nowrap; gap: 20px; overflow-x: auto; padding: 8px 14px 10px;
   /* keep the horizontal gesture on the strip (never nudge browser back/forward), and make the strip's
      scrollability DISCOVERABLE: a persistent thin bar (macOS hides overlay scrollbars until you scroll,
      which is exactly why the overflow read as "stuck") */
@@ -4649,12 +4649,16 @@ a { color: inherit; }
 .subjectpulse::-webkit-scrollbar { height: 6px; }
 .subjectpulse::-webkit-scrollbar-thumb { background: var(--hairline-strong); border-radius: var(--r-pill); }
 .subjectpulse::-webkit-scrollbar-track { background: transparent; }
+/* bottom-aligned, so a group without a heading still lines its tiles up with the rest */
+.subjectpulse__group { flex: 0 0 auto; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; }
+.subjectpulse__heading { margin: 0; font-size: 11px; font-weight: 600; color: var(--text-muted); }
+.subjectpulse__tiles { flex: 1 0 auto; display: flex; gap: 8px; }
 .subjectpulse__card {
-  flex: 0 0 auto; min-width: 148px; padding: 8px 10px; border: 1px solid var(--hairline);
-  border-radius: var(--r-md); background: var(--surface-1); display: flex; flex-direction: column; gap: 4px;
+  flex: 0 0 auto; width: 180px; box-sizing: border-box; padding: 8px 12px; border: 1px solid var(--hairline);
+  border-radius: var(--r-md); background: var(--surface-1); display: flex; flex-direction: column; gap: 2px;
 }
 .subjectpulse__card--running { border-color: var(--accent); }
-.subjectpulse__card--skeleton { min-height: 88px; position: relative; overflow: hidden; }
+.subjectpulse__card--skeleton { min-height: 164px; position: relative; overflow: hidden; }
 .subjectpulse__card--skeleton::after {
   content: ''; position: absolute; inset: 0;
   background: linear-gradient(100deg, transparent 30%, var(--accent-wash) 50%, transparent 70%);
@@ -4662,27 +4666,35 @@ a { color: inherit; }
 }
 @keyframes subjectpulse-shimmer { to { transform: translateX(100%); } }
 @media (prefers-reduced-motion: reduce) { .subjectpulse__card--skeleton::after { animation: none; opacity: 0.4; transform: none; } }
-.subjectpulse__toprow { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-.subjectpulse__name { font-size: 11px; font-weight: 700; letter-spacing: 0.4px; color: var(--text-muted); }
-.subjectpulse__action { font-size: 10px; font-weight: 700; color: var(--accent-bright); }
-.subjectpulse__price { display: flex; align-items: baseline; gap: 6px; font-variant-numeric: tabular-nums; }
-.subjectpulse__price--none { color: var(--text-faint); font-size: 11px; }
-.subjectpulse__last { font-size: 16px; font-weight: 650; color: var(--text); font-family: var(--font-mono); }
-.subjectpulse__chg { font-size: 11px; font-weight: 700; font-family: var(--font-mono); }
-.subjectpulse__chg--up { color: var(--good); }
-.subjectpulse__chg--down { color: var(--bad); }
-.subjectpulse__unit { font-size: 9px; color: var(--text-faint); }
-.subjectpulse__meta { display: flex; flex-direction: column; gap: 1px; font-size: 10px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.subjectpulse__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 26px; }
+.subjectpulse__name { margin: 0; font-size: 13px; font-weight: 600; color: var(--text); }
+.subjectpulse__line { flex: 0 0 auto; display: block; }
+.subjectpulse__line path { fill: none; stroke: var(--text-muted); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.subjectpulse__line circle { fill: var(--text); }
+.subjectpulse__price { font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 1.2; }
+.subjectpulse__price--none { color: var(--text-muted); font-size: 12px; }
+.subjectpulse__last { font-size: 20px; font-weight: 650; color: var(--text); }
+.subjectpulse__unit { font-size: 12px; color: var(--text-muted); }
+.subjectpulse__lines { margin: 4px 0 0; display: flex; flex-direction: column; gap: 2px; font-size: 12px; line-height: 1.35; }
+.subjectpulse__lines > div[title] { cursor: help; }
+.subjectpulse__lines > div { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; white-space: nowrap; }
+.subjectpulse__lines dt { color: var(--text-muted); }
+.subjectpulse__lines dd { margin: 0; color: var(--text); font-weight: 500; font-variant-numeric: tabular-nums; }
+/* green and red mean one thing here: the price rose, the price fell. The arrow says it without the color. */
+.subjectpulse__move--up { color: var(--price-up); }
+.subjectpulse__move--down { color: var(--price-down); }
+.subjectpulse__foot { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 6px; white-space: nowrap; line-height: 1.35; }
+.subjectpulse__call { font-size: 11px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; }
 .subjectpulse__run {
-  align-self: flex-start; margin-top: 2px; font-size: 10px; font-weight: 700; color: var(--accent-bright);
+  flex: 0 0 auto; font-size: 11px; line-height: inherit; font-weight: 700; color: var(--accent-bright);
   background: transparent; border: none; padding: 0; cursor: pointer;
   transition: color var(--dur-fast), transform 140ms var(--ease-out);
 }
 .subjectpulse__run:active { transform: scale(0.97); }
-.subjectpulse__run:disabled { color: var(--text-faint); cursor: default; }
+.subjectpulse__run:disabled { color: var(--text-muted); cursor: default; }
 @media (hover: hover) and (pointer: fine) { .subjectpulse__run:hover:not(:disabled) { color: var(--accent); } }
-.subjectpulse__note { align-self: center; font-size: 11px; color: var(--text-faint); padding: 4px 8px; }
-.subjectpulse__retry { background: none; border: none; padding: 0; color: var(--accent-bright); font-size: 11px; cursor: pointer; }
+.subjectpulse__note { flex: 0 0 auto; align-self: center; font-size: 12px; color: var(--text-muted); padding: 4px 8px; }
+.subjectpulse__retry { background: none; border: none; padding: 0; color: var(--accent-bright); font-size: 12px; cursor: pointer; }
 
 /* the reader's launch bar (wire-only swarms): one decisive CTA per subject + the last verdict */
 .wirelaunch { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
