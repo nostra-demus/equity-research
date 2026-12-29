@@ -548,7 +548,6 @@ export function EventDetail({ it }: { it: FeedItem }) {
           <span>{it.source_name}</span>
           {it.region && <span className="evdetail__sep">·</span>}
           {it.region && <span title="Where the news SOURCE is based — not necessarily where the company trades">{it.region}</span>}
-          {it.via === 'rss' && <span className="evrow__tag evrow__tag--rss">RSS</span>}
         </div>
 
         {/* WHERE IT'S LISTED — for the company the story is about: its market at a glance, or a plain "Private"

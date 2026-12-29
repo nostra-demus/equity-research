@@ -18,12 +18,14 @@ import { groupByDedup, type StoryGroup } from '../../lib/dedup'
 import { displayHeadline, originalHeadline, plainSize, plainTheme } from '../../lib/plain'
 import { topicLabel } from '../../lib/topics'
 import { scheduledEventLabel } from '../../lib/schedule'
-import { BROAD_SCOPES, COMPANY_SCOPES, familyOf, isCompanyNameClient, SCOPES, scopeLabel, scopeOf, type ScopeId } from '../../lib/scope'
+import { BROAD_SCOPES, COMPANY_SCOPES, familyOf, isCompanyNameClient, SCOPES, scopeOf, type ScopeId } from '../../lib/scope'
 import { fmtStampLocal } from '../../lib/format'
+import { eventTag, eventTime, eventWho } from '../../lib/eventRow'
+import { subjectName } from '../../lib/pulseTile'
 import { extractCommodities, extractSectors } from '../../lib/taxonomy'
 import { useStore } from '../../lib/store'
 import type { FeedItem } from '../../lib/types'
-import { archiveFiltersActive, clearSecondaryFilters, emptyFilters, FeedFilters, filtersActive, gicsEmptyMessage, keywordReadAsNote, matchesFilters, resolveKeywordCompanies, type FeedFilterState } from './FeedFilters'
+import { archiveFiltersActive, clearPanelFilters, emptyFilters, FeedFilters, filtersActive, gicsEmptyMessage, keywordReadAsNote, matchesFilters, resolveKeywordCompanies, type FeedFilterState } from './FeedFilters'
 import { api, type ArchiveQuery, type CompanyFacet } from '../../lib/api'
 import { archiveErrorSentence } from '../../lib/archiveError'
 import { FeedbackMenu } from './FeedbackMenu'
@@ -100,18 +102,7 @@ const agoMin = (iso?: string | null) => (iso ? Math.max(0, Math.round((Date.now(
 const dateLabel = (d?: string | null) => (d ? new Date(`${d}T00:00:00`).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : '')
 const inGroup = (sel: FeedItem | null, g: StoryGroup) => !!sel && g.members.some((m) => m.event_id === sel.event_id && m.ts === sel.ts)
 
-function ScopeChip({ it }: { it: FeedItem }) {
-  const s = scopeOf(it)
-  if (s === 'unknown') return null
-  const fam = familyOf(s)
-  return (
-    <span className={`evrow__scope evrow__scope--${fam}`} title={SCOPES[s].meaning}>
-      {scopeLabel(s)}
-    </span>
-  )
-}
-
-function EventRow({ group, selected, shelved, fresh, unread, onPick, onShelve }: { group: StoryGroup; selected: boolean; shelved: boolean; fresh: boolean; unread: boolean; onPick: (it: FeedItem) => void; onShelve: (id: string) => void }) {
+function EventRow({ group, subject, selected, shelved, fresh, unread, onPick, onShelve }: { group: StoryGroup; subject: string | null; selected: boolean; shelved: boolean; fresh: boolean; unread: boolean; onPick: (it: FeedItem) => void; onShelve: (id: string) => void }) {
   const it = group.rep
   const [expanded, setExpanded] = useState(false)
   const [feedbackAnchor, setFeedbackAnchor] = useState<ReportMenuAnchor | null>(null)
@@ -133,60 +124,36 @@ function EventRow({ group, selected, shelved, fresh, unread, onPick, onShelve }:
   const flagged = useStore((s) => s.flaggedEvents.has(it.event_id))
   const origHl = originalHeadline(it) // source-language original, only when an English translation is shown
   const kept = it.band !== 'drop'
-  const tone = it.triage_score >= 70 ? 'var(--live)' : it.triage_score >= 40 ? 'var(--accent-bright)' : 'var(--text-faint)'
   const company = (it.companies || []).find((c) => isCompanyNameClient(c.name)) // skip a country/agency guess
-  const companyLabel = company ? [company.name, company.ticker].filter(Boolean).join(' · ') : null
+  const tag = eventTag(it, subject)
+  const who = eventWho(it, company?.name ?? null, tag)
+  // what the row leaves out, in words: where it was read, who else has it, how big the company is
+  const about = [
+    [it.source_name, fmtStampLocal(it.ts)].filter(Boolean).join(', '),
+    company ? [company.name, company.ticker, it.size_bucket && it.size_bucket !== 'unknown' ? plainSize(it.size_bucket) : null].filter(Boolean).join(' · ') : null,
+    [...it.event_types.map(plainTheme), ...(it.topics || []).map(topicLabel), ...(it.scheduled_events || []).map(scheduledEventLabel)].join(', '),
+  ]
   const otherSources = group.sources.slice(1)
   const dupLabel = otherSources.length
-    ? `+${otherSources.length} · also ${otherSources.slice(0, 2).join(', ')}${otherSources.length > 2 ? '…' : ''}`
-    : group.others.length
-      ? `+${group.others.length} more`
-      : ''
+    ? `${otherSources.length} more source${otherSources.length === 1 ? '' : 's'}`
+    : `${group.others.length} more version${group.others.length === 1 ? '' : 's'}`
   return (
     <div data-reading-key={group.group} className={`evrow${selected ? ' evrow--on' : ''}${kept ? '' : ' evrow--dropped'}${shelved ? ' evrow--shelved' : ''}${fresh ? ' evrow--fresh' : ''}${unread ? ' evrow--unread' : ''}`}>
       {fresh && <span className="evrow__glow" aria-hidden />}
       {unread && <span className="evrow__unread" aria-hidden title="Unread — you haven't opened this yet" />}
-      <button type="button" className="evrow__hit" onClick={() => onPick(it)} title={[unread ? '● Unread' : null, displayHeadline(it), origHl && `original: ${origHl}`].filter(Boolean).join('\n')}>
-        <span className="evrow__rail" aria-hidden style={{ background: tone }} />
-        <span className="evrow__top">
-          <span className="evrow__score mono" style={{ color: tone, borderColor: tone }}>
-            {it.triage_score}
-          </span>
-          <span className="evrow__time mono" title="When this was published (your local time)">{fmtStampLocal(it.ts)}</span>
-          <span className="evrow__src">{it.source_name}</span>
-          {it.via === 'rss' && <span className="evrow__tag evrow__tag--rss">RSS</span>}
-          {origHl && <span className="evrow__tag evrow__tag--xlate" title={`Translated to English — original: ${origHl}`}>EN</span>}
+      <button type="button" className="evrow__hit" onClick={() => onPick(it)} title={[unread ? '● Unread' : null, displayHeadline(it), origHl && `original: ${origHl}`, ...about].filter(Boolean).join('\n')}>
+        <span className="evrow__rail" aria-hidden />
+        <span className="evrow__score" data-top={it.triage_score >= 70 || undefined}>
+          <b><span className="sr-only">Score </span>{it.triage_score}</b>
+          <i aria-hidden><i style={{ width: `${Math.max(0, Math.min(100, it.triage_score))}%` }} /></i>
         </span>
-        <span className="evrow__headline">{displayHeadline(it)}</span>
-        <span className="evrow__meta">
-          <ScopeChip it={it} />
-          {it.event_types.slice(0, 2).map((t) => (
-            <span key={t} className="evrow__tag evrow__tag--theme">
-              {plainTheme(t)}
-            </span>
-          ))}
-          {/* CapIQ-style subject topics (server news/topics.ts) — a quieter, secondary label next to the
-              event-type theme. Guarded for deploy-skew: an old server omits `topics` (undefined → none). */}
-          {(it.topics || []).slice(0, 2).map((t) => (
-            <span key={t} className="evrow__tag evrow__tag--topic" title="Subject topic">
-              {topicLabel(t)}
-            </span>
-          ))}
-          {/* forward/scheduled corporate event (server news/schedule.ts) — the §17 catalyst flag: this
-              item announces an UPCOMING dated event. The only FILLED chip, so it pops as actionable.
-              Show one (the primary). Deploy-skew-safe: undefined scheduled_events → no chip. */}
-          {(it.scheduled_events || []).slice(0, 1).map((s) => (
-            <span key={s} className="evrow__tag evrow__tag--sched" title="Upcoming scheduled event — a forward catalyst">
-              📅 {scheduledEventLabel(s)}
-            </span>
-          ))}
-          {companyLabel && (
-            <span className="evrow__company">
-              {companyLabel}
-              {it.size_bucket && it.size_bucket !== 'unknown' ? ` · ${plainSize(it.size_bucket)}` : ''}
-            </span>
-          )}
-          {it.region && <span className="evrow__region">{it.region}</span>}
+        <span className="evrow__text">
+          <span className="evrow__headline">{displayHeadline(it)}</span>
+          <span className="evrow__meta">
+            {tag && <span className="evrow__tag">{tag}</span>}
+            {who && <span className="evrow__company">{who}</span>}
+            <span className="evrow__time">{eventTime(it.ts, Date.now())}</span>
+          </span>
         </span>
       </button>
       <button
@@ -224,7 +191,7 @@ function EventRow({ group, selected, shelved, fresh, unread, onPick, onShelve }:
       )}
       {feedbackAnchor && <FeedbackMenu item={it} anchor={feedbackAnchor} onClose={() => setFeedbackAnchor(null)} />}
       {group.others.length > 0 && (
-        <button type="button" className={`evrow__dups${expanded ? ' evrow__dups--open' : ''}`} onClick={() => setExpanded((v) => !v)} aria-expanded={expanded} title="The same story from other sources — click to expand">
+        <button type="button" className={`evrow__dups${expanded ? ' evrow__dups--open' : ''}`} onClick={() => setExpanded((v) => !v)} aria-expanded={expanded} title={otherSources.length ? `Also in ${otherSources.join(', ')}` : 'Other versions of the same story'}>
           <span className="evrow__dups-label">{dupLabel}</span>
           <span className="evrow__dups-caret" aria-hidden>▾</span>
         </button>
@@ -318,10 +285,10 @@ export function EventRail() {
   const [subjectSel, setSubjectSel] = useState<Set<string>>(new Set())
   const setThemesSubject = useStore((s) => s.setThemesSubject)
   const [showShelved, setShowShelved] = useState(false)
-  // Primary company/geography filters stay visible; secondary theme/search/sector/size filters disclose below.
+  // Everything here but the search text lives in the Filter panel.
   const [filters, setFilters] = useState<FeedFilterState>(emptyFilters())
-  // collapse toggle for the secondary filters — COLLAPSED by default; opens only if you've opened it before (per browser)
-  const [filtersOpen, setFiltersOpen] = useState<boolean>(() => { try { return localStorage.getItem('nsw.filtersOpen') === '1' } catch { return false } })
+  // the Filter panel: closed by default; opens only if you've opened it before (per browser)
+  const [filtersOpen, setFiltersOpen] = useState<boolean>(() => { try { return localStorage.getItem('nsw.filterPanelOpen') === '1' } catch { return false } })
   // Facets scan the whole archive and are expensive. Fetch them only when the reader first reaches for a
   // filter; active archive searches still refresh them in context through scRunArchiveSearch.
   const facetRequestRef = useRef(false)
@@ -333,10 +300,8 @@ export function EventRail() {
   const toggleFilters = () => {
     const n = !filtersOpen
     setFiltersOpen(n)
-    try { localStorage.setItem('nsw.filtersOpen', n ? '1' : '0') } catch {}
+    try { localStorage.setItem('nsw.filterPanelOpen', n ? '1' : '0') } catch {}
   }
-  const refineCount = filters.themes.size + (filters.size ? 1 : 0) + (filters.gicsSector ? 1 : 0) + (filters.gicsSubSector ? 1 : 0) + (filters.text.trim() ? 1 : 0)
-  const clearRefinements = () => setFilters(clearSecondaryFilters)
   // Sector & Commodity drill into specific sub-values (dynamic multi-select); openDrop = which menu is open
   const [sectorSel, setSectorSel] = useState<SubSel>({ all: false, picks: new Set() })
   const [commSel, setCommSel] = useState<SubSel>({ all: false, picks: new Set() })
@@ -549,6 +514,20 @@ export function EventRail() {
       return false
     })
   }, [refined, scopeFilter, sectorSel, commSel, broadActive, subjectMode, subjectSel, cfg])
+  // what the Filter panel is doing to the list, in words (the search box shows its own text)
+  const narrowing = [
+    ...(subjectMode ? [...subjectSel].map((id) => (id === WIRE_OTHER ? 'other news' : subjectName(id))) : [...scopeFilter].map((id) => SCOPES[id].label.toLowerCase())),
+    !subjectMode && subActive(sectorSel) ? (sectorSel.picks.size ? [...sectorSel.picks].join(' and ') : 'sector news') : '',
+    !subjectMode && subActive(commSel) ? (commSel.picks.size ? [...commSel.picks].join(' and ') : 'commodity news') : '',
+    companyLabel,
+    countryLabel || filters.geoRegion,
+    ...[...filters.themes].map(plainTheme),
+    filters.gicsSubSector || filters.gicsSector,
+    filters.size ? `${plainSize(filters.size)} companies` : '',
+  ].filter(Boolean)
+  const leftOut = [filters.hideHKListings ? 'Hong Kong listings' : '', filters.hideINListings ? 'India listings' : ''].filter(Boolean)
+  const filterCount = narrowing.length + leftOut.length
+  const clearAll = () => { setFilters(clearPanelFilters); clearBroad(); setSubjectSel(new Set()) }
   const readingView = JSON.stringify([tab, sort, filters, [...scopeFilter], sectorSel, commSel, [...subjectSel], showShelved, personal.scope, cfg.swarmId],
     (_key, value) => value instanceof Set ? [...value] : value)
   const isFresh = (g: StoryGroup) => g.members.some((m) => freshEvents.has(m.event_id))
@@ -612,16 +591,11 @@ export function EventRail() {
           <span className="evrail__title">Events</span>
           <span className={`evrail__dot${status?.enabled ? ' evrail__dot--live' : ''}`} aria-hidden />
           <div style={{ flex: 1 }} />
-          <button type="button" className={`evrail__segbtn ${scRailFullScreen ? 'evrail__segbtn--on' : ''}`} style={{ padding: '0 8px', height: '24px' }} onClick={toggleRailFullScreen} title={scRailFullScreen ? 'Exit full screen' : 'Full screen'}>
+          <button type="button" className={`evrail__segbtn evrail__expand${scRailFullScreen ? ' evrail__segbtn--on' : ''}`} onClick={toggleRailFullScreen} title={scRailFullScreen ? 'Exit full screen' : 'Full screen'} aria-label={scRailFullScreen ? 'Exit full screen' : 'Full screen'}>
             ⤢
           </button>
         </div>
-        <div className="evrail__status">{statusLine}</div>
-        {today && status?.enabled && todayCopy && (
-          <div className="evrail__today" title="What the news scanner has read today, and what it kept">
-            today · {todayCopy}
-          </div>
-        )}
+        <div className="evrail__status" title={today && status?.enabled && todayCopy ? `Today: ${todayCopy}` : undefined}>{statusLine}</div>
         {!staticMode && ownsScreenerActions && <ProviderMiniSelector />}
         {status?.enabled && (
           <div className="evrail__scan">
@@ -670,32 +644,46 @@ export function EventRail() {
           <button type="button" role="radio" aria-checked={calendarOpen} className={`evrail__segbtn${calendarOpen ? ' evrail__segbtn--on' : ''}`} onClick={() => (calendarOpen ? closeCalendar() : openCalendar())} title="What's scheduled ahead — upcoming earnings dates and macro releases (a forward calendar)">
             Calendar
           </button>
-          <button type="button" role="radio" aria-checked={tab === 'wire' && listActive} className={`evrail__segbtn${tab === 'wire' && listActive ? ' evrail__segbtn--on' : ''}`} onClick={() => pickTab('wire')} title="The events worth a look — sort by Top (most important) or Newest">
-            Wire{keptCount ? ` · ${keptCount}` : ''}
+          <button type="button" role="radio" aria-checked={tab === 'wire' && listActive} className={`evrail__segbtn${tab === 'wire' && listActive ? ' evrail__segbtn--on' : ''}`} onClick={() => pickTab('wire')} title={`The events worth a look${keptCount ? ` (${keptCount})` : ''}`}>
+            News
           </button>
-          <button type="button" role="radio" aria-checked={tab === 'all' && listActive} className={`evrail__segbtn${tab === 'all' && listActive ? ' evrail__segbtn--on' : ''}`} onClick={() => pickTab('all')} title={`The full firehose${items.length ? ` (${items.length})` : ''} — includes the low-signal tail; sort by Top or Newest`}>
-            Everything
+          <button type="button" role="radio" aria-checked={tab === 'all' && listActive} className={`evrail__segbtn${tab === 'all' && listActive ? ' evrail__segbtn--on' : ''}`} onClick={() => pickTab('all')} title={`Everything the scanner read${items.length ? ` (${items.length})` : ''}, including what it judged not worth a look`}>
+            All
           </button>
         </div>
 
-        {/* SORT — the second axis, split out from the old Ranked/Latest tabs. Shown only on the list
-            surfaces (Wire / Everything); Themes / Calendar / Ideas carry their own order. The live dot
-            rides on Newest (where a fresh item lands at the top), preserving the old "Latest" stream cue. */}
+        {/* One row: find, order, narrow. Everything that narrows the list sits behind Filter, and what is
+            switched on is said in words under the row, so a short list is never a mystery. */}
         {listActive && (
-          <div className="evrail__sortrow">
-            <span className="evrail__sortlabel" aria-hidden>Sort</span>
-            <div className="evrail__sort" role="radiogroup" aria-label="Sort the wire">
-              <button type="button" role="radio" aria-checked={sort === 'top'} className={`evrail__sortbtn${sort === 'top' ? ' evrail__sortbtn--on' : ''}`} onClick={() => pickSort('top')} title="Most important first — by score (a multi-source story ranks higher)">
-                Top
-              </button>
-              <button type="button" role="radio" aria-checked={sort === 'newest'} className={`evrail__sortbtn${sort === 'newest' ? ' evrail__sortbtn--on' : ''}`} onClick={() => pickSort('newest')} title="Newest first — a live stream as news lands">
-                {status?.enabled && <span className="evrail__segpulse" aria-hidden />}
-                Newest
-              </button>
-            </div>
+          <div className="evrail__find">
+            <input
+              type="search"
+              className="evrail__search"
+              value={filters.text}
+              placeholder="Search"
+              aria-label="Search the news"
+              title="Search the words in a headline, over all history. Type a ticker and it is read as that company."
+              onFocus={ensureFacets}
+              onPointerDown={ensureFacets}
+              onChange={(e) => { ensureFacets(); setFilters({ ...filters, text: e.target.value }) }}
+            />
+            <select className="evrail__order" aria-label="Order of the list" value={sort} onChange={(e) => pickSort(e.target.value as SortKey)}>
+              <option value="top">Top</option>
+              <option value="newest">Newest</option>
+            </select>
+            <button type="button" className={`evrail__filterbtn${filterCount ? ' evrail__filterbtn--on' : ''}`} aria-expanded={filtersOpen} onClick={toggleFilters}>
+              Filter{filterCount ? ` · ${filterCount}` : ''}
+            </button>
           </div>
         )}
-
+        {listActive && !filtersOpen && filterCount > 0 && (
+          <div className="evrail__narrowed">
+            <span>{[narrowing.length ? `Only ${narrowing.join(', ')}` : '', leftOut.length ? `${narrowing.length ? 'without' : 'Without'} ${leftOut.join(' or ')}` : ''].filter(Boolean).join(', ')}</span>
+            <button type="button" onClick={clearAll}>Clear</button>
+          </div>
+        )}
+        {listActive && filtersOpen && (
+        <div className="evrail__panel">
         {/* SCOPE filter — tap to add/remove (multi-select); company-specific vs broad context.
             Subject-grouped wires show their canonical SUBJECT chips instead (same look, same rules). */}
         {subjectMode ? (
@@ -769,6 +757,20 @@ export function EventRail() {
             searchSymbols={api.symbolSearch}
           />
         </div>
+          <FeedFilters
+            value={filters}
+            onChange={setFilters}
+            sources={[]}
+            companies={facets?.companies || []}
+            searchSymbols={api.symbolSearch}
+            compact
+            showCompany={false}
+            showText={false}
+            showClear={filterCount > 0}
+            onClear={clearAll}
+          />
+        </div>
+        )}
         {facetsLoading && !facets && <div className="evscope__meaning" role="status">Loading filter choices from the archive…</div>}
         {/* honest scope line: in archive mode say plainly that we are reading ALL history, and how far back.
             A search that FAILED says so here first — it never gets to claim a horizon it never reached. */}
@@ -788,39 +790,6 @@ export function EventRail() {
           <div className="evscope__meaning evrail__archline evrail__readas" aria-live="polite">{readAsNote}</div>
         )}
 
-        {/* secondary filters — collapsible (remembers your choice); badge shows the active count when hidden */}
-        <div className="evrefine">
-          <button
-            type="button"
-            className={`evrefine__toggle${filtersOpen ? ' evrefine__toggle--on' : ''}${!filtersOpen && refineCount ? ' evrefine__toggle--active' : ''}`}
-            onClick={toggleFilters}
-            aria-expanded={filtersOpen}
-            title={filtersOpen ? 'Collapse the news-type / sector / size / search filters' : 'Show the news-type / sector / size / search filters'}
-          >
-            <span className="evrefine__label">Filters</span>
-            {!filtersOpen && refineCount > 0 && <span className="evrefine__badge">{refineCount}</span>}
-            <span className="evrefine__caret" aria-hidden>▾</span>
-          </button>
-          {!filtersOpen && refineCount > 0 && (
-            <button type="button" className="evrefine__clear" onClick={clearRefinements} title="Clear the advanced filters">clear</button>
-          )}
-        </div>
-        {filtersOpen && (
-          <div className="evrail__filters">
-            <FeedFilters
-              value={filters}
-              onChange={setFilters}
-              sources={[]}
-              companies={facets?.companies || []}
-              searchSymbols={api.symbolSearch}
-              compact
-              showCompany={false}
-              onTextIntent={ensureFacets}
-              showClear={refineCount > 0}
-              onClear={clearRefinements}
-            />
-          </div>
-        )}
       </header>
 
       {unreadVisible.length > 0 && (
@@ -837,7 +806,7 @@ export function EventRail() {
 
       <ReadingAnchor viewport={listRef} view={readingView}><div className="evrail__list" ref={listRef}>
         {visibleGroups.map((g) => (
-          <EventRow key={g.group} group={g} selected={inGroup(selected, g)} shelved={shelvedEvents.has(g.rep.event_id)} fresh={isFresh(g)} unread={isUnread(g)} onPick={pick} onShelve={toggleShelve} />
+          <EventRow key={g.group} group={g} subject={subjectMode && subjectOfItem(g.rep, cfg) !== WIRE_OTHER ? subjectOfItem(g.rep, cfg) : null} selected={inGroup(selected, g)} shelved={shelvedEvents.has(g.rep.event_id)} fresh={isFresh(g)} unread={isUnread(g)} onPick={pick} onShelve={toggleShelve} />
         ))}
         {/* Render the paging sentinel whenever a next cursor remains — even when THIS page filtered to zero
             visible rows (e.g. a page of all band='drop' items hidden in Ranked/Latest). Gating it on
@@ -874,10 +843,10 @@ export function EventRail() {
               : gicsEmptyLine
               ? gicsEmptyLine
               : broadActive || filtersActive(filters) || (subjectMode && subjectSel.size > 0)
-              ? 'Nothing matches these filters right now — tap All or clear the filters to see the rest.'
+              ? 'Nothing matches these filters right now. Clear them to see the rest.'
               : items.length
                 ? tab === 'wire'
-                  ? 'Nothing on the wire yet — switch to Everything to see the full firehose.'
+                  ? 'Nothing worth a look yet. Switch to All to see everything the scanner read.'
                   : 'Nothing here yet — new events appear the moment the scanner scores them.'
                 : subjectMode && rawItems.length
                   ? 'Nothing on this wire in the loaded window — the scanner keeps watching; use the filters to search all history.'

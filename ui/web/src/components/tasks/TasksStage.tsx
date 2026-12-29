@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { api } from '../../lib/api'
 import { useStore } from '../../lib/store'
 import type { TaskAssignee, TaskCard, TaskDecision, TaskInput, TaskScope, TaskStage, TasksRead } from '../../lib/types'
@@ -246,30 +246,57 @@ function TaskCardView({ task, readOnly, syncing, onEdit, onMove, onAssign, onDra
     <article className={`taskcard${syncing ? ' is-syncing' : ''}`} aria-busy={syncing} draggable={!readOnly} title={readOnly ? task.title || label : undefined} onDragStart={(event) => { if (readOnly) return; event.dataTransfer.setData('text/task-id', task.task_id); event.dataTransfer.effectAllowed = 'move' }} onDragEnd={onDragEnd}>
       <button className="taskcard__main" disabled={readOnly} onClick={onEdit} aria-label={readOnly ? label : `Edit ${label}`} title={readOnly ? 'Read-only snapshot' : undefined}>
         <div className="taskcard__top">
-          <span className={`taskcard__scope taskcard__scope--${task.scope}`}>{task.scope === 'world_event' ? 'World' : task.scope === 'company_event' ? 'Event' : 'Ticker'}</span>
-          {ticker && <span className="taskcard__ticker">{ticker}</span>}
-          {syncing && <span className="taskcard__sync">Syncing…</span>}
-          {task.decision && <span className="taskcard__decision" data-decision={task.decision}>{task.decision}</span>}
+          <h3>{label}</h3>
+          {task.decision && <span className="taskcard__decision" data-decision={task.decision}>{DECISIONS.find((item) => item.id === task.decision)?.label ?? task.decision}</span>}
         </div>
-        <h3>{label}</h3>
         {task.title && task.title !== label ? <p>{task.title}</p> : null}
       </button>
       {!!task.attachments.length && <div className="taskcard__files">{task.attachments.slice(0, 2).map((attachment) => readOnly
         ? <span key={attachment.attachment_id}>⌁ {attachment.filename}</span>
         : <a key={attachment.attachment_id} href={api.taskAttachmentUrl(task.task_id, attachment.attachment_id)} target="_blank" rel="noreferrer" onClick={(event) => event.stopPropagation()}>⌁ {attachment.filename}</a>)}{task.attachments.length > 2 && <span>+{task.attachments.length - 2}</span>}</div>}
       <div className="taskcard__foot">
+        {/* a ticker is shown when there is one; "Ticker" on a card without one said nothing */}
+        {ticker && ticker !== label && <span className="taskcard__ticker">{ticker}</span>}
+        {task.scope !== 'ticker' && <span className="taskcard__scope">{task.scope === 'world_event' ? 'World' : 'Company event'}</span>}
         <div className="taskperson" title={personName(task.assignee)}>
           <span>{task.assignee}<i aria-hidden>⌄</i></span>
           <select disabled={readOnly} aria-label={`Assign ${label}`} value={task.assignee} onChange={(event) => onAssign(event.target.value as TaskAssignee)}>
             {PEOPLE.map((person) => <option key={person.id} value={person.id}>{person.id} · {person.name}</option>)}
           </select>
         </div>
+        {syncing && <span className="taskcard__sync">Saving…</span>}
         <div className="taskcard__moves">
           <button disabled={readOnly || index === 0} onClick={() => onMove(STAGES[index - 1]?.id)} aria-label="Move back">←</button>
           <button disabled={readOnly || index === STAGES.length - 1} onClick={() => onMove(STAGES[index + 1]?.id)} aria-label="Move forward">→</button>
         </div>
       </div>
     </article>
+  )
+}
+
+// The cards of one stage. A column that runs past the bottom says how many cards are below, because a
+// column cut off by the edge of the screen looks complete.
+function TaskColumnBody({ count, children }: { count: number; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [below, setBelow] = useState(0)
+  useEffect(() => {
+    const body = ref.current
+    if (!body) return
+    const measure = () => {
+      const edge = body.getBoundingClientRect().bottom
+      setBelow(Array.from(body.querySelectorAll('.taskcard')).filter((card) => card.getBoundingClientRect().bottom > edge).length)
+    }
+    measure()
+    body.addEventListener('scroll', measure, { passive: true })
+    const observer = new ResizeObserver(measure)
+    observer.observe(body)
+    return () => { body.removeEventListener('scroll', measure); observer.disconnect() }
+  }, [count])
+  return (
+    <div className="taskcol__wrap">
+      <div className="taskcol__body" ref={ref}>{children}</div>
+      {below > 0 && <div className="taskcol__more" aria-hidden>{below} more below</div>}
+    </div>
   )
 }
 
@@ -470,10 +497,10 @@ export function TasksStage() {
           return (
             <section key={stage.id} className={`taskcol${dragOver === stage.id ? ' is-over' : ''}`} onDragOver={(event) => { event.preventDefault(); event.dataTransfer.dropEffect = 'move'; setDragOver(stage.id) }} onDragLeave={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node)) setDragOver(null) }} onDrop={(event) => onDrop(event, stage.id)}>
               <header className="taskcol__head"><span>{stage.step}</span><h2>{stage.label}</h2><b>{columnTasks.length}</b></header>
-              <div className="taskcol__body">
+              <TaskColumnBody count={columnTasks.length}>
                 {columnTasks.map((task) => <TaskCardView key={task.task_id} task={task} readOnly={staticMode} syncing={syncingIds.has(task.task_id)} onEdit={() => setEditor({ task })} onMove={(next) => move(task, next)} onAssign={(assignee) => update(task, { assignee })} onDragEnd={() => setDragOver(null)} />)}
                 {!columnTasks.length && <div className="taskcol__empty">{loading ? 'Loading…' : error || (query || person !== 'all' ? 'No matching tasks' : 'Drop a task here')}</div>}
-              </div>
+              </TaskColumnBody>
             </section>
           )
         })}

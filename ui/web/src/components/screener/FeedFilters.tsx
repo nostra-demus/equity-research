@@ -37,16 +37,10 @@ export const emptyFilters = (): FeedFilterState => ({ themes: new Set(), region:
 export const filtersActive = (f: FeedFilterState): boolean =>
   f.themes.size > 0 || !!f.region || !!f.country || !!f.geoRegion || !!f.source || !!f.band || !!f.size || !!f.linkage || !!f.gicsSector || !!f.gicsSubSector || !!f.company || !!f.text.trim() || f.hideHKListings || f.hideINListings
 
-// The rail keeps geography + company visible as primary controls. Clearing the disclosed panel must only
-// reset the secondary refinements; otherwise its nearby "clear" button silently undoes a choice outside
-// that panel. Keep this pure so promoted-filter surfaces can share and regression-test the contract.
-export function clearSecondaryFilters(value: FeedFilterState): FeedFilterState {
-  return {
-    ...emptyFilters(),
-    country: value.country,
-    geoRegion: value.geoRegion,
-    company: value.company,
-  }
+// The rail's search box sits beside the Filter button and shows its own words, so clearing the panel must not
+// empty it: a clear button never undoes a choice made outside the panel it belongs to.
+export function clearPanelFilters(value: FeedFilterState): FeedFilterState {
+  return { ...emptyFilters(), text: value.text }
 }
 
 // The structured filter that triggers ARCHIVE search (the whole-history, server-side read) — everything
@@ -180,6 +174,7 @@ export function FeedFilters({
   searchSymbols,
   compact = false,
   showCompany = true,
+  showText = true,
   onTextIntent,
   showClear,
   onClear,
@@ -191,6 +186,7 @@ export function FeedFilters({
   searchSymbols?: (q: string) => Promise<SymbolGroup[]> // the global "any ticker, any country" directory (api.symbolSearch) — injected by the live surfaces
   compact?: boolean // the rail variant: themes + text + size (no band/source/linkage; region lives in the rail's own Geography dropdown)
   showCompany?: boolean // false when the surface promotes CompanyFilter into its always-visible primary controls
+  showText?: boolean // false when the surface has its own search box beside the list
   onTextIntent?: () => void // lets a lazy surface load ticker→company knowledge before keyword search
   showClear?: boolean // lets a surface scope the clear affordance to only the filters rendered in this panel
   onClear?: () => void
@@ -216,7 +212,7 @@ export function FeedFilters({
         {/* The full wire keeps its company picker here. Compact rails promote the same control into their
             always-visible primary row; the free-text box remains an advanced headline refinement. */}
         {showCompany && <CompanyFilter value={value.company} onChange={(company) => set({ company })} options={companies} searchSymbols={searchSymbols} />}
-        <input
+        {showText && <input
           className="ffilters__text"
           value={value.text}
           placeholder={showCompany ? 'search headline, company or ticker…' : 'search headlines or keywords…'}
@@ -225,7 +221,7 @@ export function FeedFilters({
           onPointerDown={onTextIntent}
           onClick={onTextIntent}
           onChange={(e) => { onTextIntent?.(); set({ text: e.target.value }) }}
-        />
+        />}
         {!compact && (
           <select className="ffilters__sel" value={value.band} onChange={(e) => set({ band: e.target.value })} title="Kept or dropped">
             <option value="">kept + dropped</option>

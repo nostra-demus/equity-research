@@ -171,11 +171,11 @@
 .calltrack__learning p { display: -webkit-box; margin: 4px 0 0; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; color: var(--text-muted); font-size: 11.5px; line-height: 1.48; }
 
 /* timeline: a base line + an amber fill that reaches "now", with a dot per checkpoint */
-.tl { position: relative; margin-top: 18px; }
-.tl__base, .tl__fill { position: absolute; top: 7px; height: 2px; border-radius: 2px; }
-.tl__base { background: var(--hairline-strong); }
-.tl__fill { background: var(--accent); transition: width var(--dur-slow) var(--ease-out); }
-.tl__row { display: flex; position: relative; z-index: 1; }
+.calltl { position: relative; margin-top: 18px; }
+.calltl__base, .calltl__fill { position: absolute; top: 7px; height: 2px; border-radius: 2px; }
+.calltl__base { background: var(--hairline-strong); }
+.calltl__fill { background: var(--accent); transition: width var(--dur-slow) var(--ease-out); }
+.calltl__row { display: flex; position: relative; z-index: 1; }
 .tlnode { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; padding: 0 2px; }
 .tlnode__dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--hairline-strong); background: var(--surface-2); box-sizing: border-box; transition: transform var(--dur-fast) var(--ease); }
 .tlnode--call .tlnode__dot, .tlnode--done .tlnode__dot { background: var(--accent); border-color: var(--accent); }

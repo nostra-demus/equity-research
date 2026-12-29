@@ -5,7 +5,9 @@ import {
   MEMORY_FRESHNESS_CHECK_MESSAGE,
   MEMORY_FRESHNESS_MAX_POLLS,
   MEMORY_FRESHNESS_POLL_MS,
+  memoryCardFacts,
   memoryChange,
+  memoryListNote,
   memoryConfidence,
   memoryDate,
   memoryFreshnessCheckPending,
@@ -111,6 +113,16 @@ assert.equal(groupMemoryItems([item(), item({
   event_id: 'event:research:ABC:derived',
   lineage: { derived_from: ['input'], supersedes: [], replaced_by: [], corrected_by: [] },
 })]).length, 2, 'different derivation history keeps its own truthful detail')
+
+assert.deepEqual(memoryCardFacts(groupMemoryItems([item()])[0]), ['Research decision', 'Watchlist', '72% confidence', 'source checked'])
+assert.deepEqual(memoryCardFacts(groupMemoryItems([item({ cockpit: 'screener', kind: 'Archived idea', status: 'Archived', confidence: null, current: false })])[0]),
+  ['Screener archived idea', 'earlier version', 'source checked'], 'a card says a thing once')
+assert.deepEqual(memoryCardFacts(groupMemoryItems([item({ cockpit: 'commodity', kind: 'Idea', status: 'live', confidence: null, lineage: { derived_from: [], supersedes: ['old'], replaced_by: [], corrected_by: [] } })])[0]),
+  ['Commodities idea', 'updates an earlier one', 'source checked'], 'two cards with the same words say what makes them two')
+assert.equal(memoryListNote(good), null)
+assert.equal(memoryListNote({ ...good, status: { ...good.status, state: 'degraded', message: 'Memory is ready, with non-blocking source notes.' } }), null, 'engine upkeep is not put in front of a reader')
+assert.match(memoryListNote({ ...good, status: { ...good.status, state: 'degraded', message: 'Memory is ready; 3 unsupported records are hidden.' } }) ?? '', /not listed/)
+assert.match(memoryListNote({ ...good, status: { ...good.status, state: 'degraded', message: MEMORY_FRESHNESS_CHECK_MESSAGE } }) ?? '', /newer records/)
 
 assert.equal(memoryChange(item()), 'No later correction or replacement is recorded.')
 assert.equal(memoryChange(item({ lineage: { derived_from: [], supersedes: ['old'], replaced_by: [], corrected_by: [] } })), 'This updates 1 earlier memory.')

@@ -36,10 +36,11 @@ try {
   const railSource = readFileSync(fileURLToPath(new URL('../components/screener/EventRail.tsx', import.meta.url)), 'utf8')
   assert.match(railSource, /useEffect\(\(\) => \{ void loadFacets\(\{\}\) \}, \[loadFacets\]\)/, 'the rail preloads the warm facet snapshot once before a native select opens')
   assert.equal((railSource.match(/onFocusCapture=\{ensureFacets\}/g) || []).length, 2, 'keyboard focus must demand-load both primary facet controls')
-  assert.equal((railSource.match(/onPointerDown=\{ensureFacets\}/g) || []).length, 2, 'pointer use must demand-load both primary facet controls')
+  assert.equal((railSource.match(/onPointerDown=\{ensureFacets\}/g) || []).length, 3, 'pointer use must demand-load the search box and both facet controls')
   assert.equal((railSource.match(/onClick=\{ensureFacets\}/g) || []).length, 2, 'keyboard activation must retry both primary facet controls')
   assert.doesNotMatch(railSource, /if \(n\) ensureFacets\(\)/, 'opening static secondary Filters must not start a redundant facet scan')
-  assert.match(railSource, /onTextIntent=\{ensureFacets\}/, 'using the keyword input must demand-load ticker-to-company facets')
+  assert.match(railSource, /className="evrail__search"[\s\S]*?onFocus=\{ensureFacets\}/, 'using the search box must demand-load ticker-to-company facets')
+  assert.match(railSource, /onChange=\{\(e\) => \{ ensureFacets\(\); setFilters/, 'typing must demand-load them even when focus was set programmatically')
   assert.match(railSource, /facetsLoading && !facets \? 'loading countries…'/, 'a background recount must keep the existing country selection visible')
 
   const filterSource = readFileSync(fileURLToPath(new URL('../components/screener/FeedFilters.tsx', import.meta.url)), 'utf8')

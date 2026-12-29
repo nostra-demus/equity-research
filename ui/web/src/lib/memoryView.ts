@@ -150,6 +150,31 @@ export function parseMemoryRuntimeRead(value: unknown): MemoryRuntimeRead | null
 }
 
 /** Only the server's explicit stale-while-revalidate state asks the open reader to check again. */
+/** The one line a reader gets about the list itself: that it may be short of something. How the engine got
+ *  there (source notes, projections) is for the Status menu, not for someone looking up an old decision. */
+export function memoryListNote(read: MemoryRead): string | null {
+  if (memoryFreshnessCheckPending(read)) return 'Looking for newer records. The latest ones may not be listed yet.'
+  return read.status.state === 'degraded' && read.status.message.includes('hidden')
+    ? 'Some records could not be read, so they are not listed.' : null
+}
+
+/** The small print of a card. Says a thing once: an "Archived idea" does not also read "Archived". */
+export function memoryCardFacts(group: MemoryDisplayGroup): string[] {
+  const { item, records } = group
+  const kind = item.kind.toLowerCase()
+  const status = item.status && item.status !== 'live' && !kind.includes(item.status.toLowerCase()) ? item.status : null
+  const confidence = memoryConfidence(item.confidence)
+  return [
+    `${item.cockpit === 'commodity' ? 'Commodities' : item.cockpit === 'screener' ? 'Screener' : 'Research'} ${kind}`,
+    ...(status ? [status] : []),
+    ...(confidence ? [confidence] : []),
+    ...(!item.current ? ['earlier version'] : item.lineage.corrected_by.length ? ['corrected later']
+      : item.lineage.supersedes.length ? ['updates an earlier one'] : []),
+    ...(records.length > 1 ? [`${records.length} records`] : []),
+    'source checked',
+  ]
+}
+
 export function memoryFreshnessCheckPending(read: MemoryRead | null): boolean {
   return !!read?.available
     && read.status.state === 'degraded'

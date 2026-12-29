@@ -8,6 +8,7 @@ import { decisionColor, fmtAgo, fmtMinutes, nextSweepLabel, resetIn, resolveVerd
 import { plainKind } from '../lib/plain'
 import { EngineStatusPill, NewVersionRow } from './EngineStatus'
 import { todayOutcomeCopy } from './screener/pipelineDiagnosticsView'
+import { MemoryEngineRow } from './memory/MemoryEngineRow'
 import { ThemeToggle } from './ThemeToggle'
 import { RunHistory } from './RunHistory'
 import { providerLabel, selectedProviderProfile, type RunProvider } from '../lib/provider'
@@ -774,6 +775,7 @@ function StatusMenu({ screenerMode, showScanner, showBridge, onOpenPerformance }
   // that is off. An update being installed, items the scanner still has to read, or an old feed never show
   // here (DESIGN.md §4); whoever looks after the app finds them inside.
   const bad = useStore((s) => isEngineUnavailable(s.health))
+  const staticMode = useStore((s) => s.staticMode)
   return (
     <BarMenu
       alert={bad}
@@ -790,6 +792,7 @@ function StatusMenu({ screenerMode, showScanner, showBridge, onOpenPerformance }
       <div className="barmenu__statusrow" data-menu-nav><PerformanceStatusChip onOpen={onOpenPerformance} /></div>
       {!screenerMode && <div className="barmenu__statusrow"><ReadinessStrip /></div>}
       <div className="barmenu__statusrow barmenu__statusrow--provider"><ProviderSelector /></div>
+      {!staticMode && <MemoryEngineRow />}
       {(showScanner || showBridge || screenerMode) && <div className="barmenu__rule" />}
       {showScanner && <div className="barmenu__statusrow" data-menu-nav><AutoScanChip /></div>}
       {screenerMode && <div className="barmenu__statusrow" data-menu-nav><PipelineChip /></div>}
