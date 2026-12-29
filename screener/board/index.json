@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T21:14:42Z",
+  "generated_at": "2026-12-29T21:27:23Z",
   "inbox": [
     {
       "inbox_id": "INB-20261229-662",
@@ -932,6 +932,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-663",
+      "headline": "J&J Will Pay At Least $5.5 Billion To Settle Ovarian Cancer Lawsuits",
+      "headline_en": null,
+      "url": "https://www.forbes.com/sites/maryroeloffs/2026/12/29/jj-will-pay-at-least-55-billion-to-settle-ovarian-cancer-lawsuits/",
+      "source_name": "Forbes",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T21:09:15Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Johnson & Johnson will pay at least $5.5 billion to settle ovarian cancer lawsuits, a quantified liability; the source is Forbes, not a company filing, so the exact terms are unconfirmed.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Johnson & Johnson will pay at least $5.5 billion to settle ovarian cancer lawsuits, a quantified liability; the source is Forbes, not a company filing, so the exact terms are unconfirmed.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 13,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Johnson & Johnson",
+          "ticker": "JNJ",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1904,55 +1953,6 @@
           "name": "Marti Technologies",
           "ticker": null,
           "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-481",
-      "headline": "Fortress-Owned Poundstretcher Starts Insolvency Process in UK",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-29/fortress-owned-poundstretcher-insolvency-filing-risks-uk-jobs",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T11:54:17Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Poundstretcher has entered an insolvency process.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Poundstretcher has entered an insolvency process.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Poundstretcher",
-          "ticker": null,
-          "listing_country": "GB"
         }
       ],
       "size_bucket": "small",
@@ -370966,9 +370966,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 23699,
-    "news_picked_today": 1795,
-    "news_dropped_today": 16145
+    "news_seen_today": 24634,
+    "news_picked_today": 1797,
+    "news_dropped_today": 16743
   },
   "book_momentum": {
     "live_count": 8,
