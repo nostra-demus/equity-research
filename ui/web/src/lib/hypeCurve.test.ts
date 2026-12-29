@@ -1,7 +1,8 @@
 // The hype cycle drawing rules (lib/hypeCurve.ts). Run: npx tsx src/lib/hypeCurve.test.ts
 import assert from 'node:assert/strict'
 import {
-  ALL_SLOTS, HYPE_BASELINE_Y, HYPE_BOX, PHASE_SPAN, SLOT_T, hypeCurvePath, hypeHeight, hypeX, hypeY, inPhaseOrder, phaseColumnWidths, placeOnCurve, slotT,
+  ALL_SLOTS, HYPE_BASELINE_Y, HYPE_BOX, PHASE_SPAN, SLOT_T, hypeCurvePath, hypeHeight, hypeLift, hypeX, hypeY, inPhaseOrder, phaseColumnWidths, placeOnCurve,
+  pointedOutLast, slotT,
 } from './hypeCurve'
 import { HYPE_PHASES, HYPE_POSITIONS, type HypePhase } from '../../../shared/theme-board'
 
@@ -66,6 +67,28 @@ assert.equal(c.y, a.y - 32); assert.equal(d.y, a.y - 64)
 assert.equal(c.anchorY, a.anchorY, 'a stacked item remembers the point on the curve it belongs to')
 assert.notEqual(b.x, a.x)
 assert.deepEqual(placeOnCurve([], 32), [])
+
+// ---- pointing one item out: it tops its own stack, and the drawing grows to fit its label ----
+const reordered = pointedOutLast(items, (i) => i.id === 'a')
+assert.deepEqual(reordered.map((i) => i.id), ['b', 'c', 'd', 'a'], 'the pointed-out item moves to the end; the others keep their order')
+assert.deepEqual(pointedOutLast(items, () => false).map((i) => i.id), ['a', 'b', 'c', 'd'], 'with nothing pointed out, nothing moves')
+assert.equal(pointedOutLast(items, (i) => i.id === 'a').length, items.length, 'nothing is dropped or repeated')
+const pointed = placeOnCurve(reordered, 32)
+const top = pointed.find((m) => m.item.id === 'a')!
+const sameSlot = pointed.filter((m) => m.x === top.x)
+assert.equal(sameSlot.length, 3)
+assert.equal(top.stack, 2, 'it sits on top of the other two in its slot')
+assert.ok(sameSlot.every((m) => m.y >= top.y), 'so nothing in its slot is above it, and a label over it covers no marker')
+assert.equal(top.anchorY, a.anchorY, 'and it still belongs to the same point on the curve')
+assert.deepEqual(pointed.filter((m) => m.item.id !== 'a').map((m) => [m.item.id, m.stack]), [['b', 0], ['c', 0], ['d', 1]], 'the rest close up beneath it')
+
+assert.equal(hypeLift([{ y: 200 }, { y: 120 }], 22), 0, 'markers well inside the box need no extra room')
+assert.equal(hypeLift([{ y: 10 }, { y: 120 }], 22), 12, 'a marker near the top gets its clear space')
+assert.equal(hypeLift([{ y: -30 }], 22), 52, 'and one above the box grows the drawing by that much more')
+assert.equal(hypeLift([], 22), 0, 'no markers, no lift')
+assert.equal(hypeLift([{ y: 200 }], 22, { y: 200 }, 74), 0, 'a pointed-out marker low on the curve has room for its label already')
+assert.equal(hypeLift([{ y: 40 }], 22, { y: 40 }, 74), 34, 'one high on the curve gets room for its label')
+assert.equal(hypeLift([{ y: 5 }, { y: 60 }], 22, { y: 60 }, 74), 17, 'whichever needs more — the highest marker or the label — sets the lift')
 
 // ---- reading order inside a phase, and the columns under the plot ----
 const order = inPhaseOrder([

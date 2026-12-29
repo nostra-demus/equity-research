@@ -257,6 +257,17 @@ in the pane, then the companies the sources name inside that theme.
   hollow = our own reading. The row under the curve names the technologies on Gartner's own charts,
   phase by phase. Hover and keyboard focus show the same tooltip, and nothing depends on it: "Themes by
   phase" and the Gartner reference table repeat every mark in words, with links and dates.
+- **The hype cycle inside one theme.** A theme's "Hype cycle" section shows the same drawing
+  (`HypePlot.tsx`, shared with the all-themes view) with that theme pointed out, so the section's jump
+  button lands on the picture and not on a paragraph. Here the encoding changes, and only here: the
+  pointed-out theme is the one filled marker, 36px with an accent ring and a "This theme" label above
+  it, and its phase band and phase name are lit; every other theme is a plain hollow marker that opens
+  that theme. Size, fill and the label carry the difference together, never colour alone. Where the
+  placement comes from (Gartner's chart or our own reading) is not drawn in this mode; the words under
+  the picture say it. The pointed-out theme is ordered last in its slot so it tops its stack and its
+  label covers no other marker (order inside a stack carries no meaning). Below 900px the drawing
+  scrolls sideways and the pointed-out marker is brought to the middle by moving that scroll only,
+  never the page. Gartner's own technologies stay on the all-themes view.
 - **Tests.** Pure logic: `src/lib/{themeDesk,hypeCurve}.test.ts`. Browser:
   `e2e/themes-desk.spec.ts` (frozen fixture `frameworks/screener/fixtures/theme_board.json`), including
   the real App with and without the manifest field. Server: `ui/server/test/theme-board.test.ts`
