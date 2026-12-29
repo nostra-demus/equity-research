@@ -297,6 +297,12 @@ check('the "Return by period" heading names the SINCE-INCEPTION rate, not every 
   assert.match(html, /the rows below are each charged their own window/, 'must not let a reader attribute a short period’s hurdle to this heading’s figure')
 })
 
+check('the index comparison says which close it was measured to when the feed stops before the book does', () => {
+  const stopped = { symbol: 'SP500', benchmarkTwr: 4, excess: 1, from: '2026-01-01', to: '2026-08-27', unavailable: null }
+  assert.match(performanceHtml(perf({ benchmark: stopped })), /whose last close here is 2026-08-27/)
+  assert.doesNotMatch(performanceHtml(perf()), /whose last close here/, 'a comparison that reaches the same day needs no note')
+})
+
 check('a card is qualified by the trades ITS figure is built from, not by the whole book', () => {
   // An unproven WINNER says nothing about the largest loss, which is drawn from the losers. Tagged there, the
   // qualifier names trades that figure never counted.

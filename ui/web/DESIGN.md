@@ -95,11 +95,13 @@ Every async surface ships all three from its first version:
 - **Empty** — honest: name what was searched or filtered and what would fill it. "No events match
   scope: filings" beats "Nothing here".
 - **Error** — recoverable: say what failed and give a retry affordance.
-- **The full-width bar is for a problem with what this person sees**: the engine is unreachable, their
-  connection dropped, their sign-in expired, a data feed is stale. Our own release steps never use it.
-  Shipping a new version is silent, whatever the watcher reports: every merge waits a few minutes for
-  checks and a build, and nobody using the cockpit can act on that. An update still waiting after 30
-  minutes (`UPDATE_STUCK_MS`) turns the small Status dot red, and the menu says what is stuck.
+- **The full-width bar means "you cannot use the cockpit right now"**: the engine is unreachable, your
+  connection dropped, your sign-in expired. Nothing else gets one. Our own upkeep belongs in the Status
+  menu (`upkeepNote`): the small dot turns red and the menu says what is wrong, in plain words.
+  - Shipping a new version is silent, whatever the watcher reports: every merge waits a few minutes for
+    checks and a build, and nobody using the cockpit can act on that. It is mentioned only after 30
+    minutes (`UPDATE_STUCK_MS`).
+  - A data feed that stopped is mentioned there, and the screen that uses the data says how old it is.
 - Degraded results (fallback provider, partial fetch) are never cached as final — refetch on the
   next natural trigger.
 - Background refresh keeps the last successful content mounted. Only an explicit lane/filter change

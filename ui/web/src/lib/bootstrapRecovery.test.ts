@@ -38,7 +38,7 @@ const {
   shouldRetrySwarmDiscovery,
   useStore,
 } = await import('./store')
-const { marketFeedBanner, stuckUpdateNote, UPDATE_STUCK_MS } = await import('../components/EngineStatus')
+const { marketFeedNote, stuckUpdateNote, upkeepNote, UPDATE_STUCK_MS } = await import('../components/EngineStatus')
 
 const research: SwarmMeta = { id: 'research', label: 'Research', color: '#c0851d', unit: 'ticker', order: 1, layout: 'constellation' }
 const screener: SwarmMeta = { id: 'screener', label: 'Screener', color: '#20d7e5', unit: 'signal', order: 2, layout: 'flow' }
@@ -270,25 +270,25 @@ try {
   assert.equal(useStore.getState().health, 'online', 'a data-only tip keeps the cockpit plainly live')
 
   // The benchmark feed's own health: a stale/missing feed is a real, distinct problem from an engine
-  // outage or a pending deploy, and before this it never reached the cockpit at all — only a caption on
-  // one chart said anything, and nobody watches a chart caption.
-  assert.equal(marketFeedBanner(null), null, 'no reading yet shows nothing, not a false alarm')
-  assert.equal(marketFeedBanner({ state: 'healthy', detail: 'Every series is current: SP500 to 2026-09-15.' }), null,
-    'a healthy feed needs no banner')
-  const staleBanner = marketFeedBanner({ state: 'stale', detail: 'SP500 stops at 2026-09-09, 5 trading days back.' })
-  assert.match(staleBanner?.title ?? '', /stale/i)
-  assert.equal(staleBanner?.body, 'SP500 stops at 2026-09-09, 5 trading days back.', 'the engine\'s own plain-English reason is shown verbatim')
-  assert.equal(staleBanner?.pill, 'Live · feed stale')
-  const missingBanner = marketFeedBanner({ state: 'missing', detail: 'No price history at all for SP500.' })
-  assert.match(missingBanner?.title ?? '', /missing/i)
-  assert.equal(missingBanner?.pill, 'Live · feed missing')
+  // outage or a pending deploy. It is said in the Status menu, never across the page.
+  assert.equal(marketFeedNote(null), null, 'no reading yet shows nothing, not a false alarm')
+  assert.equal(marketFeedNote({ state: 'healthy', detail: 'Every series is current: SP500 to 2026-09-15.' }), null,
+    'a healthy feed needs no note')
+  const staleFeed = { state: 'stale' as const, detail: 'SP500 stops at 2026-09-09.' }
+  assert.equal(marketFeedNote(staleFeed)?.pill, 'Live · index prices old')
+  assert.match(marketFeedNote(staleFeed)?.body ?? '', /out of date\. SP500 stops at 2026-09-09\.$/, 'the engine\'s own reason is shown verbatim')
+  assert.equal(marketFeedNote({ state: 'missing', detail: 'No price history at all for SP500.' })?.pill, 'Live · index prices missing')
+  const stuckLag = { ...laggedDeployment, pendingSince: Date.now() - UPDATE_STUCK_MS }
+  assert.match(upkeepNote({ health: 'online', deploymentLag: stuckLag, marketFeed: staleFeed })?.pill ?? '', /update/, 'a stuck update outranks one old series')
+  assert.match(upkeepNote({ health: 'online', deploymentLag: null, marketFeed: staleFeed })?.pill ?? '', /index prices/)
+  assert.equal(upkeepNote({ health: 'engine-offline', deploymentLag: stuckLag, marketFeed: staleFeed }), null, 'an outage speaks for itself')
 
   globalThis.fetch = async () => new Response(JSON.stringify({
-    ok: true, marketFeed: { state: 'stale', detail: 'SP500 stops at 2026-09-09, 5 trading days back.' },
+    ok: true, marketFeed: { state: 'stale', detail: 'SP500 stops at 2026-09-09.' },
   }), { status: 200, headers: { 'content-type': 'application/json' } })
   await useStore.getState()._tickHealth()
   assert.equal(useStore.getState().health, 'online', 'a stale benchmark feed is not an engine outage')
-  assert.deepEqual(useStore.getState().marketFeed, { state: 'stale', detail: 'SP500 stops at 2026-09-09, 5 trading days back.' },
+  assert.deepEqual(useStore.getState().marketFeed, { state: 'stale', detail: 'SP500 stops at 2026-09-09.' },
     'the heartbeat must read the feed health the server already computed, not discard it')
   globalThis.fetch = async () => new Response(JSON.stringify({
     ok: true, marketFeed: { state: 'not-a-real-state', detail: 'whatever' },

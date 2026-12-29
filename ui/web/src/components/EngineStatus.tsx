@@ -3,10 +3,10 @@ import { useStore } from '../lib/store'
 import type { DeploymentLag, HealthState, MarketFeedStatus } from '../lib/types'
 
 // Two presentational pieces, both reading the heartbeat `health` from the store (logic lives there):
-//  - EngineStatusPill: the detailed indicator inside the top-bar status menu, and the only place a
-//                      production update that is stuck gets explained
-//  - OfflineBanner:    the full-width strip for a problem with what this person sees (mounted in App).
-//                      Our own release steps are never one (DESIGN.md §4)
+//  - EngineStatusPill: the detailed indicator inside the top-bar status menu, and the only place our own
+//                      upkeep (a stuck update, a price feed that stopped) gets explained
+//  - OfflineBanner:    the full-width strip for when this person cannot use the cockpit (mounted in App):
+//                      engine offline, no connection, sign-in expired. Nothing else (DESIGN.md §4)
 
 type PillMeta = { label: string; color: string; pulse?: boolean }
 const PILL: Record<HealthState, PillMeta> = {
@@ -26,12 +26,8 @@ export function EngineStatusPill() {
   const staticMode = useStore((s) => s.staticMode)
   const checkNow = useStore((s) => s.checkHealthNow)
   if (staticMode) return null // read-only showcase has no live engine to be offline
-  const stuck = health === 'online' ? stuckUpdateNote(deploymentLag) : null
-  const feed = health === 'online' ? marketFeedBanner(marketFeed) : null
-  // A real outage/update always outranks a stale benchmark feed — the feed is a data-quality note about
-  // one series, not a reason to stop showing the engine as live.
-  const quiet = stuck ?? feed
-  const m: PillMeta = quiet ? { label: quiet.pill, color: 'var(--accent)' } : PILL[health]
+  const note = upkeepNote({ health, deploymentLag, marketFeed })
+  const m: PillMeta = note ? { label: note.pill, color: 'var(--accent)' } : PILL[health]
   const pill = (
     <button className="estatus" onClick={() => checkNow()} title={health === 'updating'
       ? 'Update pending. Existing runs continue. Full runs and saved Continue requests can queue.'
@@ -40,10 +36,10 @@ export function EngineStatusPill() {
       <span className="estatus__label">{m.label}</span>
     </button>
   )
-  return stuck ? <div>{pill}<p className="barmenu__note">{stuck.body}</p></div> : pill
+  return note ? <div>{pill}<p className="barmenu__note">{note.body}</p></div> : pill
 }
 
-type BannerMeta = { title: string; body: string; cta: 'retry' | 'reload' | 'refresh' }
+type BannerMeta = { title: string; body: string; cta: 'retry' | 'reload' }
 const BANNER: Partial<Record<HealthState, BannerMeta>> = {
   'engine-offline': {
     title: 'Engine offline',
@@ -62,12 +58,14 @@ const BANNER: Partial<Record<HealthState, BannerMeta>> = {
   },
 }
 
+type Note = { pill: string; body: string }
+
 // Every merge to main waits for main's checks, the watcher's next tick, and a build before it is live. That
 // is the release working, and nobody using the cockpit can act on it, so an update says nothing at all until
 // it has waited far longer than a healthy one ever takes. Only then does the status menu name what is stuck.
 export const UPDATE_STUCK_MS = 30 * 60_000
 
-export function stuckUpdateNote(lag: DeploymentLag | null, now = Date.now()): { pill: string; body: string } | null {
+export function stuckUpdateNote(lag: DeploymentLag | null, now = Date.now()): Note | null {
   const waited = lag ? now - lag.pendingSince : 0
   if (!lag || waited < UPDATE_STUCK_MS) return null
   const wait = `The app works normally, but its newest version has waited ${fmtDuration(waited)}.`
@@ -90,28 +88,28 @@ export function stuckUpdateNote(lag: DeploymentLag | null, now = Date.now()): { 
 }
 
 // The benchmark feed's own health — ui/server/src/market-feed-health.ts judges it from the files the
-// engine can actually read, not from whether the doer machine's refresh timer merely says it ran. Every
-// way that timer can fail was quiet before this: an empty benchmark line in one chart was the only
-// symptom, and nobody watches a chart caption. This is a data-quality note about ONE series, so it is
-// always the lowest-priority banner — a real outage says so first.
-type FeedBanner = BannerMeta & { pill: string }
-export function marketFeedBanner(feed: MarketFeedStatus | null): FeedBanner | null {
+// engine can actually read, not from whether the doer machine's refresh timer merely says it ran. It is a
+// data-quality note about ONE series, so it lives in the menu too; the portfolio's own comparison says
+// which close it was measured to.
+export function marketFeedNote(feed: MarketFeedStatus | null): Note | null {
   if (!feed || feed.state === 'healthy') return null
   return {
-    title: feed.state === 'missing' ? 'Benchmark feed missing' : 'Benchmark feed stale',
-    body: feed.detail,
-    cta: 'refresh',
-    pill: feed.state === 'missing' ? 'Live · feed missing' : 'Live · feed stale',
+    pill: feed.state === 'missing' ? 'Live · index prices missing' : 'Live · index prices old',
+    body: `The app works normally, but the index prices your portfolio is compared with are ${feed.state === 'missing' ? 'missing' : 'out of date'}. ${feed.detail}`,
   }
+}
+
+/** The one thing worth a quiet word while the engine is up, or null. An outage or an update being installed
+ *  speaks for itself, and a stuck update outranks one old series. */
+export function upkeepNote(s: { health: HealthState; deploymentLag: DeploymentLag | null; marketFeed: MarketFeedStatus | null }): Note | null {
+  return s.health === 'online' ? stuckUpdateNote(s.deploymentLag) ?? marketFeedNote(s.marketFeed) : null
 }
 
 export function OfflineBanner() {
   const health = useStore((s) => s.health)
-  const marketFeed = useStore((s) => s.marketFeed)
   const staticMode = useStore((s) => s.staticMode)
   const checkNow = useStore((s) => s.checkHealthNow)
-  const feedInfo = health === 'online' ? marketFeedBanner(marketFeed) : null
-  const info = staticMode ? null : BANNER[health] ?? feedInfo
+  const info = staticMode ? null : BANNER[health]
   if (!info) return null // online/connecting/reconnecting -> no banner (React unmounts it instantly)
   return (
     <div className="offlinebar" role="alert" aria-live="polite">
@@ -121,11 +119,6 @@ export function OfflineBanner() {
       <span className="offlinebar__spacer" />
       {info.cta === 'reload' ? (
         <button className="btn btn--ghost offlinebar__btn" onClick={() => location.reload()}>Reload</button>
-      ) : info.cta === 'refresh' ? (
-        <>
-          <span className="offlinebar__retry">checking…</span>
-          <button className="btn btn--ghost offlinebar__btn" onClick={() => checkNow()}>Refresh status</button>
-        </>
       ) : (
         <>
           <span className="offlinebar__retry"><span className="pulsedot" />retrying…</span>

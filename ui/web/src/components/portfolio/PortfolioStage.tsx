@@ -1205,7 +1205,8 @@ export function Performance({ perf, cashShare }: { perf: PortfolioPerformance; c
         <Card
           label={`vs ${bm.symbol}`}
           value={bm.excess === null ? '—' : `${bm.excess >= 0 ? '+' : '−'}${Math.abs(bm.excess).toFixed(2)}pp`}
-          sub={bm.unavailable ? bm.unavailable : `${fmtPct(inception?.twr, 2)} against the index's ${fmtPct(bm.benchmarkTwr, 2)}`}
+          // The feed can stop a few days before the book does and still compare: say which close it used.
+          sub={bm.unavailable ? bm.unavailable : `${fmtPct(inception?.twr, 2)} against the index's ${fmtPct(bm.benchmarkTwr, 2)}${bm.to && inception?.to && bm.to < inception.to ? `, whose last close here is ${bm.to}` : ''}`}
           tone={toneOf(bm.excess)}
         />
         <Card

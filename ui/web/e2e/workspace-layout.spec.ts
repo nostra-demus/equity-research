@@ -168,7 +168,7 @@ test('new admission attention reveals Activity once, while subsequent polling pr
   await expect(page.locator('.adock')).toBeHidden()
 })
 
-test('a production update never puts a bar across the page; only a stuck one shows, inside the Status menu', async ({ page }) => {
+test('our own upkeep never puts a bar across the page; a real problem shows inside the Status menu', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   const setUpdate = (reason: string, waitedMinutes: number) => page.evaluate(async ([reason, minutes]) => {
     const { useStore } = await import('/src/lib/store.ts')
@@ -213,6 +213,19 @@ test('a production update never puts a bar across the page; only a stuck one sho
     await expect(pill).toHaveText(/^Live · update /)
     await expect(page.locator('.barmenu__note')).toContainText('The app works normally, but its newest version has waited 1h 35m.')
     await within(page, page.locator('.barmenu__note'))
+    await expect(bar).toHaveCount(0)
+  }
+
+  // The same for a price feed that stopped.
+  for (const state of ['stale', 'missing'] as const) {
+    await page.evaluate(async (state) => {
+      const { useStore } = await import('/src/lib/store.ts')
+      useStore.setState({ health: 'online', deploymentLag: null, marketFeed: { state, detail: 'SP500 stops at 2026-09-09.' } })
+    }, state)
+    await expect(pill).toHaveText(/^Live · index prices /)
+    await expect(page.locator('.barmenu__note')).toContainText('SP500 stops at 2026-09-09.')
+    await within(page, page.locator('.barmenu__note'))
+    await expect.poll(dotIsRed, state).toBe(true)
     await expect(bar).toHaveCount(0)
   }
 
