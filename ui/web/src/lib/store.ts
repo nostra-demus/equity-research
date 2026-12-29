@@ -5734,7 +5734,11 @@ export const useStore = create<State>((set, get) => ({
     if (!force && at && Date.now() - at < 60_000) return
     try {
       const snap = await api.swarmPulse(cfg.swarmId)
-      if (!snap || get().activeSwarm !== cfg.swarmId) return // stale landing after a swarm switch
+      if (get().activeSwarm !== cfg.swarmId) return // stale landing after a swarm switch
+      if (!snap) { // keep the prior snapshot; with none yet, 0 ends the loading state and leaves the next try open
+        if (get().wirePulseAt === null) set({ wirePulseAt: 0 })
+        return
+      }
       set({ wirePulse: snap.subjects || {}, wirePulseAt: Date.now(), wirePulseStale: !!snap.stale })
     } catch { /* keep the prior snapshot */ }
   },

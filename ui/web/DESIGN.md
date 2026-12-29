@@ -334,3 +334,21 @@ in the pane, then the companies the sources name inside that theme.
 
 *This document is linked from `ui/README.md` and its zero-touch swarm rule is CLAUDE.md §26.
 Changes to it are code — they ride the normal code-PR review (CLAUDE.md §28).*
+
+## 11. Price tiles (the pulse strip)
+
+`SubjectPulse.tsx` draws one tile per subject for a wire that declares `pulse:`; `src/lib/pulseTile.ts` owns
+every word on it. The reader is someone who trades or follows the market, not someone who knows our sources.
+
+- **Four questions, in the order a commodity desk asks them:** what does it cost and is it moving; how has
+  the year gone (the line and "Past year"); is supply tight or plentiful; which way are the big funds betting.
+  Then our own last call and Run full. A fifth line needs a reason stronger than "we have the data".
+- **Words on the tile, numbers on hover.** "Heavy bets on a fall", not "spec -205.9K (-19.3K w/w)". Source
+  names, dates, contract months and sizes belong in the line's tooltip. Units are said the way people say them
+  ("$5.48 a pound").
+- **A missing number is a missing line.** Never a zero, a dash or a guess. A move of 0% from an engine that
+  does not say whether the session has ended (`price.settled`) is not shown: it is a close compared with itself.
+- **`--price-up` / `--price-down` mean "the price rose" / "the price fell", and nothing else**, always with
+  ▲ / ▼. Supply and funds stay in plain text ink: tight supply is good for a holder and bad for a buyer. Never
+  use `--good` for a rise; it follows the swarm's accent. An unchanged price has no color and no arrow.
+- The order and headings come from the pulse config (`group`), not from the component.
