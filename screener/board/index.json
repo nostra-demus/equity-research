@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T02:52:33Z",
+  "generated_at": "2026-12-29T02:56:03Z",
   "inbox": [
     {
       "inbox_id": "INB-20261229-081",
@@ -1137,6 +1137,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261229-161",
+      "headline": "Hong Kong’s MTR Seeks $2.2 Billion in Debut Panda Bond Offering",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-29/hong-kong-s-mtr-seeks-2-2-billion-in-debut-panda-bond-offering",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T02:37:28Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "MTR is raising $2.2 billion in a debut Panda bond offering, representing a significant capital markets event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "MTR is raising $2.2 billion in a debut Panda bond offering, representing a significant capital markets event.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "MTR Corporation",
+          "ticker": null,
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261229-115",
       "headline": "American Airlines suspends Cuba flights through the New Year after US strikes",
       "headline_en": null,
@@ -1916,55 +1965,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-025",
-      "headline": "Axis Bank latest to be hit as hackers gain AI tools",
-      "headline_en": null,
-      "url": "https://timesofindia.indiatimes.com/business/india-business/axis-bank-latest-to-be-hit-as-hackers-gain-ai-tools/articleshow/137124573.cms",
-      "source_name": "The Times of India (Business)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T00:03:47Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Bank targeted by cyberattack using AI tools, indicating operational risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Bank targeted by cyberattack using AI tools, indicating operational risk.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "cybersecurity"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Axis Bank",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -370555,9 +370555,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1171,
-    "news_picked_today": 200,
-    "news_dropped_today": 650
+    "news_seen_today": 1209,
+    "news_picked_today": 209,
+    "news_dropped_today": 679
   },
   "book_momentum": {
     "live_count": 8,
