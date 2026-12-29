@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T22:28:15Z",
+  "generated_at": "2026-12-29T22:42:19Z",
   "inbox": [
     {
       "inbox_id": "INB-20261229-662",
@@ -1035,6 +1035,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261229-671",
+      "headline": "Another airline company files for Chapter 11 bankruptcy",
+      "headline_en": null,
+      "url": "https://www.thestreet.com/economy/another-airline-company-quality-aircraft-parts-files-for-chapter-11-bankruptcy",
+      "source_name": "TheStreet",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T22:37:00Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "An unnamed airline company has filed for Chapter 11 bankruptcy, representing a total loss of equity value for shareholders.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "An unnamed airline company has filed for Chapter 11 bankruptcy, representing a total loss of equity value for shareholders.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261229-663",
       "headline": "J&J Will Pay At Least $5.5 Billion To Settle Ovarian Cancer Lawsuits",
       "headline_en": null,
@@ -1905,56 +1948,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-542",
-      "headline": "Liberty Global to Sell Belgian Wyre Stake for €711 Million",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-29/liberty-global-to-sell-stake-in-belgium-s-wyre-for-711-million",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T12:25:41Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Liberty Global is selling its Belgian Wyre stake for €711 million, a named disposal that brings cash into the company.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Liberty Global is selling its Belgian Wyre stake for €711 million, a named disposal that brings cash into the company.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna",
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Liberty Global",
-          "ticker": "LBTYA",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -371036,9 +371029,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 25894,
-    "news_picked_today": 1932,
-    "news_dropped_today": 17810
+    "news_seen_today": 25983,
+    "news_picked_today": 1941,
+    "news_dropped_today": 17890
   },
   "book_momentum": {
     "live_count": 8,
