@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T15:28:49Z",
+  "generated_at": "2026-12-29T15:33:59Z",
   "inbox": [
     {
       "inbox_id": "INB-20261229-554",
@@ -785,6 +785,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-597",
+      "headline": "Record TSMC spending estimate signals the $1.4 trillion AI capex bonanza will continue in 2027",
+      "headline_en": null,
+      "url": "https://fortune.com/2026/12/29/tsmc-ai-capex-estimate-2027/",
+      "source_name": "Fortune",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T14:47:07Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "TSMC is planning record capital expenditure, signaling continued high demand in the AI semiconductor sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "TSMC is planning record capital expenditure, signaling continued high demand in the AI semiconductor sector.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "TSMC",
+          "ticker": null,
+          "listing_country": "TW"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1912,49 +1961,6 @@
       "event_types": [
         "macro_sector",
         "operations"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-203",
-      "headline": "Photos: Havana Port after U.S. military strikes on Cuba",
-      "headline_en": null,
-      "url": "http://www.ecns.cn/photo/2026-12-29/detail-ihfpneat0560062.shtml",
-      "source_name": "ECNS (China News Service, English)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T05:29:46Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Military strikes on a sovereign port constitute a major geopolitical conflict escalation.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Military strikes on a sovereign port constitute a major geopolitical conflict escalation.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 90,
-      "rank_factors": {
-        "materiality": 90,
-        "source_tier": 0,
-        "scope": 9,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "geopolitical",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
       ],
       "issuer_linkage": "macro",
       "companies": [],
@@ -370905,9 +370911,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 18783,
-    "news_picked_today": 1408,
-    "news_dropped_today": 11894
+    "news_seen_today": 18837,
+    "news_picked_today": 1416,
+    "news_dropped_today": 11940
   },
   "book_momentum": {
     "live_count": 8,
