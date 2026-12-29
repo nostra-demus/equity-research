@@ -1926,45 +1926,60 @@ async function verifyScopedRerunCapability(
 // message says what happened with one Undo, and the board is then read again from the server, which also
 // puts back any idea whose call failed. The calls go one after another on purpose: each appends one
 // override and rebuilds the board on the server, and those must not race each other.
+// Whole calls take turns too, and `hideAsked` holds the newest thing asked of every idea the engine has
+// not answered yet. So two quick clicks on one idea (hide a whole group, then restore one of them from
+// the tray) reach the engine in the order they were made, and the last one stands.
+const hideAsked = new Map<string, boolean>()
+let hideTurn: Promise<void> = Promise.resolve()
 async function setIdeasHidden(set: (fn: (s: State) => Partial<State>) => void, get: () => State, signalIds: string[], hide: boolean): Promise<void> {
   const ids = [...new Set(signalIds)]
   if (!ids.length) return
   if (get().staticMode) return get().setToast({ msg: 'Read-only showcase — actions run on your machine via npm run dev', tone: 'info' })
   if (HARD_DOWN.has(get().health)) return get().setToast({ msg: 'Engine offline — try again once it reconnects.', tone: 'info' })
-  const mark = (which: string[], hidden: boolean) => {
-    const w = new Set(which)
-    const flips = (sig: ScreenerBoard['signals'][number]) => w.has(sig.signal_id) && !!sig.hidden !== hidden
-    // Nothing to flip, nothing set: the list redraws only when a row really changed.
-    set((s) => (s.scBoard?.signals.some(flips)
-      ? { scBoard: { ...s.scBoard, signals: s.scBoard.signals.map((sig) => (flips(sig) ? { ...sig, hidden } : sig)) } }
-      : s))
-  }
-  mark(ids, hide)
-  const done: string[] = []
-  const failed: string[] = []
-  let why = ''
-  for (const id of ids) {
-    try {
-      await api.hideSignal(id, hide ? 'hide' : 'restore')
-      done.push(id)
-    } catch (e: any) {
-      failed.push(id)
-      why ||= e?.message || ''
+  // Put what was asked for on screen. Nothing to flip, nothing set: the list redraws only when a row changed.
+  const paint = (asked: ReadonlyMap<string, boolean> = hideAsked) => set((s) => {
+    const flips = (sig: ScreenerBoard['signals'][number]) => asked.has(sig.signal_id) && !!sig.hidden !== asked.get(sig.signal_id)
+    return s.scBoard?.signals.some(flips)
+      ? { scBoard: { ...s.scBoard, signals: s.scBoard.signals.map((sig) => (flips(sig) ? { ...sig, hidden: asked.get(sig.signal_id) } : sig)) } }
+      : s
+  })
+  for (const id of ids) hideAsked.set(id, hide)
+  paint()
+  const turn = hideTurn.then(async () => {
+    const done: string[] = []
+    const failed: string[] = []
+    let why = ''
+    for (const id of ids) {
+      if (hideAsked.get(id) !== hide) continue // a newer click on this idea took its place before this one was sent
+      try {
+        await api.hideSignal(id, hide ? 'hide' : 'restore')
+        done.push(id)
+      } catch (e: any) {
+        failed.push(id)
+        why ||= e?.message || ''
+      }
+      // a board refresh can land part-way with the engine's half-done view: keep what was asked for on screen
+      paint()
     }
-    // a board poll can land mid-way with the server's half-done view: keep what was asked for on screen
-    mark(ids.filter((x) => !failed.includes(x)), hide)
-  }
-  mark(failed, !hide)
-  const n = (k: number) => (k === 1 ? 'Idea' : `${k} ideas`)
-  if (failed.length) {
-    const verb = hide ? 'hide' : 'restore'
-    get().setToast({ msg: ids.length === 1 ? why || `Could not ${verb} the idea` : `Could not ${verb} ${failed.length} of ${ids.length} ideas`, tone: 'bad' })
-  } else if (hide) {
-    get().setToast({ msg: `${n(done.length)} hidden from your book`, tone: 'info', action: { label: 'Undo', onClick: () => void setIdeasHidden(set, get, done, false) } })
-  } else {
-    get().setToast({ msg: `${n(done.length)} restored to your book`, tone: 'good' })
-  }
-  await get().scRefreshBoard()
+    // Answered: from here the engine's own board speaks for these. A newer click on one keeps its place.
+    for (const id of ids) if (hideAsked.get(id) === hide) hideAsked.delete(id)
+    paint(new Map(failed.filter((id) => !hideAsked.has(id)).map((id) => [id, !hide])))
+    const sent = done.length + failed.length
+    if (!sent) return
+    const n = (k: number) => (k === 1 ? 'Idea' : `${k} ideas`)
+    if (failed.length) {
+      const verb = hide ? 'hide' : 'restore'
+      get().setToast({ msg: sent === 1 ? why || `Could not ${verb} the idea` : `Could not ${verb} ${failed.length} of ${sent} ideas`, tone: 'bad' })
+    } else if (hide) {
+      get().setToast({ msg: `${n(done.length)} hidden from your book`, tone: 'info', action: { label: 'Undo', onClick: () => void setIdeasHidden(set, get, done, false) } })
+    } else {
+      get().setToast({ msg: `${n(done.length)} restored to your book`, tone: 'good' })
+    }
+    await get().scRefreshBoard()
+    paint() // the refreshed board can be older than a click still waiting its turn
+  })
+  hideTurn = turn.catch(() => {})
+  return turn
 }
 
 export const useStore = create<State>((set, get) => ({

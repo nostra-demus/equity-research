@@ -54,7 +54,50 @@ try {
   assert.deepEqual(afterFailure, ['a', 'c'], 'the idea the engine refused is shown again')
   assert.equal(useStore.getState().toast?.msg, 'Could not hide 1 of 3 ideas')
 
-  console.log('ideas hide: steady through a part-way refresh, one redraw, and a refused idea comes back')
+  // A small engine: it remembers what it was told, in order, and serves its own board.
+  const engine = new Set<string>()
+  const asked: string[] = []
+  const serve = (during?: (id: string, action: string) => void) => {
+    engine.clear()
+    asked.length = 0
+    useStore.setState({ scBoard: board([]) })
+    api.hideSignal = async (id, action) => {
+      asked.push(`${action} ${id}`)
+      during?.(id, action)
+      if (action === 'hide') engine.add(id)
+      else engine.delete(id)
+      return { ok: true }
+    }
+    api.screenerBoard = async () => board([...engine])
+  }
+
+  // 4. "Hide all" is still working and the person restores one whose turn has not come: it must stay
+  //    restored. The engine is never told to hide it after being told to restore it.
+  let restoring: Promise<void> | null = null
+  serve((id, action) => { if (action === 'hide' && id === 'a') restoring = useStore.getState().restoreIdea('c') })
+  await useStore.getState().hideIdeas(['a', 'b', 'c'])
+  await restoring
+  assert.deepEqual(asked, ['hide a', 'hide b', 'restore c'], 'the last click on an idea is the last thing the engine hears about it')
+  assert.deepEqual([...engine], ['a', 'b'])
+  assert.deepEqual(hiddenNow(), ['a', 'b'], 'the restored idea is back on the list')
+
+  // 5. The same click on one whose hide is already with the engine: the restore waits its turn, then stands.
+  //    Meanwhile the screen shows what was last asked for, not the engine's half-done view.
+  const screen: string[][] = []
+  restoring = null
+  serve((id, action) => {
+    if (action === 'hide' && id === 'a') restoring = useStore.getState().restoreIdea('a')
+    else screen.push(hiddenNow())
+  })
+  await useStore.getState().hideIdeas(['a', 'b', 'c'])
+  await restoring
+  assert.deepEqual(asked, ['hide a', 'hide b', 'hide c', 'restore a'])
+  assert.deepEqual(screen, [['b', 'c'], ['b', 'c'], ['b', 'c']], 'the restored idea stays on the list while the rest are hidden')
+  assert.deepEqual([...engine], ['b', 'c'])
+  assert.deepEqual(hiddenNow(), ['b', 'c'])
+  assert.equal(useStore.getState().toast?.msg, 'Idea restored to your book')
+
+  console.log('ideas hide: steady through a part-way refresh, one redraw, a refused idea comes back, and the last click on an idea stands')
 } finally {
   api.hideSignal = originalHide
   api.screenerBoard = originalBoard
