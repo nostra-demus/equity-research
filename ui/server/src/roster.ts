@@ -110,7 +110,17 @@ interface DiscoveredModule {
   dependsOn: string[]
   readsFrom: string[]
   exactResume: boolean
+  label?: string // the module's own plain name for itself (`stage_label` on its 99), when it declares one
   dir: string // absolute module folder (nested for swarms)
+}
+
+/** A module may name itself in plain words (`stage_label: stress test` on its 99 synthesis), so a screen can
+ *  say what the step is without the engine keeping a table of module names (CLAUDE.md §26). Short text only;
+ *  anything else is ignored and the screen falls back to the module's slug. */
+export function parseStageLabel(raw: unknown): string | undefined {
+  if (typeof raw !== 'string') return undefined
+  const label = raw.replace(/\s+/g, ' ').trim()
+  return label && label.length <= 40 ? label : undefined
 }
 
 function discoverModules(swarm: SwarmManifest): DiscoveredModule[] {
@@ -126,6 +136,7 @@ function discoverModules(swarm: SwarmManifest): DiscoveredModule[] {
       dependsOn: parseDependsOn(data.depends_on),
       readsFrom: parseDependsOn(data.reads_from),
       exactResume: data.exact_resume === true,
+      label: parseStageLabel(data.stage_label),
       dir,
     }
   })
@@ -201,6 +212,7 @@ function buildModule(mod: DiscoveredModule, order: number, swarm: SwarmManifest)
   for (const k of Object.keys(layers)) layers[k].sort((a, b) => a.nn.localeCompare(b.nn))
   const node: ModuleNode = { name: mod.name, order, dependsOn: mod.dependsOn, layers, agentCount: count, dataReadiness }
   if (mod.readsFrom.length) node.readsFrom = mod.readsFrom
+  if (mod.label) node.label = mod.label // only when declared — an undeclared module's payload is unchanged
   // Always publish the boolean. `undefined` is reserved as a rolling-deploy witness for an older server;
   // the web client fails closed instead of mistaking an omitted capability for permission to run whole.
   node.exactResume = mod.exactResume
