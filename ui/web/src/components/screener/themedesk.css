@@ -115,18 +115,63 @@
 .treader__two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
 
 /* who gains, who loses */
-.treader__sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; margin-top: 14px; }
-.treader__side { padding: 16px 18px 6px; border-radius: var(--r-lg); border: 1px solid var(--hairline); border-top-width: 3px; background: var(--surface-1); }
-.treader__side--beneficiary { border-top-color: var(--good); }
-.treader__side--harmed { border-top-color: var(--bad); }
-.treader__side h4 { margin: 0 0 12px; font-size: 13px; font-weight: var(--type-weight-bold); letter-spacing: 0.3px; text-transform: uppercase; }
-.treader__side--beneficiary h4 span { color: var(--good); }
-.treader__side--harmed h4 span { color: var(--bad); }
-.treader__sector { padding: 12px 0; border-top: 1px solid var(--hairline); }
-.treader__sector h5 { margin: 0 0 8px; font-size: var(--type-sm); font-weight: var(--type-weight-semibold); letter-spacing: 0.5px; text-transform: uppercase; color: var(--text-faint); }
-.treader__sector ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.treader__sub { font-size: 13.5px; font-weight: var(--type-weight-semibold); margin-bottom: 3px; }
-.treader__sector p { margin: 0 0 4px; font-size: 13px; line-height: 1.55; color: var(--text-muted); }
+/* The map: a back-to-back bar chart. Losers left of the centre line, gainers right; one band per sector;
+   one block per source that says a row. Colour never carries the side alone: the side of the line and the
+   ▲ / ▼ headings do. --smap-scale (set inline) is the widest bar in blocks, so every bar shares one scale. */
+.smap { --smap-block: 11px; --smap-gap: 2px; margin-top: 14px; }
+.treader__section p.smap__sum { margin: 0 0 12px; max-width: none; font-size: 14px; font-weight: var(--type-weight-semibold); color: var(--text); }
+.smap__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin-bottom: 10px; }
+.smap__legend { display: flex; flex-wrap: wrap; gap: 6px 20px; list-style: none; margin: 0; padding: 0; font-size: 12.5px; color: var(--text-muted); }
+.smap__legend li { display: flex; align-items: center; gap: 8px; }
+.smap__all { margin-top: 0; }
+.smap__chart { --smap-bar: calc(var(--smap-scale) * (var(--smap-block) + var(--smap-gap))); position: relative; padding: 14px 16px 8px; border-radius: var(--r-lg); border: 1px solid var(--hairline); background: var(--surface-1); }
+/* the centre line, top to bottom */
+.smap__chart::before { content: ''; position: absolute; left: 50%; top: 12px; bottom: 12px; width: 1px; background: var(--hairline-strong); }
+.smap__heads, .smap__sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.smap__head { margin: 0 0 4px; padding: 0 14px; font-size: 13px; font-weight: var(--type-weight-bold); letter-spacing: 0.3px; text-transform: uppercase; }
+.smap__head--lose { text-align: right; }
+.smap__head--lose span { color: var(--bad); }
+.smap__head--gain span { color: var(--good); }
+.smap__lane { padding: 10px 0 8px; }
+.smap__lane + .smap__lane { border-top: 1px solid var(--hairline); }
+/* the sector's name sits on the centre line, like the middle labels of a pyramid chart */
+.smap__sector { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; width: max-content; max-width: 100%; margin: 0 auto 6px; padding: 2px 12px; border-radius: var(--r-pill); border: 1px solid var(--hairline); background: var(--surface-2); font-size: var(--type-sm); font-weight: var(--type-weight-semibold); letter-spacing: 0.5px; text-transform: uppercase; color: var(--text-muted); }
+.smap__both { padding-left: 8px; border-left: 1px solid var(--hairline-strong); letter-spacing: 0.2px; text-transform: none; color: var(--warn-ink); }
+.smap__side { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; align-content: start; }
+.smap__item { display: grid; grid-template-columns: var(--smap-bar) 2ch minmax(0, 1fr); column-gap: 8px; padding: 0 6px 0 9px; border-radius: var(--r-md); }
+.smap__side--lose .smap__item { grid-template-columns: minmax(0, 1fr) 2ch var(--smap-bar); padding: 0 9px 0 6px; }
+.smap__item--target { outline: 2px solid var(--accent); outline-offset: -1px; background: var(--accent-wash-soft); }
+.smap__row { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: start; padding: 6px 0; border: 0; background: transparent; color: var(--text); font: inherit; text-align: left; cursor: pointer; border-radius: var(--r-sm); transition: transform var(--dur-fast) var(--ease-out); }
+.smap__side--lose .smap__row { text-align: right; }
+.smap__side--lose .smap__blocks { grid-column: 3; grid-row: 1; justify-content: flex-end; }
+.smap__side--lose .smap__count { grid-column: 2; grid-row: 1; text-align: left; }
+.smap__side--lose .smap__name { grid-column: 1; grid-row: 1; }
+.smap__blocks { display: inline-flex; gap: var(--smap-gap); height: 19px; align-items: center; }
+.smap__blocks i { flex: none; width: var(--smap-block); height: 16px; border-radius: 2px; }
+.smap__blocks--gain i { background: var(--good); }
+.smap__blocks--lose i { background: var(--bad); }
+.smap__blocks--none i { background: transparent; border: 1px dashed var(--text-muted); }
+.smap__count { font: 600 12px/19px var(--font-mono); color: var(--text-muted); text-align: right; }
+.smap__name { font-size: 13.5px; line-height: 19px; font-weight: 500; overflow-wrap: anywhere; }
+.smap__name .treader__inference { font-weight: var(--type-weight-semibold); }
+.smap__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.smap__row:active { transform: scale(0.99); }
+.smap__row:focus-visible, .smap__chip:focus-visible, .treader__cosub:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 1px; }
+.smap__chips, .smap__why { grid-column: 3; }
+.smap__side--lose .smap__chips, .smap__side--lose .smap__why { grid-column: 1; }
+.smap__chips { display: flex; flex-wrap: wrap; gap: 4px 6px; list-style: none; margin: 0 0 6px; padding: 0; }
+.smap__side--lose .smap__chips { justify-content: flex-end; }
+.smap__chip { display: inline-flex; align-items: center; gap: 5px; min-height: 24px; padding: 0 8px; border-radius: var(--r-sm); border: 1px solid var(--hairline-strong); background: var(--surface-3); color: var(--text); font: 600 var(--type-sm)/1 var(--font-mono); cursor: pointer; transition: transform var(--dur-fast) var(--ease-out); }
+.smap__chip--key { cursor: default; color: var(--text-muted); }
+.smap__chip:active { transform: scale(0.96); }
+.smap__chip--key:active { transform: none; }
+.smap__chipside--beneficiary { color: var(--good); }
+.smap__chipside--harmed { color: var(--bad); }
+.smap__chipside--mixed { color: var(--warn-ink); }
+.smap__why { margin: 0 0 8px; padding: 8px 12px; border-radius: var(--r-md); background: var(--surface-2); text-align: left; }
+.treader__section .smap__why p { margin: 0 0 4px; max-width: none; font-size: 13px; line-height: 1.55; color: var(--text-muted); }
+.treader__section .smap__why p.treader__basis { margin: 0; }
+.treader__section p.smap__untouched { margin: 10px 0 0; max-width: none; font-size: 12.5px; line-height: 1.6; color: var(--text-faint); }
 .treader__section p.treader__basis, p.treader__basis { margin: 0; font-size: 12px; line-height: 1.5; color: var(--text-faint); }
 .treader__section > p.treader__basis { margin-bottom: 10px; }
 .treader__inference { display: inline-block; padding: 0 6px; border-radius: var(--r-sm); border: 1px dashed var(--hairline-strong); font-size: var(--type-sm); font-weight: var(--type-weight-semibold); color: var(--text-muted); }
@@ -141,6 +186,11 @@
 .treader__companies td { color: var(--text-muted); }
 .treader__coname { display: block; font-weight: var(--type-weight-semibold); color: var(--text); }
 .treader__ticker { display: block; margin-top: 2px; font: var(--type-sm)/1.4 var(--font-mono); color: var(--text-faint); }
+.treader__cosector { min-width: 170px; }
+.treader__cosectorname { display: block; color: var(--text); }
+.treader__cosub { display: block; margin-top: 3px; padding: 0; border: 0; background: transparent; color: var(--accent-bright); font: inherit; font-size: 12.5px; line-height: 1.4; text-align: left; cursor: pointer; border-radius: 2px; }
+.treader__corow--target th, .treader__corow--target td { background: var(--accent-wash-soft); }
+.treader__corow--target th { box-shadow: inset 3px 0 0 var(--accent); }
 .treader__coside { white-space: nowrap; font-weight: var(--type-weight-semibold); color: var(--text); }
 .treader__coside--beneficiary span { color: var(--good); }
 .treader__coside--harmed span { color: var(--bad); }
@@ -263,6 +313,12 @@
 .hype__techmark { flex-shrink: 0; width: 7px; height: 7px; background: var(--text-faint); transform: rotate(45deg); }
 .hype__lanegrid li:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 0; }
 @media (hover: hover) and (pointer: fine) { .hype__lanegrid li:hover { background: var(--surface-2); color: var(--text); } }
+@media (hover: hover) and (pointer: fine) {
+  .smap__item:hover { background: var(--surface-2); }
+  .smap__chip:hover { border-color: var(--accent); }
+  .smap__chip--key:hover { border-color: var(--hairline-strong); }
+  .treader__cosub:hover { text-decoration: underline; }
+}
 
 .hype__sub { margin-top: 34px; }
 .hype__phases { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; align-items: start; }
@@ -305,13 +361,32 @@
 @container (max-width: 980px) {
   .tdesk__bar, .tdesk__skelbar { width: 272px; }
   .treader, .tsources, .hype { padding: 22px 22px 56px; }
-  .treader__facts, .treader__two, .treader__sides { grid-template-columns: minmax(0, 1fr); }
+  .treader__facts, .treader__two { grid-template-columns: minmax(0, 1fr); }
   .hype__phases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Too narrow for two halves: each band lists its losers, then its gainers, every bar on the left. The side
+   is then said by a small heading over each list instead of by the side of a centre line. */
+@container (max-width: 980px) {
+  .smap__chart::before, .smap__heads { display: none; }
+  .smap__sides { grid-template-columns: minmax(0, 1fr); }
+  .smap__sector { margin-left: 0; }
+  .smap__side:not(:empty)::before { display: block; margin: 4px 0 2px 9px; font-size: var(--type-sm); font-weight: var(--type-weight-bold); letter-spacing: 0.3px; text-transform: uppercase; color: var(--text-muted); }
+  .smap__side--lose:not(:empty)::before { content: '▼ Likely to lose'; }
+  .smap__side--gain:not(:empty)::before { content: '▲ Likely to gain'; }
+  .smap__side--lose .smap__item { grid-template-columns: var(--smap-bar) 2ch minmax(0, 1fr); padding: 0 6px 0 9px; }
+  .smap__side--lose .smap__row { text-align: left; }
+  .smap__side--lose .smap__blocks { grid-column: 1; justify-content: flex-start; }
+  .smap__side--lose .smap__count { grid-column: 2; text-align: right; }
+  .smap__side--lose .smap__name { grid-column: 3; }
+  .smap__side--lose .smap__chips, .smap__side--lose .smap__why { grid-column: 3; }
+  .smap__side--lose .smap__chips { justify-content: flex-start; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .tdesk__view, .tdesk__item, .tdesk__back, .treader__jump button, .treader__filters button, .treader__more, .treader__pager button,
-  .treader__research, .hype__marker, .hype__phasecol button { transition: none; }
+  .treader__research, .hype__marker, .hype__phasecol button, .smap__row, .smap__chip { transition: none; }
   .tdesk__view:active, .tdesk__item:active, .tdesk__back:active, .treader__jump button:active, .treader__filters button:active, .treader__more:active,
-  .treader__pager button:active, .treader__research:active, .hype__marker:active, .hype__marker:hover, .hype__phasecol button:active { transform: none; }
+  .treader__pager button:active, .treader__research:active, .hype__marker:active, .hype__marker:hover, .hype__phasecol button:active,
+  .smap__row:active, .smap__chip:active { transform: none; }
 }
