@@ -5,6 +5,7 @@
 
 import { useMemo, useState } from 'react'
 import { useStore } from '../../lib/store'
+import { HypePlot } from './HypePlot'
 import { foldedCount, sectorsOnSide, sourceNames, stanceLine, STANCE_LABEL, viewsBySourceKind, type SectorGroup, type SourceViews, type ViewGroup } from '../../lib/themeDesk'
 import {
   CATEGORY_LABEL, CONSENSUS_LABEL, CONSENSUS_MEANING, HYPE_PHASE_LABEL, TIME_TO_PLATEAU_LABEL, formatLooseDate,
@@ -131,11 +132,14 @@ function ViewGroupBlock({ group, filter }: { group: ViewGroup; filter: 'all' | V
   )
 }
 
-export function ThemeReader({ board, theme, number, tally, previous, next, onOpenTheme, onOpenHype, onOpenSources }: {
+export function ThemeReader({ board, theme, number, tally, numbers, tallies, previous, next, onOpenTheme, onOpenHype, onOpenSources }: {
   board: ThemeBoard
   theme: InvestorTheme
   number: number
   tally: ThemeTally
+  /** Every theme's number and source tally, for the hype cycle drawing, which shows all of them. */
+  numbers: Map<string, number>
+  tallies: Map<string, ThemeTally>
   previous: InvestorTheme | null
   next: InvestorTheme | null
   onOpenTheme: (id: string) => void
@@ -157,6 +161,7 @@ export function ThemeReader({ board, theme, number, tally, previous, next, onOpe
   const canOpenResearch = researchSwarm !== null && researchSwarm !== activeSwarm
 
   const hype = theme.hype_cycle
+  const others = board.themes.length - 1 // the themes drawn beside this one on the hype cycle
   const placement = hype.gartner_ref ? board.hype_cycle_reference.placements.find((p) => p.technology_id === hype.gartner_ref) ?? null : null
   const jump = (id: string) => document.getElementById(`treader-${id}`)?.scrollIntoView({ block: 'start' })
 
@@ -282,6 +287,15 @@ export function ThemeReader({ board, theme, number, tally, previous, next, onOpe
       <section id="treader-hype" className="treader__section">
         <h3>Where it sits on the hype cycle</h3>
         <p><strong>{HYPE_PHASE_LABEL[hype.phase]}</strong>, {hype.position} in the phase.</p>
+        <div className="treader__hypeplot">
+          <ul className="hype__legend" aria-label="How to read the markers">
+            <li><span className="hype__key hype__key--current" aria-hidden>{number}</span> This theme</li>
+            {others > 0 && (
+              <li><span className="hype__key hype__key--other" aria-hidden>n</span> {others === 1 ? 'The other theme. Select it to open it.' : `The other ${others} themes. Select one to open it.`}</li>
+            )}
+          </ul>
+          <HypePlot board={board} numbers={numbers} tallies={tallies} onOpenTheme={onOpenTheme} currentId={theme.theme_id} />
+        </div>
         {hype.basis === 'gartner' && placement ? (
           <p className="treader__basis">
             Copied from where Gartner’s chart puts “{placement.technology}” (time to plateau: {TIME_TO_PLATEAU_LABEL[placement.time_to_plateau]}), as reported by{' '}

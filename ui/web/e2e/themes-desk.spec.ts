@@ -99,6 +99,63 @@ test('themes in the left bar, one theme at a time, with gainers, losers, named c
   await expect(page.getByRole('article').getByRole('heading', { level: 2 })).toHaveText(third.title)
 })
 
+test('the "Hype cycle" button on a theme lands on the curve itself, with that theme pointed out', async ({ page, context }) => {
+  await serveBoard(context, () => ({ json: okRead }))
+  await page.goto('/e2e/themes.html')
+  const reader = page.getByRole('article')
+  const first = board.themes[0]
+  await expect(reader.getByRole('heading', { level: 2 })).toHaveText(first.title)
+
+  await reader.getByRole('navigation', { name: 'Sections of this theme' }).getByRole('button', { name: 'Hype cycle' }).click()
+  const section = reader.locator('#treader-hype')
+  const plot = section.locator('.hype__plot')
+  await expect(plot).toBeInViewport({ ratio: 0.9 }) // the picture, not just the words, is what the click shows
+
+  // This theme is the one filled, labelled marker; every other theme is a plain marker.
+  const current = plot.locator('.hype__marker--current')
+  await expect(current).toHaveCount(1)
+  await expect(current).toContainText('1')
+  await expect(current.locator('.hype__pin')).toHaveText('This theme')
+  await expect(current).toBeInViewport()
+  await expect(current).toHaveAttribute('aria-label', new RegExp(`^This theme, number 1: ${first.title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`))
+  await expect(plot.locator('.hype__marker--other')).toHaveCount(board.themes.length - 1)
+  await expect(plot.locator('.hype__marker')).toHaveCount(board.themes.length)
+  await expect(plot.locator('.hype__phase--current')).toHaveText('Trough of disillusionment')
+  await expect(section.locator('.hype__lane')).toHaveCount(0) // Gartner's own technologies stay on the all-themes view
+
+  // It sits on the curve where the board places it: the trough is the lowest marker, right of the peak.
+  const box = async (sel: string) => (await plot.locator(sel).first().boundingBox())!
+  const mine = await box('.hype__marker--current')
+  const others = await Promise.all((await plot.locator('.hype__marker--other').all()).map(async (m) => ({ label: (await m.getAttribute('aria-label')) ?? '', b: (await m.boundingBox())! })))
+  const peak = others.find((o) => o.label.includes('Peak of inflated expectations'))!
+  const plateau = others.find((o) => o.label.includes('Plateau of productivity'))!
+  expect(peak.b.x).toBeLessThan(mine.x)
+  expect(plateau.b.x).toBeGreaterThan(mine.x)
+  expect(mine.y + mine.height / 2).toBeGreaterThan(peak.b.y + peak.b.height / 2)
+  expect(mine.y + mine.height / 2).toBeGreaterThan(plateau.b.y + plateau.b.height / 2)
+  expect(mine.width).toBeGreaterThan(peak.b.width) // larger, so it does not rest on colour alone
+
+  // The words stay under the picture.
+  await expect(section.getByText(first.hype_cycle.rationale)).toBeVisible()
+
+  // Another theme's marker names it on focus and opens it; the picture then points that one out.
+  const third = board.themes[2]
+  const other = plot.getByRole('button', { name: new RegExp(`^Theme 3: `) })
+  await other.focus()
+  await expect(section.getByRole('status')).toContainText(third.title)
+  await other.click()
+  await expect(reader.getByRole('heading', { level: 2 })).toHaveText(third.title)
+  await expect(page.getByRole('article').locator('#treader-hype .hype__marker--current')).toContainText('3')
+  await expect(page.getByRole('article').locator('#treader-hype .hype__phase--current')).toHaveText('Peak of inflated expectations')
+
+  // On a pane narrower than the drawing it scrolls sideways, and the pointed-out marker is brought into view.
+  await page.setViewportSize({ width: 760, height: 800 })
+  await page.reload()
+  const narrow = page.getByRole('article').locator('#treader-hype')
+  await page.getByRole('article').getByRole('navigation', { name: 'Sections of this theme' }).getByRole('button', { name: 'Hype cycle' }).click()
+  await expect(narrow.locator('.hype__marker--current')).toBeInViewport()
+})
+
 test('every theme sits on the hype cycle, by mouse and by keyboard, with the Gartner reference in words', async ({ page, context }) => {
   await serveBoard(context, () => ({ json: okRead }))
   await page.goto('/e2e/themes.html')
