@@ -1,68 +1,34 @@
 // The run-first empty state — desktop parity (ChatPanel's !present branch), phone-shaped:
 //   flow swarm  → hint only (orbs run inside the gauntlet; there is no per-module launch)
 //   run scope   → hint pointing at the desktop's Run full (the full pipeline stays desktop-only)
-//   module      → the SAME paid launch the desktop button fires: POST /api/launch, immediately, with
-//                 no confirm dialog — that IS the desktop behavior (LaunchConfirm gates only full runs
-//                 and reruns). The button says plainly that it starts a paid engine run.
+//   module      → the SAME confirmation and paid launch as the desktop button: who runs it, what it costs, how
+//                 full the plan is, then POST /api/launch. Nothing is spent before the second tap.
 import { useEffect, useRef, useState } from 'react'
+import { PlanUsage, RunChoice, RunEstimate } from '../../components/RunParts'
 import { api } from '../../lib/api'
-import { freezeProviderLaunch, launchProviderReceiptMatches, providerLaunchBlockedReason, type ProviderStatus, type ProvidersRead, type RunProvider } from '../../lib/provider'
-import { isLaunchHealthBlocked, recheckLaunchProvider, useStore } from '../../lib/store'
+import { freezeProviderLaunch, launchProviderReceiptMatches, previewProviderLaunch, providerLabel, selectedProviderProfile } from '../../lib/provider'
+import { isLaunchHealthBlocked, useStore } from '../../lib/store'
+import type { LaunchPreflight } from '../../lib/types'
+import { Sheet } from '../sheets/Sheet'
 
 const titleize = (s: string) => s.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
 
-export function RunFirst({ swarm, subject, scope, module, isFlow, staticMode, provider, providerStatus, providerCatalogState }: {
+export function RunFirst({ swarm, subject, scope, module, isFlow, staticMode }: {
   swarm: string
   subject: string
   scope: 'run' | 'module' | 'orb'
   module?: string
   isFlow: boolean
   staticMode: boolean
-  provider: RunProvider
-  providerStatus: ProviderStatus
-  providerCatalogState?: ProvidersRead['catalogState']
 }) {
-  const [pending, setPending] = useState(false)
-  const [note, setNote] = useState<string | null>(null)
-  // MobileApp gives every subject, scope and provider its own copy of this screen, so "still on screen" means
-  // "still what the user chose".
-  const onScreen = useRef(false)
-  useEffect(() => { onScreen.current = true; return () => { onScreen.current = false } }, [])
+  const [open, setOpen] = useState(false)
+  const [started, setStarted] = useState(false)
   const health = useStore((s) => s.health)
-  const profileKey = useStore((s) => s.runProfileKeys[provider])
-  const launchHealthProblem = isLaunchHealthBlocked(health)
-    ? health === 'updating' ? 'Engine update in progress — new runs become available when it finishes.' : 'Engine offline — live runs are paused.'
+  const provider = useStore((s) => s.runProvider)
+  const readyProvider = useStore((s) => s.readyProvider)
+  const problem = isLaunchHealthBlocked(health)
+    ? health === 'updating' ? 'The app is updating. You can start runs again when it finishes.' : 'The app can’t start runs right now.'
     : null
-  const providerProblem = providerLaunchBlockedReason(providerStatus, providerCatalogState)
-  const launchProblem = launchHealthProblem || providerProblem
-
-  const launch = async () => {
-    if (pending || !module || launchHealthProblem) return
-    setPending(true)
-    setNote(null)
-    try {
-      let status = providerStatus
-      let catalogState = providerCatalogState
-      if (providerProblem) {
-        const refusal = await recheckLaunchProvider(useStore.getState, provider)
-        if (!onScreen.current) return
-        if (refusal) throw new Error(refusal.msg)
-        ;({ [provider]: status, catalogState } = useStore.getState().providers)
-      }
-      const selection = freezeProviderLaunch(status, catalogState, profileKey)
-      if (!selection) throw new Error('The selected execution profile could not be frozen. Check the provider again.')
-      const out = await api.launch({ selection, kind: 'module', ticker: subject, module, swarm: swarm === 'research' ? undefined : swarm })
-      if (!launchProviderReceiptMatches(out, selection, catalogState)) {
-        throw new Error(`The engine did not confirm the selected ${provider === 'codex' ? 'Codex' : 'Claude'} provider. Check Activity before retrying.`)
-      }
-      useStore.getState().openActivity()
-      void useStore.getState().refreshActiveRuns()
-      setNote('Started — this chat unlocks when the module finishes.')
-    } catch (e: any) {
-      setNote(String(e?.message || e) || 'Could not start the run.')
-      setPending(false)
-    }
-  }
 
   return (
     <div className="mrunfirst">
@@ -74,13 +40,85 @@ export function RunFirst({ swarm, subject, scope, module, isFlow, staticMode, pr
         <p className="mrunfirst__hint">Running the whole pipeline is a desktop action — use <b>Run full ▸</b> there, then ask here.</p>
       ) : (
         <>
-          <button className="mrunfirst__btn" disabled={staticMode || pending || !!launchHealthProblem} title={launchProblem || undefined} onClick={() => void launch()}>
-            {pending ? 'Starting…' : `Run ${titleize(module || '')} ▸`}
+          <button className="mrunfirst__btn" disabled={staticMode || started || !!problem} onClick={() => { setOpen(true); readyProvider(provider) }}>
+            {started ? 'Running' : `Run ${titleize(module || '')} ▸`}
           </button>
-          <p className="mrunfirst__hint">{launchProblem || `Starts a real ${provider === 'codex' ? 'Codex plan' : 'Claude'} engine run, exactly as the desktop button does.`}</p>
+          {(problem || started) && <p className="mrunfirst__hint">{problem || 'Started. You can ask about it here when it finishes.'}</p>}
+          {module && open && (
+            <RunSheet swarm={swarm} subject={subject} module={module} onClose={() => setOpen(false)} onStarted={() => { setOpen(false); setStarted(true) }} />
+          )}
         </>
       )}
-      {note && <p className="mrunfirst__hint">{note}</p>}
     </div>
+  )
+}
+
+function RunSheet({ swarm, subject, module, onClose, onStarted }: {
+  swarm: string
+  subject: string
+  module: string
+  onClose: () => void
+  onStarted: () => void
+}) {
+  const provider = useStore((s) => s.runProvider)
+  const providers = useStore((s) => s.providers)
+  const savedKey = useStore((s) => s.runProfileKeys[provider])
+  const setProvider = useStore((s) => s.setRunProvider)
+  const setProfile = useStore((s) => s.setRunProfile)
+  const readyProvider = useStore((s) => s.readyProvider)
+  const profileKey = selectedProviderProfile(providers[provider], savedKey)?.key
+  const [price, setPrice] = useState<{ key: string; preflight?: LaunchPreflight } | null>(null)
+  const [starting, setStarting] = useState(false)
+  const [problem, setProblem] = useState('')
+  const target = swarm === 'research' ? undefined : swarm
+  const selection = freezeProviderLaunch(providers[provider], providers.catalogState, profileKey)
+  // Set in the same tick as the tap: two quick taps must never become two paid runs.
+  const sent = useRef(false)
+
+  useEffect(() => {
+    const execution = profileKey ? previewProviderLaunch(providers[provider], providers.catalogState, profileKey) : null
+    if (!execution || !profileKey) return
+    let current = true
+    const show = (preflight?: LaunchPreflight) => { if (current) setPrice({ key: profileKey, preflight }) }
+    api.estimate('module', subject, execution, module, undefined, target).then(show, () => show())
+    return () => { current = false }
+  }, [providers.catalogState, provider, profileKey, subject, module, target])
+
+  const launch = async () => {
+    if (!selection || sent.current) return
+    sent.current = true
+    setStarting(true)
+    setProblem('')
+    try {
+      const out = await api.launch({ selection, kind: 'module', ticker: subject, module, swarm: target })
+      if (!launchProviderReceiptMatches(out, selection, providers.catalogState)) {
+        throw new Error(`The app did not confirm that ${providerLabel(provider)} is running this. Check Activity before you try again.`)
+      }
+      useStore.getState().openActivity()
+      void useStore.getState().refreshActiveRuns()
+      onStarted()
+    } catch (e: any) {
+      setProblem(String(e?.message || e) || 'Could not start the run.')
+      setStarting(false)
+      sent.current = false
+    }
+  }
+
+  const name = titleize(module)
+  return (
+    <Sheet open onClose={onClose} label={`Run ${name} on ${subject}`}>
+      <div className="mrun__body">
+        <div className="mrun__title">Run {name} on {subject}</div>
+        <RunChoice provider={provider} profileKey={profileKey} disabled={starting} onProvider={(next) => { setProvider(next); readyProvider(next) }} onProfile={(key) => setProfile(provider, key)} />
+        <RunEstimate provider={provider} preflight={price?.preflight} pricing={!!profileKey && price?.key !== profileKey} />
+        <PlanUsage provider={provider} profileKey={profileKey} />
+      </div>
+      <div className="mrun__foot">
+        {problem && <p className="mrun__problem" role="alert">{problem}</p>}
+        <button className="mrunfirst__btn" disabled={!selection || starting} onClick={() => void launch()}>
+          {starting ? 'Starting…' : providers[provider].checking ? 'Checking…' : `Run ${name}`}
+        </button>
+      </div>
+    </Sheet>
   )
 }

@@ -8,7 +8,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { CLAUDE_BIN, DATA_DIR, PUBLICATION_SOCKET_ROOT, REPO_ROOT, STATE_DIR } from '../config'
 import type { CreditPreflight } from '../types'
-import { readClaudeSelfReport, type ClaudeOfferedModel, type ClaudeSelfReport } from './claude-control'
+import { claudePlanQuestionArgs, readClaudeSelfReport, type ClaudeOfferedModel, type ClaudeSelfReport } from './claude-control'
 import { moduleWorker } from '../module-worker'
 import { askAgainIfInconclusive, checkInconclusive, isCheckInconclusive, wasCutOff } from './inconclusive'
 import { registerProviderAdapter } from './registry'
@@ -1131,12 +1131,7 @@ async function checkUsage(): Promise<CreditPreflight | null> {
   if (free) return free
   try {
     const flags = await detectClaudeFlags()
-    const args: string[] = ['--print', 'ok', '--output-format', 'stream-json', '--verbose', '--model', 'haiku']
-    args.push('--tools', '')
-    if (flags.has('--max-turns')) args.push('--max-turns', '1')
-    // One word is the whole message: leave the project's long instructions out of it.
-    if (flags.has('--setting-sources')) args.push('--setting-sources', '')
-    const child = execa(CLAUDE_BIN, args, {
+    const child = execa(CLAUDE_BIN, claudePlanQuestionArgs(flags), {
       cwd: REPO_ROOT, env: claudeChildEnv(process.env), extendEnv: false, reject: false, timeout: 30_000,
     })
     const { stdout } = await child

@@ -27,7 +27,7 @@ export function ChatModelMenu({
         onClick={() => onOpenChange(!open)}
         title="Used exactly for the answer — the engine never switches models automatically"
       >
-        {chatModelLabel(model)} ▾
+        {choices.find((choice) => choice.id === model)?.label ?? chatModelLabel(model)} ▾
       </button>
       {open && (
         <>

@@ -5,6 +5,7 @@ import { lazy, StrictMode, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 import '../styles/tokens.css'
 import '../styles/computed-card.css'
+import '../styles/run-parts.css'
 import './styles/mobile.css'
 import { MobileApp } from './MobileApp'
 

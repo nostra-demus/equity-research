@@ -4496,7 +4496,6 @@ export async function launchFullChained(
       ...(failFastTriageFiles.get(name) ?? []),
     ].map((file) => `${name}/${file}`).sort(),
   }))
-  await cliUpdateSettled()
   // Acquire after all read-only graph construction but BEFORE the first marker/filesystem mutation. The
   // subject token and pool claim live until master terminal or abort; child ACKs/finishes never release them.
   const releaseSubjectChain = acquireSubjectChainReservation(ticker, RESEARCH_SWARM_ID)

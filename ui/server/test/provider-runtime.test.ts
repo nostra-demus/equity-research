@@ -71,8 +71,9 @@ try {
   })
 
   check('usage windows merge per provider without collapsing unavailable into zero', () => {
+    const later = Math.floor(Date.now() / 1000) + 3_600 // a window that already reset no longer describes the plan
     setCreditStatus({ ok: true, checked: true, rateLimitType: 'primary', utilization: 0.2,
-      windows: { primary: { utilization: 0.2, resetsAt: 100 }, secondary: { utilization: 0.74, resetsAt: 200 } } }, 'codex')
+      windows: { primary: { utilization: 0.2, resetsAt: later }, secondary: { utilization: 0.74, resetsAt: later + 100 } } }, 'codex')
     assert.equal(getCreditStatus('codex').windows?.primary?.utilization, 0.2)
     assert.equal(getCreditStatus('codex').windows?.secondary?.utilization, 0.74)
     assert.equal(getCreditStatus('claude').checked, false)

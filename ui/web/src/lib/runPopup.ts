@@ -121,6 +121,10 @@ export function providerNotice(provider: RunProvider, providers: ProvidersRead, 
   if (!status.enabled) return { tone: 'bad', text: `${name} is switched off on the computer that runs this app.`, other: true }
   if (status.status === 'unknown') return { tone: 'bad', text: `Couldn’t check ${name} just now.`, detail: status.reason, again: true, other: true }
   if (status.available) return null
+  // The server ends a signed-out reason with the exact command that fixes it.
+  if (/`(codex login|claude auth login)`/.test(status.reason ?? '')) {
+    return { tone: 'bad', text: `${name} is signed out. It has to be signed in again on the computer that runs this app.`, detail: status.reason, again: true, other: true }
+  }
   return { tone: 'bad', text: `${name} can’t run right now.`, detail: status.reason, again: true, other: true }
 }
 

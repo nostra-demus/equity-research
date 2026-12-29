@@ -6,7 +6,7 @@ import { Spin } from '../Spin'
 import type { FeedItem, SignalState } from '../../lib/types'
 import type { ReportMenuAnchor } from '../ActivityReportMenu'
 import '../swarm/CoreOrb.css' // reuse the .reportpop / __item / __label / __hint / __scrim popover look
-import { useRunPrice } from '../RunPopup'
+import { useRunPrice } from '../RunParts'
 import { ProviderMiniSelector } from '../ProviderMiniSelector'
 import { providerLaunchBlockedReason } from '../../lib/provider'
 

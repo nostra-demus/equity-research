@@ -195,6 +195,7 @@ import { createMemoryReader } from './memory'
 import { createMemoryRuntimeReader } from './memory-runtime'
 import { researchMemoryMode } from './research-memory'
 import { purgeReelTempDirs, ReelTranscriptError, transcribeInstagramReel, type ReelTranscriptProgressEvent } from './reel-transcript'
+import { claudeOfferedModel } from './providers/claude'
 import { getProviderAdapter, isProviderEnabled, isRunProvider, listProviderAdapters, providerDisabledReason } from './providers/registry'
 import type { RunProvider } from './providers/types'
 import { PerformanceTelemetry, normalizeServerOperation, performanceOutcomeForResponse, validateBrowserPerformanceSamples } from './performance-telemetry'
@@ -6107,7 +6108,7 @@ const ChatBody = z.object({
   })).min(1).max(40),
 })
 app.get('/api/chat/models', { config: { rateLimit: { max: 600, timeWindow: '1 minute' } } }, async () => (
-  publicChatModelCatalogue(CHAT.allowedModels, CHAT.defaultModel)
+  publicChatModelCatalogue(CHAT.allowedModels, CHAT.defaultModel, (family) => claudeOfferedModel(family)?.label)
 ))
 app.post('/api/chat', async (req, reply) => {
   if (!originAllowed(req)) return reply.code(403).send({ error: 'cross-origin request blocked' })

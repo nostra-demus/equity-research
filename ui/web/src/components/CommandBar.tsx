@@ -14,7 +14,7 @@ import { providerLabel, selectedProviderProfile, type RunProvider } from '../lib
 import { planRows, providerNotice, providerStateText } from '../lib/runPopup'
 import { codexParityCanarySelection, providerParityCanaryPrefill, providerParityCanaryResponseMatches, providerParityCanaryRunRootIsValid, providerParityCanarySubject } from '../lib/parityCanary'
 import { Spin } from './Spin'
-import { PlanUsage, RunChoice } from './RunPopup'
+import { PlanUsage, RunChoice } from './RunParts'
 import { PerformancePanel, PerformanceStatusChip } from './PerformancePanel'
 
 function BrandMark() {

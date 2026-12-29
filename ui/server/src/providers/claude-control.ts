@@ -72,6 +72,16 @@ export function parseClaudePlanUsage(answer: any): CreditPreflight | null {
   }
 }
 
+/** The smallest message whose reply carries the plan's numbers. One word is all of it: no tools, and the
+ * project's long instructions stay out. */
+export function claudePlanQuestionArgs(flags: ReadonlySet<string>): string[] {
+  return [
+    '--print', 'ok', '--output-format', 'stream-json', '--verbose', '--model', 'haiku', '--tools', '',
+    ...(flags.has('--max-turns') ? ['--max-turns', '1'] : []),
+    ...(flags.has('--setting-sources') ? ['--setting-sources', ''] : []),
+  ]
+}
+
 /**
  * Ask the installed Claude Code about itself: which exact models its names mean today, and how much of the
  * plan is used. No message is sent to a model, so this costs nothing. Returns null when it gives no answer.

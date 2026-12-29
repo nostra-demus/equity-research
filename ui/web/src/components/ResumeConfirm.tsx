@@ -1,6 +1,7 @@
 import { useStore } from '../lib/store'
 import { manualResumeConfirmation, providerLaunchBlockedReason, providerNeedsCheck } from '../lib/provider'
-import { PlanUsage, RunChoice, RunEstimate, RunPopup } from './RunPopup'
+import { RunPopup } from './RunPopup'
+import { PlanUsage, RunChoice, RunEstimate } from './RunParts'
 import { Spin } from './Spin'
 
 export function ResumeConfirm() {

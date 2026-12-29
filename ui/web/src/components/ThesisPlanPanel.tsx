@@ -7,7 +7,7 @@ import type { ModulePlanEntry, ThesisPlan } from '../lib/types'
 import './ThesisPlanPanel.css'
 import { providerLaunchBlockedReason } from '../lib/provider'
 import { costTile } from '../lib/runPopup'
-import { PlanUsage, RunChoice, RunEstimate } from './RunPopup'
+import { PlanUsage, RunChoice, RunEstimate } from './RunParts'
 
 /** Historical ranges are evidence, not quotes. Round their observed endpoints so the UI does not imply
  * precision beyond the completed comparable runs that produced them. */

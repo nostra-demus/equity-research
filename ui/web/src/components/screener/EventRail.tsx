@@ -36,7 +36,7 @@ import { useWireConfig } from '../wire/WireContext'
 import { SubjectChips } from '../wire/SubjectChips'
 import { CompanyFilter } from './CompanyFilter'
 import { ProviderMiniSelector } from '../ProviderMiniSelector'
-import { useRunPrice } from '../RunPopup'
+import { useRunPrice } from '../RunParts'
 import { providerLaunchBlockedReason } from '../../lib/provider'
 
 // a multi-select dropdown for a broad scope with dynamic sub-values (Sector, Commodity). "All X" =

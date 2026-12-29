@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useStore } from '../../lib/store'
 import { Spin } from '../Spin'
-import { RunChoice, useRunPrice } from '../RunPopup'
+import { RunChoice, useRunPrice } from '../RunParts'
 import { providerLaunchBlockedReason } from '../../lib/provider'
 
 // The Phase 0.1 intake doc's input_nature enum — kept verbatim so the agent-side schema validates.

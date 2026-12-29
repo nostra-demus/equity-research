@@ -4,7 +4,8 @@ import { cascadeLabel } from '../lib/cascade'
 import { moduleRunConfirmation } from '../lib/moduleRun'
 import { requiresTypedSubjectConfirmation, typedSubjectConfirmationMatches } from '../lib/launchExperience'
 import { Spin } from './Spin'
-import { PlanUsage, RunChoice, RunEstimate, RunPopup } from './RunPopup'
+import { RunPopup } from './RunPopup'
+import { PlanUsage, RunChoice, RunEstimate } from './RunParts'
 import { providerLaunchBlockedReason, providerNeedsCheck } from '../lib/provider'
 
 export function LaunchConfirm() {

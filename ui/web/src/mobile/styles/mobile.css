@@ -193,6 +193,7 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-sans);
 .msheet__search::placeholder { color: var(--text-faint); }
 .msheet__list { overflow-y: auto; overscroll-behavior: contain; }
 .msheet__list--tight { flex: none; }
+.msheet__scroll { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 .msheet__row {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   width: 100%; min-height: 48px; padding: 10px 16px; text-align: left;
@@ -244,3 +245,8 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-sans);
 }
 .mrunfirst__btn:disabled { opacity: 0.5; }
 .mrunfirst__btn:active { transform: scale(0.97); }
+.mrun__body { display: flex; flex-direction: column; gap: 14px; min-height: 0; padding: 0 16px 14px; overflow-y: auto; overscroll-behavior: contain; }
+.mrun__title { color: var(--text); font-size: 17px; font-weight: 600; }
+.mrun__foot { display: flex; flex-direction: column; gap: 10px; flex: none; padding: 12px 16px 6px; border-top: 1px solid var(--hairline); }
+.mrun__foot .mrunfirst__btn { align-self: stretch; }
+.mrun__problem { margin: 0; color: var(--bad); font-size: 13px; line-height: 1.45; }

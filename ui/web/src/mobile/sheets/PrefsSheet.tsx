@@ -2,7 +2,7 @@
 // vocabulary and stickiness. Ask model, style, and theme share their desktop localStorage contracts.
 import { Sheet } from './Sheet'
 import { applyTheme, readTheme, saveChatStyle, type ChatStyle } from '../prefs'
-import { providerBlockedReason, providerIsBlocked, providerLabel, providerNeedsCheck, type ProvidersRead, type RunProvider } from '../../lib/provider'
+import { PlanUsage, RunChoice } from '../../components/RunParts'
 import { useStore } from '../../lib/store'
 import { useChatModelChoices } from '../../lib/useChatModels'
 
@@ -12,38 +12,27 @@ const STYLES: Array<{ id: ChatStyle; blurb: string }> = [
   { id: 'detailed', blurb: 'thorough, structured walkthrough' },
 ]
 
-export function PrefsSheet({ open, model, style, provider, providers, onModel, onStyle, onProvider, onClose }: {
+export function PrefsSheet({ open, model, style, onModel, onStyle, onClose }: {
   open: boolean
   model: string
   style: ChatStyle
-  provider: RunProvider
-  providers: ProvidersRead
   onModel: (m: string) => void
   onStyle: (s: ChatStyle) => void
-  onProvider: (p: RunProvider) => void
   onClose: () => void
 }) {
-  const runProfileKey = useStore((s) => s.runProfileKeys[provider])
-  const setRunProfile = useStore((s) => s.setRunProfile)
+  const provider = useStore((s) => s.runProvider)
+  const profileKey = useStore((s) => s.runProfileKeys[provider])
+  const setProvider = useStore((s) => s.setRunProvider)
+  const setProfile = useStore((s) => s.setRunProfile)
+  const readyProvider = useStore((s) => s.readyProvider)
   const chatModels = useChatModelChoices(model)
   return (
     <Sheet open={open} onClose={onClose} label="Chat preferences">
-      <div className="msheet__head">Run research with</div>
-      <div className="msheet__list msheet__list--tight">
-        {(['claude', 'codex'] as RunProvider[]).map((choice) => {
-          const status = providers[choice]
-          const problem = providerBlockedReason(status)
-          return <button key={choice} className={`msheet__row${provider === choice ? ' msheet__row--on' : ''}`} disabled={providerIsBlocked(status)} title={problem || (providerNeedsCheck(status) ? `Check ${providerLabel(choice)} status` : undefined)} onClick={() => onProvider(choice)}><span className="msheet__rowlabel">{status.checking ? 'checking…' : providerLabel(choice)}</span><span className="msheet__rowsub">{problem || (providerNeedsCheck(status) ? 'status unknown — tap to check again' : choice === 'codex' ? 'uses your Codex plan for new runs' : 'uses your Claude plan for new runs')}</span></button>
-        })}
-      </div>
-      <div className="msheet__head">Research model</div>
-      <div className="msheet__list msheet__list--tight">
-        {(providers[provider].profiles || []).map((profile) => (
-          <button key={profile.key} className={`msheet__row${runProfileKey === profile.key ? ' msheet__row--on' : ''}`} onClick={() => setRunProfile(provider, profile.key)}>
-            <span className="msheet__rowlabel">{profile.label}</span>
-            <span className="msheet__rowsub">{profile.description}</span>
-          </button>
-        ))}
+      <div className="msheet__scroll">
+      <div className="msheet__head">New runs use</div>
+      <div className="mrun__body">
+        <RunChoice provider={provider} profileKey={profileKey} onProvider={(next) => { setProvider(next); readyProvider(next) }} onProfile={(key) => setProfile(provider, key)} />
+        <PlanUsage provider={provider} profileKey={profileKey} />
       </div>
       <div className="msheet__head">Ask model</div>
       <div className="msheet__list msheet__list--tight">
@@ -70,6 +59,7 @@ export function PrefsSheet({ open, model, style, provider, providers, onModel, o
           <span className="msheet__rowlabel">Switch to {readTheme() === 'dark' ? 'light' : 'dark'}</span>
           <span className="msheet__rowsub">shared with the desktop app</span>
         </button>
+      </div>
       </div>
     </Sheet>
   )

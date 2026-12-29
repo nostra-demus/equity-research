@@ -6,9 +6,16 @@ import { CHAT_MODELS, CHAT_MODEL_STORAGE_KEY, chatModelChoices, chatModelLabel, 
 
 assert.equal(CHAT_MODELS.filter((choice) => choice.provider === 'claude').length, 3)
 assert.deepEqual(CHAT_MODELS.filter((choice) => choice.provider === 'codex').map((choice) => choice.label), [
-  'GPT-5.6 Sol', 'GPT-5.6 Terra', 'GPT-5.6 Luna',
-])
-assert.equal(chatModelLabel('codex:gpt-5.6-sol'), 'GPT-5.6 Sol')
+  'GPT Sol', 'GPT Terra', 'GPT Luna',
+], 'until the server names the exact model, no version is claimed')
+assert.equal(chatModelLabel('codex:gpt-5.6-sol'), 'GPT Sol')
+const namedRead = normalizeChatModelsRead({
+  models: ['opus', 'codex:gpt-5.6-sol'], defaultModel: 'opus',
+  labels: { opus: 'Opus 5.6', 'codex:gpt-5.6-sol': 'GPT-6.2 Sol', haiku: 'Haiku 5.5', sonnet: 7 },
+})!
+assert.deepEqual(namedRead.labels, { opus: 'Opus 5.6', 'codex:gpt-5.6-sol': 'GPT-6.2 Sol' }, 'only admitted choices are named')
+assert.deepEqual(chatModelChoices(namedRead.models, namedRead.labels).map((choice) => choice.label), ['Opus 5.6', 'GPT-6.2 Sol'],
+  'a saved choice shows the exact model it means today, not the one it was first saved with')
 assert.equal(chatModelLabel('retired-model'), 'retired-model', 'saved unknown ids stay visible rather than being mislabeled')
 assert.deepEqual(normalizeChatModelsRead({ models: ['sonnet', 'codex:gpt-5.6-sol'], defaultModel: 'codex:gpt-5.6-sol' }), {
   models: ['sonnet', 'codex:gpt-5.6-sol'], defaultModel: 'codex:gpt-5.6-sol',
