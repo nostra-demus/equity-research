@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T17:14:06Z",
+  "generated_at": "2026-12-29T17:15:52Z",
   "inbox": [
     {
       "inbox_id": "INB-20261229-632",
@@ -831,6 +831,55 @@
           "name": "Manuka Resources",
           "ticker": "MKR",
           "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-634",
+      "headline": "Surf Air to Buy Private Aviation Payments Platform Tuvoli in Software Push",
+      "headline_en": null,
+      "url": "https://www.benzinga.com/m-a/26/12/64483449/surf-air-to-buy-private-aviation-payments-platform-tuvoli-in-software-push",
+      "source_name": "Benzinga",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T17:05:50Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Surf Air to buy private payments platform Tuvoli; the headline gives no deal value, and the target is private, so the size and effect are not yet known.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Surf Air to buy private payments platform Tuvoli; the headline gives no deal value, and the target is private, so the size and effect are not yet known.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 58,
+      "rank_factors": {
+        "materiality": 58,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 27,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Surf Air Mobility",
+          "ticker": "SRFM",
+          "listing_country": "US"
         }
       ],
       "size_bucket": "small",
@@ -1907,55 +1956,6 @@
           "name": "Kingdom Holding",
           "ticker": "4280",
           "listing_country": "SA"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-294",
-      "headline": "‎Care sees 4-5% revenue dip on tariff revision",
-      "headline_en": null,
-      "url": "https://www.argaam.com/en/article/articledetail/id/1964251",
-      "source_name": "Argaam — Main News (English)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T09:49:00Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Company issued a quantified guidance cut of 4-5% revenue decline due to tariff revisions.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Company issued a quantified guidance cut of 4-5% revenue decline due to tariff revisions.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Care",
-          "ticker": null,
-          "listing_country": null
         }
       ],
       "size_bucket": "mid",
@@ -370836,9 +370836,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 19972,
-    "news_picked_today": 1565,
-    "news_dropped_today": 12806
+    "news_seen_today": 19996,
+    "news_picked_today": 1567,
+    "news_dropped_today": 12828
   },
   "book_momentum": {
     "live_count": 8,
