@@ -7,7 +7,7 @@
 import assert from 'node:assert/strict'
 import type { WatchMessage, WatchRow } from './types'
 import { shortDay } from './format'
-import { dateParts, dateWords, emailWords, gapWords, hasResearchPrice, messageSignal, priceItemText, quoteNote, rowSignal, rowStatus, shortDate, sortRows, waitingParts } from './watchStatus'
+import { dateWords, emailWords, gapWords, hasResearchPrice, messageSignal, priceItemText, quoteNote, researchSaysBuy, rowSignal, rowStatus, shortDate } from './watchStatus'
 
 let passed = 0
 function check(name: string, fn: () => void): void {
@@ -120,17 +120,6 @@ check("a message's signal is its leading item's; the first-day summary is a summ
   assert.deepEqual(pick(messageSignal(msg('summary', 'already_there', 'Switched on'))), ['Summary', 'grey'])
 })
 
-check('most urgent first, then nearest its line, then by ticker', () => {
-  const rows = [
-    row('ZZZ', { watch: watch('waiting', -3) }),
-    row('BBB', { watch: watch('check_now') }),
-    row('AAA', { watch: watch('waiting', -20) }),
-    row('WWW', { watch: watch('warning') }),
-    row('CCC', { watch: watch('waiting', -3) }),
-  ]
-  assert.deepEqual(sortRows(rows).map((r) => r.ticker), ['WWW', 'BBB', 'CCC', 'ZZZ', 'AAA'])
-})
-
 check('a distance is said in words, never left as a sign', () => {
   assert.equal(gapWords(-4.23), 'must fall 4.2%')
   assert.equal(gapWords(0), 'at it')
@@ -139,13 +128,11 @@ check('a distance is said in words, never left as a sign', () => {
   assert.equal(gapWords(Number.NaN), null)
 })
 
-check('what a name waits for, and when its next date is — each a label and the value that answers it', () => {
-  assert.deepEqual(waitingParts(row('A', { watch: watch('waiting', -13) })), { label: 'Buy price', value: 'USD 190–200 · must fall 13%' })
-  assert.equal(waitingParts(row('A')), null)
+check('a buy call is named as one, and a date says how far off it is', () => {
   const buyCall = row('A', { watch: { ...watch('waiting')!, plan: { state: 'ready', detail: '', run_root: 'analyses/A_2026-09-10', decision: 'Buy', decision_date: '2026-09-10', items: [], left_out: [], reader: null } } })
-  assert.deepEqual(waitingParts(buyCall), { label: 'Research says buy', value: 'only its warnings are watched' })
-  assert.deepEqual(dateParts({ label: 'Q2 FY27 results', date: '2026-10-21', days_to: 36, estimated: true }), { label: 'Q2 FY27 results', value: '~21 Oct · in 36 days' })
-  assert.equal(dateParts(null), null)
+  assert.deepEqual([researchSaysBuy(buyCall), researchSaysBuy(row('A'))], [true, false])
+  assert.equal(dateWords({ label: 'Q2 FY27 results', date: '2026-10-21', days_to: 36, estimated: true }), 'Q2 FY27 results · ~21 Oct · in 36 days')
+  assert.equal(dateWords(null), null)
   assert.equal(dateWords({ label: 'Q3 results', date: '2026-11-03', days_to: 0 }), 'Q3 results · 3 Nov · today')
   assert.equal(dateWords({ label: 'Q3 results', date: '2026-11-03', days_to: 12 }), 'Q3 results · 3 Nov · in 12 days')
   assert.equal(dateWords({ label: 'Q2 FY27 results', date: '2026-10-21', days_to: 36, estimated: true }), 'Q2 FY27 results · ~21 Oct · in 36 days', 'an estimated day is marked, as the research wrote it')

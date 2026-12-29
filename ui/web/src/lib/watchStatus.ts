@@ -108,16 +108,6 @@ export function rowStatus(row: WatchRow): WatchStatusWord {
 
 export const statusRank = (s: WatchStatusWord): number => STATUS_ORDER.indexOf(s)
 
-/** Most urgent first; within a status, the name nearest its line; then by ticker, so the list never shuffles. */
-export function sortRows(rows: WatchRow[]): WatchRow[] {
-  const gap = (r: WatchRow) => {
-    const g = r.watch?.next_line?.gap_pct
-    return typeof g === 'number' && Number.isFinite(g) ? Math.abs(g) : Number.POSITIVE_INFINITY
-  }
-  return [...rows].sort((a, b) =>
-    statusRank(rowStatus(a)) - statusRank(rowStatus(b)) || gap(a) - gap(b) || a.ticker.localeCompare(b.ticker))
-}
-
 export function formatPrice(v: number): string {
   if (!Number.isFinite(v)) return '—'
   return Number.isInteger(v)
@@ -150,23 +140,9 @@ export function quoteNote(q: { as_of_is_close: boolean; delayed?: boolean; stale
   return [head, q.delayed ? 'delayed' : null, q.stale ? 'not current' : null].filter(Boolean).join(' · ')
 }
 
-/** What a name is waiting for, as a label and the value that answers it — its nearest price, else what the
- *  research is waiting to see. The table shows the value, with its label quiet above it. */
-export function waitingParts(row: WatchRow): { label: string; value: string } | null {
-  const w = row.watch
-  if (!w) return null
-  if (w.next_line) {
-    const g = gapWords(w.next_line.gap_pct)
-    return { label: w.next_line.label, value: `${w.next_line.text}${g ? ` · ${g}` : ''}` }
-  }
-  for (const i of w.plan?.items ?? []) if (i.kind === 'waiting_for') return { label: 'Waiting to see', value: i.text }
-  if (BUY_CALLS.has(w.plan?.decision ?? '')) return { label: 'Research says buy', value: 'only its warnings are watched' }
-  return null
-}
-
-/** The next date as a label and the value under it: "Q2 FY27 results" over "~21 Oct · in 36 days". A day the
- *  research only estimates is marked, as the research wrote it ("~21-Oct-2026"). */
-export function dateParts(d: { label: string; date: string; days_to: number; estimated?: boolean } | null | undefined): { label: string; value: string } | null {
+/** The next date as a label and its value: "Q2 FY27 results" and "~21 Oct · in 36 days". A day the research only
+ *  estimates is marked, as the research wrote it ("~21-Oct-2026"). */
+function dateParts(d: { label: string; date: string; days_to: number; estimated?: boolean } | null | undefined): { label: string; value: string } | null {
   if (!d) return null
   const when = d.days_to === 0 ? 'today' : d.days_to === 1 ? 'tomorrow' : `in ${d.days_to} days`
   return { label: d.label, value: `${d.estimated === true ? '~' : ''}${shortDate(d.date)} · ${when}` }
@@ -175,6 +151,7 @@ export function dateParts(d: { label: string; date: string; days_to: number; est
 /** Buy calls, as the server names them (watch/plan.ts BUY_NOW_DECISIONS): after one "buy now" message only
  *  their warnings are watched, so the row says so instead of showing nothing to wait for. */
 const BUY_CALLS = new Set(['Strong Buy', 'Buy', 'Starter Position Only'])
+export const researchSaysBuy = (row: WatchRow): boolean => BUY_CALLS.has(row.watch?.plan?.decision ?? '')
 
 /** One spelling of a date across the cockpit. This used to format on its own and print "16 Sept" beside
  *  shortDay's "16 Sep" — the same month, two ways, in one panel. */

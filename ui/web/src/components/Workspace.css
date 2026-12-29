@@ -39,28 +39,27 @@
 .workspace .chatpanel { z-index: 2; }
 
 /* Titles, close controls and toolbars get separate space. Toolbars wrap as the PANEL gets narrower. */
-.reader__head, .workspace .chatpanel__head {
+.workspace .chatpanel__head {
   display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; flex: none;
   padding: 16px 20px 12px; align-items: start;
 }
-.reader__heading, .chatpanel__heading { min-width: 0; }
-.reader__title { flex-wrap: wrap; row-gap: 6px; }
-.reader__titletext { overflow-wrap: anywhere; }
-.reader__close, .chatpanel__close { grid-column: 2; grid-row: 1; }
-.reader__actions, .chatpanel__actions {
+.chatpanel__heading { min-width: 0; }
+.chatpanel__close { grid-column: 2; grid-row: 1; }
+.chatpanel__actions {
   grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0;
   position: relative;
 }
 .reader__actions .btn, .chatpanel__actions .btn { white-space: nowrap; padding-inline: 10px; }
 /* Anchor every dropdown to its toolbar, so the first/last control cannot open it outside the panel. */
 .reader__actions > div, .chatpanel__actions > div { position: static !important; }
-.reader__actions .dlmenu, .chatpanel__actions .dlmenu {
+.chatpanel__actions .dlmenu {
   top: calc(100% + 6px); left: 0; right: auto; min-width: min(286px, 100%); max-width: 100%;
   max-height: min(440px, 50dvh); overflow-y: auto; overscroll-behavior: contain;
 }
 .reader__body, .chatpanel__thread { min-width: 0; min-height: 0; overscroll-behavior: contain; overflow-x: hidden; }
 .reader__body { padding: 24px clamp(20px, 3vw, 48px) 48px; }
-.reader__body > .md { max-width: 960px; margin-inline: auto; }
+.reader__body > * { max-width: 960px; margin-inline: auto; }
+.reader__body > .out__embed { max-width: none; }
 .reader .md, .chatpanel .md, .chatmsg { overflow-wrap: anywhere; }
 .reader .md table, .chatpanel .md table { display: block; overflow-x: auto; overscroll-behavior-inline: contain; }
 .reader .md :is(th, td), .chatpanel .md :is(th, td) { min-width: 140px; vertical-align: top; }
@@ -74,7 +73,7 @@
   .workspace__hint { display: none; }
   .workspace__nav { padding-inline: 8px; }
   .workspace__tab { padding-inline: 10px; }
-  .reader__head, .workspace .chatpanel__head { padding-inline: 16px; }
+  .workspace .chatpanel__head { padding-inline: 16px; }
 }
 @media (hover: hover) and (pointer: fine) {
   .workspace__tab:hover { background: var(--surface-3); color: var(--text); }

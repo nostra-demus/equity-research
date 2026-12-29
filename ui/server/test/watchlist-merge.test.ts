@@ -11,6 +11,7 @@ process.env.ENGINE_ACTIVITY_LOG_DISABLED = '1'
 import assert from 'node:assert/strict'
 import {
   fingerprintEngineRow,
+  lastLook,
   listingKey,
   makeListing,
   mergeWatchlist,
@@ -273,6 +274,26 @@ await check('the key the acknowledge route derives is byte-identical to the row 
   // row keyed "GBP" rather than writing under a key nobody reads. (Pence vs pounds is settled by the major
   // unit divisor in equity-quote, not by this key — the key must not split one listing in two.)
   assert.equal(listingKey('BP.L', 'GBp'), makeListing({ ticker: 'BP.L', currency: 'GBP' }).listing_key)
+})
+
+await check('a name says when it was last looked at, from the reviews and not from the sizing file', () => {
+  const listing = makeListing({ ticker: 'BG', currency: 'USD' })
+  const bunge: StandingCall = {
+    ticker: 'BG', currency: 'USD', run_root: 'analyses/BG_2026-06-01', decision_date: '2026-06-01', latest_review_date: '2026-12-09',
+    latest_action_now: { label: 'Keep watching' }, next_checkpoint: { due_date: '2027-06-01', status: 'upcoming' },
+    latest_review_price: { value: 88.39, on: '2026-12-09' },
+  }
+  assert.deepEqual(lastLook([bunge], listing, '2026-12-29'), {
+    on: '2026-12-09', said: 'Keep watching', price: { value: 88.39, currency: 'USD', on: '2026-12-09' }, next: { on: '2027-06-01', overdue: false },
+  })
+  assert.equal(lastLook([{ ...bunge, currency: 'INR' }], listing, '2026-12-29'), null, 'the same symbol in another currency is another company')
+  assert.deepEqual(lastLook([{ ticker: 'BG', run_root: 'analyses/BG_2026-06-01', decision_date: '2026-06-01' }], listing, '2026-12-29'), { on: '2026-06-01', said: null, price: null, next: null },
+    'a call with no review was last looked at the day it was made')
+  const asked = { ...bunge, latest_next_check: { date: '2026-11-30' } }
+  assert.deepEqual(lastLook([asked], listing, '2026-11-29')?.next, { on: '2026-11-30', overdue: false }, 'the day the last review asked for comes before the calendar from the day of the call')
+  assert.deepEqual(lastLook([asked], listing, '2026-12-29')?.next, { on: '2026-11-30', overdue: true }, 'and it is late once it has passed')
+  assert.deepEqual(lastLook([{ ...bunge, latest_next_check: { date: null } }], listing, '2026-12-29')?.next, { on: '2027-06-01', overdue: false }, 'a next check with no day falls back to the calendar')
+  assert.equal(lastLook([], listing, '2026-12-29'), null, 'a name nobody researched was never looked at')
 })
 
 console.log(`\nwatchlist-merge.test.ts: ${passed} passed`)

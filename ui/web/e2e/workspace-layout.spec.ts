@@ -121,6 +121,44 @@ test('navigation can open another tool then bring its document forward without c
   expect(memory.y).toBeGreaterThanOrEqual(top.y + top.height)
 })
 
+test('a thesis opens on its decision, one part at a time, with the run notes at the end', async ({ page }) => {
+  await page.route('**/api/**', (route) => {
+    const url = decodeURIComponent(route.request().url())
+    if (url.includes('/output/decision')) return route.fulfill({ json: { run_root: 'analyses/ACME_2026-07-25', decision: 'Avoid', confidence_score: 12 } }) // edited on disk, not published
+    if (url.includes('/calls/decision')) return route.fulfill({ json: { run_root: url.includes('ACME') ? 'analyses/ACME_2026-07-25' : 'analyses/OTHER_2026-01-01', company_name: 'Acme Corporation',
+      decision: 'Watchlist', suggested_action: 'Wait for a lower price.', confidence_score: 61, currency: 'USD', entry_price: 100,
+      scenarios: [{ label: 'Bull', probability: 30, price_target: 130 }, { label: 'Base', probability: 40, price_target: 105 }, { label: 'Bear', probability: 30, price_target: 70 }] } })
+    if (url.includes('final_thesis.md')) return route.fulfill({ json: { path: 'x', markdown: '# ACME — Investment Dossier (2026-07-25)\n\nAcme makes anvils.\n\nRun date: 2026-07-25 | Modules: earnings\n\n## Table of Contents\n\n- Part I\n\n'
+      + '# PART I — INVESTMENT COMMITTEE DECISION\n\nThe first part. ' + 'More detail.\n\n'.repeat(80) + '# PART II — CROSS-CUTTING ANALYSIS\n\nThe second part. ' + 'More detail.\n\n'.repeat(80) + 'Its last line.' } })
+    return route.fulfill({ status: 503, json: { error: 'Fixture: service unavailable' } })
+  })
+  await page.setViewportSize({ width: 1440, height: 900 })
+  const open = (path: string, title: string) => page.evaluate(async ([p, t]) => { const { useStore } = await import('/src/lib/store.ts'); useStore.getState().openCallFile(p, t) }, [path, title])
+  await open('analyses/ACME_2026-07-25/final_thesis.md', 'Investment Thesis — ACME')
+  const reader = page.getByRole('region', { name: 'Report', exact: true })
+  await expect(reader.locator('.reader__title')).toHaveText('Acme CorporationInvestment thesis · 25 Jul 2026')
+  const card = reader.getByRole('region', { name: 'The call' })
+  await expect(card.getByRole('heading', { name: 'Watchlist' }), 'the published call, like the published text under it').toBeVisible()
+  await expect(card.getByRole('img')).toHaveAttribute('aria-label', /Price at the call: \$100/)
+  await expect(reader.getByText('Acme makes anvils.')).toBeVisible()
+  await expect(reader.getByText('Run date: 2026-07-25')).toBeHidden()
+  await expect(reader.getByText('Table of Contents')).toHaveCount(0)
+  await reader.locator('.reader__body').evaluate((el) => { el.scrollTop = el.scrollHeight })
+  await reader.getByRole('button', { name: 'Next: Whole picture' }).click()
+  await expect(reader.getByText('Its last line.')).toBeAttached()
+  const row = (await reader.locator('.reader__parts').boundingBox())!, first = (await reader.getByText('The second part.').boundingBox())!
+  expect(first.y).toBeGreaterThanOrEqual(row.y + row.height - 1)
+  expect(first.y, 'a part opens at its first line, under the row of parts').toBeLessThan(row.y + row.height + 40)
+  await expect(reader.getByRole('button', { name: 'Whole picture', exact: true })).toHaveAttribute('aria-current', 'true')
+  await reader.getByText('How this report was made').click()
+  await expect(reader.getByText('Run date: 2026-07-25')).toBeVisible()
+
+  // a record that belongs to another run is never drawn on this report
+  await open('analyses/WIDGET_2026-07-25/final_thesis.md', 'Investment Thesis — WIDGET')
+  await expect(reader.locator('.reader__title')).toHaveText('WIDGETInvestment thesis · 25 Jul 2026')
+  await expect(reader.getByRole('region', { name: 'The call' })).toHaveCount(0)
+})
+
 test('shared shell uses the same bounded panels in light and derived swarm themes', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   for (const swarm of ['research', 'commodity', 'screener']) {

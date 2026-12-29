@@ -30,7 +30,7 @@ export function reportIntegrityView(markdown: string): ReportIntegrityView {
 
   const quoted = lines.slice(1, end).map((line) => line.replace(/^> ?/, ''))
   const details = quoted.join('\n').trim()
-  const hasResolution = /(?:Resolve the flagged items|Resolve the remaining verification findings)/.test(details)
+  const hasResolution = /\bResolve the (?:flagged|remaining)\b/.test(details)
   const cleanBoundary = end === lines.length || lines[end].trim() === ''
   if (!details || !hasResolution || !cleanBoundary) return { body: markdown, warning: null }
 
