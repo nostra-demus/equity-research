@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T21:53:10Z",
+  "generated_at": "2026-12-29T21:54:56Z",
   "inbox": [
     {
       "inbox_id": "INB-20261229-662",
@@ -327163,6 +327163,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-b2e158570d6f",
+      "idea_version": "IDEAV-d46baf5dd9afcf0e",
+      "idea_version_started_at": "2026-12-29T21:53:43Z",
+      "ticker": "JNJ",
+      "company": "Johnson & Johnson",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The $5.5 billion settlement for ovarian cancer litigation represents a significant cash outflow that will weigh on near-term free cash flow and potentially increase the company's legal risk premium.",
+      "why_now": "The settlement was announced on 2026-12-29, creating immediate pressure on the stock as the market digests the magnitude of the payout.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 64,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 18,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-dc2e0ace64c2"
+      ],
+      "primary_source_event_id": "EVT-dc2e0ace64c2",
+      "source_headlines": [
+        "J&J Will Pay At Least $5.5 Billion To Settle Ovarian Cancer Lawsuits"
+      ],
+      "source_headline": "J&J Will Pay At Least $5.5 Billion To Settle Ovarian Cancer Lawsuits",
+      "source_url": "https://www.forbes.com/sites/maryroeloffs/2026/12/29/jj-will-pay-at-least-55-billion-to-settle-ovarian-cancer-lawsuits/",
+      "source_name": "Forbes",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-29T21:09:15Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-29T21:53:43Z",
+      "updated_at": "2026-12-29T21:53:43Z",
+      "decay_at": "2026-12-31T09:09:15Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-b9aeb42ab704",
       "idea_version": "IDEAV-eee3dfe84eab98da",
       "idea_version_started_at": "2026-12-29T17:38:04Z",
@@ -370946,8 +371016,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3755,
-    "live_count": 43,
+    "surfaced_total": 3756,
+    "live_count": 44,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
