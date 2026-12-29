@@ -8,11 +8,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useStore } from '../../lib/store'
 import { HypePlot } from './HypePlot'
+import { AgreementBar, AgreementCounts } from './AgreementBar'
 import { COMPANY_SIDE_GLYPH, COMPANY_SIDE_LABEL, SectorMap } from './SectorMap'
 import { companyRowIndex, mapRowKey } from '../../lib/sectorMap'
 import { clickGlide, foldedCount, sourceNames, stanceLine, STANCE_LABEL, viewsBySourceKind, type SourceViews, type ViewGroup } from '../../lib/themeDesk'
 import {
-  CATEGORY_LABEL, CONSENSUS_LABEL, CONSENSUS_MEANING, HYPE_PHASE_LABEL, TIME_TO_PLATEAU_LABEL, formatLooseDate,
+  CATEGORY_LABEL, CONSENSUS_COUNTING_NOTE, CONSENSUS_LABEL, CONSENSUS_MEANING, HYPE_PHASE_LABEL, TIME_TO_PLATEAU_LABEL, formatLooseDate,
   type InvestorTheme, type ThemeBoard, type ThemeTally, type ViewStance,
 } from '../../../../shared/theme-board'
 
@@ -83,7 +84,7 @@ function ViewGroupBlock({ group, filter }: { group: ViewGroup; filter: 'all' | V
         <span className="treader__groupmeta">{group.sources.length} {group.sources.length === 1 ? 'source' : 'sources'} · {stanceLine(group)}</span>
       </h4>
       {!group.countsTowardLabel && (
-        <p className="treader__note">Venture capital firms invest in private companies, not listed markets. Their views are shown here apart from the others and do not count toward this theme's label.</p>
+        <p className="treader__note">Venture capital firms invest in private companies, not listed markets. Their views are shown here apart from the others. They cannot lift this theme’s label, but one that disagrees or is in two minds counts against it.</p>
       )}
       <ul className="treader__sources">{shown.map((entry) => <SourceCard key={entry.source.source_id} entry={entry} />)}</ul>
       {foldable && (
@@ -138,8 +139,8 @@ export function ThemeReader({ board, theme, number, tally, numbers, tallies, pre
   const filters: { id: 'all' | ViewStance; label: string; n: number }[] = [
     { id: 'all', label: 'Everyone', n: tally.sources },
     { id: 'supports', label: 'Agree', n: tally.supports },
-    { id: 'challenges', label: 'Disagree', n: tally.challenges },
     { id: 'mixed', label: 'In two minds', n: tally.mixed },
+    { id: 'challenges', label: 'Disagree', n: tally.challenges },
   ]
 
   return (
@@ -151,13 +152,19 @@ export function ThemeReader({ board, theme, number, tally, numbers, tallies, pre
         <dl className="treader__facts">
           <div>
             <dt>How widely held</dt>
-            <dd><span className={`tdesk__label tdesk__label--${theme.consensus}`}>{CONSENSUS_LABEL[theme.consensus]}</span> {CONSENSUS_MEANING[theme.consensus]}</dd>
+            <dd className="treader__held">
+              <span className="treader__heldtop">
+                <span className={`tdesk__label tdesk__label--${theme.consensus}`}>{CONSENSUS_LABEL[theme.consensus]}</span>
+                <AgreementBar tally={tally} size="full" />
+              </span>
+              <AgreementCounts tally={tally} />
+              <span className="treader__heldwhy">{CONSENSUS_MEANING[theme.consensus]}{tally.venture > 0 && ` ${CONSENSUS_COUNTING_NOTE}`}</span>
+            </dd>
           </div>
           <div>
             <dt>Who we read on it</dt>
             <dd>
               {tally.sources} {tally.sources === 1 ? 'source' : 'sources'}: {tally.publicMarket} public-market{tally.venture ? `, ${tally.venture} venture capital` : ''}.
-              {' '}{stanceLine(tally)}.
             </dd>
           </div>
           <div>

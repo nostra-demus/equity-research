@@ -34,7 +34,7 @@ export function ThemeSourcesView({ board, groups, counts, refreshCommand }: {
         <section key={g.kind} className="tsources__group" aria-label={g.label}>
           <h3>{g.label} <span>{g.read} of {g.rows.length} read</span></h3>
           {!isPublicMarketKind(g.kind) && (
-            <p className="treader__note">Venture capital firms invest in private companies, not listed markets. Their views appear in each theme apart from the others and do not count toward a theme’s label.</p>
+            <p className="treader__note">Venture capital firms invest in private companies, not listed markets. Their views appear in each theme apart from the others and can never lift a theme’s label.</p>
           )}
           <ul className="tsources__rows">
             {g.rows.map((r) => (

@@ -237,7 +237,20 @@ in the pane, then the companies the sources name inside that theme.
   ✕ Disagrees, ≈ In two minds), never colour alone. Inside each group the sources that disagree or
   are in two minds are listed first and are never folded, however many there are: the "Show all" fold
   keeps every one of them and can only tuck away agreement (`foldedCount`). Venture capital firms are their own
-  group, with a note that they do not count toward the theme's label.
+  group, with a note that they cannot lift the theme's label and that their pushback counts against it.
+- **The agreement label follows the balance of views, and a bar of the same counts sits beside it.**
+  Four labels, each its own word and its own look: "Widely agreed" (solid chip), "Mostly agreed"
+  (outline in the same colour), "Divided" (amber wash), "Early" (blue wash). The board carries the
+  label; the publish gate derives it from the views (THEME_BOARD.md §3), and the screen never works it
+  out again, so there is one rule in one place. Beside every label is the agreement bar
+  (`AgreementBar.tsx`): one stacked bar, always agree, then in two minds, then disagree, each part as
+  long as its share of the sources, every source counted once (`themeTally`). The order carries the
+  meaning, so it reads without colour; the counts are its label for a screen reader and are printed
+  under it on the theme page. A part that is drawn keeps a least width, so one dissenter among thirty
+  is still seen. In the left bar the bar comes first and is the same width on every row, so the bars
+  read down the list as one column. Why it exists: the first label was "Disputed" on 18 of 22 themes,
+  including one where 21 sources agreed and 3 disagreed. A label that is the same on nearly every row
+  carries no information (the owner's words, 2026-12-29: "Visually it should be obvious").
 - **The run view is still reachable, and the store decides when it shows.** The desk keeps no
   navigation state of its own. It reads the store's with the tabbed stage's own precedence (company,
   then event, then the landing, then the run view), and the themes stand where that stage puts its
