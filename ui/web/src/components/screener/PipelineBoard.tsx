@@ -1,15 +1,19 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useId, useMemo, useState, type ReactNode } from 'react'
 import { motion } from 'framer-motion'
+import { bookRows, bookSummary, dueLabel, dueRead, dueWords, groupByDue, lateFraction, staleSpan } from '../../lib/bookDue'
 import { displayHeadline, originalHeadline, plainRoute } from '../../lib/plain'
 import { useStore } from '../../lib/store'
 import type { BoardThesis } from '../../lib/types'
 import { BookHealth, CheckpointTimeline, ConvictionStrip, convDir } from './ConvictionCard'
-import { BookFilters, type BookRow, bookComparator, bookFiltersActive, emptyBookFilters, matchesBookFilters } from './BookFilters'
+import { BookFilters, type BookRow, bookComparator, bookFiltersActive, emptyBookFilters, matchesBookFilters, rowHeadline } from './BookFilters'
+import './booklist.css'
 
-// "Recent runs" — the screener's live book. Every event you put through the checks becomes an idea
-// card, ranked by conviction, filterable + sortable. One click reopens the full analysis; "Replay"
-// drops the run back onto the board. Reads ONLY the canonical board index. The triage → idea funnel
-// this panel used to host now lives as ONE unified stream on the left (the Events rail).
+// The ideas we are tracking (the Activity drawer of the screener). Every event put through the checks is
+// one compact row, grouped by where it stands against its next check: late (missed in the last 30 days,
+// the only red on the page), on time, and gone stale (missed longer ago, cleared in one click). Events
+// that did not become a tracked idea sit folded under the list. A row opens the idea; "See the check"
+// opens the event's check on the board. Reads ONLY the canonical board index (DESIGN.md §10, "The tracked
+// ideas list").
 
 // where the human can put an idea by hand (plus "engine" = follow the checks again)
 const MOVE_LANES: { to: 'watchlist' | 'provisional' | 'full_machine'; label: string }[] = [
@@ -19,14 +23,14 @@ const MOVE_LANES: { to: 'watchlist' | 'provisional' | 'full_machine'; label: str
 ]
 const effStatus = (t: BoardThesis) => t.effective_status || t.status
 
-const fmtTs = (s?: string | null) => (s ? s.replace('T', ' ').replace(/:\d\d(\.\d+)?Z?$/, '') : '')
-
-// nicer absolute timestamp for the history list — "Jun 12, 01:39 PM"
-const fmtWhen = (s?: string | null) => {
+// the day an event was checked, "12 Jun"
+const fmtDay = (s?: string | null) => {
   if (!s) return ''
   const d = new Date(s)
-  return isNaN(d.getTime()) ? fmtTs(s) : d.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+  return isNaN(d.getTime()) ? '' : d.toLocaleDateString(undefined, { day: 'numeric', month: 'short' })
 }
+const capFirst = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : s)
+const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
 
 // The score ring — conviction 0–100 as a conic dial, the ring colour encoding which way the idea is
 // moving (teal up, red down, quiet grey while it's still awaiting its first check).
@@ -198,42 +202,15 @@ function ThesisDetail() {
   )
 }
 
-// the stage funnel: an overview + a quick filter. Counts come straight from the board; a zero-count
-// stage is shown but disabled ("none yet", not broken). Clicking the active stage clears back to All.
-function BookFunnel({ counts, stage, onStage }: { counts: Record<string, number>; stage: string; onStage: (s: string) => void }) {
-  const segs = [
-    { key: '', label: 'All', n: counts.signals_total ?? 0 },
-    { key: 'provisional', label: 'Early', n: counts.provisional ?? 0 },
-    { key: 'full_machine', label: 'Strong', n: counts.full_machine ?? 0 },
-    { key: 'handed_off', label: 'Sent', n: counts.handed_off ?? 0 },
-  ]
-  return (
-    <div className="seg bookfunnel" role="group" aria-label="Filter by stage">
-      {segs.map((s) => (
-        <button
-          key={s.key || 'all'}
-          className={`seg__btn${stage === s.key ? ' seg__btn--on' : ''}`}
-          disabled={s.key !== '' && s.n === 0}
-          aria-pressed={stage === s.key}
-          onClick={() => onStage(stage === s.key ? '' : s.key)}
-        >
-          {s.label} <span className="bookfunnel__n">{s.n}</span>
-        </button>
-      ))}
-    </div>
-  )
-}
-
-function SkeletonCards() {
+function SkeletonRows() {
   return (
     <div className="recent recent--skel" aria-hidden="true">
       {[0, 1, 2].map((i) => (
-        <div key={i} className="ideacard ideacard--skeleton">
+        <div key={i} className="bookrow bookrow--skeleton">
           <span className="skel skel--dial" />
-          <div className="ideacard__body">
+          <div className="bookrow__main">
             <span className="skel skel--line skel--w70" />
             <span className="skel skel--line skel--w45" />
-            <span className="skel skel--bar" />
           </div>
         </div>
       ))}
@@ -241,12 +218,42 @@ function SkeletonCards() {
   )
 }
 
-// Every event you've put through the checks. Live ideas rank by conviction (climbing ideas float up);
-// killed/expired ideas drop to the archived tray. The funnel + filter bar narrow BOTH sets.
+// One group of the list: its name, one pill that counts it in words, and at most one action for the group.
+function BookGroup({ title, pill, tone, action, children }: { title: string; pill: string; tone: 'late' | 'quiet'; action?: ReactNode; children: ReactNode }) {
+  const id = useId()
+  return (
+    <section className="bookgroup" aria-labelledby={id}>
+      <div className="bookgroup__head">
+        <h3 className="bookgroup__title" id={id}>{title}</h3>
+        <span className={`bookgroup__pill bookgroup__pill--${tone}`}>{pill}</span>
+        {action}
+      </div>
+      <ul className="bookgroup__rows">{children}</ul>
+    </section>
+  )
+}
+
+// A folded part of the drawer: rows that are on record but not on the list.
+function BookTray({ label, open, onToggle, children }: { label: string; open: boolean; onToggle: () => void; children: ReactNode }) {
+  return (
+    <div className="archived">
+      <button type="button" className="archived__head" onClick={onToggle} aria-expanded={open}>
+        <span className="archived__chev" data-open={open} aria-hidden="true">›</span>
+        {label}
+      </button>
+      {open && <ul className="bookgroup__rows">{children}</ul>}
+    </div>
+  )
+}
+
+// Every event you've put through the checks. Tracked ideas are grouped by where they stand against their
+// next check; ideas the engine closed and ideas you hid wait in their trays. Search, order and the Filter
+// panel narrow every group.
 function RecentChecks({ onOpen, onReplay }: { onOpen: (thesisId: string) => void; onReplay: (sigId: string) => void }) {
   const board = useStore((s) => s.scBoard)
   const restoreConviction = useStore((s) => s.restoreConviction)
   const hideIdea = useStore((s) => s.hideIdea)
+  const hideIdeas = useStore((s) => s.hideIdeas)
   const restoreIdea = useStore((s) => s.restoreIdea)
   const filters = useStore((s) => s.scBookFilters)
   const sort = useStore((s) => s.scBookSort)
@@ -255,26 +262,28 @@ function RecentChecks({ onOpen, onReplay }: { onOpen: (thesisId: string) => void
   const archivedOpen = useStore((s) => s.scBookArchivedOpen)
   const setArchivedOpen = useStore((s) => s.setBookArchivedOpen)
   const [hiddenOpen, setHiddenOpen] = useState(false)
+  // null = not chosen yet: the other events are folded while there are tracked ideas to read first
+  const [otherOpen, setOtherOpen] = useState<boolean | null>(null)
 
-  // hidden ideas (soft-deleted by the human) live in their own tray, out of the live book AND the counts,
+  // hidden ideas (soft-deleted by the human) live in their own tray, out of the list AND the counts,
   // but restorable any time — so a hide is a reversible curation, never a data loss.
-  const { liveAll, archAll, hiddenRows, live, archived, sources, themesAvailable } = useMemo(() => {
-    const tBySig = new Map((board?.theses || []).map((t) => [t.signal_id, t]))
-    const all: BookRow[] = (board?.signals || []).filter((s) => s.processed_at).map((s) => ({ s, t: tBySig.get(s.signal_id) }))
-    const visible = all.filter((r) => !r.s.hidden)
-    const hiddenRows = all.filter((r) => r.s.hidden).sort((a, b) => ((a.s.processed_at || '') < (b.s.processed_at || '') ? 1 : -1))
-    const liveAll = visible.filter((r) => !r.t?.conviction?.archived)
-    const archAll = visible.filter((r) => r.t?.conviction?.archived)
-    const live = liveAll.filter((r) => matchesBookFilters(r, filters)).sort(bookComparator(sort))
-    const archived = archAll.filter((r) => matchesBookFilters(r, filters)).sort((a, b) => ((a.s.processed_at || '') < (b.s.processed_at || '') ? 1 : -1))
-    const sources = [...new Set(visible.map((r) => r.s.source_name).filter(Boolean))].sort() as string[]
-    const themesAvailable = visible.some((r) => (r.s.event_types?.length ?? 0) > 0)
-    return { liveAll, archAll, hiddenRows, live, archived, sources, themesAvailable }
+  const { liveAll, archAll, hiddenRows, groups, archived, sources, themesAvailable } = useMemo(() => {
+    const { live: liveAll, archived: archAll, hidden } = bookRows(board)
+    const newestFirst = (a: BookRow, b: BookRow) => ((a.s.processed_at || '') < (b.s.processed_at || '') ? 1 : -1)
+    const shown = [...liveAll, ...archAll]
+    return {
+      liveAll, archAll,
+      hiddenRows: [...hidden].sort(newestFirst),
+      groups: groupByDue(liveAll.filter((r) => matchesBookFilters(r, filters)).sort(bookComparator(sort))),
+      archived: archAll.filter((r) => matchesBookFilters(r, filters)).sort(newestFirst),
+      sources: [...new Set(shown.map((r) => r.s.source_name).filter(Boolean))].sort() as string[],
+      themesAvailable: shown.some((r) => (r.s.event_types?.length ?? 0) > 0),
+    }
   }, [board, filters, sort])
 
   // loading — the board has never resolved yet (first open). A manual refresh keeps the prior board,
   // so this skeleton only ever shows on first load, never as a flash on refresh.
-  if (!board) return <SkeletonCards />
+  if (!board) return <SkeletonRows />
 
   // truly empty (no checks at all) — gated on UNFILTERED totals so a filter can't trigger it. Hidden
   // ideas still count as "checks you ran", so a book that's been fully hidden shows its tray, not this.
@@ -285,7 +294,7 @@ function RecentChecks({ onOpen, onReplay }: { onOpen: (thesisId: string) => void
           <div className="bookempty__icon" aria-hidden="true">◷</div>
           <div className="bookempty__title">No checks yet</div>
           <div className="bookempty__body">
-            Open a news event on the left of the Screener and press “Run the checks” — every event you run shows up here, ranked by how the idea is holding up, to reopen any time.
+            Open a news event on the left of the Screener and press “Run the checks”. Every event you run shows up here, grouped by how its next check stands, to reopen any time.
           </div>
         </div>
       </div>
@@ -293,168 +302,155 @@ function RecentChecks({ onOpen, onReplay }: { onOpen: (thesisId: string) => void
   }
 
   const active = bookFiltersActive(filters)
+  const tracked = groups.late.length + groups.onTime.length + groups.stale.length
   const archShown = archived.length > 0 && (archivedOpen || active)
-  const nothingMatches = live.length === 0 && archived.length === 0
+  const otherShown = groups.other.length > 0 && (otherOpen ?? (active || tracked === 0))
+  const nothingMatches = tracked + groups.other.length + archived.length === 0
 
-  const card = ({ s, t }: BookRow, archivedCard = false) => {
+  const row = (r: BookRow, kind: 'live' | 'archived' | 'hidden' = 'live') => {
+    const { s, t } = r
     const c = t?.conviction
+    const due = dueRead(r)
+    const headline = rowHeadline(r)
+    const checked = fmtDay(s.processed_at)
+    // one short line under the headline: what is to be checked, or how the event ended
+    const sub = kind === 'archived'
+      ? c?.plain_note || (c?.state === 'expired_unproven' ? 'The window closed without proof.' : 'Killed by its own rule.')
+      : kind === 'hidden'
+        ? [s.source_name, checked && `checked ${checked}`].filter(Boolean).join(' · ')
+        : due.state === 'untracked'
+          ? [capFirst(plainRoute(t?.effective_status || t?.status || s.status).replace(/^watching — /, '')), checked && `checked ${checked}`].filter(Boolean).join(' · ')
+          : due.metric || 'No check is scheduled'
+    // everything else a card used to print lives in the tooltip (DESIGN.md §12, "One row, one line of facts")
+    const facts = [
+      s.source_name, checked && `checked ${checked}`,
+      t?.candidate_count ? count(t.candidate_count, 'company', 'companies') : '',
+      typeof s.materiality_score === 'number' ? `materiality ${s.materiality_score} of 100` : '',
+    ].filter(Boolean).join(' · ')
+    const tip = [originalHeadline(s) || headline, sub, facts].filter(Boolean).join('\n')
+    const text = (
+      <>
+        <span className="bookrow__headline">{headline}</span>
+        <span className="bookrow__sub">{sub}</span>
+      </>
+    )
+    const late = kind === 'live' && (due.state === 'late' || due.state === 'stale')
     const score = c?.edge_score_live ?? t?.edge_score
-    const open = () => t && onOpen(t.thesis_id)
-    const clickable = !!t
-
-    // Plain-English next check date
-    const nc = c?.next_checkpoint
-    const ncDays = nc?.due_at ? Math.round((new Date(nc.due_at).getTime() - Date.now()) / 86_400_000) : null
-    const ncWord = ncDays == null ? null : ncDays === 0 ? 'today' : ncDays > 0 ? `in ${ncDays}d` : `${-ncDays}d overdue`
-    const ncOverdue = ncDays != null && ncDays < 0
-
     return (
-      <div
-        key={s.signal_id}
-        className={`ideacard${archivedCard ? ' ideacard--archived' : ''}`}
-        role={clickable ? 'button' : undefined}
-        tabIndex={clickable ? 0 : undefined}
-        aria-label={clickable ? `Open analysis: ${displayHeadline(s)}` : undefined}
-        onClick={clickable ? open : undefined}
-        onKeyDown={clickable ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open() } } : undefined}
-      >
-        <div className="ideacard__cluster">
-          <EdgeDial score={score} dir={archivedCard ? 'flat' : convDir(c)} size={archivedCard ? 32 : 38} />
-        </div>
-        <div className="ideacard__body">
-          <div className="ideacard__topline">
-            <div className="ideacard__headline" title={originalHeadline(s) || undefined}>{displayHeadline(s)}</div>
-            {t && !archivedCard && (
-              <button className="btn btn--ghost ideacard__replay" onClick={(e) => { e.stopPropagation(); onReplay(s.signal_id) }} title="Show this run playing out on the board">
-                Replay
-              </button>
-            )}
-            {t && archivedCard && (
-              <button className="btn btn--ghost ideacard__replay" onClick={(e) => { e.stopPropagation(); void restoreConviction(t.thesis_id) }} title="Re-open this idea onto the live book">
-                ↩ restore
-              </button>
-            )}
-            {!archivedCard && (
-              <button
-                className="ideacard__hide"
-                onClick={(e) => { e.stopPropagation(); void hideIdea(s.signal_id) }}
-                onKeyDown={(e) => { e.stopPropagation() }}
-                aria-label={`Hide from your book: ${displayHeadline(s)}`}
-                title="Hide this idea from your book — it stays on record; restore any time"
-              >
-                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
-                  <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                </svg>
-              </button>
-            )}
-          </div>
-          {archivedCard ? (
-            <div className="ideacard__note">{c?.plain_note || (c?.state === 'expired_unproven' ? 'The window closed without proof.' : 'Killed by its own rule.')}</div>
-          ) : nc ? (
-            <div className="ideacard__nextplain">
-              <span className={`ideacard__nextlabel${ncOverdue ? ' ideacard__nextlabel--overdue' : ''}`}>
-                next check{ncWord ? ` · ${ncWord}` : ''}
-                {ncOverdue && ' — action required'}
+      <li key={s.signal_id} className={`bookrow bookrow--${kind === 'live' ? due.state : kind}`}>
+        {score == null ? <span className="bookrow__nodial" aria-hidden="true" /> : <EdgeDial score={score} dir={kind === 'live' ? convDir(c) : 'flat'} size={34} />}
+        {t && kind !== 'hidden' ? (
+          <button type="button" className="bookrow__main" onClick={() => onOpen(t.thesis_id)} title={tip}>{text}</button>
+        ) : (
+          <div className="bookrow__main" title={tip}>{text}</div>
+        )}
+        {kind === 'live' && (due.state === 'late' || due.state === 'stale' || due.state === 'ahead') && (
+          <div className="bookrow__due">
+            <span className="bookrow__date">{dueLabel(due.dueAt)}</span>
+            <span className="bookrow__late">{dueWords(due)}</span>
+            {late && (
+              <span className="bookrow__bar" aria-hidden="true">
+                <span className="bookrow__barfill" style={{ ['--late' as any]: lateFraction(due.daysLate, groups.maxDaysLate) }} />
               </span>
-              <span className="ideacard__nextmetric">{nc.metric_name}</span>
-            </div>
-          ) : c && !c.validated ? (
-            <div className="ideacard__nextplain">
-              <span className="ideacard__nextlabel ideacard__nextlabel--await">awaiting first data point</span>
-            </div>
-          ) : null}
-          <div className="ideacard__meta">
-            {s.source_name && <span className="ideacard__src">{s.source_name}</span>}
-            <span>{fmtWhen(s.processed_at)}</span>
-            {t?.candidate_count ? <span>{t.candidate_count} compan{t.candidate_count === 1 ? 'y' : 'ies'}</span> : null}
-            {typeof s.materiality_score === 'number' && (
-              <span className="pcard__chip" title="How material the full check judged this event, 0–100">M {s.materiality_score}</span>
             )}
           </div>
+        )}
+        <div className="bookrow__acts">
+          {kind === 'live' && (
+            <>
+              <button type="button" className="btn btn--ghost bookrow__act" onClick={() => onReplay(s.signal_id)} title="Open this event's check on the board: every step and how it ended">See the check</button>
+              <button type="button" className="btn btn--ghost bookrow__act" onClick={() => void hideIdea(s.signal_id)} aria-label={`Hide: ${headline}`} title="Take this off the list. Nothing is deleted: it waits under Hidden and you can bring it back.">Hide</button>
+            </>
+          )}
+          {kind === 'archived' && t && (
+            <button type="button" className="btn btn--ghost bookrow__act" onClick={() => void restoreConviction(t.thesis_id)} aria-label={`Restore: ${headline}`} title="Re-open this idea onto the list and keep tracking it">Restore</button>
+          )}
+          {kind === 'hidden' && (
+            <button type="button" className="btn btn--ghost bookrow__act" onClick={() => void restoreIdea(s.signal_id)} aria-label={`Restore: ${headline}`} title="Bring this back onto the list">Restore</button>
+          )}
         </div>
-        {clickable && !archivedCard && <span className="ideacard__chev" aria-hidden="true">›</span>}
-      </div>
+      </li>
     )
   }
 
+  const ahead = groups.onTime.filter((r) => dueRead(r).state === 'ahead').length
+  const undated = groups.onTime.length - ahead
   return (
     <>
       <div className="bookctl">
-        <BookFunnel counts={board.counts || {}} stage={filters.stage} onStage={(st) => setFilters({ ...filters, stage: st })} />
-        <BookFilters value={filters} onChange={setFilters} sort={sort} onSortChange={setSort} sources={sources} themesAvailable={themesAvailable} />
+        <BookFilters value={filters} onChange={setFilters} sort={sort} onSortChange={setSort} sources={sources} themesAvailable={themesAvailable} counts={board.counts || {}} />
       </div>
-      <div className="recent">
+      <div className="recent booklist">
         <BookHealth m={board.book_momentum} />
-        {active ? (
-          <div className="recent__count">
-            Showing {live.length} of {liveAll.length} live idea{liveAll.length === 1 ? '' : 's'}
-            {archAll.length ? ` · ${archived.length} of ${archAll.length} archived` : ''}
-          </div>
-        ) : (
-          <div className="recent__lead">Your live book — ideas ranked by how strongly they’re holding up. Open one to re-read it, or replay it on the board.</div>
-        )}
 
         {nothingMatches && active && (
           <div className="bookempty bookempty--filtered">
-            <div className="bookempty__title">No ideas match these filters</div>
-            <div className="bookempty__body">Loosen or clear the filters to see your whole book.</div>
-            <button className="btn btn--ghost" onClick={() => setFilters(emptyBookFilters())}>clear filters</button>
+            <div className="bookempty__title">Nothing matches</div>
+            <div className="bookempty__body">The search or the filters leave no idea to show.</div>
+            <button type="button" className="btn btn--ghost" onClick={() => setFilters(emptyBookFilters())}>Clear search and filters</button>
           </div>
         )}
 
-        {live.map((r) => card(r))}
+        {groups.late.length > 0 && (
+          <BookGroup title="Late" tone="late" pill={`${groups.late.length} missed in the last 30 days`}>
+            {groups.late.map((r) => row(r))}
+          </BookGroup>
+        )}
+        {groups.onTime.length > 0 && (
+          <BookGroup title="On time" tone="quiet" pill={[ahead ? `${ahead} not yet due` : '', undated ? `${undated} with no check date` : ''].filter(Boolean).join(', ')}>
+            {groups.onTime.map((r) => row(r))}
+          </BookGroup>
+        )}
+        {groups.stale.length > 0 && (
+          <BookGroup
+            title="Gone stale"
+            tone="quiet"
+            pill={`${groups.stale.length} missed by ${staleSpan(groups.staleRange!)}`}
+            action={
+              <button
+                type="button"
+                className="btn btn--ghost bookgroup__act"
+                onClick={() => void hideIdeas(groups.stale.map((r) => r.s.signal_id))}
+                title="Take these off the list in one go. Nothing is deleted: they wait under Hidden and you can bring any of them back."
+              >
+                {groups.stale.length === 1 ? 'Hide it' : `Hide all ${groups.stale.length}`}
+              </button>
+            }
+          >
+            {groups.stale.map((r) => row(r))}
+          </BookGroup>
+        )}
+
+        {groups.other.length > 0 && (
+          <BookTray open={otherShown} onToggle={() => setOtherOpen(!otherShown)} label={`Other checked events: ${groups.other.length} that ${groups.other.length === 1 ? 'is' : 'are'} not tracked as an idea`}>
+            {groups.other.map((r) => row(r))}
+          </BookTray>
+        )}
 
         {archAll.length > 0 && (
-          <div className="archived">
-            <button className="archived__head" onClick={() => setArchivedOpen(!archivedOpen)} aria-expanded={archShown}>
-              <span className="archived__chev" data-open={archShown}>›</span>
-              {active
-                ? `Archived — ${archived.length} of ${archAll.length} match (kept on record)`
-                : `Archived — ${archAll.length} idea${archAll.length === 1 ? '' : 's'} closed by their own rules (kept on record)`}
-            </button>
-            {archShown && (
-              <div className="archived__list">
-                {archived.map((r) => card(r, true))}
-              </div>
-            )}
-          </div>
+          <BookTray
+            open={archShown}
+            onToggle={() => setArchivedOpen(!archivedOpen)}
+            label={active
+              ? `Archived: ${archived.length} of ${archAll.length} match (kept on record)`
+              : `Archived: ${count(archAll.length, 'idea', 'ideas')} closed by their own rules (kept on record)`}
+          >
+            {archived.map((r) => row(r, 'archived'))}
+          </BookTray>
         )}
 
-        {/* Hidden tray — ideas the human soft-deleted from the book. Kept on record and one-click restorable. */}
+        {/* Hidden tray — ideas the human took off the list. Kept on record and one-click restorable. */}
         {hiddenRows.length > 0 && (
-          <div className="archived hiddenbook">
-            <button className="archived__head" onClick={() => setHiddenOpen(!hiddenOpen)} aria-expanded={hiddenOpen}>
-              <span className="archived__chev" data-open={hiddenOpen}>›</span>
-              Hidden — {hiddenRows.length} idea{hiddenRows.length === 1 ? '' : 's'} you removed (restore any time)
-            </button>
-            {hiddenOpen && (
-              <div className="archived__list">
-                {hiddenRows.map(({ s }) => (
-                  <div key={s.signal_id} className="ideacard ideacard--hidden">
-                    <div className="ideacard__body">
-                      <div className="ideacard__topline">
-                        <div className="ideacard__headline" title={originalHeadline(s) || undefined}>{displayHeadline(s)}</div>
-                        <button className="btn btn--ghost ideacard__replay" onClick={(e) => { e.stopPropagation(); void restoreIdea(s.signal_id) }} title="Restore this idea to your live book">
-                          ↩ restore
-                        </button>
-                      </div>
-                      <div className="ideacard__meta">
-                        {s.source_name && <span className="ideacard__src">{s.source_name}</span>}
-                        <span>{fmtWhen(s.processed_at)}</span>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
+          <BookTray open={hiddenOpen} onToggle={() => setHiddenOpen(!hiddenOpen)} label={`Hidden: ${count(hiddenRows.length, 'idea', 'ideas')} you took off the list (restore any time)`}>
+            {hiddenRows.map((r) => row(r, 'hidden'))}
+          </BookTray>
         )}
       </div>
     </>
   )
 }
 
-// The Recent-runs drawer: the analysis deep-dive when an idea is open, else the live book. Slides in
+// The Activity drawer: the analysis deep-dive when an idea is open, else the tracked-ideas list. Slides in
 // from the right; opened from the top bar, closed with ✕.
 export function PipelineBoard() {
   const board = useStore((s) => s.scBoard)
@@ -465,6 +461,8 @@ export function PipelineBoard() {
   const openThesisDetail = useStore((s) => s.openThesisDetail)
   const scSelectSignal = useStore((s) => s.scSelectSignal)
   const [spin, setSpin] = useState(false)
+  // how the whole book stands, in one line under the title: counted before any search or filter
+  const summary = useMemo(() => (board ? bookSummary(groupByDue(bookRows(board).live)) : ''), [board])
 
   useEffect(() => {
     void refresh()
@@ -486,8 +484,8 @@ export function PipelineBoard() {
     <motion.div className="pipeline" initial={{ opacity: 0, x: '100%' }} animate={{ opacity: 1, x: 0 }} exit={{ x: '100%' }} transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}>
       <div className="pipeline__head">
         <div className="pipeline__titlewrap">
-          <div className="pipeline__title">{detail?.thesis ? 'Analysis' : 'Runs'}</div>
-          <div className="pipeline__sub">{detail?.thesis ? 'one idea, opened up' : 'your live book — every checked event, ranked by how it’s holding up'}</div>
+          <div className="pipeline__title">{detail?.thesis ? 'Analysis' : 'Ideas we are tracking'}</div>
+          <div className="pipeline__sub">{detail?.thesis ? 'one idea, opened up' : summary}</div>
         </div>
         <div className="pipeline__tools">
           <button className={`btn btn--ghost pipeline__refresh${spin ? ' is-spinning' : ''}`} onClick={doRefresh} title="Rebuild from the ledger — pulls in runs that finished since, so nothing you ran is missing">↻</button>

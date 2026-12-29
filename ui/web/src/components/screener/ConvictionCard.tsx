@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api } from '../../lib/api'
+import { checkDue, daysFromNow, dueWords } from '../../lib/bookDue'
 import type { BoardConviction, BookMomentum, ConvictionCheckpoint, ConvictionDetail, ConvictionEventRow, TrajectoryEnum } from '../../lib/types'
 
 // Phase 3 live book — the conviction surface. Reads ONLY the board's engine-owned conviction
@@ -15,13 +16,9 @@ const TRAJ_WORD: Record<TrajectoryEnum, string> = {
   decaying: 'cooling',
 }
 
-// Exported as the single source of truth for "days until an ISO date" (the filter reuses it).
-export function daysUntil(iso: string | null): number | null {
-  if (!iso) return null
-  const t = new Date(iso).getTime()
-  if (isNaN(t)) return null
-  return Math.round((t - Date.now()) / 86_400_000)
-}
+// "Days until an ISO date" for this card and the list's filters. One rounding rule, kept in lib/bookDue,
+// so a row, its filter and its group can never disagree about whether a check is late.
+export const daysUntil = (iso: string | null): number | null => daysFromNow(iso)
 
 function dueWord(iso: string | null): string {
   const d = daysUntil(iso)
@@ -132,9 +129,10 @@ export function NextCheck({ conv }: { conv: BoardConviction }) {
         </span>
       )}
       {conv.stale && (
-        <span className="conv__flag conv__flag--stale" title="A check's due date passed with no result on record — action required.">
-          overdue
-        </span>
+        // red only for a check missed in the last 30 days; an older miss has gone stale and says so quietly
+        checkDue(nc?.due_at).state === 'late'
+          ? <span className="conv__flag conv__flag--stale" title="A check's date passed in the last 30 days with no result on record.">late</span>
+          : <span className="conv__flag conv__flag--quiet" title="A check's date passed more than 30 days ago with no result on record.">gone stale</span>
       )}
       {conv.insufficient && (
         <span className="conv__flag conv__flag--insuff" title="The check ran but no approved source gave the number — we refuse to fake it.">
@@ -243,8 +241,10 @@ export function CheckpointTimeline({ detail }: { detail: ConvictionDetail }) {
   }
 
   const upcomingNode = (c: ConvictionCheckpoint, last: boolean) => {
-    const d = daysUntil(c.due_at)
-    const overdue = d != null && d < 0
+    // red only for a check missed in the last 30 days (the same rule as the list); older misses stay quiet
+    const due = checkDue(c.due_at)
+    const overdue = due.state === 'late'
+    const when = due.state === 'ahead' && due.daysAhead === 0 ? 'today' : dueWords(due)
     const isKill = c.kind === 'kill_metric'
     const tone = overdue ? 'overdue' : isKill ? 'killsoon' : 'soon'
     return (
@@ -254,7 +254,7 @@ export function CheckpointTimeline({ detail }: { detail: ConvictionDetail }) {
           <div className="tl__head">
             <span className="tl__kind">{KIND_LABEL[c.kind] || c.kind}{c.can_kill ? ' ⚠' : ''}</span>
             {isNew(c) && <span className="tl__pill tl__pill--new">new · added {shortDate(c.created_at)}</span>}
-            <span className="tl__date">{c.due_at ? `due ${shortDate(c.due_at)}` : 'no set date'}{d != null ? ` · ${overdue ? 'overdue — action required' : `in ${d}d`}` : ''}</span>
+            <span className="tl__date">{c.due_at ? `due ${shortDate(c.due_at)}` : 'no set date'}{when ? ` · ${when}` : ''}</span>
           </div>
           <div className="tl__metric">
             {c.metric_name}
@@ -295,8 +295,10 @@ function TrackRecordInline({ c }: { c: any }) {
   )
 }
 
-// One "book health" row: book momentum (left) + a hairline + the track record (right). Both keep
-// their honest awaiting/building states. Renders nothing until at least one half has something to say.
+// One "book health" row: book momentum (left) + a hairline + the track record (right). Each half is shown
+// only once it has something MEASURED to say: a book whose ideas were tested at least once, a track record
+// with at least one resolved check. "Awaiting their first checks" and "0 of 10 resolved" are states nobody
+// can act on, and the list's own heading already says how the book stands (DESIGN.md §4).
 export function BookHealth({ m }: { m?: BookMomentum | null }) {
   const [cal, setCal] = useState<any | null>(null)
   useEffect(() => {
@@ -304,11 +306,11 @@ export function BookHealth({ m }: { m?: BookMomentum | null }) {
     api.screenerCalibration().then((r) => { if (on) setCal(r) }).catch(() => {})
     return () => { on = false }
   }, [])
-  const hasMom = !!m && m.live_count > 0
-  if (!hasMom && !cal) return null
-  const anyTested = hasMom && m!.upgrading_count + m!.decaying_count > 0
+  const hasMom = !!m && m.live_count > 0 && m.upgrading_count + m.decaying_count > 0
+  const record = cal && Number(cal.n_resolved) > 0 ? cal : null
+  if (!hasMom && !record) return null
   const v = hasMom ? Math.round(m!.mean_upgrade_velocity) : 0
-  const tone = !hasMom ? 'flat' : !anyTested ? 'new' : v > 0 ? 'up' : v < 0 ? 'down' : 'flat'
+  const tone = !hasMom ? 'flat' : v > 0 ? 'up' : v < 0 ? 'down' : 'flat'
   const detail = hasMom
     ? [
         `${m!.live_count} live`,
@@ -322,18 +324,12 @@ export function BookHealth({ m }: { m?: BookMomentum | null }) {
     <div className={`bookhealth bookhealth--${tone}`}>
       {hasMom && (
         <div className="bookhealth__mom">
-          {anyTested ? (
-            <>
-              <span className="bookhealth__num">{v > 0 ? '▲ +' : v < 0 ? '▼ ' : '± '}{v}/30d</span>
-              <span className="bookhealth__label">book {v > 0 ? 'upgrading' : v < 0 ? 'cooling' : 'flat'} this week</span>
-            </>
-          ) : (
-            <span className="bookhealth__label">Tracking {m!.live_count} live idea{m!.live_count === 1 ? '' : 's'} · awaiting their first checks</span>
-          )}
+          <span className="bookhealth__num">{v > 0 ? '▲ +' : v < 0 ? '▼ ' : '± '}{v}/30d</span>
+          <span className="bookhealth__label">book {v > 0 ? 'upgrading' : v < 0 ? 'cooling' : 'flat'} this week</span>
         </div>
       )}
-      {hasMom && cal && <span className="bookhealth__div" aria-hidden="true" />}
-      {cal && <TrackRecordInline c={cal} />}
+      {hasMom && record && <span className="bookhealth__div" aria-hidden="true" />}
+      {record && <TrackRecordInline c={record} />}
       {hasMom && detail && <span className="bookhealth__detail">{detail}</span>}
     </div>
   )

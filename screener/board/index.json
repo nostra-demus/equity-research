@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-29T09:19:24Z",
+  "generated_at": "2026-12-29T09:35:59Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261229-359",
+      "headline": "CLP HOLDINGS (00002): Disposal of CLP China Joint Venture Coal-Fired Portfolio",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1229/2026122900744.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-29T09:28:00Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "CLP Holdings is disposing of its China joint venture coal-fired portfolio, a significant strategic shift.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "CLP Holdings is disposing of its China joint venture coal-fired portfolio, a significant strategic shift.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "CLP Holdings",
+          "ticker": null,
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261229-255",
       "headline": "Offer to Buy – Acquisition Window (Takeover) for TECHNOJET CONSULTANTS LIMITED– Live Activities Schedule",
@@ -1867,56 +1916,6 @@
         {
           "name": "Charmacy Pharmaceutical",
           "ticker": "02289",
-          "listing_country": "HK"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-352",
-      "headline": "YUE DA INTL (00629): DISCLOSEABLE TRANSACTION - REVERSE FACTORING AGREEMENT",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1229/2026122900586.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-29T08:58:00Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Yue Da filed a discloseable transaction under HK listing rules for a reverse factoring agreement, but the headline gives no deal value, so the size is unknown.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Yue Da filed a discloseable transaction under HK listing rules for a reverse factoring agreement, but the headline gives no deal value, so the size is unknown.",
-      "region": "CN",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 52,
-      "rank_factors": {
-        "materiality": 52,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 7,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 18,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "debt_credit",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "debt_credit",
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Yue Da International",
-          "ticker": "629",
           "listing_country": "HK"
         }
       ],
@@ -370724,9 +370723,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 14877,
-    "news_picked_today": 680,
-    "news_dropped_today": 8883
+    "news_seen_today": 15013,
+    "news_picked_today": 706,
+    "news_dropped_today": 8993
   },
   "book_momentum": {
     "live_count": 8,
