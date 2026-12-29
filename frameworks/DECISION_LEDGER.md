@@ -104,7 +104,8 @@ Paper trades are **simulated research outcomes, not real orders**.
 - **If current price is missing, do NOT create a paper trade.**
 - Record the **source** and **date/time** of the price.
 - Record **currency**.
-- Record **benchmark**.
+- Record **benchmark** — always, except for "Insufficient Data — Refuse To Rate". It is the broad market **price** index for the rated line's venue, in that line's currency: S&P 500 (US), NIFTY 50 (NSE/BSE), DFM General Index (Dubai), CSI 300 (Shanghai/Shenzhen), Hang Seng Index (Hong Kong), FTSE All-Share (London), STOXX Europe 600 (euro-area lines), TOPIX (Tokyo); elsewhere, that venue's main index. Reviews measure price change only, so where the headline index reinvests dividends (Germany's DAX, Oslo's OSEBX) name a price-only index instead. Keep the benchmark an earlier run of the same line used. It is a yardstick fixed before the outcome, not an evidence claim, and it can never be added or swapped once the outcome is known.
+- Date the entry price to the **trading session it belongs to** (plain `YYYY-MM-DD`), not the day the file was exported. A weekend date has no index close to pair with. **Check BU** (`scripts/calibration_gate_checks.py` `eval_bu_benchmark_measurable`, run by the live finish gate and `scripts/eval.py`, publications ≥ 2026-12-28) flags a missing comparator or listing venue, a weekend or inexact price date, a blank price source, or a non-ISO currency.
 - Record **sector benchmark** if available.
 - Record intended **time horizon**.
 - Record **expected return** and **downside** from the final thesis.
@@ -275,7 +276,7 @@ The three `post_review_*` fields are **additive and optional** — the synthesiz
 | `schema_version` | Yes | Schema version for forward compatibility ("1.0"). | This framework |
 | `ticker` | Yes | Ticker / instrument symbol. | Run metadata |
 | `company_name` | Yes | Legal / common company name. | Business-model module |
-| `exchange` | Recommended | Listing exchange (e.g. NSE, NYSE). | Run metadata / filings |
+| `exchange` | Yes (check BU) | Listing exchange (e.g. NSE, NYSE). | Run metadata / filings |
 | `currency` | Yes | Reporting / price currency (ISO). | Price anchor |
 | `decision_date` | Yes | Date the thesis was finalized (YYYY-MM-DD). | Run date |
 | `run_root` | Yes | Path to the run folder, `analyses/<TICKER>_<DATE>`. | Orchestrator |
@@ -286,8 +287,8 @@ The three `post_review_*` fields are **additive and optional** — the synthesiz
 | `basket` | Yes (derived) | Basket per the §3 mapping. | §3 mapping of `decision` |
 | `entry_price` | Conditional | Current price used in the thesis; `null` if missing (then no paper trade, §4). | Price anchor |
 | `entry_price_source` | Conditional | Source of the price (required if `entry_price` set). | Price anchor |
-| `entry_price_timestamp` | Conditional | Date/time of the price (required if `entry_price` set). | Price anchor |
-| `benchmark` | Yes | Benchmark index for relative return. | Thesis / convention |
+| `entry_price_timestamp` | Conditional | Trading-session date of the price, plain `YYYY-MM-DD` (required if `entry_price` set; §4, check BU). | Price anchor |
+| `benchmark` | Yes | Benchmark price index for relative return (§4, check BU). | Convention |
 | `sector_benchmark` | Recommended | Sector index, if available. | Thesis / convention |
 | `time_horizon` | Yes | Intended horizon (e.g. "12–18m"). | Part I |
 | `scenario_horizon_days` | Additive (required for final Ideas projection) | Exact integer horizon, in calendar days, of the source scenario targets. This is authority for the Ideas bridge, not the holding-period range. | §8 Scenario Model |

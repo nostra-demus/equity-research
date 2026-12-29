@@ -547,6 +547,7 @@ from calibration_gate_checks import (
     AG_DATE, AG_FTYPE_DATE, AG_TTYPE_DATE, AG_ERRTAX_DATE, AG_STATUSES,
     _ag_leading_error_categories, eval_ag_calibration_feedback_gate,
     BO_DATE, BO_CONVICTION_CAP, find_prior_memory, eval_bo_same_company_memory,
+    BU_DATE, eval_bu_benchmark_measurable,
 )
 
 # ── Check AH (expectations-gap ship-time audit: existence + independent §7 edge consistency) ──
@@ -2022,6 +2023,45 @@ if scope=="selftest":
               +("" if ok else f"  EXPECTED exp={exp}"))
     import shutil as _bo_sh; _bo_sh.rmtree(_bo_root,ignore_errors=True)
     bad+=bobad
+    # BU — the call must be measurable against the market. No committed run postdates BU_DATE, so drive every
+    # branch here; the shapes marked with a run name are what that run actually froze.
+    _bu=lambda **k: dict({"decision":"Watchlist","exchange":"NYSE","currency":"USD","benchmark":"S&P 500","entry_price":14.3,
+        "entry_price_timestamp":"2026-08-28","entry_price_source":"Capital IQ Comps, close 2026-08-28 (export 2026-08-29)"},**k)
+    bucases=[  # (date, record, expect None|[]|[substr...])
+        (BU_DATE,_bu(),[]),
+        ("2026-12-27",_bu(benchmark=""),None),                                        # pre-gate
+        (BU_DATE,None,None),
+        (BU_DATE,_bu(decision="Insufficient Data — Refuse To Rate",benchmark="",entry_price=None),None),  # never tracked for return
+        (BU_DATE,_bu(benchmark=""),["names no comparator"]),                          # AKAM / V / HAIER
+        (BU_DATE,_bu(benchmark=None),["names no comparator"]),
+        (BU_DATE,_bu(benchmark="N/A"),["names no comparator"]),
+        (BU_DATE,_bu(benchmark="None named in the pool"),["names no comparator"]),
+        (BU_DATE,_bu(benchmark="—"),["names no comparator"]),
+        (BU_DATE,_bu(benchmark="NASDAQ Composite"),[]),                               # 'NA…' is not 'N/A'
+        (BU_DATE,_bu(benchmark="Nordic 40"),[]),                                      # 'No…' is not 'no'
+        (BU_DATE,_bu(entry_price=None,entry_price_timestamp="",entry_price_source=""),[]),   # BG: no price, comparator named
+        (BU_DATE,_bu(entry_price=None,benchmark=""),["names no comparator"]),
+        (BU_DATE,_bu(entry_price_timestamp="2026-08-29"),["is a Saturday"]),          # NU
+        (BU_DATE,_bu(exchange="DFM",currency="AED",entry_price_timestamp="2026-06-28"),["is a Sunday"]),  # EMAAR
+        (BU_DATE,_bu(exchange="Tadawul",currency="SAR",entry_price_timestamp="2026-06-28"),[]),           # Sunday session
+        (BU_DATE,_bu(exchange="Tadawul",currency="SAR",entry_price_timestamp="2026-06-27"),["is a Saturday"]),
+        (BU_DATE,_bu(exchange="Tadawul",currency="SAR",entry_price_timestamp="2026-06-26"),["is a Friday"]),   # shut Fri–Sat
+        (BU_DATE,_bu(exchange="NSE",currency="INR",entry_price_timestamp="2025-02-01",entry_price_source="NSE close, Budget-day special trading session"),[]),
+        (BU_DATE,_bu(entry_price_timestamp="2026-08-13T14:26:00-05:00"),["not a plain YYYY-MM-DD"]),       # ORCL
+        (BU_DATE,_bu(entry_price_timestamp="2026-05 (late-May 2026 pool snapshot)"),["not a plain YYYY-MM-DD"]),  # HCG
+        (BU_DATE,_bu(entry_price_timestamp="2026-02-30"),["not a plain YYYY-MM-DD"]),
+        (BU_DATE,_bu(entry_price_timestamp=20260828),["not a plain YYYY-MM-DD"]),
+        (BU_DATE,_bu(entry_price_source=" "),["entry_price_source is blank"]),
+        (BU_DATE,_bu(currency="US Dollar"),["not a three-letter code"]),
+        (BU_DATE,_bu(exchange=""),["exchange is blank"]),
+        (BU_DATE,_bu(exchange="",entry_price=None),["exchange is blank"]),            # a later tracking price cannot supply it
+        (BU_DATE,_bu(benchmark="",entry_price_timestamp="2026-08-29"),["names no comparator","is a Saturday"]),
+    ]
+    for dt_,rec_,exp in bucases:
+        got=eval_bu_benchmark_measurable(dt_,rec_)
+        ok=(got is None) if exp is None else (isinstance(got,list) and len(got)==len(exp) and all(any(x in g for g in got) for x in exp))
+        if not ok: bad+=1
+        print(f"  [{'ok' if ok else 'XX'}] BU({dt_!r}, expect={exp}) -> {got}")
     # AH — expectations-gap ship-time audit. The golden suite can't reach it (every committed fixture
     # predates AH_DATE), so drive every branch here: pre-gate, below-conviction confidence, missing
     # report, no-edge contradiction (each of variant_perception_quality/is_exploitable), and a clean pass.
@@ -5608,6 +5648,15 @@ for drp in runs:
         add("BO_same_company_memory",False,"; ".join(boresult))
     else:
         add("BO_same_company_memory",True,f"prior lesson from {_bo_pm['prior_run']} answered by a Memory check line")
+    # BU benchmark-measurable (forward-looking; landing BU_DATE) — DECISION_LEDGER.md §4: the comparator and a
+    #   session-dated price are frozen with the record, so a review can never add them once the outcome is known.
+    buresult=eval_bu_benchmark_measurable(ddte,d)
+    if buresult is None:
+        add("BU_benchmark_measurable",True,f"run predates the benchmark-measurable gate, or refuses to rate ({ddte}) — N/A",na=True)
+    elif buresult:
+        add("BU_benchmark_measurable",False,"; ".join(buresult))
+    else:
+        add("BU_benchmark_measurable",True,f"comparator {d.get('benchmark')!r} named; any entry price is session-dated")
     # AH expectations-gap ship-time audit (forward-looking; landing AH_DATE) — CLAUDE.md §7. Independently
     #   verifies /research:full's 10B.3 actually ran the third audit-trio member (verify-evidence,
     #   pre-mortem, expectations-gap) for a conviction-confidence run and that it did not surface a
@@ -6067,6 +6116,12 @@ FRAMEWORK_CONTRACTS[".claude/commands/research/full.md"] += ["eval_bq_forecast_s
 FRAMEWORK_CONTRACTS[".claude/agents/synthesizer.md"] += ["check BQ", "settles_on"]
 FRAMEWORK_CONTRACTS["frameworks/DECISION_LEDGER.md"] += ["check BQ", "settles_on"]
 FRAMEWORK_CONTRACTS.setdefault(".claude/commands/research/review-decisions.md", []).append("settles_on")
+# Check BU: detector, live wiring, and the authoring rule whose "if available" wording caused the blank benchmarks.
+FRAMEWORK_CONTRACTS["scripts/eval.py"] += ["BU_benchmark_measurable", "eval_bu_benchmark_measurable", "bucases"]
+FRAMEWORK_CONTRACTS["scripts/calibration_gate_checks.py"] += ["BU_DATE", "eval_bu_benchmark_measurable"]
+FRAMEWORK_CONTRACTS[".claude/commands/research/full.md"] += ["eval_bu_benchmark_measurable(_live_date"]
+FRAMEWORK_CONTRACTS[".claude/agents/synthesizer.md"] += ["check BU"]
+FRAMEWORK_CONTRACTS["frameworks/DECISION_LEDGER.md"] += ["check BU"]
 # Check BS: the rule lives in the two audit commands and the --drift action; losing either re-opens silent drift.
 for _bs_path in (".claude/commands/research/pre-mortem.md", ".claude/commands/research/expectations-gap.md"):
     FRAMEWORK_CONTRACTS.setdefault(_bs_path, []).extend(["check BS", "change_from_prior", "--drift"])

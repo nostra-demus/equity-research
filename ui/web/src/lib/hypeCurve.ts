@@ -110,5 +110,24 @@ export function phaseColumnWidths(): number[] {
   return [HYPE_BOX.left, ...HYPE_PHASES.map((phase) => hypeX(PHASE_SPAN[phase][1]) - hypeX(PHASE_SPAN[phase][0])), HYPE_BOX.right]
 }
 
+/** A slot's place among the 15, left to right: 0 is early in the innovation trigger, 14 late on the plateau. */
+export const slotIndex = (slot: HypeSlotItem): number =>
+  HYPE_PHASES.indexOf(slot.phase) * HYPE_POSITIONS.length + HYPE_POSITIONS.indexOf(slot.position)
+
+/** The stretch of the curve from one slot to a later one, as an SVG path: how far apart two readings of the
+ *  same theme are. It follows the curve itself, never a straight line across it, because the readings in
+ *  between sit on the curve. Null when the two slots are the same place or given the wrong way round. */
+export function hypeRangePath(low: HypeSlotItem, high: HypeSlotItem, steps = 80): string | null {
+  const from = slotT(low.phase, low.position)
+  const to = slotT(high.phase, high.position)
+  if (to <= from) return null
+  const pts: string[] = []
+  for (let i = 0; i <= steps; i++) {
+    const t = from + ((to - from) * i) / steps
+    pts.push(`${i === 0 ? 'M' : 'L'}${hypeX(t).toFixed(1)} ${hypeY(t).toFixed(1)}`)
+  }
+  return pts.join(' ')
+}
+
 /** Every slot in reading order (left to right), for tests. */
 export const ALL_SLOTS: readonly HypeSlotItem[] = HYPE_PHASES.flatMap((phase) => HYPE_POSITIONS.map((position) => ({ phase, position })))

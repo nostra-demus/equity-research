@@ -127,7 +127,7 @@ merging.**
 | `src/components/wire/*` — `WireSurface`, `WireContext`, `SubjectChips`, `SubjectPulse`, `WireLaunchBar` | the shared, config-driven wire surface (§7) | screener, commodity |
 | `src/components/screener/{EventRail,EventDetail,ThemesView,FeedFilters,CompanyView,LiveFeed,PulseMap,SendToResearchMenu}.tsx` | the wire's organs — screener-named for history, cross-swarm in effect | screener, commodity |
 | `src/lib/{dedup,scope,taxonomy,themes,wire}.ts` | wire data plumbing: dedup clusters, event scope, taxonomy, theme grouping, wire config | screener, commodity |
-| `src/components/screener/{ThemeDesk,ThemeReader,HypeCycleView,ThemeSourcesView}.tsx` + `themedesk.css`, `src/lib/{themeDesk,hypeCurve}.ts`, `ui/shared/theme-board.ts` | the themes desk (§10) — the front page of any swarm whose manifest declares `theme_board:` | screener |
+| `src/components/screener/{ThemeDesk,ThemeReader,HypeCycleView,HypePlot,HypeReadings,SectorMap,AgreementBar,ThemeSourcesView}.tsx` + `themedesk.css`, `src/lib/{themeDesk,hypeCurve,hypeReadings,sectorMap}.ts`, `ui/shared/theme-board.ts` | the themes desk (§10) — the front page of any swarm whose manifest declares `theme_board:` | screener |
 | `src/components/LaunchConfirm.tsx` | the launch confirm dialog | all swarms |
 | `src/components/CommandBar.tsx` | top bar: swarm switcher, theme toggle, status | all swarms |
 | `src/components/datalibrary/*` — `DataLibrary`, `DataLibraryFilters` | the cross-swarm data-pipeline library: connector registry + pool freshness + recommended-to-add (guarded by `ui/server/test/datalibrary-purity.test.ts`) | all swarms |
@@ -237,7 +237,20 @@ in the pane, then the companies the sources name inside that theme.
   ✕ Disagrees, ≈ In two minds), never colour alone. Inside each group the sources that disagree or
   are in two minds are listed first and are never folded, however many there are: the "Show all" fold
   keeps every one of them and can only tuck away agreement (`foldedCount`). Venture capital firms are their own
-  group, with a note that they do not count toward the theme's label.
+  group, with a note that they cannot lift the theme's label and that their pushback counts against it.
+- **The agreement label follows the balance of views, and a bar of the same counts sits beside it.**
+  Four labels, each its own word and its own look: "Widely agreed" (solid chip), "Mostly agreed"
+  (outline in the same colour), "Divided" (amber wash), "Early" (blue wash). The board carries the
+  label; the publish gate derives it from the views (THEME_BOARD.md §3), and the screen never works it
+  out again, so there is one rule in one place. Beside every label is the agreement bar
+  (`AgreementBar.tsx`): one stacked bar, always agree, then in two minds, then disagree, each part as
+  long as its share of the sources, every source counted once (`themeTally`). The order carries the
+  meaning, so it reads without colour; the counts are its label for a screen reader and are printed
+  under it on the theme page. A part that is drawn keeps a least width, so one dissenter among thirty
+  is still seen. In the left bar the bar comes first and is the same width on every row, so the bars
+  read down the list as one column. Why it exists: the first label was "Disputed" on 18 of 22 themes,
+  including one where 21 sources agreed and 3 disagreed. A label that is the same on nearly every row
+  carries no information (the owner's words, 2026-12-29: "Visually it should be obvious").
 - **The run view is still reachable, and the store decides when it shows.** The desk keeps no
   navigation state of its own. It reads the store's with the tabbed stage's own precedence (company,
   then event, then the landing, then the run view), and the themes stand where that stage puts its
@@ -255,10 +268,71 @@ in the pane, then the companies the sources name inside that theme.
   (phase, and early / mid / late) is the only thing plotted (`src/lib/hypeCurve.ts`). Themes that share
   a slot stack straight up and are never nudged sideways. Markers are HTML buttons over the SVG so they
   stay 26px with a 2px surface ring at any width; the plot scrolls sideways below 900px instead of
-  shrinking them. Filled = placement copied from Gartner's chart as a dated third party reports it;
+  shrinking them. On a board from before our own hype cycle (every place `gartner` or `inference`):
+  filled = placement copied from Gartner's chart as a dated third party reports it;
   hollow = our own reading. The row under the curve names the technologies on Gartner's own charts,
   phase by phase. Hover and keyboard focus show the same tooltip, and nothing depends on it: "Themes by
   phase" and the Gartner reference table repeat every mark in words, with links and dates.
+- **Our own hype cycle.** When any theme's place is `combined`, the board is our own hype cycle: each
+  place is a best guess the publish gate worked out from what several firms publish, plus our own
+  reading (`frameworks/screener/THEME_BOARD.md` §7). The screen shows that result and never works it
+  out again (`src/lib/hypeReadings.ts`, `HypeReadings.tsx`), and it says in the first line that this is
+  not Gartner's chart. What each mark means:
+  - *A marker's look says how sure its place is*: solid = the firms agree, ring = they differ (`mixed`
+    and `split`), dashed ring = one firm or none places it. Fill and line carry it, never colour alone,
+    and the legend lists only the looks on show, each with its count of themes.
+  - *The range is a thick stretch of the curve itself* (`hypeRangePath`), from the earliest to the
+    latest vote, drawn under the thin line. It follows the curve and is never a straight line across
+    it. All themes' ranges at once would lie on top of each other on one curve, so the all-themes view
+    draws the range of the theme under the pointer or the keyboard focus only; one theme's own section
+    always draws its own. A theme whose votes share one place has no stretch. The words say "vote",
+    not "reading", for the range: a firm with several readings votes with its middle one, so one of
+    its readings can sit outside the stretch, and the line under the table says so.
+  - *Every firm reading is a dot under the place it lands on* (all-themes view): a diamond was drawn on
+    the firm's own hype-cycle chart, a round dot was translated from the firm's own scale. Pointing at
+    a theme lights the readings it was worked out from. Dots are not tab stops (there can be a hundred);
+    the folded table of all readings names each one, so nothing depends on pointing at a dot.
+  - *The strip* (`HypeRangeStrip`): the curve's 15 places in five groups of three, tinted from the
+    earliest to the latest vote, with the best guess as the one tall, solid cell. It stands beside every
+    theme in "Themes by phase" and in the theme page's top card, so a range never depends on hover.
+  - *One theme's section* names who puts the theme where in a row under the curve (firms as solid dots,
+    our own reading hollow, each a tab stop with the firm's own words), then a table with one row per
+    reading: the firm, what it was describing, its own words, where that lands on our curve, and where
+    it was read. A copy hosted by someone else reads "reported by <source>, unverified". Our own reading
+    is the last row. The rule is stated under the table in two sentences; the sum is never repeated.
+  - "Where the readings come from" shows the firms as chips with their count of readings; the
+    publications and the full list of readings are folded (`<details>`), because the picture is the
+    answer and the tables are the proof.
+- **Who gains and who loses is a map, not two lists.** The section is a back-to-back bar chart
+  (`SectorMap.tsx`, data in `src/lib/sectorMap.ts`): one centre line, losers to its left, gainers to its
+  right, and one band per standard sector across both sides, so a sector with industries on both sides
+  is seen at once and is also labelled "on both sides". This is the form the chart guides give for two
+  opposite sides measured from one reference line (the Financial Times Visual Vocabulary files it under
+  "Deviation"). A four-quadrant map was considered and not built: a quadrant needs two measured scales,
+  and the board records only the side and which sources say it. It does not record how large the effect
+  is or when it arrives, so neither is drawn, and inventing a second scale would be a claim with no
+  source (CLAUDE.md §3).
+  What each mark means, never colour alone: side of the centre line plus the ▲ / ▼ heading = gains or
+  loses; one block = one source that says it, with the count printed beside the bar; a hollow dashed
+  block with no count plus the "Our inference" tag = the engine's own reasoning, which draws no solid
+  block even when it builds on a source, because that source did not say the industry gains or loses.
+  Every bar shares one scale, capped at 10 blocks; the printed count is always the true one. Bands run
+  gains only, then both sides, then loses only. A row is a button that opens its reason and who said
+  it, and "Show every reason" opens them all, so nothing is gated behind hover. Under 980px of pane
+  width the two sides stack inside each band, each under its own ▼ / ▲ heading.
+- **Companies are filed under a sector and tied to the map.** The companies table has a Sector column:
+  the standard sector the board files the company under, said above the table to be our own filing and
+  not the source's words. Where the board ties the company to a row of the map, the industry is a link
+  that opens that row on the map, and the map shows the company as a chip under the row that goes back
+  to its line in the table. A board written before companies were filed still loads: the column says
+  "Not filed" and nothing is tied.
+- **Moves down the theme page glide.** The section buttons under the header, a company chip on the map
+  and a company's industry link in the table all move the pane. For a pointer click the pane glides
+  there (the browser's own smooth scroll), so the reader sees where the page went; the owner asked for
+  this (2026-12-29). It lands at once when the control was worked from the keyboard or when the reader
+  asked the system for reduced motion (§3). The rule is one function, `glideBehavior` in
+  `src/lib/themeDesk.ts`. Opening another theme still starts at the top with no glide: that is a new
+  page, not a move within one.
 - **What the page leaves out.** The board records what would change each theme
   (`what_would_change_it`), and the refresh still gathers and checks it. The theme page does not show
   it: the owner asked for that section to be removed (2026-12-29). Bringing it back is a change to
@@ -274,7 +348,7 @@ in the pane, then the companies the sources name inside that theme.
   label covers no other marker (order inside a stack carries no meaning). Below 900px the drawing
   scrolls sideways and the pointed-out marker is brought to the middle by moving that scroll only,
   never the page. Gartner's own technologies stay on the all-themes view.
-- **Tests.** Pure logic: `src/lib/{themeDesk,hypeCurve}.test.ts`. Browser:
+- **Tests.** Pure logic: `src/lib/{themeDesk,hypeCurve,hypeReadings,sectorMap}.test.ts`. Browser:
   `e2e/themes-desk.spec.ts` (frozen fixture `frameworks/screener/fixtures/theme_board.json`), including
   the real App with and without the manifest field. Server: `ui/server/test/theme-board.test.ts`
   (which also holds the Python publish gate to being at least as strict as the serve gate on blank
@@ -284,3 +358,21 @@ in the pane, then the companies the sources name inside that theme.
 
 *This document is linked from `ui/README.md` and its zero-touch swarm rule is CLAUDE.md §26.
 Changes to it are code — they ride the normal code-PR review (CLAUDE.md §28).*
+
+## 11. Price tiles (the pulse strip)
+
+`SubjectPulse.tsx` draws one tile per subject for a wire that declares `pulse:`; `src/lib/pulseTile.ts` owns
+every word on it. The reader is someone who trades or follows the market, not someone who knows our sources.
+
+- **Four questions, in the order a commodity desk asks them:** what does it cost and is it moving; how has
+  the year gone (the line and "Past year"); is supply tight or plentiful; which way are the big funds betting.
+  Then our own last call and Run full. A fifth line needs a reason stronger than "we have the data".
+- **Words on the tile, numbers on hover.** "Heavy bets on a fall", not "spec -205.9K (-19.3K w/w)". Source
+  names, dates, contract months and sizes belong in the line's tooltip. Units are said the way people say them
+  ("$5.48 a pound").
+- **A missing number is a missing line.** Never a zero, a dash or a guess. A move of 0% from an engine that
+  does not say whether the session has ended (`price.settled`) is not shown: it is a close compared with itself.
+- **`--price-up` / `--price-down` mean "the price rose" / "the price fell", and nothing else**, always with
+  ▲ / ▼. Supply and funds stay in plain text ink: tight supply is good for a holder and bad for a buyer. Never
+  use `--good` for a rise; it follows the swarm's accent. An unchanged price has no color and no arrow.
+- The order and headings come from the pulse config (`group`), not from the component.

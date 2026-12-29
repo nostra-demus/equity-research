@@ -6,8 +6,8 @@
 // group so a "show more" fold can never be what hides the dissent (CLAUDE.md §3: do not hide contradictions).
 
 import {
-  GICS_SECTORS, SOURCE_KINDS, isPublicMarketKind, parseThemeBoard, parseTrustedSources,
-  type FreeAccess, type GicsSector, type InvestorTheme, type SectorRow, type SectorSide, type SourceKind, type SourceStatus,
+  SOURCE_KINDS, isPublicMarketKind, parseThemeBoard, parseTrustedSources,
+  type FreeAccess, type InvestorTheme, type SourceKind, type SourceStatus,
   type ThemeBoard, type ThemeBoardRead, type ThemeDocument, type ThemeSource, type ThemeView, type TrustedSource, type ViewStance,
 } from '../../../shared/theme-board'
 
@@ -45,7 +45,7 @@ export interface SourceViews {
 export interface ViewGroup {
   kind: SourceKind
   label: string
-  /** false for venture capital: shown, but it does not add to the theme's label. */
+  /** false for venture capital: shown and counted in the balance, but it can never lift the theme's label. */
   countsTowardLabel: boolean
   sources: SourceViews[]
   supports: number
@@ -106,28 +106,41 @@ export const SOURCE_KIND_GROUP_LABEL: Record<SourceKind, string> = {
 
 export const STANCE_LABEL: Record<ViewStance, string> = { supports: 'Agrees', challenges: 'Disagrees', mixed: 'In two minds' }
 
-/** "7 agree · 2 disagree · 1 in two minds", leaving out the zero parts. */
+/** "7 agree · 1 in two minds · 2 disagree", leaving out the zero parts. The order is the agreement bar's. */
 export function stanceLine(t: { supports: number; challenges: number; mixed: number }): string {
+  return stanceParts(t).join(' · ')
+}
+
+/** The same counts as one phrase, for a picture's label: "21 agree, 7 in two minds, 3 disagree". */
+export function agreementWords(t: { supports: number; challenges: number; mixed: number }): string {
+  return stanceParts(t).join(', ')
+}
+
+function stanceParts(t: { supports: number; challenges: number; mixed: number }): string[] {
   const parts: string[] = []
   if (t.supports) parts.push(`${t.supports} ${t.supports === 1 ? 'agrees' : 'agree'}`)
-  if (t.challenges) parts.push(`${t.challenges} ${t.challenges === 1 ? 'disagrees' : 'disagree'}`)
   if (t.mixed) parts.push(`${t.mixed} in two minds`)
-  return parts.join(' · ')
+  if (t.challenges) parts.push(`${t.challenges} ${t.challenges === 1 ? 'disagrees' : 'disagree'}`)
+  return parts
 }
 
-// ---- who gains, who loses -----------------------------------------------------------------------------
+// ---- moving down the page ---------------------------------------------------------------------------
 
-export interface SectorGroup { sector: GicsSector; rows: SectorRow[] }
-
-/** One side of a theme's sector map, grouped by sector in the standard sector order. */
-export function sectorsOnSide(theme: Pick<InvestorTheme, 'sectors'>, side: SectorSide): SectorGroup[] {
-  const groups: SectorGroup[] = []
-  for (const sector of GICS_SECTORS) {
-    const rows = theme.sectors.filter((r) => r.side === side && r.sector === sector)
-    if (rows.length) groups.push({ sector, rows })
-  }
-  return groups
+/** How a move the reader asked for with a click travels: a jump to a section, a company's row, an industry
+ *  on the map. It glides for a pointer, so the reader sees where the page went. It lands at once when the
+ *  control was worked from the keyboard (a click event's `detail` is then 0) or when the reader asked the
+ *  system for reduced motion (ui/web/DESIGN.md §3). */
+export function glideBehavior(clickDetail: number, reducedMotion: boolean): ScrollBehavior {
+  return clickDetail > 0 && !reducedMotion ? 'smooth' : 'auto'
 }
+
+/** `glideBehavior` for a real click, reading the reduced-motion setting at that moment. */
+export function clickGlide(event: { detail: number }): ScrollBehavior {
+  const reduced = typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  return glideBehavior(event.detail, reduced)
+}
+
+// ---- who gains, who loses: the map itself is lib/sectorMap.ts ---------------------------------------
 
 /** Names for a list of source ids, in the order given; an id with no source on the board is left out. */
 export function sourceNames(refs: readonly string[], sources: readonly Pick<ThemeSource, 'source_id' | 'name'>[]): string[] {

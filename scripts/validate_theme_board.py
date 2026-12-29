@@ -10,7 +10,8 @@ theme -> view -> document -> link.
 
 Rules it enforces (frameworks/screener/THEME_BOARD.md states them for the author):
   1. The schema itself (through the repository's dependency-free checker).
-  2. Ids are unique: sources, documents, themes, hype-cycle reports and technologies.
+  2. Ids are unique: sources, documents, themes, hype-cycle reports and readings. A technology may be
+     placed by several firms, but only when every one of its rows carries a reading_id.
   3. Every source is on the trusted list (frameworks/screener/theme_sources.json), with the same kind.
   4. No document is dated after the board's `as_of`, and none was retrieved after it.
   5. A view cites a document that belongs to its source, whose source was actually read, and which was
@@ -18,14 +19,25 @@ Rules it enforces (frameworks/screener/THEME_BOARD.md states them for the author
      coming year).
   6. A quote is short: MAX_QUOTE_WORDS words at most.
   7. Sector rows, companies and change triggers only cite sources that have a view in the same theme.
+     Every company is filed under a sector, and a company tied to a sub-sector names a sector row that
+     this theme really has, so the companies table and the sector map can point at each other.
   8. Every theme names at least one group that gains and one that loses.
-  9. The consensus label is derived, not chosen: three or fewer public-market sources -> emerging;
-     otherwise any challenging or mixed view -> contested; otherwise consensus. Venture capital firms
-     invest in private companies, so they never add to the count, but their pushback still counts.
- 10. A hype-cycle placement marked `gartner` copies the phase and position of the Gartner entry it names;
-     an `inference` placement may name a related entry but never borrows Gartner's authority.
- 11. A placement read on a "gartner_page" must link to gartner.com.
- 12. The engine's own sentences avoid the banned marketing words (CLAUDE.md §21). Quotes are exempt:
+  9. The consensus label is derived, not chosen, from the balance of views. Each source counts once,
+     under its least favourable stance. Three or fewer public-market sources -> emerging. Otherwise:
+     fewer than three in five agree, or at least one in four disagrees -> contested; at least four in
+     five agree and no more than one in ten disagrees -> consensus; in between -> majority. Venture
+     capital firms invest in private companies, so they never add to the count behind `emerging` and
+     can never lift a label: the balance is taken over every source and again over public-market
+     sources alone, and the theme gets the weaker of the two. Their pushback still counts.
+ 10. A hype-cycle position marked `combined` is worked out, not chosen: this script recomputes it from the
+     readings it names (combine_readings below) and refuses any other phase, position, range or agreement.
+     It must name every firm's reading of each subject it uses, so a firm that disagrees cannot be left out.
+     One marked `gartner` (older boards) copies the Gartner entry it names; an `inference` one may name a
+     related entry but never borrows a firm's authority.
+ 11. A "gartner_page" links to Gartner's own site and a "publisher_page" to the site of its report.
+ 12. A firm's own words become our phases only through the reviewed table in
+     frameworks/screener/hype_scales.json: a translated row sits exactly where its scale step says.
+ 13. The engine's own sentences avoid the banned marketing words (CLAUDE.md §21). Quotes are exempt:
      they are someone else's words.
 
 Usage:
@@ -50,6 +62,7 @@ from validate_screener_json import Checker, nonfinite_errors
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCHEMA_PATH = os.path.join(REPO, "frameworks", "screener", "theme_board.schema.json")
 REGISTRY_PATH = os.path.join(REPO, "frameworks", "screener", "theme_sources.json")
+HYPE_SCALES_PATH = os.path.join(REPO, "frameworks", "screener", "hype_scales.json")
 FIXTURE_PATH = os.path.join(REPO, "frameworks", "screener", "fixtures", "theme_board.json")
 
 MAX_QUOTE_WORDS = 30
@@ -58,6 +71,17 @@ EMERGING_MAX_SOURCES = 3
 SOURCE_KINDS = (
     "asset_manager", "sell_side", "alternative_manager", "hedge_fund", "independent_research", "venture_capital",
 )
+
+# The hype cycle as 15 slots in order: each phase, early / mid / late.
+HYPE_PHASES = (
+    "innovation_trigger", "peak_of_inflated_expectations", "trough_of_disillusionment",
+    "slope_of_enlightenment", "plateau_of_productivity",
+)
+HYPE_POSITIONS = ("early", "mid", "late")
+OWN_CHART_WEIGHT = 2  # a firm that drew the technology on a hype cycle; every other vote counts once
+AGREE_MAX_SPREAD, MIXED_MAX_SPREAD = 3, 6  # in slots; three slots are one phase
+COMBINED_FIELDS = ("reading_refs", "own_reading", "range", "agreement")
+GARTNER_HOSTS = ("gartner.com", "gartner.co.jp")
 
 # CLAUDE.md §21. Matched as whole words, case-insensitive, in the engine's own sentences only.
 BANNED_PHRASES = (
@@ -80,13 +104,204 @@ def loose_date_start(value: str) -> datetime.date:
     return datetime.date(parts[0], parts[1] if len(parts) > 1 else 1, parts[2] if len(parts) > 2 else 1)
 
 
-def derived_consensus(views: list[dict], venture_ids: frozenset[str] | set[str] = frozenset()) -> str:
-    sources = {v.get("source_id") for v in views} - venture_ids
-    if len(sources) <= EMERGING_MAX_SOURCES:
-        return "emerging"
-    if any(v.get("stance") in ("challenges", "mixed") for v in views):
+STANCE_RANK = {"supports": 0, "mixed": 1, "challenges": 2}
+BALANCE_LABELS = ("contested", "majority", "consensus")  # weakest agreement first
+
+
+def source_stances(views: list[dict]) -> dict[str, str]:
+    """One vote per source: its least favourable stance, so a source that agrees in one place and
+    disagrees in another is counted as disagreeing. Dissent is never averaged away (CLAUDE.md §3)."""
+    worst: dict[str, str] = {}
+    for view in views:
+        source, stance = view.get("source_id"), view.get("stance")
+        if not isinstance(source, str) or stance not in STANCE_RANK:
+            continue
+        if source not in worst or STANCE_RANK[stance] > STANCE_RANK[worst[source]]:
+            worst[source] = stance
+    return worst
+
+
+def balance_label(stances: list[str]) -> str:
+    """The label a set of votes earns. Whole-number arithmetic, so a share that sits exactly on a line
+    falls the same way every time: `contested` when fewer than three in five agree or at least one in
+    four disagrees; `consensus` when at least four in five agree and no more than one in ten disagrees;
+    `majority` in between. A source in two minds counts as neither agreeing nor disagreeing."""
+    total = len(stances)
+    agree = sum(1 for s in stances if s == "supports")
+    disagree = sum(1 for s in stances if s == "challenges")
+    if 5 * agree < 3 * total or 4 * disagree >= total:
         return "contested"
-    return "consensus"
+    if 5 * agree >= 4 * total and 10 * disagree <= total:
+        return "consensus"
+    return "majority"
+
+
+def derived_consensus(views: list[dict], venture_ids: frozenset[str] | set[str] = frozenset()) -> str:
+    worst = source_stances(views)
+    public = [stance for source, stance in worst.items() if source not in venture_ids]
+    if len(public) <= EMERGING_MAX_SOURCES:
+        return "emerging"
+    # Venture firms cannot lift a label: it has to hold among public-market sources alone as well.
+    return min(balance_label(list(worst.values())), balance_label(public), key=BALANCE_LABELS.index)
+
+
+def hype_slot(row: dict) -> int:
+    return HYPE_PHASES.index(row["phase"]) * len(HYPE_POSITIONS) + HYPE_POSITIONS.index(row["position"])
+
+
+def slot_fields(slot: int) -> dict:
+    return {"phase": HYPE_PHASES[slot // len(HYPE_POSITIONS)], "position": HYPE_POSITIONS[slot % len(HYPE_POSITIONS)]}
+
+
+def weighted_median(votes: list[tuple[int, int]]) -> int:
+    """The slot where half the weight is reached, counting from the start of the curve.
+
+    Always a slot somebody voted for. An average would not be: a firm at the peak and a firm on the slope
+    average out to the trough, a disappointment neither of them described. A tie takes the earlier slot."""
+    total = sum(weight for _, weight in votes)
+    running = 0
+    for slot, weight in sorted(votes):
+        running += weight
+        if 2 * running >= total:
+            return slot
+    raise ValueError("no votes")
+
+
+def combine_readings(readings: list[tuple[str, dict]], own: dict) -> dict:
+    """The best guess from every firm's reading of a theme plus our own: one vote per firm.
+
+    `readings` is (publisher, placement). A firm with several readings of the same theme is first reduced to
+    one slot, so publishing more never buys more say; its own hype-cycle chart outranks its translated scales."""
+    by_firm: dict[str, list[dict]] = {}
+    for publisher, placement in readings:
+        by_firm.setdefault(publisher.strip().casefold(), []).append(placement)
+    votes = [(hype_slot(own), 1)]
+    for rows in by_firm.values():
+        charted = [row for row in rows if row.get("mapping") == "own_hype_cycle"]
+        slot = weighted_median([(hype_slot(row), 1) for row in charted or rows])
+        votes.append((slot, OWN_CHART_WEIGHT if charted else 1))
+    slots = [slot for slot, _ in votes]
+    low, high = min(slots), max(slots)
+    spread = high - low
+    if len(by_firm) == 1:
+        agreement = "single"
+    else:
+        agreement = "agree" if spread <= AGREE_MAX_SPREAD else "mixed" if spread <= MIXED_MAX_SPREAD else "split"
+    return {**slot_fields(weighted_median(votes)), "range": {"low": slot_fields(low), "high": slot_fields(high)}, "agreement": agreement}
+
+
+def on_site(url: str, sites) -> bool:
+    host = (urlparse(url).hostname or "").lower()
+    return any(host == site or host.endswith("." + site) for site in sites)
+
+
+def reference_errors(reference: dict, as_of: datetime.date, scales: dict) -> tuple[list[str], dict, dict, dict]:
+    """Check the hype-cycle reports and placements; also return the lookups the themes need."""
+    errors: list[str] = []
+    reports: dict[str, dict] = {}
+    for ri, report in enumerate(reference["reports"]):
+        label = f"hype_cycle_reference.reports[{ri}]"
+        if report["report_id"] in reports:
+            errors.append(f"{label}.report_id — duplicate {report['report_id']!r}")
+        reports[report["report_id"]] = report
+        if report.get("scale") is not None and report["scale"] not in scales:
+            errors.append(f"{label}.scale — {report['scale']!r} is not in frameworks/screener/hype_scales.json")
+        match = BANNED_RE.search(report.get("scale_note", ""))
+        if match:
+            errors.append(f"{label}.scale_note — banned word {match.group(1)!r} (CLAUDE.md §21); say it plainly")
+
+    by_technology: dict[str, list[dict]] = {}
+    readings: dict[str, dict] = {}
+    for pi, placement in enumerate(reference["placements"]):
+        label = f"hype_cycle_reference.placements[{pi}]"
+        rows = by_technology.setdefault(placement["technology_id"], [])
+        rows.append(placement)
+        if len(rows) > 1 and not all("reading_id" in row for row in rows):
+            errors.append(f"{label}.technology_id — duplicate {placement['technology_id']!r}; several firms may place it only when every row has a reading_id")
+        report = reports.get(placement["report_id"])
+        if report is None:
+            errors.append(f"{label}.report_id — {placement['report_id']!r} is not a listed report")
+        if placement["evidence"] == "gartner_page" and not on_site(placement["url"], GARTNER_HOSTS):
+            errors.append(f"{label}.evidence — 'gartner_page' must link to gartner.com, got {placement['url']!r}")
+        if placement["evidence"] == "publisher_page" and report is not None:
+            home = (urlparse(report.get("url", "")).hostname or "").lower().removeprefix("www.")
+            if not home or not on_site(placement["url"], (home,)):
+                errors.append(f"{label}.evidence — 'publisher_page' must link to the same site as its report ({home or 'the report has no url'})")
+        if datetime.date.fromisoformat(placement["retrieved"]) > as_of:
+            errors.append(f"{label}.retrieved — {placement['retrieved']} is after as_of {as_of}")
+        quote = placement.get("quote")
+        if quote and len(quote.split()) > MAX_QUOTE_WORDS:
+            errors.append(f"{label}.quote — {len(quote.split())} words; the limit is {MAX_QUOTE_WORDS}")
+
+        if "reading_id" not in placement:
+            continue
+        if placement["reading_id"] in readings:
+            errors.append(f"{label}.reading_id — duplicate {placement['reading_id']!r}")
+        readings[placement["reading_id"]] = placement
+        if loose_date_start(placement["published"]) > as_of:
+            errors.append(f"{label}.published — {placement['published']} is after as_of {as_of}")
+        missing = [key for key in ("stage_in_source", "mapping") if key not in placement]
+        if missing:
+            errors.append(f"{label} — a reading needs {' and '.join(missing)}")
+            continue
+        if report is None:
+            continue
+        if (placement["mapping"] == "own_hype_cycle") != (report.get("kind") == "hype_cycle"):
+            errors.append(f"{label}.mapping — 'own_hype_cycle' goes with a report of kind hype_cycle and no other; this one is {report.get('kind')!r}")
+        elif placement["mapping"] == "translated":
+            if not report.get("scale_note"):
+                errors.append(f"{label} — its report must say in scale_note how its scale maps to our phases")
+            step = scales.get(report.get("scale"), {}).get("steps", {}).get(placement.get("scale_step"))
+            if step is None:
+                errors.append(f"{label}.scale_step — {placement.get('scale_step')!r} is not a step of the report's scale {report.get('scale')!r}")
+            elif hype_slot(step) != hype_slot(placement):
+                errors.append(f"{label} — {placement['phase']}, {placement['position']} but its scale step {placement['scale_step']!r} means {step['phase']}, {step['position']}")
+
+    # "Gartner" and "Gartner Japan" are one firm; two spellings would give it two votes.
+    firms = sorted({reports[row["report_id"]]["publisher"].strip() for row in readings.values() if row["report_id"] in reports}, key=str.casefold)
+    for first in firms:
+        for other in firms:
+            if other.casefold().startswith(first.casefold() + " "):
+                errors.append(f"hype_cycle_reference.reports — {other!r} and {first!r} look like one firm; write its name one way, it has one vote")
+    return errors, reports, by_technology, readings
+
+
+def theme_hype_errors(hype: dict, as_of: datetime.date, reports: dict, by_technology: dict, readings: dict) -> list[str]:
+    errors: list[str] = []
+    ref = hype.get("gartner_ref")
+    if ref is not None:
+        rows = by_technology.get(ref, [])
+        if not rows:
+            errors.append(f".gartner_ref — {ref!r} is not a listed Gartner placement")
+        elif len(rows) > 1:
+            errors.append(f".gartner_ref — {ref!r} is placed by several firms; name the readings in reading_refs instead")
+        elif hype["basis"] == "gartner" and hype_slot(hype) != hype_slot(rows[0]):
+            errors.append(f" — marked gartner but its phase/position ({hype['phase']}, {hype['position']}) differ from {ref!r} ({rows[0]['phase']}, {rows[0]['position']})")
+    if hype["basis"] != "combined":
+        extra = [key for key in COMBINED_FIELDS if key in hype]
+        return errors + ([f" — {', '.join(extra)} only belong to a combined position"] if extra else [])
+
+    named = []
+    for reading_id in hype["reading_refs"]:
+        reading = readings.get(reading_id)
+        if reading is None:
+            errors.append(f".reading_refs — {reading_id!r} is not a listed reading")
+            continue
+        age = (as_of - loose_date_start(reading["published"])).days
+        if age > MAX_DOCUMENT_AGE_DAYS:
+            errors.append(f".reading_refs — {reading_id!r} was published {reading['published']}, {age} days before as_of; the limit is {MAX_DOCUMENT_AGE_DAYS}")
+        named.append(reading)
+    # Leaving a firm out would move the theme and hide the disagreement without any new evidence.
+    subjects = {reading["technology_id"] for reading in named}
+    left_out = [rid for rid, reading in readings.items() if reading["technology_id"] in subjects and rid not in hype["reading_refs"]]
+    if left_out:
+        errors.append(f".reading_refs — leaves out {', '.join(left_out)}, which place the same subject; name every firm's reading of it")
+    if errors or any("mapping" not in reading or reading["report_id"] not in reports for reading in named):
+        return errors  # the readings themselves are broken and already reported
+    expected = combine_readings([(reports[reading["report_id"]]["publisher"], reading) for reading in named], hype["own_reading"])
+    return errors + [
+        f".{key} — {hype[key]!r} but the readings it names work out to {value!r}" for key, value in expected.items() if hype[key] != value
+    ]
 
 
 def validate_registry(registry) -> list[str]:
@@ -174,29 +389,8 @@ def cross_check(board: dict, registry: dict | None) -> list[str]:
             if loose_date_start(doc["published"]) > as_of:
                 errors.append(f"{label}.published — {doc['published']} is after as_of {board['as_of']}")
 
-    reference = board["hype_cycle_reference"]
-    reports = set()
-    for ri, report in enumerate(reference["reports"]):
-        if report["report_id"] in reports:
-            errors.append(f"hype_cycle_reference.reports[{ri}].report_id — duplicate {report['report_id']!r}")
-        reports.add(report["report_id"])
-    placements: dict[str, dict] = {}
-    for pi, placement in enumerate(reference["placements"]):
-        label = f"hype_cycle_reference.placements[{pi}]"
-        tid = placement["technology_id"]
-        if tid in placements:
-            errors.append(f"{label}.technology_id — duplicate {tid!r}")
-        placements[tid] = placement
-        if placement["report_id"] not in reports:
-            errors.append(f"{label}.report_id — {placement['report_id']!r} is not a listed report")
-        host = (urlparse(placement["url"]).hostname or "").lower()
-        if placement["evidence"] == "gartner_page" and not (host == "gartner.com" or host.endswith(".gartner.com")):
-            errors.append(f"{label}.evidence — 'gartner_page' must link to gartner.com, got {host!r}")
-        if datetime.date.fromisoformat(placement["retrieved"]) > as_of:
-            errors.append(f"{label}.retrieved — {placement['retrieved']} is after as_of {board['as_of']}")
-        quote = placement.get("quote")
-        if quote and len(quote.split()) > MAX_QUOTE_WORDS:
-            errors.append(f"{label}.quote — {len(quote.split())} words; the limit is {MAX_QUOTE_WORDS}")
+    found, reports, by_technology, readings = reference_errors(board["hype_cycle_reference"], as_of, load_json(HYPE_SCALES_PATH)["scales"])
+    errors += found
 
     venture_ids = {sid for sid, source in sources.items() if source["kind"] == "venture_capital"}
     theme_ids: set[str] = set()
@@ -253,21 +447,17 @@ def cross_check(board: dict, registry: dict | None) -> list[str]:
                 for ref in row["source_refs"]:
                     if ref not in cited:
                         errors.append(f"{label}.{group}[{ri}].source_refs — {ref!r} has no view in this theme")
+        sector_rows = {(row["sector"], row["sub_sector"]) for row in theme["sectors"]}
         for ci, company in enumerate(theme["companies"]):
             if company["ticker"] is not None and company["exchange"] is None:
                 errors.append(f"{label}.companies[{ci}] — a ticker needs its exchange")
-
-        hype = theme["hype_cycle"]
-        ref = hype.get("gartner_ref")
-        if ref is not None and ref not in placements:
-            errors.append(f"{label}.hype_cycle.gartner_ref — {ref!r} is not a listed Gartner placement")
-        elif hype["basis"] == "gartner" and ref is not None:
-            placement = placements[ref]
-            if (hype["phase"], hype["position"]) != (placement["phase"], placement["position"]):
+            tied = company.get("sub_sector")
+            if tied is not None and (company["sector"], tied) not in sector_rows:
                 errors.append(
-                    f"{label}.hype_cycle — marked gartner but its phase/position "
-                    f"({hype['phase']}, {hype['position']}) differ from {ref!r} ({placement['phase']}, {placement['position']})"
+                    f"{label}.companies[{ci}] — tied to {company['sector']!r}: {tied!r}, which is not a sector row of this theme"
                 )
+
+        errors += [f"{label}.hype_cycle{error}" for error in theme_hype_errors(theme["hype_cycle"], as_of, reports, by_technology, readings)]
 
         for path, text in own_sentences(theme):
             match = BANNED_RE.search(text or "")
@@ -345,10 +535,15 @@ def selftest() -> int:
     expect("wrong consensus label", lambda b: theme0(b).update({"consensus": "emerging" if theme0(b)["consensus"] != "emerging" else "consensus"}), "derive")
     expect("no losers", lambda b: theme0(b).update({"sectors": [r for r in theme0(b)["sectors"] if r["side"] == "beneficiary"] * 2}), "no harmed row")
     expect("uncited ref", lambda b: theme0(b)["sectors"][0].update({"basis": "source", "source_refs": ["ghost-source"]}), "has no view in this theme")
-    expect("ticker without exchange", lambda b: theme0(b).update({"companies": [{"name": "Example Co", "ticker": "EXM", "exchange": None, "side": "beneficiary", "note": "selftest company row", "source_refs": [theme0(b)["views"][0]["source_id"]]}]}), "needs its exchange")
-    company = lambda b, **fields: theme0(b).update({"companies": [{"name": "Example Co", "ticker": None, "exchange": None, "side": "beneficiary", "note": "selftest company row", "source_refs": [theme0(b)["views"][0]["source_id"]], **fields}]})  # noqa: E731
+    expect("ticker without exchange", lambda b: theme0(b).update({"companies": [{"name": "Example Co", "ticker": "EXM", "exchange": None, "sector": "Industrials", "side": "beneficiary", "note": "selftest company row", "source_refs": [theme0(b)["views"][0]["source_id"]]}]}), "needs its exchange")
+    company = lambda b, **fields: theme0(b).update({"companies": [{"name": "Example Co", "ticker": None, "exchange": None, "sector": "Industrials", "side": "beneficiary", "note": "selftest company row", "source_refs": [theme0(b)["views"][0]["source_id"]], **fields}]})  # noqa: E731
     expect("empty ticker instead of null", lambda b: company(b, ticker="", exchange=""), "blank text")
     expect("whitespace-only name", lambda b: company(b, name="   "), "blank text")
+    expect("company with no sector", lambda b: theme0(b)["companies"][0].pop("sector"), "sector")
+    expect("company in a sector the standard does not have", lambda b: company(b, sector="Technology"), "not in enum")
+    expect("company tied to a row the theme does not have", lambda b: company(b, sub_sector="An industry this theme never names"), "is not a sector row of this theme")
+    row0 = lambda b: theme0(b)["sectors"][0]  # noqa: E731
+    expect("company tied to a real sub-sector under the wrong sector", lambda b: company(b, sector="Utilities" if row0(b)["sector"] != "Utilities" else "Energy", sub_sector=row0(b)["sub_sector"]), "is not a sector row of this theme")
     expect("unknown gartner ref", lambda b: theme0(b)["hype_cycle"].update({"basis": "gartner", "gartner_ref": "ghost-tech"}), "is not a listed Gartner placement")
 
     def wrong_phase(b):
@@ -357,15 +552,107 @@ def selftest() -> int:
         theme0(b)["hype_cycle"].update({"basis": "gartner", "gartner_ref": placement["technology_id"], "phase": other})
     expect("gartner phase drift", wrong_phase, "marked gartner but")
     expect("gartner page off-domain", lambda b: b["hype_cycle_reference"]["placements"][0].update({"evidence": "gartner_page", "url": "https://example.com/chart"}), "must link to gartner.com")
+
+    # Several firms' readings combined. The committed fixture is kept to the older shape on purpose (a board
+    # written before this rule must still pass), so the combined one is built here.
+    def combined(b, own=("peak_of_inflated_expectations", "late")):
+        reference = b["hype_cycle_reference"]
+        gartner = reference["placements"][0]
+        gartner.update({"reading_id": "r-gartner", "stage_in_source": "drawn at the peak", "mapping": "own_hype_cycle", "phase": "peak_of_inflated_expectations", "position": "mid"})
+        next(r for r in reference["reports"] if r["report_id"] == gartner["report_id"])["kind"] = "hype_cycle"
+        reference["reports"].append({
+            "report_id": "firm-survey", "title": "Example survey", "publisher": "Example Firm", "published": b["as_of"], "url": "https://www.example.com/report",
+            "access": "public", "kind": "maturity_survey", "scale": "adoption_steps", "scale_note": "Selftest: five adoption steps, mapped by the table.",
+        })
+        reference["placements"].append({
+            "reading_id": "r-firm", "technology_id": gartner["technology_id"], "technology": gartner["technology"], "phase": "slope_of_enlightenment", "position": "mid",
+            "time_to_plateau": "not_stated", "report_id": "firm-survey", "evidence": "publisher_page", "source_name": "Example Firm", "url": "https://example.com/page",
+            "published": b["as_of"], "retrieved": b["as_of"], "stage_in_source": "4 of 5, scaling", "mapping": "translated", "scale_step": "scaling",
+        })
+        theme0(b)["hype_cycle"] = {
+            "phase": "peak_of_inflated_expectations", "position": "mid", "basis": "combined", "reading_refs": ["r-gartner", "r-firm"],
+            "own_reading": dict(zip(("phase", "position"), own)), "agreement": "mixed", "rationale": "Selftest: two firms and our own reading.",
+            "range": {"low": {"phase": "peak_of_inflated_expectations", "position": "mid"}, "high": {"phase": "slope_of_enlightenment", "position": "mid"}},
+        }
+
+    good = copy.deepcopy(board)
+    combined(good)
+    if validate_board(good, registry):
+        failures.append(f"a combined board must be valid, got {validate_board(good, registry)[:5]}")
+
+    def expect_combined(name: str, mutate, needle: str):
+        expect(name, lambda b: (combined(b), mutate(b["hype_cycle_reference"], theme0(b)["hype_cycle"])), needle)
+    expect_combined("combined: position chosen by hand", lambda r, h: h.update({"position": "late"}), "work out to 'mid'")
+    expect_combined("combined: phase chosen by hand", lambda r, h: h.update({"phase": "slope_of_enlightenment"}), "work out to 'peak_of_inflated_expectations'")
+    expect_combined("combined: range that hides a firm", lambda r, h: h["range"].update({"high": h["own_reading"]}), ".range — ")
+    expect_combined("combined: agreement overstated", lambda r, h: h.update({"agreement": "agree"}), "work out to 'mixed'")
+    expect_combined("combined: unknown reading", lambda r, h: h.update({"reading_refs": ["r-ghost"]}), "is not a listed reading")
+    expect_combined("combined: a firm that disagrees is left out", lambda r, h: h.update({"reading_refs": ["r-firm"]}), "leaves out r-gartner")
+    expect_combined("combined: no own reading", lambda r, h: h.pop("own_reading"), "own_reading")
+    expect_combined("combined: stale reading", lambda r, h: r["placements"][-1].update({"published": "2001"}), "days before as_of")
+    expect_combined("combined fields on an inference", lambda r, h: h.update({"basis": "inference"}), "only belong to a combined position")
+    expect_combined("translation that ignores the scale", lambda r, h: r["placements"][-1].update({"position": "late"}), "but its scale step 'scaling' means")
+    expect_combined("unknown scale step", lambda r, h: r["placements"][-1].update({"scale_step": "famous"}), "is not a step of the report's scale")
+    expect_combined("unknown scale", lambda r, h: r["reports"][-1].update({"scale": "made_up"}), "is not in frameworks/screener/hype_scales.json")
+    expect_combined("scale left unexplained", lambda r, h: r["reports"][-1].pop("scale_note"), "must say in scale_note")
+    expect_combined("survey counted as a hype cycle", lambda r, h: r["placements"][-1].update({"mapping": "own_hype_cycle"}), "goes with a report of kind hype_cycle")
+    expect_combined("publisher page off-site", lambda r, h: r["placements"][-1].update({"url": "https://example.org/page"}), "must link to the same site as its report")
+    expect_combined("one firm under two names", lambda r, h: r["reports"][-1].update({"publisher": next(x["publisher"] for x in r["reports"] if x["kind"] == "hype_cycle") + " Japan"}), "look like one firm")
+    expect_combined("duplicate reading", lambda r, h: r["placements"][-1].update({"reading_id": "r-gartner"}), "duplicate 'r-gartner'")
+    expect_combined("repeated technology without a reading id", lambda r, h: r["placements"][-1].pop("reading_id"), "several firms may place it only when")
+    expect_combined("repeated technology named as one Gartner entry", lambda r, h: h.update({"gartner_ref": r["placements"][0]["technology_id"]}), "is placed by several firms")
+
     expect("banned word", lambda b: theme0(b).update({"summary": theme0(b)["summary"] + " Demand is robust."}), "banned word")
     expect("duplicate theme", lambda b: b["themes"].append(copy.deepcopy(theme0(b))), "duplicate")
 
-    assert derived_consensus([{"source_id": s, "stance": "supports"} for s in "abc"]) == "emerging"
-    assert derived_consensus([{"source_id": s, "stance": "supports"} for s in "abcd"]) == "consensus"
-    assert derived_consensus([{"source_id": s, "stance": "supports"} for s in "abc"] + [{"source_id": "d", "stance": "mixed"}]) == "contested"
-    assert derived_consensus([{"source_id": s, "stance": "supports"} for s in "abcd"], {"d"}) == "emerging"
-    assert derived_consensus([{"source_id": s, "stance": "supports"} for s in "abcd"] + [{"source_id": "v", "stance": "challenges"}], {"v"}) == "contested"
+    def votes(agree: int, mixed: int = 0, disagree: int = 0, prefix: str = "s") -> list[dict]:
+        stances = ["supports"] * agree + ["mixed"] * mixed + ["challenges"] * disagree
+        return [{"source_id": f"{prefix}{i}", "stance": stance} for i, stance in enumerate(stances)]
+
+    # Too few public-market sources is `emerging`, whatever they say and however many venture firms agree.
+    assert derived_consensus(votes(3)) == "emerging"
+    assert derived_consensus(votes(2, 1)) == "emerging"
+    venture = votes(6, prefix="v")
+    assert derived_consensus(votes(3) + venture, {v["source_id"] for v in venture}) == "emerging"
+    # The balance decides the rest. One doubter among many no longer makes a theme `contested`.
+    assert derived_consensus(votes(4)) == "consensus"
+    assert derived_consensus(votes(21, 7, 3)) == "majority"      # 68% agree, 10% disagree
+    assert derived_consensus(votes(17, 3, 1)) == "consensus"     # 81% agree, 5% disagree
+    assert derived_consensus(votes(8, 5, 3)) == "contested"      # 50% agree
+    assert derived_consensus(votes(6, 0, 4)) == "contested"      # 60% agree, but 40% disagree
+    assert derived_consensus(votes(3, 1)) == "majority"          # 75% agree, none disagrees
+    # Exactly on a line: four in five and one in ten are both inside `consensus`; three in five is
+    # inside `majority`; one in four disagreeing is `contested`.
+    assert derived_consensus(votes(8, 1, 1)) == "consensus"
+    assert derived_consensus(votes(8, 0, 2)) == "majority"
+    assert derived_consensus(votes(79, 21)) == "majority"
+    assert derived_consensus(votes(3, 2)) == "majority"
+    assert derived_consensus(votes(59, 41)) == "contested"
+    assert derived_consensus(votes(3, 0, 1)) == "contested"
+    assert derived_consensus(votes(4, 0, 1)) == "majority"
+    # A source counts once, under its least favourable stance.
+    twice = votes(4) + [{"source_id": "s0", "stance": "challenges"}]
+    assert source_stances(twice)["s0"] == "challenges" and derived_consensus(twice) == "contested"
+    # Venture firms cannot lift a label, and their pushback still counts.
+    assert derived_consensus(votes(3, 2) + venture, {v["source_id"] for v in venture}) == "majority"
+    assert derived_consensus(votes(5) + votes(0, 0, 2, prefix="v"), {"v0", "v1"}) == "contested"
     assert loose_date_start("2026-12") == datetime.date(2026, 12, 1) and loose_date_start("2026") == datetime.date(2026, 1, 1)
+
+    def guess(own: int, *rows) -> dict:
+        return combine_readings([(firm, {**slot_fields(slot), "mapping": kind}) for firm, slot, kind in rows], slot_fields(own))
+    chart, other = "own_hype_cycle", "translated"
+    # A peak and a slope never average into a trough nobody named; the chart's double vote decides.
+    assert hype_slot(guess(10, ("G", 4, chart), ("M", 10, other))) == 4
+    assert hype_slot(guess(10, ("G", 4, other), ("M", 10, other))) == 10
+    # A tie takes the earlier slot, and one firm is always "single".
+    assert hype_slot(guess(9, ("B", 3, other))) == 3 and guess(9, ("B", 3, other))["agreement"] == "single"
+    # One vote per firm, however much it publishes; its own chart outranks its other scales.
+    assert hype_slot(guess(2, ("B", 10, other), ("b ", 11, other), ("B", 12, other))) == 2
+    assert guess(4, ("G", 4, chart), ("G", 13, other))["range"]["high"] == slot_fields(4)
+    assert [guess(4, ("A", 4, other), ("B", slot, other))["agreement"] for slot in (7, 8, 10, 11)] == ["agree", "mixed", "mixed", "split"]
+    for scale, body in load_json(HYPE_SCALES_PATH)["scales"].items():
+        order = [hype_slot(step) for step in body["steps"].values()]
+        assert order == sorted(set(order)), f"{scale}: steps must run in order along the curve"
 
     if failures:
         print("THEME-BOARD SELFTEST: FAIL")

@@ -13,11 +13,15 @@
 //
 // Security posture: the HOST is hardcoded here and is never configurable. Callers supply SYMBOLS only.
 //
+// The same provider also serves a year of daily closes per symbol (ts-api.cnbc.com, below). Both hosts are
+// pinned here for the same reason.
+//
 // Honest absence is the contract throughout: a row CNBC cannot price (an unknown symbol, a dead futures
 // contract) yields NO entry rather than a faked or zero price (CLAUDE.md §3).
 
-// The one host this module ever talks to.
+// The only two hosts this module ever talks to: the quote service and the chart service.
 const CNBC_HOST = 'https://quote.cnbc.com'
+const CNBC_CHART_HOST = 'https://ts-api.cnbc.com'
 
 // CNBC's WAF INTERMITTENTLY 403s non-browser UAs (verified live 2026-07-11: the same batch URL answered
 // 200 with a Mozilla UA and 403 with a plain/descriptive one minutes apart), so every CNBC call presents
@@ -61,6 +65,19 @@ export interface CnbcRow {
   marketStatus: string | null
   /** CNBC's own `realTime` flag ("true"/"false") — false means an exchange-delayed feed. */
   realTime: boolean | null
+  /** Futures only: the latest official settlement and the date it belongs to. */
+  settlePrice: number | null
+  settleDate: string | null
+  /** Futures only: the contract's expiry date, which says how far apart two contracts are. */
+  expirationDate: string | null
+  /**
+   * True when the quote belongs to a session the exchange has already settled. It matters because CNBC
+   * moves `previous_day_closing` on to THAT session's settlement the moment it is published: from then
+   * until the next session opens, last ÷ previous_day_closing compares the close with itself and reads
+   * 0.00% however far the market moved that day (seen live 2026-12-29: cocoa, coffee and corn all read
+   * 0.00% on a day they fell 1–2%). A caller needs the close BEFORE it for a real move.
+   */
+  settled: boolean
 }
 
 /** CNBC sends numbers as STRINGS with comma thousands separators ("4,128.90"). Null unless finite. */
@@ -73,6 +90,19 @@ function num(v: unknown): number | null {
 }
 
 const str = (v: unknown): string | null => (typeof v === 'string' && v.trim() ? v.trim() : null)
+const isoDay = (v: unknown): string | null => { const s = str(v); return s && /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : null }
+
+// US futures settle by mid-afternoon and the next session opens at 18:00 exchange time or later, so on the
+// settlement date itself the hour tells the two sessions apart. `last_time` is read in its own local form
+// ("2026-10-01T18:41:09.000-0400") on purpose: normalized to UTC it would land on the wrong calendar day.
+const NEXT_SESSION_HOUR = 18
+function sessionSettled(rawTime: string | null, settleDate: string | null): boolean {
+  if (!rawTime || !settleDate) return false
+  const day = rawTime.slice(0, 10)
+  if (day !== settleDate) return day < settleDate
+  const hour = /T(\d{2}):/.exec(rawTime)
+  return !hour || Number(hour[1]) < NEXT_SESSION_HOUR
+}
 
 /**
  * Parse a CNBC restQuote batch response into a symbol → row map, carrying every field the callers need.
@@ -107,9 +137,37 @@ export function parseCnbcRows(json: unknown): Map<string, CnbcRow> {
       exchange: str(r?.exchange),
       marketStatus: str(r?.curmktstatus)?.toUpperCase() ?? null,
       realTime: rt === null ? null : rt.toLowerCase() === 'true',
+      settlePrice: num(r?.settlePrice),
+      settleDate: isoDay(r?.settleDate),
+      expirationDate: isoDay(r?.expiration_date),
+      settled: sessionSettled(rawTime, isoDay(r?.settleDate)),
     })
   }
   return out
+}
+
+/** One year of daily closes for one symbol. The host is hardcoded; callers supply the symbol only. */
+export function buildCnbcYearChartUrl(symbol: string): string {
+  return `${CNBC_CHART_HOST}/harmony/app/charts/1Y.json?symbol=${encodeURIComponent(symbol)}`
+}
+
+export interface CnbcBar { date: string; close: number }
+
+/**
+ * Parse a chart response into dated closes, oldest first. Bars live under barData.priceBars; `close` is a
+ * string and `tradeTime` is "YYYYMMDDhhmmss". CNBC writes a large negative number where it has no price,
+ * so anything not above zero is dropped, and a repeated date keeps its last bar.
+ */
+export function parseCnbcBars(json: unknown): CnbcBar[] {
+  const raw = (json as any)?.barData?.priceBars
+  if (!Array.isArray(raw)) return []
+  const byDate = new Map<string, number>()
+  for (const b of raw) {
+    const day = /^(\d{4})(\d{2})(\d{2})/.exec(String(b?.tradeTime ?? ''))
+    const close = num(b?.close)
+    if (day && close !== null && close > 0) byDate.set(`${day[1]}-${day[2]}-${day[3]}`, close)
+  }
+  return [...byDate].sort(([a], [b]) => (a < b ? -1 : 1)).map(([date, close]) => ({ date, close }))
 }
 
 /**

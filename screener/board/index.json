@@ -1,6 +1,257 @@
 {
-  "generated_at": "2026-12-29T00:33:39Z",
+  "generated_at": "2026-12-29T01:17:58Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261229-081",
+      "headline": "MKR: Suspension from Quotation [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.MKR?key=2924-03179039-2A1719211",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-29T01:07:51Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Trading suspension of a listed entity indicates significant operational or financial distress.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Trading suspension of a listed entity indicates significant operational or financial distress.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Manuka Resources",
+          "ticker": "MKR",
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-066",
+      "headline": "NextDC rejects Goodman, Digital Realty control push; Albanese urges de-escalation on Cuba; Trump’s Havana attack is all about his legacy",
+      "headline_en": null,
+      "url": "https://www.afr.com/markets/equity-markets/nextdc-rejects-goodman-digital-realty-control-push-albanese-urges-de-escalation-on-cuba-trump-s-havana-attack-is-all-about-his-legacy-20261229-p61p6q?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T00:54:45Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "NextDC rejected a control push, and the US-Cuba conflict escalation continues to impact global market sentiment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "NextDC rejected a control push, and the US-Cuba conflict escalation continues to impact global market sentiment.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna",
+        "macro_sector"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "NextDC",
+          "ticker": null,
+          "listing_country": "AU"
+        },
+        {
+          "name": "Goodman",
+          "ticker": null,
+          "listing_country": "AU"
+        },
+        {
+          "name": "Digital Realty",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-057",
+      "headline": "US Removes Chinese Memory Linchpin CXMT from Pentagon Blacklist",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-29/us-removes-chinese-memory-linchpin-cxmt-from-pentagon-blacklist",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T00:23:31Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "The US removed CXMT from the Pentagon blacklist, a major reversal in trade restrictions for a key Chinese memory chipmaker.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The US removed CXMT from the Pentagon blacklist, a major reversal in trade restrictions for a key Chinese memory chipmaker.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "regulatory",
+        "macro_sector"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ChangXin Memory Technologies",
+          "ticker": null,
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-061",
+      "headline": "US military strikes Iranian sea drone possibly trying 'to lay mines' in Strait of Hormuz",
+      "headline_en": null,
+      "url": "https://thehill.com/policy/defense/6305194-us-military-destroys-iranian-sea-drone/",
+      "source_name": "The Hill — Homenews",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T00:45:52Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "US military strike on an Iranian drone in the Strait of Hormuz indicates a major geopolitical escalation affecting regional stability and energy transit.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "US military strike on an Iranian drone in the Strait of Hormuz indicates a major geopolitical escalation affecting regional stability and energy transit.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-043",
+      "headline": "CHINA SANDI (00910): EXCHANGE NOTICE - TRADING HALT",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1229/2026122900125.htm",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-29T00:37:00Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "China Sandi Holdings Limited has requested a trading halt on the exchange.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "China Sandi Holdings Limited has requested a trading halt on the exchange.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 2,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "operations",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "China Sandi Holdings Limited",
+          "ticker": "00910",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261229-016",
       "headline": "SCHEDULE 13D/A - Scully Royalty Ltd. (0000016859) (Subject)",
@@ -92,6 +343,104 @@
           "name": "Scully Royalty Ltd.",
           "ticker": null,
           "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-048",
+      "headline": "TeraWulf Subsidiary Raylan Finance Completes $5.25 billion Senior Secured Notes Offering",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/terawulf-subsidiary-raylan-finance-completes-525-billion-senior-secured-notes-offering",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T00:18:30Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "The company completed a massive $5.25 billion debt offering, significantly altering its capital structure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "The company completed a massive $5.25 billion debt offering, significantly altering its capital structure.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "TeraWulf",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-060",
+      "headline": "YESASIA HLDGS (02209): EXCHANGE NOTICE - TRADING HALT",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1229/2026122900131.htm",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-29T00:49:00Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "YesAsia Holdings has announced a trading halt, which is a significant event for liquidity and investor access.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "YesAsia Holdings has announced a trading halt, which is a significant event for liquidity and investor access.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 4,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "regulatory",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "YesAsia Holdings",
+          "ticker": "02209",
+          "listing_country": "CN"
         }
       ],
       "size_bucket": "small",
@@ -345,6 +694,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261229-039",
+      "headline": "Gulf Resources, Inc. Completed Acquisition of Bromine and Crude Salt Production Assets",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/gulf-resources-inc-completed-acquisition-bromine-and-crude-salt-production-assets",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T00:18:28Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Gulf Resources, Inc. completed the acquisition of bromine and crude salt production assets.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "Gulf Resources, Inc. completed the acquisition of bromine and crude salt production assets.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Gulf Resources, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261229-003",
       "headline": "MILAN STATION (01150): PROPOSED RIGHTS ISSUE ON THE BASIS OF ONE (1) RIGHTS SHARE FOR EVERY ONE (1) CONSOLIDATED SHARE HELD ON THE RECORD DATE ON A NON-UNDERWRITTEN BASIS",
       "headline_en": null,
@@ -389,6 +787,153 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-078",
+      "headline": "Li Auto proposes granting 103 million share options to CEO tied to HK$1 trillion market cap goal",
+      "headline_en": null,
+      "url": "https://cnevpost.com/2026/12/29/li-auto-proposes-granting-share-options-to-ceo/?ref=rss",
+      "source_name": "CnEVPost",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T01:04:47Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Li Auto is proposing a significant share option grant of 103 million shares to its CEO, tied to a performance milestone of HK$1 trillion market cap.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Li Auto is proposing a significant share option grant of 103 million shares to its CEO, tied to a performance milestone of HK$1 trillion market cap.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Li Auto",
+          "ticker": null,
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-080",
+      "headline": "Optimum Communications, Inc. Reports Complaint Filed by Empyrean Investments, LLC",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/optimum-communications-inc-reports-complaint-filed-empyrean-investments-llc",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T00:48:36Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Optimum Communications, Inc. faces a formal legal complaint filed by Empyrean Investments, LLC.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Optimum Communications, Inc. faces a formal legal complaint filed by Empyrean Investments, LLC.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Optimum Communications, Inc.",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-052",
+      "headline": "More Retail turns to quick commerce for growth, delays IPO plans",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/more-retail-turns-to-quick-commerce-for-growth-11798451862274.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T00:30:12Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "The company is delaying its IPO plans, which is a significant strategic shift.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "The company is delaying its IPO plans, which is a significant strategic shift.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "strategic_review",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "strategic_review"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "More Retail",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -487,6 +1032,56 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-056",
+      "headline": "American Airlines pauses Cuba flights until at least Jan. 2, following post-attack ban by FAA",
+      "headline_en": null,
+      "url": "https://www.cnbc.com/2026/12/28/cuba-flights-halted-after-us-attack.html",
+      "source_name": "CNBC",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T00:43:42Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "American Airlines pauses Cuba flights following an FAA ban after an attack, impacting route operations and revenue.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 85,
+      "triage_reason": "American Airlines pauses Cuba flights following an FAA ban after an attack, impacting route operations and revenue.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations",
+        "macro_sector"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "American Airlines",
+          "ticker": "AAL",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -639,6 +1234,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261229-050",
+      "headline": "Azitra, Inc. Receives Notice of Non-Compliance from NYSE American",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/azitra-inc-receives-notice-non-compliance-nyse-american",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T00:08:40Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "The company received a non-compliance notice from the NYSE, which poses a risk to its listing status.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 84,
+      "triage_reason": "The company received a non-compliance notice from the NYSE, which poses a risk to its listing status.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Azitra, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261229-031",
       "headline": "Trump calls Cuba a ‘prison camp’ as he defends US military strikes",
       "headline_en": null,
@@ -673,6 +1317,49 @@
       },
       "event_types": [
         "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-059",
+      "headline": "Constitutional Court to hold 1st preparatory hearing for chief justice's impeachment trial",
+      "headline_en": null,
+      "url": "https://en.yna.co.kr/view/AEN20261229002200315",
+      "source_name": "Yonhap News Agency — All News (English)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T00:37:02Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "The impeachment trial of a chief justice represents a significant institutional and political risk in South Korea.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 81,
+      "triage_reason": "The impeachment trial of a chief justice represents a significant institutional and political risk in South Korea.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
       ],
       "issuer_linkage": "macro",
       "companies": [],
@@ -726,6 +1413,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-046",
+      "headline": "ReTo Eco-Solutions, Inc. Announces Pricing of $6 Million Registered Direct Offering",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/reto-eco-solutions-inc-announces-pricing-6-million-registered-direct-offering",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T00:28:36Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "The company is raising $6 million through a direct offering, which is dilutive to existing shareholders.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 80,
+      "triage_reason": "The company is raising $6 million through a direct offering, which is dilutive to existing shareholders.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ReTo Eco-Solutions, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -829,6 +1565,158 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261229-055",
+      "headline": "SCHEDULE 13D - Creative Media & Community Trust Corp (0000908311) (Subject)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/908311/000149854726000110/0001498547-26-000110-index.htm",
+      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-29T00:42:52Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Schedule 13D filing indicates a significant ownership stake (over 5%) in Creative Media & Community Trust Corp.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 79,
+      "triage_reason": "Schedule 13D filing indicates a significant ownership stake (over 5%) in Creative Media & Community Trust Corp.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "ownership_activist",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Creative Media & Community Trust Corp",
+          "ticker": "CMCT",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-054",
+      "headline": "SCHEDULE 13D - CIM GROUP, INC. (0001498547) (Filed by)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1498547/000149854726000110/0001498547-26-000110-index.htm",
+      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-29T00:42:52Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Schedule 13D filing indicates a significant ownership stake (over 5%) in Creative Media & Community Trust Corp by CIM Group.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 78,
+      "triage_reason": "Schedule 13D filing indicates a significant ownership stake (over 5%) in Creative Media & Community Trust Corp by CIM Group.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 6,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "ownership_activist",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Creative Media & Community Trust Corp",
+          "ticker": "CMCT",
+          "listing_country": "US"
+        },
+        {
+          "name": "CIM GROUP, INC.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-070",
+      "headline": "SCHEDULE 13D/A - FAIRFAX FINANCIAL HOLDINGS LTD/ CAN (0000915191) (Filed by)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/915191/000094787126001135/0000947871-26-001135-index.htm",
+      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-29T00:49:07Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Fairfax Financial Holdings filed an amended 13D, indicating a change in their significant ownership position.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 77,
+      "triage_reason": "Fairfax Financial Holdings filed an amended 13D, indicating a change in their significant ownership position.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "ownership_activist",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Fairfax Financial Holdings",
+          "ticker": null,
+          "listing_country": "CA"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261229-032",
       "headline": "SPX: Becoming a substantial holder from MUFG",
       "headline_en": null,
@@ -873,6 +1761,104 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-069",
+      "headline": "SCHEDULE 13D/A - Under Armour, Inc. (0001336917) (Subject)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1336917/000094787126001135/0000947871-26-001135-index.htm",
+      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-29T00:49:07Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "An amendment to a Schedule 13D filing for Under Armour indicates a change in significant shareholder position or intent.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 76,
+      "triage_reason": "An amendment to a Schedule 13D filing for Under Armour indicates a change in significant shareholder position or intent.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "ownership_activist",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Under Armour",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-045",
+      "headline": "Southland Holdings, Inc. Enters into WSCC Zurich Loss Settlement Agreement and Assignment",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/southland-holdings-inc-enters-wscc-zurich-loss-settlement-agreement-and-assignment",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T00:28:39Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Southland Holdings, Inc. entered into a loss settlement agreement and assignment with WSCC Zurich.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 76,
+      "triage_reason": "Southland Holdings, Inc. entered into a loss settlement agreement and assignment with WSCC Zurich.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Southland Holdings, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -927,780 +1913,50 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261229-009",
-      "headline": "KPA-BM HLDGS (02663): (1) CHANGES OF DIRECTORS; (2) CHANGES IN COMPOSITION OF BOARD COMMITTEES; AND (3) CHANGES OF COMPANY SECRETARY AND AUTHORISED REPRESENTATIVES",
+      "inbox_id": "INB-20261229-040",
+      "headline": "Banco Macro S.A. Reports Relevant Event Regarding Share Acquisition",
       "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1229/2026122900005.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-28T22:08:00Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "KPA-BM Holdings announced multiple changes to its board of directors and company secretary.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 71,
-      "triage_reason": "KPA-BM Holdings announced multiple changes to its board of directors and company secretary.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "management",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "KPA-BM Holdings",
-          "ticker": "02663",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-005",
-      "headline": "DONGFANG ELEC (01072): DONGFANG ELECTRIC CORPORATION LIMITED 2027 2.0 ACTION PLAN FOR \"ENHANCING QUALITY, INCREASING EFFICIENCY AND EMPHASIZING RETURNS\"",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1229/2026122900099.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-29T00:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Dongfang Electric announced a 2027 action plan focused on enhancing quality and shareholder returns.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 70,
-      "triage_reason": "Dongfang Electric announced a 2027 action plan focused on enhancing quality and shareholder returns.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 45,
-      "rank_factors": {
-        "materiality": 45,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "management",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Dongfang Electric",
-          "ticker": "01072",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-035",
-      "headline": "Gold Edges Higher as Traders Look Beyond US Airstrikes on Cuba",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-29/gold-edges-higher-as-traders-look-beyond-us-airstrikes-on-cuba",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T00:07:45Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "US airstrikes on Cuba represent a significant geopolitical escalation, driving safe-haven assets like gold higher.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 68,
-      "triage_reason": "US airstrikes on Cuba represent a significant geopolitical escalation, driving safe-haven assets like gold higher.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": -22,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "commodity",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-024",
-      "headline": "Compass Minerals International, Inc. Enters Into Amendment and Restatement Agreement for Revolving Credit Facility",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/compass-minerals-international-inc-enters-amendment-and-restatement-agreement-revolving",
+      "url": "https://www.nasdaq.com/articles/banco-macro-sa-reports-relevant-event-regarding-share-acquisition-11",
       "source_name": "Nasdaq",
       "input_nature": "news_headline",
-      "found_at": "2026-12-28T23:38:48Z",
+      "found_at": "2026-12-29T00:08:42Z",
       "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Routine amendment to an existing credit facility.",
+      "prelim_note": "Banco Macro S.A. reported a relevant event regarding share acquisition.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
-      "triage_score": 59,
-      "triage_reason": "Routine amendment to an existing credit facility.",
-      "region": "US",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 40,
-      "rank_factors": {
-        "materiality": 40,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "debt_credit",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Compass Minerals International, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-038",
-      "headline": "Iran war live: Oil prices fall below $90 as markets weigh US-Iran diplomatic prospects",
-      "headline_en": null,
-      "url": "https://www.arabianbusiness.com/abnews/iran-war-latest-us-israel-live-blog",
-      "source_name": "Arabian Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T00:15:49Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Oil prices fell below $90 as financial markets assessed US-Iran diplomatic prospects surrounding regional military tensions.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 58,
-      "triage_reason": "Oil prices fell below $90 as financial markets assessed US-Iran diplomatic prospects surrounding regional military tensions.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": -22,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "commodity",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-020",
-      "headline": "Trustmark Corporation Approves Accelerated Annual Bonuses and Enters into Clawback Agreements for Executive Officers",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/trustmark-corporation-approves-accelerated-annual-bonuses-and-enters-clawback-agreements",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T23:48:39Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Routine executive compensation policy update.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 56,
-      "triage_reason": "Routine executive compensation policy update.",
-      "region": "US",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 40,
-      "rank_factors": {
-        "materiality": 40,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Trustmark Corporation",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-018",
-      "headline": "SBCメディカルグループ、「さくら眼科」運営支援会社の株式を取得",
-      "headline_en": "SBC Medical Group acquires shares of the company supporting the operation of 'Sakura Eye Clinic'",
-      "url": "http://www.businesswire.com/news/home/20261228082293/ja/?feedref=JjAwJuNHiystnCoBq_hl-Rc4vIAVcHHkbDcwJimU8QtrtlakeQ9hNboBqTAWIjTge3KWq9s9jif-UkBjBsFRyYAbRTSLTc1mgvhPlnaBA55M-oupQnbXnhKsYk8RmHF_kAy2gZikaX3QWV6xOvgFlA==",
-      "source_name": "Business Wire — Merger/Acquisition News",
-      "input_nature": "company_press_release",
-      "found_at": "2026-12-29T00:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "SBC Medical Group acquired the operating support company for Sakura Eye Clinic.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 53,
-      "triage_reason": "SBC Medical Group acquired the operating support company for Sakura Eye Clinic.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": -36,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "company",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SBC Medical Group",
-          "ticker": null,
-          "listing_country": "JP"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-012",
-      "headline": "SBC Medical Completes Acquisition of Sakura Vision, Management Support Provider to Sakura Eye Clinic",
-      "headline_en": null,
-      "url": "http://www.businesswire.com/news/home/20261228774104/en/SBC-Medical-Completes-Acquisition-of-Sakura-Vision-Management-Support-Provider-to-Sakura-Eye-Clinic/?feedref=JjAwJuNHiystnCoBq_hl-Rc4vIAVcHHkbDcwJimU8QtrtlakeQ9hNboBqTAWIjTge3KWq9s9jif-UkBjBsFRyYAbRTSLTc1mgvhPlnaBA55M-oupQnbXnhKsYk8RmHF_kAy2gZikaX3QWV6xOvgFlA==",
-      "source_name": "Business Wire — Merger/Acquisition News",
-      "input_nature": "company_press_release",
-      "found_at": "2026-12-29T00:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "SBC Medical completed the acquisition of Sakura Vision, expanding its management support services.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 53,
-      "triage_reason": "SBC Medical completed the acquisition of Sakura Vision, expanding its management support services.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": -36,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "company",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SBC Medical",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-004",
-      "headline": "SBC Medical Completes Acquisition of Sakura Vision, Management Support Provider to Sakura Eye Clinic | SBC Stock News",
-      "headline_en": null,
-      "url": "https://www.stocktitan.net/news/SBC/sbc-medical-completes-acquisition-of-sakura-vision-management-el4snv3fjpbd.html",
-      "source_name": "Stock Titan — Latest News",
-      "input_nature": "company_press_release",
-      "found_at": "2026-12-29T00:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "SBC Medical completed the acquisition of Sakura Vision, expanding its management support services.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 52,
-      "triage_reason": "SBC Medical completed the acquisition of Sakura Vision, expanding its management support services.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": -36,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "company",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SBC Medical",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-036",
-      "headline": "What’s behind the US attack on Cuba",
-      "headline_en": null,
-      "url": "https://www.businesstimes.com.sg/international/global/whats-behind-us-attack-cuba",
-      "source_name": "The Business Times (Singapore)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T00:23:01Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "The US attack on Cuba is a major geopolitical event with potential for regional instability and market volatility.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 47,
-      "triage_reason": "The US attack on Cuba is a major geopolitical event with potential for regional instability and market volatility.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": -43,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "macro",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-029",
-      "headline": "US strikes on Cuba unlikely to significantly alter N. Korea's strategic calculations: experts",
-      "headline_en": null,
-      "url": "https://www.koreaherald.com/article/10982414",
-      "source_name": "The Korea Herald — All News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T00:15:21Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Military strikes on Cuba represent a significant geopolitical escalation in the Western Hemisphere.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 47,
-      "triage_reason": "Military strikes on Cuba represent a significant geopolitical escalation in the Western Hemisphere.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": -43,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "macro",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-019",
-      "headline": "Hasina's foiled homecoming tests India's gamble on Bangladesh",
-      "headline_en": null,
-      "url": "https://www.bbc.co.uk/news/articles/c68jj8vmkvpko?at_medium=RSS&at_campaign=rss",
-      "source_name": "BBC News — World",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T00:02:30Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Geopolitical instability in Bangladesh following the foiled return of the former leader creates significant regional risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 47,
-      "triage_reason": "Geopolitical instability in Bangladesh following the foiled return of the former leader creates significant regional risk.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": -43,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "macro",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-026",
-      "headline": "Albanese calls for de-escalation as DFAT issues Cuba travel ban",
-      "headline_en": null,
-      "url": "https://www.afr.com/policy/foreign-affairs/albanese-calls-for-de-escalation-as-dfat-issues-cuba-travel-ban-20261229-p61p5i?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T00:00:58Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Geopolitical escalation involving a travel ban and calls for de-escalation.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 47,
-      "triage_reason": "Geopolitical escalation involving a travel ban and calls for de-escalation.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": -43,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "macro",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-010",
-      "headline": "Russian jet-powered drones kill four in Ukraine's Kharkiv region, prosecutors say",
-      "headline_en": null,
-      "url": "https://www.deccanherald.com/world/russian-jet-powered-drones-kill-four-in-ukraines-kharkiv-region-prosecutors-say-4270764",
-      "source_name": "Deccan Herald",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T23:44:52Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Russian drone strikes in Ukraine represent a continued escalation of the ongoing military conflict.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 47,
-      "triage_reason": "Russian drone strikes in Ukraine represent a continued escalation of the ongoing military conflict.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": -43,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "macro",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-011",
-      "headline": "Houthi-run Saba says at least 10 killed in reported Saudi attack on Yemen's Mocha",
-      "headline_en": null,
-      "url": "https://www.deccanherald.com/world/west-asia/houthi-run-saba-says-at-least-10-killed-in-reported-saudi-attack-on-yemens-mocha-4270763",
-      "source_name": "Deccan Herald",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T23:41:21Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "A military escalation in Yemen involving Saudi Arabia poses a risk to regional stability and potential disruption to maritime trade routes in the Red Sea.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 47,
-      "triage_reason": "A military escalation in Yemen involving Saudi Arabia poses a risk to regional stability and potential disruption to maritime trade routes in the Red Sea.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": -43,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "macro",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-028",
-      "headline": "2026 Rewind: Foreigners in Japan face tighter controls",
-      "headline_en": null,
-      "url": "https://mainichi.jp/english/articles/20261217/p2a/00m/0na/046000c",
-      "source_name": "The Mainichi",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T00:00:34Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Potential future regulatory tightening for foreign workers.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 46,
-      "triage_reason": "Potential future regulatory tightening for foreign workers.",
-      "region": "JP",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 35,
-      "rank_factors": {
-        "materiality": 35,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-033",
-      "headline": "VZMORE stellt AX9 Max Gen 2 auf der CES 2027 vor und bringt LPCAMM2-Arbeitsspeicher in Mini-PCs",
-      "headline_en": "VZMORE introduces AX9 Max Gen 2 at CES 2027 and brings LPCAMM2 memory to mini-PCs",
-      "url": "https://www.prnewswire.com/news-releases/vzmore-stellt-ax9-max-gen-2-auf-der-ces-2027-vor-und-bringt-lpcamm2-arbeitsspeicher-in-mini-pcs-302975582.html",
-      "source_name": "PR Newswire — All News Releases",
-      "input_nature": "company_press_release",
-      "found_at": "2026-12-29T00:23:00Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "VZMORE is launching a new product, the AX9 Max Gen 2, at CES 2027, which is a material product development.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 45,
-      "triage_reason": "VZMORE is launching a new product, the AX9 Max Gen 2, at CES 2027, which is a material product development.",
+      "triage_score": 73,
+      "triage_reason": "Banco Macro S.A. reported a relevant event regarding share acquisition.",
       "region": "US",
       "relevance": "material",
       "materiality_pre_score": 55,
       "rank_factors": {
         "materiality": 55,
-        "source_tier": -36,
+        "source_tier": 0,
         "scope": 6,
-        "event": 0,
-        "size": 0,
+        "event": 6,
+        "size": 1,
         "recency": 5,
-        "materiality_label_floor": 15,
+        "materiality_label_floor": 0,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
-        "source_tier_id": "company",
-        "event_id": null,
-        "size_bucket": "unknown"
+        "source_tier_id": "news",
+        "event_id": "ownership_activist",
+        "size_bucket": "mid"
       },
       "event_types": [
-        "product"
+        "ownership_activist"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "VZMORE",
+          "name": "Banco Macro S.A.",
           "ticker": null,
-          "listing_country": null
+          "listing_country": "US"
         }
       ],
-      "size_bucket": "unknown",
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -328194,78 +328450,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-c961e2c67cad",
-      "idea_version": "IDEAV-a70ae1e6cabac4dd",
-      "idea_version_started_at": "2026-12-27T13:26:33Z",
-      "ticker": "4150",
-      "company": "Arriyadh Development Co",
-      "exchange": "TSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The exploration of a merger or acquisition between Arriyadh Development Co and Al Akaria creates a classic arbitrage opportunity where the acquirer and target valuations will converge.",
-      "why_now": "The companies officially announced the exploration of a strategic combination on 2026-12-27.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-f179d61859cf"
-      ],
-      "primary_source_event_id": "EVT-f179d61859cf",
-      "source_headlines": [
-        "‎ARDCO, Al Akaria explore potential merger or acquisition"
-      ],
-      "source_headline": "‎ARDCO, Al Akaria explore potential merger or acquisition",
-      "source_url": "https://www.argaam.com/en/article/articledetail/id/1963794",
-      "source_name": "Argaam — Company Disclosures (English)",
-      "materiality_max": 95,
-      "newest_source_at": "2026-12-27T13:07:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-27T13:26:33Z",
-      "updated_at": "2026-12-27T13:26:33Z",
-      "decay_at": "2026-12-29T01:07:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-f4a0ac692ffe",
       "idea_version": "IDEAV-16b3c8f7b4057fc0",
       "idea_version_started_at": "2026-12-28T08:58:36Z",
@@ -328620,79 +328804,6 @@
       "surfaced_at": "2026-12-28T07:08:10Z",
       "updated_at": "2026-12-28T07:08:10Z",
       "decay_at": "2026-12-29T17:37:06Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-9c4751ab68ef",
-      "idea_version": "IDEAV-9fbaed822a6c262b",
-      "idea_version_started_at": "2026-12-27T12:57:44Z",
-      "ticker": "1211.SR",
-      "company": "Al Masane Al Kobra Mining Co.",
-      "exchange": "Tadawul",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Al Masane Al Kobra Mining Co. has logged a negotiated deal, which could positively impact its revenue and profitability.",
-      "why_now": "The negotiated deal has just been logged, making this a current event.",
-      "conviction": 45,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 14,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-6586aa5b38e9"
-      ],
-      "primary_source_event_id": "EVT-6586aa5b38e9",
-      "source_headlines": [
-        "‎AMAK logs SAR3.8 M negotiated deal"
-      ],
-      "source_headline": "‎AMAK logs SAR3.8 M negotiated deal",
-      "source_url": "https://www.argaam.com/en/article/articledetail/id/1963808",
-      "source_name": "Argaam — Main News (English)",
-      "materiality_max": 90,
-      "newest_source_at": "2026-12-27T12:48:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-27T12:57:44Z",
-      "updated_at": "2026-12-27T12:57:44Z",
-      "decay_at": "2026-12-29T00:48:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -331412,6 +331523,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-c961e2c67cad",
+      "idea_version": "IDEAV-a70ae1e6cabac4dd",
+      "idea_version_started_at": "2026-12-27T13:26:33Z",
+      "ticker": "4150",
+      "company": "Arriyadh Development Co",
+      "exchange": "TSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The exploration of a merger or acquisition between Arriyadh Development Co and Al Akaria creates a classic arbitrage opportunity where the acquirer and target valuations will converge.",
+      "why_now": "The companies officially announced the exploration of a strategic combination on 2026-12-27.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-f179d61859cf"
+      ],
+      "primary_source_event_id": "EVT-f179d61859cf",
+      "source_headlines": [
+        "‎ARDCO, Al Akaria explore potential merger or acquisition"
+      ],
+      "source_headline": "‎ARDCO, Al Akaria explore potential merger or acquisition",
+      "source_url": "https://www.argaam.com/en/article/articledetail/id/1963794",
+      "source_name": "Argaam — Company Disclosures (English)",
+      "materiality_max": 95,
+      "newest_source_at": "2026-12-27T13:07:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-27T13:26:33Z",
+      "updated_at": "2026-12-27T13:26:33Z",
+      "decay_at": "2026-12-29T01:07:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-c4bc869b3add",
       "idea_version": "IDEAV-d11409a6da87f051",
       "idea_version_started_at": "2026-12-26T11:17:50Z",
@@ -331695,6 +331878,79 @@
       "surfaced_at": "2026-12-27T10:28:52Z",
       "updated_at": "2026-12-27T10:28:52Z",
       "decay_at": "2026-12-28T22:13:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-9c4751ab68ef",
+      "idea_version": "IDEAV-9fbaed822a6c262b",
+      "idea_version_started_at": "2026-12-27T12:57:44Z",
+      "ticker": "1211.SR",
+      "company": "Al Masane Al Kobra Mining Co.",
+      "exchange": "Tadawul",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Al Masane Al Kobra Mining Co. has logged a negotiated deal, which could positively impact its revenue and profitability.",
+      "why_now": "The negotiated deal has just been logged, making this a current event.",
+      "conviction": 45,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 14,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-6586aa5b38e9"
+      ],
+      "primary_source_event_id": "EVT-6586aa5b38e9",
+      "source_headlines": [
+        "‎AMAK logs SAR3.8 M negotiated deal"
+      ],
+      "source_headline": "‎AMAK logs SAR3.8 M negotiated deal",
+      "source_url": "https://www.argaam.com/en/article/articledetail/id/1963808",
+      "source_name": "Argaam — Main News (English)",
+      "materiality_max": 90,
+      "newest_source_at": "2026-12-27T12:48:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-27T12:57:44Z",
+      "updated_at": "2026-12-27T12:57:44Z",
+      "decay_at": "2026-12-29T00:48:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -332938,14 +333194,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 547,
+    "total_count": 549,
     "shown_count": 497,
-    "hidden_count": 50,
+    "hidden_count": 52,
     "side_counts": {
       "long": {
-        "total_count": 272,
+        "total_count": 274,
         "shown_count": 250,
-        "hidden_count": 22
+        "hidden_count": 24
       },
       "short": {
         "total_count": 278,
@@ -332969,6 +333225,157 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-c961e2c67cad",
+        "idea_version": "IDEAV-a70ae1e6cabac4dd",
+        "idea_version_started_at": "2026-12-27T13:26:33Z",
+        "ticker": "4150",
+        "company": "Arriyadh Development Co",
+        "exchange": "TSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The exploration of a merger or acquisition between Arriyadh Development Co and Al Akaria creates a classic arbitrage opportunity where the acquirer and target valuations will converge.",
+        "why_now": "The companies officially announced the exploration of a strategic combination on 2026-12-27.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-f179d61859cf"
+        ],
+        "primary_source_event_id": "EVT-f179d61859cf",
+        "source_headlines": [
+          "‎ARDCO, Al Akaria explore potential merger or acquisition"
+        ],
+        "source_headline": "‎ARDCO, Al Akaria explore potential merger or acquisition",
+        "source_url": "https://www.argaam.com/en/article/articledetail/id/1963794",
+        "source_name": "Argaam — Company Disclosures (English)",
+        "materiality_max": 95,
+        "newest_source_at": "2026-12-27T13:07:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-27T13:26:33Z",
+        "updated_at": "2026-12-27T13:26:33Z",
+        "decay_at": "2026-12-29T01:07:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-29T01:07:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-9c4751ab68ef",
+        "idea_version": "IDEAV-9fbaed822a6c262b",
+        "idea_version_started_at": "2026-12-27T12:57:44Z",
+        "ticker": "1211.SR",
+        "company": "Al Masane Al Kobra Mining Co.",
+        "exchange": "Tadawul",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Al Masane Al Kobra Mining Co. has logged a negotiated deal, which could positively impact its revenue and profitability.",
+        "why_now": "The negotiated deal has just been logged, making this a current event.",
+        "conviction": 45,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 14,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "price and market expectations",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "unknown",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-6586aa5b38e9"
+        ],
+        "primary_source_event_id": "EVT-6586aa5b38e9",
+        "source_headlines": [
+          "‎AMAK logs SAR3.8 M negotiated deal"
+        ],
+        "source_headline": "‎AMAK logs SAR3.8 M negotiated deal",
+        "source_url": "https://www.argaam.com/en/article/articledetail/id/1963808",
+        "source_name": "Argaam — Main News (English)",
+        "materiality_max": 90,
+        "newest_source_at": "2026-12-27T12:48:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-27T12:57:44Z",
+        "updated_at": "2026-12-27T12:57:44Z",
+        "decay_at": "2026-12-29T00:48:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-29T00:48:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-87cbb3009f6f",
         "idea_version": "IDEAV-caecd615d34c356f",
@@ -361874,154 +362281,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-f6e9927b69f2",
-        "idea_version": "IDEAV-c2f84ec937025e37",
-        "idea_version_started_at": "2026-12-15T04:21:00Z",
-        "ticker": "CIVB",
-        "company": "Civista Bancshares",
-        "exchange": "NASDAQ",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Civista Bancshares is acquiring The Farmers Bank of Milton, a move that expands its footprint and provides immediate accretion to its regional banking franchise.",
-        "why_now": "The definitive merger agreement was announced on December 15, 2026.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-3db6067350f0"
-        ],
-        "primary_source_event_id": "EVT-3db6067350f0",
-        "source_headlines": [
-          "Civista Bancshares, Inc. and Farmers Financial Corporation Announce Agreement for Civista to Acquire The Farmers Bank of Milton"
-        ],
-        "source_headline": "Civista Bancshares, Inc. and Farmers Financial Corporation Announce Agreement for Civista to Acquire The Farmers Bank of Milton",
-        "source_url": "https://www.nasdaq.com/articles/civista-bancshares-inc-and-farmers-financial-corporation-announce-agreement-civista",
-        "source_name": "Nasdaq",
-        "materiality_max": 93,
-        "newest_source_at": "2026-12-15T03:38:30Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-15T04:21:00Z",
-        "updated_at": "2026-12-15T04:21:00Z",
-        "decay_at": "2026-12-16T15:38:30Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-18T03:44:17Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-f6e33c266df7",
-        "idea_version": "IDEAV-31cb0ec445c34415",
-        "idea_version_started_at": "2026-12-15T03:36:28Z",
-        "ticker": "IXIGO",
-        "company": "Le Travenues Technology",
-        "exchange": "NSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company agreed to acquire a controlling 55.59% stake in competitor Yatra Online for ₹1,408 crore, consolidating market share in the Indian online travel sector and triggering a mandatory open offer.",
-        "why_now": "The transaction was announced on December 15, 2026, creating an immediate repricing event around deal terms and integration synergies.",
-        "conviction": 72,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-0aee3516d376"
-        ],
-        "primary_source_event_id": "EVT-0aee3516d376",
-        "source_headlines": [
-          "ixigo to acquire majority stake of 55.59% in travel platform Yatra in ₹1,408-crore deal, includes mandatory open offer"
-        ],
-        "source_headline": "ixigo to acquire majority stake of 55.59% in travel platform Yatra in ₹1,408-crore deal, includes mandatory open offer",
-        "source_url": "https://www.livemint.com/companies/news/ixigo-to-acquire-majority-stake-of-55-59-in-travel-platform-yatra-in-rs-1-408-crore-deal-includes-mandatory-open-offer-11797304272388.html",
-        "source_name": "Mint",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-15T03:24:46Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-15T03:36:28Z",
-        "updated_at": "2026-12-15T03:36:28Z",
-        "decay_at": "2026-12-16T15:24:46Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-18T03:44:17Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-0a95f9cbd8ef",
         "idea_version": "IDEAV-fee54368f5a248d3",
         "idea_version_started_at": "2026-12-15T02:56:57Z",
@@ -369914,7 +370173,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3724,
-    "live_count": 43,
+    "live_count": 41,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -369924,7 +370183,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6643,
+    "inbox_unconsumed": 6647,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -369933,9 +370192,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 220,
-    "news_picked_today": 31,
-    "news_dropped_today": 112
+    "news_seen_today": 590,
+    "news_picked_today": 87,
+    "news_dropped_today": 304
   },
   "book_momentum": {
     "live_count": 8,

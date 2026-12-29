@@ -1016,6 +1016,7 @@ export const NEWS = {
   pulseEnabled: process.env.NEWS_PULSE_ENABLED !== '0',
   pulsePriceTtlMin: capNum(process.env.NEWS_PULSE_PRICE_TTL_MIN, 15),
   pulseCotTtlHours: capNum(process.env.NEWS_PULSE_COT_TTL_HOURS, 6),
+  pulseHistoryTtlHours: capNum(process.env.NEWS_PULSE_HISTORY_TTL_HOURS, 6),
   pulseTimeoutMs: capNum(process.env.NEWS_PULSE_TIMEOUT_MS, 10_000),
   // EQUITY QUOTE (news/equity-quote.ts) — the live price behind /api/quote and the re-basing of a
   // frozen call onto it. Shares the pulse's CNBC transport but has its OWN switch: turning the

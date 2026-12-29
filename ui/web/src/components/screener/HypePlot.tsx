@@ -1,45 +1,63 @@
-// The hype cycle drawing itself: the curve, the five phase names, one numbered marker per theme and,
-// when asked, the row of technologies on Gartner's own charts (ui/web/DESIGN.md "Themes desk").
+// The hype cycle drawing itself: the curve, the five phase names, one numbered marker per theme and, when
+// asked, a row under the curve (ui/web/DESIGN.md "Themes desk").
 //
-// Two callers. The all-themes view draws every theme the same way, with fill saying where a placement
-// comes from. One theme's own section passes `currentId`: that theme is then the one filled, larger marker
+// Two callers. The all-themes view draws every theme the same way; the marker's look says how sure the
+// place is. One theme's own section passes `currentId`: that theme is then the one filled, larger marker
 // with a "This theme" label above it, and every other theme is a plain hollow marker that opens it.
+//
+// A place the board worked out from several firms (`combined`) also has a range, the earliest and the
+// latest vote. It is drawn as a thick stretch of the curve itself: always for the pointed-out theme, and
+// for the theme under the pointer or the keyboard focus in the all-themes view (all of them at once would
+// lie on top of each other on one curve). Under the curve, one theme's section names who puts the theme
+// where, phase by phase; the all-themes view draws every firm reading as a dot under the place it lands on
+// and lights the readings of the theme being pointed at.
 //
 // The curve is our own drawing of the familiar shape and carries no data; only the horizontal slot does
 // (lib/hypeCurve.ts). Markers are HTML over an SVG so their size, focus ring and text stay fixed while the
-// drawing scales. Nothing is gated behind hover: both callers repeat every mark in words.
+// drawing scales. Nothing is gated behind hover: both callers repeat every mark, and every range, in words.
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
-  HYPE_BASELINE_Y, HYPE_BOX, PHASE_SPAN, hypeCurvePath, hypeLift, hypeX, inPhaseOrder, phaseColumnWidths, placeOnCurve, pointedOutLast,
+  HYPE_BASELINE_Y, HYPE_BOX, PHASE_SPAN, hypeCurvePath, hypeLift, hypeRangePath, hypeX, inPhaseOrder, phaseColumnWidths, placeOnCurve, pointedOutLast, slotT,
 } from '../../lib/hypeCurve'
 import {
+  HYPE_MAPPING_LABEL, isCombinedBoard, markerLook, placeBasisWords, rangeWords, readFrom, readingsBySlot, slotWords, themeReadings, themesByReading, type FirmReading,
+} from '../../lib/hypeReadings'
+import {
   CONSENSUS_LABEL, HYPE_PHASES, HYPE_PHASE_LABEL, TIME_TO_PLATEAU_LABEL, formatLooseDate,
-  type HypePlacement, type InvestorTheme, type ThemeBoard, type ThemeTally,
+  type HypePhase, type HypePlacement, type HypePosition, type InvestorTheme, type ThemeBoard, type ThemeTally,
 } from '../../../../shared/theme-board'
 
 const STACK_GAP = 32 // SVG units between stacked theme markers (the plot never renders narrower than 900px)
 const MARKER_CLEAR = 22 // SVG units kept clear above the highest marker
 const PIN_CLEAR = 74 // SVG units kept clear above the pointed-out marker, for its label
 const CURRENT_STEP = 10 // extra SVG units between the pointed-out marker and the stack under it
+const RUG_PER_ROW = 3 // dots side by side under one place; the peak's three places are too close for more
+const RUG_STEP = 10 // px from one row of dots to the next
 
 interface Tip { title: string; lines: string[]; x: number; y: number }
+/** One entry of the row under the curve in one theme's section: a firm, or us, at the place it reads. */
+interface Voice { key: string; phase: HypePhase; position: HypePosition; name: string; own: boolean; words: string[] }
 
 export function HypePlot({ board, numbers, tallies, onOpenTheme, currentId, lane = false }: {
   board: ThemeBoard
   numbers: Map<string, number>
   tallies: Map<string, ThemeTally>
   onOpenTheme: (id: string) => void
-  /** The theme to point out. Without it every theme is drawn alike and fill says where its placement comes from. */
+  /** The theme to point out. Without it every theme is drawn alike and its look says how sure its place is
+   *  (on a board from before our own hype cycle: where its placement comes from). */
   currentId?: string
-  /** Show the technologies on Gartner's own charts in a row under the curve. */
+  /** Show the row under the curve: the firms behind the pointed-out theme's place, every firm reading as a
+   *  dot (all-themes view) or, on a board from before our own hype cycle, the technologies on Gartner's charts. */
   lane?: boolean
 }) {
   const rootRef = useRef<HTMLDivElement>(null)
   const scrollRef = useRef<HTMLDivElement>(null)
   const currentRef = useRef<HTMLSpanElement>(null)
   const [tip, setTip] = useState<Tip | null>(null)
+  const [pointedAt, setPointedAt] = useState<string | null>(null) // all-themes view: the theme whose range shows
   const reference = board.hype_cycle_reference
+  const combined = isCombinedBoard(board)
 
   const themes = useMemo(() => {
     const items = board.themes.map((t) => ({ theme: t, phase: t.hype_cycle.phase, position: t.hype_cycle.position }))
@@ -58,6 +76,28 @@ export function HypePlot({ board, numbers, tallies, onOpenTheme, currentId, lane
   const pctY = (y: number) => ((y + lift) / height) * 100
   const curve = useMemo(() => hypeCurvePath(), [])
   const laneColumns = useMemo(() => phaseColumnWidths().map((w) => `${w}fr`).join(' '), [])
+
+  // The range that is showing: the pointed-out theme's, or the one under the pointer or the focus.
+  const ranged = (current?.item.theme ?? board.themes.find((t) => t.theme_id === pointedAt)) || null
+  const range = ranged?.hype_cycle.range ?? null
+  const rangePath = useMemo(() => (range ? hypeRangePath(range.low, range.high) : null), [range])
+
+  // One theme's section, on our own hype cycle: who puts the theme where. A firm with several readings in
+  // one place is one entry there, so the row counts firms the way the vote does.
+  const voices = useMemo<Voice[]>(() => {
+    const theme = current?.item.theme
+    if (!theme || theme.hype_cycle.basis !== 'combined') return []
+    const byPlace = new Map<string, Voice>()
+    for (const { reading, firm } of themeReadings(theme, reference)) {
+      const key = `${firm}/${reading.phase}/${reading.position}`
+      const said = `${reading.technology}: ${reading.stage_in_source ?? slotWords(reading)}`
+      const voice = byPlace.get(key)
+      if (voice) voice.words.push(said)
+      else byPlace.set(key, { key, phase: reading.phase, position: reading.position, name: firm, own: false, words: [said] })
+    }
+    const own = theme.hype_cycle.own_reading
+    return [...byPlace.values(), ...(own ? [{ key: 'own', phase: own.phase, position: own.position, name: 'Our own reading', own: true, words: ['One vote among the firms, read from the investor sources'] }] : [])]
+  }, [current, reference])
 
   // On a pane narrower than the plot the drawing scrolls sideways. Bring the pointed-out marker to the
   // middle of what is showing — by moving the sideways scroll only, never the page.
@@ -79,17 +119,36 @@ export function HypePlot({ board, numbers, tallies, onOpenTheme, currentId, lane
     const x = Math.min(Math.max(r.left + r.width / 2 - root.left, 160), Math.max(160, root.width - 160))
     setTip({ title, lines, x, y: r.top - root.top })
   }
-  const themeTip = (el: Element, t: InvestorTheme) => showTip(el, `${numbers.get(t.theme_id)}. ${t.title}`, [
-    `${HYPE_PHASE_LABEL[t.hype_cycle.phase]}, ${t.hype_cycle.position} in the phase`,
-    `${CONSENSUS_LABEL[t.consensus]} · ${tallies.get(t.theme_id)?.sources ?? 0} sources`,
-    t.hype_cycle.basis === 'gartner' ? 'Placement copied from Gartner’s chart, as reported' : 'Placed by our own reading of the sources',
-  ])
+  const themeTip = (el: Element, t: InvestorTheme) => {
+    setPointedAt(t.theme_id)
+    showTip(el, `${numbers.get(t.theme_id)}. ${t.title}`, [
+      `${HYPE_PHASE_LABEL[t.hype_cycle.phase]}, ${t.hype_cycle.position} in the phase`,
+      placeBasisWords(t, board),
+      ...(t.hype_cycle.range ? [`Votes run from ${rangeWords(t.hype_cycle.range)}`] : []),
+      `Views: ${CONSENSUS_LABEL[t.consensus].toLowerCase()} · ${tallies.get(t.theme_id)?.sources ?? 0} sources`,
+    ])
+  }
   const techTip = (el: Element, p: HypePlacement) => showTip(el, p.technology, [
     `${HYPE_PHASE_LABEL[p.phase]}, ${p.position} in the phase`,
     `Time to plateau: ${TIME_TO_PLATEAU_LABEL[p.time_to_plateau]}`,
     `Reported by ${p.source_name}, ${formatLooseDate(p.published)} (unverified)`,
   ])
-  const hideTip = () => setTip(null)
+  // The all-themes view, on our own hype cycle: every firm reading as a dot under the place it lands on.
+  const rug = useMemo(() => (combined && !currentId ? readingsBySlot(reference) : []), [combined, currentId, reference])
+  const usedBy = useMemo(() => themesByReading(board.themes), [board.themes])
+  const rugRows = Math.max(0, ...rug.map((column) => Math.ceil(column.readings.length / RUG_PER_ROW)))
+  const lit = useMemo(() => new Set(board.themes.find((t) => t.theme_id === pointedAt)?.hype_cycle.reading_refs ?? []), [board.themes, pointedAt])
+  const readingTip = (el: Element, { reading, firm }: FirmReading) => {
+    const feeds = (usedBy.get(reading.reading_id ?? '') ?? []).map((id) => numbers.get(id)).filter((n) => n !== undefined)
+    showTip(el, `${firm}: ${reading.technology}`, [
+      reading.stage_in_source ?? slotWords(reading),
+      `${HYPE_PHASE_LABEL[reading.phase]}, ${reading.position} in the phase`,
+      `${reading.mapping ? `${HYPE_MAPPING_LABEL[reading.mapping]} · ` : ''}${readFrom(reading, firm)}`,
+      feeds.length > 0 ? `Counts toward theme ${feeds.join(', ')}` : 'No theme uses this reading',
+    ])
+  }
+  const voiceTip = (el: Element, v: Voice) => showTip(el, v.name, [`${HYPE_PHASE_LABEL[v.phase]}, ${v.position} in the phase`, ...v.words])
+  const hideTip = () => { setTip(null); setPointedAt(null) }
   const placedIn = (t: InvestorTheme) => `${HYPE_PHASE_LABEL[t.hype_cycle.phase]}, ${t.hype_cycle.position} in the phase`
 
   return (
@@ -99,7 +158,7 @@ export function HypePlot({ board, numbers, tallies, onOpenTheme, currentId, lane
           <div className="hype__plot" style={{ aspectRatio: `${HYPE_BOX.width} / ${height}` }}>
             <svg
               viewBox={`0 ${-lift} ${HYPE_BOX.width} ${height}`} role="img"
-              aria-label={`The hype cycle curve: expectations rise to a peak, fall into a trough, then climb slowly to a plateau.${current ? ` This theme sits in the ${placedIn(current.item.theme)}.` : ''}`}
+              aria-label={`The hype cycle curve: expectations rise to a peak, fall into a trough, then climb slowly to a plateau.${current ? ` This theme sits in the ${placedIn(current.item.theme)}.` : ''}${current && range ? ` The votes behind it run from ${rangeWords(range)}.` : ''}`}
             >
               {band && <rect className="hype__band" x={hypeX(band[0])} width={hypeX(band[1]) - hypeX(band[0])} y={-lift + 8} height={HYPE_BASELINE_Y + lift - 8} />}
               {HYPE_PHASES.slice(1).map((phase) => (
@@ -107,6 +166,7 @@ export function HypePlot({ board, numbers, tallies, onOpenTheme, currentId, lane
               ))}
               <line className="hype__axis" x1={HYPE_BOX.left} x2={HYPE_BOX.width - HYPE_BOX.right} y1={HYPE_BASELINE_Y} y2={HYPE_BASELINE_Y} />
               <line className="hype__axis" x1={HYPE_BOX.left} x2={HYPE_BOX.left} y1={-lift + 8} y2={HYPE_BASELINE_Y} />
+              {rangePath && <path className="hype__range" d={rangePath} />}
               <path className="hype__curve" d={curve} />
               {themes.filter((m) => m.stack > 0).map((m) => (
                 <line key={m.item.theme.theme_id} className="hype__stem" x1={m.x} x2={m.x} y1={m.y} y2={m.anchorY} />
@@ -137,12 +197,11 @@ export function HypePlot({ board, numbers, tallies, onOpenTheme, currentId, lane
                   </span>
                 )
               }
-              const basis = t.hype_cycle.basis === 'gartner' ? 'Placement copied from Gartner’s chart, as reported.' : 'Placed by our own reading.'
               return (
                 <button
                   key={t.theme_id} type="button"
-                  className={`hype__marker hype__marker--${currentId ? 'other' : t.hype_cycle.basis}`} style={style}
-                  aria-label={`Theme ${n}: ${t.title}. ${placedIn(t)}. ${basis}`}
+                  className={`hype__marker hype__marker--${currentId ? 'other' : markerLook(t, combined)}`} style={style}
+                  aria-label={`Theme ${n}: ${t.title}. ${placedIn(t)}. ${placeBasisWords(t, board)}.${t.hype_cycle.range ? ` Votes run from ${rangeWords(t.hype_cycle.range)}.` : ''}`}
                   onMouseEnter={(e) => themeTip(e.currentTarget, t)} onMouseLeave={hideTip}
                   onFocus={(e) => themeTip(e.currentTarget, t)} onBlur={hideTip}
                   onClick={() => onOpenTheme(t.theme_id)}
@@ -153,7 +212,58 @@ export function HypePlot({ board, numbers, tallies, onOpenTheme, currentId, lane
             })}
           </div>
 
-          {lane && reference.placements.length > 0 && (
+          {lane && voices.length > 0 && (
+            <div className="hype__lane hype__lane--firms">
+              <p className="hype__lanelabel">Where each firm puts this theme</p>
+              <div className="hype__lanegrid" style={{ gridTemplateColumns: laneColumns }}>
+                <span aria-hidden />
+                {HYPE_PHASES.map((phase) => (
+                  <ul key={phase} aria-label={`${HYPE_PHASE_LABEL[phase]}: who puts this theme here`}>
+                    {inPhaseOrder(voices, phase).map((v) => (
+                      <li
+                        key={v.key} tabIndex={0} className={v.own ? 'hype__voice hype__voice--own' : 'hype__voice'}
+                        aria-label={`${v.name}: ${v.position} in the phase. ${v.words.join('. ')}.`}
+                        onMouseEnter={(e) => voiceTip(e.currentTarget, v)} onMouseLeave={hideTip}
+                        onFocus={(e) => voiceTip(e.currentTarget, v)} onBlur={hideTip}
+                      >
+                        <span className="hype__voicemark" aria-hidden />
+                        <span>{v.name} <span className="hype__voicepos">{v.position}{v.words.length > 1 ? ` · ${v.words.length} readings` : ''}</span></span>
+                      </li>
+                    ))}
+                  </ul>
+                ))}
+                <span aria-hidden />
+              </div>
+            </div>
+          )}
+
+          {lane && rug.length > 0 && (
+            <div className="hype__lane hype__lane--rug">
+              <p className="hype__lanelabel">
+                Every firm reading, under the place it lands on
+                <span className="hype__rugkey"><i className="hype__rugdot hype__rugdot--chart" aria-hidden /> on the firm’s own hype-cycle chart</span>
+                <span className="hype__rugkey"><i className="hype__rugdot" aria-hidden /> translated from the firm’s own scale</span>
+              </p>
+              <div
+                className={lit.size > 0 ? 'hype__rug hype__rug--pointed' : 'hype__rug'} style={{ height: `${rugRows * RUG_STEP}px` }} role="img"
+                aria-label={`${reference.placements.length} firm readings by where they land. ${HYPE_PHASES.map((phase) => `${HYPE_PHASE_LABEL[phase]}: ${reference.placements.filter((p) => p.phase === phase).length}`).join('. ')}. The table of all readings below names each one.`}
+              >
+                {rug.map(({ slot, readings }) => (
+                  <span key={`${slot.phase}/${slot.position}`} className="hype__rugcol" style={{ left: `${pctX(hypeX(slotT(slot.phase, slot.position)))}%` }}>
+                    {readings.map((entry) => (
+                      <i
+                        key={entry.reading.reading_id ?? `${entry.reading.technology_id}/${entry.reading.report_id}`}
+                        className={`hype__rugdot${entry.reading.mapping === 'own_hype_cycle' ? ' hype__rugdot--chart' : ''}${lit.has(entry.reading.reading_id ?? '') ? ' hype__rugdot--lit' : ''}`}
+                        onMouseEnter={(e) => readingTip(e.currentTarget, entry)} onMouseLeave={hideTip}
+                      />
+                    ))}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {lane && !combined && reference.placements.length > 0 && (
             <div className="hype__lane">
               <p className="hype__lanelabel">Technologies on Gartner’s own latest charts, as third parties report them (unverified)</p>
               <div className="hype__lanegrid" style={{ gridTemplateColumns: laneColumns }}>

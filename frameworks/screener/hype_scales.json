@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "note": "How each firm's own words translate to our five phases. A placement that is not itself a hype-cycle chart names one step here (scale + scale_step), and the validator refuses it if its phase or position differs. Changing a step moves themes without any new evidence, so it is a reviewed code change, never part of a board refresh. Only `investor_mood` and `story_against_data` can show a trough: a survey of how many companies use something says how far it has come, never that people are disappointed in it.",
+  "scales": {
+    "adoption_steps": {
+      "used_for": "Five-step adoption scores, as in McKinsey's Technology Trends Outlook.",
+      "steps": {
+        "frontier": { "means": "Mostly unproven; few organisations invest in it.", "phase": "innovation_trigger", "position": "early" },
+        "experimentation": { "means": "Prototypes and small tests; almost nobody at scale.", "phase": "innovation_trigger", "position": "late" },
+        "piloting": { "means": "First few business uses, mostly as pilots.", "phase": "peak_of_inflated_expectations", "position": "mid" },
+        "scaling": { "means": "Being rolled out across organisations.", "phase": "slope_of_enlightenment", "position": "mid" },
+        "fully_scaled": { "means": "Standard practice across organisations.", "phase": "plateau_of_productivity", "position": "mid" }
+      }
+    },
+    "adopter_groups": {
+      "used_for": "The innovators-to-late-majority curve, as in InfoQ's trends reports.",
+      "steps": {
+        "innovators": { "means": "Only the first few users.", "phase": "innovation_trigger", "position": "mid" },
+        "early_adopters": { "means": "Forward-looking teams use it.", "phase": "peak_of_inflated_expectations", "position": "mid" },
+        "early_majority": { "means": "Ordinary teams are taking it up.", "phase": "slope_of_enlightenment", "position": "mid" },
+        "late_majority": { "means": "Most teams already have it.", "phase": "plateau_of_productivity", "position": "mid" }
+      }
+    },
+    "share_using": {
+      "used_for": "Surveys that give the share of the target market using something at scale or getting its result. Trying it or planning it does not count. The cut-offs are the standard adopter groups: 2.5%, 16%, 50% and 84%.",
+      "steps": {
+        "under_2_5_percent": { "means": "Innovators only.", "phase": "innovation_trigger", "position": "late" },
+        "2_5_to_16_percent": { "means": "Early adopters.", "phase": "peak_of_inflated_expectations", "position": "mid" },
+        "16_to_50_percent": { "means": "The early majority.", "phase": "slope_of_enlightenment", "position": "mid" },
+        "50_to_84_percent": { "means": "The late majority.", "phase": "plateau_of_productivity", "position": "early" },
+        "over_84_percent": { "means": "Nearly everyone.", "phase": "plateau_of_productivity", "position": "late" }
+      }
+    },
+    "maturity_steps": {
+      "used_for": "Five-step maturity ratings, as in IoT Analytics' industrial technology ranking.",
+      "steps": {
+        "far_on_the_horizon": { "means": "Not usable for years.", "phase": "innovation_trigger", "position": "early" },
+        "years_out": { "means": "Real, but wide use is years away.", "phase": "innovation_trigger", "position": "mid" },
+        "coming_up": { "means": "Arriving now, with much still unproven.", "phase": "peak_of_inflated_expectations", "position": "mid" },
+        "nearing_maturity": { "means": "Working and spreading.", "phase": "slope_of_enlightenment", "position": "mid" },
+        "fairly_mature": { "means": "Settled technology.", "phase": "plateau_of_productivity", "position": "early" }
+      }
+    },
+    "years_to_value": {
+      "used_for": "Firms that say how long until wide business value, as in Forrester's emerging technologies list.",
+      "steps": {
+        "over_5_years": { "means": "More than five years away.", "phase": "innovation_trigger", "position": "mid" },
+        "2_to_5_years": { "means": "Two to five years away.", "phase": "peak_of_inflated_expectations", "position": "mid" },
+        "under_2_years": { "means": "Within two years.", "phase": "slope_of_enlightenment", "position": "early" }
+      }
+    },
+    "radar_rings": {
+      "used_for": "Technology radars with adopt, trial, assess and hold rings, where hold means watch.",
+      "steps": {
+        "hold": { "means": "Put it on the watch list.", "phase": "innovation_trigger", "position": "early" },
+        "assess": { "means": "Think about what it could mean.", "phase": "innovation_trigger", "position": "late" },
+        "trial": { "means": "Start first projects.", "phase": "peak_of_inflated_expectations", "position": "mid" },
+        "adopt": { "means": "Use it fully.", "phase": "slope_of_enlightenment", "position": "mid" }
+      }
+    },
+    "investor_mood": {
+      "used_for": "Investor surveys and holdings data: how many investors hold the trade, or name the worry.",
+      "steps": {
+        "other_way": { "means": "Investors lean the other way.", "phase": "innovation_trigger", "position": "early" },
+        "first_few": { "means": "A few name it; no sign yet of money following.", "phase": "innovation_trigger", "position": "mid" },
+        "rising": { "means": "More name or hold it in each recent survey, but it is not the top answer.", "phase": "innovation_trigger", "position": "late" },
+        "high_and_rising": { "means": "The top answer or a multi-year high, and still rising.", "phase": "peak_of_inflated_expectations", "position": "early" },
+        "most_held": { "means": "The top answer, held or named by most, or at an extreme against its past year, with no clear further rise.", "phase": "peak_of_inflated_expectations", "position": "mid" },
+        "off_the_high": { "means": "Still widely held, but down from its high by less than half.", "phase": "peak_of_inflated_expectations", "position": "late" },
+        "cut_by_half": { "means": "Down by half or more from its high of the past year.", "phase": "trough_of_disillusionment", "position": "early" },
+        "out_of_favour": { "means": "Investors are net against it after having held it.", "phase": "trough_of_disillusionment", "position": "mid" },
+        "called_cheap": { "means": "It has fallen, and a rising share now calls it undervalued.", "phase": "trough_of_disillusionment", "position": "late" },
+        "coming_back": { "means": "Back to neutral or slightly positive after being shunned.", "phase": "slope_of_enlightenment", "position": "early" },
+        "being_added": { "means": "A quarter to a half plan to add more, with no extreme.", "phase": "slope_of_enlightenment", "position": "mid" },
+        "most_adding": { "means": "More than half plan to add more.", "phase": "slope_of_enlightenment", "position": "late" },
+        "standard_holding": { "means": "A normal part of a portfolio that few discuss.", "phase": "plateau_of_productivity", "position": "early" }
+      }
+    },
+    "story_against_data": {
+      "used_for": "Official or company data that tests whether a story is true.",
+      "steps": {
+        "not_in_data_yet": { "means": "The data do not show it yet.", "phase": "innovation_trigger", "position": "mid" },
+        "first_signs": { "means": "The first data points fit it.", "phase": "innovation_trigger", "position": "late" },
+        "data_mixed": { "means": "A widely told story the data no longer clearly support.", "phase": "peak_of_inflated_expectations", "position": "late" },
+        "data_against": { "means": "A widely told story the latest data contradict.", "phase": "trough_of_disillusionment", "position": "early" },
+        "data_confirm": { "means": "Once doubted, now visible in the data.", "phase": "slope_of_enlightenment", "position": "mid" },
+        "long_settled": { "means": "Visible in the data for years and not disputed.", "phase": "plateau_of_productivity", "position": "mid" }
+      }
+    }
+  }
+}
