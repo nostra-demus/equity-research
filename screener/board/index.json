@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T21:35:12Z",
+  "generated_at": "2026-12-29T21:44:52Z",
   "inbox": [
     {
       "inbox_id": "INB-20261229-662",
@@ -42,6 +42,55 @@
         {
           "name": "Lifecore Biomedical, Inc.",
           "ticker": "LFCR",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-668",
+      "headline": "25-NSE - MidCap Financial Investment Corp (0001278752) (Subject)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1278752/000135445726001233/0001354457-26-001233-index.htm",
+      "source_name": "SEC EDGAR — Latest 25-NSE (Delisting Notification)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-29T21:20:50Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "MidCap Financial Investment Corp filed a Form 25-NSE indicating a delisting from the exchange.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "MidCap Financial Investment Corp filed a Form 25-NSE indicating a delisting from the exchange.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "MidCap Financial Investment Corp",
+          "ticker": null,
           "listing_country": "US"
         }
       ],
@@ -1904,55 +1953,6 @@
           "name": "Poundstretcher",
           "ticker": null,
           "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-479",
-      "headline": "Marti Technologies Shares FY27 Outlook, Updates FY26 Guidance",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/marti-technologies-shares-fy27-outlook-updates-fy26-guidance",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T11:57:03Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Marti Technologies updated its FY26 guidance and provided a new FY27 outlook.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Marti Technologies updated its FY26 guidance and provided a new FY27 outlook.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Marti Technologies",
-          "ticker": null,
-          "listing_country": "US"
         }
       ],
       "size_bucket": "small",
@@ -370966,9 +370966,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 24969,
-    "news_picked_today": 1818,
-    "news_dropped_today": 17057
+    "news_seen_today": 25313,
+    "news_picked_today": 1873,
+    "news_dropped_today": 17346
   },
   "book_momentum": {
     "live_count": 8,
