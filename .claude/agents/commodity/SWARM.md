@@ -31,7 +31,7 @@ signal_evidence:
 # screener uses (ui/web components/wire/*), scoped to commodity news: the rail groups + filters by this
 # swarm's canonical subjects (the `## <NAME>` headings of subjects_source, stamped onto feed items as
 # FeedItem.commodity by ui/server/src/news/commodities.ts), themes slice to commodity flow, and the
-# per-subject pulse strip (price / CFTC COT / next reports / last verdict) reads the sources declared in
+# per-subject pulse strip (price, past year, supply read from futures, funds, last call) reads the sources in
 # `pulse:` (seeds pinned by scripts/verify-pulse.ts). Remove this block and the cockpit falls back to the
 # plain constellation — nothing else changes.
 wire:
