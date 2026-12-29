@@ -167,3 +167,56 @@ test('new admission attention reveals Activity once, while subsequent polling pr
   await expect(page.getByRole('region', { name: 'Report', exact: true })).toBeVisible()
   await expect(page.locator('.adock')).toBeHidden()
 })
+
+test('a production update never puts a bar across the page; only a stuck one shows, inside the Status menu', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  const setUpdate = (reason: string, waitedMinutes: number) => page.evaluate(async ([reason, minutes]) => {
+    const { useStore } = await import('/src/lib/store.ts')
+    useStore.setState({ health: 'online', deploymentLag: { targetSha: 'a'.repeat(40), deployedSha: 'b'.repeat(40),
+      pendingSince: Date.now() - Number(minutes) * 60_000, checkedAt: Date.now(), reason: String(reason) } })
+  }, [reason, waitedMinutes] as const)
+  const bar = page.locator('.offlinebar')
+  const trigger = page.locator('.barmenu__trigger', { hasText: 'Status' })
+  await trigger.click()
+  const pill = page.locator('.estatus')
+
+  await setUpdate('ci_not_green', 1)
+  await expect(pill).toHaveText('Live')
+  await expect(bar).toHaveCount(0)
+
+  // The dot must LOOK different once stuck, in every theme and swarm (the healthy dot is the accent colour).
+  // Polled, because even a clamped colour transition reports the previous colour for one frame.
+  const dotIsRed = () => trigger.locator('.barmenu__dot').evaluate((el) => {
+    const probe = document.createElement('i')
+    probe.style.cssText = 'transition: none; background: var(--bad)'
+    el.parentElement!.append(probe)
+    const red = getComputedStyle(probe).backgroundColor
+    probe.remove()
+    return getComputedStyle(el).backgroundColor === red
+  })
+  for (const theme of ['dark', 'light']) for (const swarm of ['research', 'commodity', 'screener']) {
+    await page.evaluate(async ([theme, activeSwarm]) => {
+      const { useStore } = await import('/src/lib/store.ts')
+      useStore.setState({ activeSwarm, scInit: async () => {}, scEnsureNewsStream: async () => {} })
+      document.documentElement.dataset.theme = theme
+    }, [theme, swarm])
+    await setUpdate('ci_not_green', 1)
+    await expect(pill).toHaveText('Live')
+    await expect.poll(dotIsRed, `${theme} ${swarm} healthy`).toBe(false)
+    await setUpdate('ci_not_green', 95)
+    await expect(pill).toHaveText('Live · update waiting')
+    await expect.poll(dotIsRed, `${theme} ${swarm} stuck`).toBe(true)
+  }
+
+  for (const reason of ['ci_not_green', 'dirty_nondata', 'local_diverged', 'build_failed', 'audit_pending', 'observed']) {
+    await setUpdate(reason, 95)
+    await expect(pill).toHaveText(/^Live · update /)
+    await expect(page.locator('.barmenu__note')).toContainText('The app works normally, but its newest version has waited 1h 35m.')
+    await within(page, page.locator('.barmenu__note'))
+    await expect(bar).toHaveCount(0)
+  }
+
+  // The bar itself still works for a problem the person looking at the page can see.
+  await page.evaluate(async () => { const { useStore } = await import('/src/lib/store.ts'); useStore.setState({ health: 'engine-offline' }) })
+  await expect(bar).toContainText('Engine offline')
+})
