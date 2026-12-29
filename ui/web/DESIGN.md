@@ -230,7 +230,7 @@ in the pane, then the companies the sources name inside that theme.
 - **Every state is said plainly** (§4): a skeleton while loading; "not published yet" with the refresh
   command; "did not pass its checks" with the reasons; "could not be loaded" with Try again. A refresh
   that fails keeps the board on screen and says so in the left bar; it never blanks the reader.
-- **Nothing is attributed loosely.** A sector row, trigger or hype placement either names its sources
+- **Nothing is attributed loosely.** A sector row or hype placement either names its sources
   or carries the "Our inference" tag the board gave it. Stance is a glyph plus a word (✓ Agrees,
   ✕ Disagrees, ≈ In two minds), never colour alone. Inside each group the sources that disagree or
   are in two minds are listed first and are never folded, however many there are: the "Show all" fold
@@ -257,6 +257,10 @@ in the pane, then the companies the sources name inside that theme.
   hollow = our own reading. The row under the curve names the technologies on Gartner's own charts,
   phase by phase. Hover and keyboard focus show the same tooltip, and nothing depends on it: "Themes by
   phase" and the Gartner reference table repeat every mark in words, with links and dates.
+- **What the page leaves out.** The board records what would change each theme
+  (`what_would_change_it`), and the refresh still gathers and checks it. The theme page does not show
+  it: the owner asked for that section to be removed (2026-12-29). Bringing it back is a change to
+  `ThemeReader.tsx` only.
 - **The hype cycle inside one theme.** A theme's "Hype cycle" section shows the same drawing
   (`HypePlot.tsx`, shared with the all-themes view) with that theme pointed out, so the section's jump
   button lands on the picture and not on a paragraph. Here the encoding changes, and only here: the
