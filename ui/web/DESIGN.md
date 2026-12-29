@@ -285,7 +285,9 @@ in the pane, then the companies the sources name inside that theme.
     latest vote, drawn under the thin line. It follows the curve and is never a straight line across
     it. All themes' ranges at once would lie on top of each other on one curve, so the all-themes view
     draws the range of the theme under the pointer or the keyboard focus only; one theme's own section
-    always draws its own. A theme whose votes share one place has no stretch.
+    always draws its own. A theme whose votes share one place has no stretch. The words say "vote",
+    not "reading", for the range: a firm with several readings votes with its middle one, so one of
+    its readings can sit outside the stretch, and the line under the table says so.
   - *Every firm reading is a dot under the place it lands on* (all-themes view): a diamond was drawn on
     the firm's own hype-cycle chart, a round dot was translated from the firm's own scale. Pointing at
     a theme lights the readings it was worked out from. Dots are not tab stops (there can be a hundred);

@@ -283,7 +283,7 @@ export function ThemeReader({ board, theme, number, tally, numbers, tallies, pre
         <div className="treader__hypeplot">
           <ul className="hype__legend" aria-label="How to read the markers">
             <li><span className="hype__key hype__key--current" aria-hidden>{number}</span> This theme{hype.basis === 'combined' ? ', at our best guess' : ''}</li>
-            {hype.range && rangeWidth(hype.range) > 0 && <li><span className="hype__rangekey" aria-hidden /> From the earliest to the latest reading</li>}
+            {hype.range && rangeWidth(hype.range) > 0 && <li><span className="hype__rangekey" aria-hidden /> From the earliest to the latest vote</li>}
             {others > 0 && (
               <li><span className="hype__key hype__key--other" aria-hidden>n</span> {others === 1 ? 'The other theme. Select it to open it.' : `The other ${others} themes. Select one to open it.`}</li>
             )}
@@ -299,8 +299,8 @@ export function ThemeReader({ board, theme, number, tally, numbers, tallies, pre
             </p>
             <HypeReadingsTable readings={readings} own={hype.own_reading} caption={`What each firm said about theme ${number}`} />
             <p className="hype__rule">
-              One vote per firm. A firm with several readings votes with its middle one, and a firm that drew the theme on its own hype-cycle chart counts twice.
-              The place is where half the votes are reached, never an average.
+              One vote per firm. A firm with several readings votes with its middle one, so a reading can sit outside the range. A firm that drew the theme on
+              its own hype-cycle chart counts twice. The place is where half the votes are reached, never an average.
             </p>
           </>
         ) : hype.basis === 'gartner' && placement ? (

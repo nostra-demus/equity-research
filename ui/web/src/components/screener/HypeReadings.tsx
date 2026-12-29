@@ -9,13 +9,13 @@ import { slotIndex } from '../../lib/hypeCurve'
 import { HYPE_MAPPING_LABEL, rangeWords, readFrom, slotWords, type FirmReading } from '../../lib/hypeReadings'
 
 /** The curve's 15 places as a strip, in five groups of three. The stretch from the earliest to the latest
- *  reading is tinted and the best guess is the one tall, solid cell, so the strip reads without colour.
+ *  vote is tinted and the best guess is the one tall, solid cell, so the strip reads without colour.
  *  A place with no range (one reading only, or a board from before our own hype cycle) is the tall cell alone. */
 export function HypeRangeStrip({ hype }: { hype: Pick<ThemeHype, 'phase' | 'position' | 'range'> }) {
   const best = slotIndex(hype)
   const low = hype.range ? slotIndex(hype.range.low) : best
   const high = hype.range ? slotIndex(hype.range.high) : best
-  const words = `Best guess: ${slotWords(hype)}.${hype.range && high > low ? ` Readings run from ${rangeWords(hype.range)}.` : ''}`
+  const words = `Best guess: ${slotWords(hype)}.${hype.range && high > low ? ` Votes run from ${rangeWords(hype.range)}.` : ''}`
   return (
     <span className="hrange" role="img" aria-label={words}>
       {HYPE_PHASES.map((phase, p) => (

@@ -9,7 +9,7 @@
 //   · numbered circle = a theme (the number is its place in the left bar). Its look says how sure the place
 //     is: SOLID = the firms agree, RING = they differ, DASHED RING = one firm or none places it. The look
 //     carries the difference, so it never rests on colour alone.
-//   · thick stretch of the curve = from the earliest to the latest reading of the theme under the pointer or
+//   · thick stretch of the curve = from the earliest to the latest vote on the theme under the pointer or
 //     the focus. The list under the curve shows the same range for every theme as a small strip, so nothing
 //     is gated behind hover.
 // A board from before our own hype cycle (every place `gartner` or `inference`) still reads the old way:
@@ -28,8 +28,8 @@ import { HypeRangeStrip, HypeReadingsTable } from './HypeReadings'
 
 /** The three looks a marker has on our own hype cycle, with what each says. */
 const LOOKS: { look: MarkerLook; label: string; meaning: string }[] = [
-  { look: 'agree', label: 'Firms agree', meaning: 'their readings sit close together' },
-  { look: 'differ', label: 'Firms differ', meaning: 'their readings are 4 or more places apart, out of 15' },
+  { look: 'agree', label: 'Firms agree', meaning: 'their votes are 3 places apart or fewer, out of 15' },
+  { look: 'differ', label: 'Firms differ', meaning: 'their votes are 4 or more places apart' },
   { look: 'thin', label: 'Little to go on', meaning: 'one firm or none places it' },
 ]
 
@@ -84,7 +84,7 @@ export function HypeCycleView({ board, numbers, tallies, onOpenTheme }: {
             {LOOKS.filter(({ look }) => looks.has(look)).map(({ look, label, meaning }) => (
               <li key={look}><span className={`hype__key hype__key--${look}`} aria-hidden /> <span><strong>{label}</strong>: {meaning} ({looks.get(look)} {looks.get(look) === 1 ? 'theme' : 'themes'})</span></li>
             ))}
-            <li><span className="hype__rangekey" aria-hidden /> From the earliest to the latest reading of one theme. Point at a marker to see it on the curve; the list below shows it for every theme.</li>
+            <li><span className="hype__rangekey" aria-hidden /> From the earliest to the latest vote on one theme: one vote per firm, plus ours. Point at a marker to see it on the curve; the list below shows it for every theme.</li>
           </ul>
         </>
       ) : (

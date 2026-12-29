@@ -19,9 +19,9 @@ export const HYPE_AGREEMENT_LABEL: Record<HypeAgreement, string> = {
 /** What each word means, in the words of the rule: the curve has 15 places, and the gap is counted between
  *  the earliest and the latest vote, ours included. */
 export const HYPE_AGREEMENT_MEANING: Record<HypeAgreement, string> = {
-  agree: 'The earliest and the latest reading are 3 places apart or fewer, out of 15 on the curve.',
-  mixed: 'The earliest and the latest reading are 4 to 6 places apart, out of 15 on the curve.',
-  split: 'The earliest and the latest reading are more than 6 places apart, out of 15 on the curve.',
+  agree: 'The earliest and the latest vote are 3 places apart or fewer, out of 15 on the curve.',
+  mixed: 'The earliest and the latest vote are 4 to 6 places apart, out of 15 on the curve.',
+  split: 'The earliest and the latest vote are more than 6 places apart, out of 15 on the curve.',
   single: 'Only one firm places this theme, so there is nothing to check it against but our own reading.',
 }
 

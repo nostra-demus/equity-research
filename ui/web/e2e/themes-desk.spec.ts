@@ -459,13 +459,13 @@ test('our own hype cycle shows each theme’s best guess, how far apart the firm
   // Pointing at a theme, by keyboard or mouse, draws its range along the curve and lights its readings.
   await expect(hype.locator('.hype__range')).toHaveCount(0)
   const first = hype.getByRole('button', { name: /^Theme 1: / })
-  await expect(first).toHaveAttribute('aria-label', /Our best guess from 3 firms and our own reading: firms differ\. Readings run from Peak of inflated expectations, mid to Slope of enlightenment, early\.$/)
+  await expect(first).toHaveAttribute('aria-label', /Our best guess from 3 firms and our own reading: firms differ\. Votes run from Peak of inflated expectations, mid to Slope of enlightenment, early\.$/)
   await first.focus()
   await expect(hype.locator('.hype__range')).toHaveCount(1)
   await expect(rug.locator('.hype__rugdot--lit')).toHaveCount(3)
   const tip = hype.getByRole('status')
   await expect(tip).toContainText('Our best guess from 3 firms and our own reading: firms differ')
-  await expect(tip).toContainText('Readings run from Peak of inflated expectations, mid to Slope of enlightenment, early')
+  await expect(tip).toContainText('Votes run from Peak of inflated expectations, mid to Slope of enlightenment, early')
   const stretch = (await hype.locator('.hype__range').boundingBox())!
   const marker = (await first.boundingBox())!
   expect(stretch.x).toBeLessThan(marker.x) // the best guess sits inside the stretch, not at its end
@@ -488,7 +488,7 @@ test('our own hype cycle shows each theme’s best guess, how far apart the firm
   const rows = hype.locator('.hype__phases button')
   await expect(rows).toHaveCount(3)
   const one = rows.filter({ hasText: raw.themes[0].title })
-  await expect(one.locator('.hrange')).toHaveAttribute('aria-label', 'Best guess: Trough of disillusionment, mid. Readings run from Peak of inflated expectations, mid to Slope of enlightenment, early.')
+  await expect(one.locator('.hrange')).toHaveAttribute('aria-label', 'Best guess: Trough of disillusionment, mid. Votes run from Peak of inflated expectations, mid to Slope of enlightenment, early.')
   await expect(one.locator('.hrange__cell')).toHaveCount(15)
   await expect(one.locator('.hrange__cell--in')).toHaveCount(6)
   await expect(one.locator('.hrange__cell--best')).toHaveCount(1)
@@ -529,7 +529,7 @@ test('our own hype cycle shows each theme’s best guess, how far apart the firm
   const section = reader.locator('#treader-hype')
   await expect(section.locator('.hype__agree--mixed')).toHaveText('Firms differ')
   await expect(section.locator('.hype__range')).toHaveCount(1) // drawn without pointing: this theme is the subject
-  await expect(section.getByRole('list', { name: 'How to read the markers' })).toContainText('From the earliest to the latest reading')
+  await expect(section.getByRole('list', { name: 'How to read the markers' })).toContainText('From the earliest to the latest vote')
   const voices = section.locator('.hype__lane--firms .hype__voice')
   await expect(voices).toHaveCount(4) // three firms and our own reading
   await expect(section.getByRole('list', { name: 'Peak of inflated expectations: who puts this theme here' }).getByRole('listitem')).toHaveText(['Thoughtworks mid'])
@@ -541,7 +541,7 @@ test('our own hype cycle shows each theme’s best guess, how far apart the firm
   await voices.first().blur()
   await expect(section).toContainText('Our own best guess, not Gartner’s chart: worked out from 3 readings by 3 firms and our own reading.')
   await expect(section).toContainText('The votes run from Peak of inflated expectations, mid to Slope of enlightenment, early.')
-  await expect(section).toContainText('The earliest and the latest reading are 4 to 6 places apart, out of 15 on the curve.')
+  await expect(section).toContainText('The earliest and the latest vote are 4 to 6 places apart, out of 15 on the curve.')
   const mine = section.locator('.hype__readings tbody tr')
   await expect(mine).toHaveCount(4)
   await expect(mine.locator('th')).toHaveText(['Thoughtworks', 'Gartner', 'McKinsey', 'Our own reading']) // earliest place first, ours last
@@ -565,7 +565,7 @@ test('our own hype cycle shows each theme’s best guess, how far apart the firm
   const single = reader.locator('#treader-hype')
   await expect(single.locator('.hype__agree--single')).toHaveText('One firm only')
   await expect(single.locator('.hype__range')).toHaveCount(0)
-  await expect(single.getByRole('list', { name: 'How to read the markers' })).not.toContainText('From the earliest to the latest reading')
+  await expect(single.getByRole('list', { name: 'How to read the markers' })).not.toContainText('From the earliest to the latest vote')
   await expect(single).toContainText('Every vote lands on the same place: Innovation trigger, late.')
   await expect(single.locator('.hype__readings tbody tr')).toHaveCount(2)
 })

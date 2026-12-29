@@ -6,7 +6,7 @@
 // with a "This theme" label above it, and every other theme is a plain hollow marker that opens it.
 //
 // A place the board worked out from several firms (`combined`) also has a range, the earliest and the
-// latest reading. It is drawn as a thick stretch of the curve itself: always for the pointed-out theme, and
+// latest vote. It is drawn as a thick stretch of the curve itself: always for the pointed-out theme, and
 // for the theme under the pointer or the keyboard focus in the all-themes view (all of them at once would
 // lie on top of each other on one curve). Under the curve, one theme's section names who puts the theme
 // where, phase by phase; the all-themes view draws every firm reading as a dot under the place it lands on
@@ -124,7 +124,7 @@ export function HypePlot({ board, numbers, tallies, onOpenTheme, currentId, lane
     showTip(el, `${numbers.get(t.theme_id)}. ${t.title}`, [
       `${HYPE_PHASE_LABEL[t.hype_cycle.phase]}, ${t.hype_cycle.position} in the phase`,
       placeBasisWords(t, board),
-      ...(t.hype_cycle.range ? [`Readings run from ${rangeWords(t.hype_cycle.range)}`] : []),
+      ...(t.hype_cycle.range ? [`Votes run from ${rangeWords(t.hype_cycle.range)}`] : []),
       `Views: ${CONSENSUS_LABEL[t.consensus].toLowerCase()} · ${tallies.get(t.theme_id)?.sources ?? 0} sources`,
     ])
   }
@@ -158,7 +158,7 @@ export function HypePlot({ board, numbers, tallies, onOpenTheme, currentId, lane
           <div className="hype__plot" style={{ aspectRatio: `${HYPE_BOX.width} / ${height}` }}>
             <svg
               viewBox={`0 ${-lift} ${HYPE_BOX.width} ${height}`} role="img"
-              aria-label={`The hype cycle curve: expectations rise to a peak, fall into a trough, then climb slowly to a plateau.${current ? ` This theme sits in the ${placedIn(current.item.theme)}.` : ''}${current && range ? ` The readings behind it run from ${rangeWords(range)}.` : ''}`}
+              aria-label={`The hype cycle curve: expectations rise to a peak, fall into a trough, then climb slowly to a plateau.${current ? ` This theme sits in the ${placedIn(current.item.theme)}.` : ''}${current && range ? ` The votes behind it run from ${rangeWords(range)}.` : ''}`}
             >
               {band && <rect className="hype__band" x={hypeX(band[0])} width={hypeX(band[1]) - hypeX(band[0])} y={-lift + 8} height={HYPE_BASELINE_Y + lift - 8} />}
               {HYPE_PHASES.slice(1).map((phase) => (
@@ -201,7 +201,7 @@ export function HypePlot({ board, numbers, tallies, onOpenTheme, currentId, lane
                 <button
                   key={t.theme_id} type="button"
                   className={`hype__marker hype__marker--${currentId ? 'other' : markerLook(t, combined)}`} style={style}
-                  aria-label={`Theme ${n}: ${t.title}. ${placedIn(t)}. ${placeBasisWords(t, board)}.${t.hype_cycle.range ? ` Readings run from ${rangeWords(t.hype_cycle.range)}.` : ''}`}
+                  aria-label={`Theme ${n}: ${t.title}. ${placedIn(t)}. ${placeBasisWords(t, board)}.${t.hype_cycle.range ? ` Votes run from ${rangeWords(t.hype_cycle.range)}.` : ''}`}
                   onMouseEnter={(e) => themeTip(e.currentTarget, t)} onMouseLeave={hideTip}
                   onFocus={(e) => themeTip(e.currentTarget, t)} onBlur={hideTip}
                   onClick={() => onOpenTheme(t.theme_id)}
