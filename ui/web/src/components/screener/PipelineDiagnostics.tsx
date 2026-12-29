@@ -314,6 +314,10 @@ export function PipelineDiagnostics() {
   const lastCycleArrival = lc ? lastCycleArrivalCopy(lc) : null
   const flowView = pipelineFlowPresentation(diag?.flow, diag?.ts, nowTs)
   const todayCopy = diag ? todayOutcomeCopy(diag.today, diag.flow?.history?.gapMarkerUnreadable === true) : null
+  // What a troubled look left behind (a cap reached, a call that slipped). "No new on-list items" is the one
+  // ordinary note. Shown here and nowhere else: people reading the wire cannot act on it.
+  const lastNote = useStore((s) => s.newsStatus?.lastNote)
+  const troubleNote = lastNote && !/^no new on-list items$/i.test(lastNote) ? lastNote : null
   const deferReasons = diag ? diagnosticDeferReasons(diag.defer) : []
   const storageEmergency = deferReasons.includes('storage-emergency')
   const dailyScoringTotalsKnown = diag?.today.totalsLowerBound === false && diag?.today.durablyCommitted === true
@@ -356,6 +360,7 @@ export function PipelineDiagnostics() {
               <span className={`diag__pulse${diag.enabled && diag.running ? ' is-on' : ''}`} aria-hidden />
               <span className="diag__stripline">{statusLine}</span>
               {todayCopy && <span className="diag__today">Today: {todayCopy}</span>}
+              {troubleNote && <span className="diag__today">Last check: {troubleNote}</span>}
             </div>
             {diag.health && diag.health.status !== 'healthy' && (
               <div className={`diagwhy${diag.health.status === 'failing' ? ' is-alert' : ''}`} role={diag.health.status === 'failing' ? 'alert' : 'status'} data-testid="scanner-health-verdict">

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import type { NewsDiagnostics, PipelineFlowRates, TierDiagnostics } from '../../lib/types'
-import { dailyLossTotalsAvailable, diagnosticBlockers, diagnosticDeferReasons, fmtPipelineRate, lastCycleArrivalCopy, pipelineFlowPresentation, retryReasonLabel, tierStatusCopy, todayOutcomeCopy } from './pipelineDiagnosticsView'
+import { dailyLossTotalsAvailable, diagnosticBlockers, diagnosticDeferReasons, fmtPipelineRate, lastCycleArrivalCopy, pipelineFlowPresentation, retryReasonLabel, tierStatusCopy, todayCounts, todayOutcomeCopy } from './pipelineDiagnosticsView'
 
 let passed = 0
 function check(name: string, fn: () => void) {
@@ -248,6 +248,14 @@ check('daily outcome copy marks every counter as a lower bound when a started lo
     }),
     'at least 7 checked · at least 5 kept · at least 2 ignored · some totals may be missing: 1 interrupted check is permanently recorded',
   )
+})
+
+check('the counts beside the wire say they are minimums and leave the reason to the scanner panel', () => {
+  const today = { read: 7, kept: 5, dropped: 2, cycles: 3, durablyCommitted: true, incompleteCycles: 1, totalsLowerBound: true }
+  assert.equal(todayCounts(today), 'at least 7 checked · at least 5 kept · at least 2 ignored')
+  assert.equal(todayCounts({ ...today, incompleteCycles: 0, totalsLowerBound: false }), '7 checked · 5 kept · 2 ignored')
+  assert.equal(todayCounts({ ...today, durablyCommitted: false }), '7 checked · 5 kept · 2 ignored · not confirmed')
+  assert.equal(todayCounts({ ...today, cycles: 0 }), null)
 })
 
 check('daily outcome copy is unavailable when every started look lacks a summary or its authority is unreadable', () => {

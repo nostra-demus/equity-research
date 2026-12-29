@@ -290,10 +290,24 @@ export function performanceOutcomeForFetchError(error: unknown): PerformanceOutc
 
 /** Fetch wrapper for every API transport. It stops at response headers, which separates network/backend
  * latency from later JSON parsing and React work. The collector endpoint bypasses itself. */
+let pendingWrites = 0
+/** Uploads, launches and saves still on their way: leaving the page now would cut them off. */
+export const writesInFlight = (): number => pendingWrites
+
+/** For an upload that shows its progress, which fetch cannot. It counts as a write until it has finished. */
+export function uploadRequest(): XMLHttpRequest {
+  const xhr = new XMLHttpRequest()
+  xhr.addEventListener('loadstart', () => { pendingWrites++ })
+  xhr.addEventListener('loadend', () => { pendingWrites-- })
+  return xhr
+}
+
 export async function performanceFetch(url: string, init?: RequestInit): Promise<Response> {
   const operation = normalizePerformanceOperation(url)
   if (operation === '/api/performance/*') return fetch(url, init)
   const started = performance.now()
+  const writes = !!init?.method && init.method !== 'GET'
+  if (writes) pendingWrites++
   try {
     const response = await fetch(url, init)
     recordBrowserPerformance('browser.api_latency', performance.now() - started, 'ms', {
@@ -307,6 +321,8 @@ export async function performanceFetch(url: string, init?: RequestInit): Promise
       outcome: performanceOutcomeForFetchError(error),
     })
     throw error
+  } finally {
+    if (writes) pendingWrites--
   }
 }
 

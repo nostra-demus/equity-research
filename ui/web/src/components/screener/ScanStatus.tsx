@@ -1,11 +1,7 @@
-// A live readout of what the news scanner is actually doing — is it looking right now, what did the last
-// look read / keep / drop, when is the next one, and any warning the engine raised (e.g. "988 items not
-// scored — LLM hiccup"). Every field here already streams over /api/news/stream (news-cycle-start +
-// news-cycle) or /api/news/status; this only renders what the cockpit used to throw away.
-//
-// Two variants share one component so the rail and the watch-live panel stay in lockstep:
-//   'rail'  — a compact strip under the read/kept/dropped counters.
-//   'panel' — the same live line PLUS a recent-looks log and a per-source breakdown of the last look.
+// What the news scanner is doing, for someone who opened "Watch live": is it looking right now, what did the
+// last look read / keep / drop, where did it come from, and when is the next one. How the scanner itself is
+// holding up (providers, retries, the note a troubled look leaves) is upkeep and lives in the News scanner
+// panel (PipelineDiagnostics), so nobody reading the wire is handed a warning they cannot act on.
 
 import { useEffect, useState } from 'react'
 import { useStore } from '../../lib/store'
@@ -28,11 +24,7 @@ const SOURCE_LABEL: Record<string, string> = {
   other: 'Other',
 }
 
-// A note worth surfacing as a warning — the engine only sets `note` when something capped or slipped
-// ("no new on-list items" is the one benign case, and needs no alarm).
-const isBenignNote = (n?: string | null) => !n || /^no new on-list items$/i.test(n)
-
-export function ScanStatus({ variant }: { variant: 'rail' | 'panel' }) {
+export function ScanStatus() {
   const status = useStore((s) => s.newsStatus)
   const scanningSince = useStore((s) => s.scanningSince)
   const lastCycle = useStore((s) => s.lastCycle)
@@ -46,11 +38,11 @@ export function ScanStatus({ variant }: { variant: 'rail' | 'panel' }) {
     return () => clearInterval(id)
   }, [])
 
-  if (!status) return <div className={`scanstat scanstat--${variant}`}><span className="scanstat__live">checking the scanner…</span></div>
+  if (!status) return <div className="scanstat"><span className="scanstat__live">checking the scanner…</span></div>
   if (!status.enabled) {
     return (
-      <div className={`scanstat scanstat--${variant}`}>
-        <span className="scanstat__live scanstat__live--off">Auto-scan off — add a free Groq key to watch the wire</span>
+      <div className="scanstat">
+        <span className="scanstat__live scanstat__live--off">News scanning is off, so this list is not updating</span>
       </div>
     )
   }
@@ -81,32 +73,11 @@ export function ScanStatus({ variant }: { variant: 'rail' | 'panel' }) {
     : []
 
   return (
-    <div className={`scanstat scanstat--${variant}`}>
+    <div className="scanstat">
       <div className="scanstat__row">
         <span className={`scanstat__pulse${looking ? ' scanstat__pulse--on' : ''}`} aria-hidden />
         <span className="scanstat__live" aria-live="polite">{liveLine}</span>
       </div>
-
-      {/* Local is tried first and has no daily cap. A retry hold proves only that the last call failed. */}
-      {status.local && (() => {
-        const l = status.local
-        const down = l.health === 'cooling' || (l.cooldownRemainingMs ?? 0) > 0
-        return (
-          <div
-            className={`scanstat__local${down ? ' scanstat__local--down' : ''}`}
-            title={down
-              ? `The last local call (${l.model}) failed. This app will try again shortly and may use a cloud provider meanwhile.`
-              : `Local model (${l.model}) — tried first, free, with no daily limit. ${l.tokens.toLocaleString()} tokens over ${l.requests.toLocaleString()} requests today.`}
-          >
-            <span className="scanstat__localdot" data-tone={down ? 'bad' : 'live'} aria-hidden />
-            {down ? (
-              <span>Local provider · <b>waiting to try again</b></span>
-            ) : (
-              <span>Local provider · <b>{l.tokens.toLocaleString()}</b> tokens today · {l.requests.toLocaleString()} calls<span className="scanstat__localinf"> · no daily limit</span></span>
-            )}
-          </div>
-        )
-      })()}
 
       {lc && (lc.fetched > 0 || lc.picked + lc.watched + lc.dropped > 0 ? (
         <div className="scanstat__last" title={lc.feed_commit_version === 1
@@ -126,13 +97,7 @@ export function ScanStatus({ variant }: { variant: 'rail' | 'panel' }) {
         <div className="scanstat__last">{lc.feed_commit_version === 1 ? 'Last look: nothing new' : 'Last look: legacy report · outcome durability unverified'}</div>
       ))}
 
-      {!isBenignNote(status.lastNote) && (
-        <div className="scanstat__note" role="status">
-          <span aria-hidden>⚠</span> {status.lastNote}
-        </div>
-      )}
-
-      {variant === 'panel' && sourceRows.length > 0 && (
+      {sourceRows.length > 0 && (
         <div className="scanstat__sources" aria-label="Where the last look's items came from">
           {sourceRows.map(([via, n]) => (
             <span key={via} className="scanstat__src">
@@ -142,7 +107,7 @@ export function ScanStatus({ variant }: { variant: 'rail' | 'panel' }) {
         </div>
       )}
 
-      {variant === 'panel' && cycleLog.length > 1 && (
+      {cycleLog.length > 1 && (
         <details className="scanstat__log">
           <summary>Recent looks ({cycleLog.length})</summary>
           <div className="scanstat__logrows">

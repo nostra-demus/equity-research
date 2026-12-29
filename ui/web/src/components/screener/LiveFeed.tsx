@@ -302,7 +302,7 @@ export function LiveFeed({ personalScopeEnabled: scoped = false }: { personalSco
       <div className="pipeline__head">
         <div>
           <div className="pipeline__title">News wire{personal.scope !== 'universe' ? ` — ${personal.label}` : ' — everything the scanner read'}</div>
-          <ScanStatus variant="panel" />
+          <ScanStatus />
         </div>
         <div className="pipeline__tools">
           <button className="btn btn--ghost" onClick={() => void openDiagnostics()}>Provider status</button>

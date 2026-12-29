@@ -193,7 +193,7 @@ export function IdeasWorkspace() {
     finally { if (mounted.current) setBusy(null) }
   }
 
-  return <ReadingAnchor viewport={viewport} view={viewKey}><div className="bideas discovery" ref={viewport}>
+  return <ReadingAnchor viewport={viewport} view={viewKey}><div className="bideas discovery" ref={viewport} data-holds-reload={kind !== 'all' || undefined}>
     <div className="bideas__tabs discovery-tabs" role="tablist" aria-label="Idea lane">
       {TABS.map((tab, index) => <button type="button" key={tab.id} id={`ideas-${tab.id}-tab`} role="tab"
         aria-selected={lane === tab.id} aria-controls={`ideas-${tab.id}-panel`} tabIndex={lane === tab.id ? 0 : -1}
