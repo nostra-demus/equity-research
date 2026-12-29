@@ -255,7 +255,7 @@ function ScreenerStage() {
   // below renders exactly as before (deploy-skew fail-closed). The desk keeps the run view reachable —
   // an opened event or a started check takes the stage, with one link back to the themes.
   // Keyed by the swarm: another swarm's board, loading state and failure never carry over for a frame.
-  if (themeBoard) return <ThemeDesk key={activeSwarm} swarmId={activeSwarm} refreshCommand={themeBoard.refreshCommand} config={config} checks={home} />
+  if (themeBoard) return <ThemeDesk key={activeSwarm} swarmId={activeSwarm} title={themeBoard.title} voices={themeBoard.voices} refreshCommand={themeBoard.refreshCommand} config={config} checks={home} />
   // The swarm list is empty until discovery answers, so `themeBoard` cannot be known on the first frame.
   // When the shell announced the desk, hold its skeleton instead of mounting the tabbed workspace (and
   // starting its requests) for the length of one round trip. A hint only: the desk mounts above, on the

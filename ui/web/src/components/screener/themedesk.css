@@ -72,7 +72,7 @@
 .agree__counts > span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .agree__counts b { font-weight: var(--type-weight-semibold); color: var(--text); }
 .agree__key { width: 8px; height: 8px; border-radius: 2px; }
-.tdesk__barfoot { padding: 10px 18px; border-top: 1px solid var(--hairline); }
+.tdesk__barfoot { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 10px 18px; border-top: 1px solid var(--hairline); }
 .tdesk__inline { padding: 0; border: 0; background: none; color: var(--accent-bright); font: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .tdesk__inline:disabled { color: var(--text-faint); cursor: default; }
 
@@ -360,6 +360,54 @@
 .hype__note { margin: 0 0 10px; max-width: 92ch; font-size: 13px; line-height: 1.6; color: var(--text-muted); }
 .hype__reports { margin: 0 0 4px; padding: 0 0 0 18px; font-size: 13px; line-height: 1.7; color: var(--text-muted); }
 
+/* ---------- where the price is heading ---------- */
+/* One hue for every forecast; its side of the line says higher or lower. Filled = an average over a period,
+   hollow = one point in time, so the difference never rests on colour. */
+.price__key, .price__dot { box-sizing: border-box; border-radius: 50%; border: 2px solid var(--accent); background: var(--accent); }
+.price__key { flex-shrink: 0; width: 11px; height: 11px; }
+.price__key--point, .price__dot--point { background: var(--surface-1); }
+.price__key--now { width: 2px; height: 14px; border: 0; border-radius: 1px; background: var(--text-muted); }
+.price__cards { margin-top: 6px; }
+.price__card { margin-top: 12px; padding: 14px 16px 10px; border-radius: var(--r-lg); border: 1px solid var(--hairline); background: var(--surface-1); }
+.price__card h4 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: 0 0 8px; font-size: 14px; font-weight: var(--type-weight-semibold); }
+.price__card h4 span { font-size: 12.5px; font-weight: 400; color: var(--text-muted); }
+.price__rows { display: grid; grid-template-columns: minmax(120px, 1.1fr) minmax(140px, 2fr) max-content; column-gap: 16px; }
+.price__rows > * { min-height: 38px; }
+.price__rows > *:nth-child(-n + 3) { min-height: 22px; }
+.price__who, .price__name { display: flex; flex-direction: column; justify-content: center; min-width: 0; font-size: 13px; line-height: 1.35; color: var(--text); }
+.price__who small, .price__name small, .price__num small { font-size: 11.5px; line-height: 1.35; font-weight: 400; color: var(--text-faint); }
+.price__num { display: flex; flex-direction: column; justify-content: center; align-items: flex-end; font-size: 13px; line-height: 1.35; font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; }
+.price__num b { font-weight: var(--type-weight-semibold); }
+.price__track { position: relative; display: block; }
+.price__track > i { position: absolute; }
+.price__grid { top: 0; bottom: 0; width: 1px; margin-left: -0.5px; background: var(--hairline); }
+.price__grid--now { width: 2px; margin-left: -1px; background: var(--text-muted); }
+.price__stem, .price__span { top: 50%; height: 2px; margin-top: -1px; background: color-mix(in srgb, var(--accent) 45%, transparent); }
+.price__dot { top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; box-shadow: 0 0 0 2px var(--surface-1); }
+.price__middle { top: 50%; width: 3px; height: 22px; margin: -11px 0 0 -1.5px; border-radius: 2px; background: var(--text); z-index: 1; pointer-events: none; }
+.price__ticks { position: relative; display: block; min-height: 16px; font: var(--type-sm)/16px var(--font-mono); color: var(--text-faint); }
+.price__ticks > span { position: absolute; bottom: 4px; transform: translateX(-50%); white-space: nowrap; }
+
+.price__board { position: relative; padding: 8px 16px 14px; border-radius: var(--r-lg); border: 1px solid var(--hairline); background: var(--surface-1); }
+.price__board h3 { margin: 14px 0 2px; font-size: var(--type-sm); font-weight: var(--type-weight-semibold); letter-spacing: 0.5px; text-transform: uppercase; color: var(--text-muted); }
+.price__row { display: grid; grid-template-columns: 176px minmax(0, 1fr) 96px; column-gap: 18px; align-items: stretch; width: 100%; min-height: 40px; padding: 0 6px; border: 0; border-radius: var(--r-sm); background: transparent; font: inherit; text-align: left; color: var(--text); cursor: pointer; }
+.price__row--head { min-height: 26px; align-items: end; cursor: default; font-size: var(--type-sm); color: var(--text-faint); }
+.price__row--head > span:last-child { padding-bottom: 4px; text-align: right; }
+.price__row:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: -1px; }
+.price__foot { margin: 14px 0 0; max-width: 92ch; }
+.price .hype__tip { min-width: 0; }
+@media (hover: hover) and (pointer: fine) { .price__row:not(.price__row--head):hover { background: var(--surface-2); } }
+
+/* ---------- the leading companies ---------- */
+.treader__companies th.leaders__industry { padding: 9px 14px 7px; background: var(--bg-2); font-size: 12.5px; font-weight: var(--type-weight-semibold); color: var(--text-muted); }
+.leaders__themes { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; justify-items: start; }
+.leaders__theme { display: inline-flex; align-items: baseline; gap: 6px; padding: 2px 8px; border-radius: var(--r-sm); border: 1px solid var(--hairline-strong); background: var(--surface-3); color: var(--text); font: inherit; font-size: 12px; line-height: 1.45; text-align: left; cursor: pointer; transition: transform var(--dur-fast) var(--ease-out); }
+.leaders__theme:active { transform: scale(0.98); }
+.leaders__theme:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 1px; }
+.leaders__proof { font-size: 12px; }
+.leaders__table { min-width: 720px; }
+@media (hover: hover) and (pointer: fine) { .leaders__theme:hover { border-color: var(--accent); } }
+
 /* ---------- sources ---------- */
 .tsources__group { margin-top: 30px; }
 .tsources__group h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
@@ -388,6 +436,8 @@
   .treader, .tsources, .hype { padding: 22px 22px 56px; }
   .treader__facts, .treader__two { grid-template-columns: minmax(0, 1fr); }
   .hype__phases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .price__row { grid-template-columns: 128px minmax(0, 1fr) 84px; column-gap: 12px; }
+  .price__rows { column-gap: 10px; }
 }
 
 /* Too narrow for two halves: each band lists its losers, then its gainers, every bar on the left. The side
@@ -410,8 +460,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .tdesk__view, .tdesk__item, .tdesk__back, .treader__jump button, .treader__filters button, .treader__more, .treader__pager button,
-  .treader__research, .hype__marker, .hype__phasecol button, .smap__row, .smap__chip { transition: none; }
+  .treader__research, .leaders__theme, .hype__marker, .hype__phasecol button, .smap__row, .smap__chip { transition: none; }
   .tdesk__view:active, .tdesk__item:active, .tdesk__back:active, .treader__jump button:active, .treader__filters button:active, .treader__more:active,
-  .treader__pager button:active, .treader__research:active, .hype__marker:active, .hype__marker:hover, .hype__phasecol button:active,
+  .treader__pager button:active, .treader__research:active, .leaders__theme:active, .hype__marker:active, .hype__marker:hover, .hype__phasecol button:active,
   .smap__row:active, .smap__chip:active { transform: none; }
 }

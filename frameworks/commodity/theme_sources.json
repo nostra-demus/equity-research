@@ -1,0 +1,584 @@
+{
+  "registry_version": "theme-sources/v1",
+  "note": "The trusted list for the commodity themes board (rules: frameworks/screener/THEME_BOARD.md, the same as the Screener's board). Only free material is read. The list covers official agencies, bank research, independent research, asset managers, and large producers, users and their trade bodies. The last group is shown on the board but can never lift a theme's label, because it gains or loses from the answer. Adding or removing a source is a reviewed change to this file; the board itself can never add one.",
+  "board_rules": {
+    "second_angle": "price_outlook",
+    "leading_companies": true
+  },
+  "sources": [
+    {
+      "source_id": "iea",
+      "name": "International Energy Agency",
+      "kind": "official_body",
+      "free_access": "free",
+      "why_trusted": "Paris-based agency of the large energy-importing countries. Its monthly oil and yearly gas, coal and minerals reports set the reference numbers for supply and demand.",
+      "search_hint": "IEA Oil Market Report, gas market report, Coal, Critical Minerals Outlook",
+      "where_to_look": [
+        "https://www.iea.org/reports",
+        "https://www.iea.org/news"
+      ]
+    },
+    {
+      "source_id": "eia",
+      "name": "US Energy Information Administration",
+      "kind": "official_body",
+      "free_access": "free",
+      "why_trusted": "The US government's energy statistics office. Publishes a full oil, gas and power forecast every month, free.",
+      "search_hint": "EIA Short-Term Energy Outlook",
+      "where_to_look": [
+        "https://www.eia.gov/outlooks/steo/"
+      ]
+    },
+    {
+      "source_id": "world-bank",
+      "name": "World Bank",
+      "kind": "official_body",
+      "free_access": "free",
+      "why_trusted": "Publishes price forecasts for energy, metals, food and fertiliser twice a year, used by governments worldwide.",
+      "search_hint": "World Bank Commodity Markets Outlook",
+      "where_to_look": [
+        "https://www.worldbank.org/en/research/commodity-markets"
+      ]
+    },
+    {
+      "source_id": "usda",
+      "name": "US Department of Agriculture",
+      "kind": "official_body",
+      "free_access": "free",
+      "why_trusted": "Its monthly crop report (WASDE) is the number grain markets trade on worldwide.",
+      "search_hint": "USDA WASDE report, USDA FAS world markets and trade",
+      "where_to_look": [
+        "https://www.usda.gov/oce/commodity/wasde",
+        "https://www.fas.usda.gov/data"
+      ]
+    },
+    {
+      "source_id": "igc",
+      "name": "International Grains Council",
+      "kind": "official_body",
+      "free_access": "partly_free",
+      "why_trusted": "Intergovernmental body in London for the grain trading nations. Tracks world output, use and stocks every month.",
+      "search_hint": "International Grains Council grain market report",
+      "where_to_look": [
+        "https://www.igc.int/en/gmr_summary.aspx"
+      ]
+    },
+    {
+      "source_id": "international-sugar-organization",
+      "name": "International Sugar Organization",
+      "kind": "official_body",
+      "free_access": "partly_free",
+      "why_trusted": "Intergovernmental body in London for sugar. Its quarterly balance is the trade's reference for shortage or surplus.",
+      "search_hint": "International Sugar Organization global deficit surplus",
+      "where_to_look": [
+        "https://www.isosugar.org/"
+      ]
+    },
+    {
+      "source_id": "icsg",
+      "name": "International Copper Study Group",
+      "kind": "official_body",
+      "free_access": "partly_free",
+      "why_trusted": "Intergovernmental body in Lisbon. Its twice-yearly copper balance is the industry's neutral count.",
+      "search_hint": "International Copper Study Group forecast surplus deficit",
+      "where_to_look": [
+        "https://icsg.org/"
+      ]
+    },
+    {
+      "source_id": "insg",
+      "name": "International Nickel Study Group",
+      "kind": "official_body",
+      "free_access": "partly_free",
+      "why_trusted": "Intergovernmental body in Lisbon that counts world nickel supply and use.",
+      "search_hint": "International Nickel Study Group forecast surplus",
+      "where_to_look": [
+        "https://insg.org/"
+      ]
+    },
+    {
+      "source_id": "ilzsg",
+      "name": "International Lead and Zinc Study Group",
+      "kind": "official_body",
+      "free_access": "partly_free",
+      "why_trusted": "Intergovernmental body in Lisbon that counts world lead and zinc supply and use.",
+      "search_hint": "International Lead and Zinc Study Group forecast",
+      "where_to_look": [
+        "https://www.ilzsg.org/"
+      ]
+    },
+    {
+      "source_id": "cochilco",
+      "name": "Cochilco (Chilean Copper Commission)",
+      "kind": "official_body",
+      "free_access": "free",
+      "why_trusted": "The copper commission of Chile, the largest copper-mining country. Forecasts copper and lithium.",
+      "search_hint": "Cochilco copper price forecast, lithium market report",
+      "where_to_look": [
+        "https://www.cochilco.cl/"
+      ]
+    },
+    {
+      "source_id": "australia-oce",
+      "name": "Australia's Office of the Chief Economist",
+      "kind": "official_body",
+      "free_access": "free",
+      "why_trusted": "The Australian government's quarterly forecast for the metals, coal and gas the country exports.",
+      "search_hint": "Resources and Energy Quarterly",
+      "where_to_look": [
+        "https://www.industry.gov.au/publications/resources-and-energy-quarterly"
+      ]
+    },
+    {
+      "source_id": "goldman-sachs",
+      "name": "Goldman Sachs",
+      "kind": "sell_side",
+      "free_access": "partly_free",
+      "why_trusted": "Large US bank with one of the most followed commodity research teams.",
+      "search_hint": "Goldman Sachs commodities outlook gold copper oil forecast",
+      "where_to_look": [
+        "https://www.goldmansachs.com/insights"
+      ]
+    },
+    {
+      "source_id": "jpmorgan",
+      "name": "J.P. Morgan",
+      "kind": "sell_side",
+      "free_access": "partly_free",
+      "why_trusted": "Large US bank with a global commodities research team covering every major market.",
+      "search_hint": "J.P. Morgan commodities outlook 2027",
+      "where_to_look": [
+        "https://www.jpmorgan.com/insights/global-research"
+      ]
+    },
+    {
+      "source_id": "morgan-stanley",
+      "name": "Morgan Stanley",
+      "kind": "sell_side",
+      "free_access": "partly_free",
+      "why_trusted": "Large US bank with a widely quoted commodity strategy team.",
+      "search_hint": "Morgan Stanley commodities outlook gold oil 2027",
+      "where_to_look": [
+        "https://www.morganstanley.com/ideas"
+      ]
+    },
+    {
+      "source_id": "bank-of-america",
+      "name": "Bank of America",
+      "kind": "sell_side",
+      "free_access": "partly_free",
+      "why_trusted": "Large US bank whose metals team is widely quoted on gold, silver and base metals.",
+      "search_hint": "Bank of America metals outlook Widmer",
+      "where_to_look": [
+        "https://business.bofa.com/en-us/content/market-strategies-insights.html"
+      ]
+    },
+    {
+      "source_id": "citi",
+      "name": "Citi",
+      "kind": "sell_side",
+      "free_access": "partly_free",
+      "why_trusted": "Large US bank with a long-running commodities team.",
+      "search_hint": "Citi commodities outlook aluminium copper lithium",
+      "where_to_look": [
+        "https://www.citigroup.com/global/insights"
+      ]
+    },
+    {
+      "source_id": "ubs",
+      "name": "UBS",
+      "kind": "sell_side",
+      "free_access": "partly_free",
+      "why_trusted": "Swiss bank and the world's largest wealth manager. Publishes price targets for gold, silver, copper and oil.",
+      "search_hint": "UBS gold copper oil forecast 2027",
+      "where_to_look": [
+        "https://www.ubs.com/global/en/wealthmanagement/insights.html"
+      ]
+    },
+    {
+      "source_id": "ing",
+      "name": "ING",
+      "kind": "sell_side",
+      "free_access": "free",
+      "why_trusted": "Dutch bank that publishes its full commodity forecasts free on ING Think.",
+      "search_hint": "ING Think commodities outlook 2027",
+      "where_to_look": [
+        "https://think.ing.com/commodities/"
+      ]
+    },
+    {
+      "source_id": "saxo-bank",
+      "name": "Saxo Bank",
+      "kind": "sell_side",
+      "free_access": "free",
+      "why_trusted": "Danish bank. Its head of commodity strategy publishes a full yearly outlook free.",
+      "search_hint": "Saxo commodity outlook Ole Hansen",
+      "where_to_look": [
+        "https://www.home.saxo/insights"
+      ]
+    },
+    {
+      "source_id": "commerzbank",
+      "name": "Commerzbank",
+      "kind": "sell_side",
+      "free_access": "partly_free",
+      "why_trusted": "German bank with a daily commodities research note, strong on precious metals.",
+      "search_hint": "Commerzbank gold silver forecast 2027",
+      "where_to_look": [
+        "https://www.commerzbank.de/group/"
+      ]
+    },
+    {
+      "source_id": "deutsche-bank",
+      "name": "Deutsche Bank",
+      "kind": "sell_side",
+      "free_access": "partly_free",
+      "why_trusted": "German bank with a metals research team that publishes its own silver and gold balances.",
+      "search_hint": "Deutsche Bank silver gold forecast 2027",
+      "where_to_look": [
+        "https://www.dbresearch.com/"
+      ]
+    },
+    {
+      "source_id": "standard-chartered",
+      "name": "Standard Chartered",
+      "kind": "sell_side",
+      "free_access": "partly_free",
+      "why_trusted": "London bank with deep Asian and Middle East trade links and a detailed oil balance.",
+      "search_hint": "Standard Chartered oil Emily Ashford strategic stockpiling",
+      "where_to_look": [
+        "https://www.sc.com/en/insights/"
+      ]
+    },
+    {
+      "source_id": "westpac",
+      "name": "Westpac",
+      "kind": "sell_side",
+      "free_access": "free",
+      "why_trusted": "Australian bank. Publishes quarter-by-quarter price forecasts for the metals, coal and gas Asia buys.",
+      "search_hint": "Westpac commodities update",
+      "where_to_look": [
+        "https://www.westpaciq.com.au/economics"
+      ]
+    },
+    {
+      "source_id": "rabobank",
+      "name": "Rabobank",
+      "kind": "sell_side",
+      "free_access": "partly_free",
+      "why_trusted": "Dutch bank that lends to farms and food companies worldwide, with its own farm-goods research team.",
+      "search_hint": "Rabobank agri commodity outlook 2027",
+      "where_to_look": [
+        "https://www.rabobank.com/knowledge"
+      ]
+    },
+    {
+      "source_id": "bmo",
+      "name": "BMO Capital Markets",
+      "kind": "sell_side",
+      "free_access": "partly_free",
+      "why_trusted": "Canadian bank and a leading adviser to the mining industry.",
+      "search_hint": "BMO Capital Markets metals price forecast 2027",
+      "where_to_look": [
+        "https://capitalmarkets.bmo.com/en/"
+      ]
+    },
+    {
+      "source_id": "stonex",
+      "name": "StoneX",
+      "kind": "sell_side",
+      "free_access": "partly_free",
+      "why_trusted": "US commodity broker that handles physical grain, fertiliser, coffee and cocoa trades.",
+      "search_hint": "StoneX cocoa deficit, StoneX fertilizer Linville",
+      "where_to_look": [
+        "https://www.stonex.com/en/market-intelligence/"
+      ]
+    },
+    {
+      "source_id": "aberdeen",
+      "name": "Aberdeen Investments",
+      "kind": "asset_manager",
+      "free_access": "free",
+      "why_trusted": "Scottish asset manager that runs large physical metal funds.",
+      "search_hint": "abrdn commodities outlook Robert Minter",
+      "where_to_look": [
+        "https://www.aberdeeninvestments.com/en-us/investor/insights-and-research"
+      ]
+    },
+    {
+      "source_id": "wisdomtree",
+      "name": "WisdomTree",
+      "kind": "asset_manager",
+      "free_access": "free",
+      "why_trusted": "Runs some of Europe's largest commodity funds and publishes its price models.",
+      "search_hint": "WisdomTree commodity outlook",
+      "where_to_look": [
+        "https://www.wisdomtree.com/be/insights"
+      ]
+    },
+    {
+      "source_id": "sprott",
+      "name": "Sprott",
+      "kind": "asset_manager",
+      "free_access": "free",
+      "why_trusted": "Canadian manager that owns the largest physical uranium fund. Specialist in metals and miners.",
+      "search_hint": "Sprott critical materials monthly, uranium outlook",
+      "where_to_look": [
+        "https://sprottetfs.com/insights/"
+      ]
+    },
+    {
+      "source_id": "sp-global",
+      "name": "S&P Global Energy",
+      "kind": "independent_research",
+      "free_access": "partly_free",
+      "why_trusted": "Runs the Platts price benchmarks many contracts settle on. Its yearly outlook series is free.",
+      "search_hint": "S&P Global Commodities 2027 outlook series",
+      "where_to_look": [
+        "https://www.spglobal.com/energy/en/news-research"
+      ]
+    },
+    {
+      "source_id": "wood-mackenzie",
+      "name": "Wood Mackenzie",
+      "kind": "independent_research",
+      "free_access": "partly_free",
+      "why_trusted": "Edinburgh research house that models energy and metals supply asset by asset.",
+      "search_hint": "Wood Mackenzie metals LNG outlook press release",
+      "where_to_look": [
+        "https://www.woodmac.com/press-releases/"
+      ]
+    },
+    {
+      "source_id": "rystad",
+      "name": "Rystad Energy",
+      "kind": "independent_research",
+      "free_access": "partly_free",
+      "why_trusted": "Norwegian research house that models oil and gas output field by field.",
+      "search_hint": "Rystad Energy oil surplus LNG 2027",
+      "where_to_look": [
+        "https://www.rystadenergy.com/news"
+      ]
+    },
+    {
+      "source_id": "energy-aspects",
+      "name": "Energy Aspects",
+      "kind": "independent_research",
+      "free_access": "partly_free",
+      "why_trusted": "London oil research house followed by trading firms and funds.",
+      "search_hint": "Energy Aspects Amrita Sen oil outlook 2027",
+      "where_to_look": [
+        "https://www.energyaspects.com/"
+      ]
+    },
+    {
+      "source_id": "kpler",
+      "name": "Kpler",
+      "kind": "independent_research",
+      "free_access": "partly_free",
+      "why_trusted": "Tracks tankers and cargoes by satellite, so it sees trade flows before official data.",
+      "search_hint": "Kpler refining LNG outlook blog",
+      "where_to_look": [
+        "https://www.kpler.com/blog"
+      ]
+    },
+    {
+      "source_id": "cru",
+      "name": "CRU Group",
+      "kind": "independent_research",
+      "free_access": "partly_free",
+      "why_trusted": "London research house for metals and fertiliser. Its prices are used in contracts.",
+      "search_hint": "CRU aluminium surplus, CRU nitrogen outlook",
+      "where_to_look": [
+        "https://www.crugroup.com/"
+      ]
+    },
+    {
+      "source_id": "bmi",
+      "name": "BMI (Fitch Solutions)",
+      "kind": "independent_research",
+      "free_access": "partly_free",
+      "why_trusted": "Research arm of the Fitch group. Forecasts yearly average prices for about 30 commodities.",
+      "search_hint": "BMI Fitch Solutions commodity price forecast 2027",
+      "where_to_look": [
+        "https://www.fitchsolutions.com/bmi"
+      ]
+    },
+    {
+      "source_id": "fastmarkets",
+      "name": "Fastmarkets",
+      "kind": "independent_research",
+      "free_access": "partly_free",
+      "why_trusted": "London price-reporting agency for metals. Its tungsten and lithium prices are used in contracts.",
+      "search_hint": "Fastmarkets tungsten preview 2027",
+      "where_to_look": [
+        "https://www.fastmarkets.com/insights/"
+      ]
+    },
+    {
+      "source_id": "benchmark-minerals",
+      "name": "Benchmark Mineral Intelligence",
+      "kind": "independent_research",
+      "free_access": "partly_free",
+      "why_trusted": "London price agency for battery metals and rare earths.",
+      "search_hint": "Benchmark Mineral Intelligence rare earth cobalt price",
+      "where_to_look": [
+        "https://source.benchmarkminerals.com/"
+      ]
+    },
+    {
+      "source_id": "opec",
+      "name": "OPEC",
+      "kind": "industry_participant",
+      "free_access": "free",
+      "why_trusted": "The oil exporters' group. Its monthly report shows how the largest producers read demand. It gains from a higher price.",
+      "search_hint": "OPEC monthly oil market report demand 2027",
+      "where_to_look": [
+        "https://www.opec.org/monthly-oil-market-report.html"
+      ]
+    },
+    {
+      "source_id": "iata",
+      "name": "IATA (airlines' trade body)",
+      "kind": "industry_participant",
+      "free_access": "free",
+      "why_trusted": "Speaks for most of the world's airlines, the largest buyers of jet fuel. Publishes its fuel-price assumptions.",
+      "search_hint": "IATA airline outlook 2027 jet fuel",
+      "where_to_look": [
+        "https://www.iata.org/en/pressroom/"
+      ]
+    },
+    {
+      "source_id": "world-gold-council",
+      "name": "World Gold Council",
+      "kind": "industry_participant",
+      "free_access": "free",
+      "why_trusted": "The gold miners' body. Its demand data are the market's standard. Its members gain from a higher price.",
+      "search_hint": "World Gold Council gold outlook 2027",
+      "where_to_look": [
+        "https://www.gold.org/goldhub/research"
+      ]
+    },
+    {
+      "source_id": "silver-institute",
+      "name": "The Silver Institute",
+      "kind": "industry_participant",
+      "free_access": "partly_free",
+      "why_trusted": "The silver industry's body. Its supply and demand count is the one the market uses.",
+      "search_hint": "Silver Institute interim silver market review",
+      "where_to_look": [
+        "https://silverinstitute.org/"
+      ]
+    },
+    {
+      "source_id": "wpic",
+      "name": "World Platinum Investment Council",
+      "kind": "industry_participant",
+      "free_access": "free",
+      "why_trusted": "The platinum miners' body. Publishes the platinum balance every quarter.",
+      "search_hint": "WPIC Platinum Quarterly 2027 deficit",
+      "where_to_look": [
+        "https://platinuminvestment.com/"
+      ]
+    },
+    {
+      "source_id": "bhp",
+      "name": "BHP",
+      "kind": "industry_participant",
+      "free_access": "free",
+      "why_trusted": "Australian miner, the largest copper producer. Publishes its own view of metal demand twice a year.",
+      "search_hint": "BHP economic and commodity outlook",
+      "where_to_look": [
+        "https://www.bhp.com/investor-hub/reports-and-presentations/economic-and-commodity-outlook"
+      ]
+    },
+    {
+      "source_id": "rio-tinto",
+      "name": "Rio Tinto",
+      "kind": "industry_participant",
+      "free_access": "partly_free",
+      "why_trusted": "Largest iron ore shipper in Australia and an owner of the new Simandou mine in Guinea.",
+      "search_hint": "Rio Tinto guidance Simandou shipments 2027",
+      "where_to_look": [
+        "https://www.riotinto.com/en/news/releases"
+      ]
+    },
+    {
+      "source_id": "alcoa",
+      "name": "Alcoa",
+      "kind": "industry_participant",
+      "free_access": "partly_free",
+      "why_trusted": "US aluminium maker with smelters and mines on four continents.",
+      "search_hint": "Alcoa earnings call aluminium 2027 balance",
+      "where_to_look": [
+        "https://investors.alcoa.com/"
+      ]
+    },
+    {
+      "source_id": "sqm",
+      "name": "SQM",
+      "kind": "industry_participant",
+      "free_access": "partly_free",
+      "why_trusted": "Chilean company, one of the largest lithium producers. Gives a yearly view of lithium demand.",
+      "search_hint": "SQM lithium demand outlook 2027",
+      "where_to_look": [
+        "https://ir.sqm.com/"
+      ]
+    },
+    {
+      "source_id": "cameco",
+      "name": "Cameco",
+      "kind": "industry_participant",
+      "free_access": "partly_free",
+      "why_trusted": "Canadian uranium miner that sells to power companies worldwide.",
+      "search_hint": "Cameco earnings call uranium contracting",
+      "where_to_look": [
+        "https://www.cameco.com/invest"
+      ]
+    },
+    {
+      "source_id": "nutrien",
+      "name": "Nutrien",
+      "kind": "industry_participant",
+      "free_access": "free",
+      "why_trusted": "Canadian company, the largest potash producer, and a large nitrogen maker and farm retailer.",
+      "search_hint": "Nutrien quarterly results market outlook 2027",
+      "where_to_look": [
+        "https://www.nutrien.com/investors"
+      ]
+    },
+    {
+      "source_id": "cf-industries",
+      "name": "CF Industries",
+      "kind": "industry_participant",
+      "free_access": "free",
+      "why_trusted": "US company, one of the largest ammonia makers. Sets out the world nitrogen balance each quarter.",
+      "search_hint": "CF Industries results nitrogen outlook 2027",
+      "where_to_look": [
+        "https://www.cfindustries.com/newsroom"
+      ]
+    },
+    {
+      "source_id": "mpoc",
+      "name": "Malaysian Palm Oil Council",
+      "kind": "industry_participant",
+      "free_access": "partly_free",
+      "why_trusted": "Trade body of Malaysia's palm oil growers. Forecasts output across South-East Asia.",
+      "search_hint": "MPOC palm oil outlook 2027",
+      "where_to_look": [
+        "https://www.mpoc.org.my/"
+      ]
+    },
+    {
+      "source_id": "sd-guthrie",
+      "name": "SD Guthrie",
+      "kind": "industry_participant",
+      "free_access": "partly_free",
+      "why_trusted": "Malaysian grower with one of the largest planted palm oil areas in the world.",
+      "search_hint": "SD Guthrie palm oil price outlook 2027",
+      "where_to_look": [
+        "https://www.sdguthrie.com/investor-relations/"
+      ]
+    }
+  ]
+}

@@ -40,6 +40,16 @@ wire:
   subject_field: commodity # the FeedItem field carrying the canonical subject id
   pulse: frameworks/commodity/pulse_sources.json # enables GET /api/swarm/pulse?swarm=commodity
   default_view: latest # the rail lands on Latest (themes open one click away)
+# The commodity themes board: what the Themes tab opens (doctrine below; rules in
+# frameworks/screener/THEME_BOARD.md, shared with the Screener's board). Its trusted list sets what this board
+# must carry (`board_rules`): a price outlook instead of the hype cycle, and the leading listed companies.
+# Written only by /commodity:themes and validated by scripts/validate_theme_board.py before it is published.
+theme_board:
+  path: commodity/themes/board.json
+  sources: theme_sources.json
+  command: themes
+  title: Commodity themes
+  voices: energy and farm agencies, banks, research houses and big producers
 routing:
   verdict_field: "Action"
   # Every commodity thesis ends on ONE action-discipline verdict — all are valid terminal

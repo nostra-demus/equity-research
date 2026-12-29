@@ -1,8 +1,8 @@
 // The trusted list beside what the board actually read: who was read, who could not be, and why each is
 // on the list. A source behind a paywall is listed and marked — it is never quoted (free material only).
 
-import { SOURCE_STATUS_LABEL, type BoardCounts, type SourceGroup, type SourceRowStatus } from '../../lib/themeDesk'
-import { formatLooseDate, isPublicMarketKind, type ThemeBoard } from '../../../../shared/theme-board'
+import { SOURCE_STATUS_LABEL, sourceMix, type BoardCounts, type SourceGroup, type SourceRowStatus } from '../../lib/themeDesk'
+import { KEPT_APART_NOTE, countsTowardLabel, formatLooseDate, type ThemeBoard } from '../../../../shared/theme-board'
 
 const STATUS_GLYPH: Record<SourceRowStatus, string> = { read: '✓', paywalled: '⊘', unreachable: '!', no_recent_outlook: '–', not_on_board: '–' }
 
@@ -22,8 +22,8 @@ export function ThemeSourcesView({ board, groups, counts, refreshCommand }: {
       <header className="hype__head">
         <h2 id="tsources-title">Sources we read</h2>
         <p>
-          {counts.listed} investors, banks and venture firms are on the trusted list. For the board dated {formatLooseDate(board.as_of)}, {counts.read} were read
-          ({counts.publicMarketRead} public-market, {counts.ventureRead} venture capital){unread.length ? `; ${unread.join(', ')}` : ''}.
+          {counts.listed} sources are on the trusted list. For the board dated {formatLooseDate(board.as_of)}, {counts.read} were read
+          ({sourceMix(counts.countedRead, counts.apartRead, board.sources)}){unread.length ? `; ${unread.join(', ')}` : ''}.
           Only free material is read. A source behind a paywall is listed and marked, never quoted.
         </p>
         <p className="treader__muted">{board.method}</p>
@@ -33,8 +33,8 @@ export function ThemeSourcesView({ board, groups, counts, refreshCommand }: {
       {groups.map((g) => (
         <section key={g.kind} className="tsources__group" aria-label={g.label}>
           <h3>{g.label} <span>{g.read} of {g.rows.length} read</span></h3>
-          {!isPublicMarketKind(g.kind) && (
-            <p className="treader__note">Venture capital firms invest in private companies, not listed markets. Their views appear in each theme apart from the others and can never lift a theme’s label.</p>
+          {!countsTowardLabel(g.kind) && (
+            <p className="treader__note">{KEPT_APART_NOTE[g.kind]} Their views appear in each theme apart from the others and can never lift a theme’s label.</p>
           )}
           <ul className="tsources__rows">
             {g.rows.map((r) => (

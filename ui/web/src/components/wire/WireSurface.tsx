@@ -10,8 +10,11 @@
 // persist per swarm. Width is direct manipulation, so it is not a CSS animation; the tuck swaps width
 // instantly and fades content (transform/opacity only, per the motion doctrine). Reading flows are
 // unchanged: pick an event → the reader takes the main pane; Themes → the map/board.
+//
+// A swarm whose manifest declares `theme_board:` answers Themes with its published themes desk. The themes the
+// engine forms from the news stay one link away, and that link shows only when there is a validated one to read.
 
-import { useRef, useState, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
 import { useStore } from '../../lib/store'
 import type { WireConfig } from '../../lib/wire'
 import { BestIdeasView } from '../screener/BestIdeasView'
@@ -19,7 +22,8 @@ import { CalendarView } from '../screener/CalendarView'
 import { CompanyView } from '../screener/CompanyView'
 import { EventDetail } from '../screener/EventDetail'
 import { EventRail } from '../screener/EventRail'
-import { ThemesView } from '../screener/ThemesView'
+import { ThemeDesk } from '../screener/ThemeDesk'
+import { ThemesView, rankedValidatedThemes } from '../screener/ThemesView'
 import { SubjectPulse } from './SubjectPulse'
 import { WireProvider } from './WireContext'
 
@@ -39,6 +43,12 @@ export function WireSurface({ config, home }: { config: WireConfig; home: ReactN
   const ideasOpen = useStore((s) => s.ideasOpen)
   const calendarOpen = useStore((s) => s.calendarOpen)
   const focusedCompany = useStore((s) => s.scFocusedCompany)
+  const themeBoard = useStore((s) => s.swarms.find((swarm) => swarm.id === config.swarmId)?.themeBoard)
+  const themes = useStore((s) => s.themes)
+  const newsThemes = useMemo(() => (themeBoard ? rankedValidatedThemes(themes).length : 0), [themeBoard, themes])
+  const [readingNews, setReadingNews] = useState(false)
+  useEffect(() => { if (themesView === null) setReadingNews(false) }, [themesView])
+  const deskOpen = !!themesView && !!themeBoard && !readingNews
   const openKey = `wire.railOpen.${config.swarmId}`
   const widthKey = `wire.railW.${config.swarmId}`
   const [railOpen, setRailOpen] = useState<boolean>(() => {
@@ -120,9 +130,19 @@ export function WireSurface({ config, home }: { config: WireConfig; home: ReactN
               position:absolute inset:0, so keeping the pulse in-flow above its own positioned body is
               what lets its own overflow-x:auto scroll — an overlaid content layer would swallow the
               horizontal wheel/drag over the strip */}
-          {config.pulse && !focusedCompany && !event && <SubjectPulse />}
+          {config.pulse && !focusedCompany && !event && !deskOpen && <SubjectPulse />}
           <div className="scstage__body">
-            {focusedCompany ? <CompanyView /> : event ? <EventDetail it={event} /> : ideasOpen ? <BestIdeasView /> : calendarOpen ? <CalendarView /> : themesView ? <ThemesView /> : home}
+            {focusedCompany ? <CompanyView /> : event ? <EventDetail it={event} /> : ideasOpen ? <BestIdeasView /> : calendarOpen ? <CalendarView />
+              : deskOpen ? (
+                <ThemeDesk
+                  key={config.swarmId} swarmId={config.swarmId} title={themeBoard.title} voices={themeBoard.voices} refreshCommand={themeBoard.refreshCommand}
+                  config={config} checks={null} more={newsThemes ? { label: 'Themes from the news', onOpen: () => setReadingNews(true) } : null}
+                />
+              )
+              : themesView ? (themeBoard
+                ? <div className="tdesk tdesk--work"><div className="tdesk__workbar"><button type="button" className="tdesk__back" onClick={() => setReadingNews(false)}>← {themeBoard.title || 'Themes'}</button><span className="tdesk__workhint">Themes from the news</span></div><div className="tdesk__workbody"><ThemesView /></div></div>
+                : <ThemesView />)
+              : home}
           </div>
         </div>
       </div>

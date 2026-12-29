@@ -10,12 +10,12 @@
 
 import { inPhaseOrder } from '../../lib/hypeCurve'
 import {
-  HYPE_PHASES, HYPE_PHASE_LABEL, TIME_TO_PLATEAU_LABEL, formatLooseDate, type ThemeBoard, type ThemeTally,
+  HYPE_PHASES, HYPE_PHASE_LABEL, TIME_TO_PLATEAU_LABEL, formatLooseDate, type HypeBoard, type ThemeTally,
 } from '../../../../shared/theme-board'
 import { HypePlot } from './HypePlot'
 
 export function HypeCycleView({ board, numbers, tallies, onOpenTheme }: {
-  board: ThemeBoard
+  board: HypeBoard
   numbers: Map<string, number>
   tallies: Map<string, ThemeTally>
   onOpenTheme: (id: string) => void

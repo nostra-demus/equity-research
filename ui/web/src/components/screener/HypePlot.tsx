@@ -15,7 +15,7 @@ import {
 } from '../../lib/hypeCurve'
 import {
   CONSENSUS_LABEL, HYPE_PHASES, HYPE_PHASE_LABEL, TIME_TO_PLATEAU_LABEL, formatLooseDate,
-  type HypePlacement, type InvestorTheme, type ThemeBoard, type ThemeTally,
+  type HypeBoard, type HypePlacement, type HypeTheme, type ThemeTally,
 } from '../../../../shared/theme-board'
 
 const STACK_GAP = 32 // SVG units between stacked theme markers (the plot never renders narrower than 900px)
@@ -26,7 +26,7 @@ const CURRENT_STEP = 10 // extra SVG units between the pointed-out marker and th
 interface Tip { title: string; lines: string[]; x: number; y: number }
 
 export function HypePlot({ board, numbers, tallies, onOpenTheme, currentId, lane = false }: {
-  board: ThemeBoard
+  board: HypeBoard
   numbers: Map<string, number>
   tallies: Map<string, ThemeTally>
   onOpenTheme: (id: string) => void
@@ -79,7 +79,7 @@ export function HypePlot({ board, numbers, tallies, onOpenTheme, currentId, lane
     const x = Math.min(Math.max(r.left + r.width / 2 - root.left, 160), Math.max(160, root.width - 160))
     setTip({ title, lines, x, y: r.top - root.top })
   }
-  const themeTip = (el: Element, t: InvestorTheme) => showTip(el, `${numbers.get(t.theme_id)}. ${t.title}`, [
+  const themeTip = (el: Element, t: HypeTheme) => showTip(el, `${numbers.get(t.theme_id)}. ${t.title}`, [
     `${HYPE_PHASE_LABEL[t.hype_cycle.phase]}, ${t.hype_cycle.position} in the phase`,
     `${CONSENSUS_LABEL[t.consensus]} · ${tallies.get(t.theme_id)?.sources ?? 0} sources`,
     t.hype_cycle.basis === 'gartner' ? 'Placement copied from Gartner’s chart, as reported' : 'Placed by our own reading of the sources',
@@ -90,7 +90,7 @@ export function HypePlot({ board, numbers, tallies, onOpenTheme, currentId, lane
     `Reported by ${p.source_name}, ${formatLooseDate(p.published)} (unverified)`,
   ])
   const hideTip = () => setTip(null)
-  const placedIn = (t: InvestorTheme) => `${HYPE_PHASE_LABEL[t.hype_cycle.phase]}, ${t.hype_cycle.position} in the phase`
+  const placedIn = (t: HypeTheme) => `${HYPE_PHASE_LABEL[t.hype_cycle.phase]}, ${t.hype_cycle.position} in the phase`
 
   return (
     <div className="hype__plotroot" ref={rootRef}>
