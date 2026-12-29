@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T12:29:50Z",
+  "generated_at": "2026-12-29T12:38:45Z",
   "inbox": [
     {
       "inbox_id": "INB-20261229-451",
@@ -580,6 +580,104 @@
       "event_types": [
         "default_distress",
         "restructuring_layoffs"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Poundstretcher",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-479",
+      "headline": "Marti Technologies Shares FY27 Outlook, Updates FY26 Guidance",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/marti-technologies-shares-fy27-outlook-updates-fy26-guidance",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T11:57:03Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Marti Technologies updated its FY26 guidance and provided a new FY27 outlook.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Marti Technologies updated its FY26 guidance and provided a new FY27 outlook.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Marti Technologies",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-481",
+      "headline": "Fortress-Owned Poundstretcher Starts Insolvency Process in UK",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-29/fortress-owned-poundstretcher-insolvency-filing-risks-uk-jobs",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T11:54:17Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Poundstretcher has entered an insolvency process.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Poundstretcher has entered an insolvency process.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
       ],
       "issuer_linkage": "primary",
       "companies": [
@@ -1862,106 +1960,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-351",
-      "headline": "SHIMAO GROUP (00813): Updates in relation to the Disclaimer of Opinion set out in the Annual Report for the year ended 31 December 2025",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1229/2026122900592.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-29T09:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "An auditor's disclaimer of opinion on the FY2025 accounts means the auditor could not form a view on them; the headline does not say what the update changes, so the severity is unconfirmed.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "An auditor's disclaimer of opinion on the FY2025 accounts means the auditor could not form a view on them; the headline does not say what the update changes, so the severity is unconfirmed.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 72,
-      "rank_factors": {
-        "materiality": 72,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "accounting_restatement",
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Shimao Group",
-          "ticker": "813",
-          "listing_country": "HK"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-331",
-      "headline": "POWERLONG (01238): FURTHER ANNOUNCEMENT ISSUE OF NEW SHARES UNDER GENERAL MANDATE IN RELATION TO THE ONSHORE BOND RESTRUCTURING",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1229/2026122900416.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-29T08:34:00Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Powerlong is issuing new shares as part of an ongoing onshore bond restructuring, indicating continued debt distress.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "Powerlong is issuing new shares as part of an ongoing onshore bond restructuring, indicating continued debt distress.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 4,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "restructuring_layoffs",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "restructuring_layoffs",
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Powerlong Real Estate",
-          "ticker": "01238",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -329971,78 +329969,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-b30b911c186b",
-      "idea_version": "IDEAV-6562b618ffb77eb5",
-      "idea_version_started_at": "2026-12-28T00:49:31Z",
-      "ticker": "GIAA",
-      "company": "Garuda Indonesia",
-      "exchange": "IDX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Rising jet fuel costs directly compress operating margins for airlines, which are highly sensitive to fuel price volatility.",
-      "why_now": "The company is currently facing a fresh test of its financial recovery due to these specific cost pressures as of December 28, 2026.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 14,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-bce9262f8f73"
-      ],
-      "primary_source_event_id": "EVT-bce9262f8f73",
-      "source_headlines": [
-        "Indonesian airline Garuda’s financial recovery faces fresh test as jet fuel costs surge"
-      ],
-      "source_headline": "Indonesian airline Garuda’s financial recovery faces fresh test as jet fuel costs surge",
-      "source_url": "https://www.businesstimes.com.sg/international/asean/indonesian-airline-garudas-financial-recovery-faces-fresh-test-jet-fuel-costs-surge",
-      "source_name": "The Business Times (Singapore)",
-      "materiality_max": 69,
-      "newest_source_at": "2026-12-28T00:30:08Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-28T00:49:31Z",
-      "updated_at": "2026-12-28T00:49:31Z",
-      "decay_at": "2026-12-29T12:30:08Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-4704f08aa537",
       "idea_version": "IDEAV-6ab01238669f2470",
       "idea_version_started_at": "2026-12-28T00:49:31Z",
@@ -333614,6 +333540,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-b30b911c186b",
+      "idea_version": "IDEAV-6562b618ffb77eb5",
+      "idea_version_started_at": "2026-12-28T00:49:31Z",
+      "ticker": "GIAA",
+      "company": "Garuda Indonesia",
+      "exchange": "IDX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Rising jet fuel costs directly compress operating margins for airlines, which are highly sensitive to fuel price volatility.",
+      "why_now": "The company is currently facing a fresh test of its financial recovery due to these specific cost pressures as of December 28, 2026.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 14,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-bce9262f8f73"
+      ],
+      "primary_source_event_id": "EVT-bce9262f8f73",
+      "source_headlines": [
+        "Indonesian airline Garuda’s financial recovery faces fresh test as jet fuel costs surge"
+      ],
+      "source_headline": "Indonesian airline Garuda’s financial recovery faces fresh test as jet fuel costs surge",
+      "source_url": "https://www.businesstimes.com.sg/international/asean/indonesian-airline-garudas-financial-recovery-faces-fresh-test-jet-fuel-costs-surge",
+      "source_name": "The Business Times (Singapore)",
+      "materiality_max": 69,
+      "newest_source_at": "2026-12-28T00:30:08Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-28T00:49:31Z",
+      "updated_at": "2026-12-28T00:49:31Z",
+      "decay_at": "2026-12-29T12:30:08Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-fae1e9310643",
       "idea_version": "IDEAV-2f143b8a8bf2bd0e",
       "idea_version_started_at": "2026-12-28T00:29:30Z",
@@ -333841,9 +333839,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 548,
+    "total_count": 549,
     "shown_count": 497,
-    "hidden_count": 51,
+    "hidden_count": 52,
     "side_counts": {
       "long": {
         "total_count": 275,
@@ -333851,9 +333849,9 @@
         "hidden_count": 25
       },
       "short": {
-        "total_count": 276,
+        "total_count": 277,
         "shown_count": 250,
-        "hidden_count": 26
+        "hidden_count": 27
       }
     },
     "retention": {
@@ -333872,6 +333870,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-b30b911c186b",
+        "idea_version": "IDEAV-6562b618ffb77eb5",
+        "idea_version_started_at": "2026-12-28T00:49:31Z",
+        "ticker": "GIAA",
+        "company": "Garuda Indonesia",
+        "exchange": "IDX",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "Rising jet fuel costs directly compress operating margins for airlines, which are highly sensitive to fuel price volatility.",
+        "why_now": "The company is currently facing a fresh test of its financial recovery due to these specific cost pressures as of December 28, 2026.",
+        "conviction": 55,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 14,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-bce9262f8f73"
+        ],
+        "primary_source_event_id": "EVT-bce9262f8f73",
+        "source_headlines": [
+          "Indonesian airline Garuda’s financial recovery faces fresh test as jet fuel costs surge"
+        ],
+        "source_headline": "Indonesian airline Garuda’s financial recovery faces fresh test as jet fuel costs surge",
+        "source_url": "https://www.businesstimes.com.sg/international/asean/indonesian-airline-garudas-financial-recovery-faces-fresh-test-jet-fuel-costs-surge",
+        "source_name": "The Business Times (Singapore)",
+        "materiality_max": 69,
+        "newest_source_at": "2026-12-28T00:30:08Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-28T00:49:31Z",
+        "updated_at": "2026-12-28T00:49:31Z",
+        "decay_at": "2026-12-29T12:30:08Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-29T12:30:08Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-b19df79a9ea4",
         "idea_version": "IDEAV-3ba110086e6887ad",
@@ -370740,87 +370813,12 @@
         "archived_at": "2026-12-12T08:22:12Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-ae978dc55935",
-        "idea_version": "IDEAV-d5ada1e795cd102c",
-        "idea_version_started_at": "2026-12-09T07:46:40Z",
-        "ticker": "TZL",
-        "company": "TZL",
-        "exchange": "ASX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company has issued a price-sensitive update regarding its administration status, indicating severe liquidity distress and potential equity wipeout.",
-        "why_now": "The administration update was filed today, December 9, 2026.",
-        "conviction": 85,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 21,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "priced-in risk",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "priced",
-        "thesis_type": "balance_sheet_survival",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-485761cfb7bf"
-        ],
-        "primary_source_event_id": "EVT-485761cfb7bf",
-        "source_headlines": [
-          "TZL: Administration Update [price-sensitive]"
-        ],
-        "source_headline": "TZL: Administration Update [price-sensitive]",
-        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.TZL?key=2924-03172944-2A1716233",
-        "source_name": "ASX (Australia Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-09T06:23:02Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-09T07:46:40Z",
-        "updated_at": "2026-12-09T07:46:40Z",
-        "decay_at": "2026-12-10T18:23:02Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-12T06:27:23Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3747,
-    "live_count": 51,
+    "live_count": 50,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -370839,9 +370837,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 16577,
-    "news_picked_today": 1058,
-    "news_dropped_today": 10134
+    "news_seen_today": 16660,
+    "news_picked_today": 1077,
+    "news_dropped_today": 10198
   },
   "book_momentum": {
     "live_count": 8,
