@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T02:33:37Z",
+  "generated_at": "2026-12-29T02:37:54Z",
   "inbox": [
     {
       "inbox_id": "INB-20261229-081",
@@ -494,6 +494,104 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-159",
+      "headline": "SCHEDULE 13D - JUPITER NEUROSCIENCES, INC. (0001679628) (Subject)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1679628/000119312526511070/0001193125-26-511070-index.htm",
+      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-29T02:30:03Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Jupiter Neurosciences is the subject of a Schedule 13D filing by Ikarian Capital.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "Jupiter Neurosciences is the subject of a Schedule 13D filing by Ikarian Capital.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "ownership_activist",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Jupiter Neurosciences, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-158",
+      "headline": "SCHEDULE 13D - Ikarian Capital, LLC (0001778253) (Filed by)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1778253/000119312526511070/0001193125-26-511070-index.htm",
+      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-29T02:30:03Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Ikarian Capital filed a Schedule 13D indicating a significant stake in Jupiter Neurosciences.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "Ikarian Capital filed a Schedule 13D indicating a significant stake in Jupiter Neurosciences.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "ownership_activist",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Jupiter Neurosciences, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1867,104 +1965,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-022",
-      "headline": "Soluna Holdings, Inc. Enters into Securities Purchase Agreement and Issues Promissory Note",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/soluna-holdings-inc-enters-securities-purchase-agreement-and-issues-promissory-note",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T23:48:33Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Company is raising capital through a new debt instrument.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Company is raising capital through a new debt instrument.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "debt_credit",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Soluna Holdings, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-111",
-      "headline": "Perpetua Resources Corp. Enters Into Equipment Agreement for Stibnite Gold Project",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/perpetua-resources-corp-enters-equipment-agreement-stibnite-gold-project",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T01:28:51Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Perpetua Resources entered into an equipment agreement for its Stibnite Gold Project, marking a concrete operational step toward development.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 86,
-      "triage_reason": "Perpetua Resources entered into an equipment agreement for its Stibnite Gold Project, marking a concrete operational step toward development.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Perpetua Resources Corp.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -370624,9 +370624,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1077,
-    "news_picked_today": 179,
-    "news_dropped_today": 577
+    "news_seen_today": 1122,
+    "news_picked_today": 191,
+    "news_dropped_today": 610
   },
   "book_momentum": {
     "live_count": 8,
