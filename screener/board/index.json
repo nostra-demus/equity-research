@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T14:45:47Z",
+  "generated_at": "2026-12-29T15:00:53Z",
   "inbox": [
     {
       "inbox_id": "INB-20261229-554",
@@ -832,6 +832,60 @@
           "name": "Poundstretcher",
           "ticker": null,
           "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-592",
+      "headline": "Great Outdoors Group Launches $3.05 Per Share Tender Offer For Sportsman's Warehouse",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/great-outdoors-group-launches-305-share-tender-offer-sportsmans-warehouse",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T14:10:42Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Great Outdoors Group launched a $3.05 per share tender offer for Sportsman's Warehouse.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Great Outdoors Group launched a $3.05 per share tender offer for Sportsman's Warehouse.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Great Outdoors Group",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Sportsman's Warehouse",
+          "ticker": null,
+          "listing_country": "US"
         }
       ],
       "size_bucket": "mid",
@@ -1905,55 +1959,6 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-243",
-      "headline": "Ant Group’s embodied AI spin-off Robbyant raises US$896.2 million in maiden funding round",
-      "headline_en": null,
-      "url": "https://www.scmp.com/tech/tech-trends/article/3379636/ant-groups-embodied-ai-spin-robbyant-raises-us8962-million-maiden-funding-round",
-      "source_name": "South China Morning Post",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T05:01:11Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Ant Group's AI spin-off raised US$896.2 million in a maiden funding round.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Ant Group's AI spin-off raised US$896.2 million in a maiden funding round.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Ant Group",
-          "ticker": null,
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -370898,9 +370903,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 18163,
-    "news_picked_today": 1330,
-    "news_dropped_today": 11400
+    "news_seen_today": 18396,
+    "news_picked_today": 1359,
+    "news_dropped_today": 11604
   },
   "book_momentum": {
     "live_count": 8,
