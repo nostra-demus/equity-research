@@ -80,7 +80,7 @@ test('an Access login redirect is sign-in expiry, not an engine outage', async (
 async function openPhoneRun(page: Page, lastCheck: 'available' | 'unavailable', check: Promise<void> = Promise.resolve()): Promise<string[]> {
   const profiles = {
     claude: { key: 'claude:opus:default', parentModel: 'opus', parentReasoning: 'default' },
-    codex: { key: 'codex|gpt-5.6-sol:max|gpt-5.6-terra:xhigh', parentModel: 'gpt-5.6-sol', parentReasoning: 'max', specialistModel: 'gpt-5.6-terra', specialistReasoning: 'xhigh' },
+    codex: { key: 'codex|gpt-6.2-sol:max|gpt-6.1-terra:xhigh', parentModel: 'gpt-6.2-sol', parentReasoning: 'max', specialistModel: 'gpt-6.1-terra', specialistReasoning: 'xhigh' },
   }
   const status = (provider: Provider, availability: string) => {
     const profile = profiles[provider]
@@ -233,7 +233,7 @@ for (const provider of ['claude', 'codex'] as const) {
     expect(fixture.partialHashAfter).toBe(fixture.partialHashBefore)
     for (const required of REQUIRED_FILES) expect(fixture.artifacts[required], required).toBe(true)
     expect(fixture.provenance).toMatchObject({ provider })
-    expect(fixture.provenance?.profileKey).toContain(provider === 'claude' ? 'claude:opus' : 'codex|gpt-5.6-sol')
+    expect(fixture.provenance?.profileKey).toContain(provider === 'claude' ? 'claude:opus' : 'codex|gpt-6.2-sol')
     expect(fixture.normalizedEventTypes.filter((type) => type === 'session')).toHaveLength(2)
     expect(fixture.normalizedEventTypes.filter((type) => type === 'result')).toHaveLength(2)
 

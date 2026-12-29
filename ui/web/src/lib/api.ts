@@ -1181,6 +1181,11 @@ export const api = {
     if (!status) throw new Error(`Invalid ${provider} provider status`)
     return status
   },
+  providerUsage: async (provider: RunProvider): Promise<Usage | null> => {
+    if ((await ensureMode()) === 'static') return null
+    const { usage } = await post<{ usage: Usage | null }>(`/api/providers/${provider}/usage`)
+    return usage ?? null
+  },
   estimate: async (
     kind: LaunchableRunKind,
     ticker: string,

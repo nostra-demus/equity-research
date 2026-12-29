@@ -6,10 +6,10 @@ const { api, DATA_NEEDS_CLIENT_TIMEOUT_MS } = await import('./api')
 const originalFetch = globalThis.fetch
 const codexSelection = {
   provider: 'codex' as const,
-  expectedProfileKey: 'codex|gpt-5.6-sol:max|gpt-5.6-terra:xhigh',
-  model: 'gpt-5.6-sol',
+  expectedProfileKey: 'codex|gpt-6.2-sol:max|gpt-6.1-terra:xhigh',
+  model: 'gpt-6.2-sol',
   reasoningLevel: 'max',
-  executionProfile: { key: 'codex|gpt-5.6-sol:max|gpt-5.6-terra:xhigh', parentModel: 'gpt-5.6-sol', parentReasoning: 'max', specialistModel: 'gpt-5.6-terra', specialistReasoning: 'xhigh' },
+  executionProfile: { key: 'codex|gpt-6.2-sol:max|gpt-6.1-terra:xhigh', parentModel: 'gpt-6.2-sol', parentReasoning: 'max', specialistModel: 'gpt-6.1-terra', specialistReasoning: 'xhigh' },
 }
 const codexWire = { provider: codexSelection.provider, expectedProfileKey: codexSelection.expectedProfileKey, model: codexSelection.model, reasoningLevel: codexSelection.reasoningLevel }
 const claudeProfile = { key: 'claude:opus:default', parentModel: 'opus', parentReasoning: 'default' }

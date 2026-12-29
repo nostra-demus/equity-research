@@ -36,8 +36,8 @@ const CLAUDE_SELECTION = {
   reasoningLevel: CLAUDE_PROFILE.parentReasoning,
   executionProfile: CLAUDE_PROFILE,
 }
-const CODEX_PROFILE = { key: 'codex|gpt-5.6-sol:max|gpt-5.6-terra:xhigh', parentModel: 'gpt-5.6-sol', parentReasoning: 'max', specialistModel: 'gpt-5.6-terra', specialistReasoning: 'xhigh' }
-const CODEX_SOL_ONLY_PROFILE = { key: 'codex|gpt-5.6-sol:max|gpt-5.6-sol:max', parentModel: 'gpt-5.6-sol', parentReasoning: 'max', specialistModel: 'gpt-5.6-sol', specialistReasoning: 'max' }
+const CODEX_PROFILE = { key: 'codex|gpt-6.2-sol:max|gpt-6.1-terra:xhigh', parentModel: 'gpt-6.2-sol', parentReasoning: 'max', specialistModel: 'gpt-6.1-terra', specialistReasoning: 'xhigh' }
+const CODEX_SOL_ONLY_PROFILE = { key: 'codex|gpt-6.2-sol:max|gpt-6.2-sol:max', parentModel: 'gpt-6.2-sol', parentReasoning: 'max', specialistModel: 'gpt-6.2-sol', specialistReasoning: 'max' }
 const CODEX_SELECTION = { provider: 'codex' as const, expectedProfileKey: CODEX_PROFILE.key, model: CODEX_PROFILE.parentModel, reasoningLevel: CODEX_PROFILE.parentReasoning, executionProfile: CODEX_PROFILE }
 const providerCatalog = () => ({
   claude: {
@@ -49,8 +49,8 @@ const providerCatalog = () => ({
     provider: 'codex' as const, enabled: true, available: true, checked: true, status: 'available',
     profile: CODEX_PROFILE, defaultProfileKey: CODEX_PROFILE.key,
     profiles: [
-      { key: CODEX_PROFILE.key, label: 'Sol + Terra', description: 'Balanced', model: 'gpt-5.6-sol', reasoningLevel: 'max', executionProfile: CODEX_PROFILE },
-      { key: CODEX_SOL_ONLY_PROFILE.key, label: 'Sol only', description: 'Highest quality', model: 'gpt-5.6-sol', reasoningLevel: 'max', executionProfile: CODEX_SOL_ONLY_PROFILE },
+      { key: CODEX_PROFILE.key, label: 'Sol + Terra', description: 'Balanced', model: 'gpt-6.2-sol', reasoningLevel: 'max', executionProfile: CODEX_PROFILE },
+      { key: CODEX_SOL_ONLY_PROFILE.key, label: 'Sol only', description: 'Highest quality', model: 'gpt-6.2-sol', reasoningLevel: 'max', executionProfile: CODEX_SOL_ONLY_PROFILE },
     ],
   },
   catalogState: 'valid' as const,
@@ -514,8 +514,8 @@ try {
   // Changing the model inside a confirmation is a new spend decision: discard the old capability,
   // re-price the exact selected profile, and never let the original balanced receipt survive.
   const codexProfiles = [
-    { key: CODEX_PROFILE.key, label: 'Sol + Terra', description: 'Balanced', model: 'gpt-5.6-sol', reasoningLevel: 'max', executionProfile: CODEX_PROFILE },
-    { key: CODEX_SOL_ONLY_PROFILE.key, label: 'Sol only', description: 'Highest quality', model: 'gpt-5.6-sol', reasoningLevel: 'max', executionProfile: CODEX_SOL_ONLY_PROFILE },
+    { key: CODEX_PROFILE.key, label: 'Sol + Terra', description: 'Balanced', model: 'gpt-6.2-sol', reasoningLevel: 'max', executionProfile: CODEX_PROFILE },
+    { key: CODEX_SOL_ONLY_PROFILE.key, label: 'Sol only', description: 'Highest quality', model: 'gpt-6.2-sol', reasoningLevel: 'max', executionProfile: CODEX_SOL_ONLY_PROFILE },
   ]
   const solOnlySelection = {
     provider: 'codex' as const,

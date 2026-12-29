@@ -2530,6 +2530,14 @@ export interface IntensityStats {
   hourly: { t: string; fetched: number }[]
 }
 
+/** What an estimate rests on (server: ui/server/src/types.ts). */
+export interface EstimateBasis {
+  runs: number
+  scope: 'same' | 'scaled'
+  model: 'same' | 'earlier'
+  modelLabel?: string
+}
+
 export interface LaunchPreflight {
   kind: RunKind
   ticker: string
@@ -2545,6 +2553,8 @@ export interface LaunchPreflight {
     profileKey: string
     durationSampleSize: number
     costSampleSize: number
+    cost?: EstimateBasis
+    time?: EstimateBasis
   }
   willCommitToMain: boolean
   estCommits: number
@@ -3465,6 +3475,7 @@ export interface Usage {
   utilization?: number
   resetsAt?: number
   isUsingOverage?: boolean
+  checkedAt?: number // ms since epoch
   windows?: Record<string, UsageWindow>
 }
 

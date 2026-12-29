@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { CODEX_EXECUTION_PROFILE } from './provider'
+import { CODEX_EXECUTION_PROFILE } from './testProfiles'
 import { providerParityCanaryRunRootIsValid, providerParityCanarySubject } from './parityCanary'
 
 ;(globalThis as any).window = { __ENGINE_LIVE__: true }

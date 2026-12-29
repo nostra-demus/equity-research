@@ -1,11 +1,8 @@
-import { CODEX_EXECUTION_PROFILE, launchProviderReceiptMatches, type FrozenProviderLaunch } from './provider'
+import { launchProviderReceiptMatches, previewProviderLaunch, type FrozenProviderLaunch, type ProvidersRead } from './provider'
 
-export const CODEX_PARITY_CANARY_SELECTION: FrozenProviderLaunch = {
-  provider: 'codex',
-  expectedProfileKey: CODEX_EXECUTION_PROFILE.key,
-  model: CODEX_EXECUTION_PROFILE.parentModel,
-  reasoningLevel: CODEX_EXECUTION_PROFILE.parentReasoning,
-  executionProfile: CODEX_EXECUTION_PROFILE,
+/** The canary always proves the default Codex choice, whichever models that is today. */
+export function codexParityCanarySelection(providers: ProvidersRead): FrozenProviderLaunch | null {
+  return previewProviderLaunch(providers.codex, providers.catalogState)
 }
 
 export interface ProviderParityCanaryPrefill {
@@ -42,7 +39,7 @@ export function providerParityCanarySubject(runRoot: string): string | null {
 }
 
 /** A paid launch must return one exact, contradiction-free Codex receipt and a non-empty run id. */
-export function providerParityCanaryResponseMatches(value: unknown, subject: string): boolean {
+export function providerParityCanaryResponseMatches(value: unknown, subject: string, selection: FrozenProviderLaunch): boolean {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false
   const row = value as Record<string, unknown>
   const preflight = row.preflight
@@ -51,5 +48,5 @@ export function providerParityCanaryResponseMatches(value: unknown, subject: str
   return typeof row.runId === 'string' && row.runId.trim().length > 0
     && receipt.kind === 'full'
     && receipt.ticker === subject
-    && launchProviderReceiptMatches(row, CODEX_PARITY_CANARY_SELECTION, 'valid')
+    && launchProviderReceiptMatches(row, selection, 'valid')
 }

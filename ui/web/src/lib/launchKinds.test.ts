@@ -12,7 +12,7 @@ const { api } = await import('./api')
 const originalFetch = globalThis.fetch
 
 try {
-  const selection: FrozenProviderLaunch = { provider: 'codex', expectedProfileKey: 'codex|gpt-5.6-sol:max|gpt-5.6-terra:xhigh', model: 'gpt-5.6-sol', reasoningLevel: 'max', executionProfile: { key: 'codex|gpt-5.6-sol:max|gpt-5.6-terra:xhigh', parentModel: 'gpt-5.6-sol', parentReasoning: 'max', specialistModel: 'gpt-5.6-terra', specialistReasoning: 'xhigh' } }
+  const selection: FrozenProviderLaunch = { provider: 'codex', expectedProfileKey: 'codex|gpt-6.2-sol:max|gpt-6.1-terra:xhigh', model: 'gpt-6.2-sol', reasoningLevel: 'max', executionProfile: { key: 'codex|gpt-6.2-sol:max|gpt-6.1-terra:xhigh', parentModel: 'gpt-6.2-sol', parentReasoning: 'max', specialistModel: 'gpt-6.1-terra', specialistReasoning: 'xhigh' } }
   const requests: { url: string; method: string; body: any }[] = []
   globalThis.fetch = (async (input, init) => {
     const url = new URL(String(input), 'https://fixture.test')

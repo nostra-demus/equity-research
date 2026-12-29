@@ -190,7 +190,7 @@ try {
     selectedTicker: 'INDIAMART',
     runProvider: 'claude',
     providers: CLAUDE_PROVIDERS,
-    runProfileKeys: { claude: CLAUDE_PROFILE.key, codex: 'codex|gpt-5.6-sol:max|gpt-5.6-terra:xhigh' },
+    runProfileKeys: { claude: CLAUDE_PROFILE.key, codex: 'codex|gpt-6.2-sol:max|gpt-6.1-terra:xhigh' },
     graph: {
       modules: [
         { name: 'management-governance', order: 3, dependsOn: ['business-model', 'earnings'], readsFrom: ['balance-sheet-survival'], exactResume: true, layers: {}, agentCount: nodes.length },

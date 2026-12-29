@@ -10325,17 +10325,17 @@ const PLAN_READ_FRESH_MS = 60_000
 const PLAN_ASK_EVERY_MS = 30 * 60_000
 
 /** Plan usage for a person looking at the run popup. A free reading is taken again after a minute. Where the
- * sign-in only answers in reply to a message, that one word is sent at most every half hour, unless the person
- * asks. Every run also brings the numbers, so an old reading is never the only one. */
-export async function readPlanUsage(provider: RunProvider, force = false) {
+ * sign-in only answers in reply to a message, that one word is sent at most every half hour: every run brings
+ * the numbers too. */
+export async function readPlanUsage(provider: RunProvider) {
   const adapter = getProviderAdapter(provider)
   const known = getCreditStatus(provider)
   const hasPercent = Object.values(known.windows ?? {}).some((window) => window.utilization !== undefined)
-  if (!force && hasPercent && Date.now() - (known.checkedAt ?? 0) < PLAN_READ_FRESH_MS) return known
+  if (hasPercent && Date.now() - (known.checkedAt ?? 0) < PLAN_READ_FRESH_MS) return known
   const state = planReads.get(provider) ?? {}
   planReads.set(provider, state)
   state.running ??= (async () => {
-    const ask = force || Date.now() - (state.askedAt ?? 0) >= PLAN_ASK_EVERY_MS
+    const ask = Date.now() - (state.askedAt ?? 0) >= PLAN_ASK_EVERY_MS
     if (ask) state.askedAt = Date.now()
     const usage = await (ask || !adapter.readUsage ? adapter.checkUsage() : adapter.readUsage())
     if (usage) setCreditStatus(usage, provider)

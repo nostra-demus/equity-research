@@ -11,7 +11,7 @@ const previousDocument = (globalThis as any).document
 }
 
 const { useStore } = await import('./store')
-const { CODEX_EXECUTION_PROFILE } = await import('./provider')
+const { CODEX_EXECUTION_PROFILE } = await import('./testProfiles')
 const initial = useStore.getState()
 
 try {

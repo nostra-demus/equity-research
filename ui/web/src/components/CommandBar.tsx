@@ -11,7 +11,7 @@ import { todayOutcomeCopy } from './screener/pipelineDiagnosticsView'
 import { ThemeToggle } from './ThemeToggle'
 import { RunHistory } from './RunHistory'
 import { executionProfileLabel, providerBlockedReason, providerIsBlocked, providerLabel, providerNeedsCheck, providerUsagePercentText, type RunProvider } from '../lib/provider'
-import { CODEX_PARITY_CANARY_SELECTION, providerParityCanaryPrefill, providerParityCanaryResponseMatches, providerParityCanaryRunRootIsValid, providerParityCanarySubject } from '../lib/parityCanary'
+import { codexParityCanarySelection, providerParityCanaryPrefill, providerParityCanaryResponseMatches, providerParityCanaryRunRootIsValid, providerParityCanarySubject } from '../lib/parityCanary'
 import { Spin } from './Spin'
 import { ProviderProfileSelector } from './ProviderProfileSelector'
 import { PerformancePanel, PerformanceStatusChip } from './PerformancePanel'
@@ -604,7 +604,8 @@ function ProviderSelector() {
     && canaryTyped.trim().toUpperCase() === canarySubject
     && !canarySubmitting && !canaryAttempted
   const launchCanary = async () => {
-    if (!canaryReady || !canarySubject) return
+    const canarySelection = codexParityCanarySelection(providers)
+    if (!canaryReady || !canarySubject || !canarySelection) return
     // This modal represents one explicit paid attempt. Once the POST begins, no UI retry is offered;
     // an uncertain response may already have admitted a run and must be resolved from Activity.
     setCanaryAttempted(true)
@@ -613,18 +614,18 @@ function ProviderSelector() {
     try {
       const out = await api.providerParityCanary({
         provider: 'codex',
-        model: CODEX_PARITY_CANARY_SELECTION.model!,
-        reasoningLevel: CODEX_PARITY_CANARY_SELECTION.reasoningLevel!,
-        expectedProfileKey: CODEX_PARITY_CANARY_SELECTION.expectedProfileKey!,
+        model: canarySelection.model!,
+        reasoningLevel: canarySelection.reasoningLevel!,
+        expectedProfileKey: canarySelection.expectedProfileKey!,
         runRoot: canaryRunRoot.trim(),
         freezeReceipt: canaryFreeze.trim(),
       })
-      if (!providerParityCanaryResponseMatches(out, canarySubject)) {
+      if (!providerParityCanaryResponseMatches(out, canarySubject, canarySelection)) {
         throw new Error(out?.runId
           ? `Run ${out.runId} may have been admitted, but its provider receipt was invalid. Do not retry; check Activity.`
           : 'The server did not return an exact Codex canary receipt. Do not retry until Activity is checked.')
       }
-      setCanaryStatus({ runRoot: canaryRunRoot.trim(), runId: out.runId, status: 'starting', startedAt: Date.now(), endedAt: null, provider: 'codex', profileKey: CODEX_PARITY_CANARY_SELECTION.expectedProfileKey!, message: null, failureNote: null, interruption: null, artifacts: {} })
+      setCanaryStatus({ runRoot: canaryRunRoot.trim(), runId: out.runId, status: 'starting', startedAt: Date.now(), endedAt: null, provider: 'codex', profileKey: canarySelection.expectedProfileKey!, message: null, failureNote: null, interruption: null, artifacts: {} })
       setToast({ msg: `Codex canary ${out.runId} admitted for ${canarySubject}. Follow it in Activity.`, tone: 'good' })
       await refreshActiveRuns()
     } catch (error: any) {

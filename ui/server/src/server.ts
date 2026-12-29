@@ -901,13 +901,12 @@ app.get('/api/data-readiness/:ticker', async (req, reply) => {
 app.get('/api/credit', async () => getCreditStatus('claude'))
 app.post('/api/credit-check', async () => creditCheck())
 
-async function providerStatus(provider: RunProvider, checkUsage = false) {
+async function providerStatus(provider: RunProvider, refresh = false) {
   const adapter = getProviderAdapter(provider)
   const enabled = isProviderEnabled(provider)
   const availability = enabled
-    ? await adapter.getAvailability({ refresh: checkUsage })
+    ? await adapter.getAvailability({ refresh })
     : { available: false, availability: 'unavailable' as const, reason: providerDisabledReason(provider) }
-  if (checkUsage && enabled && availability.available) await readPlanUsage(provider, true)
   const usage = enabled && getCreditStatus(provider).checked ? getCreditStatus(provider) : null
   const resolved = adapter.resolveProfile({})
   return {

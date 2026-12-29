@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
-import { automaticResumeMatches, CODEX_EXECUTION_PROFILE, CODEX_SOL_ONLY_EXECUTION_PROFILE, executionProfileLabel, freezeProviderLaunch, launchProviderReceiptMatches, manualResumeConfirmation, normalizeProvidersRead, optionalNestedLaunchResponseMatches, providerBlockedReason, providerCatalogFallback, providerCatalogForError, providerCatalogUnknown, providerIsBlocked, providerLaunchBlockedReason, providerNeedsCheck, providerUsagePercentText, providerUsageUnavailableText, readRunProfileKey, readRunProvider, resumeExecutionDisposition, RUN_PROFILE_STORAGE_PREFIX, RUN_PROVIDER_STORAGE_KEY, saveRunProfileKey, saveRunProvider, selectedProviderProfile, trackedLaunchResponseMatches } from './provider'
+import { automaticResumeMatches, executionProfileLabel, freezeProviderLaunch, launchProviderReceiptMatches, manualResumeConfirmation, normalizeProvidersRead, optionalNestedLaunchResponseMatches, providerBlockedReason, providerCatalogFallback, providerCatalogForError, providerCatalogUnknown, providerIsBlocked, providerLaunchBlockedReason, providerNeedsCheck, providerUsagePercentText, providerUsageUnavailableText, readRunProfileKey, readRunProvider, resumeExecutionDisposition, RUN_PROFILE_STORAGE_PREFIX, RUN_PROVIDER_STORAGE_KEY, saveRunProfileKey, saveRunProvider, selectedProviderProfile, trackedLaunchResponseMatches } from './provider'
+import { CODEX_EXECUTION_PROFILE, CODEX_SOL_ONLY_EXECUTION_PROFILE } from './testProfiles'
 
 const CLAUDE_PROFILE = { key: 'claude:opus:default', parentModel: 'opus', parentReasoning: 'default' }
 const CLAUDE_SONNET_PROFILE = { key: 'claude:sonnet:default', parentModel: 'sonnet', parentReasoning: 'default' }
@@ -9,8 +10,8 @@ const profileOptions = {
     { key: CLAUDE_SONNET_PROFILE.key, label: 'Sonnet', description: 'Balanced', model: 'sonnet', reasoningLevel: 'default', executionProfile: CLAUDE_SONNET_PROFILE },
   ],
   codex: [
-    { key: CODEX_EXECUTION_PROFILE.key, label: 'Sol + Terra', description: 'Balanced', model: 'gpt-5.6-sol', reasoningLevel: 'max', executionProfile: CODEX_EXECUTION_PROFILE },
-    { key: CODEX_SOL_ONLY_EXECUTION_PROFILE.key, label: 'Sol only', description: 'Highest quality', model: 'gpt-5.6-sol', reasoningLevel: 'max', executionProfile: CODEX_SOL_ONLY_EXECUTION_PROFILE },
+    { key: CODEX_EXECUTION_PROFILE.key, label: 'Sol + Terra', description: 'Balanced', model: 'gpt-6.2-sol', reasoningLevel: 'max', executionProfile: CODEX_EXECUTION_PROFILE },
+    { key: CODEX_SOL_ONLY_EXECUTION_PROFILE.key, label: 'Sol only', description: 'Highest quality', model: 'gpt-6.2-sol', reasoningLevel: 'max', executionProfile: CODEX_SOL_ONLY_EXECUTION_PROFILE },
   ],
 }
 const providerRow = (provider: 'claude' | 'codex', availability: 'available' | 'unavailable' | 'unknown', overrides: Record<string, unknown> = {}) => ({
@@ -38,7 +39,7 @@ assert.equal(readRunProvider(storage), 'codex', 'the provider choice is sticky')
 values.set(RUN_PROVIDER_STORAGE_KEY, 'invalid')
 assert.equal(readRunProvider(storage), 'claude', 'malformed preferences fail safely to Claude')
 assert.equal(readRunProfileKey('claude', storage), CLAUDE_PROFILE.key, 'Claude defaults to highest-quality Opus')
-assert.equal(readRunProfileKey('codex', storage), CODEX_EXECUTION_PROFILE.key, 'Codex defaults to its reviewed balanced profile')
+assert.equal(readRunProfileKey('codex', storage), '', 'with nothing saved, Codex follows the server default instead of a version written down here')
 saveRunProfileKey('claude', CLAUDE_SONNET_PROFILE.key, storage)
 saveRunProfileKey('codex', CODEX_SOL_ONLY_EXECUTION_PROFILE.key, storage)
 assert.equal(values.get(`${RUN_PROFILE_STORAGE_PREFIX}claude`), CLAUDE_SONNET_PROFILE.key)
@@ -47,8 +48,8 @@ assert.equal(readRunProfileKey('codex', storage), CODEX_SOL_ONLY_EXECUTION_PROFI
 
 assert.equal(executionProfileLabel({
   provider: 'codex', enabled: true, available: true, checked: true,
-  profile: { key: 'quality', parentModel: 'gpt-5.6-sol', parentReasoning: 'max', specialistModel: 'gpt-5.6-terra', specialistReasoning: 'xhigh' },
-}), 'gpt-5.6-sol max · gpt-5.6-terra xhigh')
+  profile: { key: 'quality', parentModel: 'gpt-6.2-sol', parentReasoning: 'max', specialistModel: 'gpt-6.1-terra', specialistReasoning: 'xhigh' },
+}), 'gpt-6.2-sol max · gpt-6.1-terra xhigh')
 
 assert.equal(providerUsagePercentText(undefined), null, 'missing telemetry is unavailable, not 0%')
 assert.equal(providerUsagePercentText(Number.NaN), null, 'malformed telemetry is unavailable')
@@ -154,7 +155,7 @@ const solOnlySelection = freezeProviderLaunch(catalog.codex, 'valid', CODEX_SOL_
 assert.deepEqual(solOnlySelection, {
   provider: 'codex',
   expectedProfileKey: CODEX_SOL_ONLY_EXECUTION_PROFILE.key,
-  model: 'gpt-5.6-sol',
+  model: 'gpt-6.2-sol',
   reasoningLevel: 'max',
   executionProfile: CODEX_SOL_ONLY_EXECUTION_PROFILE,
 }, 'Sol-only selection freezes the exact parent and specialist profile')

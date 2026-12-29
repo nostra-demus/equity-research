@@ -16,7 +16,8 @@ let nativeConfirms = 0
 ;(globalThis as any).localStorage = { getItem: () => null, setItem: () => {} }
 
 const { api } = await import('./api')
-const { CODEX_EXECUTION_PROFILE, manualResumeConfirmation, resumeExecutionDisposition } = await import('./provider')
+const { manualResumeConfirmation, resumeExecutionDisposition } = await import('./provider')
+const { CODEX_EXECUTION_PROFILE } = await import('./testProfiles')
 const { useStore } = await import('./store')
 
 const opusProfile = { key: 'claude:opus:default', parentModel: 'opus', parentReasoning: 'default' }

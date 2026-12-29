@@ -20,9 +20,11 @@ export function saveRunProvider(provider: RunProvider, storage: Pick<Storage, 's
   try { storage?.setItem(RUN_PROVIDER_STORAGE_KEY, provider) } catch { /* private mode */ }
 }
 
+// Empty means "the server's own default". Codex keys carry a version, so naming one here would go stale the
+// day a new model comes out.
 export const DEFAULT_RUN_PROFILE_KEYS: Record<RunProvider, string> = {
   claude: 'claude:opus:default',
-  codex: 'codex|gpt-5.6-sol:max|gpt-5.6-terra:xhigh',
+  codex: '',
 }
 
 export function readRunProfileKey(
@@ -47,22 +49,6 @@ export interface ProviderExecutionProfile {
   parentReasoning?: string
   specialistModel?: string
   specialistReasoning?: string
-}
-
-export const CODEX_EXECUTION_PROFILE: Required<ProviderExecutionProfile> = {
-  key: 'codex|gpt-5.6-sol:max|gpt-5.6-terra:xhigh',
-  parentModel: 'gpt-5.6-sol',
-  parentReasoning: 'max',
-  specialistModel: 'gpt-5.6-terra',
-  specialistReasoning: 'xhigh',
-}
-
-export const CODEX_SOL_ONLY_EXECUTION_PROFILE: Required<ProviderExecutionProfile> = {
-  key: 'codex|gpt-5.6-sol:max|gpt-5.6-sol:max',
-  parentModel: 'gpt-5.6-sol',
-  parentReasoning: 'max',
-  specialistModel: 'gpt-5.6-sol',
-  specialistReasoning: 'max',
 }
 
 export interface ProviderProfileOption {
@@ -205,14 +191,17 @@ export function normalizeExecutionProfile(raw: unknown): ProviderExecutionProfil
   }
 }
 
-/** Validate a complete provider-owned execution profile. Claude's model is configurable, so its key is
- * checked relationally; Codex is a release contract and therefore must match every pinned field exactly. */
+/** Validate a complete provider-owned execution profile. The key must name exactly the models beside it. Which
+ * models exist is the server's answer alone: a list here would refuse every model that comes out later. */
 export function normalizeProviderExecutionProfile(provider: RunProvider, raw: unknown): ProviderExecutionProfile | null {
   const profile = normalizeExecutionProfile(raw)
   if (!profile?.parentModel || !profile.parentReasoning) return null
   if (provider === 'codex') {
-    return [CODEX_EXECUTION_PROFILE, CODEX_SOL_ONLY_EXECUTION_PROFILE]
-      .some((candidate) => JSON.stringify(profile) === JSON.stringify(candidate)) ? profile : null
+    const { parentModel, parentReasoning, specialistModel, specialistReasoning } = profile
+    return specialistModel && specialistReasoning
+      && [parentModel, specialistModel].every((model) => /^gpt-[a-z0-9.-]{1,40}$/.test(model))
+      && [parentReasoning, specialistReasoning].every((level) => /^[a-z]{1,12}$/.test(level))
+      && profile.key === `codex|${parentModel}:${parentReasoning}|${specialistModel}:${specialistReasoning}` ? profile : null
   }
   if (profile.parentReasoning !== 'default'
       || profile.key !== `claude:${profile.parentModel}:default`
@@ -291,15 +280,23 @@ export function selectedProviderProfile(
   return status.profiles.find((profile) => profile.key === status.defaultProfileKey) || null
 }
 
-/** Freeze the exact execution profile selected by the user. Every paid request is derived from this one
- * value, so an await, catalogue refresh, or toggle cannot silently change model/reasoning mid-launch. */
-export function freezeProviderLaunch(
+/** A saved choice after its model moved on: "5.6 Sol only" becomes "6.2 Sol only", never another kind of
+ * choice. Used to repair a preference and to follow the list, never to change a launch already frozen. */
+export function currentProviderProfile(status: ProviderStatus | undefined, savedKey?: string): ProviderProfileOption | null {
+  const family = (key: string) => key.replace(/gpt-[\d.]+-/g, '')
+  return selectedProviderProfile(status, savedKey)
+    || (savedKey && status?.profiles?.find((profile) => family(profile.key) === family(savedKey)))
+    || selectedProviderProfile(status)
+}
+
+/** What a run popup shows and prices. It needs the server's model list, not a finished safety check: the
+ * launch button has its own gate, and the server proves the provider again before anything is paid. */
+export function previewProviderLaunch(
   status: ProviderStatus | undefined,
   catalogState?: ProvidersRead['catalogState'],
   selectedProfileKey?: string,
 ): FrozenProviderLaunch | null {
-  if (catalogState !== 'valid' || providerLaunchBlockedReason(status, catalogState)) return null
-  if (!status) return null
+  if (catalogState !== 'valid' || !status) return null
   const option = selectedProviderProfile(status, selectedProfileKey)
   const profile = normalizeProviderExecutionProfile(status.provider, option?.executionProfile)
   if (!option || !profile) return null
@@ -310,6 +307,16 @@ export function freezeProviderLaunch(
     ...(option.reasoningLevel ? { reasoningLevel: option.reasoningLevel } : {}),
     executionProfile: profile,
   }
+}
+
+/** Freeze the exact execution profile selected by the user. Every paid request is derived from this one
+ * value, so an await, catalogue refresh, or toggle cannot silently change model/reasoning mid-launch. */
+export function freezeProviderLaunch(
+  status: ProviderStatus | undefined,
+  catalogState?: ProvidersRead['catalogState'],
+  selectedProfileKey?: string,
+): FrozenProviderLaunch | null {
+  return providerLaunchBlockedReason(status, catalogState) ? null : previewProviderLaunch(status, catalogState, selectedProfileKey)
 }
 
 /** The exact CAS fields understood by every tracked launch/estimate route. Full executionProfile remains

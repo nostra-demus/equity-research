@@ -13,7 +13,7 @@ const { useStore } = await import('./store')
 const originalThesisPlan = api.thesisPlan
 const profile = (provider: 'claude' | 'codex') => provider === 'claude'
   ? { key: 'claude:opus:default', parentModel: 'opus', parentReasoning: 'default' }
-  : { key: 'codex|gpt-5.6-sol:max|gpt-5.6-terra:xhigh', parentModel: 'gpt-5.6-sol', parentReasoning: 'max', specialistModel: 'gpt-5.6-terra', specialistReasoning: 'xhigh' }
+  : { key: 'codex|gpt-6.2-sol:max|gpt-6.1-terra:xhigh', parentModel: 'gpt-6.2-sol', parentReasoning: 'max', specialistModel: 'gpt-6.1-terra', specialistReasoning: 'xhigh' }
 const option = (provider: 'claude' | 'codex') => {
   const executionProfile = profile(provider)
   return {
