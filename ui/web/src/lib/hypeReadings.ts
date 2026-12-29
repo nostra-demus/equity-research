@@ -78,8 +78,8 @@ export function themeReadings(theme: Pick<InvestorTheme, 'hype_cycle'>, referenc
   const byId = new Map(reference.placements.filter((p) => p.reading_id).map((p) => [p.reading_id as string, p]))
   return (theme.hype_cycle.reading_refs ?? [])
     .flatMap((id) => (byId.has(id) ? [joinReading(byId.get(id)!, reference)] : []))
-    .map((entry, at) => ({ entry, at }))
-    .sort((a, b) => slotIndex(a.entry.reading) - slotIndex(b.entry.reading) || a.at - b.at)
+    .map((entry) => ({ entry, place: slotIndex(entry.reading) }))
+    .sort((a, b) => a.place - b.place) // the sort is stable, so readings in one place keep the board's order
     .map(({ entry }) => entry)
 }
 
@@ -135,8 +135,8 @@ export function readingsBySlot(reference: Reference): { slot: HypeSlot; readings
   return ALL_SLOTS.flatMap((slot) => {
     const here = joined
       .filter(({ reading }) => reading.phase === slot.phase && reading.position === slot.position)
-      .map((entry, at) => ({ entry, at }))
-      .sort((a, b) => (order.get(a.entry.firm) ?? order.size) - (order.get(b.entry.firm) ?? order.size) || a.at - b.at)
+      .map((entry) => ({ entry, firmAt: order.get(entry.firm) ?? order.size }))
+      .sort((a, b) => a.firmAt - b.firmAt) // stable: one firm's readings keep the board's order
       .map(({ entry }) => entry)
     return here.length > 0 ? [{ slot: { phase: slot.phase, position: slot.position }, readings: here }] : []
   })
