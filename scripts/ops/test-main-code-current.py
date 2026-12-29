@@ -219,5 +219,6 @@ for text in (workflow, scan, (ROOT / ".github/workflows/ci.yml").read_text(encod
     before, jobs = text.split("\njobs:\n")
     assert "\n  GIT_HTTP_LOW_SPEED_LIMIT: 1000\n  GIT_HTTP_LOW_SPEED_TIME: 30\n" in before
     assert len(re.findall(r"^    timeout-minutes: \d+$", jobs, re.M)) == len(re.findall(r"^  [a-z-]+:$", jobs, re.M)) > 0
+    assert len(re.findall(r"\bgit (?:-c \S+ )?fetch ", jobs)) == jobs.count("fetch || fetch\n"), "a dropped download is tried again"
 
 print("test-main-code-current.py: data never makes a branch stale, code always does, and races end on the truth")

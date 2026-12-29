@@ -25,7 +25,8 @@ permissions:
   contents: read
 
 # GitHub's code download sometimes freezes and never ends. Git gives up on one that has hardly moved for 30
-# seconds, and the checkout step then tries again by itself. A normal download takes about 7 seconds.
+# seconds. The checkout step then tries again by itself; a download of our own needs `fetch || fetch`. A normal
+# checkout takes about 7 seconds, and even the largest download here never slows down for 3.
 env:
   GIT_HTTP_LOW_SPEED_LIMIT: 1000
   GIT_HTTP_LOW_SPEED_TIME: 30
@@ -104,7 +105,9 @@ jobs:
       # contents and no other branch. Git downloads old contents one at a time when a command reads them,
       # which is slow: a step that needs many must fetch them in one batch, as below.
       - name: Fetch the commit history
-        run: git fetch --no-tags --no-recurse-submodules --unshallow --filter=blob:none origin "$GITHUB_SHA"
+        run: |
+          fetch() { git fetch --no-tags --no-recurse-submodules --unshallow --filter=blob:none origin "$GITHUB_SHA"; }
+          fetch || fetch
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -118,8 +121,11 @@ jobs:
               git log --no-renames --format= --raw --no-abbrev -- 'screener/ledger/*.ndjson' \
                 | awk '$4 !~ /^0+$/ {print $4}' | sort -u >"$RUNNER_TEMP/ledger-versions"
               echo "ledger versions: $(wc -l <"$RUNNER_TEMP/ledger-versions")"
-              git -c fetch.negotiationAlgorithm=noop fetch --no-tags --no-write-fetch-head \
-                --recurse-submodules=no --filter=blob:none --stdin origin <"$RUNNER_TEMP/ledger-versions"
+              fetch() {
+                git -c fetch.negotiationAlgorithm=noop fetch --no-tags --no-write-fetch-head \
+                  --recurse-submodules=no --filter=blob:none --stdin origin <"$RUNNER_TEMP/ledger-versions"
+              }
+              fetch || fetch
 
           - name: Install permanent-memory cryptography
             run: python3 -m pip install --disable-pip-version-check --require-hashes -r scripts/requirements-memory.txt
@@ -155,7 +161,9 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Fetch the commit history # without old file contents, as in memory-history
-        run: git fetch --no-tags --no-recurse-submodules --unshallow --filter=blob:none origin "$GITHUB_SHA"
+        run: |
+          fetch() { git fetch --no-tags --no-recurse-submodules --unshallow --filter=blob:none origin "$GITHUB_SHA"; }
+          fetch || fetch
 
       - name: Set up Python
         uses: actions/setup-python@v5
