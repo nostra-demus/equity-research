@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T13:25:34Z",
+  "generated_at": "2026-12-29T13:33:38Z",
   "inbox": [
     {
       "inbox_id": "INB-20261229-504",
@@ -684,6 +684,55 @@
           "name": "Manuka Resources",
           "ticker": "MKR",
           "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-511",
+      "headline": "Discount retailer Poundstretcher on brink of administration",
+      "headline_en": null,
+      "url": "https://www.bbc.co.uk/news/articles/cq999y8ezkxxo?at_medium=RSS&at_campaign=rss",
+      "source_name": "BBC News — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T13:21:02Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Discount retailer Poundstretcher is reportedly on the brink of administration.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Discount retailer Poundstretcher is reportedly on the brink of administration.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Poundstretcher",
+          "ticker": null,
+          "listing_country": "GB"
         }
       ],
       "size_bucket": "small",
@@ -1898,56 +1947,6 @@
       "issuer_linkage": "primary",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-177",
-      "headline": "IIFL Finance: Is The Rs 9,292-Crore Tax Penalty A Bigger Risk Than Gold Loan Weakness? Here's What Brokerages Say",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/markets/iifl-finance-is-the-rs-9-292-crore-tax-penalty-a-bigger-risk-than-gold-loan-weakness-heres-what-brokerages-say-12524148#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T02:21:30Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "IIFL Finance faces a tax penalty of Rs 9,292 crore (about $1.1bn), a quantified enforcement hit that analysts are weighing against gold-loan weakness.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "IIFL Finance faces a tax penalty of Rs 9,292 crore (about $1.1bn), a quantified enforcement hit that analysts are weighing against gold-loan weakness.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 4,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "litigation_enforcement",
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "IIFL Finance",
-          "ticker": "IIFL",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -370892,9 +370891,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 17166,
-    "news_picked_today": 1157,
-    "news_dropped_today": 10624
+    "news_seen_today": 17238,
+    "news_picked_today": 1176,
+    "news_dropped_today": 10677
   },
   "book_momentum": {
     "live_count": 8,
