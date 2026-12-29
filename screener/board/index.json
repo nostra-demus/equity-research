@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T01:01:08Z",
+  "generated_at": "2026-12-29T01:13:19Z",
   "inbox": [
     {
       "inbox_id": "INB-20261229-066",
@@ -738,6 +738,104 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-078",
+      "headline": "Li Auto proposes granting 103 million share options to CEO tied to HK$1 trillion market cap goal",
+      "headline_en": null,
+      "url": "https://cnevpost.com/2026/12/29/li-auto-proposes-granting-share-options-to-ceo/?ref=rss",
+      "source_name": "CnEVPost",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T01:04:47Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Li Auto is proposing a significant share option grant of 103 million shares to its CEO, tied to a performance milestone of HK$1 trillion market cap.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Li Auto is proposing a significant share option grant of 103 million shares to its CEO, tied to a performance milestone of HK$1 trillion market cap.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Li Auto",
+          "ticker": null,
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-080",
+      "headline": "Optimum Communications, Inc. Reports Complaint Filed by Empyrean Investments, LLC",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/optimum-communications-inc-reports-complaint-filed-empyrean-investments-llc",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T00:48:36Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Optimum Communications, Inc. faces a formal legal complaint filed by Empyrean Investments, LLC.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Optimum Communications, Inc. faces a formal legal complaint filed by Empyrean Investments, LLC.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Optimum Communications, Inc.",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1521,6 +1619,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261229-070",
+      "headline": "SCHEDULE 13D/A - FAIRFAX FINANCIAL HOLDINGS LTD/ CAN (0000915191) (Filed by)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/915191/000094787126001135/0000947871-26-001135-index.htm",
+      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-29T00:49:07Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Fairfax Financial Holdings filed an amended 13D, indicating a change in their significant ownership position.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 77,
+      "triage_reason": "Fairfax Financial Holdings filed an amended 13D, indicating a change in their significant ownership position.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "ownership_activist",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Fairfax Financial Holdings",
+          "ticker": null,
+          "listing_country": "CA"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261229-032",
       "headline": "SPX: Becoming a substantial holder from MUFG",
       "headline_en": null,
@@ -1565,6 +1712,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-069",
+      "headline": "SCHEDULE 13D/A - Under Armour, Inc. (0001336917) (Subject)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1336917/000094787126001135/0000947871-26-001135-index.htm",
+      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-29T00:49:07Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "An amendment to a Schedule 13D filing for Under Armour indicates a change in significant shareholder position or intent.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 76,
+      "triage_reason": "An amendment to a Schedule 13D filing for Under Armour indicates a change in significant shareholder position or intent.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "ownership_activist",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Under Armour",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1761,196 +1957,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-005",
-      "headline": "DONGFANG ELEC (01072): DONGFANG ELECTRIC CORPORATION LIMITED 2027 2.0 ACTION PLAN FOR \"ENHANCING QUALITY, INCREASING EFFICIENCY AND EMPHASIZING RETURNS\"",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1229/2026122900099.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-29T00:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Dongfang Electric announced a 2027 action plan focused on enhancing quality and shareholder returns.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 70,
-      "triage_reason": "Dongfang Electric announced a 2027 action plan focused on enhancing quality and shareholder returns.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 45,
-      "rank_factors": {
-        "materiality": 45,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "management",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Dongfang Electric",
-          "ticker": "01072",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-047",
-      "headline": "Medical Properties Trust, Inc. Completes $866 Million Bank Credit Facility Refinancing",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/medical-properties-trust-inc-completes-866-million-bank-credit-facility-refinancing",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T00:28:34Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "The company completed an $866 million credit facility refinancing, which is a routine capital structure management event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 70,
-      "triage_reason": "The company completed an $866 million credit facility refinancing, which is a routine capital structure management event.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "debt_credit",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Medical Properties Trust, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-044",
-      "headline": "QXR: Notification of cessation of securities - QXR",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.QXR?key=2924-03179034-6A1362325",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-29T00:32:50Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "QX Resources Limited notified the cessation of securities.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 68,
-      "triage_reason": "QX Resources Limited notified the cessation of securities.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "QX Resources Limited",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-035",
-      "headline": "Gold Edges Higher as Traders Look Beyond US Airstrikes on Cuba",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-29/gold-edges-higher-as-traders-look-beyond-us-airstrikes-on-cuba",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T00:07:45Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "US airstrikes on Cuba represent a significant geopolitical escalation, driving safe-haven assets like gold higher.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 68,
-      "triage_reason": "US airstrikes on Cuba represent a significant geopolitical escalation, driving safe-haven assets like gold higher.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": -22,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "commodity",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -328444,78 +328450,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-c961e2c67cad",
-      "idea_version": "IDEAV-a70ae1e6cabac4dd",
-      "idea_version_started_at": "2026-12-27T13:26:33Z",
-      "ticker": "4150",
-      "company": "Arriyadh Development Co",
-      "exchange": "TSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The exploration of a merger or acquisition between Arriyadh Development Co and Al Akaria creates a classic arbitrage opportunity where the acquirer and target valuations will converge.",
-      "why_now": "The companies officially announced the exploration of a strategic combination on 2026-12-27.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-f179d61859cf"
-      ],
-      "primary_source_event_id": "EVT-f179d61859cf",
-      "source_headlines": [
-        "‎ARDCO, Al Akaria explore potential merger or acquisition"
-      ],
-      "source_headline": "‎ARDCO, Al Akaria explore potential merger or acquisition",
-      "source_url": "https://www.argaam.com/en/article/articledetail/id/1963794",
-      "source_name": "Argaam — Company Disclosures (English)",
-      "materiality_max": 95,
-      "newest_source_at": "2026-12-27T13:07:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-27T13:26:33Z",
-      "updated_at": "2026-12-27T13:26:33Z",
-      "decay_at": "2026-12-29T01:07:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-f4a0ac692ffe",
       "idea_version": "IDEAV-16b3c8f7b4057fc0",
       "idea_version_started_at": "2026-12-28T08:58:36Z",
@@ -331589,6 +331523,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-c961e2c67cad",
+      "idea_version": "IDEAV-a70ae1e6cabac4dd",
+      "idea_version_started_at": "2026-12-27T13:26:33Z",
+      "ticker": "4150",
+      "company": "Arriyadh Development Co",
+      "exchange": "TSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The exploration of a merger or acquisition between Arriyadh Development Co and Al Akaria creates a classic arbitrage opportunity where the acquirer and target valuations will converge.",
+      "why_now": "The companies officially announced the exploration of a strategic combination on 2026-12-27.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-f179d61859cf"
+      ],
+      "primary_source_event_id": "EVT-f179d61859cf",
+      "source_headlines": [
+        "‎ARDCO, Al Akaria explore potential merger or acquisition"
+      ],
+      "source_headline": "‎ARDCO, Al Akaria explore potential merger or acquisition",
+      "source_url": "https://www.argaam.com/en/article/articledetail/id/1963794",
+      "source_name": "Argaam — Company Disclosures (English)",
+      "materiality_max": 95,
+      "newest_source_at": "2026-12-27T13:07:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-27T13:26:33Z",
+      "updated_at": "2026-12-27T13:26:33Z",
+      "decay_at": "2026-12-29T01:07:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-c4bc869b3add",
       "idea_version": "IDEAV-d11409a6da87f051",
       "idea_version_started_at": "2026-12-26T11:17:50Z",
@@ -333188,14 +333194,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 548,
+    "total_count": 549,
     "shown_count": 497,
-    "hidden_count": 51,
+    "hidden_count": 52,
     "side_counts": {
       "long": {
-        "total_count": 273,
+        "total_count": 274,
         "shown_count": 250,
-        "hidden_count": 23
+        "hidden_count": 24
       },
       "short": {
         "total_count": 278,
@@ -333219,6 +333225,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-c961e2c67cad",
+        "idea_version": "IDEAV-a70ae1e6cabac4dd",
+        "idea_version_started_at": "2026-12-27T13:26:33Z",
+        "ticker": "4150",
+        "company": "Arriyadh Development Co",
+        "exchange": "TSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The exploration of a merger or acquisition between Arriyadh Development Co and Al Akaria creates a classic arbitrage opportunity where the acquirer and target valuations will converge.",
+        "why_now": "The companies officially announced the exploration of a strategic combination on 2026-12-27.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-f179d61859cf"
+        ],
+        "primary_source_event_id": "EVT-f179d61859cf",
+        "source_headlines": [
+          "‎ARDCO, Al Akaria explore potential merger or acquisition"
+        ],
+        "source_headline": "‎ARDCO, Al Akaria explore potential merger or acquisition",
+        "source_url": "https://www.argaam.com/en/article/articledetail/id/1963794",
+        "source_name": "Argaam — Company Disclosures (English)",
+        "materiality_max": 95,
+        "newest_source_at": "2026-12-27T13:07:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-27T13:26:33Z",
+        "updated_at": "2026-12-27T13:26:33Z",
+        "decay_at": "2026-12-29T01:07:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-29T01:07:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-9c4751ab68ef",
         "idea_version": "IDEAV-9fbaed822a6c262b",
@@ -362200,79 +362281,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-f6e9927b69f2",
-        "idea_version": "IDEAV-c2f84ec937025e37",
-        "idea_version_started_at": "2026-12-15T04:21:00Z",
-        "ticker": "CIVB",
-        "company": "Civista Bancshares",
-        "exchange": "NASDAQ",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Civista Bancshares is acquiring The Farmers Bank of Milton, a move that expands its footprint and provides immediate accretion to its regional banking franchise.",
-        "why_now": "The definitive merger agreement was announced on December 15, 2026.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-3db6067350f0"
-        ],
-        "primary_source_event_id": "EVT-3db6067350f0",
-        "source_headlines": [
-          "Civista Bancshares, Inc. and Farmers Financial Corporation Announce Agreement for Civista to Acquire The Farmers Bank of Milton"
-        ],
-        "source_headline": "Civista Bancshares, Inc. and Farmers Financial Corporation Announce Agreement for Civista to Acquire The Farmers Bank of Milton",
-        "source_url": "https://www.nasdaq.com/articles/civista-bancshares-inc-and-farmers-financial-corporation-announce-agreement-civista",
-        "source_name": "Nasdaq",
-        "materiality_max": 93,
-        "newest_source_at": "2026-12-15T03:38:30Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-15T04:21:00Z",
-        "updated_at": "2026-12-15T04:21:00Z",
-        "decay_at": "2026-12-16T15:38:30Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-18T03:44:17Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-0a95f9cbd8ef",
         "idea_version": "IDEAV-fee54368f5a248d3",
         "idea_version_started_at": "2026-12-15T02:56:57Z",
@@ -370165,7 +370173,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3724,
-    "live_count": 42,
+    "live_count": 41,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -370184,9 +370192,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 416,
-    "news_picked_today": 67,
-    "news_dropped_today": 210
+    "news_seen_today": 554,
+    "news_picked_today": 86,
+    "news_dropped_today": 287
   },
   "book_momentum": {
     "live_count": 8,
