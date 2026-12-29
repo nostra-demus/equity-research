@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T12:05:21Z",
+  "generated_at": "2026-12-29T12:08:44Z",
   "inbox": [
     {
       "inbox_id": "INB-20261229-396",
@@ -491,6 +491,56 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-450",
+      "headline": "Fortress-Owned Poundstretcher Insolvency Filing Risks UK Jobs",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-29/fortress-owned-poundstretcher-insolvency-filing-risks-uk-jobs",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T11:54:17Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Poundstretcher has filed for insolvency, posing a significant risk to jobs and operations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Poundstretcher has filed for insolvency, posing a significant risk to jobs and operations.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "default_distress",
+        "restructuring_layoffs"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Poundstretcher",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1893,49 +1943,6 @@
         "size": 0,
         "recency": 5,
         "materiality_label_floor": 25,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "geopolitical",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-348",
-      "headline": "[마감 시황] 배당락·美 쿠바 공습 악재 뚫은 저가 매수세…코스피 5,238선 회복·코스닥 3.27% 급등",
-      "headline_en": "[Closing Market] Low-price buying overcomes dividend ex-date and US air strikes on Cuba... KOSPI recovers 5,238 mark, KOSDAQ surges 3.27%",
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284896",
-      "source_name": "Business Korea — All Articles (CDN)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T08:16:07Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "The headline reports a US military strike on Cuba, a significant geopolitical escalation.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "The headline reports a US military strike on Cuba, a significant geopolitical escalation.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 9,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "geopolitical",
@@ -370755,9 +370762,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 16315,
-    "news_picked_today": 996,
-    "news_dropped_today": 9934
+    "news_seen_today": 16437,
+    "news_picked_today": 1023,
+    "news_dropped_today": 10029
   },
   "book_momentum": {
     "live_count": 8,
