@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T13:57:24Z",
+  "generated_at": "2026-12-29T13:59:21Z",
   "inbox": [
     {
       "inbox_id": "INB-20261229-516",
@@ -326604,22 +326604,22 @@
   "ideas": [
     {
       "idea_id": "IDEA-97deee094218",
-      "idea_version": "IDEAV-9435cef003c85787",
-      "idea_version_started_at": "2026-12-29T13:24:12Z",
+      "idea_version": "IDEAV-ebb616183b90873a",
+      "idea_version_started_at": "2026-12-29T13:57:53Z",
       "ticker": "SPWH",
       "company": "Sportsman's Warehouse Holdings, Inc.",
       "exchange": "NASDAQ",
       "direction": "long",
       "pair_with": null,
-      "reason": "Great Outdoors Group filed a third-party tender offer (SC TO-T) to acquire Sportsman's Warehouse, which puts a buyout premium on the shares and typically pulls the price toward the offer level.",
-      "why_now": "The tender offer was filed on 2026-12-29 and is live, so the arb spread is actionable now.",
-      "conviction": 62,
+      "reason": "The filing of a SC 14D9 indicates the company is formally responding to a tender offer, signaling an active M&A process that typically results in a premium to the current trading price.",
+      "why_now": "The SC 14D9 was filed today, December 29, 2026, initiating the formal tender offer response period.",
+      "conviction": 75,
       "conviction_basis": "pre_edge_proxy",
-      "trade_score": 76,
+      "trade_score": 77,
       "trade_score_basis": "event_driven_v3",
       "trade_score_breakdown": {
         "evidence": 25,
-        "impact": 19,
+        "impact": 20,
         "specificity": 15,
         "timing": 10,
         "expression": 7,
@@ -326646,19 +326646,17 @@
       "origin_type": "wire",
       "source_themes": [],
       "source_event_ids": [
-        "EVT-984af2b37633",
-        "EVT-d97782f71c95"
+        "EVT-207d5b80cdd5"
       ],
-      "primary_source_event_id": "EVT-984af2b37633",
+      "primary_source_event_id": "EVT-207d5b80cdd5",
       "source_headlines": [
-        "SC TO-T - SPORTSMAN'S WAREHOUSE HOLDINGS, INC. (0001132105) (Subject)",
-        "SC TO-T - Great Outdoors Group, LLC (0002167201) (Filed by)"
+        "SC 14D9 - SPORTSMAN'S WAREHOUSE HOLDINGS, INC. (0001132105) (Subject)"
       ],
-      "source_headline": "SC TO-T - SPORTSMAN'S WAREHOUSE HOLDINGS, INC. (0001132105) (Subject)",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/1132105/000110465926141162/0001104659-26-141162-index.htm",
-      "source_name": "SEC EDGAR — Latest SC TO-T (Third-Party Tender Offer)",
+      "source_headline": "SC 14D9 - SPORTSMAN'S WAREHOUSE HOLDINGS, INC. (0001132105) (Subject)",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1132105/000119312526511410/0001193125-26-511410-index.htm",
+      "source_name": "SEC EDGAR — Latest SC 14D9 (Target's Tender-Offer Response)",
       "materiality_max": 100,
-      "newest_source_at": "2026-12-29T13:00:55Z",
+      "newest_source_at": "2026-12-29T13:46:13Z",
       "prior_coverage": {
         "has_run": false,
         "latest_run": null,
@@ -326666,8 +326664,8 @@
         "data_pool_present": false
       },
       "surfaced_at": "2026-12-29T13:24:12Z",
-      "updated_at": "2026-12-29T13:24:12Z",
-      "decay_at": "2026-12-31T01:00:55Z",
+      "updated_at": "2026-12-29T13:57:53Z",
+      "decay_at": "2026-12-31T01:46:13Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -327439,6 +327437,77 @@
       "surfaced_at": "2026-12-29T02:31:14Z",
       "updated_at": "2026-12-29T02:31:14Z",
       "decay_at": "2026-12-30T13:28:51Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-1a1080e99f56",
+      "idea_version": "IDEAV-04c0967d67652296",
+      "idea_version_started_at": "2026-12-29T13:57:53Z",
+      "ticker": "01522",
+      "company": "BII Trans Tech",
+      "exchange": "HKEX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company has announced a discloseable transaction to acquire equity interests, which signals inorganic growth and potential earnings accretion.",
+      "why_now": "The acquisition was disclosed via HKEX filing on December 29, 2026.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-2e22eb783bd0"
+      ],
+      "primary_source_event_id": "EVT-2e22eb783bd0",
+      "source_headlines": [
+        "BII TRANS TECH (01522): DISCLOSEABLE TRANSACTION ACQUISITION OF EQUITY INTERESTS IN THE TARGET COMPANY"
+      ],
+      "source_headline": "BII TRANS TECH (01522): DISCLOSEABLE TRANSACTION ACQUISITION OF EQUITY INTERESTS IN THE TARGET COMPANY",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1229/2026122901501.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-29T13:46:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-29T13:57:53Z",
+      "updated_at": "2026-12-29T13:57:53Z",
+      "decay_at": "2026-12-31T01:46:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -330309,76 +330378,6 @@
       "surfaced_at": "2026-12-27T21:19:29Z",
       "updated_at": "2026-12-27T22:09:16Z",
       "decay_at": "2026-12-29T09:14:49Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-b6a28ae07983",
-      "idea_version": "IDEAV-64ea35ed2b51d1bf",
-      "idea_version_started_at": "2026-12-26T14:15:00Z",
-      "ticker": "SMCI",
-      "company": "Super Micro Computer",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company is seeking shareholder approval to increase its authorized share count by more than 100%, which signals significant near-term equity dilution for existing shareholders.",
-      "why_now": "The proposal was disclosed on 2026-12-26, creating immediate downward pressure on the stock price as investors account for the massive increase in supply.",
-      "conviction": 85,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 66,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-16a3bc3ad8fb"
-      ],
-      "primary_source_event_id": "EVT-16a3bc3ad8fb",
-      "source_headlines": [
-        "Super Micro Wants Permission to Issue More Than Double Its Share Count"
-      ],
-      "source_headline": "Super Micro Wants Permission to Issue More Than Double Its Share Count",
-      "source_url": "https://247wallst.com/investing/2026/12/26/super-micro-wants-permission-to-issue-more-than-double-its-share-count/",
-      "source_name": "24/7 Wall St.",
-      "materiality_max": 98,
-      "newest_source_at": "2026-12-26T13:33:42Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-26T14:15:00Z",
-      "updated_at": "2026-12-26T14:15:00Z",
-      "decay_at": "2026-12-28T01:33:42Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -333901,9 +333900,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 551,
+    "total_count": 550,
     "shown_count": 497,
-    "hidden_count": 54,
+    "hidden_count": 53,
     "side_counts": {
       "long": {
         "total_count": 276,
@@ -333911,23 +333910,23 @@
         "hidden_count": 26
       },
       "short": {
-        "total_count": 278,
+        "total_count": 277,
         "shown_count": 250,
-        "hidden_count": 28
+        "hidden_count": 27
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 3149,
-      "oldest_retained_at": "2026-12-09T05:21:28Z",
+      "evicted_count": 3150,
+      "oldest_retained_at": "2026-12-09T10:31:39Z",
       "side_counts": {
         "long": {
           "evicted_count": 1969,
           "oldest_retained_at": "2026-12-16T01:18:01Z"
         },
         "short": {
-          "evicted_count": 1184,
-          "oldest_retained_at": "2026-12-09T05:21:28Z"
+          "evicted_count": 1185,
+          "oldest_retained_at": "2026-12-09T10:31:39Z"
         }
       }
     },
@@ -337877,8 +337876,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-28T01:33:42Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-29T13:58:17Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -370877,8 +370876,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3750,
-    "live_count": 49,
+    "surfaced_total": 3751,
+    "live_count": 50,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,

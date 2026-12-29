@@ -1,7 +1,7 @@
 {
   "idea_id": "IDEA-97deee094218",
-  "idea_version": "IDEAV-9435cef003c85787",
-  "idea_version_started_at": "2026-12-29T13:24:12Z",
+  "idea_version": "IDEAV-ebb616183b90873a",
+  "idea_version_started_at": "2026-12-29T13:57:53Z",
   "ticker": "SPWH",
   "company": "Sportsman's Warehouse Holdings, Inc.",
   "exchange": "NASDAQ",
@@ -11,15 +11,15 @@
   "listing_verification_source": "yahoo_symbol_directory",
   "direction": "long",
   "pair_with": null,
-  "reason": "Great Outdoors Group filed a third-party tender offer (SC TO-T) to acquire Sportsman's Warehouse, which puts a buyout premium on the shares and typically pulls the price toward the offer level.",
-  "why_now": "The tender offer was filed on 2026-12-29 and is live, so the arb spread is actionable now.",
-  "conviction": 62,
+  "reason": "The filing of a SC 14D9 indicates the company is formally responding to a tender offer, signaling an active M&A process that typically results in a premium to the current trading price.",
+  "why_now": "The SC 14D9 was filed today, December 29, 2026, initiating the formal tender offer response period.",
+  "conviction": 75,
   "conviction_basis": "pre_edge_proxy",
-  "trade_score": 76,
+  "trade_score": 77,
   "trade_score_basis": "event_driven_v3",
   "trade_score_breakdown": {
     "evidence": 25,
-    "impact": 19,
+    "impact": 20,
     "specificity": 15,
     "timing": 10,
     "expression": 7,
@@ -46,19 +46,17 @@
   "origin_type": "wire",
   "source_themes": [],
   "source_event_ids": [
-    "EVT-984af2b37633",
-    "EVT-d97782f71c95"
+    "EVT-207d5b80cdd5"
   ],
-  "primary_source_event_id": "EVT-984af2b37633",
+  "primary_source_event_id": "EVT-207d5b80cdd5",
   "source_headlines": [
-    "SC TO-T - SPORTSMAN'S WAREHOUSE HOLDINGS, INC. (0001132105) (Subject)",
-    "SC TO-T - Great Outdoors Group, LLC (0002167201) (Filed by)"
+    "SC 14D9 - SPORTSMAN'S WAREHOUSE HOLDINGS, INC. (0001132105) (Subject)"
   ],
-  "source_headline": "SC TO-T - SPORTSMAN'S WAREHOUSE HOLDINGS, INC. (0001132105) (Subject)",
-  "source_url": "https://www.sec.gov/Archives/edgar/data/1132105/000110465926141162/0001104659-26-141162-index.htm",
-  "source_name": "SEC EDGAR — Latest SC TO-T (Third-Party Tender Offer)",
+  "source_headline": "SC 14D9 - SPORTSMAN'S WAREHOUSE HOLDINGS, INC. (0001132105) (Subject)",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/1132105/000119312526511410/0001193125-26-511410-index.htm",
+  "source_name": "SEC EDGAR — Latest SC 14D9 (Target's Tender-Offer Response)",
   "materiality_max": 100,
-  "newest_source_at": "2026-12-29T13:00:55Z",
+  "newest_source_at": "2026-12-29T13:46:13Z",
   "prior_coverage": {
     "has_run": false,
     "latest_run": null,
@@ -66,8 +64,8 @@
     "data_pool_present": false
   },
   "surfaced_at": "2026-12-29T13:24:12Z",
-  "updated_at": "2026-12-29T13:24:12Z",
-  "decay_at": "2026-12-31T01:00:55Z",
+  "updated_at": "2026-12-29T13:57:53Z",
+  "decay_at": "2026-12-31T01:46:13Z",
   "status": "live",
   "promoted_signal_id": null
 }
