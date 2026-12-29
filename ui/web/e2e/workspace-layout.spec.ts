@@ -253,6 +253,17 @@ test('a tab on an old version moves to the new one when nobody would notice, and
   await page.route('**/api/swarms', (route) => route.fulfill({ json: [
     { id: 'research', label: 'Research', unit: 'ticker', order: 1, layout: 'constellation' },
     { id: 'commodity', label: 'Commodity', unit: 'commodity', order: 2, layout: 'constellation' } ] }))
+  // The research pool and its plain graph answer last, as they do on a busy engine. Neither is about GOLD.
+  const graph = (name: string) => ({ modules: [], masterSynthesizer: { name, description: '' }, totals: { modules: 0, agents: 0, specialists: 0 } })
+  let asked = 0, answered = 0
+  const settled = () => asked > 0 && asked === answered
+  await page.route('**/api/swarm?swarm=commodity*', (route) => route.fulfill({ json: graph('commodity') }))
+  await page.route(/\/api\/(swarm|tickers)$/, async (route) => {
+    asked++
+    await new Promise((done) => setTimeout(done, 700))
+    await route.fulfill({ json: route.request().url().endsWith('tickers') ? { tickers: [{ ticker: 'AMZN' }], emptyState: false } : graph('research') })
+    answered++
+  })
   await page.goto('/')
   const version = () => page.evaluate(() => (window as Window & { __WEB_BUILD__?: string }).__WEB_BUILD__).catch(() => 'reloading')
   const check = () => page.evaluate(async () => { const { useStore } = await import('/src/lib/store.ts'); await useStore.getState()._tickHealth() }).catch(() => {})
@@ -279,10 +290,13 @@ test('a tab on an old version moves to the new one when nobody would notice, and
   pending = true; await check()
   expect(await version()).toBe('old')
 
+  await expect.poll(settled).toBe(true)
+  asked = answered = 0
   pending = false; await check()
   await expect.poll(version).toBe('new')
+  await expect.poll(settled, 'the slow research answers arrive after the place is restored').toBe(true)
   await expect.poll(() => page.evaluate(async () => {
     const s = (await import('/src/lib/store.ts')).useStore.getState()
-    return `${s.activeSwarm} ${s.selectedTicker} ${s.newVersionReady}`
-  })).toBe('commodity GOLD false')
+    return `${s.activeSwarm} ${s.selectedTicker} ${s.graph?.masterSynthesizer.name} ${s.tickers.length} ${s.newVersionReady}`
+  })).toBe('commodity GOLD commodity 1 false')
 })

@@ -254,6 +254,7 @@ check('the counts beside the wire say they are minimums and leave the reason to 
   const today = { read: 7, kept: 5, dropped: 2, cycles: 3, durablyCommitted: true, incompleteCycles: 1, totalsLowerBound: true }
   assert.equal(todayCounts(today), 'at least 7 checked · at least 5 kept · at least 2 ignored')
   assert.equal(todayCounts({ ...today, incompleteCycles: 0, totalsLowerBound: false }), '7 checked · 5 kept · 2 ignored')
+  assert.equal(todayCounts({ ...today, durablyCommitted: false }), '7 checked · 5 kept · 2 ignored · not confirmed')
   assert.equal(todayCounts({ ...today, cycles: 0 }), null)
 })
 

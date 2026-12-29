@@ -32,10 +32,16 @@ export function dailyLossTotalsAvailable(
 }
 
 /** The day's counts for the people reading the wire: marked as minimums when a finished check went unrecorded,
- *  without the reason. That belongs to whoever runs the scanner and is spelled out in its own panel. */
+ *  and as unconfirmed when older reports are mixed in, without the reason. That belongs to whoever runs the
+ *  scanner and is spelled out in its own panel. */
 export function todayCounts(today: NewsDiagnostics['today']): string | null {
+  const counts = countsLine(today)
+  return counts && today.durablyCommitted !== true ? `${counts} · not confirmed` : counts
+}
+
+function countsLine(today: NewsDiagnostics['today']): string | null {
   if (!(Number.isSafeInteger(today.cycles) && today.cycles > 0)) return null
-  // Older reports can overstate what was saved, so they are labelled "reported" rather than "at least".
+  // Older reports can overstate what was saved, so "at least" would be wrong for them.
   const prefix = today.durablyCommitted === true && today.totalsLowerBound === true ? 'at least ' : ''
   return `${prefix}${countCopy(today.read)} checked · ${prefix}${countCopy(today.kept)} kept · ${prefix}${countCopy(today.dropped)} ignored`
 }
@@ -72,7 +78,7 @@ export function todayOutcomeCopy(
   ]
   const gapCopy = gaps.join('; ') || 'one or more checks did not finish recording'
 
-  const counts = todayCounts(today)
+  const counts = countsLine(today)
   if (!counts) return lowerBound ? `Totals are not available — ${gapCopy}.` : null
 
   const warning = lowerBound

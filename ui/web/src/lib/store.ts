@@ -7901,7 +7901,12 @@ async function loadCore(get: () => State, set: (p: Partial<State>) => void, stat
     jobs.push(
       api
         .swarm()
-        .then((g) => { coreGraphLoaded = true; set({ graph: g, nodesByKey: flatten(g) }) })
+        .then((g) => {
+          coreGraphLoaded = true
+          // The plain research graph only fills an empty research stage. A subject picked while this was on
+          // its way (or restored after a self-reload) has loaded its own.
+          if (get().constellationSwarm === 'research' && !get().graph) set({ graph: g, nodesByKey: flatten(g) })
+        })
         .catch(() => {}),
     )
   if (!coreTickersLoaded)
@@ -7931,8 +7936,10 @@ async function loadCore(get: () => State, set: (p: Partial<State>) => void, stat
 // If the currently-selected company's folder was renamed or removed (so it's no longer in the list),
 // drop the stale selection — otherwise the picker keeps showing a ghost ticker that can't be loaded.
 // Returns the cleared name (for a toast) or null. Guards on a non-empty list so a transient/failed
-// fetch never clears a valid selection.
+// fetch never clears a valid selection. The list is the research pool, so it says nothing about a subject
+// another swarm owns (GOLD is never in it).
 function reconcileSelection(get: () => State, set: (p: Partial<State>) => void): string | null {
+  if (get().constellationSwarm !== 'research') return null
   const sel = get().selectedTicker
   const list = get().tickers
   if (sel && list.length > 0 && !list.some((t) => t.ticker === sel)) {
