@@ -24,6 +24,12 @@ concurrency:
 permissions:
   contents: read
 
+# GitHub's code download sometimes freezes and never ends. Git gives up on one that has hardly moved for 30
+# seconds, and the checkout step then tries again by itself. A normal download takes about 7 seconds.
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 30
+
 # Every change waits for these jobs, so they are built to be short:
 #
 # The two longest checks are spread over several machines, and the release job of that name (`ui-server`,
@@ -34,6 +40,8 @@ permissions:
 # starts and lets the next step begin; `parallel:` does that for a group and then waits for it; `wait-all`
 # waits for everything started so far. A background step that fails still fails its job, under its own name
 # and with its own log. Keep a job to ten background steps: an eleventh would wait for the first ten to end.
+#
+# Every job has a time limit several times its normal length. Without one, GitHub lets a frozen job run for six hours.
 jobs:
   server-part:
     name: ui/server part ${{ matrix.part }} of 3
@@ -42,6 +50,7 @@ jobs:
       matrix:
         part: [1, 2, 3]
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: ui/server
@@ -77,6 +86,7 @@ jobs:
     needs: server-part
     if: always()
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - name: Every part passed
         run: test "${{ needs.server-part.result }}" = success
@@ -85,6 +95,7 @@ jobs:
   memory-history:
     name: Permanent memory against the live ledgers and their history
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -138,6 +149,7 @@ jobs:
   contracts:
     name: Decision-record contracts, framework anchors, and memory tests
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -423,6 +435,7 @@ jobs:
     needs: [contracts, memory-history]
     if: always()
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - name: Every part passed
         run: test "${{ needs.contracts.result }} ${{ needs.memory-history.result }}" = "success success"
@@ -430,6 +443,7 @@ jobs:
   tools-tests:
     name: tools — deterministic extractor + CIQ facts tests
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -533,6 +547,7 @@ jobs:
   ui-web:
     name: ui/web — typecheck + tests + build
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: ui/web
@@ -587,6 +602,7 @@ jobs:
   edge:
     name: edge — offline-gate uptime-monitor unit tests
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
