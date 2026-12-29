@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T12:15:00Z",
+  "generated_at": "2026-12-29T12:28:56Z",
   "inbox": [
     {
       "inbox_id": "INB-20261229-451",
@@ -545,6 +545,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261229-478",
+      "headline": "Poundstretcher to appoint administrators with thousands of jobs at risk",
+      "headline_en": null,
+      "url": "https://www.standard.co.uk/business/business-news/poundstretcher-poundland-leicestershire-lancashire-b1310506.html",
+      "source_name": "The Standard (Evening Standard) — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T12:08:59Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Poundstretcher is set to appoint administrators, signaling a formal insolvency process and significant job losses.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Poundstretcher is set to appoint administrators, signaling a formal insolvency process and significant job losses.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress",
+        "restructuring_layoffs"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Poundstretcher",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261229-450",
       "headline": "Fortress-Owned Poundstretcher Insolvency Filing Risks UK Jobs",
       "headline_en": null,
@@ -587,56 +637,6 @@
           "name": "Poundstretcher",
           "ticker": null,
           "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-444",
-      "headline": "Poundstretcher files notice to appoint administrators with thousands of jobs at risk",
-      "headline_en": null,
-      "url": "https://www.cityam.com/poundstretcher-files-notice-to-appoint-administrators-with-thousands-of-jobs-at-risk/",
-      "source_name": "City A.M.",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T11:53:37Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Retailer has given notice to appoint administrators (a UK insolvency process), putting thousands of jobs at risk; no job count is given.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Retailer has given notice to appoint administrators (a UK insolvency process), putting thousands of jobs at risk; no job count is given.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 88,
-      "rank_factors": {
-        "materiality": 88,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "default_distress",
-        "restructuring_layoffs"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Poundstretcher",
-          "ticker": null,
-          "listing_country": null
         }
       ],
       "size_bucket": "unknown",
@@ -370839,9 +370839,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 16476,
-    "news_picked_today": 1030,
-    "news_dropped_today": 10061
+    "news_seen_today": 16577,
+    "news_picked_today": 1058,
+    "news_dropped_today": 10134
   },
   "book_momentum": {
     "live_count": 8,
