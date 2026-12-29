@@ -124,12 +124,25 @@ function topoSort(mods) {
   }
   return placed
 }
+// The post-lock review of an idea, in the few plain fields the run view shows — the same pick and the same
+// shape as the live server (ui/server/src/screener.ts latestIntegrityReview): highest version wins.
+function latestIntegrityReview(runAbs) {
+  const re = /^thesis_integrity_review(?:_v([0-9]+))?\.json$/
+  const version = (name) => Number(re.exec(name)?.[1] || 1)
+  const file = fs.readdirSync(runAbs).filter((name) => re.test(name)).sort((a, b) => version(a) - version(b)).at(-1)
+  const review = file ? loadJSON(path.join(runAbs, file)) : null
+  if (!review || typeof review.routing !== 'string' || !review.routing.trim()) return null
+  const text = (v) => (typeof v === 'string' && v.trim() ? v.trim() : null)
+  return { file, verdict: text(review.verdict), routing: review.routing.trim(), reviewed_at: text(review.reviewed_at), confidence_note: text(review.confidence_note), reviewer: text(review.reviewer) }
+}
 function buildSwarmGraph(rootDir = AGENTS, swarmMeta = null) {
   const moduleDirs = fs.readdirSync(rootDir).filter((d) => isDir(path.join(rootDir, d)) && fs.readdirSync(path.join(rootDir, d)).some((f) => /^99_.*-synthesis\.md$/.test(f)))
   const discovered = moduleDirs.map((name) => {
     const synth = fs.readdirSync(path.join(rootDir, name)).find((f) => /^99_.*-synthesis\.md$/.test(f))
     const { data } = parseFrontmatter(fs.readFileSync(path.join(rootDir, name, synth), 'utf8'))
-    return { name, dependsOn: parseDeps(data.depends_on), exactResume: data.exact_resume === true }
+    // the module's own plain name (`stage_label`), same rule as the live server's roster.parseStageLabel
+    const label = typeof data.stage_label === 'string' ? data.stage_label.replace(/\s+/g, ' ').trim() : ''
+    return { name, dependsOn: parseDeps(data.depends_on), exactResume: data.exact_resume === true, label: label && label.length <= 40 ? label : '' }
   })
   const order = topoSort(discovered)
   const modules = order.map((name, i) => {
@@ -145,7 +158,7 @@ function buildSwarmGraph(rootDir = AGENTS, swarmMeta = null) {
       const node = { key: `${name}/${base}`, module: name, nn, name: String(data.name || slug), slug, layer, failFast: data.fail_fast === true, description: String(data.description || '').trim(), tools: parseTools(data.tools), requiredUpstream: req, soloRunnable: req.length === 0, isSynthesis: nn === '99' }
       ;(layers[String(layer)] ||= []).push(node)
     }
-    return { name, order: i, dependsOn: d.dependsOn, layers, agentCount: files.length, exactResume: d.exactResume }
+    return { name, order: i, dependsOn: d.dependsOn, layers, agentCount: files.length, exactResume: d.exactResume, ...(d.label ? { label: d.label } : {}) }
   })
   let masterSynthesizer = { name: 'synthesizer', description: '' }
   if (!swarmMeta && isFile(path.join(rootDir, 'synthesizer.md'))) {
@@ -365,7 +378,8 @@ function buildScreenerStatic() {
     }
     runs[sig] = { runRoot: `screener/runs/${sig}`, modules,
       intake: loadJSON(path.join(runAbs, 'intake.json')), signalPayload: loadJSON(path.join(runAbs, 'signal_payload.json')),
-      thesisRecord: loadJSON(path.join(runAbs, 'thesis_record.json')), candidates: loadJSON(path.join(runAbs, 'candidates.json')) }
+      thesisRecord: loadJSON(path.join(runAbs, 'thesis_record.json')), candidates: loadJSON(path.join(runAbs, 'candidates.json')),
+      integrityReview: latestIntegrityReview(runAbs) }
   }
   return { screenerBoard: board, screenerRuns: runs, screenerTheses: theses, screenerCandidates: candidates, ideasWorkspace }
 }

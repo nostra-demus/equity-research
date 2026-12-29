@@ -271,6 +271,41 @@ export function readConvictionCalibration() {
   }
 }
 
+/** What the post-lock review of an idea concluded, for the run view. The review is append-only: a re-run
+ *  writes `_v2`, `_v3` beside the first file, so the highest version is the one that stands (the same pick
+ *  the publication path makes). Only the fields a person reads are sent, and only as strings: `routing` is
+ *  the review's own routing value, `confidence_note` is the one plain sentence the schema reserves for a
+ *  human reading the board, and `reviewer` is the name of the check that wrote the review (how the screen
+ *  finds the review's step without a table of module names). Null when there is no review, or it cannot
+ *  be read. */
+export interface RunIntegrityReview {
+  file: string
+  verdict: string | null
+  routing: string
+  reviewed_at: string | null
+  confidence_note: string | null
+  reviewer: string | null
+}
+const INTEGRITY_REVIEW_FILE = /^thesis_integrity_review(?:_v([0-9]+))?\.json$/
+function latestIntegrityReview(runRoot: string, abs: string): RunIntegrityReview | null {
+  let file: string | undefined
+  try {
+    const version = (name: string) => Number(INTEGRITY_REVIEW_FILE.exec(name)?.[1] || 1)
+    file = fs.readdirSync(abs).filter((name) => INTEGRITY_REVIEW_FILE.test(name)).sort((a, b) => version(a) - version(b)).at(-1)
+  } catch {
+    return null
+  }
+  if (!file) return null
+  try {
+    const review = readJson(`${runRoot}/${file}`)
+    if (!review || typeof review !== 'object' || typeof review.routing !== 'string' || !review.routing.trim()) return null
+    const text = (v: unknown) => (typeof v === 'string' && v.trim() ? v.trim() : null)
+    return { file, verdict: text(review.verdict), routing: review.routing.trim(), reviewed_at: text(review.reviewed_at), confidence_note: text(review.confidence_note), reviewer: text(review.reviewer) }
+  } catch {
+    return null
+  }
+}
+
 // A screener run folder's manifest: module outputs + per-file verdict/routing + run-root artifacts.
 // Mirrors outputs.runManifest but lives in the screener sandbox.
 export function screenerRunManifest(sigId: string) {
@@ -307,6 +342,8 @@ export function screenerRunManifest(sigId: string) {
     signalPayload: has('signal_payload.json') ? readJson(`${runRoot}/signal_payload.json`) : null,
     thesisRecord: has('thesis_record.json') ? readJson(`${runRoot}/thesis_record.json`) : null,
     candidates: has('candidates.json') ? readJson(`${runRoot}/candidates.json`) : null,
+    // why a locked idea was (or was not) rejected afterwards — the run view's one-line reason
+    integrityReview: latestIntegrityReview(runRoot, abs),
   }
 }
 
