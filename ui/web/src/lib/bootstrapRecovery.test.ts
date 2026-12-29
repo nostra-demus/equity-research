@@ -38,7 +38,7 @@ const {
   shouldRetrySwarmDiscovery,
   useStore,
 } = await import('./store')
-const { deploymentLagBanner, marketFeedBanner } = await import('../components/EngineStatus')
+const { marketFeedBanner, stuckUpdateNote, UPDATE_STUCK_MS } = await import('../components/EngineStatus')
 
 const research: SwarmMeta = { id: 'research', label: 'Research', color: '#c0851d', unit: 'ticker', order: 1, layout: 'constellation' }
 const screener: SwarmMeta = { id: 'screener', label: 'Screener', color: '#20d7e5', unit: 'signal', order: 2, layout: 'flow' }
@@ -235,34 +235,33 @@ try {
     schemaVersion: 1, status: 'pending', targetSha: 'a'.repeat(40), deployedSha: 'b'.repeat(40),
     authorizedCodeSha: null, pendingSince: Date.now() - 600_000, checkedAt: Date.now(), reason: 'ci_not_green',
   }
-  const blockedCopy = deploymentLagBanner({ ...laggedDeployment, reason: 'dirty_nondata' }, laggedDeployment.pendingSince + 600_000)
-  assert.equal(blockedCopy?.cta, 'refresh', 'a deployment blocker offers a truthful status refresh, not a fake retry')
-  assert.match(blockedCopy?.body ?? '', /unexpected local files/, 'a dirty production checkout gives an actionable reason')
-  const diverged = deploymentLagBanner({ ...laggedDeployment, reason: 'local_diverged' }, laggedDeployment.pendingSince + 5708 * 60_000)
-  assert.equal(diverged?.activity, 'blocked')
-  assert.match(diverged?.body ?? '', /3d 23h/)
-  const stuckAudit = deploymentLagBanner({ ...laggedDeployment, reason: 'audit_pending' }, laggedDeployment.pendingSince + 600_000)
-  assert.match(stuckAudit?.title ?? '', /needs a repair/, 'a stuck audit is named as a repair, never as a mere delay')
-  assert.equal(stuckAudit?.activity, 'blocked', 'a stuck audit does not pretend to be checking')
-  assert.equal(deploymentLagBanner({ ...laggedDeployment, reason: 'observed' }, laggedDeployment.pendingSince + 60_000), null,
-    'the watcher\'s between-steps baseline inside one tick is not a delay')
-  assert.match(deploymentLagBanner({ ...laggedDeployment, reason: 'observed' }, laggedDeployment.pendingSince + 600_000)?.title ?? '', /delayed/,
-    'a wait that outlives a whole watcher tick still surfaces')
-  assert.equal(deploymentLagBanner({ ...laggedDeployment, reason: 'ci_not_green' }, laggedDeployment.pendingSince + 1_000)?.activity, 'checking',
-    'a specific blocker is never held back by the grace window')
+  const noteAfter = (reason: string, waited: number) =>
+    stuckUpdateNote({ ...laggedDeployment, reason }, laggedDeployment.pendingSince + waited)
+  const updateReasons = ['observed', 'ci_not_green', 'authorization_ready', 'deploying', 'dirty_nondata',
+    'local_diverged', 'build_failed', 'audit_pending', 'a-reason-added-later']
+  for (const reason of updateReasons) {
+    assert.equal(noteAfter(reason, 60_000), null, `${reason}: an update that has only just started waiting is not news`)
+    assert.equal(noteAfter(reason, UPDATE_STUCK_MS - 1), null, `${reason}: nothing is said inside the normal wait`)
+    assert.ok(noteAfter(reason, UPDATE_STUCK_MS), `${reason}: an update that is really stuck is still reported`)
+  }
+  assert.equal(stuckUpdateNote(null), null, 'no pending update says nothing')
+  assert.match(noteAfter('dirty_nondata', UPDATE_STUCK_MS)?.body ?? '', /unexpected local files/, 'a dirty production checkout gives an actionable reason')
+  assert.match(noteAfter('local_diverged', 5708 * 60_000)?.body ?? '', /3d 23h/)
+  assert.match(noteAfter('audit_pending', UPDATE_STUCK_MS)?.pill ?? '', /needs a repair/, 'a stuck audit is named as a repair, never as a mere delay')
+  assert.match(noteAfter('observed', UPDATE_STUCK_MS)?.pill ?? '', /delayed/)
   globalThis.fetch = async () => new Response(JSON.stringify({
     ok: true, deploymentPending: false, deployment: laggedDeployment,
   }), { status: 200, headers: { 'content-type': 'application/json' } })
   await useStore.getState()._tickHealth()
   assert.equal(useStore.getState().health, 'online', 'release lag must not falsely close paid run admission')
-  assert.equal(useStore.getState().deploymentLag?.reason, 'ci_not_green', 'release lag stays visible in the cockpit')
+  assert.equal(useStore.getState().deploymentLag?.reason, 'ci_not_green', 'the heartbeat keeps the release state for the status menu')
   globalThis.fetch = async () => new Response(JSON.stringify({
     ok: true, deploymentPending: false, deployment: {
       ...laggedDeployment, status: 'current', deployedSha: laggedDeployment.targetSha, pendingSince: null, reason: 'deployed',
     },
   }), { status: 200, headers: { 'content-type': 'application/json' } })
   await useStore.getState()._tickHealth()
-  assert.equal(useStore.getState().deploymentLag, null, 'a current production receipt clears the lag banner')
+  assert.equal(useStore.getState().deploymentLag, null, 'a current production receipt clears the release note')
   globalThis.fetch = async () => new Response(JSON.stringify({
     ok: true, deploymentPending: false, deployment: { ...laggedDeployment, status: 'current', pendingSince: null, reason: 'data_only' },
   }), { status: 200, headers: { 'content-type': 'application/json' } })
