@@ -6,8 +6,8 @@
 // group so a "show more" fold can never be what hides the dissent (CLAUDE.md §3: do not hide contradictions).
 
 import {
-  GICS_SECTORS, SOURCE_KINDS, isPublicMarketKind, parseThemeBoard, parseTrustedSources,
-  type FreeAccess, type GicsSector, type InvestorTheme, type SectorRow, type SectorSide, type SourceKind, type SourceStatus,
+  SOURCE_KINDS, isPublicMarketKind, parseThemeBoard, parseTrustedSources,
+  type FreeAccess, type InvestorTheme, type SourceKind, type SourceStatus,
   type ThemeBoard, type ThemeBoardRead, type ThemeDocument, type ThemeSource, type ThemeView, type TrustedSource, type ViewStance,
 } from '../../../shared/theme-board'
 
@@ -115,19 +115,7 @@ export function stanceLine(t: { supports: number; challenges: number; mixed: num
   return parts.join(' · ')
 }
 
-// ---- who gains, who loses -----------------------------------------------------------------------------
-
-export interface SectorGroup { sector: GicsSector; rows: SectorRow[] }
-
-/** One side of a theme's sector map, grouped by sector in the standard sector order. */
-export function sectorsOnSide(theme: Pick<InvestorTheme, 'sectors'>, side: SectorSide): SectorGroup[] {
-  const groups: SectorGroup[] = []
-  for (const sector of GICS_SECTORS) {
-    const rows = theme.sectors.filter((r) => r.side === side && r.sector === sector)
-    if (rows.length) groups.push({ sector, rows })
-  }
-  return groups
-}
+// ---- who gains, who loses: the map itself is lib/sectorMap.ts ---------------------------------------
 
 /** Names for a list of source ids, in the order given; an id with no source on the board is left out. */
 export function sourceNames(refs: readonly string[], sources: readonly Pick<ThemeSource, 'source_id' | 'name'>[]): string[] {

@@ -152,6 +152,25 @@ check('the frozen fixture passes the runtime contract unchanged', () => {
   assert.ok(r.board.themes.length >= 3 && r.board.themes.every((t) => t.sectors.some((s) => s.side === 'beneficiary') && t.sectors.some((s) => s.side === 'harmed')))
 })
 
+check('a company is filed under a sector and tied to the sector map; a board from before that field still loads', () => {
+  const raw = fixture()
+  const r = shared.parseThemeBoard(raw)
+  assert.ok(r.ok)
+  if (!r.ok) return
+  const companies = r.board.themes.flatMap((t) => t.companies.map((c) => ({ t, c })))
+  assert.ok(companies.length >= 4 && companies.every(({ c }) => (shared.GICS_SECTORS as readonly string[]).includes(c.sector ?? '')), 'every fixture company is filed under a standard sector')
+  const tied = companies.filter(({ c }) => c.sub_sector)
+  assert.ok(tied.length >= 3 && tied.length < companies.length, 'the fixture holds both a tied company and one filed under a sector only')
+  for (const { t, c } of tied) assert.ok(t.sectors.some((row) => row.sector === c.sector && row.sub_sector === c.sub_sector), `${c.name} is tied to a row its theme has`)
+
+  // Published before the field existed: no sector, no tie. It loads, and nothing is invented for it.
+  const older = fixture()
+  for (const t of older.themes) for (const c of t.companies) { delete c.sector; delete c.sub_sector }
+  const o = shared.parseThemeBoard(older)
+  assert.ok(o.ok, `a board without company sectors must still load: ${JSON.stringify(!o.ok && o.errors.slice(0, 3))}`)
+  if (o.ok) assert.ok(o.board.themes.flatMap((t) => t.companies).every((c) => !('sector' in c) && !('sub_sector' in c)))
+})
+
 check('each kind of damage the screen could not survive is refused', () => {
   const cases: [string, (b: any) => void, RegExp][] = [
     ['a newer format', (b) => { b.schema_version = 'theme-board/v2' }, /schema_version/],
@@ -166,6 +185,10 @@ check('each kind of damage the screen could not survive is refused', () => {
     ['a view from a source the board does not list', (b) => { b.themes[0].views[0].source_id = 'ghost-source' }, /unknown source ghost-source/],
     ['a view citing a document its source does not list', (b) => { b.themes[0].views[0].doc_id = 'ghost-doc' }, /document ghost-doc/],
     ['a sector row citing an unknown source', (b) => { b.themes[0].sectors[0].source_refs = ['ghost-source'] }, /cites an unknown source ghost-source/],
+    ['a company filed under a sector the standard does not have', (b) => { b.themes[0].companies[0].sector = 'Crypto' }, /companies\[0\]\.sector: must be one of/],
+    ['a company tied to a row its theme does not have', (b) => { b.themes[0].companies[0].sub_sector = 'An industry this theme never names' }, /is not a sector row of this theme/],
+    ['a company tied to a real sub-sector under the wrong sector', (b) => { const c = b.themes[0].companies[0]; c.sector = c.sector === 'Utilities' ? 'Energy' : 'Utilities' }, /is not a sector row of this theme/],
+    ['a company tied to a sub-sector with no sector', (b) => { delete b.themes[0].companies[0].sector }, /must name its sector/],
     ['a dangling Gartner reference', (b) => { b.themes[0].hype_cycle.gartner_ref = 'ghost-tech' }, /unknown Gartner placement ghost-tech/],
     ['a Gartner basis with no reference', (b) => { b.themes[0].hype_cycle.basis = 'gartner'; delete b.themes[0].hype_cycle.gartner_ref }, /must name its reference/],
     ['a placement naming an unknown report', (b) => { b.hype_cycle_reference.placements[0].report_id = 'ghost-report' }, /unknown report ghost-report/],

@@ -5,13 +5,15 @@
 // The board also records what would change each theme (`what_would_change_it`). The page does not show it:
 // the owner asked for that section to be taken off (2026-12-29). The data is still gathered and checked.
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useStore } from '../../lib/store'
 import { HypePlot } from './HypePlot'
-import { foldedCount, sectorsOnSide, sourceNames, stanceLine, STANCE_LABEL, viewsBySourceKind, type SectorGroup, type SourceViews, type ViewGroup } from '../../lib/themeDesk'
+import { COMPANY_SIDE_GLYPH, COMPANY_SIDE_LABEL, SectorMap } from './SectorMap'
+import { companyRowIndex, mapRowKey } from '../../lib/sectorMap'
+import { foldedCount, sourceNames, stanceLine, STANCE_LABEL, viewsBySourceKind, type SourceViews, type ViewGroup } from '../../lib/themeDesk'
 import {
   CATEGORY_LABEL, CONSENSUS_LABEL, CONSENSUS_MEANING, HYPE_PHASE_LABEL, TIME_TO_PLATEAU_LABEL, formatLooseDate,
-  type ClaimBasis, type CompanySide, type InvestorTheme, type ThemeBoard, type ThemeSource, type ThemeTally, type ViewStance,
+  type InvestorTheme, type ThemeBoard, type ThemeTally, type ViewStance,
 } from '../../../../shared/theme-board'
 
 /** How many sources a group shows before the reader asks for the rest. Dissent sorts first, so the fold
@@ -27,49 +29,9 @@ const SECTIONS = [
 ] as const
 
 const STANCE_GLYPH: Record<ViewStance, string> = { supports: '✓', challenges: '✕', mixed: '≈' }
-const COMPANY_SIDE_LABEL: Record<CompanySide, string> = { beneficiary: 'Gains', harmed: 'Loses', mixed: 'Mixed' }
-const COMPANY_SIDE_GLYPH: Record<CompanySide, string> = { beneficiary: '▲', harmed: '▼', mixed: '◆' }
 
 function StanceTag({ stance }: { stance: ViewStance }) {
   return <span className={`treader__stance treader__stance--${stance}`}><span aria-hidden>{STANCE_GLYPH[stance]}</span> {STANCE_LABEL[stance]}</span>
-}
-
-/** Who a row rests on: the sources by name, or the engine's own reasoning — said plainly either way. */
-function Basis({ basis, refs, sources }: { basis: ClaimBasis; refs: readonly string[]; sources: readonly ThemeSource[] }) {
-  const names = sourceNames(refs, sources)
-  if (basis === 'inference') {
-    return (
-      <p className="treader__basis">
-        <span className="treader__inference">Our inference</span>
-        {names.length > 0 && <> building on {names.join(', ')}</>}
-      </p>
-    )
-  }
-  return <p className="treader__basis">Said by {names.length ? names.join(', ') : 'the sources cited below'}</p>
-}
-
-function SectorColumn({ side, groups, sources }: { side: 'beneficiary' | 'harmed'; groups: SectorGroup[]; sources: readonly ThemeSource[] }) {
-  const gains = side === 'beneficiary'
-  return (
-    <div className={`treader__side treader__side--${side}`}>
-      <h4><span aria-hidden>{gains ? '▲' : '▼'}</span> {gains ? 'Likely to gain' : 'Likely to lose'}</h4>
-      {groups.length === 0 && <p className="treader__muted">The board names no sub-sector on this side.</p>}
-      {groups.map((g) => (
-        <div key={g.sector} className="treader__sector">
-          <h5>{g.sector}</h5>
-          <ul>
-            {g.rows.map((row, i) => (
-              <li key={i}>
-                <div className="treader__sub">{row.sub_sector}</div>
-                <p>{row.mechanism}</p>
-                <Basis basis={row.basis} refs={row.source_refs} sources={sources} />
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </div>
-  )
 }
 
 function SourceCard({ entry }: { entry: SourceViews }) {
@@ -148,8 +110,15 @@ export function ThemeReader({ board, theme, number, tally, numbers, tallies, pre
   onOpenSources: () => void
 }) {
   const groups = useMemo(() => viewsBySourceKind(theme, board.sources), [theme, board.sources])
-  const gains = useMemo(() => sectorsOnSide(theme, 'beneficiary'), [theme])
-  const loses = useMemo(() => sectorsOnSide(theme, 'harmed'), [theme])
+  // The map and the companies table point at each other: a company's chip on the map shows its row in the
+  // table, and a company's sector in the table shows its row on the map. `at` makes a repeat click count.
+  const [mapTarget, setMapTarget] = useState<{ key: string; at: number } | null>(null)
+  const [companyTarget, setCompanyTarget] = useState<{ index: number; at: number } | null>(null)
+  const companiesRef = useRef<HTMLTableSectionElement>(null)
+  useEffect(() => {
+    if (!companyTarget) return
+    companiesRef.current?.querySelector(`[data-company="${companyTarget.index}"]`)?.scrollIntoView({ block: 'center' })
+  }, [companyTarget])
   const [filter, setFilter] = useState<'all' | ViewStance>('all')
 
   // "Open research" appears only for a company whose ticker is already in the research pool. The research
@@ -215,11 +184,11 @@ export function ThemeReader({ board, theme, number, tally, numbers, tallies, pre
 
       <section id="treader-sectors" className="treader__section">
         <h3>Who gains and who loses</h3>
-        <p className="treader__lede">Sectors and sub-sectors, if the theme plays out the way these sources describe. The same industry can sit on both sides when the sources disagree about it.</p>
-        <div className="treader__sides">
-          <SectorColumn side="beneficiary" groups={gains} sources={board.sources} />
-          <SectorColumn side="harmed" groups={loses} sources={board.sources} />
-        </div>
+        <p className="treader__lede">Sectors and their industries, if the theme plays out the way these sources describe. Losers are left of the centre line and gainers right of it. A longer bar means more sources say it; it does not mean a larger effect. Select a row to read why.</p>
+        <SectorMap
+          theme={theme} sources={board.sources} target={mapTarget}
+          onOpenCompany={(index) => { setMapTarget(null); setCompanyTarget({ index, at: Date.now() }) }}
+        />
       </section>
 
       <section id="treader-companies" className="treader__section">
@@ -228,17 +197,18 @@ export function ThemeReader({ board, theme, number, tally, numbers, tallies, pre
           <p className="treader__muted">None of the sources read names a company for this theme. The board lists a company only when a source names it.</p>
         ) : (
           <>
-            <p className="treader__lede">Only companies a source named, with that source’s reason. This is not a screen and not a recommendation.</p>
+            <p className="treader__lede">Only companies a source named, with that source’s reason. This is not a screen and not a recommendation. The sector is our own filing under the standard industry groups (GICS), not the source’s words. Where the map above has the company’s industry, the link under the sector goes to that row.</p>
             <div className="treader__tablewrap">
               <table className="treader__companies">
                 <thead>
-                  <tr><th scope="col">Company</th><th scope="col">Side</th><th scope="col">Why the source names it</th><th scope="col">Named by</th></tr>
+                  <tr><th scope="col">Company</th><th scope="col">Sector</th><th scope="col">Side</th><th scope="col">Why the source names it</th><th scope="col">Named by</th></tr>
                 </thead>
-                <tbody>
+                <tbody ref={companiesRef}>
                   {theme.companies.map((c, i) => {
                     const ticker = c.ticker?.toUpperCase() ?? null
+                    const rowIndex = companyRowIndex(theme, c)
                     return (
-                      <tr key={`${c.name}-${i}`}>
+                      <tr key={`${c.name}-${i}`} data-company={i} className={companyTarget?.index === i ? 'treader__corow--target' : undefined}>
                         <th scope="row">
                           <span className="treader__coname">{c.name}</span>
                           {c.ticker && <span className="treader__ticker">{c.ticker}{c.exchange ? ` · ${c.exchange}` : ''}</span>}
@@ -249,6 +219,17 @@ export function ThemeReader({ board, theme, number, tally, numbers, tallies, pre
                             </button>
                           )}
                         </th>
+                        <td className="treader__cosector">
+                          {c.sector ? <span className="treader__cosectorname">{c.sector}</span> : <span className="treader__muted">Not filed</span>}
+                          {rowIndex >= 0 && (
+                            <button
+                              type="button" className="treader__cosub" title="Show this industry on the map above"
+                              onClick={() => { setCompanyTarget(null); setMapTarget({ key: mapRowKey(rowIndex), at: Date.now() }) }}
+                            >
+                              <span aria-hidden>↑</span> {c.sub_sector}
+                            </button>
+                          )}
+                        </td>
                         <td><span className={`treader__coside treader__coside--${c.side}`}><span aria-hidden>{COMPANY_SIDE_GLYPH[c.side]}</span> {COMPANY_SIDE_LABEL[c.side]}</span></td>
                         <td>{c.note}</td>
                         <td>{sourceNames(c.source_refs, board.sources).join(', ')}</td>

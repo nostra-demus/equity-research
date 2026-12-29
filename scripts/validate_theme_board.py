@@ -18,6 +18,8 @@ Rules it enforces (frameworks/screener/THEME_BOARD.md states them for the author
      coming year).
   6. A quote is short: MAX_QUOTE_WORDS words at most.
   7. Sector rows, companies and change triggers only cite sources that have a view in the same theme.
+     Every company is filed under a sector, and a company tied to a sub-sector names a sector row that
+     this theme really has, so the companies table and the sector map can point at each other.
   8. Every theme names at least one group that gains and one that loses.
   9. The consensus label is derived, not chosen: three or fewer public-market sources -> emerging;
      otherwise any challenging or mixed view -> contested; otherwise consensus. Venture capital firms
@@ -253,9 +255,15 @@ def cross_check(board: dict, registry: dict | None) -> list[str]:
                 for ref in row["source_refs"]:
                     if ref not in cited:
                         errors.append(f"{label}.{group}[{ri}].source_refs — {ref!r} has no view in this theme")
+        sector_rows = {(row["sector"], row["sub_sector"]) for row in theme["sectors"]}
         for ci, company in enumerate(theme["companies"]):
             if company["ticker"] is not None and company["exchange"] is None:
                 errors.append(f"{label}.companies[{ci}] — a ticker needs its exchange")
+            tied = company.get("sub_sector")
+            if tied is not None and (company["sector"], tied) not in sector_rows:
+                errors.append(
+                    f"{label}.companies[{ci}] — tied to {company['sector']!r}: {tied!r}, which is not a sector row of this theme"
+                )
 
         hype = theme["hype_cycle"]
         ref = hype.get("gartner_ref")
@@ -345,10 +353,15 @@ def selftest() -> int:
     expect("wrong consensus label", lambda b: theme0(b).update({"consensus": "emerging" if theme0(b)["consensus"] != "emerging" else "consensus"}), "derive")
     expect("no losers", lambda b: theme0(b).update({"sectors": [r for r in theme0(b)["sectors"] if r["side"] == "beneficiary"] * 2}), "no harmed row")
     expect("uncited ref", lambda b: theme0(b)["sectors"][0].update({"basis": "source", "source_refs": ["ghost-source"]}), "has no view in this theme")
-    expect("ticker without exchange", lambda b: theme0(b).update({"companies": [{"name": "Example Co", "ticker": "EXM", "exchange": None, "side": "beneficiary", "note": "selftest company row", "source_refs": [theme0(b)["views"][0]["source_id"]]}]}), "needs its exchange")
-    company = lambda b, **fields: theme0(b).update({"companies": [{"name": "Example Co", "ticker": None, "exchange": None, "side": "beneficiary", "note": "selftest company row", "source_refs": [theme0(b)["views"][0]["source_id"]], **fields}]})  # noqa: E731
+    expect("ticker without exchange", lambda b: theme0(b).update({"companies": [{"name": "Example Co", "ticker": "EXM", "exchange": None, "sector": "Industrials", "side": "beneficiary", "note": "selftest company row", "source_refs": [theme0(b)["views"][0]["source_id"]]}]}), "needs its exchange")
+    company = lambda b, **fields: theme0(b).update({"companies": [{"name": "Example Co", "ticker": None, "exchange": None, "sector": "Industrials", "side": "beneficiary", "note": "selftest company row", "source_refs": [theme0(b)["views"][0]["source_id"]], **fields}]})  # noqa: E731
     expect("empty ticker instead of null", lambda b: company(b, ticker="", exchange=""), "blank text")
     expect("whitespace-only name", lambda b: company(b, name="   "), "blank text")
+    expect("company with no sector", lambda b: theme0(b)["companies"][0].pop("sector"), "sector")
+    expect("company in a sector the standard does not have", lambda b: company(b, sector="Technology"), "not in enum")
+    expect("company tied to a row the theme does not have", lambda b: company(b, sub_sector="An industry this theme never names"), "is not a sector row of this theme")
+    row0 = lambda b: theme0(b)["sectors"][0]  # noqa: E731
+    expect("company tied to a real sub-sector under the wrong sector", lambda b: company(b, sector="Utilities" if row0(b)["sector"] != "Utilities" else "Energy", sub_sector=row0(b)["sub_sector"]), "is not a sector row of this theme")
     expect("unknown gartner ref", lambda b: theme0(b)["hype_cycle"].update({"basis": "gartner", "gartner_ref": "ghost-tech"}), "is not a listed Gartner placement")
 
     def wrong_phase(b):

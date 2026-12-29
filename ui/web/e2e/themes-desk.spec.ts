@@ -49,21 +49,24 @@ test('themes in the left bar, one theme at a time, with gainers, losers, named c
   const tally = themeTally(second, board.sources)
   await expect(reader.getByText(`${tally.sources} sources: ${tally.publicMarket} public-market`, { exact: false })).toBeVisible()
 
-  // Who gains and who loses: both sides, every sub-sector the board names, inference said plainly.
-  const gains = reader.locator('.treader__side--beneficiary')
-  const loses = reader.locator('.treader__side--harmed')
-  await expect(gains.getByRole('heading', { name: /Likely to gain/ })).toBeVisible()
-  await expect(loses.getByRole('heading', { name: /Likely to lose/ })).toBeVisible()
-  await expect(gains.locator('.treader__sub')).toHaveCount(second.sectors.filter((r) => r.side === 'beneficiary').length)
-  await expect(loses.locator('.treader__sub')).toHaveCount(second.sectors.filter((r) => r.side === 'harmed').length)
+  // Who gains and who loses, as a map: losers left of the centre line and gainers right of it, every
+  // industry the board names drawn once, inference said plainly.
+  const map = reader.locator('#treader-sectors .smap')
+  await expect(map.getByRole('heading', { name: /Likely to gain/ })).toBeVisible()
+  await expect(map.getByRole('heading', { name: /Likely to lose/ })).toBeVisible()
+  await expect(map.locator('.smap__side--gain .smap__item')).toHaveCount(second.sectors.filter((r) => r.side === 'beneficiary').length)
+  await expect(map.locator('.smap__side--lose .smap__item')).toHaveCount(second.sectors.filter((r) => r.side === 'harmed').length)
   const inferred = second.sectors.filter((r) => r.basis === 'inference').length
-  await expect(reader.locator('#treader-sectors .treader__inference')).toHaveCount(inferred)
+  await expect(map.locator('.treader__inference')).toHaveCount(inferred)
+  await expect(map.locator('.smap__lane')).toHaveCount(new Set(second.sectors.map((r) => r.sector)).size)
 
-  // Companies: only the ones the sources name.
+  // Companies: only the ones the sources name, each filed under a sector.
   const companies = reader.locator('#treader-companies')
   if (second.companies.length) {
+    await expect(companies.getByRole('columnheader')).toHaveText(['Company', 'Sector', 'Side', 'Why the source names it', 'Named by'])
     await expect(companies.locator('tbody tr')).toHaveCount(second.companies.length)
     await expect(companies.getByText(second.companies[0].name, { exact: true })).toBeVisible()
+    await expect(companies.locator('tbody tr').first().locator('.treader__cosectorname')).toHaveText(second.companies[0].sector!)
   } else {
     await expect(companies.getByText('None of the sources read names a company', { exact: false })).toBeVisible()
   }
@@ -105,6 +108,95 @@ test('themes in the left bar, one theme at a time, with gainers, losers, named c
   // The choice survives a reload.
   await page.reload()
   await expect(page.getByRole('article').getByRole('heading', { level: 2 })).toHaveText(third.title)
+})
+
+test('the gain and lose map reads without colour, opens its reasons, and is tied both ways to the companies table', async ({ page, context }) => {
+  await serveBoard(context, () => ({ json: okRead }))
+  await page.goto('/e2e/themes.html')
+  const reader = page.getByRole('article')
+  const theme = board.themes[0]
+  await expect(reader.getByRole('heading', { level: 2 })).toHaveText(theme.title)
+  const map = reader.locator('#treader-sectors .smap')
+
+  // A sector with industries on both sides is one band across the centre line, and says so in words.
+  const both = [...new Set(theme.sectors.map((r) => r.sector))]
+    .filter((sector) => new Set(theme.sectors.filter((r) => r.sector === sector).map((r) => r.side)).size === 2)
+  expect(both.length).toBeGreaterThan(0)
+  const band = map.getByRole('region', { name: `${both[0]}: on both sides` })
+  await expect(band.locator('.smap__both')).toHaveText('on both sides')
+  await expect(band.locator('.smap__side--gain .smap__item')).toHaveCount(theme.sectors.filter((r) => r.sector === both[0] && r.side === 'beneficiary').length)
+  await expect(band.locator('.smap__side--lose .smap__item')).toHaveCount(theme.sectors.filter((r) => r.sector === both[0] && r.side === 'harmed').length)
+
+  // The bar is one block for each source that says it, and the count is printed beside it.
+  const said = theme.sectors.findIndex((r) => r.basis === 'source')
+  const saidBy = new Set(theme.sectors[said].source_refs).size
+  const row = map.locator(`[data-row="row-${said}"]`)
+  await expect(row.locator('.smap__blocks i')).toHaveCount(saidBy)
+  await expect(row.locator('.smap__count')).toHaveText(String(saidBy))
+  await expect(row.getByRole('button', { expanded: false })).toContainText(theme.sectors[said].sub_sector)
+
+  // A row opens its reason and who said it. One control opens and closes them all.
+  await expect(map.getByText(theme.sectors[said].mechanism)).toHaveCount(0)
+  await row.locator('.smap__row').click()
+  await expect(row.locator('.smap__row')).toHaveAttribute('aria-expanded', 'true')
+  await expect(row.getByText(theme.sectors[said].mechanism)).toBeVisible()
+  await expect(row.locator('.treader__basis')).toContainText('Said by')
+  await map.getByRole('button', { name: 'Show every reason' }).click()
+  await expect(map.locator('.smap__why')).toHaveCount(theme.sectors.length)
+  await map.getByRole('button', { name: 'Hide the reasons' }).click()
+  await expect(map.locator('.smap__why')).toHaveCount(0)
+
+  // A company on the map takes the reader to its line in the table.
+  const tied = theme.companies.findIndex((c) => c.sub_sector)
+  expect(tied).toBeGreaterThanOrEqual(0)
+  const company = theme.companies[tied]
+  const tableRow = reader.locator(`#treader-companies [data-company="${tied}"]`)
+  await map.getByRole('button', { name: new RegExp(`^${company.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}: `) }).click()
+  await expect(tableRow).toHaveClass(/treader__corow--target/)
+  await expect(tableRow).toBeInViewport()
+
+  // And its sector in the table goes back up to the industry on the map, with the reason open.
+  await expect(tableRow.locator('.treader__cosectorname')).toHaveText(company.sector!)
+  await tableRow.getByRole('button', { name: new RegExp(company.sub_sector!.slice(0, 12).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) }).click()
+  const mapRow = map.locator('.smap__item--target')
+  await expect(mapRow).toHaveCount(1)
+  await expect(mapRow.locator('.smap__name')).toContainText(company.sub_sector!)
+  await expect(mapRow.locator('.smap__why')).toBeVisible()
+  await expect(mapRow).toBeInViewport()
+  await expect(tableRow).not.toHaveClass(/treader__corow--target/)
+})
+
+test('an inference on the map is a hollow block with no count, and a board from before companies were filed still reads', async ({ page, context }) => {
+  // The same board, as an older refresh would have written it: no sector on any company.
+  const older = structuredClone(rawBoard)
+  for (const t of older.themes) for (const c of t.companies) { delete c.sector; delete c.sub_sector }
+  await serveBoard(context, () => ({ json: { ...okRead, board: older } }))
+  await page.goto('/e2e/themes.html')
+  const bar = page.getByRole('navigation', { name: 'Investor themes' })
+  const reader = page.getByRole('article')
+  const index = board.themes.findIndex((t) => t.sectors.some((r) => r.basis === 'inference' && r.source_refs.length > 0) && t.companies.length > 0)
+  expect(index).toBeGreaterThanOrEqual(0)
+  const theme = board.themes[index]
+  await bar.getByRole('listitem').nth(index).getByRole('button').click()
+  await expect(reader.getByRole('heading', { level: 2 })).toHaveText(theme.title)
+
+  // Our own reasoning never draws a solid block, even when it builds on a source: no source said it.
+  const map = reader.locator('#treader-sectors .smap')
+  const inferredAt = theme.sectors.findIndex((r) => r.basis === 'inference' && r.source_refs.length > 0)
+  const row = map.locator(`[data-row="row-${inferredAt}"]`)
+  await expect(row.locator('.smap__blocks--none i')).toHaveCount(1)
+  await expect(row.locator('.smap__blocks--gain, .smap__blocks--lose')).toHaveCount(0)
+  await expect(row.locator('.smap__count')).toHaveText('')
+  await expect(row.locator('.treader__inference')).toHaveText('Our inference')
+  await row.locator('.smap__row').click()
+  await expect(row.locator('.treader__basis')).toContainText('Not stated by a source')
+
+  // Without a filing the table says so, ties nothing to the map, and the map shows no company.
+  const table = reader.locator('#treader-companies')
+  await expect(table.locator('tbody tr')).toHaveCount(theme.companies.length)
+  await expect(table.locator('tbody tr').first().locator('.treader__cosector')).toHaveText('Not filed')
+  await expect(table.locator('.treader__cosub')).toHaveCount(0)
+  await expect(map.locator('.smap__chips')).toHaveCount(0)
 })
 
 test('the "Hype cycle" button on a theme lands on the curve itself, with that theme pointed out', async ({ page, context }) => {
