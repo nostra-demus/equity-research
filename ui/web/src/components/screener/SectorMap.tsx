@@ -14,7 +14,7 @@
 // Nothing is gated behind hover. A row is a button that opens its reason and who said it; one control opens
 // every reason at once.
 
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { buildSectorMap, sectorMapSummary, weightLabel, type MapLane, type MapRow } from '../../lib/sectorMap'
 import { clickGlide, sourceNames } from '../../lib/themeDesk'
 import type { CompanySide, InvestorTheme, ThemeCompany, ThemeSource } from '../../../../shared/theme-board'
@@ -143,7 +143,7 @@ export function SectorMap({ theme, sources, target, onOpenCompany }: {
         </button>
       </div>
 
-      <div className="smap__chart" style={{ ['--smap-scale' as string]: model.scale }}>
+      <div className="smap__chart" style={{ '--smap-scale': model.scale } as CSSProperties}>
         <div className="smap__heads">
           <h4 className="smap__head smap__head--lose"><span aria-hidden>▼</span> Likely to lose</h4>
           <h4 className="smap__head smap__head--gain"><span aria-hidden>▲</span> Likely to gain</h4>

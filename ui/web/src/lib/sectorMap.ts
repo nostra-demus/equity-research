@@ -79,18 +79,22 @@ export function buildSectorMap(theme: Pick<InvestorTheme, 'sectors' | 'companies
     rows.filter((r) => r.row.side === side && r.row.sector === sector).sort((a, b) => b.weight - a.weight) // Array.sort is stable
 
   const order: LaneStanding[] = ['gains', 'split', 'loses']
-  const lanes: MapLane[] = []
+  const found: MapLane[] = []
   for (const sector of GICS_SECTORS) {
     const gains = byWeight('beneficiary', sector)
     const loses = byWeight('harmed', sector)
     if (!gains.length && !loses.length) continue
-    lanes.push({ sector, gains, loses, standing: gains.length && loses.length ? 'split' : gains.length ? 'gains' : 'loses' })
+    found.push({ sector, gains, loses, standing: gains.length && loses.length ? 'split' : gains.length ? 'gains' : 'loses' })
   }
-  const firstSeen = (lane: MapLane): number => theme.sectors.findIndex((r) => r.sector === lane.sector)
-  lanes.sort((a, b) =>
-    order.indexOf(a.standing) - order.indexOf(b.standing)
-    || (sum(b.gains) - sum(b.loses)) - (sum(a.gains) - sum(a.loses))
-    || firstSeen(a) - firstSeen(b))
+  const lanes = found
+    .map((lane) => ({
+      lane,
+      standing: order.indexOf(lane.standing),
+      net: sum(lane.gains) - sum(lane.loses),
+      firstSeen: theme.sectors.findIndex((r) => r.sector === lane.sector),
+    }))
+    .sort((a, b) => a.standing - b.standing || b.net - a.net || a.firstSeen - b.firstSeen)
+    .map((entry) => entry.lane)
 
   return {
     lanes,
