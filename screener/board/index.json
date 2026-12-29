@@ -1,6 +1,56 @@
 {
-  "generated_at": "2026-12-29T10:50:40Z",
+  "generated_at": "2026-12-29T10:58:36Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261229-396",
+      "headline": "UNI-BIO GROUP (00690): (1) PROPOSED CAPITAL REORGANISATION AND CHANGE IN BOARD LOT SIZE; (2) CONDITIONAL CASH OFFER BY HALCYON SECURITIES LIMITED ON BEHALF OF UNI-BIO SCIENCE GROUP LIMITED TO BUY-BACK UP TO 17,920,000 NEW SHARES AT HK$0.78 PER NEW SHARE; AND (3) APPLICATION FOR WHITEWASH WAIVER DELAY IN DESPATCH OF CIRCULAR AND REVISED EXPECTED TIMETABLE",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1229/2026122901040.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-29T10:48:00Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "The company announced a capital reorganization and a share buy-back offer for up to 17,920,000 shares at HK$0.78 per share.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The company announced a capital reorganization and a share buy-back offer for up to 17,920,000 shares at HK$0.78 per share.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 4,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "restructuring_layoffs",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "capital_actions",
+        "restructuring_layoffs"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Uni-Bio Science Group",
+          "ticker": "00690",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261229-395",
       "headline": "ESTUN (02715): ANNOUNCEMENT ON THE COMPLETION OF THE ACQUISITION OF 44.8601% EQUITY INTEREST IN ESTUN INTELLIGENT (JIANGSU)",
@@ -490,6 +540,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-413",
+      "headline": "Yokohama to invest ₹1,000 crore in Vizag to expand passenger car tyres factory",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/companies/yokohama-to-invest-1000-crore-in-vizag-to-expand-passenger-car-tyres-factory/article71868373.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T10:40:19Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Yokohama is investing 10 billion INR to expand its passenger car tyre manufacturing capacity in Vizag.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Yokohama is investing 10 billion INR to expand its passenger car tyre manufacturing capacity in Vizag.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Yokohama Rubber",
+          "ticker": null,
+          "listing_country": "JP"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1823,98 +1922,6 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-061",
-      "headline": "US military strikes Iranian sea drone possibly trying 'to lay mines' in Strait of Hormuz",
-      "headline_en": null,
-      "url": "https://thehill.com/policy/defense/6305194-us-military-destroys-iranian-sea-drone/",
-      "source_name": "The Hill — Homenews",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T00:45:52Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "US military strike on an Iranian drone in the Strait of Hormuz indicates a major geopolitical escalation affecting regional stability and energy transit.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "US military strike on an Iranian drone in the Strait of Hormuz indicates a major geopolitical escalation affecting regional stability and energy transit.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 9,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "geopolitical",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-356",
-      "headline": "QINGDAO PORT (06198): ANNOUNCEMENT CONNECTED TRANSACTION IN RELATION TO THE DISPOSAL OF THE TARGET ASSETS",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1229/2026122900638.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-29T09:05:00Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Qingdao Port announced a connected-party disposal of target assets; the headline gives no deal value, so the size and direction cannot be judged yet.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "Qingdao Port announced a connected-party disposal of target assets; the headline gives no deal value, so the size and direction cannot be judged yet.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 62,
-      "rank_factors": {
-        "materiality": 62,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 8,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Qingdao Port International",
-          "ticker": "06198",
-          "listing_country": "HK"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -370717,9 +370724,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 15554,
-    "news_picked_today": 822,
-    "news_dropped_today": 9371
+    "news_seen_today": 15641,
+    "news_picked_today": 845,
+    "news_dropped_today": 9435
   },
   "book_momentum": {
     "live_count": 8,
