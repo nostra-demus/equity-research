@@ -1,17 +1,18 @@
-// The live-book filter + sort bar (the Recent-runs drawer). Pure client-side — the book is a handful
-// of rows — modelled on FeedFilters so both surfaces filter with the same idiom. The filter STATE
+// Find, order and narrow the tracked-ideas list (the Activity drawer of a flow swarm). The list opens on
+// one row: search, order and "Filter · N". Every filter waits in the panel behind that button, and while
+// the panel is closed one line says what the list is narrowed to, with Clear (DESIGN.md §12, "Filters wait
+// behind one button"). Pure client-side: the book is a handful of rows. The filter STATE
 // (BookFilterState/BookSort) lives in types.ts so the Zustand store can hold it without an import
 // cycle; the helpers, the predicate, and the comparator live here next to the component that uses them.
 
-import type { BoardSignal, BoardThesis, BookFilterState, BookSort } from '../../lib/types'
-import { ALL_THEMES, horizonBucket, plainTheme } from '../../lib/plain'
+import { useId, useState } from 'react'
+import type { BookFilterState, BookSort } from '../../lib/types'
+import { narrowingWords, type DueRow } from '../../lib/bookDue'
+import { ALL_THEMES, displayHeadline, horizonBucket, plainTheme } from '../../lib/plain'
 import { daysUntil } from './ConvictionCard'
 
-// One live-book row: a checked event (signal) joined to its thesis (if it produced one).
-export interface BookRow {
-  s: BoardSignal
-  t?: BoardThesis
-}
+// One row of the list: a checked event (signal) joined to its thesis (if it produced one).
+export type BookRow = DueRow
 
 export const emptyBookFilters = (): BookFilterState => ({
   stage: '', themes: new Set(),
@@ -22,6 +23,10 @@ export const emptyBookFilters = (): BookFilterState => ({
 export const bookFiltersActive = (f: BookFilterState): boolean =>
   !!f.stage || f.themes.size > 0 || f.climbing || f.cooling || f.proven || f.strong || f.needsAttention || f.hasCompanies ||
   !!f.horizon || !!f.checkpoint || !!f.source || !!f.text.trim()
+
+/** The headline a row is known by. An event that came in without one (a pasted note) is named by the idea
+ *  it produced, so a row is never a blank line. */
+export const rowHeadline = (row: BookRow): string => displayHeadline(row.s) || (row.t ? displayHeadline(row.t) : '')
 
 // Normalise an effective status into one of the four funnel stages (watching is the residual bucket).
 export function stageOf(row: BookRow): string {
@@ -57,7 +62,7 @@ export function matchesBookFilters(row: BookRow, f: BookFilterState): boolean {
   if (f.source && (s.source_name || '') !== f.source) return false
   if (f.text.trim()) {
     const q = f.text.trim().toLowerCase()
-    const hay = `${s.headline} ${(t?.candidates || []).map((cand) => `${cand.company_name} ${cand.ticker}`).join(' ')}`.toLowerCase()
+    const hay = `${s.headline || ''} ${rowHeadline(row)} ${(t?.candidates || []).map((cand) => `${cand.company_name} ${cand.ticker}`).join(' ')}`.toLowerCase()
     if (!hay.includes(q)) return false
   }
   return true
@@ -128,6 +133,7 @@ const CHIPS: { key: 'climbing' | 'cooling' | 'proven' | 'strong' | 'needsAttenti
   { key: 'hasCompanies', label: 'Has companies', title: 'At least one company has been named' },
 ]
 const SORTS: { key: BookSort; label: string }[] = [
+  { key: 'checkpoint', label: 'Check date' },
   { key: 'rank', label: 'Conviction' },
   { key: 'edge', label: 'Strongest idea' },
   { key: 'velocity', label: 'Climbing fastest' },
@@ -135,7 +141,6 @@ const SORTS: { key: BookSort; label: string }[] = [
   { key: 'novelty', label: 'Most novel' },
   { key: 'underradar', label: 'Under the radar' },
   { key: 'mispricing', label: 'Biggest mispricing' },
-  { key: 'checkpoint', label: 'Next check soonest' },
   { key: 'proven', label: 'Most proven' },
   { key: 'newest', label: 'Newest checked' },
 ]
@@ -150,8 +155,35 @@ const CHECKPOINTS: { key: string; label: string }[] = [
   { key: 'month', label: 'due ≤ 30 days' },
 ]
 
+// The stage of an idea, as one pick: an overview and a quick filter. Counts come straight from the board;
+// a stage with nothing in it is shown but cannot be picked. Picking the stage that is on goes back to All.
+function StagePick({ counts, stage, onStage }: { counts: Record<string, number>; stage: string; onStage: (s: string) => void }) {
+  const segs = [
+    { key: '', label: 'All', n: counts.signals_total ?? 0 },
+    { key: 'provisional', label: 'Early', n: counts.provisional ?? 0 },
+    { key: 'full_machine', label: 'Strong', n: counts.full_machine ?? 0 },
+    { key: 'handed_off', label: 'Sent', n: counts.handed_off ?? 0 },
+  ]
+  return (
+    <div className="seg bookpanel__stage" role="group" aria-label="Filter by stage">
+      {segs.map((s) => (
+        <button
+          key={s.key || 'all'}
+          type="button"
+          className={`seg__btn${stage === s.key ? ' seg__btn--on' : ''}`}
+          disabled={s.key !== '' && s.n === 0}
+          aria-pressed={stage === s.key}
+          onClick={() => onStage(stage === s.key ? '' : s.key)}
+        >
+          {s.label} <span className="bookpanel__n">{s.n}</span>
+        </button>
+      ))}
+    </div>
+  )
+}
+
 export function BookFilters({
-  value, onChange, sort, onSortChange, sources, themesAvailable,
+  value, onChange, sort, onSortChange, sources, themesAvailable, counts,
 }: {
   value: BookFilterState
   onChange: (f: BookFilterState) => void
@@ -159,7 +191,10 @@ export function BookFilters({
   onSortChange: (s: BookSort) => void
   sources: string[]
   themesAvailable: boolean
+  counts: Record<string, number>
 }) {
+  const [open, setOpen] = useState(false)
+  const panelId = useId()
   const set = (patch: Partial<BookFilterState>) => onChange({ ...value, ...patch })
   const toggleChip = (key: (typeof CHIPS)[number]['key']) => {
     if (key === 'climbing') return set({ climbing: !value.climbing, cooling: false })
@@ -171,58 +206,91 @@ export function BookFilters({
     themes.has(t) ? themes.delete(t) : themes.add(t)
     set({ themes })
   }
+  // what the panel is doing to the list, in words. The search box shows its own text, so Clear leaves it.
+  const narrowing = narrowingWords(value)
+  const clearPanel = () => onChange({ ...emptyBookFilters(), text: value.text })
   return (
-    <div className="ffilters ffilters--book">
-      {themesAvailable && (
-        <div className="ffilters__themes">
-          {ALL_THEMES.map((t) => (
-            <button key={t} className={`chip ffilters__theme${value.themes.has(t) ? ' ffilters__theme--on' : ''}`} onClick={() => toggleTheme(t)} title="Show only this theme (click again to clear)">
-              {plainTheme(t)}
-            </button>
-          ))}
-        </div>
-      )}
-      <div className="ffilters__row">
-        {CHIPS.map((ch) => (
-          <button key={ch.key} className={`chip ffilters__theme${value[ch.key] ? ' ffilters__theme--on' : ''}`} onClick={() => toggleChip(ch.key)} title={ch.title}>
-            {ch.label}
-          </button>
-        ))}
-      </div>
-      <div className="ffilters__row">
-        <span className="ffilters__lead">Sort</span>
-        <select className="ffilters__sel" value={sort} onChange={(e) => onSortChange(e.target.value as BookSort)} title="Order the ideas by">
+    <div className="bookfind">
+      <div className="bookfind__row">
+        <input
+          type="search"
+          className="bookfind__search"
+          value={value.text}
+          placeholder="Search headline or company"
+          aria-label="Search the ideas by headline or company"
+          onChange={(e) => set({ text: e.target.value })}
+        />
+        <select className="bookfind__order" aria-label="Order of the list" title="Order of the list" value={sort} onChange={(e) => onSortChange(e.target.value as BookSort)}>
           {SORTS.map((s) => (
             <option key={s.key} value={s.key}>{s.label}</option>
           ))}
         </select>
-        <select className="ffilters__sel" value={value.horizon} onChange={(e) => set({ horizon: e.target.value })} title="Time horizon of the idea">
-          <option value="">any horizon</option>
-          {HORIZONS.map((h) => (
-            <option key={h.key} value={h.key}>{h.label}</option>
-          ))}
-        </select>
-        <select className="ffilters__sel" value={value.checkpoint} onChange={(e) => set({ checkpoint: e.target.value })} title="When the next proof point is due">
-          <option value="">any next check</option>
-          {CHECKPOINTS.map((c) => (
-            <option key={c.key} value={c.key}>{c.label}</option>
-          ))}
-        </select>
-        {sources.length > 1 && (
-          <select className="ffilters__sel" value={value.source} onChange={(e) => set({ source: e.target.value })} title="News source">
-            <option value="">all sources</option>
-            {sources.map((s) => (
-              <option key={s} value={s}>{s}</option>
-            ))}
-          </select>
-        )}
-        <input className="ffilters__text" value={value.text} placeholder="search headline or company…" onChange={(e) => set({ text: e.target.value })} />
-        {bookFiltersActive(value) && (
-          <button className="btn btn--ghost ffilters__clear" onClick={() => onChange(emptyBookFilters())}>
-            clear
-          </button>
-        )}
+        <button type="button" className={`bookfind__filterbtn${narrowing.length ? ' bookfind__filterbtn--on' : ''}`} aria-expanded={open} aria-controls={panelId} onClick={() => setOpen(!open)}>
+          Filter{narrowing.length ? ` · ${narrowing.length}` : ''}
+        </button>
       </div>
+      {!open && narrowing.length > 0 && (
+        <div className="bookfind__narrowed">
+          <span>Only {narrowing.join(', ')}</span>
+          <button type="button" onClick={clearPanel}>Clear</button>
+        </div>
+      )}
+      {open && (
+        <div className="bookpanel" id={panelId}>
+          <div className="bookpanel__row">
+            <span className="bookpanel__label">Stage</span>
+            <StagePick counts={counts} stage={value.stage} onStage={(stage) => set({ stage })} />
+          </div>
+          {themesAvailable && (
+            <div className="bookpanel__row">
+              <span className="bookpanel__label">Theme</span>
+              <div className="bookpanel__chips">
+                {ALL_THEMES.map((t) => (
+                  <button key={t} type="button" className={`chip ffilters__theme${value.themes.has(t) ? ' ffilters__theme--on' : ''}`} aria-pressed={value.themes.has(t)} onClick={() => toggleTheme(t)} title="Show only this theme (click again to clear)">
+                    {plainTheme(t)}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+          <div className="bookpanel__row">
+            <span className="bookpanel__label">State</span>
+            <div className="bookpanel__chips">
+              {CHIPS.map((ch) => (
+                <button key={ch.key} type="button" className={`chip ffilters__theme${value[ch.key] ? ' ffilters__theme--on' : ''}`} aria-pressed={value[ch.key]} onClick={() => toggleChip(ch.key)} title={ch.title}>
+                  {ch.label}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="bookpanel__row">
+            <span className="bookpanel__label">More</span>
+            <div className="bookpanel__chips">
+              <select className="ffilters__sel" value={value.horizon} onChange={(e) => set({ horizon: e.target.value })} aria-label="Time horizon of the idea" title="Time horizon of the idea">
+                <option value="">any horizon</option>
+                {HORIZONS.map((h) => (
+                  <option key={h.key} value={h.key}>{h.label}</option>
+                ))}
+              </select>
+              <select className="ffilters__sel" value={value.checkpoint} onChange={(e) => set({ checkpoint: e.target.value })} aria-label="When the next check is due" title="When the next check is due">
+                <option value="">any next check</option>
+                {CHECKPOINTS.map((c) => (
+                  <option key={c.key} value={c.key}>{c.label}</option>
+                ))}
+              </select>
+              {sources.length > 1 && (
+                <select className="ffilters__sel" value={value.source} onChange={(e) => set({ source: e.target.value })} aria-label="News source" title="News source">
+                  <option value="">all sources</option>
+                  {sources.map((src) => (
+                    <option key={src} value={src}>{src}</option>
+                  ))}
+                </select>
+              )}
+              {narrowing.length > 0 && <button type="button" className="bookpanel__clear" onClick={clearPanel}>Clear</button>}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

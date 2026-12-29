@@ -1819,20 +1819,13 @@ a { color: inherit; }
 .wirewindow__chip.is-active { background: color-mix(in srgb, var(--accent) 14%, var(--surface-2)); border-color: color-mix(in srgb, var(--accent) 55%, var(--hairline)); color: var(--accent-bright); font-weight: 600; }
 @media (hover: hover) and (pointer: fine) { .wirewindow__chip:not(.is-active):not(:disabled):hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--hairline)); color: var(--text); } }
 .wirewindow__note { margin-left: auto; font-size: 11px; color: var(--text-faint); font-variant-numeric: tabular-nums; }
-/* "Recent" live book — the control band (funnel + filters), then the scrolling card list. */
+/* The tracked-ideas drawer: the control band (search, order, Filter), then the scrolling list. The rows,
+   groups and filter panel are in components/screener/booklist.css. */
 .bookctl { flex-shrink: 0; border-bottom: 1px solid var(--hairline); }
-.bookfunnel { margin: 12px 20px 0; }
-.bookfunnel .seg__btn { display: inline-flex; align-items: baseline; gap: 5px; }
-.bookfunnel .seg__btn:disabled { opacity: 0.4; cursor: default; }
-.bookfunnel__n { font-size: 11px; font-variant-numeric: tabular-nums; opacity: 0.7; }
-.ffilters--book { padding: 10px 20px; border-bottom: none; }
-.ffilters__lead { font-size: 11px; color: var(--text-faint); }
 
 .recent { flex: 1; min-height: 0; overflow-y: auto; padding: 14px 18px 28px; display: flex; flex-direction: column; gap: 10px; }
 .recent--center { align-items: center; justify-content: center; }
 .recent--skel { gap: 12px; }
-.recent__lead { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
-.recent__count { font-size: 11.5px; color: var(--text-faint); font-variant-numeric: tabular-nums; }
 
 /* empty states — a calm "no checks yet", and the distinct filtered-to-nothing */
 .bookempty { max-width: 460px; margin: 24px auto; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 28px 24px; }
@@ -1842,92 +1835,14 @@ a { color: inherit; }
 .bookempty--filtered { margin: 6px auto 10px; gap: 6px; padding: 18px 24px; }
 .bookempty--filtered .btn { margin-top: 4px; }
 
-/* the idea card — a 3-col grid: score+momentum cluster · content stack · open-chevron */
-.ideacard {
-  display: grid; grid-template-columns: 50px 1fr 16px; align-items: start; column-gap: 13px;
-  padding: 13px 15px; border: 1px solid var(--hairline); border-radius: var(--r-md); background: var(--surface-2); text-align: left;
-  transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
-  animation: evrowin var(--dur) var(--ease-out) both;
-}
-.ideacard[role='button'] { cursor: pointer; }
-@media (hover: hover) and (pointer: fine) {
-  .ideacard[role='button']:hover { border-color: var(--hairline-strong); background: var(--surface-3); transform: translateY(-1px); }
-  .ideacard[role='button']:hover .ideacard__chev { transform: translateX(2px); color: var(--text-muted); }
-  .ideacard[role='button']:hover .ideacard__replay { opacity: 1; }
-}
-.ideacard[role='button']:active { transform: scale(0.985); }
-.ideacard:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-wash); }
-/* entrance stagger — capped at the 5th so a long tail doesn't crawl in */
-.ideacard:nth-child(1) { animation-delay: 0ms; }
-.ideacard:nth-child(2) { animation-delay: 45ms; }
-.ideacard:nth-child(3) { animation-delay: 90ms; }
-.ideacard:nth-child(4) { animation-delay: 135ms; }
-.ideacard:nth-child(5) { animation-delay: 180ms; }
-.ideacard:nth-child(n+6) { animation-delay: 200ms; }
-.ideacard__cluster { display: flex; flex-direction: column; align-items: center; gap: 6px; padding-top: 1px; }
-.ideacard__body { min-width: 0; display: flex; flex-direction: column; gap: 7px; }
-.ideacard__topline { display: flex; align-items: flex-start; gap: 10px; }
-.ideacard__headline { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; color: var(--text); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.ideacard__replay { height: 26px; padding: 0 10px; font-size: 11.5px; flex-shrink: 0; opacity: 0.55; transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
-.ideacard__replay:active { transform: scale(0.97); }
-.ideacard__stance { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
-.ideacard__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 11px; color: var(--text-faint); }
-.ideacard__src { color: var(--text-muted); }
-.ideacard__nextplain { font-size: 11.5px; margin: 4px 0 2px; }
-.ideacard__nextlabel { color: var(--text-muted); }
-.ideacard__nextlabel--overdue { color: var(--bad); }
-.ideacard__nextlabel--await { font-style: italic; color: var(--text-faint); }
-.ideacard__nextmetric { display: block; color: var(--text); font-weight: 500; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ideacard__note { font-size: 11.5px; color: var(--text-faint); font-style: italic; line-height: 1.45; }
-.ideacard__chev { align-self: center; font-size: 17px; color: var(--text-faint); transition: transform var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
-.ideacard--archived { opacity: 0.82; grid-template-columns: 32px 1fr; }
-.ideacard--archived .ideacard__body { gap: 4px; }
-
-/* Soft-delete control — a quiet ✕ that surfaces on card hover (like Replay), never competing with the
-   headline at rest. GPU-only (opacity + transform), custom ease-out, keyboard-reachable, and it warms to
-   the danger colour only on direct hover so the intent reads without shouting. Hide is reversible (Undo
-   toast + Hidden tray), so one click is enough — no destructive confirm. */
-.ideacard__hide {
-  flex-shrink: 0; align-self: flex-start;
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 26px; height: 26px; padding: 0; margin: -1px -3px -1px 0;
-  border: 1px solid transparent; border-radius: var(--r-sm);
-  background: transparent; color: var(--text-faint); cursor: pointer;
-  opacity: 0;
-  transition: opacity var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out),
-              background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out),
-              transform var(--dur-fast) var(--ease-out);
-}
-@media (hover: hover) and (pointer: fine) {
-  .ideacard:hover .ideacard__hide { opacity: 0.55; }
-  .ideacard__hide:hover { opacity: 1; color: var(--bad); background: color-mix(in srgb, var(--bad) 12%, transparent); border-color: color-mix(in srgb, var(--bad) 26%, transparent); }
-}
-/* touch / keyboard: always reachable (no hover to reveal it) */
-@media (hover: none), (pointer: coarse) { .ideacard__hide { opacity: 0.55; } }
-.ideacard__hide:focus-visible { outline: none; opacity: 1; color: var(--bad); box-shadow: 0 0 0 2px var(--accent-wash); }
-.ideacard__hide:active { transform: scale(0.92); }
-@media (prefers-reduced-motion: reduce) { .ideacard__hide { transition: opacity var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); } .ideacard__hide:active { transform: none; } }
-
-/* Hidden tray cards — muted, compact, single-column (no dial, no chevron): they're out of the book but
-   on record, one click from restore. */
-.ideacard--hidden { opacity: 0.7; grid-template-columns: 1fr; }
-.ideacard--hidden .ideacard__body { gap: 4px; }
-
-/* skeleton — three placeholder cards swept by a transform-only sheen (compositor-friendly) */
-.ideacard--skeleton { animation: none; align-items: center; }
+/* skeleton pieces — swept by a transform-only sheen (compositor-friendly) */
 .skel { position: relative; overflow: hidden; border-radius: var(--r-sm); background: var(--surface-3); }
 .skel::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--text-faint) 16%, transparent), transparent); animation: evshimmer 1.4s var(--ease) infinite; }
 .skel--dial { width: 38px; height: 38px; border-radius: 50%; }
 .skel--line { height: 12px; margin-bottom: 8px; }
-.skel--bar { height: 8px; width: 60%; }
 .skel--w70 { width: 70%; }
 .skel--w45 { width: 45%; }
-@media (prefers-reduced-motion: reduce) {
-  .ideacard { animation: none; }
-  .ideacard[role='button']:hover, .ideacard[role='button']:active { transform: none; }
-  .ideacard[role='button']:hover .ideacard__chev { transform: none; }
-  .skel::after { animation: none; }
-}
+@media (prefers-reduced-motion: reduce) { .skel::after { animation: none; } }
 
 /* ---- Phase 3 conviction loop: one "book health" row (momentum + track record), then each card ---- */
 .bookhealth { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; padding: 10px 14px; border: 1px solid var(--hairline); border-radius: var(--r-md); background: var(--surface-2); font-size: 11.5px; color: var(--text-muted); animation: evrowin var(--dur) var(--ease-out) both; }
@@ -1975,7 +1890,7 @@ a { color: inherit; }
 .conv__due { flex-shrink: 0; color: var(--text-muted); font-weight: 600; }
 .conv__flag { font-size: 9.5px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; padding: 2px 7px; border-radius: var(--r-pill); flex: none; }
 .conv__flag--stale { color: var(--bad); border: 1px solid color-mix(in srgb, var(--bad) 45%, transparent); }
-.conv__flag--insuff { color: var(--text-muted); border: 1px solid var(--hairline-strong); }
+.conv__flag--insuff, .conv__flag--quiet { color: var(--text-muted); border: 1px solid var(--hairline-strong); }
 .conv__archived-note { font-size: 11.5px; color: var(--text-faint); font-style: italic; }
 .conv__why { flex-basis: 100%; font-size: 11.5px; color: var(--text-muted); line-height: 1.5; }
 /* only a living, climbing idea's dot breathes (opacity only) */
@@ -2028,7 +1943,6 @@ a { color: inherit; }
 @media (hover: hover) and (pointer: fine) { .archived__head:hover { color: var(--text-muted); } }
 .archived__chev { display: inline-block; transition: transform var(--dur-fast) var(--ease-out); }
 .archived__chev[data-open='true'] { transform: rotate(90deg); }
-.archived__list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
 
 /* still shared with the live scanner feed (LiveFeed) — kept after the funnel was removed */
 .plane__empty { color: var(--text-faint); font-size: 11.5px; padding: 14px 4px; }

@@ -1289,6 +1289,8 @@ interface State {
   restoreConviction: (thesisId: string) => Promise<void>
   hideIdea: (signalId: string) => Promise<void>
   restoreIdea: (signalId: string) => Promise<void>
+  /** Hide several ideas in one go: the tracked-ideas list's "Gone stale" group. One Undo brings them back. */
+  hideIdeas: (signalIds: string[]) => Promise<void>
   scRebuildBoard: () => Promise<void>
   setStopListOpen: (open: boolean) => void
   stopEverything: () => Promise<void>
@@ -1920,6 +1922,47 @@ async function verifyScopedRerunCapability(
   return planOrigin
 }
 
+// Hide ideas from the live book, or bring them back. Optimistic: the rows leave (or return) at once, one
+// message says what happened with one Undo, and the board is then read again from the server, which also
+// puts back any idea whose call failed. The calls go one after another on purpose: each appends one
+// override and rebuilds the board on the server, and those must not race each other.
+async function setIdeasHidden(set: (fn: (s: State) => Partial<State>) => void, get: () => State, signalIds: string[], hide: boolean): Promise<void> {
+  const ids = [...new Set(signalIds)]
+  if (!ids.length) return
+  if (get().staticMode) return get().setToast({ msg: 'Read-only showcase — actions run on your machine via npm run dev', tone: 'info' })
+  if (HARD_DOWN.has(get().health)) return get().setToast({ msg: 'Engine offline — try again once it reconnects.', tone: 'info' })
+  const mark = (which: string[], hidden: boolean) => {
+    const w = new Set(which)
+    set((s) => ({ scBoard: s.scBoard ? { ...s.scBoard, signals: s.scBoard.signals.map((sig) => (w.has(sig.signal_id) && !!sig.hidden !== hidden ? { ...sig, hidden } : sig)) } : s.scBoard }))
+  }
+  mark(ids, hide)
+  const done: string[] = []
+  const failed: string[] = []
+  let why = ''
+  for (const id of ids) {
+    try {
+      await api.hideSignal(id, hide ? 'hide' : 'restore')
+      done.push(id)
+    } catch (e: any) {
+      failed.push(id)
+      why ||= e?.message || ''
+    }
+    // a board poll can land mid-way with the server's half-done view: keep what was asked for on screen
+    mark(ids.filter((x) => !failed.includes(x)), hide)
+  }
+  mark(failed, !hide)
+  const n = (k: number) => (k === 1 ? 'Idea' : `${k} ideas`)
+  if (failed.length) {
+    const verb = hide ? 'hide' : 'restore'
+    get().setToast({ msg: ids.length === 1 ? why || `Could not ${verb} the idea` : `Could not ${verb} ${failed.length} of ${ids.length} ideas`, tone: 'bad' })
+  } else if (hide) {
+    get().setToast({ msg: `${n(done.length)} hidden from your book`, tone: 'info', action: { label: 'Undo', onClick: () => void setIdeasHidden(set, get, done, false) } })
+  } else {
+    get().setToast({ msg: `${n(done.length)} restored to your book`, tone: 'good' })
+  }
+  await get().scRefreshBoard()
+}
+
 export const useStore = create<State>((set, get) => ({
   connected: true,
   health: 'connecting',
@@ -2082,7 +2125,7 @@ export const useStore = create<State>((set, get) => ({
   pipelinesError: null,
   dlFilters: emptyDlFilters(),
   scBookFilters: emptyBookFilters(),
-  scBookSort: 'rank',
+  scBookSort: 'checkpoint', // by check date: the most overdue first, then the soonest
   scBookArchivedOpen: false,
   scThesisDetail: null,
   scSelectedEvent: null,
@@ -6678,35 +6721,12 @@ export const useStore = create<State>((set, get) => ({
     }
   },
 
-  // Soft-delete: hide one idea from the live book (an append-only override; the engine's ledger/run are
-  // untouched, so it's reversible). Optimistic — the card leaves at once — with an inline Undo, and the
-  // board is reconciled from the server after, which also un-does the optimistic hide if the call failed.
-  hideIdea: async (signalId) => {
-    if (get().staticMode) return get().setToast({ msg: 'Read-only showcase — actions run on your machine via npm run dev', tone: 'info' })
-    if (HARD_DOWN.has(get().health)) return get().setToast({ msg: 'Engine offline — try again once it reconnects.', tone: 'info' })
-    set((s) => ({ scBoard: s.scBoard ? { ...s.scBoard, signals: s.scBoard.signals.map((sig) => (sig.signal_id === signalId ? { ...sig, hidden: true } : sig)) } : s.scBoard }))
-    try {
-      await api.hideSignal(signalId, 'hide')
-      get().setToast({ msg: 'Idea hidden from your book', tone: 'info', action: { label: 'Undo', onClick: () => void get().restoreIdea(signalId) } })
-    } catch (e: any) {
-      set((s) => ({ scBoard: s.scBoard ? { ...s.scBoard, signals: s.scBoard.signals.map((sig) => (sig.signal_id === signalId ? { ...sig, hidden: false } : sig)) } : s.scBoard }))
-      get().setToast({ msg: e?.message || 'Could not hide the idea', tone: 'bad' })
-    }
-    await get().scRefreshBoard()
-  },
-  restoreIdea: async (signalId) => {
-    if (get().staticMode) return get().setToast({ msg: 'Read-only showcase — actions run on your machine via npm run dev', tone: 'info' })
-    if (HARD_DOWN.has(get().health)) return get().setToast({ msg: 'Engine offline — try again once it reconnects.', tone: 'info' })
-    set((s) => ({ scBoard: s.scBoard ? { ...s.scBoard, signals: s.scBoard.signals.map((sig) => (sig.signal_id === signalId ? { ...sig, hidden: false } : sig)) } : s.scBoard }))
-    try {
-      await api.hideSignal(signalId, 'restore')
-      get().setToast({ msg: 'Idea restored to your book', tone: 'good' })
-    } catch (e: any) {
-      set((s) => ({ scBoard: s.scBoard ? { ...s.scBoard, signals: s.scBoard.signals.map((sig) => (sig.signal_id === signalId ? { ...sig, hidden: true } : sig)) } : s.scBoard }))
-      get().setToast({ msg: e?.message || 'Could not restore the idea', tone: 'bad' })
-    }
-    await get().scRefreshBoard()
-  },
+  // Soft-delete: hide ideas from the live book (one append-only override per idea; the engine's ledger and
+  // run folders are untouched, so it is reversible from the Hidden tray). One idea and a whole group (the
+  // list's "Gone stale") take the same path: see setIdeasHidden.
+  hideIdea: (signalId) => setIdeasHidden(set, get, [signalId], true),
+  restoreIdea: (signalId) => setIdeasHidden(set, get, [signalId], false),
+  hideIdeas: (signalIds) => setIdeasHidden(set, get, signalIds, true),
   // Force a server-side board rebuild from the live ledger (picks up runs that finished since the last
   // snapshot), then swap in the fresh board. Falls back to a plain re-read if the rebuild endpoint fails.
   scRebuildBoard: async () => {
