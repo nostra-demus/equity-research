@@ -294,7 +294,7 @@ function Desk({ swarmId, board, trusted, refreshCommand, loadedAt, refreshFailur
           <ThemeSourcesView board={board} groups={groups} counts={counts} refreshCommand={refreshCommand} />
         ) : theme ? (
           <ThemeReader
-            key={theme.theme_id} board={board} theme={theme} number={themeIndex + 1} tally={tallies.get(theme.theme_id)!}
+            key={theme.theme_id} board={board} theme={theme} number={themeIndex + 1} tally={tallies.get(theme.theme_id)!} numbers={numbers} tallies={tallies}
             previous={board.themes[themeIndex - 1] ?? null} next={board.themes[themeIndex + 1] ?? null}
             onOpenTheme={openTheme} onOpenHype={() => setPane({ kind: 'hype' })} onOpenSources={() => setPane({ kind: 'sources' })}
           />

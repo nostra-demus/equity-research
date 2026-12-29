@@ -422,4 +422,26 @@ for job_id, display_name in zip(
     assert f"  {job_id}:\n" in ci
     assert f"    name: {display_name}\n" in ci
 
+# A release job may spread its work over helper jobs. Then it must gather every one of them, and it must run
+# even when one failed: a required job that is skipped counts as a pass on a pull request.
+release_jobs = ("ui-server", "eval-contracts", "tools-tests", "ui-web", "edge")
+jobs = {
+    match[1]: match[2]
+    for match in re.finditer(r"^  ([a-z][a-z-]*):\n((?:(?:    .*)?\n)+)", ci[ci.index("\njobs:\n") + 7 :], re.M)
+}
+assert set(release_jobs) <= set(jobs), sorted(jobs)
+gathered: set[str] = set()
+for job_id in release_jobs:
+    needs = re.search(r"^    needs: \[?([a-z, -]+)\]?$", jobs[job_id], re.M)
+    if needs is None:
+        assert "    if:" not in jobs[job_id].split("    steps:")[0], job_id
+        continue
+    parts = needs[1].split(", ")
+    assert "    if: always()\n" in jobs[job_id], job_id
+    results = " ".join("${{ needs.%s.result }}" % part for part in parts)
+    assert f'run: test "{results}" = ' in jobs[job_id], job_id
+    assert " ".join(["success"] * len(parts)) == re.search(r'" = "?([a-z ]+)"?$', jobs[job_id], re.M)[1], job_id
+    gathered |= set(parts)
+assert gathered == set(jobs) - set(release_jobs), "a job no release job waits for could fail unnoticed"
+
 print("test-deploy-push-ci.py: exact push, five jobs, data drift, token safety, and audit ledger passed")

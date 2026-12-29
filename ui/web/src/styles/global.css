@@ -103,6 +103,7 @@ a { color: inherit; }
 .barmenu__rule { height: 1px; margin: 5px 4px; background: var(--hairline); }
 .barmenu__statusrow { display: flex; align-items: center; min-height: 35px; padding: 4px 7px; }
 .barmenu__statusrow > * { width: 100%; }
+.barmenu__note { margin: 5px 3px 4px; color: var(--text-muted); font-size: 11px; line-height: 1.45; }
 .barmenu__statusrow .autoscan, .barmenu__statusrow .diagpill { justify-content: flex-start; width: 100%; border: 0; background: transparent; }
 .barmenu__statusrow .readiness__label { padding: 0 5px; }
 .barmenu__statusrow--provider { overflow: visible; }

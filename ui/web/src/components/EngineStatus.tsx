@@ -3,8 +3,10 @@ import { useStore } from '../lib/store'
 import type { DeploymentLag, HealthState, MarketFeedStatus } from '../lib/types'
 
 // Two presentational pieces, both reading the heartbeat `health` from the store (logic lives there):
-//  - EngineStatusPill: the detailed indicator inside the top-bar status menu
-//  - OfflineBanner:     the unmissable full-width strip when something is wrong (mounted in App)
+//  - EngineStatusPill: the detailed indicator inside the top-bar status menu, and the only place our own
+//                      upkeep (a stuck update, a price feed that stopped) gets explained
+//  - OfflineBanner:    the full-width strip for when this person cannot use the cockpit (mounted in App):
+//                      engine offline, no connection, sign-in expired. Nothing else (DESIGN.md §4)
 
 type PillMeta = { label: string; color: string; pulse?: boolean }
 const PILL: Record<HealthState, PillMeta> = {
@@ -24,16 +26,9 @@ export function EngineStatusPill() {
   const staticMode = useStore((s) => s.staticMode)
   const checkNow = useStore((s) => s.checkHealthNow)
   if (staticMode) return null // read-only showcase has no live engine to be offline
-  const lag = health === 'online' && deploymentLag ? deploymentLagBanner(deploymentLag) : null
-  const feed = health === 'online' ? marketFeedBanner(marketFeed) : null
-  // A real outage/update always outranks a stale benchmark feed — the feed is a data-quality note about
-  // one series, not a reason to stop showing the engine as live.
-  const m = lag
-    ? { label: lag.pill, color: 'var(--accent)', pulse: lag.activity !== 'blocked' }
-    : feed
-      ? { label: feed.pill, color: 'var(--accent)', pulse: false }
-      : PILL[health]
-  return (
+  const note = upkeepNote({ health, deploymentLag, marketFeed })
+  const m: PillMeta = note ? { label: note.pill, color: 'var(--accent)' } : PILL[health]
+  const pill = (
     <button className="estatus" onClick={() => checkNow()} title={health === 'updating'
       ? 'Update pending. Existing runs continue. Full runs and saved Continue requests can queue.'
       : 'Engine connection — click to re-check'}>
@@ -41,10 +36,10 @@ export function EngineStatusPill() {
       <span className="estatus__label">{m.label}</span>
     </button>
   )
+  return note ? <div>{pill}<p className="barmenu__note">{note.body}</p></div> : pill
 }
 
-type BannerMeta = { title: string; body: string; cta: 'retry' | 'reload' | 'refresh'; activity?: 'checking' | 'blocked'; pill?: string }
-type LagBanner = BannerMeta & { pill: string }
+type BannerMeta = { title: string; body: string; cta: 'retry' | 'reload' }
 const BANNER: Partial<Record<HealthState, BannerMeta>> = {
   'engine-offline': {
     title: 'Engine offline',
@@ -63,59 +58,58 @@ const BANNER: Partial<Record<HealthState, BannerMeta>> = {
   },
 }
 
-// The watcher republishes its baseline `observed` record at the top of every two-minute tick, before it
-// classifies the delta. A health poll that lands inside that one tick is not a delay; only a wait that
-// outlives a whole tick is. (Specific blockers below are never held back by this grace.)
-export const DEPLOYMENT_LAG_GRACE_MS = 3 * 60_000
+type Note = { pill: string; body: string }
 
-export function deploymentLagBanner(lag: DeploymentLag, now = Date.now()): LagBanner | null {
-  const waited = now - lag.pendingSince
-  const minutes = Math.max(1, Math.floor(waited / 60_000))
-  const age = minutes < 60 ? `${minutes} minute${minutes === 1 ? '' : 's'}` : fmtDuration(waited)
+// Every merge to main waits for main's checks, the watcher's next tick, and a build before it is live. That
+// is the release working, and nobody using the cockpit can act on it, so an update says nothing at all until
+// it has waited far longer than a healthy one ever takes. Only then does the status menu name what is stuck.
+export const UPDATE_STUCK_MS = 30 * 60_000
+
+export function stuckUpdateNote(lag: DeploymentLag | null, now = Date.now()): Note | null {
+  const waited = lag ? now - lag.pendingSince : 0
+  if (!lag || waited < UPDATE_STUCK_MS) return null
+  const wait = `The app works normally, but its newest version has waited ${fmtDuration(waited)}.`
   switch (lag.reason) {
     case 'dirty_nondata':
-      return { title: 'Production update blocked', body: `Main has waited ${age}. Production has unexpected local files; move them outside the production folder, then refresh this status.`, cta: 'refresh', activity: 'blocked', pill: 'Live · update blocked' }
+      return { pill: 'Live · update blocked', body: `${wait} The production folder has unexpected local files; move them out of it.` }
     case 'local_diverged':
-      return { title: 'Production update blocked', body: `The engine is live. This release has waited ${age} for local commits to reach main.`, cta: 'refresh', activity: 'blocked', pill: 'Live · update blocked' }
+      return { pill: 'Live · update blocked', body: `${wait} The production folder has local commits that have not reached main.` }
     case 'build_failed':
-      return { title: 'Production update failed', body: `Main has waited ${age}. The production build failed and needs a code fix before it can continue.`, cta: 'refresh', activity: 'blocked', pill: 'Live · update failed' }
+      return { pill: 'Live · update failed', body: `${wait} Its build failed and needs a code fix.` }
     case 'audit_pending':
       // The release itself installed; what is stuck is its audit record. Say so plainly — a person has to
       // repair it, and nothing will install after it until they do.
-      return { title: 'Production update needs a repair', body: `The last update installed, but its audit record could not be written. Nothing more installs until this is repaired; main has waited ${age}.`, cta: 'refresh', activity: 'blocked', pill: 'Live · needs repair' }
+      return { pill: 'Live · update needs a repair', body: `${wait} The last update installed, but its audit record could not be written. Nothing more installs until that is repaired.` }
     case 'ci_not_green':
-      return { title: 'Production update waiting for checks', body: `Main has waited ${age}. One or more required checks have not passed; inspect the main checks, then refresh this status.`, cta: 'refresh', activity: 'checking', pill: 'Live · update waiting' }
+      return { pill: 'Live · update waiting', body: `${wait} The checks on main are not confirmed as passed.` }
     default:
-      if (waited < DEPLOYMENT_LAG_GRACE_MS) return null
-      return { title: 'Production update delayed', body: `Main has waited ${age} to reach production. The engine is still live; refresh to read the watcher's latest status.`, cta: 'refresh', activity: 'checking', pill: 'Live · update delayed' }
+      return { pill: 'Live · update delayed', body: wait }
   }
 }
 
 // The benchmark feed's own health — ui/server/src/market-feed-health.ts judges it from the files the
-// engine can actually read, not from whether the doer machine's refresh timer merely says it ran. Every
-// way that timer can fail was quiet before this: an empty benchmark line in one chart was the only
-// symptom, and nobody watches a chart caption. This is a data-quality note about ONE series, so it is
-// always the lowest-priority banner — a real outage or a pending update says so first.
-type FeedBanner = BannerMeta & { pill: string }
-export function marketFeedBanner(feed: MarketFeedStatus | null): FeedBanner | null {
+// engine can actually read, not from whether the doer machine's refresh timer merely says it ran. It is a
+// data-quality note about ONE series, so it lives in the menu too; the portfolio's own comparison says
+// which close it was measured to.
+export function marketFeedNote(feed: MarketFeedStatus | null): Note | null {
   if (!feed || feed.state === 'healthy') return null
   return {
-    title: feed.state === 'missing' ? 'Benchmark feed missing' : 'Benchmark feed stale',
-    body: feed.detail,
-    cta: 'refresh',
-    pill: feed.state === 'missing' ? 'Live · feed missing' : 'Live · feed stale',
+    pill: feed.state === 'missing' ? 'Live · index prices missing' : 'Live · index prices old',
+    body: `The app works normally, but the index prices your portfolio is compared with are ${feed.state === 'missing' ? 'missing' : 'out of date'}. ${feed.detail}`,
   }
+}
+
+/** The one thing worth a quiet word while the engine is up, or null. An outage or an update being installed
+ *  speaks for itself, and a stuck update outranks one old series. */
+export function upkeepNote(s: { health: HealthState; deploymentLag: DeploymentLag | null; marketFeed: MarketFeedStatus | null }): Note | null {
+  return s.health === 'online' ? stuckUpdateNote(s.deploymentLag) ?? marketFeedNote(s.marketFeed) : null
 }
 
 export function OfflineBanner() {
   const health = useStore((s) => s.health)
-  const deploymentLag = useStore((s) => s.deploymentLag)
-  const marketFeed = useStore((s) => s.marketFeed)
   const staticMode = useStore((s) => s.staticMode)
   const checkNow = useStore((s) => s.checkHealthNow)
-  const lagInfo = health === 'online' && deploymentLag ? deploymentLagBanner(deploymentLag) : null
-  const feedInfo = health === 'online' ? marketFeedBanner(marketFeed) : null
-  const info = staticMode ? null : BANNER[health] ?? lagInfo ?? feedInfo
+  const info = staticMode ? null : BANNER[health]
   if (!info) return null // online/connecting/reconnecting -> no banner (React unmounts it instantly)
   return (
     <div className="offlinebar" role="alert" aria-live="polite">
@@ -125,11 +119,6 @@ export function OfflineBanner() {
       <span className="offlinebar__spacer" />
       {info.cta === 'reload' ? (
         <button className="btn btn--ghost offlinebar__btn" onClick={() => location.reload()}>Reload</button>
-      ) : info.cta === 'refresh' ? (
-        <>
-          <span className="offlinebar__retry">{info.activity === 'blocked' ? 'blocked' : 'checking…'}</span>
-          <button className="btn btn--ghost offlinebar__btn" onClick={() => checkNow()}>Refresh status</button>
-        </>
       ) : (
         <>
           <span className="offlinebar__retry"><span className="pulsedot" />retrying…</span>

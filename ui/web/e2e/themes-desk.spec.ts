@@ -49,21 +49,24 @@ test('themes in the left bar, one theme at a time, with gainers, losers, named c
   const tally = themeTally(second, board.sources)
   await expect(reader.getByText(`${tally.sources} sources: ${tally.publicMarket} public-market`, { exact: false })).toBeVisible()
 
-  // Who gains and who loses: both sides, every sub-sector the board names, inference said plainly.
-  const gains = reader.locator('.treader__side--beneficiary')
-  const loses = reader.locator('.treader__side--harmed')
-  await expect(gains.getByRole('heading', { name: /Likely to gain/ })).toBeVisible()
-  await expect(loses.getByRole('heading', { name: /Likely to lose/ })).toBeVisible()
-  await expect(gains.locator('.treader__sub')).toHaveCount(second.sectors.filter((r) => r.side === 'beneficiary').length)
-  await expect(loses.locator('.treader__sub')).toHaveCount(second.sectors.filter((r) => r.side === 'harmed').length)
+  // Who gains and who loses, as a map: losers left of the centre line and gainers right of it, every
+  // industry the board names drawn once, inference said plainly.
+  const map = reader.locator('#treader-sectors .smap')
+  await expect(map.getByRole('heading', { name: /Likely to gain/ })).toBeVisible()
+  await expect(map.getByRole('heading', { name: /Likely to lose/ })).toBeVisible()
+  await expect(map.locator('.smap__side--gain .smap__item')).toHaveCount(second.sectors.filter((r) => r.side === 'beneficiary').length)
+  await expect(map.locator('.smap__side--lose .smap__item')).toHaveCount(second.sectors.filter((r) => r.side === 'harmed').length)
   const inferred = second.sectors.filter((r) => r.basis === 'inference').length
-  await expect(reader.locator('#treader-sectors .treader__inference')).toHaveCount(inferred)
+  await expect(map.locator('.treader__inference')).toHaveCount(inferred)
+  await expect(map.locator('.smap__lane')).toHaveCount(new Set(second.sectors.map((r) => r.sector)).size)
 
-  // Companies: only the ones the sources name.
+  // Companies: only the ones the sources name, each filed under a sector.
   const companies = reader.locator('#treader-companies')
   if (second.companies.length) {
+    await expect(companies.getByRole('columnheader')).toHaveText(['Company', 'Sector', 'Side', 'Why the source names it', 'Named by'])
     await expect(companies.locator('tbody tr')).toHaveCount(second.companies.length)
     await expect(companies.getByText(second.companies[0].name, { exact: true })).toBeVisible()
+    await expect(companies.locator('tbody tr').first().locator('.treader__cosectorname')).toHaveText(second.companies[0].sector!)
   } else {
     await expect(companies.getByText('None of the sources read names a company', { exact: false })).toBeVisible()
   }
@@ -83,6 +86,14 @@ test('themes in the left bar, one theme at a time, with gainers, losers, named c
   }
   if (tally.venture) await expect(views.getByText('do not count toward this theme', { exact: false })).toBeVisible()
 
+  // The page has these sections and no others. The board still records what would change a theme, but
+  // that section was taken off the page at the owner's request.
+  await expect(reader.getByRole('navigation', { name: 'Sections of this theme' }).getByRole('button'))
+    .toHaveText(['What is changing', 'Who gains, who loses', 'Companies named', 'Who says what', 'Hype cycle'])
+  await expect(reader.getByRole('heading', { name: 'What would change it' })).toHaveCount(0)
+  expect(second.what_would_change_it.length).toBeGreaterThan(0)
+  await expect(reader.getByText(second.what_would_change_it[0].trigger)).toHaveCount(0)
+
   // One theme to the next from the bottom of the page.
   const third = board.themes[2]
   await reader.locator('.treader__pager').getByRole('button', { name: new RegExp(third.title.slice(0, 20).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) }).click()
@@ -97,6 +108,185 @@ test('themes in the left bar, one theme at a time, with gainers, losers, named c
   // The choice survives a reload.
   await page.reload()
   await expect(page.getByRole('article').getByRole('heading', { level: 2 })).toHaveText(third.title)
+})
+
+test('the gain and lose map reads without colour, opens its reasons, and is tied both ways to the companies table', async ({ page, context }) => {
+  await serveBoard(context, () => ({ json: okRead }))
+  await page.goto('/e2e/themes.html')
+  const reader = page.getByRole('article')
+  const theme = board.themes[0]
+  await expect(reader.getByRole('heading', { level: 2 })).toHaveText(theme.title)
+  const map = reader.locator('#treader-sectors .smap')
+
+  // A sector with industries on both sides is one band across the centre line, and says so in words.
+  const both = [...new Set(theme.sectors.map((r) => r.sector))]
+    .filter((sector) => new Set(theme.sectors.filter((r) => r.sector === sector).map((r) => r.side)).size === 2)
+  expect(both.length).toBeGreaterThan(0)
+  const band = map.getByRole('region', { name: `${both[0]}: on both sides` })
+  await expect(band.locator('.smap__both')).toHaveText('on both sides')
+  await expect(band.locator('.smap__side--gain .smap__item')).toHaveCount(theme.sectors.filter((r) => r.sector === both[0] && r.side === 'beneficiary').length)
+  await expect(band.locator('.smap__side--lose .smap__item')).toHaveCount(theme.sectors.filter((r) => r.sector === both[0] && r.side === 'harmed').length)
+
+  // The bar is one block for each source that says it, and the count is printed beside it.
+  const said = theme.sectors.findIndex((r) => r.basis === 'source')
+  const saidBy = new Set(theme.sectors[said].source_refs).size
+  const row = map.locator(`[data-row="row-${said}"]`)
+  await expect(row.locator('.smap__blocks i')).toHaveCount(saidBy)
+  await expect(row.locator('.smap__count')).toHaveText(String(saidBy))
+  await expect(row.getByRole('button', { expanded: false })).toContainText(theme.sectors[said].sub_sector)
+
+  // A row opens its reason and who said it. One control opens and closes them all.
+  await expect(map.getByText(theme.sectors[said].mechanism)).toHaveCount(0)
+  await row.locator('.smap__row').click()
+  await expect(row.locator('.smap__row')).toHaveAttribute('aria-expanded', 'true')
+  await expect(row.getByText(theme.sectors[said].mechanism)).toBeVisible()
+  await expect(row.locator('.treader__basis')).toContainText('Said by')
+  await map.getByRole('button', { name: 'Show every reason' }).click()
+  await expect(map.locator('.smap__why')).toHaveCount(theme.sectors.length)
+  await map.getByRole('button', { name: 'Hide the reasons' }).click()
+  await expect(map.locator('.smap__why')).toHaveCount(0)
+
+  // A company on the map takes the reader to its line in the table.
+  const tied = theme.companies.findIndex((c) => c.sub_sector)
+  expect(tied).toBeGreaterThanOrEqual(0)
+  const company = theme.companies[tied]
+  const tableRow = reader.locator(`#treader-companies [data-company="${tied}"]`)
+  await map.getByRole('button', { name: new RegExp(`^${company.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}: `) }).click()
+  await expect(tableRow).toHaveClass(/treader__corow--target/)
+  await expect(tableRow).toBeInViewport()
+
+  // And its sector in the table goes back up to the industry on the map, with the reason open.
+  await expect(tableRow.locator('.treader__cosectorname')).toHaveText(company.sector!)
+  await tableRow.getByRole('button', { name: new RegExp(company.sub_sector!.slice(0, 12).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) }).click()
+  const mapRow = map.locator('.smap__item--target')
+  await expect(mapRow).toHaveCount(1)
+  await expect(mapRow.locator('.smap__name')).toContainText(company.sub_sector!)
+  await expect(mapRow.locator('.smap__why')).toBeVisible()
+  await expect(mapRow).toBeInViewport()
+  await expect(tableRow).not.toHaveClass(/treader__corow--target/)
+})
+
+test('an inference on the map is a hollow block with no count, and a board from before companies were filed still reads', async ({ page, context }) => {
+  // The same board, as an older refresh would have written it: no sector on any company.
+  const older = structuredClone(rawBoard)
+  for (const t of older.themes) for (const c of t.companies) { delete c.sector; delete c.sub_sector }
+  await serveBoard(context, () => ({ json: { ...okRead, board: older } }))
+  await page.goto('/e2e/themes.html')
+  const bar = page.getByRole('navigation', { name: 'Investor themes' })
+  const reader = page.getByRole('article')
+  const index = board.themes.findIndex((t) => t.sectors.some((r) => r.basis === 'inference' && r.source_refs.length > 0) && t.companies.length > 0)
+  expect(index).toBeGreaterThanOrEqual(0)
+  const theme = board.themes[index]
+  await bar.getByRole('listitem').nth(index).getByRole('button').click()
+  await expect(reader.getByRole('heading', { level: 2 })).toHaveText(theme.title)
+
+  // Our own reasoning never draws a solid block, even when it builds on a source: no source said it.
+  const map = reader.locator('#treader-sectors .smap')
+  const inferredAt = theme.sectors.findIndex((r) => r.basis === 'inference' && r.source_refs.length > 0)
+  const row = map.locator(`[data-row="row-${inferredAt}"]`)
+  await expect(row.locator('.smap__blocks--none i')).toHaveCount(1)
+  await expect(row.locator('.smap__blocks--gain, .smap__blocks--lose')).toHaveCount(0)
+  await expect(row.locator('.smap__count')).toHaveText('')
+  await expect(row.locator('.treader__inference')).toHaveText('Our inference')
+  await row.locator('.smap__row').click()
+  await expect(row.locator('.treader__basis')).toContainText('Not stated by a source')
+
+  // Without a filing the table says so, ties nothing to the map, and the map shows no company.
+  const table = reader.locator('#treader-companies')
+  await expect(table.locator('tbody tr')).toHaveCount(theme.companies.length)
+  await expect(table.locator('tbody tr').first().locator('.treader__cosector')).toHaveText('Not filed')
+  await expect(table.locator('.treader__cosub')).toHaveCount(0)
+  await expect(map.locator('.smap__chips')).toHaveCount(0)
+})
+
+test('the "Hype cycle" button on a theme lands on the curve itself, with that theme pointed out', async ({ page, context }) => {
+  await serveBoard(context, () => ({ json: okRead }))
+  await page.goto('/e2e/themes.html')
+  const reader = page.getByRole('article')
+  const first = board.themes[0]
+  await expect(reader.getByRole('heading', { level: 2 })).toHaveText(first.title)
+
+  await reader.getByRole('navigation', { name: 'Sections of this theme' }).getByRole('button', { name: 'Hype cycle' }).click()
+  const section = reader.locator('#treader-hype')
+  const plot = section.locator('.hype__plot')
+  await expect(plot).toBeInViewport({ ratio: 0.9 }) // the picture, not just the words, is what the click shows
+
+  // This theme is the one filled, labelled marker; every other theme is a plain marker.
+  const current = plot.locator('.hype__marker--current')
+  await expect(current).toHaveCount(1)
+  await expect(current).toContainText('1')
+  await expect(current.locator('.hype__pin')).toHaveText('This theme')
+  await expect(current).toBeInViewport()
+  await expect(current).toHaveAttribute('aria-label', new RegExp(`^This theme, number 1: ${first.title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`))
+  await expect(plot.locator('.hype__marker--other')).toHaveCount(board.themes.length - 1)
+  await expect(plot.locator('.hype__marker')).toHaveCount(board.themes.length)
+  await expect(plot.locator('.hype__phase--current')).toHaveText('Trough of disillusionment')
+  await expect(section.locator('.hype__lane')).toHaveCount(0) // Gartner's own technologies stay on the all-themes view
+
+  // It sits on the curve where the board places it: the trough is the lowest marker, right of the peak.
+  const box = async (sel: string) => (await plot.locator(sel).first().boundingBox())!
+  const mine = await box('.hype__marker--current')
+  const others = await Promise.all((await plot.locator('.hype__marker--other').all()).map(async (m) => ({ label: (await m.getAttribute('aria-label')) ?? '', b: (await m.boundingBox())! })))
+  const peak = others.find((o) => o.label.includes('Peak of inflated expectations'))!
+  const plateau = others.find((o) => o.label.includes('Plateau of productivity'))!
+  expect(peak.b.x).toBeLessThan(mine.x)
+  expect(plateau.b.x).toBeGreaterThan(mine.x)
+  expect(mine.y + mine.height / 2).toBeGreaterThan(peak.b.y + peak.b.height / 2)
+  expect(mine.y + mine.height / 2).toBeGreaterThan(plateau.b.y + plateau.b.height / 2)
+  expect(mine.width).toBeGreaterThan(peak.b.width) // larger, so it does not rest on colour alone
+
+  // The words stay under the picture.
+  await expect(section.getByText(first.hype_cycle.rationale)).toBeVisible()
+
+  // Another theme's marker names it on focus and opens it; the picture then points that one out.
+  const third = board.themes[2]
+  const other = plot.getByRole('button', { name: new RegExp(`^Theme 3: `) })
+  await other.focus()
+  await expect(section.getByRole('status')).toContainText(third.title)
+  await other.click()
+  await expect(reader.getByRole('heading', { level: 2 })).toHaveText(third.title)
+  await expect(page.getByRole('article').locator('#treader-hype .hype__marker--current')).toContainText('3')
+  await expect(page.getByRole('article').locator('#treader-hype .hype__phase--current')).toHaveText('Peak of inflated expectations')
+
+  // On a pane narrower than the drawing it scrolls sideways, and the pointed-out marker is brought into view.
+  await page.setViewportSize({ width: 760, height: 800 })
+  await page.reload()
+  const narrow = page.getByRole('article').locator('#treader-hype')
+  await page.getByRole('article').getByRole('navigation', { name: 'Sections of this theme' }).getByRole('button', { name: 'Hype cycle' }).click()
+  await expect(narrow.locator('.hype__marker--current')).toBeInViewport()
+})
+
+test('a section button glides to its section for a pointer, and lands at once for the keyboard or reduced motion', async ({ page, context }) => {
+  await serveBoard(context, () => ({ json: okRead }))
+  // Record how each move is asked for, then let the browser carry it out.
+  await page.addInitScript(() => {
+    const moves: string[] = []
+    ;(window as unknown as { __moves: string[] }).__moves = moves
+    const real = Element.prototype.scrollIntoView
+    Element.prototype.scrollIntoView = function (arg?: boolean | ScrollIntoViewOptions) {
+      moves.push(typeof arg === 'object' && arg ? arg.behavior ?? 'unset' : 'unset')
+      return real.call(this, arg)
+    }
+  })
+  await page.goto('/e2e/themes.html')
+  const reader = page.getByRole('article')
+  await expect(reader.getByRole('heading', { level: 2 })).toHaveText(board.themes[0].title)
+  const nav = reader.getByRole('navigation', { name: 'Sections of this theme' })
+  const moves = () => page.evaluate(() => (window as unknown as { __moves: string[] }).__moves)
+
+  await nav.getByRole('button', { name: 'Who says what' }).click()
+  expect(await moves()).toEqual(['smooth'])
+  await expect(reader.getByRole('heading', { name: 'Who says what' })).toBeInViewport()
+
+  await nav.getByRole('button', { name: 'Companies named' }).focus()
+  await page.keyboard.press('Enter')
+  expect(await moves()).toEqual(['smooth', 'auto'])
+  await expect(reader.getByRole('heading', { name: 'Companies the sources name' })).toBeInViewport()
+
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await nav.getByRole('button', { name: 'Hype cycle' }).click()
+  expect(await moves()).toEqual(['smooth', 'auto', 'auto'])
+  await expect(reader.getByRole('heading', { name: 'Where it sits on the hype cycle' })).toBeInViewport()
 })
 
 test('every theme sits on the hype cycle, by mouse and by keyboard, with the Gartner reference in words', async ({ page, context }) => {

@@ -95,6 +95,13 @@ Every async surface ships all three from its first version:
 - **Empty** — honest: name what was searched or filtered and what would fill it. "No events match
   scope: filings" beats "Nothing here".
 - **Error** — recoverable: say what failed and give a retry affordance.
+- **The full-width bar means "you cannot use the cockpit right now"**: the engine is unreachable, your
+  connection dropped, your sign-in expired. Nothing else gets one. Our own upkeep belongs in the Status
+  menu (`upkeepNote`): the small dot turns red and the menu says what is wrong, in plain words.
+  - Shipping a new version is silent, whatever the watcher reports: every merge waits a few minutes for
+    checks and a build, and nobody using the cockpit can act on that. It is mentioned only after 30
+    minutes (`UPDATE_STUCK_MS`).
+  - A data feed that stopped is mentioned there, and the screen that uses the data says how old it is.
 - Degraded results (fallback provider, partial fetch) are never cached as final — refetch on the
   next natural trigger.
 - Background refresh keeps the last successful content mounted. Only an explicit lane/filter change
@@ -225,7 +232,7 @@ in the pane, then the companies the sources name inside that theme.
 - **Every state is said plainly** (§4): a skeleton while loading; "not published yet" with the refresh
   command; "did not pass its checks" with the reasons; "could not be loaded" with Try again. A refresh
   that fails keeps the board on screen and says so in the left bar; it never blanks the reader.
-- **Nothing is attributed loosely.** A sector row, trigger or hype placement either names its sources
+- **Nothing is attributed loosely.** A sector row or hype placement either names its sources
   or carries the "Our inference" tag the board gave it. Stance is a glyph plus a word (✓ Agrees,
   ✕ Disagrees, ≈ In two minds), never colour alone. Inside each group the sources that disagree or
   are in two minds are listed first and are never folded, however many there are: the "Show all" fold
@@ -252,7 +259,52 @@ in the pane, then the companies the sources name inside that theme.
   hollow = our own reading. The row under the curve names the technologies on Gartner's own charts,
   phase by phase. Hover and keyboard focus show the same tooltip, and nothing depends on it: "Themes by
   phase" and the Gartner reference table repeat every mark in words, with links and dates.
-- **Tests.** Pure logic: `src/lib/{themeDesk,hypeCurve}.test.ts`. Browser:
+- **Who gains and who loses is a map, not two lists.** The section is a back-to-back bar chart
+  (`SectorMap.tsx`, data in `src/lib/sectorMap.ts`): one centre line, losers to its left, gainers to its
+  right, and one band per standard sector across both sides, so a sector with industries on both sides
+  is seen at once and is also labelled "on both sides". This is the form the chart guides give for two
+  opposite sides measured from one reference line (the Financial Times Visual Vocabulary files it under
+  "Deviation"). A four-quadrant map was considered and not built: a quadrant needs two measured scales,
+  and the board records only the side and which sources say it. It does not record how large the effect
+  is or when it arrives, so neither is drawn, and inventing a second scale would be a claim with no
+  source (CLAUDE.md §3).
+  What each mark means, never colour alone: side of the centre line plus the ▲ / ▼ heading = gains or
+  loses; one block = one source that says it, with the count printed beside the bar; a hollow dashed
+  block with no count plus the "Our inference" tag = the engine's own reasoning, which draws no solid
+  block even when it builds on a source, because that source did not say the industry gains or loses.
+  Every bar shares one scale, capped at 10 blocks; the printed count is always the true one. Bands run
+  gains only, then both sides, then loses only. A row is a button that opens its reason and who said
+  it, and "Show every reason" opens them all, so nothing is gated behind hover. Under 980px of pane
+  width the two sides stack inside each band, each under its own ▼ / ▲ heading.
+- **Companies are filed under a sector and tied to the map.** The companies table has a Sector column:
+  the standard sector the board files the company under, said above the table to be our own filing and
+  not the source's words. Where the board ties the company to a row of the map, the industry is a link
+  that opens that row on the map, and the map shows the company as a chip under the row that goes back
+  to its line in the table. A board written before companies were filed still loads: the column says
+  "Not filed" and nothing is tied.
+- **Moves down the theme page glide.** The section buttons under the header, a company chip on the map
+  and a company's industry link in the table all move the pane. For a pointer click the pane glides
+  there (the browser's own smooth scroll), so the reader sees where the page went; the owner asked for
+  this (2026-12-29). It lands at once when the control was worked from the keyboard or when the reader
+  asked the system for reduced motion (§3). The rule is one function, `glideBehavior` in
+  `src/lib/themeDesk.ts`. Opening another theme still starts at the top with no glide: that is a new
+  page, not a move within one.
+- **What the page leaves out.** The board records what would change each theme
+  (`what_would_change_it`), and the refresh still gathers and checks it. The theme page does not show
+  it: the owner asked for that section to be removed (2026-12-29). Bringing it back is a change to
+  `ThemeReader.tsx` only.
+- **The hype cycle inside one theme.** A theme's "Hype cycle" section shows the same drawing
+  (`HypePlot.tsx`, shared with the all-themes view) with that theme pointed out, so the section's jump
+  button lands on the picture and not on a paragraph. Here the encoding changes, and only here: the
+  pointed-out theme is the one filled marker, 36px with an accent ring and a "This theme" label above
+  it, and its phase band and phase name are lit; every other theme is a plain hollow marker that opens
+  that theme. Size, fill and the label carry the difference together, never colour alone. Where the
+  placement comes from (Gartner's chart or our own reading) is not drawn in this mode; the words under
+  the picture say it. The pointed-out theme is ordered last in its slot so it tops its stack and its
+  label covers no other marker (order inside a stack carries no meaning). Below 900px the drawing
+  scrolls sideways and the pointed-out marker is brought to the middle by moving that scroll only,
+  never the page. Gartner's own technologies stay on the all-themes view.
+- **Tests.** Pure logic: `src/lib/{themeDesk,hypeCurve,sectorMap}.test.ts`. Browser:
   `e2e/themes-desk.spec.ts` (frozen fixture `frameworks/screener/fixtures/theme_board.json`), including
   the real App with and without the manifest field. Server: `ui/server/test/theme-board.test.ts`
   (which also holds the Python publish gate to being at least as strict as the serve gate on blank

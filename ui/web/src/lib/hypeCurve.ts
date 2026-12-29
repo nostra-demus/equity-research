@@ -86,6 +86,19 @@ export function placeOnCurve<T extends HypeSlotItem>(items: readonly T[], gap: n
   })
 }
 
+/** Move the one item that is being pointed out to the end, keeping the others in order. It then tops its
+ *  stack, so a label above it has clear air and covers no other marker. The order inside a stack carries
+ *  no meaning (a slot is a place on the curve, not a ranking), so nothing is misstated by this. */
+export function pointedOutLast<T>(items: readonly T[], isCurrent: (item: T) => boolean): T[] {
+  return [...items.filter((item) => !isCurrent(item)), ...items.filter(isCurrent)]
+}
+
+/** How far the drawing must grow upward, in SVG units, so that every marker keeps `clear` units of room
+ *  above it and the pointed-out marker (when there is one) keeps `pinClear` for its label. */
+export function hypeLift(markers: readonly { y: number }[], clear: number, current: { y: number } | null = null, pinClear = 0): number {
+  return Math.max(0, clear - Math.min(HYPE_BOX.top, ...markers.map((m) => m.y)), current ? pinClear - current.y : 0)
+}
+
 /** Items of one phase in reading order: early, then mid, then late; ties keep the order given. */
 export function inPhaseOrder<T extends HypeSlotItem>(items: readonly T[], phase: HypePhase): T[] {
   return HYPE_POSITIONS.flatMap((position) => items.filter((item) => item.phase === phase && item.position === position))

@@ -109,14 +109,24 @@ redact_pool_path() {
   printf '%s' "$text"
 }
 
+# last_word — what the fetcher said about EVERY series, one after the other. The last line alone is only the
+# bill rate's, so a stale S&P 500 was explained with DTB3's date, and a failed S&P 500 fetch could be
+# explained with DTB3's success. Output in any other shape (a traceback) still falls back to its last line.
+last_word() {
+  local each
+  each="$(printf '%s\n' "$OUTPUT" | awk '/^fetch_market_feed: / { sub(/^fetch_market_feed: /, ""); sub(/ -> .*/, ""); printf "%s%s", sep, $0; sep = "; " }')"
+  [ -n "$each" ] || each="$(printf '%s' "$OUTPUT" | tail -n 1)"
+  redact_pool_path "$each"
+}
+
 log "MARKET-FEED RUN (deterministic; no model quota)"
 OUTPUT="$(python3 scripts/fetch_market_feed.py --data-root "$POOL_ROOT" 2>&1)"
 RC=$?
 printf '%s\n' "$OUTPUT" >> "$LOG"
 [ "$RC" -eq 0 ] || {
   log "MARKET-FEED FAIL — exit $RC"
-  note failed "$(redact_pool_path "$(printf '%s' "$OUTPUT" | tail -n 1)")"
+  note failed "$(last_word)"
   exit "$RC"
 }
 log "MARKET-FEED DONE"
-note ok "$(redact_pool_path "$(printf '%s' "$OUTPUT" | tail -n 1)")"
+note ok "$(last_word)"

@@ -18,12 +18,15 @@ import sqlite3
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Iterable
 
 from canonical_json import canonical_json, canonical_sha256
 from memory_adapters import adapt_repository, discover_legacy_sources
-from memory_contract import event_sha256, parse_aware_datetime, validate_event
+from memory_contract import (
+    checked_event_index, event_sha256, parse_aware_datetime, validate_event,
+)
 from memory_immutability import parse_canonical_file
 from memory_projection import (
     ProjectionError,
@@ -131,6 +134,8 @@ def _validate_events(events: Iterable[dict]) -> list[str]:
     errors: list[str] = []
     if len(event_index) != len(materialized):
         errors.append("event IDs are missing or duplicated")
+    # Checked once here, not once per event: that made validation quadratic in the ledger's length.
+    event_index = checked_event_index(event_index)
     for index, event in enumerate(materialized):
         try:
             found = validate_event(event, event_index=event_index)
@@ -372,6 +377,9 @@ def _source_integrity_errors(root: Path, events: Iterable[dict]) -> list[str]:
     root = root.resolve()
     errors: list[str] = []
     checked: set[tuple[str, str, str]] = set()
+    # An append-only ledger is the source of thousands of events; read and split it once, not per event.
+    sources: dict[str, bytes] = {}
+    source_lines: dict[str, list[bytes]] = {}
     for event in events:
         payload = event.get("payload")
         if not isinstance(payload, dict):
@@ -387,24 +395,29 @@ def _source_integrity_errors(root: Path, events: Iterable[dict]) -> list[str]:
         if key in checked:
             continue
         checked.add(key)
-        candidate = (root / source_path).resolve()
-        try:
-            candidate.relative_to(root)
-        except ValueError:
-            errors.append(f"{source_path}: source path escapes repository root")
-            continue
-        try:
-            source_bytes = candidate.read_bytes()
-        except OSError as exc:
-            errors.append(f"{source_path}: source bytes unavailable: {exc}")
-            continue
+        source_bytes = sources.get(source_path)
+        if source_bytes is None:
+            candidate = (root / source_path).resolve()
+            try:
+                candidate.relative_to(root)
+            except ValueError:
+                errors.append(f"{source_path}: source path escapes repository root")
+                continue
+            try:
+                source_bytes = candidate.read_bytes()
+            except OSError as exc:
+                errors.append(f"{source_path}: source bytes unavailable: {exc}")
+                continue
+            sources[source_path] = source_bytes
         if locator.startswith("line-"):
             try:
                 line_number = int(locator.removeprefix("line-"))
             except ValueError:
                 errors.append(f"{source_path}: invalid source locator {locator!r}")
                 continue
-            lines = source_bytes.splitlines()
+            lines = source_lines.get(source_path)
+            if lines is None:
+                lines = source_lines[source_path] = source_bytes.splitlines()
             if not 1 <= line_number <= len(lines):
                 errors.append(f"{source_path}: source locator {locator!r} is out of range")
                 continue
@@ -529,7 +542,12 @@ def command_doctor(args: argparse.Namespace) -> int:
             "errors": errors,
         }))
         return 1
-    events, diagnostics = _adapt(root)
+    # Read the same repository twice, side by side: adapters must be deterministic before the
+    # serving projection can make a reproducibility claim.
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        first_read, second_read = pool.map(_adapt, (root, root))
+    events, diagnostics = first_read
+    second_events, second_diagnostics = second_read
     errors.extend(
         _repository_preflight_errors(root, legacy_event_count=_legacy_event_count(events))
     )
@@ -541,9 +559,6 @@ def command_doctor(args: argparse.Namespace) -> int:
         if item.get("severity") == "error"
     )
 
-    # Read the same repository twice: adapters must be deterministic before the
-    # serving projection can make a reproducibility claim.
-    second_events, second_diagnostics = _adapt(root)
     first_hashes = [event_sha256(event) for event in events]
     second_hashes = [event_sha256(event) for event in second_events]
     if first_hashes != second_hashes:

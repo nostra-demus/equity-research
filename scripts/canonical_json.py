@@ -19,6 +19,7 @@ mirror this exact contract before trusting a Python-produced digest.
 """
 from __future__ import annotations
 
+import functools
 import hashlib
 import json
 import math
@@ -29,7 +30,12 @@ MAX_SAFE_INTEGER = 9_007_199_254_740_991
 
 def _checked_string(value: str) -> str:
     # Exact ASCII strings cannot contain surrogates; subclasses keep their iteration behavior.
-    if type(value) is str and value.isascii():
+    if type(value) is str:
+        if not value.isascii():
+            try:
+                value.encode("utf-8")  # refuses every surrogate, and nothing else
+            except UnicodeEncodeError:
+                raise ValueError("canonical JSON strings must not contain lone UTF-16 surrogates") from None
         return value
     if any(0xD800 <= ord(char) <= 0xDFFF for char in value):
         raise ValueError("canonical JSON strings must not contain lone UTF-16 surrogates")
@@ -37,7 +43,9 @@ def _checked_string(value: str) -> str:
 
 
 def _string(value: str) -> str:
-    return json.dumps(_checked_string(value), ensure_ascii=False, separators=(",", ":"))
+    # What ``json.dumps(value, ensure_ascii=False)`` calls for a string, without building an encoder
+    # object each time. Every canonical hash goes through here once per key and once per string.
+    return json.encoder.encode_basestring(_checked_string(value))
 
 
 def _utf16_sort_key(value: str) -> bytes:
@@ -93,8 +101,27 @@ def _ecmascript_float(value: float) -> str:
     return ("-" if negative else "") + rendered
 
 
+@functools.lru_cache(maxsize=4096)
+def _ordered_names(keys: tuple[str, ...]) -> list[tuple[str, str]]:
+    """The keys of one object in canonical order, each with the text that introduces its value.
+
+    Records of one kind share their keys, so this is worked out once per kind and not once per record.
+    """
+    return [(key, _string(key) + ":") for key in sorted(keys, key=_utf16_sort_key)]
+
+
 def canonical_json(value) -> str:
     """Return canonical JSON text or fail closed for values TypeScript cannot reproduce exactly."""
+    # The three exact types that make up almost every record; anything else takes the checks below.
+    kind = type(value)
+    if kind is str:
+        return _string(value)
+    if kind is dict and set(map(type, value)) == {str}:
+        return "{" + ",".join(
+            [name + canonical_json(value[key]) for key, name in _ordered_names(tuple(value))]
+        ) + "}"
+    if kind is list:
+        return "[" + ",".join([canonical_json(item) for item in value]) + "]"
     if value is None:
         return "null"
     if isinstance(value, bool):

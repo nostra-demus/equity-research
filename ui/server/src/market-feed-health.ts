@@ -21,10 +21,10 @@ import { readNewestClose } from './market-feed'
  *  projection being unavailable (which is one of the things it has to be able to report). */
 export const REFRESH_STATUS_PATH = path.join(os.homedir(), '.nostra-ops', 'market-feed.json')
 
-/** Trading days a series may be behind before it is failing. A close read on Tuesday morning is Monday's;
- *  a long weekend and a public holiday put three trading days between the newest close and today without
- *  anything being wrong. Counted in trading days rather than calendar ones so the rule does not change
- *  meaning over a weekend. */
+/** Weekdays a series may be missing before it is failing. Three can be missing with nothing wrong: the
+ *  latest close is not published yet, the exchange was shut for a holiday, and the publisher itself had a
+ *  day off. All three met at Christmas 2026. Counted in weekdays rather than calendar days so the rule does
+ *  not change meaning over a weekend. */
 export const STALE_TRADING_DAYS = 3
 
 export type MarketFeedState = 'healthy' | 'stale' | 'missing'
@@ -54,14 +54,16 @@ export interface MarketFeedHealth {
   detail: string
 }
 
-/** Trading days strictly between two ISO dates, counting Mon-Fri only. Exchange holidays are not known
- *  here, so a holiday reads as a trading day — the threshold allows for that rather than pretending. */
+/** Weekdays strictly between two ISO dates: the closes that could exist after `from` and before `to`.
+ *  `to` itself is not one of them, because the day being asked about has not closed yet. Exchange holidays
+ *  are not known here, so a holiday counts too — the threshold allows for that, and the message states the
+ *  last close's date rather than a day count that could include a holiday. */
 export function tradingDaysBetween(from: string, to: string): number | null {
   const a = Date.parse(`${from}T00:00:00Z`)
   const b = Date.parse(`${to}T00:00:00Z`)
   if (!Number.isFinite(a) || !Number.isFinite(b) || b < a) return null
   let days = 0
-  for (let t = a + 86_400_000; t <= b; t += 86_400_000) {
+  for (let t = a + 86_400_000; t < b; t += 86_400_000) {
     const day = new Date(t).getUTCDay()
     if (day !== 0 && day !== 6) days += 1
   }
@@ -171,7 +173,7 @@ export async function marketFeedHealth(symbols: string[], today: string, deps: {
   const detail = state === 'healthy'
     ? `Every series is current: ${series.map((s) => `${s.symbol} to ${s.lastClose}`).join(', ')}.`
     : `${missing.length ? `No price history at all for ${missing.join(', ')}.` : ''}`
-      + `${stale.length ? `${missing.length ? ' ' : ''}${stale.map((s) => `${s.symbol} stops at ${s.lastClose}, ${s.tradingDaysBehind} trading days back`).join('; ')}.` : ''}`
+      + `${stale.length ? `${missing.length ? ' ' : ''}${stale.map((s) => `${s.symbol} stops at ${s.lastClose}`).join('; ')}.` : ''}`
       + why
   return { series, state, refresh, detail }
 }

@@ -39,9 +39,14 @@ For each source:
 - Take notes as you read: the claim in plain words with its numbers and hedges, plus short verbatim quotes (30 words at most) copied character for character. **Never write a quote from memory and never repair one.** If you cannot see the exact words in the fetched text, leave `quote` out and keep the claim.
 - Venture-capital sources are read the same way but stay labelled `venture_capital`; they speak about technology and private companies, not about listed markets, and the screen shows them separately.
 
-## 4. Refresh the hype-cycle reference
+## 4. Refresh the hype-cycle readings
 
-Search for the latest Gartner Hype Cycle editions (artificial intelligence, emerging technologies, and any edition that covers a theme on the board). Gartner's own charts are for subscribers, so placements come from dated third-party descriptions and are recorded as `evidence: secondary_report` with the publisher, link and date. Use `evidence: gartner_page` only for a placement read on gartner.com itself. Never place a technology on the reference from memory.
+The hype cycle is our own: a best guess from many firms, not a copy of Gartner's chart. Follow THEME_BOARD.md §7.
+
+- Work through the firms listed there, and look for reputable ones that are not on it yet. For each, search for its latest free edition and read what it says about the subjects on the board. A firm that has not published since the last refresh keeps its rows as long as they are 400 days old or less.
+- One row per firm per subject: `reading_id`, the firm's own words and number in `stage_in_source`, the link, the dates, and `evidence`: `gartner_page` or `publisher_page` when read on the firm's own site, otherwise `secondary_report`.
+- A firm with its own hype-cycle chart is `mapping: own_hype_cycle`. Any other firm is `translated`: name the `scale` on its report and the `scale_step` on the row, both from `frameworks/screener/hype_scales.json`, and copy the phase and position that step gives. This command never edits that file. If a firm's scale is not in it, leave the firm out and say so in the report.
+- Never place anything from memory, and never stretch a reading to a theme it is not about.
 
 ## 5. Build the themes
 
@@ -52,8 +57,9 @@ Follow THEME_BOARD.md §2–§7. In short:
 - Set `consensus` by the rule, never by feel: three public-market sources or fewer → `emerging`; four or more with any `challenges` or `mixed` view from a source of any kind → `contested`; otherwise `consensus`. Venture capital firms never add to the count (they invest in private companies), but their pushback still counts.
 - **Sectors and sub-sectors: every theme names at least one that gains and at least one that loses**, each with the GICS sector, the sub-sector in plain words, and the mechanism. A row the sources state is `basis: source` with its `source_refs`; a row that is the engine's own reasoning is `basis: inference` and is shown to the reader as "our inference" (CLAUDE.md §3).
 - Companies appear only where a source names them, with the source's reason. Never add a company from your own knowledge. A ticker needs its exchange. A company with no listing carries `null` for both, never an empty string: the validator refuses blank text anywhere on the board, because the screen would refuse the whole board for it.
+- File every company under a `sector`, and tie it to the sector map where it belongs there. If the source's point about the company places it in one of this theme's sector rows, copy that row's `sector` and `sub_sector` word for word onto the company (the row a source cites the company for is the clearest case). If no row of this theme names the company's industry, give `sector` only — the standard group (GICS sector) of the company's main business — and leave `sub_sector` out. Never stretch a row to fit a company, and never add a sector row just to have somewhere to file one. The filing is the board's own, not a source's statement, and the screen says so; the validator refuses a company with no sector or with a tie to a row the theme does not have.
 - `what_would_change_it`: one to eight observable things that would weaken or end the theme (CLAUDE.md §8).
-- Hype cycle: `basis: gartner` only when the theme IS a technology on the reference, and then copy that placement's phase and position. Every other theme is `basis: inference`, placed by the rubric in THEME_BOARD.md §7, with a rationale that says it is our inference.
+- Hype cycle: give each theme your `own_reading` by the rubric in THEME_BOARD.md §7, then name in `reading_refs` every firm reading that is about that theme, and set `basis: combined`. The phase, position, `range` and `agreement` follow from those by the fixed rule; the validator prints the right values when they differ. Never adjust your own reading to reach a result you prefer. A theme no firm places is `basis: inference`: your own reading alone, with a rationale that says so.
 - Write for a smart reader who has never worked in finance (CLAUDE.md §21). The checker rejects the banned words.
 
 ## 6. Write and validate

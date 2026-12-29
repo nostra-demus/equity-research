@@ -181,7 +181,7 @@ try {
   check('the suite runner exports the guard, and the helper refuses it before any git discovery', () => {
     const runner = fs.readFileSync(path.join(here, 'run-all.mjs'), 'utf8')
     assert.match(runner, /ENGINE_TEST_RUN: '1', ENGINE_TEST_RUN_VIOLATIONS: violationLedger/)
-    assert.match(runner, /spawn\(tsx, \[path\.join\(dir, f\)\], \{ stdio: 'inherit', env \}\)/)
+    assert.match(runner, /spawn\(process\.execPath, \['--import', tsxLoader, path\.join\(dir, f\)\], \{ stdio: 'inherit', env \}\)/)
     assert.match(runner, /process\.exitCode = failed \|\| violations \? 1 : 0/)
     const helper = fs.readFileSync(path.join(repoRoot, 'scripts', 'commit-run.sh'), 'utf8')
     const guard = helper.indexOf('if [ "${ENGINE_TEST_RUN:-}" = "1" ]; then')
