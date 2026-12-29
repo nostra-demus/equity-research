@@ -13,6 +13,7 @@ const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'nostra-check-cut-off-'))
 process.env.ENGINE_STATE_DIR = path.join(fixture, 'state')
 process.env.CLAUDE_BIN = path.join(fixture, 'claude')
 const cutOffs = path.join(fixture, 'cut-offs')
+const broken = path.join(fixture, 'broken')
 
 // Answers like an installed, signed-out Claude CLI, except that the next N questions are cut off.
 fs.writeFileSync(process.env.CLAUDE_BIN, `#!/bin/sh
@@ -21,7 +22,7 @@ if [ "$left" -gt 0 ]; then echo $((left - 1)) > '${cutOffs}'; kill -9 $$; fi
 case "$1" in
   --version) echo '2.0.0 (Claude Code)' ;;
   --help) echo '  --tools <list>  --system-prompt <text>  --settings <json>' ;;
-  auth) echo '{"loggedIn":false}' ;;
+  auth) if [ -f '${broken}' ]; then echo 'dyld: Library not loaded' >&2; exit 1; fi; echo '{"loggedIn":false}' ;;
 esac
 `, { mode: 0o755 })
 const cutOffNext = (count: number) => fs.writeFileSync(cutOffs, String(count))
@@ -41,6 +42,14 @@ try {
   assert.deepEqual([unknown.available, unknown.availability], [false, 'unknown'])
   assert.match(unknown.reason || '', /did not finish in time/)
   assert.doesNotMatch(unknown.reason || '', /not found|authentication/)
+
+  // ---- Claude: a program that breaks is not "signed out". Signing in again would not help. ----
+  fs.writeFileSync(broken, '')
+  cutOffNext(0)
+  const failing = await check()
+  assert.equal(failing.availability, 'unavailable')
+  assert.equal(failing.reason, 'Claude Code could not answer about its sign-in. dyld: Library not loaded')
+  fs.rmSync(broken)
 
   // ---- Claude: its options are never guessed, and a failed read is not remembered ----
   cutOffNext(2)

@@ -20,10 +20,14 @@ enable `enforced` mode or activate a lesson/playbook.
 
 ```bash
 python3 scripts/memory_shadow_bootstrap.py provision \
-  --provider-model codex/gpt-5.6-sol \
-  --provider-model codex/gpt-5.6-terra \
+  --provider-model codex/gpt-6.2-sol \
+  --provider-model codex/gpt-6.1-terra \
   --provider-model claude/sonnet
 ```
+
+The Codex names are exact versions, and new runs move to a newer version as soon as OpenAI offers it. A run on
+a model that this policy does not list goes ahead without memory in `shadow` mode and is refused in `enforced`
+mode, so sign the policy again for the new names (the run popup shows them) before relying on memory.
 
 Restart the engine after a successful result:
 

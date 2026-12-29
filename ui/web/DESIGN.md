@@ -135,7 +135,8 @@ merging.**
 | `src/components/screener/{EventRail,EventDetail,ThemesView,FeedFilters,CompanyView,LiveFeed,PulseMap,SendToResearchMenu}.tsx` | the wire's organs — screener-named for history, cross-swarm in effect | screener, commodity |
 | `src/lib/{dedup,scope,taxonomy,themes,wire}.ts` | wire data plumbing: dedup clusters, event scope, taxonomy, theme grouping, wire config | screener, commodity |
 | `src/components/screener/{ThemeDesk,ThemeReader,HypeCycleView,HypePlot,HypeReadings,SectorMap,AgreementBar,PriceOutlook,LeadingCompanies,ThemeSourcesView}.tsx` + `themedesk.css`, `src/lib/{themeDesk,hypeCurve,hypeReadings,sectorMap,priceOutlook,leadingCompanies}.ts`, `ui/shared/theme-board.ts` | the themes desk (§10) — for any swarm whose manifest declares `theme_board:`: the front page of a flow swarm, the Themes tab of a swarm on the wire surface | screener, commodity |
-| `src/components/LaunchConfirm.tsx` | the launch confirm dialog | all swarms |
+| `src/components/RunParts.tsx` + `src/styles/run-parts.css`, `src/lib/runPopup.ts` | what every run popup is made of: provider and model choice, cost and time, plan usage, and their wording | all swarms, desktop and phone |
+| `src/components/{RunPopup,LaunchConfirm,ResumeConfirm}.tsx` | the popup shell, and the two dialogs that use it: a new run and a continued one | all swarms |
 | `src/components/CommandBar.tsx` | top bar: swarm switcher, theme toggle, status | all swarms |
 | `src/components/datalibrary/*` — `DataLibrary`, `DataLibraryFilters` | the cross-swarm data-pipeline library: connector registry + pool freshness + recommended-to-add (guarded by `ui/server/test/datalibrary-purity.test.ts`) | all swarms |
 | `src/components/memory/*` — `MemoryExplorer` | one read-only, plain-English timeline over shared research memory; one global `Memory` button shows Research, Screener, and Commodity history together | all current swarms |

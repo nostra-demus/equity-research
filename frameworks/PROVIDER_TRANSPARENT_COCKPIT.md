@@ -59,8 +59,18 @@ success or silently retry a paid provider call when an external provider fails.
 
 Model choice is part of the same provider-transparent contract, not a second launch system:
 
-- The server owns the finite list of reviewed profiles for each provider. The browser renders that list and
-  may never invent a model slug, reasoning level, or nested specialist tier.
+- The server owns the finite list of profiles for each provider. The browser renders that list and may never
+  invent a model slug, reasoning level, or nested specialist tier.
+- **New runs always use the newest models, and nobody adds them by hand.** The models come from what the
+  installed CLI says it offers this account: Claude's own family names, and for Codex the newest version of
+  each tier. No model version may be written into engine code as the choice for a new run; the built-in Codex
+  list is only what shows before the CLI has answered once. A run that already started keeps its exact models.
+  A model that is no longer offered is a definite no that names the newest ones, never "not known yet".
+- An old CLI cannot start a new model, so the engine service keeps both CLIs current itself
+  (`ui/server/src/cli-updates.ts`): every few hours, only while nothing runs, under the deployment lock, and
+  with the same proof a launch needs. An update that breaks a working CLI is put back.
+- **Every place that shows a model names the exact version** ("Opus 5.6", "GPT-6.2 Sol"): the popup before a
+  run, and the live panel and Activity after it, from what the CLI reported it started.
 - The user can choose the provider and model profile at every tracked launch boundary. A profile change in
   a confirmation invalidates the old estimate and typed acknowledgement, then prices the exact new profile.
 - The provider, parent model, reasoning level, nested specialist profile, and profile
@@ -120,6 +130,17 @@ Model choice is part of the same provider-transparent contract, not a second lau
   Preserve verified same-generation specialist reports from completed modules, and recover interrupted module
   swaps before moving the run back into private storage. Cancellation ends retry authority while preserving
   the saved research checkpoint, including when the private copy is its only remaining copy.
+- **The run popup is one set of parts** (`ui/web/src/components/RunParts.tsx`): who runs it, cost, time, and how
+  full the plan is. New runs, re-runs, modules, continued runs, the thesis panel, the top bar and the phone all
+  use it, for both providers.
+  - Both providers and their models show at once. The check that they can run goes on beside them and only
+    holds back Launch. It always ends in ready, or in a plain reason with a way forward.
+  - Cost and time come from finished runs in the activity log: the same run on the same model first, then the
+    same run on an earlier version of it, then other runs scaled by their number of steps. The popup says which
+    of these it is and from how many runs. With no history it says so; a number is never made up. Codex gives no
+    price per run, so none is shown.
+  - Plan usage is what the provider itself reported, with its age when it is old. A sign-in that shares no
+    percentage says that. Nothing there may block a launch.
 - A profile name is a runtime promise. Every unpinned nested agent must use the selected specialist tier;
   canonical role pins may only make the tier stricter. Unsupported, stale, mismatched, or unavailable profiles
   fail before admission. There is no silent substitution.
