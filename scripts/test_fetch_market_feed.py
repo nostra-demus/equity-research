@@ -193,7 +193,8 @@ def test_a_failed_fetch_reports_itself() -> None:
         (repo / "data").symlink_to(pool)
         shutil.copyfile(ops_source / "connector-supervisor.py", repo / "scripts" / "ops" / "connector-supervisor.py")
         (repo / "scripts" / "fetch_market_feed.py").write_text(
-            "import sys\nprint('fetch_market_feed: SP500 FAILED — FRED said no', file=sys.stderr)\nsys.exit(1)\n")
+            "import sys\nprint('fetch_market_feed: SP500 FAILED — FRED said no', file=sys.stderr, flush=True)\n"
+            f"print('fetch_market_feed: DTB3 — 9 through 2026-09-15 -> {pool}/_market/fred/dtb3.csv')\nsys.exit(1)\n")
         subprocess.run(["git", "init", "-q", str(repo)], check=True)
         status = root / "market-feed.json"
         env = {k: v for k, v in os.environ.items() if not k.startswith("NOSTRA_")}
@@ -204,7 +205,8 @@ def test_a_failed_fetch_reports_itself() -> None:
         assert result.returncode == 1, result.stderr
         reported = json.loads(status.read_text())
         assert reported["outcome"] == "failed", reported
-        assert "FRED said no" in reported["detail"], reported
+        # The other series succeeding afterwards must not replace the reason this run failed.
+        assert reported["detail"] == "SP500 FAILED — FRED said no; DTB3 — 9 through 2026-09-15", reported
 
 
 def test_pool_path_is_redacted_from_refresh_status() -> None:
