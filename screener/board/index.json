@@ -1,6 +1,104 @@
 {
-  "generated_at": "2026-12-29T13:00:20Z",
+  "generated_at": "2026-12-29T13:09:53Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261229-503",
+      "headline": "SC TO-T - SPORTSMAN'S WAREHOUSE HOLDINGS, INC. (0001132105) (Subject)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1132105/000110465926141162/0001104659-26-141162-index.htm",
+      "source_name": "SEC EDGAR — Latest SC TO-T (Third-Party Tender Offer)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-29T13:00:55Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Sportsman's Warehouse Holdings, Inc. is the subject of a third-party tender offer filed by Great Outdoors Group, LLC.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Sportsman's Warehouse Holdings, Inc. is the subject of a third-party tender offer filed by Great Outdoors Group, LLC.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Sportsman's Warehouse Holdings, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-502",
+      "headline": "SC TO-T - Great Outdoors Group, LLC (0002167201) (Filed by)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/2167201/000110465926141162/0001104659-26-141162-index.htm",
+      "source_name": "SEC EDGAR — Latest SC TO-T (Third-Party Tender Offer)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-29T13:00:55Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Great Outdoors Group, LLC has filed a third-party tender offer for Sportsman's Warehouse Holdings, Inc.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Great Outdoors Group, LLC has filed a third-party tender offer for Sportsman's Warehouse Holdings, Inc.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Sportsman's Warehouse Holdings, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261229-451",
       "headline": "LYGEND RESOURCE (02245): INSIDE INFORMATION - MEMORANDUM OF AGREEMENT IN RESPECT OF POSSIBLE ACQUISITION",
@@ -537,6 +635,55 @@
           "name": "Manuka Resources",
           "ticker": "MKR",
           "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-499",
+      "headline": "Surf Air Mobility To Acquire Tuvoli In Deal Valued At Up To $30.7 Mln",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/surf-air-mobility-acquire-tuvoli-deal-valued-307-mln",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T12:28:09Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Surf Air Mobility is acquiring Tuvoli for $30.7 million.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Surf Air Mobility is acquiring Tuvoli for $30.7 million.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Surf Air Mobility",
+          "ticker": null,
+          "listing_country": "US"
         }
       ],
       "size_bucket": "small",
@@ -1801,165 +1948,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-118",
-      "headline": "Ant Unit Robbyant Raises $898 Million for Humanoid Expansion",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-29/ant-unit-robbyant-raises-898-million-for-humanoid-expansion",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T02:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Ant unit Robbyant raised $898 million for humanoid expansion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Ant unit Robbyant raised $898 million for humanoid expansion.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capital_actions",
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Ant Group",
-          "ticker": null,
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-089",
-      "headline": "Nu Skin Enterprises, Inc. Discloses Proposed Acquisition by Sandlot Partners NS Parent LLC Anticipated to Close in the first half of 2027",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/nu-skin-enterprises-inc-discloses-proposed-acquisition-sandlot-partners-ns-parent-llc",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T00:58:34Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Nu Skin Enterprises announced a proposed acquisition by Sandlot Partners NS Parent LLC, a significant M&A event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Nu Skin Enterprises announced a proposed acquisition by Sandlot Partners NS Parent LLC, a significant M&A event.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nu Skin Enterprises, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-066",
-      "headline": "NextDC rejects Goodman, Digital Realty control push; Albanese urges de-escalation on Cuba; Trump’s Havana attack is all about his legacy",
-      "headline_en": null,
-      "url": "https://www.afr.com/markets/equity-markets/nextdc-rejects-goodman-digital-realty-control-push-albanese-urges-de-escalation-on-cuba-trump-s-havana-attack-is-all-about-his-legacy-20261229-p61p6q?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T00:54:45Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "NextDC rejected a control push, and the US-Cuba conflict escalation continues to impact global market sentiment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "NextDC rejected a control push, and the US-Cuba conflict escalation continues to impact global market sentiment.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna",
-        "macro_sector"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "NextDC",
-          "ticker": null,
-          "listing_country": "AU"
-        },
-        {
-          "name": "Goodman",
-          "ticker": null,
-          "listing_country": "AU"
-        },
-        {
-          "name": "Digital Realty",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -328744,78 +328732,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-3b189d417db2",
-      "idea_version": "IDEAV-b03beb793e1f824b",
-      "idea_version_started_at": "2026-12-28T01:49:50Z",
-      "ticker": "GEM",
-      "company": "G8 Education",
-      "exchange": "ASX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The collapse of a $190 million private equity takeover deal removes the acquisition premium and signals potential underlying financial or operational distress.",
-      "why_now": "The deal collapse was reported on 2026-12-28, creating an immediate repricing event.",
-      "conviction": 80,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-dd53f9c0a482"
-      ],
-      "primary_source_event_id": "EVT-dd53f9c0a482",
-      "source_headlines": [
-        "G8 Education crashes after $190m private equity takeover collapses"
-      ],
-      "source_headline": "G8 Education crashes after $190m private equity takeover collapses",
-      "source_url": "https://www.afr.com/work-and-careers/education/g8-education-crashes-after-190m-private-equity-takeover-collapses-20261228-p61ozq?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-28T01:03:34Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-28T01:49:50Z",
-      "updated_at": "2026-12-28T01:49:50Z",
-      "decay_at": "2026-12-29T13:03:34Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-d40739d42c90",
       "idea_version": "IDEAV-bbede852602fd8dd",
       "idea_version_started_at": "2026-12-29T08:40:03Z",
@@ -329743,78 +329659,6 @@
       "surfaced_at": "2026-12-25T03:53:47Z",
       "updated_at": "2026-12-28T03:30:53Z",
       "decay_at": "2026-12-29T15:09:30Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-2806817130bb",
-      "idea_version": "IDEAV-4ed6b4487491f46f",
-      "idea_version_started_at": "2026-12-28T01:10:08Z",
-      "ticker": "064350",
-      "company": "Hyundai Rotem",
-      "exchange": "KRX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company secured a new contract with the state arms agency to develop K2 tanks for the Marine Corps, providing a direct boost to its order backlog and future revenue visibility.",
-      "why_now": "The contract was officially announced on 2026-12-28, making the revenue impact immediate for market pricing.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-5f63cbca7b60"
-      ],
-      "primary_source_event_id": "EVT-5f63cbca7b60",
-      "source_headlines": [
-        "State arms agency inks deal with Hyundai Rotem to develop K2 tanks for Marine Corps"
-      ],
-      "source_headline": "State arms agency inks deal with Hyundai Rotem to develop K2 tanks for Marine Corps",
-      "source_url": "https://en.yna.co.kr/view/AEN20261228002200315",
-      "source_name": "Yonhap News Agency — All News (English)",
-      "materiality_max": 88,
-      "newest_source_at": "2026-12-28T01:00:23Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-28T01:10:08Z",
-      "updated_at": "2026-12-28T01:10:08Z",
-      "decay_at": "2026-12-29T13:00:23Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -331515,6 +331359,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-3b189d417db2",
+      "idea_version": "IDEAV-b03beb793e1f824b",
+      "idea_version_started_at": "2026-12-28T01:49:50Z",
+      "ticker": "GEM",
+      "company": "G8 Education",
+      "exchange": "ASX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The collapse of a $190 million private equity takeover deal removes the acquisition premium and signals potential underlying financial or operational distress.",
+      "why_now": "The deal collapse was reported on 2026-12-28, creating an immediate repricing event.",
+      "conviction": 80,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-dd53f9c0a482"
+      ],
+      "primary_source_event_id": "EVT-dd53f9c0a482",
+      "source_headlines": [
+        "G8 Education crashes after $190m private equity takeover collapses"
+      ],
+      "source_headline": "G8 Education crashes after $190m private equity takeover collapses",
+      "source_url": "https://www.afr.com/work-and-careers/education/g8-education-crashes-after-190m-private-equity-takeover-collapses-20261228-p61ozq?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-28T01:03:34Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-28T01:49:50Z",
+      "updated_at": "2026-12-28T01:49:50Z",
+      "decay_at": "2026-12-29T13:03:34Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-3f4cdca69cd5",
       "idea_version": "IDEAV-4c2884f0d60f57be",
       "idea_version_started_at": "2026-12-27T18:22:45Z",
@@ -333104,6 +333020,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-2806817130bb",
+      "idea_version": "IDEAV-4ed6b4487491f46f",
+      "idea_version_started_at": "2026-12-28T01:10:08Z",
+      "ticker": "064350",
+      "company": "Hyundai Rotem",
+      "exchange": "KRX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company secured a new contract with the state arms agency to develop K2 tanks for the Marine Corps, providing a direct boost to its order backlog and future revenue visibility.",
+      "why_now": "The contract was officially announced on 2026-12-28, making the revenue impact immediate for market pricing.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-5f63cbca7b60"
+      ],
+      "primary_source_event_id": "EVT-5f63cbca7b60",
+      "source_headlines": [
+        "State arms agency inks deal with Hyundai Rotem to develop K2 tanks for Marine Corps"
+      ],
+      "source_headline": "State arms agency inks deal with Hyundai Rotem to develop K2 tanks for Marine Corps",
+      "source_url": "https://en.yna.co.kr/view/AEN20261228002200315",
+      "source_name": "Yonhap News Agency — All News (English)",
+      "materiality_max": 88,
+      "newest_source_at": "2026-12-28T01:00:23Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-28T01:10:08Z",
+      "updated_at": "2026-12-28T01:10:08Z",
+      "decay_at": "2026-12-29T13:00:23Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-5add5f11aa6a",
       "idea_version": "IDEAV-45c70c6ef552b0c9",
       "idea_version_started_at": "2026-12-27T10:28:52Z",
@@ -333907,19 +333895,19 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 550,
+    "total_count": 552,
     "shown_count": 497,
-    "hidden_count": 53,
+    "hidden_count": 55,
     "side_counts": {
       "long": {
-        "total_count": 275,
+        "total_count": 276,
         "shown_count": 250,
-        "hidden_count": 25
+        "hidden_count": 26
       },
       "short": {
-        "total_count": 278,
+        "total_count": 279,
         "shown_count": 250,
-        "hidden_count": 28
+        "hidden_count": 29
       }
     },
     "retention": {
@@ -333938,6 +333926,156 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-3b189d417db2",
+        "idea_version": "IDEAV-b03beb793e1f824b",
+        "idea_version_started_at": "2026-12-28T01:49:50Z",
+        "ticker": "GEM",
+        "company": "G8 Education",
+        "exchange": "ASX",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The collapse of a $190 million private equity takeover deal removes the acquisition premium and signals potential underlying financial or operational distress.",
+        "why_now": "The deal collapse was reported on 2026-12-28, creating an immediate repricing event.",
+        "conviction": 80,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-dd53f9c0a482"
+        ],
+        "primary_source_event_id": "EVT-dd53f9c0a482",
+        "source_headlines": [
+          "G8 Education crashes after $190m private equity takeover collapses"
+        ],
+        "source_headline": "G8 Education crashes after $190m private equity takeover collapses",
+        "source_url": "https://www.afr.com/work-and-careers/education/g8-education-crashes-after-190m-private-equity-takeover-collapses-20261228-p61ozq?ref=rss&utm_medium=rss&utm_source=rss_feed",
+        "source_name": "Australian Financial Review",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-28T01:03:34Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-28T01:49:50Z",
+        "updated_at": "2026-12-28T01:49:50Z",
+        "decay_at": "2026-12-29T13:03:34Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-29T13:03:34Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-2806817130bb",
+        "idea_version": "IDEAV-4ed6b4487491f46f",
+        "idea_version_started_at": "2026-12-28T01:10:08Z",
+        "ticker": "064350",
+        "company": "Hyundai Rotem",
+        "exchange": "KRX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company secured a new contract with the state arms agency to develop K2 tanks for the Marine Corps, providing a direct boost to its order backlog and future revenue visibility.",
+        "why_now": "The contract was officially announced on 2026-12-28, making the revenue impact immediate for market pricing.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-5f63cbca7b60"
+        ],
+        "primary_source_event_id": "EVT-5f63cbca7b60",
+        "source_headlines": [
+          "State arms agency inks deal with Hyundai Rotem to develop K2 tanks for Marine Corps"
+        ],
+        "source_headline": "State arms agency inks deal with Hyundai Rotem to develop K2 tanks for Marine Corps",
+        "source_url": "https://en.yna.co.kr/view/AEN20261228002200315",
+        "source_name": "Yonhap News Agency — All News (English)",
+        "materiality_max": 88,
+        "newest_source_at": "2026-12-28T01:00:23Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-28T01:10:08Z",
+        "updated_at": "2026-12-28T01:10:08Z",
+        "decay_at": "2026-12-29T13:00:23Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-29T13:00:23Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-4704f08aa537",
         "idea_version": "IDEAV-6ab01238669f2470",
@@ -363370,81 +363508,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-84d3d160ac55",
-        "idea_version": "IDEAV-b9e3b4b0a7f573cf",
-        "idea_version_started_at": "2026-12-15T10:51:27Z",
-        "ticker": "INA",
-        "company": "Ingenia Communities Group",
-        "exchange": "ASX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Ingenia is acquiring Peet in a deal valued at nearly $1 billion, which consolidates their position in the Australian residential development market.",
-        "why_now": "The acquisition was announced on 2026-12-15.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 20,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-a0cadb6cda4a"
-        ],
-        "primary_source_event_id": "EVT-a0cadb6cda4a",
-        "source_headlines": [
-          "Housing provider Ingenia to take over developer Peet in near-$1b deal"
-        ],
-        "source_headline": "Housing provider Ingenia to take over developer Peet in near-$1b deal",
-        "source_url": "https://www.afr.com/property/commercial/housing-provider-ingenia-to-take-over-developer-peet-in-near-1b-deal-20261215-p61mol?ref=rss&utm_medium=rss&utm_source=rss_feed",
-        "source_name": "Australian Financial Review",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-15T05:54:57Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-15T10:51:27Z",
-        "updated_at": "2026-12-15T10:51:27Z",
-        "decay_at": "2026-12-16T17:54:57Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-18T06:14:48Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-baa5817d60c5",
         "idea_version": "IDEAV-6851b2a036a87857",
         "idea_version_started_at": "2026-12-15T05:51:36Z",
@@ -370804,89 +370867,12 @@
         "archived_at": "2026-12-12T13:07:35Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-14e8a146693a",
-        "idea_version": "IDEAV-d9f12cfaaa667d89",
-        "idea_version_started_at": "2026-12-09T15:13:56Z",
-        "ticker": "005930",
-        "company": "Samsung Electronics",
-        "exchange": "KRX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "Samsung committed $14.5 billion to acquire cooling vendor Modexus, introducing significant capital outflow and integration execution risk for its data center cooling initiative.",
-        "why_now": "The record-breaking $14.5 billion acquisition agreement was disclosed on December 9, 2026.",
-        "conviction": 55,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 7,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "priced-in risk",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "priced",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-87671e5146d7",
-          "EVT-d6b5597fccb2"
-        ],
-        "primary_source_event_id": "EVT-87671e5146d7",
-        "source_headlines": [
-          "Samsung to pay record-breaking $14.5bn for cooling vendor Modexus",
-          "Samsung to buy Modexus in record $14.5 billion deal, its latest bet on data centre cooling"
-        ],
-        "source_headline": "Samsung to pay record-breaking $14.5bn for cooling vendor Modexus",
-        "source_url": "https://www.datacenterdynamics.com/en/news/samsung-to-pay-record-breaking-145bn-for-cooling-vendor-modexus/",
-        "source_name": "DataCenterDynamics",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-09T10:35:05Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-09T15:13:56Z",
-        "updated_at": "2026-12-09T15:13:56Z",
-        "decay_at": "2026-12-10T22:35:05Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-12T11:06:33Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3749,
-    "live_count": 50,
+    "live_count": 48,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -370905,9 +370891,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 16866,
-    "news_picked_today": 1101,
-    "news_dropped_today": 10380
+    "news_seen_today": 17025,
+    "news_picked_today": 1134,
+    "news_dropped_today": 10506
   },
   "book_momentum": {
     "live_count": 8,
