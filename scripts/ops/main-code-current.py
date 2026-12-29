@@ -11,9 +11,11 @@ restarts anything; one code change still makes every open branch update and re-r
 from there so the two can never disagree. Two commits carry the same code when every other top-level entry
 of their trees is the same Git object, so one small API read per commit answers it without a clone.
 
-``--head SHA`` runs when a pull request's CI ends and posts the answer. ``--open-pulls`` runs when code lands
-on ``main`` and turns every branch it leaves behind red; it never posts a pass, so a pass always means "still
-current when the checks finished". ``--open-pulls --post-current`` posts both, for a manual catch-up.
+``--head SHA`` answers for one pull request, when its CI ends. ``--open-pulls`` answers for all of them: when
+code lands on ``main``, and on a timer. A pull request that cannot be answered is marked ``error``, which
+blocks it like a failure does, so an old pass never outlives a check that broke. The timer then replaces
+that mark, and repairs whatever a run that never started left behind. A status is only posted when it
+changes, because GitHub keeps at most 1,000 of them per commit.
 """
 
 from __future__ import annotations
@@ -63,7 +65,10 @@ def gh_api(path: str, *, jq: str | None = None, fields: dict[str, str] | None = 
     for attempt in range(API_ATTEMPTS):
         result = subprocess.run(command, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         if result.returncode == 0:
-            return json.loads(result.stdout)
+            try:
+                return json.loads(result.stdout)
+            except ValueError:
+                pass  # a cut-off answer is a failed call
         if attempt + 1 < API_ATTEMPTS:
             time.sleep(2 ** attempt)
     raise RuntimeError(f"GitHub API call failed: {path}: {result.stderr.strip()}")
@@ -101,20 +106,33 @@ class CodeCurrency:
         ours, theirs = self.code_entries(base["tree"]), self.code_entries(tip["tree"])
         return sorted(name for name in ours.keys() | theirs.keys() if ours.get(name) != theirs.get(name))
 
-    def post(self, head: str, newer: list[str]) -> None:
+    def post(self, head: str, state: str, description: str) -> None:
+        try:
+            shown = self.api(
+                f"{self.root}/commits/{head}/status?per_page=100",
+                jq=f"[.statuses[] | select(.context == {json.dumps(CONTEXT, ensure_ascii=False)}) | .state]",
+            )
+        except RuntimeError:
+            shown = None  # not knowing what is shown is a reason to post, never to stay quiet
+        if shown == [state]:
+            print(f"{head[:12]} still {state}")
+            return
+        fields = {"state": state, "context": CONTEXT, "description": description}
+        if self.target_url:
+            fields["target_url"] = self.target_url
+        self.api(f"{self.root}/statuses/{head}", fields=fields)
+        print(f"{head[:12]} {state}: {description}")
+
+    def post_answer(self, head: str, newer: list[str]) -> None:
         if newer:
             description = f"main has newer code ({', '.join(newer)}). Update this branch."
             if len(description) > MAX_DESCRIPTION:
                 description = f"main has newer code in {len(newer)} places. Update this branch."
         else:
             description = "No code has landed on main since this branch was last updated."
-        fields = {"state": "failure" if newer else "success", "context": CONTEXT, "description": description}
-        if self.target_url:
-            fields["target_url"] = self.target_url
-        self.api(f"{self.root}/statuses/{head}", fields=fields)
-        print(f"{head[:12]} {fields['state']}: {description}")
+        self.post(head, "failure" if newer else "success", description)
 
-    def judge(self, head: str, *, post_current: bool) -> None:
+    def judge(self, head: str) -> None:
         """Post the answer for ``head`` and keep it true if ``main`` moved while we were posting.
 
         Code landing after the last read of ``main`` triggers its own ``--open-pulls`` run, so whichever
@@ -125,13 +143,25 @@ class CodeCurrency:
         tip = self.main_tip()
         for _ in range(SETTLE_ATTEMPTS):
             newer = self.newer_on_main(head, tip)
-            if newer or post_current:
-                self.post(head, newer)
+            self.post_answer(head, newer)
             latest = self.main_tip()
             if newer or self.code_entries(latest["tree"]) == self.code_entries(tip["tree"]):
                 return
             tip = latest
         raise RuntimeError("main kept receiving code while this pull request was being checked")
+
+    def answer(self, head: str) -> bool:
+        """Judge ``head``; when that breaks, block it rather than leave an older pass standing."""
+        try:
+            self.judge(head)
+            return True
+        except RuntimeError as error:
+            print(f"::error::{head}: {error}", file=sys.stderr)
+        try:
+            self.post(head, "error", "Could not compare this branch with main. It is tried again every 15 minutes.")
+        except RuntimeError as error:
+            print(f"::error::{head}: could not be blocked either: {error}", file=sys.stderr)
+        return False
 
     def open_pulls(self) -> list[str]:
         heads: list[str] = []
@@ -150,20 +180,10 @@ def main(argv: list[str] | None = None) -> int:
     target = parser.add_mutually_exclusive_group(required=True)
     target.add_argument("--head", help="full SHA of one pull request head")
     target.add_argument("--open-pulls", action="store_true", help="every open pull request into main")
-    parser.add_argument("--post-current", action="store_true", help="with --open-pulls, also post passes")
     args = parser.parse_args(argv)
     checker = CodeCurrency(os.environ["GITHUB_REPOSITORY"], target_url=os.environ.get("RUN_URL", ""))
-    if args.head:
-        checker.judge(args.head, post_current=True)
-        return 0
-    failed = 0
-    for head in checker.open_pulls():
-        try:
-            checker.judge(head, post_current=args.post_current)
-        except RuntimeError as error:  # one unreadable branch must not leave the others unmarked
-            print(f"::error::{head}: {error}", file=sys.stderr)
-            failed += 1
-    return 1 if failed else 0
+    heads = [args.head] if args.head else checker.open_pulls()
+    return 0 if all([checker.answer(head) for head in heads]) else 1  # a list: one bad branch never stops the rest
 
 
 if __name__ == "__main__":
