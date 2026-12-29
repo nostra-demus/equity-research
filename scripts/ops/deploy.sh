@@ -82,6 +82,10 @@ HEALTH_INTERVAL="${DEPLOY_HEALTH_INTERVAL:-3}"
 # liveness cap. Data-only deltas never debounce (they do not restart the engine).
 DEBOUNCE_SECS="${DEPLOY_DEBOUNCE_SECS:-0}"
 MAX_DEFER_SECS="${DEPLOY_MAX_DEFER_SECS:-1200}"
+# How long one tick waits for the work it has just asked to stop. The news scan lets go soon after the writer
+# intent appears. A single try right behind the intent loses to a scan in progress, leaves admissions paused
+# until the next tick two minutes later, and gives the next merge time to replace a release that was ready.
+DRAIN_WAIT_SECS="${DEPLOY_DRAIN_WAIT_SECS:-60}"
 HEARTBEAT=3300   # log an "up-to-date" proof-of-life at most ~hourly
 mkdir -p "$OPS" "$(dirname "$LOG")"
 
@@ -1396,6 +1400,23 @@ PYPROVIDERDELTA
   esac
 }
 
+# release_target <local> <proven-hint> <origin-main> — which commit this tick installs once it holds the
+# lifecycle lock. Main can move while the tick waits. Research data is simply taken along, but newer code is
+# not proven yet, and switching to it would throw away the release this same tick has already proven, again
+# after every merge. So keep the proven commit while it still fast-forwards the checkout and is still part of
+# main; the newer code is the next tick's release. The caller re-checks the authorization of whatever this prints.
+release_target() {
+  local head="${1:-}" proven="${2:-}" remote="${3:-}"
+  if valid_git_sha "$proven" && [ "$proven" != "$remote" ] \
+      && "$GIT" merge-base --is-ancestor "$head" "$proven" 2>/dev/null \
+      && "$GIT" merge-base --is-ancestor "$proven" "$remote" 2>/dev/null \
+      && provider_barrier_delta_required "$proven" "$remote"; then
+    printf '%s\n' "$proven"
+  else
+    printf '%s\n' "$remote"
+  fi
+}
+
 # deploy_authorization_allows <target> — print the exact reviewed commit and return 0 only when a locally
 # issued, unexpired manual-bootstrap or exact-push-CI receipt proves that <target>'s complete non-data program
 # is byte-for-byte the approved program. The target may move past the approved commit only through research
@@ -2082,12 +2103,20 @@ elif valid_git_sha "$REMOTE_HINT" && valid_git_sha "$LOCAL_HINT"; then
 fi
 [ ! -L "$RUN_BARRIER_LOCK" ] || { log "WARN unsafe provider deploy barrier lock"; exit 0; }
 exec 10>>"$RUN_BARRIER_LOCK" || { log "WARN cannot open provider deploy barrier lock"; exit 0; }
-"$PYTHON" -I - "$RUN_BARRIER_LOCK" 10<&10 <<'PYRUNBARRIER'
+# Waiting helps only once the intent has told the current holder to finish.
+drain_wait=0
+[ ! -f "$DEPLOY_INTENT" ] || drain_wait="$DRAIN_WAIT_SECS"
+"$PYTHON" -I - "$RUN_BARRIER_LOCK" "$drain_wait" 10<&10 <<'PYRUNBARRIER'
 import fcntl
 import os
 import stat
 import sys
+import time
 
+try:
+    deadline = time.monotonic() + min(int(sys.argv[2]), 300)
+except ValueError:
+    raise SystemExit(4)
 try:
     opened = os.fstat(10); named = os.lstat(sys.argv[1])
     if (not stat.S_ISREG(opened.st_mode) or opened.st_uid != os.getuid()
@@ -2095,10 +2124,14 @@ try:
             or (opened.st_dev, opened.st_ino) != (named.st_dev, named.st_ino)):
         raise OSError
     os.fchmod(10, 0o600)
-    try:
-        fcntl.flock(10, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    except BlockingIOError:
-        raise SystemExit(3)
+    while True:
+        try:
+            fcntl.flock(10, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            break
+        except BlockingIOError:
+            if time.monotonic() >= deadline:
+                raise SystemExit(3)
+            time.sleep(0.5)
     locked = os.fstat(10); named = os.lstat(sys.argv[1])
     if (locked.st_uid != os.getuid() or locked.st_nlink != 1 or locked.st_mode & 0o077
             or (locked.st_dev, locked.st_ino) != (named.st_dev, named.st_ino)):
@@ -2143,6 +2176,12 @@ fi
 LOCAL="$("$GIT" rev-parse HEAD 2>/dev/null)"
 REMOTE="$("$GIT" rev-parse origin/main 2>/dev/null)"
 [ -n "$LOCAL" ] && [ -n "$REMOTE" ] || { log "WARN cannot resolve revs"; exit 0; }
+if [ -n "$HINT_AUTHORIZED_COMMIT" ]; then
+  ORIGIN_TIP="$REMOTE"
+  REMOTE="$(release_target "$LOCAL" "$REMOTE_HINT" "$ORIGIN_TIP")"
+  [ "$REMOTE" = "$ORIGIN_TIP" ] \
+    || log "KEEP proven release ${REMOTE:0:9} — newer main ${ORIGIN_TIP:0:9} still has to pass its own checks"
+fi
 CURRENT_BRANCH="$("$GIT" symbolic-ref --quiet --short HEAD 2>/dev/null || true)"
 [ "$CURRENT_BRANCH" = main ] || {
   log "SKIP production checkout is not on main (found '${CURRENT_BRANCH:-detached}')"
@@ -2288,9 +2327,9 @@ if [ "$LOCAL" = "$REMOTE" ]; then
   exit 0
 fi
 
-# origin/main must CONTAIN HEAD (pure fast-forward). If HEAD is ahead — a local data commit not
+# The release target must CONTAIN HEAD (pure fast-forward). If HEAD is ahead — a local data commit not
 # yet pushed — skip; the next push reconciles. Never reset.
-if ! "$GIT" merge-base --is-ancestor HEAD origin/main 2>/dev/null; then
+if ! "$GIT" merge-base --is-ancestor HEAD "$REMOTE" 2>/dev/null; then
   write_deploy_status "$REMOTE" "$MARKER" "$AUTHORIZED_CODE_COMMIT" local_diverged \
     || log "WARN could not publish local-divergence deployment blocker"
   log "SKIP HEAD not an ancestor of origin/main (unpushed local commit?) local=${LOCAL:0:9} remote=${REMOTE:0:9}"
@@ -2346,7 +2385,7 @@ fi
 #     the correct and sufficient guards; recency added no safety a code ff actually needs, only the jam.
 if ! "$GIT" diff --quiet 2>/dev/null; then
   dirty="$("$GIT" diff --name-only 2>/dev/null)"
-  incoming="$("$GIT" diff --name-only HEAD origin/main 2>/dev/null)"
+  incoming="$("$GIT" diff --name-only HEAD "$REMOTE" 2>/dev/null)"
   overlap="$(comm -12 <(printf '%s\n' "$dirty" | sort -u) <(printf '%s\n' "$incoming" | sort -u) 2>/dev/null)"
   if [ -n "$overlap" ]; then
     gitlock_release
@@ -2357,7 +2396,7 @@ if ! "$GIT" diff --quiet 2>/dev/null; then
 fi
 
 log "DEPLOY ${LOCAL:0:9} -> ${REMOTE:0:9}"
-"$GIT" merge --ff-only origin/main >"$OPS/.merge.out" 2>&1; mrc=$?
+"$GIT" merge --ff-only "$REMOTE" >"$OPS/.merge.out" 2>&1; mrc=$?
 # keep the changed-file summary, drop git's gc/maintenance noise
 grep -vE 'gc\.log|loose objects|Auto packing|git help gc|Please correct|Automatic cleanup|^warning:|^$' "$OPS/.merge.out" >> "$LOG" 2>/dev/null || true
 if [ "$mrc" -ne 0 ]; then
