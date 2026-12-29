@@ -59,11 +59,11 @@
 
 /* The agreement bar (AgreementBar.tsx): agree, in two minds, disagree, always in that order. A part's
    length is its share of the sources; --agree-n (set inline) is its count. Every part that is drawn keeps
-   a least width, so one dissenter among thirty is still seen. */
+   a least width on purpose (never min-width: 0), so one dissenter among thirty is still seen. */
 .agree { display: inline-flex; gap: 2px; vertical-align: middle; }
 .agree--mini { flex: none; width: 84px; height: 6px; }
 .agree--full { flex: 1 1 120px; min-width: 96px; height: 10px; }
-.agree__part { flex: var(--agree-n) 1 0; min-width: 3px; border-radius: 2px; }
+.agree__part { flex-grow: var(--agree-n); flex-shrink: 1; flex-basis: 0; min-width: 3px; border-radius: 2px; }
 .agree--full .agree__part { min-width: 6px; border-radius: 3px; }
 .agree__part--supports { background: var(--good); }
 .agree__part--mixed { background: var(--neutral); }
