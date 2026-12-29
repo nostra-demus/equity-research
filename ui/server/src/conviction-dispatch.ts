@@ -172,6 +172,50 @@ export function spawnValidate(thesisId: string, checkpointId: string, why: strin
   return true
 }
 
+export type ManualCheckRefusal = 'no_due_check' | 'check_moved' | 'check_running'
+
+/** What the page may offer for each idea with a due check: start it by hand (`running` false), or say
+ *  that one is running for that idea (`running` true, whether a person or the loop started it). */
+export function manualChecks(): { thesisId: string; checkpointId: string; running: boolean }[] {
+  return dueCheckpoints().map(({ thesisId, checkpointId }) => ({
+    thesisId, checkpointId, running: inflightTheses.has(thesisId) || inflightCheckpoints.has(checkpointId),
+  }))
+}
+
+/** A person starts an idea's due check by hand ("Check now"). WHICH check is the loop's own rule: the
+ *  earliest one whose date has arrived and that has no result yet, one per idea. The claim shares the
+ *  loop's in-flight sets, so a click and the loop can never check the same idea twice at once, and a
+ *  running manual check counts toward the loop's concurrency cap. It does not need the loop to be on and
+ *  does not draw on its daily cap: those bound unattended spending, and this is one person's own click,
+ *  which the tracked launcher still admits or refuses. The caller releases the claim when the run ends
+ *  or was never admitted.
+ *
+ *  What the request sent only PICKS a check, by exact match. The claim answers with the ledger's own ids
+ *  for it, and the caller launches with those, so a string from a request never becomes part of a run's
+ *  folder or command. */
+export function claimManualCheck(thesisId: string, checkpointId: string):
+  | { ok: true; thesisId: string; checkpointId: string; release: () => void }
+  | { ok: false; code: ManualCheckRefusal } {
+  const due = dueCheckpoints().find((c) => c.thesisId === thesisId)
+  if (!due) return { ok: false, code: 'no_due_check' }
+  if (due.checkpointId !== checkpointId) return { ok: false, code: 'check_moved' }
+  if (inflightTheses.has(due.thesisId) || inflightCheckpoints.has(due.checkpointId)) return { ok: false, code: 'check_running' }
+  inflightCheckpoints.add(due.checkpointId)
+  inflightTheses.add(due.thesisId)
+  let released = false
+  return {
+    ok: true,
+    thesisId: due.thesisId,
+    checkpointId: due.checkpointId,
+    release: () => {
+      if (released) return
+      released = true
+      inflightCheckpoints.delete(due.checkpointId)
+      inflightTheses.delete(due.thesisId)
+    },
+  }
+}
+
 /** The due reconciler — one pass. Crash-safe: re-running fires anything still due and unfired. */
 export function dispatchDueConvictionChecks(): void {
   if (!ENABLED) return

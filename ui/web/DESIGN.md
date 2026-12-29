@@ -449,9 +449,28 @@ put through the checks, as one row each.
   (`BookFilters.tsx`). The count and the "Only …" line come from `narrowingWords`, so the button, the line
   and the list cannot drift apart. Clear empties the panel and leaves the search box, which shows its own
   text.
+- **"Check now" is the engine's offer, never the page's guess (§5).** A person can start an idea's due
+  check by hand. The board names each idea's due check (`dueChecks`: the date has arrived and there is no
+  result) and says whether one is running for that idea, by the same rule the route enforces
+  (`claimManualCheck` in `ui/server/src/conviction-dispatch.ts`). The page shows the button only for a row
+  on that list that the engine says is not running (`manualCheck` in `bookDue.ts`, each answer matched
+  exactly), so an engine from before the route shows none, and a row never offers a press the engine
+  would refuse. The filled button is on the Late rows only; on a stale row it is quiet. While a check
+  runs, whoever started it, the row says "Checking now" and offers no second one.
+- **It asks first, under its own row.** The first press opens one line under the row: the question, who
+  runs it (`ProviderMiniSelector`, as in every place a button starts a run without a popup), Start and
+  Cancel. Focus goes to the question, not to Start, so a doubled Enter starts nothing. Escape closes the
+  question and only the question. A question whose offer the engine withdraws closes for good: it never
+  opens again by itself. A started check opens Activity at once and the list stays open; its end
+  is told in a check's own words ("Check finished", "Check stopped", "The check could not finish: …").
+- **Two buttons a row.** A tracked idea's row has "Check now" (when offered) and "Hide". Its event's check
+  is one step inside the opened idea, because "See the check" beside "Check now" read as the same thing.
+  An event that is not a tracked idea has only its check to show, so it keeps "See the check".
 - **Nothing moves.** The board is read again every 30 seconds, and a row that slid in by itself would read
   as news. The only motion is the press feedback on a button (§3).
-- **Tests.** Pure logic: `src/lib/bookDue.test.ts`. Browser: `e2e/runs-list.spec.ts`.
+- **Tests.** Pure logic: `src/lib/bookDue.test.ts`. The page's actions: `src/lib/ideasHide.test.ts`,
+  `src/lib/ideasCheckNow.test.ts`. The engine's rule: `ui/server/test/conviction-manual-check.test.ts`.
+  Browser: `e2e/runs-list.spec.ts`. None of them starts a run.
 
 ---
 

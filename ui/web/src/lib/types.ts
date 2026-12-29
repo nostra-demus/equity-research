@@ -2011,6 +2011,10 @@ export interface ScreenerBoard {
   counts: Record<string, number>
   book_momentum?: BookMomentum
   live?: { runId: string; kind: string; subjectId: string; runRoot: string | null; startedAt: number }[]
+  // The one check per tracked idea a person may start by hand ("Check now"): its date has arrived and it
+  // has no result. `running` says one is in flight for that idea. Only an engine that has the route sends
+  // this, so a page talking to an older engine offers no button (DESIGN.md §5).
+  dueChecks?: { thesisId: string; checkpointId: string; running: boolean }[]
   // interrupted partial runs (broken by a closed laptop / dropped connection) the cockpit auto-resumes.
   resumable?: {
     sigId: string

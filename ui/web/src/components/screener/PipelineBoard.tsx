@@ -1,19 +1,21 @@
-import { useEffect, useId, useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react'
 import { motion } from 'framer-motion'
-import { bookRows, bookSummary, dueLabel, dueRead, dueWords, groupByDue, lateFraction, staleSpan } from '../../lib/bookDue'
+import { bookRows, bookSummary, dueLabel, dueRead, dueWords, groupByDue, lateFraction, manualCheck, staleSpan } from '../../lib/bookDue'
 import { displayHeadline, originalHeadline, plainRoute } from '../../lib/plain'
-import { useStore } from '../../lib/store'
+import { isLaunchHealthBlocked, useStore } from '../../lib/store'
 import type { BoardThesis } from '../../lib/types'
 import { BookHealth, CheckpointTimeline, ConvictionStrip, convDir } from './ConvictionCard'
+import { ProviderMiniSelector } from '../ProviderMiniSelector'
 import { BookFilters, type BookRow, bookComparator, bookFiltersActive, emptyBookFilters, matchesBookFilters, rowHeadline } from './BookFilters'
 import './booklist.css'
 
 // The ideas we are tracking (the Activity drawer of the screener). Every event put through the checks is
 // one compact row, grouped by where it stands against its next check: late (missed in the last 30 days,
 // the only red on the page), on time, and gone stale (missed longer ago, cleared in one click). Events
-// that did not become a tracked idea sit folded under the list. A row opens the idea; "See the check"
-// opens the event's check on the board. Reads ONLY the canonical board index (DESIGN.md §10, "The tracked
-// ideas list").
+// that did not become a tracked idea sit folded under the list. A row opens the idea, "Check now" starts
+// its due check by hand where the engine offers it, and "See the check" opens an untracked event's check
+// on the board (a tracked idea's is one step inside the opened idea). Reads ONLY the canonical board index
+// (DESIGN.md §10, "The tracked ideas list").
 
 // where the human can put an idea by hand (plus "engine" = follow the checks again)
 const MOVE_LANES: { to: 'watchlist' | 'provisional' | 'full_machine'; label: string }[] = [
@@ -57,6 +59,8 @@ function ThesisDetail() {
   const board = useStore((s) => s.scBoard)
   const moveThesis = useStore((s) => s.moveThesis)
   const restoreConviction = useStore((s) => s.restoreConviction)
+  const scSelectSignal = useStore((s) => s.scSelectSignal)
+  const closePipeline = useStore((s) => s.closePipeline)
   const [confirmFor, setConfirmFor] = useState<string | null>(null)
   if (!detail?.thesis) return null
   const t = detail.thesis
@@ -192,10 +196,17 @@ function ThesisDetail() {
           )}
         </tbody>
       </table>
-      {t.run_root && (
+      {(t.run_root || bt?.signal_id) && (
         <div className="tdetail__foot">
-          <button className="btn btn--ghost" onClick={() => openCallFile(`${t.run_root}/edge-definition/99_edge-definition-synthesis.md`, 'Why this might be mispriced')}>read: why this might be mispriced</button>
-          <button className="btn btn--ghost" onClick={() => openCallFile(`${t.run_root}/candidate-surfacing/99_candidate-surfacing-synthesis.md`, 'Company shortlist')}>read: the company shortlist</button>
+          {bt?.signal_id && (
+            <button className="btn btn--ghost" onClick={() => { void scSelectSignal(bt.signal_id, undefined, true); closePipeline() }} title="Open this event's check on the board: every step and how it ended">see: the event’s check, step by step</button>
+          )}
+          {t.run_root && (
+            <>
+              <button className="btn btn--ghost" onClick={() => openCallFile(`${t.run_root}/edge-definition/99_edge-definition-synthesis.md`, 'Why this might be mispriced')}>read: why this might be mispriced</button>
+              <button className="btn btn--ghost" onClick={() => openCallFile(`${t.run_root}/candidate-surfacing/99_candidate-surfacing-synthesis.md`, 'Company shortlist')}>read: the company shortlist</button>
+            </>
+          )}
         </div>
       )}
     </div>
@@ -249,6 +260,38 @@ function BookTray({ label, open, onToggle, children }: { label: string; open: bo
 // Every event you've put through the checks. Tracked ideas are grouped by where they stand against their
 // next check; ideas the engine closed and ideas you hid wait in their trays. Search, order and the Filter
 // panel narrow every group.
+// The second step of "Check now", opened under its row: who runs the check (changeable here, like every
+// place a button starts a run without a popup), then Start or Cancel. Focus lands on the strip, not on
+// Start, so a doubled Enter can never start a run. Escape closes the strip and only the strip.
+function CheckConfirm({ id, headline, starting, onStart, onCancel }: { id: string; headline: string; starting: boolean; onStart: () => void; onCancel: () => void }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const blocked = useStore((s) => isLaunchHealthBlocked(s.health))
+  const cancel = useRef(onCancel)
+  cancel.current = onCancel
+  useEffect(() => {
+    ref.current?.focus()
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      e.stopPropagation()
+      cancel.current()
+    }
+    window.addEventListener('keydown', onKey, true)
+    return () => window.removeEventListener('keydown', onKey, true)
+  }, [])
+  return (
+    <div className="bookrow__confirm" id={id} ref={ref} tabIndex={-1} role="group" aria-label={`Check now: ${headline}`}>
+      <span className="bookrow__ask">Run this idea’s next check now? It is one run on your plan. The idea updates here when it ends.</span>
+      <ProviderMiniSelector />
+      <span className="bookrow__confirmacts">
+        <button type="button" className="btn btn--amber bookrow__start" disabled={starting || blocked} title={blocked ? 'The engine is updating or offline. New runs start again when it is back.' : undefined} onClick={onStart}>
+          {starting ? 'Starting…' : 'Start the check'}
+        </button>
+        <button type="button" className="btn btn--ghost bookrow__act" onClick={onCancel}>Cancel</button>
+      </span>
+    </div>
+  )
+}
+
 function RecentChecks({ onOpen, onReplay }: { onOpen: (thesisId: string) => void; onReplay: (sigId: string) => void }) {
   const board = useStore((s) => s.scBoard)
   const restoreConviction = useStore((s) => s.restoreConviction)
@@ -261,9 +304,19 @@ function RecentChecks({ onOpen, onReplay }: { onOpen: (thesisId: string) => void
   const setSort = useStore((s) => s.setBookSort)
   const archivedOpen = useStore((s) => s.scBookArchivedOpen)
   const setArchivedOpen = useStore((s) => s.setBookArchivedOpen)
+  const checkIdeaNow = useStore((s) => s.checkIdeaNow)
+  const launchPending = useStore((s) => s.launchPending)
   const [hiddenOpen, setHiddenOpen] = useState(false)
   // null = not chosen yet: the other events are folded while there are tracked ideas to read first
   const [otherOpen, setOtherOpen] = useState<boolean | null>(null)
+  // the idea whose "Check now" is waiting for its second step (one at a time)
+  const [checkFor, setCheckFor] = useState<string | null>(null)
+  const listId = useId()
+  // An open question whose offer the engine has withdrawn is closed for good: it must not open again by
+  // itself when that idea's next check comes due.
+  useEffect(() => {
+    if (checkFor && manualCheck(board, checkFor).state !== 'offered') setCheckFor(null)
+  }, [board, checkFor])
 
   // hidden ideas (soft-deleted by the human) live in their own tray, out of the list AND the counts,
   // but restorable any time — so a hide is a reversible curation, never a data loss.
@@ -336,6 +389,10 @@ function RecentChecks({ onOpen, onReplay }: { onOpen: (thesisId: string) => void
     )
     const late = kind === 'live' && (due.state === 'late' || due.state === 'stale')
     const score = c?.edge_score_live ?? t?.edge_score
+    // "Check now" shows only where the engine says a press would be accepted (DESIGN.md §5, §10)
+    const check = kind === 'live' ? manualCheck(board, t?.thesis_id) : { state: 'none' as const }
+    const armed = check.state === 'offered' && checkFor === t?.thesis_id
+    const checkBtnId = `${listId}check-${s.signal_id}`
     return (
       <li key={s.signal_id} className={`bookrow bookrow--${kind === 'live' ? due.state : kind}`}>
         {score == null ? <span className="bookrow__nodial" aria-hidden="true" /> : <EdgeDial score={score} dir={kind === 'live' ? convDir(c) : 'flat'} size={34} />}
@@ -356,11 +413,23 @@ function RecentChecks({ onOpen, onReplay }: { onOpen: (thesisId: string) => void
           </div>
         )}
         <div className="bookrow__acts">
+          {check.state === 'running' && <span className="bookrow__checking">Checking now</span>}
+          {check.state === 'offered' && t && (
+            <button
+              type="button" id={checkBtnId}
+              className={`btn ${due.state === 'late' ? 'btn--amber bookrow__checknow' : 'btn--ghost bookrow__act'}`}
+              aria-expanded={armed} aria-controls={armed ? `${checkBtnId}-confirm` : undefined} aria-label={`Check now: ${headline}`}
+              title="Run this idea’s next check now, without waiting for the automatic one"
+              onClick={() => setCheckFor(armed ? null : t.thesis_id)}
+            >Check now</button>
+          )}
+          {/* a tracked idea opens from its headline, and its event's check is one step inside it. An event that
+              is not a tracked idea has only its check to show, so that is its button. */}
+          {kind === 'live' && due.state === 'untracked' && (
+            <button type="button" className="btn btn--ghost bookrow__act" onClick={() => onReplay(s.signal_id)} title="Open this event's check on the board: every step and how it ended">See the check</button>
+          )}
           {kind === 'live' && (
-            <>
-              <button type="button" className="btn btn--ghost bookrow__act" onClick={() => onReplay(s.signal_id)} title="Open this event's check on the board: every step and how it ended">See the check</button>
-              <button type="button" className="btn btn--ghost bookrow__act" onClick={() => void hideIdea(s.signal_id)} aria-label={`Hide: ${headline}`} title="Take this off the list. Nothing is deleted: it waits under Hidden and you can bring it back.">Hide</button>
-            </>
+            <button type="button" className="btn btn--ghost bookrow__act" onClick={() => void hideIdea(s.signal_id)} aria-label={`Hide: ${headline}`} title="Take this off the list. Nothing is deleted: it waits under Hidden and you can bring it back.">Hide</button>
           )}
           {kind === 'archived' && t && (
             <button type="button" className="btn btn--ghost bookrow__act" onClick={() => void restoreConviction(t.thesis_id)} aria-label={`Restore: ${headline}`} title="Re-open this idea onto the list and keep tracking it">Restore</button>
@@ -369,6 +438,14 @@ function RecentChecks({ onOpen, onReplay }: { onOpen: (thesisId: string) => void
             <button type="button" className="btn btn--ghost bookrow__act" onClick={() => void restoreIdea(s.signal_id)} aria-label={`Restore: ${headline}`} title="Bring this back onto the list">Restore</button>
           )}
         </div>
+        {armed && t && check.state === 'offered' && (
+          <CheckConfirm
+            id={`${checkBtnId}-confirm`} headline={headline}
+            starting={launchPending?.key === `check:${t.thesis_id}`}
+            onStart={() => void checkIdeaNow(t.thesis_id, check.checkpointId).then(() => setCheckFor(null))}
+            onCancel={() => { setCheckFor(null); document.getElementById(checkBtnId)?.focus() }}
+          />
+        )}
       </li>
     )
   }
