@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T03:47:53Z",
+  "generated_at": "2026-12-29T03:56:06Z",
   "inbox": [
     {
       "inbox_id": "INB-20261229-081",
@@ -1317,6 +1317,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261229-186",
+      "headline": "Union Bank of India plans ₹10,000-crore infrastructure bond issue in January",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/money-and-banking/union-bank-of-india-plans-10000-crore-infrastructure-bond-issue-in-january/article71867369.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T03:42:13Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Union Bank of India plans to raise 10,000 crore rupees via infrastructure bonds.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "Union Bank of India plans to raise 10,000 crore rupees via infrastructure bonds.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Union Bank of India",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261229-161",
       "headline": "Hong Kong’s MTR Seeks $2.2 Billion in Debut Panda Bond Offering",
       "headline_en": null,
@@ -1857,81 +1906,31 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261229-170",
-      "headline": "Standard Chartered faces another online banking outage in December: What happened and which services were affected?",
+      "inbox_id": "INB-20261229-183",
+      "headline": "SBI restores digital banking services including YONO, UPI after hours-long outage amid cybersecurity incidents | Details",
       "headline_en": null,
-      "url": "https://www.livemint.com/companies/standard-chartered-faces-another-online-banking-outage-in-december-what-happened-and-which-services-were-affected-11798513321683.html",
+      "url": "https://www.livemint.com/companies/news/sbi-restores-digital-banking-services-including-yono-upi-after-hours-long-outage-amid-cybersecurity-incidents-details-11798514806291.html",
       "source_name": "Mint",
       "input_nature": "news_headline",
-      "found_at": "2026-12-29T03:07:25Z",
+      "found_at": "2026-12-29T03:40:28Z",
       "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Standard Chartered faced another online banking outage in December.",
+      "prelim_note": "State Bank of India experienced a multi-hour outage of its digital banking services due to cybersecurity incidents.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 87,
-      "triage_reason": "Standard Chartered faced another online banking outage in December.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "operations",
-        "cybersecurity"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Standard Chartered",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-171",
-      "headline": "Bandhan Bank says detected a cyber security incident, banking services unaffected - what we know so far",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/bandhan-bank-says-detected-a-cyber-security-incident-banking-services-unaffected-what-we-know-so-far-11798512894958.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T03:00:47Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Bandhan Bank detected a cyber security incident, though banking services were unaffected.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Bandhan Bank detected a cyber security incident, though banking services were unaffected.",
+      "triage_reason": "State Bank of India experienced a multi-hour outage of its digital banking services due to cybersecurity incidents.",
       "region": "IN",
       "relevance": "material",
-      "materiality_pre_score": 50,
+      "materiality_pre_score": 60,
       "rank_factors": {
-        "materiality": 50,
+        "materiality": 60,
         "source_tier": 0,
         "scope": 6,
         "event": 4,
         "size": 2,
         "recency": 5,
-        "materiality_label_floor": 20,
+        "materiality_label_floor": 10,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
@@ -1946,7 +1945,7 @@
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Bandhan Bank",
+          "name": "State Bank of India",
           "ticker": null,
           "listing_country": "IN"
         }
@@ -370614,9 +370613,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1421,
-    "news_picked_today": 245,
-    "news_dropped_today": 813
+    "news_seen_today": 1455,
+    "news_picked_today": 252,
+    "news_dropped_today": 840
   },
   "book_momentum": {
     "live_count": 8,
