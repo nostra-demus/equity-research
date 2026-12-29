@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T06:40:26Z",
+  "generated_at": "2026-12-29T06:52:57Z",
   "inbox": [
     {
       "inbox_id": "INB-20261229-255",
@@ -343,6 +343,50 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-274",
+      "headline": "Indian seafarer killed in drone strike on Antigua & Barbuda-flagged vessel",
+      "headline_en": null,
+      "url": "https://www.deccanherald.com/india/indian-seafarer-killed-in-drone-strike-on-antigua-barbuda-flagged-vessel-4270858",
+      "source_name": "Deccan Herald",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T06:33:16Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "A drone strike on a merchant vessel is a fresh military attack on shipping, which can raise war-risk insurance and freight costs across the sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "A drone strike on a merchant vessel is a fresh military attack on shipping, which can raise war-risk insurance and freight costs across the sector.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 2,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 13,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector",
+        "operations"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1876,55 +1920,6 @@
         {
           "name": "YesAsia Holdings",
           "ticker": "02209",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-002",
-      "headline": "MICOT PHARMA-B (02335): BETTER-THAN-EXPECTED TOP-LINE RESULTS FROM THE CONFIRMATORY PHASE III CLINICAL TRIAL IN CHINA OF MT1013 FOR INJECTION, THE COMPANY'S CORE PRODUCT, FOR THE TREATMENT OF SECONDARY HYPERPARATHYROIDISM IN PATIENTS WITH CHRONIC KIDNEY DISEASE (CKD-SHPT) UNDERGOING MAINTENANCE HEMODIALYSIS",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1229/2026122900087.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-28T22:57:00Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Micot Pharma reported better-than-expected Phase III clinical trial results for its core product MT1013, a key milestone for commercialization.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "Micot Pharma reported better-than-expected Phase III clinical trial results for its core product MT1013, a key milestone for commercialization.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "product"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Micot Pharma",
-          "ticker": "02335",
           "listing_country": "CN"
         }
       ],
@@ -370736,9 +370731,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 5683,
-    "news_picked_today": 447,
-    "news_dropped_today": 3990
+    "news_seen_today": 5907,
+    "news_picked_today": 466,
+    "news_dropped_today": 4171
   },
   "book_momentum": {
     "live_count": 8,
