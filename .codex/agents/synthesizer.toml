@@ -1,7 +1,5 @@
 name = "synthesizer"
-description = "Thin Codex loader for the canonical master synthesizer prompt."
-model = "gpt-5.6-sol"
-model_reasoning_effort = "max"
+description = "Thin Codex loader for the canonical master synthesizer prompt. Each launch pins its model."
 developer_instructions = """
 This file is only a compatibility loader. The canonical role is
 `.claude/agents/synthesizer.md`; it is never copied into `.codex`.

@@ -522,7 +522,19 @@ export interface CreditPreflight {
   utilization?: number // 0..1
   resetsAt?: number // unix seconds
   isUsingOverage?: boolean
+  checkedAt?: number // when this was read, ms since epoch
   windows?: Record<string, { utilization?: number; resetsAt?: number; status?: string; isUsingOverage?: boolean }>
+}
+
+/** What an estimate rests on, so the screen can say it in words next to the number. */
+export interface EstimateBasis {
+  runs: number
+  /** `scaled`: taken from runs of another size, by their number of steps. */
+  scope: 'same' | 'scaled'
+  /** `earlier`: the runs used an earlier version of this model, or did not record which one. */
+  model: 'same' | 'earlier'
+  /** The exact model those runs used, when they all used one and recorded it. */
+  modelLabel?: string
 }
 
 export interface LaunchPreflight {
@@ -545,6 +557,8 @@ export interface LaunchPreflight {
     profileKey: string
     durationSampleSize: number
     costSampleSize: number
+    cost?: EstimateBasis
+    time?: EstimateBasis
   }
   willCommitToMain: boolean
   estCommits: number

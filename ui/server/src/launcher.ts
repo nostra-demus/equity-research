@@ -7,7 +7,8 @@ import http from 'node:http'
 import path from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
 import { execa, type ResultPromise } from 'execa'
-import { estimateFromComparableRuns, logFinish, logLaunch } from './activity-log'
+import { logFinish, logLaunch } from './activity-log'
+import { estimateRun } from './run-estimate'
 import { admitRun, admissionMessage } from './admission'
 import { DATA_DIR, HOST, LAUNCH_GUARDS, MAX_CONCURRENT_RUNS, PORT, PUBLICATION_SOCKET_ROOT, REPO_ROOT, RUN_STALL_MINUTES, STATE_DIR } from './config'
 import { getCreditStatus, setCreditStatus } from './credit'
@@ -45,7 +46,9 @@ import type { LaunchPreflight, ReadinessDecision, ReadinessReport, ResearchMemor
 import { validateAgentOutputFile, validateAgentOutputText } from '../../../scripts/agent-output-validity.mjs'
 import './providers/claude'
 import './providers/codex'
-import { claudeChildEnv, detectClaudeFlags } from './providers/claude'
+import { claudeChildEnv, claudeOfferedModel, detectClaudeFlags } from './providers/claude'
+import { claudeModelLabel } from './providers/claude-control'
+import { codexModelLabel } from './providers/codex-contract'
 import { getProviderAdapter, isProviderEnabled, listProviderAdapters, providerDisabledReason } from './providers/registry'
 import { PROVIDER_NEUTRAL_RUN_ENV, type ProviderExecutionProfile, type RunProvider } from './providers/types'
 import {
@@ -227,6 +230,7 @@ export async function assertProviderAvailable(
   provider: RunProvider,
   proofId?: string,
   scope: 'normal' | 'provider-parity' = 'normal',
+  profileKey?: string,
 ): Promise<void> {
   if (!isProviderEnabled(provider, process.env, scope)) {
     const reason = providerDisabledReason(provider)
@@ -236,7 +240,7 @@ export async function assertProviderAvailable(
     error.body = { provider, availability: 'unavailable', reason }
     throw error
   }
-  const availability = await getProviderAdapter(provider).getAvailability({ refresh: true, proofId })
+  const availability = await getProviderAdapter(provider).getAvailability({ refresh: true, proofId, profileKey })
   if (availability.available) return
   const error: any = new Error(availability.reason || `${provider} is unavailable in this cockpit runtime.`)
   error.statusCode = 503
@@ -2299,6 +2303,20 @@ function launchScopeFingerprint(swarmId: string, kind: RunKind, module?: string,
   return `sha256:${createHash('sha256').update(JSON.stringify({ swarmId, kind, module: module ?? null, agent: agent ?? null, exactOrbKeys })).digest('hex')}`
 }
 
+/** How many steps a run does with today's roster. 0 when that shape no longer exists. */
+function plannedAgentCount(kind: RunKind, swarmId: string, module?: string, agent?: string, graph?: ReturnType<typeof buildSwarmGraph>): number {
+  if (kind !== 'full' && kind !== 'signal' && kind !== 'module' && kind !== 'rerun') return 1
+  try {
+    const g = graph ?? buildSwarmGraph(swarmId)
+    if (kind === 'full') return g.totals.agents + 1
+    if (kind === 'signal') return g.totals.agents // gauntlet; gates mean most signals stop early
+    if (kind === 'module') return g.modules.find((m) => m.name === module)?.agentCount ?? 0
+    return downstreamCascade(module!, agent, swarmId).length
+  } catch {
+    return 0
+  }
+}
+
 export function estimate(
   kind: RunKind,
   ticker: string,
@@ -2309,22 +2327,19 @@ export function estimate(
   model?: string,
   reasoningLevel?: string,
   profileKey?: string,
+  /** Steps this run will really do, when it reuses finished work. */
+  plannedAgents?: number,
 ): LaunchPreflight {
   const profile = getProviderAdapter(provider).resolveProfile({ model, reasoningLevel, profileKey })
   const swarmId = swarmIdFor(kind, swarm)
   const g = buildSwarmGraph(swarmId)
-  let agentCount = 1
-  if (kind === 'full') agentCount = g.totals.agents + 1
-  else if (kind === 'signal') agentCount = g.totals.agents // gauntlet; gates mean most signals stop early
-  else if (kind === 'module') agentCount = g.modules.find((m) => m.name === module)?.agentCount ?? 0
-  else if (kind === 'rerun') agentCount = downstreamCascade(module!, agent, swarmId).length
-
-  const historical = estimateFromComparableRuns({
-    kind, provider: profile.provider, profileKey: profile.profileKey, swarm: swarmId, module, agent,
-    scopeFingerprint: launchScopeFingerprint(swarmId, kind, module, agent),
+  const agentCount = plannedAgents ?? plannedAgentCount(kind, swarmId, module, agent, g)
+  const past = estimateRun({
+    kind, provider: profile.provider, profileKey: profile.profileKey, swarm: swarmId, module, agent, agentCount,
+    modelId: profile.provider === 'claude' ? claudeOfferedModel(profile.model)?.id : profile.model,
+    modelLabel: profile.provider === 'claude' ? claudeModelLabel : codexModelLabel,
+    agentCountOf: (scope) => plannedAgentCount(scope.kind, scope.swarm, scope.module, scope.agent),
   })
-  const estCostUsdRange: [number, number] = historical.costUsdRange ?? [0, 0]
-  const estMinutesRange: [number, number] = historical.minutesRange ?? [0, 0]
 
   return {
     kind,
@@ -2338,14 +2353,16 @@ export function estimate(
     module,
     agent,
     agentCount,
-    estCostUsdRange,
-    estMinutesRange,
+    estCostUsdRange: past.cost?.range ?? [0, 0],
+    estMinutesRange: past.time?.range ?? [0, 0],
     estimateEvidence: {
-      source: historical.source,
-      provider: historical.provider,
-      profileKey: historical.profileKey,
-      durationSampleSize: historical.durationSampleSize,
-      costSampleSize: historical.costSampleSize,
+      source: past.cost || past.time ? 'comparable_completed_runs' : 'unavailable',
+      provider: profile.provider,
+      profileKey: profile.profileKey,
+      durationSampleSize: past.time?.basis.runs ?? 0,
+      costSampleSize: past.cost?.basis.runs ?? 0,
+      ...(past.cost ? { cost: past.cost.basis } : {}),
+      ...(past.time ? { time: past.time.basis } : {}),
     },
     willCommitToMain: kind !== 'agent' && kind !== 'screener-agent' && kind !== 'parity',
     estCommits: kind === 'full' ? 2 : kind === 'module' || kind === 'rerun' || kind === 'signal'
@@ -4408,32 +4425,13 @@ export function chainedResumePreflight(
   // (agent counts and full-run band), not the research one. Research callers pass nothing and are unchanged.
   const g = buildSwarmGraph(swarmId)
   const agentCountOf = new Map(g.modules.map((m) => [m.name, m.agentCount]))
-  const totalAgents = g.totals.agents + 1 // + master
   const plannedAgents = plannedModules.reduce((s, n) => s + (agentCountOf.get(n) ?? 0), 0) + 1 // + master
-  const full = estimate(
+  // A subset of a full run overlaps differently from the whole, so its figures are scaled and say so.
+  return estimate(
     'full', ticker, selection.provider, undefined, undefined,
     swarmId === RESEARCH_SWARM_ID ? undefined : swarmId,
-    selection.model, selection.reasoningLevel, selection.expectedProfileKey,
+    selection.model, selection.reasoningLevel, selection.expectedProfileKey, plannedAgents,
   )
-  return {
-    ...full,
-    agentCount: plannedAgents,
-    // A subset of a full run has different dependency overlap. Scaling one old full-run bill by orb count
-    // was invented precision, so only an actual full-sized plan may inherit the comparable full-run range.
-    ...(plannedAgents === totalAgents
-      ? {}
-      : {
-          estCostUsdRange: [0, 0] as [number, number],
-          estMinutesRange: [0, 0] as [number, number],
-          estimateEvidence: {
-            source: 'unavailable' as const,
-            provider: full.provider,
-            profileKey: full.profileKey,
-            durationSampleSize: 0,
-            costSampleSize: 0,
-          },
-        }),
-  }
 }
 
 /** Provider commands reuse valid specialist files already present inside a module even when no synthesis
@@ -5455,7 +5453,7 @@ async function launchRegistered(params: LaunchParams): Promise<LaunchResult> {
 
   // Fail fast before staging/mutating any run-root state if the selected engine CLI or its login is unavailable.
   const providerGateScope = params.parityCanary || kind === 'parity' ? 'provider-parity' : 'normal'
-  await assertProviderAvailable(profile.provider, availabilityProofId, providerGateScope)
+  await assertProviderAvailable(profile.provider, availabilityProofId, providerGateScope, profile.profileKey)
 
   // ---- resolve the SUBJECT and a CONCRETE run root (never null) so admission can compute absolute
   // write targets and the fs-watcher can bind strictly ----
@@ -9690,6 +9688,7 @@ async function spawnEngine(run: RunState): Promise<void> {
       reasoningLevel: run.reasoningLevel, cliVersion: run.cliVersion, chained: run.chained,
       chainId: run.chainId, executionEpoch: run.provenanceEpoch, swarm: run.swarmId,
       scopeFingerprint: launchScopeFingerprint(run.swarmId, run.kind, run.module, run.agent),
+      agentCount: plannedAgentCount(run.kind, run.swarmId, run.module, run.agent),
     })
   }
 
@@ -10315,6 +10314,30 @@ export async function checkProviderUsage(provider: RunProvider) {
   const usage = await getProviderAdapter(provider).checkUsage()
   if (usage) setCreditStatus(usage, provider)
   return usage
+}
+
+const planReads = new Map<RunProvider, { running?: Promise<void>; askedAt?: number }>()
+const PLAN_READ_FRESH_MS = 60_000
+const PLAN_ASK_EVERY_MS = 30 * 60_000
+
+/** Plan usage for a person looking at the run popup. A free reading is taken again after a minute. Where the
+ * sign-in only answers in reply to a message, that one word is sent at most every half hour, unless the person
+ * asks. Every run also brings the numbers, so an old reading is never the only one. */
+export async function readPlanUsage(provider: RunProvider, force = false) {
+  const adapter = getProviderAdapter(provider)
+  const known = getCreditStatus(provider)
+  const hasPercent = Object.values(known.windows ?? {}).some((window) => window.utilization !== undefined)
+  if (!force && hasPercent && Date.now() - (known.checkedAt ?? 0) < PLAN_READ_FRESH_MS) return known
+  const state = planReads.get(provider) ?? {}
+  planReads.set(provider, state)
+  state.running ??= (async () => {
+    const ask = force || Date.now() - (state.askedAt ?? 0) >= PLAN_ASK_EVERY_MS
+    if (ask) state.askedAt = Date.now()
+    const usage = await (ask || !adapter.readUsage ? adapter.checkUsage() : adapter.readUsage())
+    if (usage) setCreditStatus(usage, provider)
+  })().catch(() => { /* the last reading stands */ }).finally(() => { state.running = undefined })
+  await state.running
+  return getCreditStatus(provider)
 }
 
 // Legacy Claude-only API used by /api/credit-check. A transient probe failure preserves last-known data.

@@ -28,7 +28,7 @@ import { dataScans } from './data-scan'
 import { ensureCompanyFolder, ensureCompanyIdentity, uploadToCompany, deleteDriveFile, deleteDriveFileStrict, driveErrorMessage, GDRIVE_ENABLED, readWatchlistFile, uploadToWatchlist } from './drive'
 import { attachmentExists, attachmentPath, deleteAttachment, readAttachment, saveAttachment, watchlistFilesAvailable } from './watchlist-files'
 import {
-  assertClaudeCli, assertProviderAvailable, cancel, cancelAll, cancelSubject, checkProviderUsage,
+  assertClaudeCli, assertProviderAvailable, cancel, cancelAll, cancelSubject, readPlanUsage,
   creditCheck, decideReadiness, drainProviderRunsForShutdown, estimate, isSealedResearchRun, launch,
   getParityCanaryChainStatus, queuePublicationIntent, reapDeadSubjectRuns, reconcileOrphanedProviderGroups, recoverReadyPublications, listReadyPublicationFailures, listSupersededReadyPublications, sigIdFor,
   isRecoverableParityInterruptionReason, moduleTerminalOutcome, subjectChainActive, todayDate, warmLaunchProbes,
@@ -906,10 +906,8 @@ async function providerStatus(provider: RunProvider, checkUsage = false) {
   const availability = enabled
     ? await adapter.getAvailability({ refresh: checkUsage })
     : { available: false, availability: 'unavailable' as const, reason: providerDisabledReason(provider) }
-  let usage = enabled && getCreditStatus(provider).checked ? getCreditStatus(provider) : null
-  if (checkUsage && enabled && availability.available) {
-    try { usage = await checkProviderUsage(provider) } catch { /* availability remains authoritative */ }
-  }
+  if (checkUsage && enabled && availability.available) await readPlanUsage(provider, true)
+  const usage = enabled && getCreditStatus(provider).checked ? getCreditStatus(provider) : null
   const resolved = adapter.resolveProfile({})
   return {
     provider,
@@ -937,6 +935,16 @@ app.post('/api/providers/:provider/check', async (req, reply) => {
   const provider = (req.params as any).provider
   if (!isRunProvider(provider)) return reply.code(404).send({ error: 'unknown provider' })
   return providerStatus(provider, true)
+})
+
+// The run popup asks this when it opens. It never waits on, or decides, whether the provider can run.
+app.post('/api/providers/:provider/usage', async (req, reply) => {
+  if (!originAllowed(req)) return reply.code(403).send({ error: 'cross-origin request blocked' })
+  const provider = (req.params as any).provider
+  if (!isRunProvider(provider)) return reply.code(404).send({ error: 'unknown provider' })
+  if (!isProviderEnabled(provider)) return { usage: null }
+  const usage = await readPlanUsage(provider)
+  return { usage: usage.checked ? usage : null }
 })
 
 // ---------- identity + activity log ----------

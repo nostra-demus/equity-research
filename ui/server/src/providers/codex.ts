@@ -11,13 +11,18 @@ import { askAgainIfInconclusive, checkInconclusive, isCheckInconclusive, wasCutO
 import { registerProviderAdapter } from './registry'
 import {
   canonicalAgentNameFromCodexNativePath,
-  CODEX_MODEL_CONTRACTS,
-  CODEX_EXECUTION_PROFILES,
-  CODEX_PARENT_CONTRACT,
+  CODEX_LOADER_ROLES,
   CODEX_PROJECT_DOC_MAX_BYTES,
-  CODEX_SPECIALIST_CONTRACT,
+  codexLineup,
+  codexLineupFromCatalogue,
+  codexModelLabel,
+  codexModelProblem,
+  codexReasoningLevels,
+  pinCodexLoader,
   resolveCodexProfile,
+  type CodexCatalogueModel,
 } from './codex-contract'
+import { adoptCodexCatalogue } from './codex-lineup'
 import { loadCanonicalCommand, validateCodexPromptProgram } from './prompt-loader'
 import type {
   ProviderAdapter,
@@ -70,21 +75,11 @@ function defaultCodexPythonToolDirs(): string[] {
     ]))
 }
 
-interface CatalogReasoningLevel { effort?: unknown }
-interface CatalogModel {
-  slug?: unknown
-  visibility?: unknown
-  supported_in_api?: unknown
-  supported_reasoning_levels?: unknown
-  supports_parallel_tool_calls?: unknown
-  supports_search_tool?: unknown
-  multi_agent_version?: unknown
-}
 export interface CodexProbe {
   command: string
   commandIdentity: string
   cliVersion: string
-  models: CatalogModel[]
+  models: CodexCatalogueModel[]
   /** Exact deterministic runtime proved both on the host and inside the named Codex sandbox. */
   pythonRuntime?: CodexPythonRuntime
   /** Present only on a fresh per-launch probe; display probes never retain credentials. */
@@ -115,6 +110,7 @@ const CODEX_AUTH_MAX_BYTES = 1024 * 1024
 export const CODEX_STALE_AUTH_LEASE_AGE_MS = 60 * 60_000
 const CODEX_AUTH_LEASE_PREFIX = 'nostra-codex-probe-'
 const CODEX_AUTH_LEASE_MARKER = '.nostra-auth-lease.json'
+const CODEX_LEASE_LOADER_DIR = 'launch-agents'
 
 function catalogueUnknown(error: unknown): never {
   if (isCheckInconclusive(error)) throw error
@@ -291,7 +287,7 @@ function executableIdentity(command: string, env: NodeJS.ProcessEnv): string {
 function codexProbeRuntimeKey(
   sourceEnv: NodeJS.ProcessEnv,
   repoRoot: string,
-  profileKey: string,
+  subject: string,
 ): string {
   const configuredHome = sourceEnv.CODEX_HOME || path.join(sourceEnv.HOME || os.homedir(), '.codex')
   const rootIdentity = pathIdentity(path.resolve(repoRoot))
@@ -308,7 +304,7 @@ function codexProbeRuntimeKey(
     executable: executableIdentity(resolveCodexBin(sourceEnv), sourceEnv),
     auth: authIdentity,
     repo: rootIdentity,
-    profileKey,
+    subject,
   })
 }
 
@@ -502,6 +498,8 @@ export interface IsolatedCodexProbeHome {
     publicationSocketPath?: string,
     runtimeReadPaths?: readonly string[],
     readOnlyCapabilityPaths?: readonly string[],
+    /** Loader name to file contents, already pinned to this launch's exact models. */
+    loaders?: Readonly<Record<string, string>>,
   ): string
   assertValid(command: string, commandIdentity: string): void
   consumeForSpawn(command: string, commandIdentity: string): void
@@ -776,12 +774,13 @@ export function createIsolatedCodexProbeHome(
     },
     installLaunchSandboxConfig(
       repoRoot, dataRoot, writablePaths, protectedWritePaths, protectedReadPaths, publicationSocketPath,
-      runtimeReadPaths, readOnlyCapabilityPaths,
+      runtimeReadPaths, readOnlyCapabilityPaths, loaders = {},
     ) {
       if (sandboxConfigured) throw new Error('Codex launch permission profile was already installed.')
       assertValid(boundCommand!, boundCommandIdentity!)
       const configPath = path.join(home, 'config.toml')
       const scratchRoot = path.join(home, 'sandbox-tmp')
+      const loaderRoot = path.join(home, CODEX_LEASE_LOADER_DIR)
       const config = codexSandboxConfig({
         repoRoot,
         dataRoot,
@@ -798,12 +797,17 @@ export function createIsolatedCodexProbeHome(
       try {
         fs.mkdirSync(scratchRoot, { mode: 0o700 })
         fs.writeFileSync(configPath, config, { flag: 'wx', mode: 0o600 })
+        fs.mkdirSync(loaderRoot, { mode: 0o700 })
+        for (const [name, contents] of Object.entries(loaders)) {
+          fs.writeFileSync(path.join(loaderRoot, `${name}.toml`), contents, { flag: 'wx', mode: 0o600 })
+        }
         sandboxConfigured = true
         sealedSnapshot = JSON.stringify(snapshotLeaseDirectory(home))
         return scratchRoot
       } catch (error) {
         try { fs.rmSync(configPath, { force: true }) } catch { /* best effort */ }
         try { fs.rmSync(scratchRoot, { recursive: true, force: true }) } catch { /* best effort */ }
+        try { fs.rmSync(loaderRoot, { recursive: true, force: true }) } catch { /* best effort */ }
         throw error
       }
     },
@@ -1116,7 +1120,7 @@ export async function proveCodexCredentialSandboxBoundary(
   await boundaryWorker<void>('assertCodexCredentialSandboxBoundary', [options])
 }
 
-export function parseCodexCatalog(stdout: string, stderr = ''): CatalogModel[] {
+export function parseCodexCatalog(stdout: string, stderr = ''): CodexCatalogueModel[] {
   if (stderr.trim()) {
     throw new Error(`Codex live model catalogue emitted a diagnostic: ${stderr.trim().split(/\r?\n/)[0].slice(0, 240)}`)
   }
@@ -1141,52 +1145,34 @@ export function parseCodexCatalog(stdout: string, stderr = ''): CatalogModel[] {
   if (!Array.isArray((decoded as any).models) || !(decoded as any).models.length) {
     throw new Error('Codex live model catalogue was empty or malformed.')
   }
-  return (decoded as any).models as CatalogModel[]
+  return (decoded as any).models as CodexCatalogueModel[]
 }
 
-function reasoningEfforts(model: CatalogModel): string[] {
-  if (!Array.isArray(model.supported_reasoning_levels)) return []
-  return model.supported_reasoning_levels
-    .map((level: CatalogReasoningLevel) => typeof level?.effort === 'string' ? level.effort : '')
-    .filter(Boolean)
+/** The account's list was read and it does not carry what this run needs: a definite no, not a slow check. */
+function codexModelNotOffered(message: string): Error {
+  return Object.assign(new Error(message), { code: 'CODEX_MODEL_NOT_OFFERED' })
 }
 
-// Codex CLI 0.149.0 stopped serializing `supports_parallel_tool_calls` in `debug models`, even though the
-// same account catalogue still advertises v2 multi-agent + search and the GPT-5.6 contract supports
-// parallel tool calls. Keep this exception exact and temporary: `false` always fails, an omitted field
-// fails on every other CLI version, and all remaining live catalogue gates remain mandatory.
-const CODEX_PARALLEL_CAPABILITY_OMISSION_VERSION = /^codex-cli\s+0\.149\.0$/i
-
-export function assertRequiredCodexModels(models: CatalogModel[], cliVersion = ''): void {
-  for (const required of CODEX_MODEL_CONTRACTS) {
-    const matches = models.filter((candidate) => candidate.slug === required.model)
-    if (matches.length !== 1) throw new Error(`Codex live model catalogue must contain exactly one ${required.model} entry; found ${matches.length}.`)
-    const model = matches[0]
-    if (model.visibility !== 'list' || model.supported_in_api !== true) {
-      throw new Error(`${required.model} is not list-visible and API-supported in the live Codex catalogue.`)
-    }
-    if (!reasoningEfforts(model).includes(required.reasoningLevel)) {
-      throw new Error(`${required.model} does not advertise reasoning '${required.reasoningLevel}' in the live Codex catalogue.`)
-    }
-    if (model.multi_agent_version !== 'v2') {
-      throw new Error(`${required.model} does not advertise the required v2 multi-agent capability.`)
-    }
-    if (model.supports_search_tool !== true) {
-      throw new Error(`${required.model} does not advertise the required search-tool capability.`)
-    }
-    const parallelCapabilityAdvertised = model.supports_parallel_tool_calls === true
-    const knownCliOmission = model.supports_parallel_tool_calls === undefined
-      && CODEX_PARALLEL_CAPABILITY_OMISSION_VERSION.test(cliVersion)
-    if (!parallelCapabilityAdvertised && !knownCliOmission) {
-      throw new Error(`${required.model} does not advertise the required parallel-tool capability.`)
+/** Prove that the account still offers every model this exact run would use. */
+export function assertCodexModelsOffered(models: CodexCatalogueModel[], profile: ResolvedProviderProfile): void {
+  const { parentModel, parentReasoning, specialistModel, specialistReasoning } = profile.executionProfile
+  for (const [slug, reasoning] of [[parentModel, parentReasoning], [specialistModel, specialistReasoning]]) {
+    const matches = models.filter((candidate) => candidate.slug === slug)
+    if (matches.length > 1) throw new Error(`Codex listed ${codexModelLabel(slug!)} more than once.`)
+    const problem = matches.length
+      ? codexModelProblem(matches[0], reasoning)
+      : `${codexModelLabel(slug!)} is not offered to this ChatGPT account.`
+    if (problem) {
+      throw codexModelNotOffered(`${problem} Newest models offered now: ${codexLineup().options[0].label}.`)
     }
   }
 }
 
 export function assertFreshCodexCatalogueReceipt(
   probeHome: string,
-  models: CatalogModel[],
+  models: CodexCatalogueModel[],
   refreshStartedAt: number,
+  reliedOn: readonly string[],
   now = Date.now(),
 ): void {
   const receiptPath = path.join(probeHome, 'models_cache.json')
@@ -1203,22 +1189,22 @@ export function assertFreshCodexCatalogueReceipt(
   if (!Array.isArray(receipt.models)) {
     throw new Error('Codex live catalogue output disagreed with its fresh account receipt.')
   }
-  const slugs = (rows: CatalogModel[]) => rows.map((row) => row.slug).filter((slug): slug is string => typeof slug === 'string').sort()
+  const slugs = (rows: CodexCatalogueModel[]) => rows.map((row) => row.slug).filter((slug): slug is string => typeof slug === 'string').sort()
   if (JSON.stringify(slugs(receipt.models)) !== JSON.stringify(slugs(models))) {
     throw new Error('Codex live catalogue output disagreed with its fresh account receipt.')
   }
-  for (const required of CODEX_MODEL_CONTRACTS) {
-    const project = (row: CatalogModel | undefined) => row && ({
+  for (const slug of reliedOn) {
+    const project = (row: CodexCatalogueModel | undefined) => row && ({
       slug: row.slug,
       visibility: row.visibility,
       supported_in_api: row.supported_in_api,
-      reasoning: reasoningEfforts(row),
+      reasoning: codexReasoningLevels(row),
       multi_agent_version: row.multi_agent_version,
       supports_search_tool: row.supports_search_tool,
       supports_parallel_tool_calls: row.supports_parallel_tool_calls,
     })
-    if (JSON.stringify(project(receipt.models.find((row: CatalogModel) => row.slug === required.model)))
-        !== JSON.stringify(project(models.find((row) => row.slug === required.model)))) {
+    if (JSON.stringify(project(receipt.models.find((row: CodexCatalogueModel) => row.slug === slug)))
+        !== JSON.stringify(project(models.find((row) => row.slug === slug)))) {
       throw new Error('Codex live catalogue output disagreed with its fresh account receipt.')
     }
   }
@@ -1446,7 +1432,11 @@ export async function queryCodexRateLimits(options: {
   })
 }
 
-interface CodexProbeOptions { retainAuthLease?: boolean }
+interface CodexProbeOptions {
+  retainAuthLease?: boolean
+  /** The exact run being launched. Without it the check only asks whether Codex can run its newest models. */
+  profileKey?: string
+}
 
 async function probeCodex(
   sourceEnv: NodeJS.ProcessEnv = process.env,
@@ -1459,6 +1449,7 @@ async function probeCodex(
   const pythonRuntime = assertCodexPythonRuntime(codexChildEnv(sourceEnv))
   const isolatedHome = createIsolatedCodexProbeHome(sourceEnv)
   const env = { ...codexChildEnv(sourceEnv, { pythonRuntime }), CODEX_HOME: isolatedHome.home }
+  const launching = options.profileKey ? resolveCodexProfile({ profileKey: options.profileKey }) : null
   let handedOff = false
   const run = async (args: string[], label: string, timeout = 20_000): Promise<{ stdout: string; stderr: string }> => {
     let result: any
@@ -1523,7 +1514,7 @@ async function probeCodex(
     // The isolated CODEX_HOME started with auth.json only, but the capability probes above may have
     // populated models_cache.json. Clear that exact regular receipt so this proof cannot be satisfied by
     // a conditional 304 against probe-created cache; the command must write a fresh account receipt.
-    let models: CatalogModel[]
+    let models: CodexCatalogueModel[]
     try {
       clearCodexCatalogueReceiptForRefresh(isolatedHome.home)
       const refreshStartedAt = Date.now()
@@ -1533,11 +1524,20 @@ async function probeCodex(
         30_000,
       )
       models = parseCodexCatalog(modelsResult.stdout, modelsResult.stderr)
-      assertRequiredCodexModels(models, version)
-      assertFreshCodexCatalogueReceipt(isolatedHome.home, models, refreshStartedAt)
+      assertFreshCodexCatalogueReceipt(isolatedHome.home, models, refreshStartedAt, [
+        ...Object.values(codexLineupFromCatalogue(models)?.newest ?? {}),
+        ...(launching ? [launching.executionProfile.parentModel!, launching.executionProfile.specialistModel!] : []),
+      ])
     } catch (error) {
       catalogueUnknown(error)
     }
+    if (!adoptCodexCatalogue(models)) {
+      throw codexModelNotOffered(
+        `This computer's Codex (${version.replace(/^codex-cli\s+/i, 'version ')}) is offered no model that can run research. `
+        + 'It most likely needs an update.',
+      )
+    }
+    if (launching) assertCodexModelsOffered(models, launching)
 
     // Bind the final credential state, not merely the initial copied bytes. A refresh may legitimately
     // rotate the lease token; the final login probe proves those exact post-refresh bytes are ChatGPT auth.
@@ -1643,7 +1643,10 @@ export function createCodexProbeCoordinator(options: {
     const probeEnv = { ...sourceEnv }
     let probe: CodexProbe | undefined
     try {
-      probe = await askAgainIfInconclusive(() => runProbe(probeEnv, repoRoot, { retainAuthLease }))
+      probe = await askAgainIfInconclusive(() => runProbe(probeEnv, repoRoot, {
+        retainAuthLease,
+        ...(retainAuthLease ? { profileKey } : {}),
+      }))
       if (keyFor(probeEnv, repoRoot, profileKey) !== expectedKey) {
         throw new Error('Codex executable, auth, or repository identity changed during capability probing.')
       }
@@ -1750,7 +1753,8 @@ export function createCodexProbeCoordinator(options: {
   const defaults = (sourceEnv?: NodeJS.ProcessEnv, repoRoot?: string, profileKey?: string) => ({
     env: sourceEnv ?? process.env,
     root: repoRoot ?? REPO_ROOT,
-    profile: profileKey ?? resolveCodexProfile({}).profileKey,
+    // A display check asks one question for every profile: can Codex run its newest models right now?
+    profile: profileKey ?? 'newest',
   })
 
   return {
@@ -2004,6 +2008,13 @@ export function buildCodexLaunchSpec(
       runtime: pythonRuntime.readOnlyRoots,
       capabilities: [...(context.readOnlyCapabilityPaths ?? [])],
     })
+    // The project's loader files name no model, so a new release never needs an edit there. Each launch pins
+    // them to its own exact models inside the sealed lease, where neither the parent model nor a child can
+    // pick another one.
+    const loaders = Object.fromEntries(Object.keys(CODEX_LOADER_ROLES).map((name) => [
+      name,
+      pinCodexLoader(fs.readFileSync(path.join(workspaceRoot, '.codex', 'agents', `${name}.toml`), 'utf8'), name, profile),
+    ]))
     const scratchRoot = lease.installLaunchSandboxConfig(
       workspaceRoot,
       modelDataRoot,
@@ -2013,6 +2024,7 @@ export function buildCodexLaunchSpec(
       publication.socket.realPath,
       pythonRuntime.readOnlyRoots,
       context.readOnlyCapabilityPaths,
+      loaders,
     )
     // Override the mutable caller home with the exact credential snapshot used by login/catalogue proof.
     const env: NodeJS.ProcessEnv = {
@@ -2039,6 +2051,9 @@ export function buildCodexLaunchSpec(
       '--config', 'agents.enabled=true',
       '--config', `agents.default_subagent_model="${profile.executionProfile.specialistModel}"`,
       '--config', `agents.default_subagent_reasoning_effort="${profile.executionProfile.specialistReasoning}"`,
+      ...Object.keys(loaders).flatMap((name) => [
+        '--config', `agents.${name}.config_file=${tomlString(path.join(lease.home, CODEX_LEASE_LOADER_DIR, `${name}.toml`))}`,
+      ]),
       // The Codex process gets the lease through CODEX_HOME. Model-issued Bash inherits nothing and the
       // explicit shell set below intentionally omits both HOME and CODEX_HOME.
       '--config', 'shell_environment_policy.inherit="none"',
@@ -2265,19 +2280,24 @@ export const codexProviderAdapter: ProviderAdapter = {
     provider: 'codex',
     label: 'Codex',
     description: 'Uses the local Codex CLI with ChatGPT plan authentication.',
-    defaultProfileKey: CODEX_EXECUTION_PROFILES[0].key,
-    profiles: CODEX_EXECUTION_PROFILES.map(({ key, label, description }) => {
-      const resolved = resolveCodexProfile({ profileKey: key })
-      return {
-        key, label, description, model: resolved.model, reasoningLevel: resolved.reasoningLevel,
-        executionProfile: resolved.executionProfile,
-      }
-    }),
+    // Read on every request: the choices follow the account's live model list.
+    get defaultProfileKey() { return codexLineup().options[0].key },
+    get profiles() {
+      return codexLineup().options.map(({ key, label, description }) => {
+        const resolved = resolveCodexProfile({ profileKey: key })
+        return {
+          key, label, description, model: resolved.model, reasoningLevel: resolved.reasoningLevel,
+          executionProfile: resolved.executionProfile,
+        }
+      })
+    },
     supportsUsage: true,
   },
   resolveProfile: resolveCodexProfile,
   async getAvailability(options) {
-    return await codexProbeCoordinator.getAvailability(options)
+    return await codexProbeCoordinator.getAvailability(
+      options, undefined, undefined, options?.proofId ? options.profileKey : undefined,
+    )
   },
   async buildLaunch(context) {
     const profile = resolveCodexProfile({
@@ -2302,11 +2322,10 @@ export const codexProviderAdapter: ProviderAdapter = {
   },
   parseStreamLine: parseCodexStreamLine,
   classifyExit: classifyCodexExit,
-  async checkUsage() {
-    // This is the installed v2 App Server contract, not a scraped UI or inferred allowance. A missing,
-    // malformed, or timed-out response stays null so the cockpit never renders it as zero usage.
-    return await queryCodexRateLimits()
-  },
+  // This is the installed v2 App Server contract, not a scraped UI or inferred allowance. A missing,
+  // malformed, or timed-out response stays null so the cockpit never renders it as zero usage. It is free.
+  readUsage: async () => await queryCodexRateLimits(),
+  checkUsage: async () => await queryCodexRateLimits(),
   async warmup() {
     await codexProbeCoordinator.warmup()
   },

@@ -190,6 +190,7 @@ export function handleStreamLine(run: RunState, line: string) {
     const ts = Date.now()
     if (event.type === 'session') {
       run.sessionId = event.sessionId || run.sessionId
+      run.modelId = event.model || run.modelId
       continue
     }
     if (event.type === 'assistant-message') {

@@ -19,11 +19,11 @@ import {
   canonicalAgentNameFromCodexNativePath,
   CODEX_PROJECT_DOC_MAX_BYTES,
   CODEX_PROJECT_DOC_HEADROOM_BYTES,
+  CODEX_LOADER_ROLES,
   CODEX_TOOL_MAP,
   codexAgentExecutionProfile,
   codexAgentLoaderName,
   codexNativeTaskName,
-  mapCanonicalAgentModel,
   resolveCodexProfile,
 } from '../src/providers/codex-contract'
 
@@ -129,17 +129,14 @@ for (const agent of agents) {
   )
   assert.equal(loadCanonicalAgent(agent.name, repoRoot).sourcePath, agent.sourcePath)
   for (const tool of agent.tools) assert.ok(tool in CODEX_TOOL_MAP, `${agent.name}: ${tool} is unmapped`)
-  if (agent.model) {
-    assert.ok(mapCanonicalAgentModel(agent.model), `${agent.name}: canonical model alias '${agent.model}' has no Codex mapping`)
-  }
   const role = codexAgentExecutionProfile(agent)
   const basename = path.basename(agent.sourcePath)
   const adjudicator = agent.name === 'synthesizer' || /^99_/.test(basename) || agent.model === 'opus'
   assert.deepEqual(
     { model: role.model, reasoningLevel: role.reasoningLevel, loader: codexAgentLoaderName(agent) },
     adjudicator
-      ? { model: 'gpt-5.6-sol', reasoningLevel: 'max', loader: 'claude-adjudicator-loader' }
-      : { model: 'gpt-5.6-terra', reasoningLevel: 'xhigh', loader: 'claude-specialist-loader' },
+      ? { model: 'gpt-6.2-sol', reasoningLevel: 'max', loader: 'claude-adjudicator-loader' }
+      : { model: 'gpt-6.1-terra', reasoningLevel: 'xhigh', loader: 'claude-specialist-loader' },
     `${agent.name}: convention-based Codex role mapping changed`,
   )
 }
@@ -147,24 +144,24 @@ for (const memoName of ['memo-writer', 'module-memo-writer']) {
   const memo = loadCanonicalAgent(memoName, repoRoot)
   assert.equal(memo.model, 'opus', `${memoName}: fixture no longer proves canonical model precedence`)
   assert.deepEqual(codexAgentExecutionProfile(memo), {
-    model: 'gpt-5.6-sol', reasoningLevel: 'max', role: 'adjudicator',
-    profileKey: 'sol-max', label: 'GPT-5.6 Sol · Max', aliases: ['sol', 'sol-max', 'gpt-5.6-sol'],
+    model: 'gpt-6.2-sol', reasoningLevel: 'max', role: 'adjudicator',
   })
 }
-const solOnly = resolveCodexProfile({ profileKey: 'codex|gpt-5.6-sol:max|gpt-5.6-sol:max' })
+const solOnly = resolveCodexProfile({ profileKey: 'codex|gpt-6.2-sol:max|gpt-6.2-sol:max' })
 const ordinarySpecialist = agents.find((agent) => !agent.model && agent.name !== 'synthesizer' && !/^99_/.test(path.basename(agent.sourcePath)))!
 assert.deepEqual(codexAgentExecutionProfile(ordinarySpecialist, solOnly), {
-  model: 'gpt-5.6-sol', reasoningLevel: 'max', role: 'specialist',
+  model: 'gpt-6.2-sol', reasoningLevel: 'max', role: 'specialist',
 })
-assert.equal(codexAgentLoaderName(ordinarySpecialist, solOnly), 'claude-sol-specialist-loader')
+assert.equal(codexAgentLoaderName(ordinarySpecialist, solOnly), 'claude-specialist-loader')
 assert.deepEqual(codexAgentExecutionProfile({
   name: 'future-memo-writer', sourcePath: path.join(repoRoot, '.claude/agents/future-memo-writer.md'),
 }, solOnly), {
-  model: 'gpt-5.6-sol', reasoningLevel: 'max', role: 'specialist',
+  model: 'gpt-6.2-sol', reasoningLevel: 'max', role: 'specialist',
 }, 'a future unpinned memo role must inherit the selected profile rather than silently falling back to Terra')
 const solOnlyCommand = loadCanonicalCommand('/research:full TEST', repoRoot, solOnly)
-assert.match(solOnlyCommand.prompt, /specialists, and triage use gpt-5\.6-sol at max/)
-assert.match(solOnlyCommand.prompt, /use claude-sol-specialist-loader/)
+assert.match(solOnlyCommand.prompt, /specialists, and triage use gpt-6\.2-sol at max/)
+assert.match(solOnlyCommand.prompt, /model: opus always uses gpt-6\.2-sol at max/)
+assert.doesNotMatch(solOnlyCommand.prompt.split('CANONICAL COMMAND SOURCE')[0], /terra|gpt-5|__[A-Z_]+__/i, 'every model in the brief comes from the chosen profile')
 assert.equal(codexAgentExecutionProfile({
   name: 'future-opus-role', sourcePath: path.join(repoRoot, '.claude/agents/future-opus-role.md'), model: 'opus',
 }).role, 'adjudicator', 'generic opus aliases must remain Sol unless the role is unambiguously memo-only')
@@ -188,18 +185,8 @@ for (const target of literalTaskTargets) assert.equal(loadCanonicalAgent(target,
 
 const codexLoaderDir = path.join(repoRoot, '.codex', 'agents')
 const loaderFiles = fg.sync('*.toml', { cwd: codexLoaderDir, absolute: true, onlyFiles: true }).sort()
-const genericLoaders = {
-  'claude-specialist-loader.toml': ['gpt-5.6-terra', 'xhigh'],
-  'claude-sol-specialist-loader.toml': ['gpt-5.6-sol', 'max'],
-  'claude-adjudicator-loader.toml': ['gpt-5.6-sol', 'max'],
-} as const
-for (const [loader, [model, reasoning]] of Object.entries(genericLoaders)) {
-  const sourcePath = path.join(codexLoaderDir, loader)
-  assert.ok(fs.existsSync(sourcePath), `${loader}: required generic compatibility loader is missing`)
-  const raw = fs.readFileSync(sourcePath, 'utf8')
-  assert.match(raw, new RegExp(`model = "${model.replaceAll('.', '\\.') }"`))
-  assert.match(raw, new RegExp(`model_reasoning_effort = "${reasoning}"`))
-}
+assert.deepEqual(loaderFiles.map((file) => path.basename(file, '.toml')).sort(), Object.keys(CODEX_LOADER_ROLES).sort(),
+  'every project loader is pinned by the launch, so none may exist outside that list')
 assert.ok(!loaderFiles.some((file) => path.basename(file) === 'claude-agent-loader.toml'), 'ambiguous generic loader must not return')
 for (const staleMemoLoader of ['memo-writer.toml', 'module-memo-writer.toml']) {
   assert.ok(
@@ -211,6 +198,7 @@ for (const file of loaderFiles) {
   const raw = fs.readFileSync(file, 'utf8')
   assert.ok(Buffer.byteLength(raw) < 2_048, `${path.basename(file)} must stay a thin loader, not a copied prompt`)
   assert.match(raw, /\.claude\/agents/, `${path.basename(file)} must point back to the canonical prompt tree`)
+  assert.doesNotMatch(raw, /^model/m, `${path.basename(file)} must name no model: a dated name here goes stale on the next release`)
   assert.doesNotMatch(raw, /^sandbox_mode\s*=|^default_permissions\s*=/m,
     `${path.basename(file)} must inherit the parent's credential-deny permission profile`)
 }

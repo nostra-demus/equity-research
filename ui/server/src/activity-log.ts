@@ -43,6 +43,10 @@ export interface ActivityEvent {
   cliVersion?: string
   /** Hash of the exact planned orb identities. Historical estimates never compare rows without it. */
   scopeFingerprint?: string
+  /** Steps this run set out to do, so later estimates can compare runs of different sizes. */
+  agentCount?: number
+  /** The exact model the CLI said it started, such as "claude-opus-5-6". `model` only names the family. */
+  modelId?: string
   // finished-only
   status?: RunStatus
   costUsd?: number
@@ -83,6 +87,8 @@ export interface ActivityRow {
   reasoningLevel?: string
   cliVersion?: string
   scopeFingerprint?: string
+  agentCount?: number
+  modelId?: string
   launchedAt: number
   finishedAt?: number
   status: RunStatus // from the finished event; 'running' if none yet
@@ -271,6 +277,7 @@ function foldRows(events: ActivityEvent[]): ActivityRow[] {
         reasoningLevel: ev.reasoningLevel,
         cliVersion: ev.cliVersion,
         scopeFingerprint: ev.scopeFingerprint,
+        agentCount: ev.agentCount,
         launchedAt: ev.ts,
         status: 'running',
       }
@@ -297,6 +304,7 @@ function foldRows(events: ActivityEvent[]): ActivityRow[] {
       row.reasoningLevel = ev.reasoningLevel
       row.cliVersion = ev.cliVersion
       row.scopeFingerprint = ev.scopeFingerprint
+      row.agentCount = ev.agentCount
     } else if (ev.event === 'finished') {
       row.finishedAt = ev.ts
       row.status = ev.status ?? 'done'
@@ -306,6 +314,7 @@ function foldRows(events: ActivityEvent[]): ActivityRow[] {
       if (ev.costUsd != null) row.costUsd = ev.costUsd
       if (ev.durationMs != null) row.durationMs = ev.durationMs
       if (ev.numTurns != null) row.numTurns = ev.numTurns
+      if (ev.modelId) row.modelId = ev.modelId
       if (ev.note) row.note = ev.note
     }
   }
@@ -372,60 +381,5 @@ export function readActivity(query: ActivityQuery = {}, sigLabels?: Map<string, 
     tickers,
     tickerLabels,
     earliest,
-  }
-}
-
-export interface ComparableRunEstimate {
-  source: 'comparable_completed_runs' | 'unavailable'
-  provider: RunProvider
-  profileKey: string
-  durationSampleSize: number
-  costSampleSize: number
-  minutesRange?: [number, number]
-  costUsdRange?: [number, number]
-}
-
-const MIN_COMPARABLE_RUNS = 3
-
-function observedRange(values: number[], transform: (value: number) => number): [number, number] | undefined {
-  if (values.length < MIN_COMPARABLE_RUNS) return undefined
-  const sorted = values.filter(Number.isFinite).sort((a, b) => a - b)
-  if (sorted.length < MIN_COMPARABLE_RUNS) return undefined
-  return [transform(sorted[0]), transform(sorted[sorted.length - 1])]
-}
-
-/** Historical estimates are evidence, not config. Match the exact provider/profile/scope and require at
- * least three clean completions. A thin or legacy ledger returns unavailable instead of a made-up band. */
-export function estimateFromComparableRuns(input: {
-  kind: RunKind
-  provider: RunProvider
-  profileKey: string
-  swarm?: string
-  module?: string
-  agent?: string
-  scopeFingerprint: string
-}): ComparableRunEstimate {
-  const swarm = input.swarm || 'research'
-  const rows = readActivity({ kind: input.kind, provider: input.provider, limit: null }).rows.filter((row) =>
-    row.status === 'done'
-    && row.profileKey === input.profileKey
-    && (row.swarm || 'research') === swarm
-    && (input.module === undefined || row.module === input.module)
-    && (input.agent === undefined || row.agent === input.agent)
-    && row.scopeFingerprint === input.scopeFingerprint)
-  const durations = rows.map((row) => row.durationMs).filter((value): value is number => typeof value === 'number' && value > 0)
-  const costs = input.provider === 'claude'
-    ? rows.map((row) => row.costUsd).filter((value): value is number => typeof value === 'number' && value >= 0)
-    : []
-  const minutesRange = observedRange(durations, (value) => Math.max(1, Math.ceil(value / 60_000)))
-  const costUsdRange = observedRange(costs, (value) => Math.round(value * 10) / 10)
-  return {
-    source: minutesRange || costUsdRange ? 'comparable_completed_runs' : 'unavailable',
-    provider: input.provider,
-    profileKey: input.profileKey,
-    durationSampleSize: durations.length,
-    costSampleSize: costs.length,
-    ...(minutesRange ? { minutesRange } : {}),
-    ...(costUsdRange ? { costUsdRange } : {}),
   }
 }
