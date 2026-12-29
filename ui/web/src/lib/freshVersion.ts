@@ -30,6 +30,8 @@ export function isBusy(state: Record<string, unknown>): boolean {
 
 // A reload brings these back by itself: they are part of the saved place. Every other `…Open` flag in the store
 // is something the person has in front of them, so a panel added later holds the reload off without wiring here.
+// A choice that lives only inside a component (a filter, a sub-tab, a picked row) marks its element
+// `data-holds-reload` instead.
 const COMES_BACK = new Set(['ideasOpen', 'calendarOpen', 'activityOpen'])
 
 /** Something on screen that a reload would close. */
@@ -84,7 +86,7 @@ export function watchPresence(): void {
  *  between) must never turn into a reload loop. */
 export function reloadIfUnnoticed(served: string, state: Record<string, unknown>, place: Place): boolean {
   if (isBusy(state) || writesInFlight() > 0 || typedText()) return false
-  if (!isGoodMoment(presence, hasSomethingOpen(state) || !!document.querySelector('[role="dialog"], dialog[open]'))) return false
+  if (!isGoodMoment(presence, hasSomethingOpen(state) || !!document.querySelector('[role="dialog"], dialog[open], [data-holds-reload]'))) return false
   try {
     if (sessionStorage.getItem(TRIED_KEY) === served) return false
     sessionStorage.setItem(TRIED_KEY, served)

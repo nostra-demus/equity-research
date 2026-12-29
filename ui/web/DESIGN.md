@@ -104,7 +104,8 @@ Every async surface ships all three from its first version:
     unreachable, your connection dropped, your sign-in expired. Nothing else gets either.
   - Shipping a new version is silent. An open tab moves to it by itself at a moment nobody would notice
     (`lib/freshVersion.ts`) and comes back to the same place. A panel whose store flag ends in `Open` holds
-    that off while it is open, with nothing to wire; unsent text and work in flight always do.
+    that off while it is open, with nothing to wire. A choice kept only inside a component (a filter, a
+    sub-tab, a picked row) marks its element `data-holds-reload`. Unsent text and work in flight always hold.
   - A release that is stuck is mentioned in the Status menu only after 30 minutes (`UPDATE_STUCK_MS`).
   - A data feed that stopped is mentioned there too, and the screen that uses the data says how old it is
     or why a comparison is missing, without repair steps.

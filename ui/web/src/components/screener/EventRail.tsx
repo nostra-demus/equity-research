@@ -605,7 +605,7 @@ export function EventRail() {
   const toggleRailFullScreen = useStore((s) => s.toggleRailFullScreen)
 
   return (
-    <aside className="evrail">
+    <aside className="evrail" data-holds-reload={filtersActive(filters) || broadActive || subjectSel.size > 0 || tab !== 'wire' || showShelved || undefined}>
       <header className="evrail__head">
         <div className="evrail__titlerow">
           <span className="evrail__title">Events</span>

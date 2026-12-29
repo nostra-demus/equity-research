@@ -294,6 +294,14 @@ let pendingWrites = 0
 /** Uploads, launches and saves still on their way: leaving the page now would cut them off. */
 export const writesInFlight = (): number => pendingWrites
 
+/** For an upload that shows its progress, which fetch cannot. It counts as a write until it has finished. */
+export function uploadRequest(): XMLHttpRequest {
+  const xhr = new XMLHttpRequest()
+  xhr.addEventListener('loadstart', () => { pendingWrites++ })
+  xhr.addEventListener('loadend', () => { pendingWrites-- })
+  return xhr
+}
+
 export async function performanceFetch(url: string, init?: RequestInit): Promise<Response> {
   const operation = normalizePerformanceOperation(url)
   if (operation === '/api/performance/*') return fetch(url, init)

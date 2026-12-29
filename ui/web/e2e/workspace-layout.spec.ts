@@ -289,10 +289,20 @@ test('a tab on an old version moves to the new one when nobody would notice, and
   await page.evaluate(async () => { const { useStore } = await import('/src/lib/store.ts'); useStore.setState({ openOutput: null }) })
   pending = true; await check()
   expect(await version()).toBe('old')
+  pending = false
+  // So does a statement still on its way up, which shows its progress and is therefore not a fetch.
+  let uploaded = () => {}
+  const arrived = new Promise<void>((done) => { uploaded = done })
+  await page.route('**/api/portfolio/statements', async (route) => { await arrived; await route.fulfill({ json: {} }) })
+  const upload = page.evaluate(async () => { await (await import('/src/lib/api.ts')).api.uploadStatements([new File(['x'], 'june.csv')]) })
+  await expect.poll(() => page.evaluate(async () => (await import('/src/lib/performance.ts')).writesInFlight())).toBe(1)
+  await check()
+  expect(await version()).toBe('old')
+  uploaded(); await upload
 
   await expect.poll(settled).toBe(true)
   asked = answered = 0
-  pending = false; await check()
+  await check()
   await expect.poll(version).toBe('new')
   await expect.poll(settled, 'the slow research answers arrive after the place is restored').toBe(true)
   await expect.poll(() => page.evaluate(async () => {
@@ -325,6 +335,18 @@ test('the open tab and a commodity selected behind the screener survive the move
     const { useStore } = await import('/src/lib/store.ts')
     useStore.setState({ activeSwarm: 'screener', scSelectedSignal: 'SIG-1', constellationSwarm: 'commodity', selectedTicker: 'GOLD' })
   })
+  // A list the person narrowed or switched holds the move off: that choice lives only on this page.
+  const rail = page.locator('.evrail')
+  await rail.getByRole('radio', { name: 'Everything' }).click()
+  await expect(rail).toHaveAttribute('data-holds-reload', 'true')
+  await page.evaluate(async () => {
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => true })
+    document.dispatchEvent(new Event('visibilitychange'))
+    await (await import('/src/lib/store.ts')).useStore.getState()._tickHealth()
+  })
+  expect(await read()).toMatch(/^old /)
+  await rail.getByRole('radio', { name: 'Wire' }).click()
+  await expect(rail).not.toHaveAttribute('data-holds-reload', 'true')
   for (const [tab, back] of [
     [{ themesView: 'board', calendarOpen: false, ideasOpen: false, universeView: 'events' }, 'SIG-1 board false false events'],
     [{ themesView: null, calendarOpen: true, ideasOpen: false, universeView: 'events' }, 'SIG-1  true false events'],

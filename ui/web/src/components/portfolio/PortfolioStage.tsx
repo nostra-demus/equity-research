@@ -177,6 +177,7 @@ export function PortfolioStage() {
   return (
     <motion.div
       className="fundbook"
+      data-holds-reload={tab !== 'holdings' || openImport || undefined}
       initial={reduced ? false : { opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: reduced ? 0 : 0.26, ease: [0.23, 1, 0.32, 1] }}
