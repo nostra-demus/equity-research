@@ -27,8 +27,7 @@ import { archiveFiltersActive, clearSecondaryFilters, emptyFilters, FeedFilters,
 import { api, type ArchiveQuery, type CompanyFacet } from '../../lib/api'
 import { archiveErrorSentence } from '../../lib/archiveError'
 import { FeedbackMenu } from './FeedbackMenu'
-import { ScanStatus } from './ScanStatus'
-import { todayOutcomeCopy } from './pipelineDiagnosticsView'
+import { todayCounts } from './pipelineDiagnosticsView'
 import type { ReportMenuAnchor } from '../ActivityReportMenu'
 import { itemOnWire, subjectOfItem, WIRE_OTHER } from '../../lib/wire'
 import { summarizeIdeasSurface } from '../../lib/ideasView'
@@ -575,12 +574,12 @@ export function EventRail() {
   const statusLine = status
     ? status.enabled
       ? `Watching · last look ${ago != null ? `${ago}m ago` : 'soon'}`
-      : 'Auto-scan off — add a free Groq key to watch the wire'
+      : 'News scanning is off, so this list is not updating'
     : streamOnline
       ? 'Connected · waiting for the next scan…'
       : 'connecting to the scanner…'
   const today = status?.today
-  const todayCopy = today ? todayOutcomeCopy(today) : null
+  const todayCopy = today ? todayCounts(today) : null
 
   const scopeChip = (s: ScopeId) => {
     const n = counts[s] || 0
@@ -607,7 +606,7 @@ export function EventRail() {
   const toggleRailFullScreen = useStore((s) => s.toggleRailFullScreen)
 
   return (
-    <aside className="evrail">
+    <aside className="evrail" data-holds-reload={filtersActive(filters) || broadActive || subjectSel.size > 0 || tab !== 'wire' || showShelved || undefined}>
       <header className="evrail__head">
         <div className="evrail__titlerow">
           <span className="evrail__title">Events</span>
@@ -619,11 +618,10 @@ export function EventRail() {
         </div>
         <div className="evrail__status">{statusLine}</div>
         {today && status?.enabled && todayCopy && (
-          <div className="evrail__today" title="Daily automatic-scanner outcomes and whether their summary history is complete">
+          <div className="evrail__today" title="What the news scanner has read today, and what it kept">
             today · {todayCopy}
           </div>
         )}
-        {status?.enabled && <ScanStatus variant="rail" />}
         {!staticMode && ownsScreenerActions && <ProviderMiniSelector />}
         {status?.enabled && (
           <div className="evrail__scan">

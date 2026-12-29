@@ -17,7 +17,7 @@ import { publishedPaperExecutionResult } from './paperPortfolioView'
 import { retryTaskPlanning } from './taskPlanning'
 import { CHAT_MODELS, chatModelsReadAfterFailure, normalizeChatModelsRead, type ChatModelsRead } from './chatModels'
 import { normalizeProvidersRead, normalizeProviderStatus, providerCatalogForError, providerCatalogUnknown, providerLaunchFields, type FrozenProviderLaunch, type ProviderExecutionProfile, type ProvidersRead, type RunProvider } from './provider'
-import { performanceFetch, setPerformanceCollectionMode, type PerformanceSummary } from './performance'
+import { performanceFetch, setPerformanceCollectionMode, uploadRequest, type PerformanceSummary } from './performance'
 import type { ActivityQuery, ActivityResult, AddPipelineSourceInput, BuildStep, CallsResult, ChatComputed, ChatConversationDetail, ChatListQuery, ChatListResult, ChatRequest, ChatScopes, CockpitFeedbackCategory, CockpitFeedbackStatus, CockpitFeedbackView, CompletedChatTurn, ContinuationPlanReceipt, CoverageGroup, DataNeedsRead, DataNeedUploadRead, DataScanProgress, DataStatus, DiscoveredFeed, EventEnrichment, EventResearchLink, FeedbackRecord, FeedbackSubmitInput, FeedbackSummary, FeedbackType, FeedItem, IbkrPaperPortfolioRead, IntakePlan, IntensityStats, IntensityWindow, LaunchableRunKind, LaunchPreflight, MemoryRead, MemoryRuntimeRead, NewCompanyInput, NewsChatEvidence, NewsChatReceipt, NewsChatRequest, NewsCycle, NewsDiagnostics, NewsStatus, PaperExecutionResult, PendingAdmission, PipelineAuditEvent, PipelineTrend, PipelineView, QuoteRead, PortfolioManualInput, PortfolioManualRead, PortfolioLiveMark, PortfolioOverrides, PortfolioRead, PortfolioUploadResult, ResumableRunInfo, RunHistoryEntry, RunKind, ScanVerdict, ScreenerBoard, SignalIntakeInput, SignalState, SourcesReport, SwarmGraph, SwarmMeta, SwarmSubjectSummary, ThesisPlan, TickerSummary, UploadResult, Usage, WhatChangedRead, Whoami } from './types'
 
 // Vite supplies `import.meta.env` in the app; standalone tsx regression tests do not.
@@ -1024,7 +1024,7 @@ export const api = {
     fd.append('url', input.url)
     for (const f of input.images) fd.append('images', f, f.name)
     return new Promise((resolve, reject) => {
-      const xhr = new XMLHttpRequest()
+      const xhr = uploadRequest()
       xhr.open('POST', `/api/feedback`)
       if (onProgress) xhr.upload.onprogress = (e) => { if (e.lengthComputable) onProgress(e.loaded / e.total) }
       xhr.onload = () => {
@@ -1101,7 +1101,7 @@ export const api = {
     const fd = new FormData()
     for (const f of files) fd.append('files', f, f.name)
     return new Promise<UploadResult>((resolve, reject) => {
-      const xhr = new XMLHttpRequest()
+      const xhr = uploadRequest()
       xhr.open('POST', `/api/tickers/${encodeURIComponent(ticker)}/files`)
       // do NOT set content-type — the browser sets the multipart boundary itself
       xhr.upload.onprogress = (e) => { if (e.lengthComputable && onProgress) onProgress(e.loaded / e.total) }
@@ -1352,7 +1352,7 @@ export const api = {
     // XHR rather than fetch: a year of statement is megabytes, and upload progress is the difference
     // between "is it working?" and a visible bar.
     return new Promise((resolve, reject) => {
-      const xhr = new XMLHttpRequest()
+      const xhr = uploadRequest()
       xhr.open('POST', '/api/portfolio/statements')
       if (onProgress) xhr.upload.onprogress = (e) => { if (e.lengthComputable) onProgress(e.loaded / e.total) }
       xhr.onload = () => {
@@ -1620,7 +1620,7 @@ export const api = {
     const fd = new FormData()
     for (const f of files) fd.append('files', f, f.name)
     return new Promise((resolve, reject) => {
-      const xhr = new XMLHttpRequest()
+      const xhr = uploadRequest()
       xhr.open('POST', `/api/watchlist/${encodeURIComponent(entryId)}/attachments`)
       if (onProgress) xhr.upload.onprogress = (e) => { if (e.lengthComputable) onProgress(e.loaded / e.total) }
       xhr.onload = () => {
@@ -1708,7 +1708,7 @@ export const api = {
       // Build a fresh multipart body for every retry; some browser engines consume request bodies.
       const fd = new FormData()
       for (const file of files) fd.append('files', file, file.name)
-      const xhr = new XMLHttpRequest()
+      const xhr = uploadRequest()
       xhr.open('POST', `/api/tasks/${encodeURIComponent(taskId)}/attachments`)
       xhr.onload = () => {
         let body: any = {}
@@ -1797,7 +1797,7 @@ export const api = {
     if (sourceUrl.trim()) fd.append('source_url', sourceUrl.trim())
     fd.append('file', file, file.name)
     return new Promise((resolve, reject) => {
-      const xhr = new XMLHttpRequest()
+      const xhr = uploadRequest()
       let settled = false
       const cleanup = () => signal?.removeEventListener('abort', abort)
       const fail = (error: Error & { status?: number; body?: unknown }) => {

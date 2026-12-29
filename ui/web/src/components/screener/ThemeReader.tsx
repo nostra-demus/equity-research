@@ -1,7 +1,7 @@
 // One theme, read top to bottom: what it says, who gains and who loses, the companies the sources name,
-// who says what (with their own words and links), and where it sits on the hype cycle. Everything on this
-// page is copied from the published board — the reader adds no claim of its own. A row the sources did not
-// state is tagged "Our inference", exactly as the board marks it.
+// who says what (with their own words and links), and the board's second angle on it: its place on the hype
+// cycle, or where forecasters put the price. Everything on this page is copied from the published board — the
+// reader adds no claim of its own. A row the sources did not state is tagged "Our inference", exactly as the board marks it.
 // The board also records what would change each theme (`what_would_change_it`). The page does not show it:
 // the owner asked for that section to be taken off (2026-12-29). The data is still gathered and checked.
 
@@ -10,12 +10,15 @@ import { useStore } from '../../lib/store'
 import { HypePlot } from './HypePlot'
 import { HypeRangeStrip, HypeReadingsTable } from './HypeReadings'
 import { AgreementBar, AgreementCounts } from './AgreementBar'
+import { SizeProof } from './LeadingCompanies'
+import { PriceOutlookSection } from './PriceOutlook'
 import { COMPANY_SIDE_GLYPH, COMPANY_SIDE_LABEL, SectorMap } from './SectorMap'
 import { companyRowIndex, mapRowKey } from '../../lib/sectorMap'
+import { changeWords, formatPrice, middleOf, priceCalls } from '../../lib/priceOutlook'
+import { clickGlide, countingNotes, foldedCount, sourceMix, sourceNames, stanceLine, STANCE_LABEL, viewsBySourceKind, type SourceViews, type ViewGroup } from '../../lib/themeDesk'
 import { HYPE_AGREEMENT_LABEL, HYPE_AGREEMENT_MEANING, isCombinedBoard, placeBasisWords, rangeWidth, rangeWords, readingsCountWords, themeReadings } from '../../lib/hypeReadings'
-import { clickGlide, foldedCount, sourceNames, stanceLine, STANCE_LABEL, viewsBySourceKind, type SourceViews, type ViewGroup } from '../../lib/themeDesk'
 import {
-  CATEGORY_LABEL, CONSENSUS_COUNTING_NOTE, CONSENSUS_LABEL, CONSENSUS_MEANING, HYPE_PHASE_LABEL, TIME_TO_PLATEAU_LABEL, formatLooseDate,
+  CATEGORY_LABEL, KEPT_APART_NOTE, CONSENSUS_LABEL, CONSENSUS_MEANING, HYPE_PHASE_LABEL, TIME_TO_PLATEAU_LABEL, formatLooseDate, withHypeCycle,
   type InvestorTheme, type ThemeBoard, type ThemeTally, type ViewStance,
 } from '../../../../shared/theme-board'
 
@@ -25,6 +28,7 @@ const GROUP_FOLD = 4
 
 const SECTIONS = [
   { id: 'changing', label: 'What is changing' },
+  { id: 'prices', label: 'Price forecasts' },
   { id: 'sectors', label: 'Who gains, who loses' },
   { id: 'companies', label: 'Companies named' },
   { id: 'views', label: 'Who says what' },
@@ -86,7 +90,7 @@ function ViewGroupBlock({ group, filter }: { group: ViewGroup; filter: 'all' | V
         <span className="treader__groupmeta">{group.sources.length} {group.sources.length === 1 ? 'source' : 'sources'} · {stanceLine(group)}</span>
       </h4>
       {!group.countsTowardLabel && (
-        <p className="treader__note">Venture capital firms invest in private companies, not listed markets. Their views are shown here apart from the others. They cannot lift this theme’s label, but one that disagrees or is in two minds counts against it.</p>
+        <p className="treader__note">{KEPT_APART_NOTE[group.kind]} Their views are shown here apart from the others. They cannot lift this theme’s label, but one that disagrees or is in two minds counts against it.</p>
       )}
       <ul className="treader__sources">{shown.map((entry) => <SourceCard key={entry.source.source_id} entry={entry} />)}</ul>
       {foldable && (
@@ -98,7 +102,7 @@ function ViewGroupBlock({ group, filter }: { group: ViewGroup; filter: 'all' | V
   )
 }
 
-export function ThemeReader({ board, theme, number, tally, numbers, tallies, previous, next, onOpenTheme, onOpenHype, onOpenSources }: {
+export function ThemeReader({ board, theme, number, tally, numbers, tallies, previous, next, onOpenTheme, onOpenHype, onOpenPrices, onOpenSources }: {
   board: ThemeBoard
   theme: InvestorTheme
   number: number
@@ -110,6 +114,7 @@ export function ThemeReader({ board, theme, number, tally, numbers, tallies, pre
   next: InvestorTheme | null
   onOpenTheme: (id: string) => void
   onOpenHype: () => void
+  onOpenPrices: () => void
   onOpenSources: () => void
 }) {
   const groups = useMemo(() => viewsBySourceKind(theme, board.sources), [theme, board.sources])
@@ -135,10 +140,15 @@ export function ThemeReader({ board, theme, number, tally, numbers, tallies, pre
 
   const hype = theme.hype_cycle
   const others = board.themes.length - 1 // the themes drawn beside this one on the hype cycle
-  const placement = hype.gartner_ref ? board.hype_cycle_reference.placements.find((p) => p.technology_id === hype.gartner_ref) ?? null : null
+  const hypeBoard = useMemo(() => withHypeCycle(board), [board])
+  const placement = hypeBoard && hype?.gartner_ref ? hypeBoard.hype_cycle_reference.placements.find((p) => p.technology_id === hype.gartner_ref) ?? null : null
+  // The second angle and the kind of company list follow the board: what it does not carry is not shown.
+  const prices = theme.price_outlook ?? []
+  const leading = theme.companies.some((c) => c.proof_of_scale)
+  const sections = SECTIONS.filter((s) => (s.id === 'hype' ? hype : s.id === 'prices' ? prices.length > 0 : true))
   // Our own hype cycle: the firms' readings behind this theme's place. Empty for any other kind of place.
-  const combinedBoard = isCombinedBoard(board)
-  const readings = hype.basis === 'combined' ? themeReadings(theme, board.hype_cycle_reference) : []
+  const combinedBoard = !!hypeBoard && isCombinedBoard(hypeBoard)
+  const readings = hypeBoard && hype?.basis === 'combined' ? themeReadings({ hype_cycle: hype }, hypeBoard.hype_cycle_reference) : []
   const jump = (id: string, behavior: ScrollBehavior) => document.getElementById(`treader-${id}`)?.scrollIntoView({ block: 'start', behavior })
 
   const filters: { id: 'all' | ViewStance; label: string; n: number }[] = [
@@ -163,32 +173,43 @@ export function ThemeReader({ board, theme, number, tally, numbers, tallies, pre
                 <AgreementBar tally={tally} size="full" />
               </span>
               <AgreementCounts tally={tally} />
-              <span className="treader__heldwhy">{CONSENSUS_MEANING[theme.consensus]}{tally.venture > 0 && ` ${CONSENSUS_COUNTING_NOTE}`}</span>
+              <span className="treader__heldwhy">{CONSENSUS_MEANING[theme.consensus]} {countingNotes(tally.apart)}</span>
             </dd>
           </div>
           <div>
             <dt>Who we read on it</dt>
             <dd>
-              {tally.sources} {tally.sources === 1 ? 'source' : 'sources'}: {tally.publicMarket} public-market{tally.venture ? `, ${tally.venture} venture capital` : ''}.
+              {tally.sources} {tally.sources === 1 ? 'source' : 'sources'}: {sourceMix(tally.counted, tally.apart, board.sources)}.
             </dd>
           </div>
-          <div>
-            <dt>On the hype cycle</dt>
-            {hype.basis === 'combined' ? (
-              <dd className="treader__hypecard">
-                <span>{HYPE_PHASE_LABEL[hype.phase]}, {hype.position} in the phase.</span>
-                <HypeRangeStrip hype={hype} />
-                <span className="treader__heldwhy">{placeBasisWords(theme, board)}.</span>
-              </dd>
-            ) : (
-              <dd>{HYPE_PHASE_LABEL[hype.phase]}, {hype.position} in the phase ({hype.basis === 'gartner' ? 'copied from Gartner’s chart, as reported' : combinedBoard ? 'our own reading alone: no firm places it' : 'our own reading'}).</dd>
-            )}
-          </div>
+          {hype && hypeBoard && (
+            <div>
+              <dt>On the hype cycle</dt>
+              {hype.basis === 'combined' ? (
+                <dd className="treader__hypecard">
+                  <span>{HYPE_PHASE_LABEL[hype.phase]}, {hype.position} in the phase.</span>
+                  <HypeRangeStrip hype={hype} />
+                  <span className="treader__heldwhy">{placeBasisWords({ hype_cycle: hype }, hypeBoard)}.</span>
+                </dd>
+              ) : (
+                <dd>{HYPE_PHASE_LABEL[hype.phase]}, {hype.position} in the phase ({hype.basis === 'gartner' ? 'copied from Gartner’s chart, as reported' : combinedBoard ? 'our own reading alone: no firm places it' : 'our own reading'}).</dd>
+              )}
+            </div>
+          )}
+          {prices.length > 0 && (
+            <div>
+              <dt>Middle price forecast</dt>
+              {prices.map((p) => {
+                const middle = middleOf(priceCalls(p).map((c) => c.value))
+                return <dd key={p.commodity}>{p.commodity}: <b>{formatPrice(middle, p.unit)}</b>, {changeWords(middle / p.latest.value - 1)} the latest price</dd>
+              })}
+            </div>
+          )}
         </dl>
       </header>
 
       <nav className="treader__jump" aria-label="Sections of this theme">
-        {SECTIONS.map((s) => <button key={s.id} type="button" onClick={(e) => jump(s.id, clickGlide(e))}>{s.label}</button>)}
+        {sections.map((s) => <button key={s.id} type="button" onClick={(e) => jump(s.id, clickGlide(e))}>{s.id === 'companies' && leading ? 'Leading companies' : s.label}</button>)}
       </nav>
 
       <section id="treader-changing" className="treader__section treader__two">
@@ -202,36 +223,58 @@ export function ThemeReader({ board, theme, number, tally, numbers, tallies, pre
         </div>
       </section>
 
+      {prices.length > 0 && (
+        <section id="treader-prices" className="treader__section">
+          <h3>Where forecasters put the price</h3>
+          <p className="treader__lede">Each forecaster’s own number beside the latest price. The names link to the document each number comes from.</p>
+          <PriceOutlookSection prices={prices} sources={board.sources} />
+          <button type="button" className="treader__more" onClick={onOpenPrices}>See every price on one chart ▸</button>
+        </section>
+      )}
+
       <section id="treader-sectors" className="treader__section">
         <h3>Who gains and who loses</h3>
         <p className="treader__lede">Sectors and their industries, if the theme plays out the way these sources describe. Losers are left of the centre line and gainers right of it. A longer bar means more sources say it; it does not mean a larger effect. Select a row to read why.</p>
         <SectorMap
-          theme={theme} sources={board.sources} target={mapTarget}
+          theme={theme} sources={board.sources} target={mapTarget} companyKey={leading ? 'One of the largest companies, or one a source names' : undefined}
           onOpenCompany={(index, behavior) => { setMapTarget(null); setCompanyTarget({ index, at: Date.now(), behavior }) }}
         />
       </section>
 
       <section id="treader-companies" className="treader__section">
-        <h3>Companies the sources name</h3>
+        <h3>{leading ? 'Leading companies' : 'Companies the sources name'}</h3>
         {theme.companies.length === 0 ? (
           <p className="treader__muted">None of the sources read names a company for this theme. The board lists a company only when a source names it.</p>
         ) : (
           <>
-            <p className="treader__lede">Only companies a source named, with that source’s reason. This is not a screen and not a recommendation. The sector is our own filing under the standard industry groups (GICS), not the source’s words. Where the map above has the company’s industry, the link under the sector goes to that row.</p>
+            <p className="treader__lede">{leading
+              ? 'The largest listed companies in these industries, each with a page that shows its size, and any company a source names. Not a ranking and not a recommendation.'
+              : 'Only companies a source named, with that source’s reason. This is not a screen and not a recommendation. The sector is our own filing under the standard industry groups (GICS), not the source’s words. Where the map above has the company’s industry, the link under the sector goes to that row.'}</p>
             <div className="treader__tablewrap">
               <table className="treader__companies">
                 <thead>
-                  <tr><th scope="col">Company</th><th scope="col">Sector</th><th scope="col">Side</th><th scope="col">Why the source names it</th><th scope="col">Named by</th></tr>
+                  <tr>{(leading ? ['Company', 'Side', 'Why', 'How big'] : ['Company', 'Sector', 'Side', 'Why the source names it', 'Named by']).map((h) => <th key={h} scope="col">{h}</th>)}</tr>
                 </thead>
                 <tbody ref={companiesRef}>
                   {theme.companies.map((c, i) => {
                     const ticker = c.ticker?.toUpperCase() ?? null
                     const rowIndex = companyRowIndex(theme, c)
+                    const industry = rowIndex >= 0 && (
+                      <button
+                        type="button" className="treader__cosub" title="Show this industry on the map above"
+                        onClick={(e) => { setCompanyTarget(null); setMapTarget({ key: mapRowKey(rowIndex), at: Date.now(), behavior: clickGlide(e) }) }}
+                      >
+                        <span aria-hidden>↑</span> {c.sub_sector}
+                      </button>
+                    )
+                    const side = <span className={`treader__coside treader__coside--${c.side}`}><span aria-hidden>{COMPANY_SIDE_GLYPH[c.side]}</span> {COMPANY_SIDE_LABEL[c.side]}</span>
+                    const namedBy = sourceNames(c.source_refs, board.sources).join(', ')
                     return (
                       <tr key={`${c.name}-${i}`} data-company={i} className={companyTarget?.index === i ? 'treader__corow--target' : undefined}>
                         <th scope="row">
                           <span className="treader__coname">{c.name}</span>
                           {c.ticker && <span className="treader__ticker">{c.ticker}{c.exchange ? ` · ${c.exchange}` : ''}</span>}
+                          {c.country && <span className="treader__ticker">{c.country}</span>}
                           {canOpenResearch && ticker && inPool.has(ticker) && (
                             <button type="button" className="treader__research" title={`Open the research workspace for the ticker ${ticker}`}
                               onClick={() => switchSwarm(researchSwarm!, { payloadTicker: ticker, landTicker: ticker })}>
@@ -239,20 +282,23 @@ export function ThemeReader({ board, theme, number, tally, numbers, tallies, pre
                             </button>
                           )}
                         </th>
-                        <td className="treader__cosector">
-                          {c.sector ? <span className="treader__cosectorname">{c.sector}</span> : <span className="treader__muted">Not filed</span>}
-                          {rowIndex >= 0 && (
-                            <button
-                              type="button" className="treader__cosub" title="Show this industry on the map above"
-                              onClick={(e) => { setCompanyTarget(null); setMapTarget({ key: mapRowKey(rowIndex), at: Date.now(), behavior: clickGlide(e) }) }}
-                            >
-                              <span aria-hidden>↑</span> {c.sub_sector}
-                            </button>
-                          )}
-                        </td>
-                        <td><span className={`treader__coside treader__coside--${c.side}`}><span aria-hidden>{COMPANY_SIDE_GLYPH[c.side]}</span> {COMPANY_SIDE_LABEL[c.side]}</span></td>
-                        <td>{c.note}</td>
-                        <td>{sourceNames(c.source_refs, board.sources).join(', ')}</td>
+                        {leading ? (
+                          <>
+                            <td>{side}{industry}</td>
+                            <td>{c.note} {namedBy ? <span className="treader__muted">Named by {namedBy}.</span> : <span className="treader__inference">Our inference</span>}</td>
+                            <td><SizeProof proof={c.proof_of_scale} /></td>
+                          </>
+                        ) : (
+                          <>
+                            <td className="treader__cosector">
+                              {c.sector ? <span className="treader__cosectorname">{c.sector}</span> : <span className="treader__muted">Not filed</span>}
+                              {industry}
+                            </td>
+                            <td>{side}</td>
+                            <td>{c.note}</td>
+                            <td>{namedBy}</td>
+                          </>
+                        )}
                       </tr>
                     )
                   })}
@@ -274,7 +320,7 @@ export function ThemeReader({ board, theme, number, tally, numbers, tallies, pre
         {groups.map((g) => <ViewGroupBlock key={g.kind} group={g} filter={filter} />)}
       </section>
 
-      <section id="treader-hype" className="treader__section">
+      {hype && hypeBoard && <section id="treader-hype" className="treader__section">
         <h3>Where it sits on the hype cycle</h3>
         <p>
           <strong>{HYPE_PHASE_LABEL[hype.phase]}</strong>, {hype.position} in the phase.
@@ -288,7 +334,7 @@ export function ThemeReader({ board, theme, number, tally, numbers, tallies, pre
               <li><span className="hype__key hype__key--other" aria-hidden>n</span> {others === 1 ? 'The other theme. Select it to open it.' : `The other ${others} themes. Select one to open it.`}</li>
             )}
           </ul>
-          <HypePlot board={board} numbers={numbers} tallies={tallies} onOpenTheme={onOpenTheme} currentId={theme.theme_id} lane={hype.basis === 'combined'} />
+          <HypePlot board={hypeBoard} numbers={numbers} tallies={tallies} onOpenTheme={onOpenTheme} currentId={theme.theme_id} lane={hype.basis === 'combined'} />
         </div>
         {hype.basis === 'combined' ? (
           <>
@@ -316,7 +362,7 @@ export function ThemeReader({ board, theme, number, tally, numbers, tallies, pre
         )}
         <p>{hype.rationale}</p>
         <button type="button" className="treader__more" onClick={onOpenHype}>See all themes on the hype cycle ▸</button>
-      </section>
+      </section>}
 
       <footer className="treader__foot">
         <div className="treader__pager">

@@ -11,15 +11,18 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { api } from '../../lib/api'
 import { useStore } from '../../lib/store'
 import type { WireConfig } from '../../lib/wire'
+import { hasLeadingCompanies } from '../../lib/leadingCompanies'
 import { boardAgeDays, boardCounts, sourceGroups } from '../../lib/themeDesk'
 import {
-  CATEGORY_LABEL, CONSENSUS_LABEL, formatLooseDate, themeTally, type InvestorTheme, type ThemeBoard, type ThemeBoardRead, type TrustedSource,
+  CATEGORY_LABEL, CONSENSUS_LABEL, formatLooseDate, themeTally, withHypeCycle, type InvestorTheme, type ThemeBoard, type ThemeBoardRead, type TrustedSource,
 } from '../../../../shared/theme-board'
 import { WireProvider } from '../wire/WireContext'
 import { AgreementBar } from './AgreementBar'
 import { CompanyView } from './CompanyView'
 import { EventDetail } from './EventDetail'
 import { HypeCycleView } from './HypeCycleView'
+import { LeadingCompanies } from './LeadingCompanies'
+import { PriceOverview } from './PriceOutlook'
 import { ThemeReader } from './ThemeReader'
 import { ThemeSourcesView } from './ThemeSourcesView'
 import './themedesk.css'
@@ -28,26 +31,46 @@ const REFRESH_MS = 5 * 60_000
 /** A board older than this is still shown, with a plain note that it is due a refresh. */
 const STALE_DAYS = 14
 
-type Pane = { kind: 'theme'; id: string } | { kind: 'hype' } | { kind: 'sources' }
+type Overview = 'hype' | 'prices' | 'companies' | 'sources'
+type Pane = { kind: 'theme'; id: string } | { kind: Overview }
+
+/** The views over the whole board, in bar order. A view shows only when the board carries what it draws. */
+const OVERVIEWS: { kind: Overview; label: string; icon: string }[] = [
+  { kind: 'hype', label: 'All themes on the hype cycle', icon: 'M1 13 C4 13 5 1 7.5 1 S10 10 13 10.5 S18 6 23 5.5' },
+  { kind: 'prices', label: 'Where prices are heading', icon: 'M12 1v12M16 3.5h6M12 7H4M16 10.5h3' },
+  { kind: 'companies', label: 'Leading companies worldwide', icon: 'M3 13V6h5v7M10 13V1h5v12M17 13V4h4v9' },
+  { kind: 'sources', label: 'Sources we read', icon: 'M3 2.5h18M3 7h18M3 11.5h12' },
+]
+function overviewsOf(board: ThemeBoard) {
+  const carries: Record<Overview, boolean> = {
+    hype: withHypeCycle(board) !== null, prices: board.themes.some((t) => t.price_outlook), companies: hasLeadingCompanies(board), sources: true,
+  }
+  return OVERVIEWS.filter((o) => carries[o.kind])
+}
 
 const paneKey = (swarmId: string) => `themedesk.pane.${swarmId}`
 function savedPane(swarmId: string): Pane | null {
   try {
     const raw = sessionStorage.getItem(paneKey(swarmId))
     const v = raw ? JSON.parse(raw) : null
-    if (v?.kind === 'hype' || v?.kind === 'sources') return { kind: v.kind }
+    if (OVERVIEWS.some((o) => o.kind === v?.kind)) return { kind: v.kind }
     if (v?.kind === 'theme' && typeof v.id === 'string') return { kind: 'theme', id: v.id }
   } catch { /* private mode or a damaged entry — fall through to the first theme */ }
   return null
 }
 
-export function ThemeDesk({ swarmId, refreshCommand, config, checks }: {
+export function ThemeDesk({ swarmId, title, voices, refreshCommand, config, checks, more }: {
   swarmId: string
+  /** The board's name and whose views it carries, as the manifest declares them. */
+  title?: string
+  voices?: string
   /** The command that rebuilds the board, as the manifest declares it (shown to the reader; never run from here). */
   refreshCommand: string | null
   config: WireConfig
-  /** The swarm's existing run view — shown when the reader opens an event check. */
+  /** The swarm's existing run view — shown when the reader opens an event check. null: this desk has none. */
   checks: ReactNode
+  /** A link at the foot of the bar to something the stage keeps beside the desk. */
+  more?: { label: string; onOpen: () => void } | null
 }) {
   const [read, setRead] = useState<ThemeBoardRead | null>(null)
   const [failure, setFailure] = useState<string | null>(null)
@@ -135,9 +158,9 @@ export function ThemeDesk({ swarmId, refreshCommand, config, checks }: {
   if (read?.state === 'ok') {
     return (
       <Desk
-        swarmId={swarmId} board={read.board} trusted={read.trusted} refreshCommand={read.refresh_command ?? refreshCommand}
+        swarmId={swarmId} title={title || 'Investor themes'} voices={voices || 'the largest investors and banks'} board={read.board} trusted={read.trusted} refreshCommand={read.refresh_command ?? refreshCommand}
         loadedAt={loadedAt} refreshFailure={failure} onRetry={() => void load(false)} busy={busy}
-        onOpenChecks={signal ? openChecks : null} checkRunning={checkRunning}
+        onOpenChecks={signal && checks ? openChecks : null} checkRunning={checkRunning} more={more ?? null}
       />
     )
   }
@@ -151,7 +174,7 @@ export function ThemeDesk({ swarmId, refreshCommand, config, checks }: {
           {read?.state === 'missing' ? (
             <>
               <h2>No themes board has been published yet</h2>
-              <p>The board is built by reading the free outlooks of the investors on the trusted list.{command ? <> Run <code>{command}</code> to build it.</> : null}</p>
+              <p>The board is built by reading the free outlooks of the sources on the trusted list.{command ? <> Run <code>{command}</code> to build it.</> : null}</p>
             </>
           ) : read?.state === 'invalid' ? (
             <>
@@ -187,8 +210,10 @@ function DeskSkeleton() {
   )
 }
 
-function Desk({ swarmId, board, trusted, refreshCommand, loadedAt, refreshFailure, onRetry, busy, onOpenChecks, checkRunning }: {
+function Desk({ swarmId, title, voices, board, trusted, refreshCommand, loadedAt, refreshFailure, onRetry, busy, onOpenChecks, checkRunning, more }: {
   swarmId: string
+  title: string
+  voices: string
   board: ThemeBoard
   trusted: TrustedSource[]
   refreshCommand: string | null
@@ -199,8 +224,13 @@ function Desk({ swarmId, board, trusted, refreshCommand, loadedAt, refreshFailur
   onOpenChecks: (() => void) | null
   /** A check is queued or running on the selected signal: the link says so. */
   checkRunning: boolean
+  more: { label: string; onOpen: () => void } | null
 }) {
-  const [pane, setPaneState] = useState<Pane>(() => savedPane(swarmId) ?? { kind: 'theme', id: board.themes[0]?.theme_id ?? '' })
+  const overviews = useMemo(() => overviewsOf(board), [board])
+  const hypeBoard = useMemo(() => withHypeCycle(board), [board])
+  const [wanted, setPaneState] = useState<Pane>(() => savedPane(swarmId) ?? { kind: 'theme', id: board.themes[0]?.theme_id ?? '' })
+  // A remembered view the board no longer carries gives way to the first theme, never to an empty pane.
+  const pane: Pane = wanted.kind === 'theme' || overviews.some((o) => o.kind === wanted.kind) ? wanted : { kind: 'theme', id: '' }
   const setPane = useCallback((next: Pane) => {
     setPaneState(next)
     try { sessionStorage.setItem(paneKey(swarmId), JSON.stringify(next)) } catch { /* private mode */ }
@@ -225,10 +255,10 @@ function Desk({ swarmId, board, trusted, refreshCommand, loadedAt, refreshFailur
 
   return (
     <div className="tdesk">
-      <nav className="tdesk__bar" aria-label="Investor themes">
+      <nav className="tdesk__bar" aria-label={title}>
         <header className="tdesk__barhead">
-          <h1>Investor themes</h1>
-          <p>What the largest investors and banks expect over the {board.horizon}.</p>
+          <h1>{title}</h1>
+          <p>What {voices} expect over the {board.horizon}.</p>
           <p className="tdesk__asof">
             As of {formatLooseDate(board.as_of)} · {counts.read} of {counts.listed} sources read
           </p>
@@ -244,18 +274,14 @@ function Desk({ swarmId, board, trusted, refreshCommand, loadedAt, refreshFailur
         </header>
 
         <div className="tdesk__views">
-          <button type="button" className="tdesk__view" aria-current={pane.kind === 'hype' ? 'page' : undefined} onClick={() => setPane({ kind: 'hype' })}>
-            <span className="tdesk__viewicon" aria-hidden>
-              <svg viewBox="0 0 24 14" width="24" height="14"><path d="M1 13 C4 13 5 1 7.5 1 S10 10 13 10.5 S18 6 23 5.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
-            </span>
-            <span>All themes on the hype cycle</span>
-          </button>
-          <button type="button" className="tdesk__view" aria-current={pane.kind === 'sources' ? 'page' : undefined} onClick={() => setPane({ kind: 'sources' })}>
-            <span className="tdesk__viewicon" aria-hidden>
-              <svg viewBox="0 0 24 14" width="24" height="14"><path d="M3 2.5h18M3 7h18M3 11.5h12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
-            </span>
-            <span>Sources we read</span>
-          </button>
+          {overviews.map((o) => (
+            <button key={o.kind} type="button" className="tdesk__view" aria-current={pane.kind === o.kind ? 'page' : undefined} onClick={() => setPane({ kind: o.kind })}>
+              <span className="tdesk__viewicon" aria-hidden>
+                <svg viewBox="0 0 24 14" width="24" height="14"><path d={o.icon} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
+              </span>
+              <span>{o.label}</span>
+            </button>
+          ))}
         </div>
 
         <div className="tdesk__listhead" id="tdesk-list-label">{board.themes.length} themes</div>
@@ -284,23 +310,28 @@ function Desk({ swarmId, board, trusted, refreshCommand, loadedAt, refreshFailur
           })}
         </ol>
 
-        {onOpenChecks && (
+        {(onOpenChecks || more) && (
           <div className="tdesk__barfoot">
-            <button type="button" className="tdesk__inline" onClick={onOpenChecks}>{checkRunning ? 'A check is running. Open it ▸' : 'Open the event check ▸'}</button>
+            {onOpenChecks && <button type="button" className="tdesk__inline" onClick={onOpenChecks}>{checkRunning ? 'A check is running. Open it ▸' : 'Open the event check ▸'}</button>}
+            {more && <button type="button" className="tdesk__inline" onClick={more.onOpen}>{more.label} ▸</button>}
           </div>
         )}
       </nav>
 
       <div className="tdesk__main" ref={mainRef} tabIndex={-1}>
-        {pane.kind === 'hype' ? (
-          <HypeCycleView board={board} numbers={numbers} tallies={tallies} onOpenTheme={openTheme} />
+        {pane.kind === 'hype' && hypeBoard ? (
+          <HypeCycleView board={hypeBoard} numbers={numbers} tallies={tallies} onOpenTheme={openTheme} />
+        ) : pane.kind === 'prices' ? (
+          <PriceOverview board={board} onOpenTheme={openTheme} />
+        ) : pane.kind === 'companies' ? (
+          <LeadingCompanies board={board} onOpenTheme={openTheme} />
         ) : pane.kind === 'sources' ? (
           <ThemeSourcesView board={board} groups={groups} counts={counts} refreshCommand={refreshCommand} />
         ) : theme ? (
           <ThemeReader
             key={theme.theme_id} board={board} theme={theme} number={themeIndex + 1} tally={tallies.get(theme.theme_id)!} numbers={numbers} tallies={tallies}
             previous={board.themes[themeIndex - 1] ?? null} next={board.themes[themeIndex + 1] ?? null}
-            onOpenTheme={openTheme} onOpenHype={() => setPane({ kind: 'hype' })} onOpenSources={() => setPane({ kind: 'sources' })}
+            onOpenTheme={openTheme} onOpenHype={() => setPane({ kind: 'hype' })} onOpenPrices={() => setPane({ kind: 'prices' })} onOpenSources={() => setPane({ kind: 'sources' })}
           />
         ) : (
           <div className="tdesk__notice" role="status"><h2>The board has no themes</h2><p>{board.method}</p></div>

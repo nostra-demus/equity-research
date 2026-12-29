@@ -113,6 +113,8 @@ export interface SwarmThemeBoardDecl {
   path: string // repo-relative board file, inside the swarm's own data root (e.g. 'screener/themes/board.json')
   sources?: string // repo-relative trusted source list, inside the swarm's schemas_root
   command?: string // slash-command basename that refreshes the board (e.g. 'themes' -> /screener:themes)
+  title?: string // what the desk is called (e.g. 'Commodity themes'); absent => 'Investor themes'
+  voices?: string // whose views it carries, for "What <voices> expect over the next …"
 }
 
 export interface SwarmManifest {

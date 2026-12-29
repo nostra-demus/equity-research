@@ -6,7 +6,8 @@ import { api, ensureMode, EXACT_DECISION_LAUNCH_CONTRACT, isQueuedLaunchResponse
 import type { ArchiveQuery, FeedFacets, SearchCursor } from './api'
 import { downstreamCascade, type CascadeNode } from './cascade'
 import { moduleLabel, preferRunRoot, resolveVerdict } from './format'
-import { coerceViewForWebgl, isPersistableView, normalizeStoredView, type ResearchView } from './researchView'
+import { coerceViewForWebgl, isPersistableView, isResearchView, normalizeStoredView, type ResearchView } from './researchView'
+import { isNewerVersion, reloadIfUnnoticed, reloadNow, takeSavedPlace, watchPresence, type Place } from './freshVersion'
 import type { WatchMessagesRead, WatchRowInput, WatchlistRead } from './types'
 import { displayHeadline, originalHeadline, plainRoute, plainStage } from './plain'
 import type { Theme, ThemesIndex, ThemeCompilerHealth, ThemeDetail, ThemeBrief, ThemeFormationQueue, ThemeRemoval } from './themes'
@@ -720,6 +721,9 @@ interface State {
   // deploymentLag, only updated on a proven-`ok` poll so a transient miss does not blank out the last
   // known reading.
   marketFeed: MarketFeedStatus | null
+  // The engine serves a newer web app than this tab runs, and no unnoticed moment to reload has come yet.
+  newVersionReady: boolean
+  reloadToNewVersion: () => void
   healthFailCount: number
   lastHealthOkAt: number | null
   staticMode: boolean
@@ -1428,6 +1432,7 @@ async function discoverSwarms(staticMode: boolean): Promise<void> {
       if (useStore.getState().activeSwarm === 'screener' && activeSwarm !== 'screener') invalidateScreenerBootstrap()
       useStore.setState({ swarms, activeSwarm })
       if (activeSwarm === 'screener') void useStore.getState().scInit()
+      returnToSavedPlace()
     } catch (error) {
       if (shouldPreserveSwarmDiscovery(staticMode, error)) {
         // Keep the live HTML marker's screener seed. A transient failure or expired session is absence
@@ -1447,6 +1452,47 @@ async function discoverSwarms(staticMode: boolean): Promise<void> {
   } finally {
     if (swarmDiscoveryPromise === attempt) swarmDiscoveryPromise = null
   }
+}
+
+// The tabs a wire can stand on, with every value this version knows: the saved one was written by another.
+const WIRE_TAB = {
+  ideasOpen: [true, false], calendarOpen: [true, false], themesView: [null, 'map', 'board'], universeView: ['events', 'model'],
+  ideasLane: ['themes', 'events', 'long', 'short', 'chain', 'archives'],
+} as const satisfies { [K in 'ideasOpen' | 'calendarOpen' | 'themesView' | 'universeView' | 'ideasLane']: readonly State[K][] }
+
+// A company or commodity that was selected behind the screener when this tab reloaded itself. Its own swarm
+// loads it on the way back; until then it stays part of the saved place.
+let heldSelection: Pick<Place, 'ticker' | 'tickerSwarm' | 'runRoot'> | null = null
+
+const placeOf = (s: State): Place => ({
+  swarm: s.activeSwarm, signal: s.scSelectedSignal, view: s.researchView, activityOpen: s.activityOpen,
+  ticker: s.selectedTicker, tickerSwarm: s.constellationSwarm, runRoot: s.requestedResearchRun, ...heldSelection,
+  tab: { themesWindow: s.themesWindow, ...Object.fromEntries(Object.keys(WIRE_TAB).map((key) => [key, s[key as keyof typeof WIRE_TAB]])) },
+})
+
+/** After this tab reloaded itself onto a newer version, put the person back where they were. */
+function returnToSavedPlace(): void {
+  const place = takeSavedPlace()
+  if (!place) return
+  const { swarms, activeSwarm, webglOK, _enterSwarm, selectTicker, scSelectSignal, openThemes, openActivity } = useStore.getState()
+  const swarm = swarms.find((candidate) => candidate.id === place.swarm)
+  if (!swarm) return
+  if (isResearchView(place.view)) useStore.setState({ researchView: coerceViewForWebgl(place.view, webglOK) })
+  if (place.swarm !== activeSwarm) {
+    useStore.setState({ activeSwarm: place.swarm })
+    _enterSwarm(place.swarm)
+  }
+  if (place.ticker && place.tickerSwarm === place.swarm) void selectTicker(place.ticker, place.runRoot ?? undefined).catch(() => {})
+  else if (place.ticker) heldSelection = { ticker: place.ticker, tickerSwarm: place.tickerSwarm, runRoot: place.runRoot }
+  if (place.signal) void scSelectSignal(place.signal)
+  if (swarm.layout === 'flow' || swarm.wire) {
+    const known = Object.fromEntries(Object.entries(WIRE_TAB)
+      .filter(([key, values]) => (values as readonly unknown[]).includes(place.tab[key])).map(([key]) => [key, place.tab[key]])) as Partial<State>
+    if (typeof place.tab.themesWindow === 'number') useStore.setState({ themesWindow: place.tab.themesWindow })
+    if (known.themesView) void openThemes(known.themesView) // loads the themes; the tabs around them follow
+    useStore.setState(known)
+  }
+  if (place.activityOpen) openActivity()
 }
 
 function clearScreenerInitRetry(): void {
@@ -1871,6 +1917,7 @@ export const useStore = create<State>((set, get) => ({
   health: 'connecting',
   deploymentLag: null,
   marketFeed: null,
+  newVersionReady: false,
   healthFailCount: 0,
   lastHealthOkAt: null,
   staticMode: false,
@@ -4752,6 +4799,7 @@ export const useStore = create<State>((set, get) => ({
       healthListenersBound = true
       // bring EVERYTHING back to live the instant the visitor's network returns or the tab refocuses —
       // health probe + scanner status + a news-stream reconnect, not just the health probe.
+      watchPresence()
       window.addEventListener('online', () => get().revive())
       window.addEventListener('offline', () => set({ health: 'your-network', connected: false, newsStreamOnline: false }))
       document.addEventListener('visibilitychange', () => { if (!document.hidden) get().revive() })
@@ -4766,6 +4814,8 @@ export const useStore = create<State>((set, get) => ({
     healthAbort?.abort()
     healthAbort = null
   },
+
+  reloadToNewVersion: () => reloadNow(placeOf(get())),
 
   checkHealthNow: async () => {
     if (!healthLoopRunning) return
@@ -4788,6 +4838,7 @@ export const useStore = create<State>((set, get) => ({
     let deploymentPending = false
     let deploymentLag: DeploymentLag | null = null
     let marketFeed: MarketFeedStatus | null = null
+    let servedVersion: unknown = null
     try {
       // Access redirects an expired session to another origin. Following that redirect makes the
       // browser throw a CORS error before we can identify sign-in expiry; manual keeps it observable.
@@ -4799,6 +4850,7 @@ export const useStore = create<State>((set, get) => ({
         const j = await r.json().catch(() => null)
         outcome = j && j.ok === true ? 'ok' : 'engine' // {ok:true}=live; {ok:false}=worker offline marker
         deploymentPending = outcome === 'ok' && j?.deploymentPending === true
+        servedVersion = outcome === 'ok' ? j?.webBuild : null
         const deployment = j?.deployment
         if (outcome === 'ok' && deployment?.status === 'pending'
           && typeof deployment.targetSha === 'string' && /^[0-9a-f]{40}(?:[0-9a-f]{24})?$/.test(deployment.targetSha)
@@ -4846,7 +4898,12 @@ export const useStore = create<State>((set, get) => ({
       // Every proven-healthy poll repairs ONLY missing bootstrap pieces. This must not depend on a health
       // transition: /api/swarms can return an auth response while health was already online. The health
       // cadence bounds these attempts, and the underlying calls coalesce.
-      if (!deploymentPending) healMissingLiveBootstrap('health', reconnected)
+      if (!deploymentPending) {
+        healMissingLiveBootstrap('health', reconnected)
+        const newer = isNewerVersion(servedVersion)
+        set({ newVersionReady: newer })
+        if (newer) reloadIfUnnoticed(servedVersion as string, get() as unknown as Record<string, unknown>, placeOf(get()))
+      }
     } else if (outcome === 'session') {
       outageStartedAt = 0 // an Access/session issue, not an engine outage
       clearSwarmDiscoveryRetry() // sign-in recovery owns the next attempt; never hammer Access every 3s
@@ -5265,6 +5322,9 @@ export const useStore = create<State>((set, get) => ({
         readinessGate: null, readinessGateQueue: [], readinessRecovery: {}, ...CHAT_RESET,
       })
     }
+    const held = heldSelection
+    heldSelection = null
+    if (held?.ticker && held.tickerSwarm === to) void get().selectTicker(held.ticker, held.runRoot ?? undefined).catch(() => {})
     if (to !== 'research') void get().loadSwarmSubjects(to)
     // a constellation swarm that DECLARES a wire (manifest `wire:` block) boots the shared wire surface
     // too: reset the wire's view state to this owner, backfill + attach the one shared news stream, and
@@ -7947,7 +8007,12 @@ async function loadCore(get: () => State, set: (p: Partial<State>) => void, stat
     jobs.push(
       api
         .swarm()
-        .then((g) => { coreGraphLoaded = true; set({ graph: g, nodesByKey: flatten(g) }) })
+        .then((g) => {
+          coreGraphLoaded = true
+          // The plain research graph only fills an empty research stage. A subject picked while this was on
+          // its way (or restored after a self-reload) has loaded its own.
+          if (get().constellationSwarm === 'research' && !get().graph) set({ graph: g, nodesByKey: flatten(g) })
+        })
         .catch(() => {}),
     )
   if (!coreTickersLoaded)
@@ -7977,8 +8042,10 @@ async function loadCore(get: () => State, set: (p: Partial<State>) => void, stat
 // If the currently-selected company's folder was renamed or removed (so it's no longer in the list),
 // drop the stale selection — otherwise the picker keeps showing a ghost ticker that can't be loaded.
 // Returns the cleared name (for a toast) or null. Guards on a non-empty list so a transient/failed
-// fetch never clears a valid selection.
+// fetch never clears a valid selection. The list is the research pool, so it says nothing about a subject
+// another swarm owns (GOLD is never in it).
 function reconcileSelection(get: () => State, set: (p: Partial<State>) => void): string | null {
+  if (get().constellationSwarm !== 'research') return null
   const sel = get().selectedTicker
   const list = get().tickers
   if (sel && list.length > 0 && !list.some((t) => t.ticker === sel)) {

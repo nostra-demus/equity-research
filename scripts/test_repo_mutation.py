@@ -97,6 +97,7 @@ def test_deploy_holds_both_leases_through_build() -> None:
             "NOSTRA_POOL": os.path.join(tmp, "absent-pool"),
             "PATH": fake_bin + os.pathsep + "/usr/bin:/bin:/usr/sbin:/sbin",
             "DEPLOY_DEBOUNCE_SECS": "0",
+            "DEPLOY_DRAIN_WAIT_SECS": "1",  # the reader below never lets go; the default would wait a minute
             "NOSTRA_DEPLOY_AUTHORIZATION_DIR": authz_dir,
             "NOSTRA_DEPLOY_AUTHORIZATION_HELPER": authz_helper,
             "FAKE_NPM_STARTED": started,
@@ -160,10 +161,21 @@ def test_deploy_holds_both_leases_through_build() -> None:
         finally:
             os.close(barrier_fd)
 
-        first = subprocess.Popen(["bash", DEPLOY], cwd=prod, env=deploy_env,
+        # A reader that lets go once asked must not cost the tick: the same run goes on to the build.
+        draining = os.open(barrier_path, os.O_RDWR)
+        fcntl.flock(draining, fcntl.LOCK_SH | fcntl.LOCK_NB)
+        first = subprocess.Popen(["bash", DEPLOY], cwd=prod, env={**deploy_env, "DEPLOY_DRAIN_WAIT_SECS": "30"},
                                  stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
         try:
             deadline = time.monotonic() + 10
+            pending = os.path.join(barrier_dir, "provider-deploy-pending")
+            while not os.path.exists(pending) and first.poll() is None and time.monotonic() < deadline:
+                time.sleep(0.02)
+            time.sleep(1)  # long enough for a tick that tries only once to have given up
+            check(os.path.exists(pending) and first.poll() is None and not os.path.exists(started),
+                  "the tick must ask the reader to stop and wait for it before touching the checkout")
+            os.close(draining)
+            draining = -1
             while not os.path.exists(started) and first.poll() is None and time.monotonic() < deadline:
                 time.sleep(0.02)
             check(os.path.exists(started), "first deploy must reach the deliberately blocked build")
@@ -185,6 +197,8 @@ def test_deploy_holds_both_leases_through_build() -> None:
             check(probe.returncode == 7,
                   "repository lease must remain held while npm reads source and before marker publication")
         finally:
+            if draining >= 0:
+                os.close(draining)
             open(release, "a", encoding="utf-8").close()
             try:
                 first.communicate(timeout=10)

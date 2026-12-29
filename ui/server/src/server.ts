@@ -187,7 +187,7 @@ import { startConnectorRepair } from './connector-repair'
 import { readPipelines } from './pipelines'
 import { SubjectBusyError, subjectMutationLockKey, withSubjectLock } from './subject-lock'
 import { acquireSingletonLock, releaseSingletonLock } from './singleton-lock'
-import { liveDesktopShell, shellForUrl } from './static-shell'
+import { liveDesktopShell, shellForUrl, stampWebBuild, webBuildId } from './static-shell'
 import { AGENT_RE, EVENT_ID_RE, FEEDBACK_ID_RE, MODULE_RE, SIG_RE, THESIS_RE, TICKER_RE, isValidTicker, resolveInsideAnalyses, resolveInsideRuns, validateNewTicker, sanitizeUploadFilename } from './sandbox'
 import type { RunKind, RunStatus } from './types'
 import { MANIFEST_SUBJECT_RE, normalizeDataSubject } from './data-subject'
@@ -391,6 +391,9 @@ app.get('/api/health', async (_req, reply) => {
     // The benchmark feed judged by the files THIS engine can read. It is here because every way its
     // refresher fails is quiet, and health is the one thing an operator checks without being told to.
     marketFeed: await marketFeedHealth([BENCHMARK_SYMBOL], new Date().toISOString().slice(0, 10)),
+    // The web app served right now. An open tab compares it with the id it was served with. Null while a
+    // build is replacing ui/dist, which a tab reads as "nothing new".
+    webBuild: await fs.promises.readFile(`${WEB_DIST}/index.html`, 'utf8').then(webBuildId, () => null),
   }
 })
 
@@ -619,7 +622,7 @@ app.get('/api/swarms', async () =>
   listSwarms().map((s) => ({
     id: s.id, label: s.label, color: s.color, unit: s.unit, order: s.order, layout: s.layout, verdictField: s.routing?.verdictField,
     ...(s.wire ? { wire: s.wire } : {}),
-    ...(s.themeBoard ? { themeBoard: { refreshCommand: themeBoardRefreshCommand(s) } } : {}),
+    ...(s.themeBoard ? { themeBoard: { refreshCommand: themeBoardRefreshCommand(s), title: s.themeBoard.title, voices: s.themeBoard.voices } } : {}),
   })),
 )
 
@@ -8197,6 +8200,7 @@ if (fs.existsSync(WEB_DIST)) {
     if (!html && rel !== 'index.html') {
       try { html = fs.readFileSync(`${WEB_DIST}/index.html`, 'utf8') } catch {}
     }
+    if (rel === 'index.html') html = stampWebBuild(html)
     const screenerSwarm = rel === 'index.html' && req.url === '/' ? listSwarms().find(s => s.id === 'screener') : undefined
     if (screenerSwarm) {
       // The events preview is the first paint of the tabbed workspace. A swarm that declares a themes

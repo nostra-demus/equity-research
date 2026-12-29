@@ -12,6 +12,8 @@ It is a reading of other people's published views, consolidated. It is not the e
 - Producer: `/screener:themes` (`.claude/commands/screener/themes.md`).
 - Reader: the cockpit, through the server. The UI never reads agent prose.
 
+**Two boards follow these rules.** This file is written for the Screener's. The Commodities screen has its own board (`commodity/themes/board.json`, trusted list `frameworks/commodity/theme_sources.json`, producer `/commodity:themes`) with the same schema, checker and reader; section 10 says what is different there. A trusted list may carry `board_rules`, which tell the checker what its board must hold: `second_angle` (`hype_cycle` or `price_outlook`) and `leading_companies` (true or false). A list without them gets the Screener's rules: the hype cycle, and no company of our own.
+
 The root `CLAUDE.md` applies in full. Where this file is stricter, this file wins (§23).
 
 ---
@@ -30,6 +32,7 @@ The root `CLAUDE.md` applies in full. Where this file is stricter, this file win
 5. **Recent material only.** A document cited by a view must have been published within 400 days of the board's `as_of` date. An older note cannot speak for the coming year (§20 stale data). A date given only as a year or a month is read as its first day, the conservative reading (§4), so record the month, and the day where the document shows it; a bare year is accepted only while the whole year still fits inside the limit.
 6. **Date everything.** Each document carries `published` (as precise as the document states, never more) and `retrieved`.
 7. **Venture capital is labelled as such.** A venture firm (`kind: venture_capital`) invests in private companies and writes about where technology is going, often years ahead of public markets. Its views are useful for spotting a theme early and are shown under their own label. They do not count as evidence of how public-market investors are positioned, so they can never lift a theme's `consensus` label (section 3): they never add to the number of sources that takes a theme out of `emerging`, and whatever label the balance of all sources earns must also hold among public-market sources alone. Their pushback still counts: a venture firm that disagrees or is in two minds is counted against agreement like any other source.
+8. **So are producers, users and their trade bodies** (`kind: industry_participant`: a miner, an oil company, an airline body, a metals association). They know their market well, and they also earn more or pay less if the theme comes true. They are shown as their own group and treated exactly like venture firms: they can never lift a label, and their pushback counts. An official agency (`kind: official_body`, such as the IEA, the World Bank or a farm ministry) is an ordinary source.
 
 ## 2. Views — what each source actually said
 
@@ -47,12 +50,12 @@ Each theme lists `views`. One view is one source saying one thing.
 - `what_is_changing` says what is different from a year ago, with numbers. `why_now` says why it matters in this window. Both are built only from the cited views.
 - **`consensus` is derived, not chosen, from the balance of views** (the checker enforces it). It answers one question: of the sources read on this theme, how many agree? The screen shows the label beside a bar of the same counts, so the two must never disagree.
   - **One vote per source.** A source with several views counts once, under its least favourable stance: `challenges` before `mixed` before `supports`. Dissent is never averaged away (CLAUDE.md §3).
-  - `emerging` (shown as "Early") — three or fewer public-market sources mention it, however many venture firms do. Too few voices to call agreement either way.
+  - `emerging` (shown as "Early") — three or fewer sources that can lift a label mention it, however many of the kinds kept apart do. Too few voices to call agreement either way.
   - `consensus` ("Widely agreed") — at least four in five sources agree, and no more than one in ten disagrees.
   - `contested` ("Divided") — fewer than three in five sources agree, or at least one in four disagrees.
   - `majority` ("Mostly agreed") — everything in between: at least three in five agree and fewer than one in four disagrees, short of the bar for `consensus`.
   - A source in two minds (`mixed`) counts as neither agreeing nor disagreeing: it lowers the share that agrees without adding to the share that disagrees.
-  - **Venture firms cannot lift a label** (section 1, rule 7). Take the balance twice, over every source and over public-market sources alone, and give the theme the weaker of the two labels.
+  - **Venture firms, and producers, users and their trade bodies, cannot lift a label** (section 1, rules 7 and 8). Take the balance twice, over every source and again without them, and give the theme the weaker of the two labels.
   - A share that sits exactly on a line falls inside the more agreed label for "at least" and "no more than" (four in five, one in ten, three in five) and inside `contested` for one in four disagreeing. The checker uses whole-number arithmetic so this never depends on rounding.
   - *Why the rule changed (2026-12-29).* The first rule called a theme `contested` as soon as one source disagreed or was in two minds. On a board that reads 70 sources that is nearly every theme: 18 of 22 carried the same label, including one where 21 sources agreed, 7 were in two minds and 3 disagreed. A label that is the same on almost every row tells the reader nothing, so the owner asked for it to follow the balance. Searching for the pushback and recording it (section 2) is unchanged; what changed is how much pushback it takes to change the label.
 - Aim for 12 to 24 themes. Merge two themes when the same sources say the same thing about both. Split one when its winners and losers differ.
@@ -80,6 +83,13 @@ Every theme names **at least one group that gains and one that loses** (`side: b
 - When no row of this theme names the company's industry, give `sector` alone: the standard group of the company's main business. Do not stretch a row to fit, and do not add a sector row to have somewhere to file a company; a sector row needs its own source or its own labelled inference (§4).
 - This filing is the board's own classification, not something a source said (CLAUDE.md §3: label inference). The screen says so above the companies table. A tied company can therefore carry the sector of the theme's row and not the sector an index provider gives the listed company: a maker of advertising software is filed under Communication Services when the theme's row for advertising technology sits there.
 - The validator refuses a company with no sector, and a tie to a row the theme does not have. The screen refuses a dangling tie too. A board published before this field existed still loads; its companies then show no sector.
+
+**Leading companies** (only where the trusted list sets `leading_companies: true`). Such a board also lists the largest listed companies in the industries a theme moves, whether or not a source names them, because a view about copper is of little use without knowing who digs it up.
+
+- A company no source names must carry `proof_of_scale`: one fact with its number (output, share of world supply, revenue), the page it was read on, and the dates. The checker refuses it otherwise.
+- Its `source_refs` stay empty, and the screen then marks the side and the reason "Our inference". Never put a source there that did not name the company.
+- `country` says where it is based. Check that the company is still listed: a taken-over name on an old page is a stale-data error (CLAUDE.md §20).
+- The list is not a ranking and not a recommendation, and the screen says so.
 
 ## 6. What would change it
 
@@ -131,6 +141,17 @@ It is **our own hype cycle**: a best guess worked out from every reputable firm 
 
 `basis: inference` is for a theme no firm places: the position is our own reading alone and the screen says so. `basis: gartner` is the older form (one Gartner entry copied through `gartner_ref`); it still validates, and new boards do not use it.
 
+## 7b. The price outlook (in place of the hype cycle)
+
+A metal or a grain does not go through hype. It goes through prices. A board whose trusted list sets `second_angle: price_outlook` carries, for each theme whose sources give a number, a `price_outlook` entry for each commodity, and no hype cycle at all. A board never carries half of either: the checker and the screen refuse a hype cycle that misses a theme.
+
+- **Every number is a source's own**, taken from a document on the board, by a source that has a view in that theme. The board has no forecast of its own.
+- `period` is written as the source gives it: "2027 average", "Q4 2027", "December 2027". An average over a year and a price on one date are different things. The word "average" is what tells the screen to draw it as one.
+- `latest` is the newest price that a free, dated page gives, for the same grade and in the same unit as the forecasts, with its date and link. Never convert a forecast to another grade, unit or currency to make it fit: leave it out.
+- One number per source, commodity and period. If a source gives a range, use its own stated middle or base case. If it states none, leave the number out and keep the range in the view's `claim`.
+- A theme whose sources give no number has no `price_outlook`. That is an honest gap, not something to fill.
+- The screen works out one thing: the middle forecast (the median). It is labelled as that, with a line saying it mixes periods and is a direction, not a target.
+
 ## 8. Writing standard
 
 CLAUDE.md §21 applies to every sentence the engine writes on the board. Plain words, short sentences, numbers kept. The checker rejects the banned marketing words in the engine's own sentences. Quotes are exempt: they are someone else's words.
@@ -140,3 +161,13 @@ CLAUDE.md §21 applies to every sentence the engine writes on the board. Plain w
 - Not a forecast by the engine, and not a recommendation. No scores, no probabilities, no targets of its own.
 - Not a substitute for filings. Nothing on the board may be cited by a research module as evidence about a company; a source's remark about a company is a lead to check, tier 10 at best (§4).
 - Not complete. It reflects the free material read on its `as_of` date. The source list on the screen shows what was and was not read.
+
+## 10. The commodity board
+
+What the Themes tab of the Commodities screen opens. It answers the same question for energy, metals and farm goods: what do the agencies, banks, research houses and large producers who follow these markets expect over the next 6 to 12 months, and who gains and who loses? Sections 1 to 6, 8 and 9 apply unchanged. The differences:
+
+- **Its own trusted list**, `frameworks/commodity/theme_sources.json`: official agencies, bank research, independent research, asset managers, and producers, users and their trade bodies (kept apart, section 1 rule 8).
+- **A price outlook instead of the hype cycle** (section 7b).
+- **Leading listed companies worldwide**, each with proof of its size (section 5).
+- **Users as well as producers.** A price that helps the miner hurts the cable maker. Name both sides.
+- It is separate from the commodity swarm's own runs. A run ends in the engine's own `Action:` verdict, with its own evidence rules. Nothing on this board may be cited there as evidence of a price, a balance or a stock level: a house view is a lead to check, never a substitute for the primary data (`.claude/agents/commodity/SWARM.md`).

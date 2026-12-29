@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Validate the screener's investor themes board before it is published.
+"""Validate a themes board before it is published.
 
-The board (screener/themes/board.json, schema frameworks/screener/theme_board.schema.json) is what the
-cockpit's Screener shows: themes drawn from the public outlooks of large investors and sell-side houses.
+A board (screener/themes/board.json or commodity/themes/board.json, schema
+frameworks/screener/theme_board.schema.json) is what the cockpit's themes desk shows: themes drawn from the
+free public outlooks of the sources on that board's trusted list.
 A JSON Schema can say what a field looks like; it cannot say that a quote's source exists, that a document
 is recent enough to speak about the next 6 to 12 months, or that a "consensus" label matches the views
 under it. This script checks those cross-references, so a board that passes can be traced end to end:
@@ -12,7 +13,8 @@ Rules it enforces (frameworks/screener/THEME_BOARD.md states them for the author
   1. The schema itself (through the repository's dependency-free checker).
   2. Ids are unique: sources, documents, themes, hype-cycle reports and readings. A technology may be
      placed by several firms, but only when every one of its rows carries a reading_id.
-  3. Every source is on the trusted list (frameworks/screener/theme_sources.json), with the same kind.
+  3. Every source is on the board's trusted list, with the same kind. The list may also carry `board_rules`,
+     which say what its board must hold (rules 14 and 15); a list that says nothing gets the Screener's rules.
   4. No document is dated after the board's `as_of`, and none was retrieved after it.
   5. A view cites a document that belongs to its source, whose source was actually read, and which was
      published no more than MAX_DOCUMENT_AGE_DAYS before `as_of` (an older note cannot speak for the
@@ -23,12 +25,13 @@ Rules it enforces (frameworks/screener/THEME_BOARD.md states them for the author
      this theme really has, so the companies table and the sector map can point at each other.
   8. Every theme names at least one group that gains and one that loses.
   9. The consensus label is derived, not chosen, from the balance of views. Each source counts once,
-     under its least favourable stance. Three or fewer public-market sources -> emerging. Otherwise:
+     under its least favourable stance. Three or fewer sources that can lift a label -> emerging. Otherwise:
      fewer than three in five agree, or at least one in four disagrees -> contested; at least four in
      five agree and no more than one in ten disagrees -> consensus; in between -> majority. Venture
-     capital firms invest in private companies, so they never add to the count behind `emerging` and
-     can never lift a label: the balance is taken over every source and again over public-market
-     sources alone, and the theme gets the weaker of the two. Their pushback still counts.
+     capital firms invest in private companies, and producers, users and their trade bodies gain or lose
+     from the answer, so these kinds never add to the count behind `emerging` and can never lift a label:
+     the balance is taken over every source and again without them, and the theme gets the weaker of the
+     two. Their pushback still counts.
  10. A hype-cycle position marked `combined` is worked out, not chosen: this script recomputes it from the
      readings it names (combine_readings below) and refuses any other phase, position, range or agreement.
      It must name every firm's reading of each subject it uses, so a firm that disagrees cannot be left out.
@@ -39,10 +42,15 @@ Rules it enforces (frameworks/screener/THEME_BOARD.md states them for the author
      frameworks/screener/hype_scales.json: a translated row sits exactly where its scale step says.
  13. The engine's own sentences avoid the banned marketing words (CLAUDE.md §21). Quotes are exempt:
      they are someone else's words.
+ 14. A board carries one second angle, the one its trusted list asks for: every theme on the hype cycle, or
+     the price outlook. A price is a source's own number, from a document of a source with a view in the
+     theme, beside a latest price with its date and link.
+ 15. A company is listed because a source names it. Where the trusted list allows leading companies, one
+     that no source names may stand too, but only with a dated page that proves its size.
 
 Usage:
     python3 scripts/validate_theme_board.py <board.json> [--registry <theme_sources.json>]
-    python3 scripts/validate_theme_board.py --fixture     # the committed fixture + the trusted list
+    python3 scripts/validate_theme_board.py --fixture     # each committed fixture + its trusted list
     python3 scripts/validate_theme_board.py --selftest    # prove each rule can fail
 
 Exit 0 = valid; 1 = violations printed; 2 = usage.
@@ -64,13 +72,24 @@ SCHEMA_PATH = os.path.join(REPO, "frameworks", "screener", "theme_board.schema.j
 REGISTRY_PATH = os.path.join(REPO, "frameworks", "screener", "theme_sources.json")
 HYPE_SCALES_PATH = os.path.join(REPO, "frameworks", "screener", "hype_scales.json")
 FIXTURE_PATH = os.path.join(REPO, "frameworks", "screener", "fixtures", "theme_board.json")
+# Every committed fixture beside the trusted list that judges it: one board per second angle.
+FIXTURES = [
+    (FIXTURE_PATH, REGISTRY_PATH),
+    (os.path.join(REPO, "frameworks", "commodity", "fixtures", "theme_board.json"), os.path.join(REPO, "frameworks", "commodity", "theme_sources.json")),
+]
 
 MAX_QUOTE_WORDS = 30
 MAX_DOCUMENT_AGE_DAYS = 400
 EMERGING_MAX_SOURCES = 3
 SOURCE_KINDS = (
-    "asset_manager", "sell_side", "alternative_manager", "hedge_fund", "independent_research", "venture_capital",
+    "official_body", "asset_manager", "sell_side", "alternative_manager", "hedge_fund", "independent_research",
+    "industry_participant", "venture_capital",
 )
+# Kinds shown apart that can never lift a label (THEME_BOARD.md §3): venture firms do not invest in listed
+# markets, and producers, users and their trade bodies gain or lose from the answer.
+KINDS_KEPT_APART = ("industry_participant", "venture_capital")
+# What a board's trusted list may ask of it, in its `board_rules` (THEME_BOARD.md §5 and §7).
+SECOND_ANGLES = ("hype_cycle", "price_outlook")
 
 # The hype cycle as 15 slots in order: each phase, early / mid / late.
 HYPE_PHASES = (
@@ -136,13 +155,25 @@ def balance_label(stances: list[str]) -> str:
     return "majority"
 
 
-def derived_consensus(views: list[dict], venture_ids: frozenset[str] | set[str] = frozenset()) -> str:
+def kept_apart_ids(sources) -> set[str]:
+    """The ids of the sources whose kind cannot lift a label."""
+    return {source["source_id"] for source in sources if source["kind"] in KINDS_KEPT_APART}
+
+
+def derived_consensus(views: list[dict], apart_ids: frozenset[str] | set[str] = frozenset()) -> str:
     worst = source_stances(views)
-    public = [stance for source, stance in worst.items() if source not in venture_ids]
-    if len(public) <= EMERGING_MAX_SOURCES:
+    counted = [stance for source, stance in worst.items() if source not in apart_ids]
+    if len(counted) <= EMERGING_MAX_SOURCES:
         return "emerging"
-    # Venture firms cannot lift a label: it has to hold among public-market sources alone as well.
-    return min(balance_label(list(worst.values())), balance_label(public), key=BALANCE_LABELS.index)
+    # The kinds kept apart cannot lift a label: it has to hold among the other sources alone as well.
+    return min(balance_label(list(worst.values())), balance_label(counted), key=BALANCE_LABELS.index)
+
+
+def board_rules(registry) -> dict:
+    """What this trusted list asks of its board. A list that says nothing gets the Screener's rules: every
+    theme on the hype cycle, and only companies a source names."""
+    rules = (registry or {}).get("board_rules") or {}
+    return {"second_angle": rules.get("second_angle", "hype_cycle"), "leading_companies": rules.get("leading_companies", False)}
 
 
 def hype_slot(row: dict) -> int:
@@ -308,6 +339,13 @@ def validate_registry(registry) -> list[str]:
     errors: list[str] = []
     if not isinstance(registry, dict) or not isinstance(registry.get("sources"), list) or not registry["sources"]:
         return ["registry — must be an object with a non-empty `sources` list"]
+    rules = registry.get("board_rules", {})
+    if not isinstance(rules, dict) or set(rules) - {"second_angle", "leading_companies"}:
+        return ["registry.board_rules — may only hold second_angle and leading_companies"]
+    if rules.get("second_angle", "hype_cycle") not in SECOND_ANGLES:
+        errors.append(f"registry.board_rules.second_angle — must be one of {', '.join(SECOND_ANGLES)}")
+    if not isinstance(rules.get("leading_companies", False), bool):
+        errors.append("registry.board_rules.leading_companies — must be true or false")
     seen: set[str] = set()
     for index, row in enumerate(registry["sources"]):
         label = f"registry.sources[{index}]"
@@ -353,7 +391,52 @@ def own_sentences(theme: dict):
         yield f"companies[{i}].note", row.get("note", "")
     for i, row in enumerate(theme.get("what_would_change_it", [])):
         yield f"what_would_change_it[{i}].trigger", row.get("trigger", "")
-    yield "hype_cycle.rationale", (theme.get("hype_cycle") or {}).get("rationale", "")
+    if "hype_cycle" in theme:
+        yield "hype_cycle.rationale", theme["hype_cycle"].get("rationale", "")
+
+
+def second_angle_errors(board: dict, angle: str) -> list[str]:
+    """A board carries the one second angle its trusted list asks for, whole, and never the other one."""
+    if angle == "hype_cycle":
+        missing = [theme["theme_id"] for theme in board["themes"] if "hype_cycle" not in theme]
+        errors = [f"themes — {', '.join(missing)} not placed on the hype cycle; this board places every theme"] if missing else []
+        if "hype_cycle_reference" not in board:
+            errors.append("hype_cycle_reference — required: this board places its themes on the hype cycle")
+        if any("price_outlook" in theme for theme in board["themes"]):
+            errors.append("themes — price_outlook belongs to a board whose trusted list asks for it (board_rules.second_angle)")
+        return errors
+    errors = []
+    if "hype_cycle_reference" in board or any("hype_cycle" in theme for theme in board["themes"]):
+        errors.append("hype_cycle — this board's second angle is the price outlook; leave the hype cycle out")
+    if not any("price_outlook" in theme for theme in board["themes"]):
+        errors.append("themes — no theme carries a price_outlook, which is this board's second angle")
+    return errors
+
+
+def price_outlook_errors(label: str, theme: dict, cited: set[str], docs: dict, doc_owner: dict, as_of: datetime.date) -> list[str]:
+    """Every price is a source's own number, from a document this theme already cites that source for."""
+    errors: list[str] = []
+    seen: set[str] = set()
+    for pi, price in enumerate(theme.get("price_outlook", [])):
+        at = f"{label}.price_outlook[{pi}]({price['commodity']})"
+        if price["commodity"] in seen:
+            errors.append(f"{at} — listed twice in this theme")
+        seen.add(price["commodity"])
+        if datetime.date.fromisoformat(price["latest"]["as_of"]) > as_of:
+            errors.append(f"{at}.latest.as_of — {price['latest']['as_of']} is after as_of {as_of}")
+        calls: set[tuple[str, str]] = set()
+        for fi, call in enumerate(price["forecasts"]):
+            where = f"{at}.forecasts[{fi}]"
+            if call["source_id"] not in cited:
+                errors.append(f"{where}.source_id — {call['source_id']!r} has no view in this theme")
+            if doc_owner.get(call["doc_id"]) != call["source_id"]:
+                errors.append(f"{where}.doc_id — {call['doc_id']!r} is not a document of {call['source_id']!r}")
+            elif (as_of - loose_date_start(docs[call["doc_id"]]["published"])).days > MAX_DOCUMENT_AGE_DAYS:
+                errors.append(f"{where}.doc_id — {call['doc_id']!r} is older than {MAX_DOCUMENT_AGE_DAYS} days")
+            if (call["source_id"], call["period"]) in calls:
+                errors.append(f"{where} — {call['source_id']!r} already gave a number for {call['period']!r}")
+            calls.add((call["source_id"], call["period"]))
+    return errors
 
 
 def cross_check(board: dict, registry: dict | None) -> list[str]:
@@ -374,7 +457,7 @@ def cross_check(board: dict, registry: dict | None) -> list[str]:
         sources[sid] = source
         if registry_kinds is not None:
             if sid not in registry_kinds:
-                errors.append(f"sources[{si}] — {sid!r} is not on the trusted list (frameworks/screener/theme_sources.json)")
+                errors.append(f"sources[{si}] — {sid!r} is not on the trusted list")
             elif registry_kinds[sid] != source["kind"]:
                 errors.append(f"sources[{si}].kind — {source['kind']!r} differs from the trusted list's {registry_kinds[sid]!r}")
         for di, doc in enumerate(source["documents"]):
@@ -389,10 +472,14 @@ def cross_check(board: dict, registry: dict | None) -> list[str]:
             if loose_date_start(doc["published"]) > as_of:
                 errors.append(f"{label}.published — {doc['published']} is after as_of {board['as_of']}")
 
-    found, reports, by_technology, readings = reference_errors(board["hype_cycle_reference"], as_of, load_json(HYPE_SCALES_PATH)["scales"])
-    errors += found
+    rules = board_rules(registry)
+    errors += second_angle_errors(board, rules["second_angle"])
+    reports, by_technology, readings = {}, {}, {}
+    if "hype_cycle_reference" in board:
+        found, reports, by_technology, readings = reference_errors(board["hype_cycle_reference"], as_of, load_json(HYPE_SCALES_PATH)["scales"])
+        errors += found
 
-    venture_ids = {sid for sid, source in sources.items() if source["kind"] == "venture_capital"}
+    apart_ids = kept_apart_ids(sources.values())
     theme_ids: set[str] = set()
     for ti, theme in enumerate(board["themes"]):
         label = f"themes[{ti}]({theme['theme_id']})"
@@ -434,7 +521,7 @@ def cross_check(board: dict, registry: dict | None) -> list[str]:
             if quote and len(quote.split()) > MAX_QUOTE_WORDS:
                 errors.append(f"{vlabel}.quote — {len(quote.split())} words; the limit is {MAX_QUOTE_WORDS}")
 
-        expected = derived_consensus(theme["views"], venture_ids)
+        expected = derived_consensus(theme["views"], apart_ids)
         if theme["consensus"] != expected:
             errors.append(f"{label}.consensus — {theme['consensus']!r} but the views under it derive {expected!r}")
 
@@ -456,8 +543,19 @@ def cross_check(board: dict, registry: dict | None) -> list[str]:
                 errors.append(
                     f"{label}.companies[{ci}] — tied to {company['sector']!r}: {tied!r}, which is not a sector row of this theme"
                 )
+            proof = company.get("proof_of_scale")
+            if not company["source_refs"] and not (rules["leading_companies"] and proof):
+                errors.append(
+                    f"{label}.companies[{ci}] — no source names {company['name']!r}"
+                    + ("; a leading company also needs proof_of_scale" if rules["leading_companies"] else "; this board lists a company only when a source names it")
+                )
+            for key in ("published", "retrieved") if proof else ():
+                if loose_date_start(proof[key]) > as_of:
+                    errors.append(f"{label}.companies[{ci}].proof_of_scale.{key} — {proof[key]} is after as_of {as_of}")
 
-        errors += [f"{label}.hype_cycle{error}" for error in theme_hype_errors(theme["hype_cycle"], as_of, reports, by_technology, readings)]
+        if "hype_cycle" in theme:
+            errors += [f"{label}.hype_cycle{error}" for error in theme_hype_errors(theme["hype_cycle"], as_of, reports, by_technology, readings)]
+        errors += price_outlook_errors(label, theme, cited, docs, doc_owner, as_of)
 
         for path, text in own_sentences(theme):
             match = BANNED_RE.search(text or "")
@@ -602,6 +700,56 @@ def selftest() -> int:
     expect_combined("repeated technology without a reading id", lambda r, h: r["placements"][-1].pop("reading_id"), "several firms may place it only when")
     expect_combined("repeated technology named as one Gartner entry", lambda r, h: h.update({"gartner_ref": r["placements"][0]["technology_id"]}), "is placed by several firms")
 
+    # The other second angle, and leading companies: a trusted list that asks for them (the commodity board).
+    asks = {**registry, "board_rules": {"second_angle": "price_outlook", "leading_companies": True}}
+
+    def priced(b):
+        b.pop("hype_cycle_reference")
+        for theme in b["themes"]:
+            theme.pop("hype_cycle")
+        view = theme0(b)["views"][0]
+        theme0(b)["price_outlook"] = [{
+            "commodity": "Copper", "unit": "$ a tonne", "latest": {"value": 12052, "as_of": b["as_of"], "source_name": "Example Exchange", "url": "https://example.com/price"},
+            "forecasts": [{"source_id": view["source_id"], "doc_id": view["doc_id"], "value": 13100, "period": "2027 average"}],
+        }]
+        theme0(b)["companies"].append({
+            "name": "Example Miner", "ticker": "EXM", "exchange": "NYSE", "sector": "Materials", "side": "beneficiary", "note": "Selftest: a leading company no source names.",
+            "source_refs": [], "country": "Chile",
+            "proof_of_scale": {"fact": "Largest producer, 1.4 million tonnes in 2025", "source_name": "Example Survey", "url": "https://example.com/rank", "published": "2026-05", "retrieved": b["as_of"]},
+        })
+
+    def expect_priced(name: str, mutate, needle: str, rules=asks):
+        candidate = copy.deepcopy(board)
+        priced(candidate)
+        mutate(candidate)
+        found = validate_board(candidate, rules)
+        if not any(needle in error for error in found):
+            failures.append(f"{name}: expected an error containing {needle!r}, got {found[:3]}")
+    price0 = lambda b: theme0(b)["price_outlook"][0]  # noqa: E731
+    good_priced = copy.deepcopy(board)
+    priced(good_priced)
+    if validate_board(good_priced, asks):
+        failures.append(f"a price-outlook board must be valid, got {validate_board(good_priced, asks)[:5]}")
+    expect_priced("price board under the Screener's list", lambda b: None, "not placed on the hype cycle", registry)
+    expect_priced("unnamed company under the Screener's list", lambda b: None, "only when a source names it", registry)
+    expect_priced("no price anywhere", lambda b: theme0(b).pop("price_outlook"), "no theme carries a price_outlook")
+    expect_priced("price from a source with no view", lambda b: price0(b)["forecasts"][0].update({"source_id": "ghost-source"}), "has no view in this theme")
+    expect_priced("price from another source's document", lambda b: price0(b)["forecasts"][0].update({"doc_id": "ghost-doc"}), "is not a document of")
+    expect_priced("one source, one period, two numbers", lambda b: price0(b)["forecasts"].append({**price0(b)["forecasts"][0], "value": 9000}), "already gave a number")
+    expect_priced("latest price from the future", lambda b: price0(b)["latest"].update({"as_of": "2999-01-01"}), "is after as_of")
+    expect_priced("price of zero", lambda b: price0(b)["latest"].update({"value": 0}), "exclusiveMinimum")
+    expect_priced("one price drawn twice", lambda b: theme0(b)["price_outlook"].append(copy.deepcopy(price0(b))), "listed twice in this theme")
+    expect_priced("leading company with no proof", lambda b: theme0(b)["companies"][-1].pop("proof_of_scale"), "needs proof_of_scale")
+    expect_priced("proof from the future", lambda b: theme0(b)["companies"][-1]["proof_of_scale"].update({"published": "2999"}), "proof_of_scale.published")
+    expect_priced("unknown board rule", lambda b: None, "may only hold", {**registry, "board_rules": {"anything_goes": True}})
+    expect_priced("board rules that are not an object", lambda b: None, "may only hold", {**registry, "board_rules": "price_outlook"})
+    expect("company nobody names", lambda b: theme0(b)["companies"][0].update({"source_refs": []}), "only when a source names it")
+    expect("a theme left off the hype cycle", lambda b: theme0(b).pop("hype_cycle"), "not placed on the hype cycle")
+    expect("no hype-cycle reference", lambda b: b.pop("hype_cycle_reference"), "hype_cycle_reference — required")
+    hyped = validate_board(board, asks)
+    if not any("leave the hype cycle out" in error for error in hyped):
+        failures.append(f"a hype cycle on a price board must be refused, got {hyped[:3]}")
+
     expect("banned word", lambda b: theme0(b).update({"summary": theme0(b)["summary"] + " Demand is robust."}), "banned word")
     expect("duplicate theme", lambda b: b["themes"].append(copy.deepcopy(theme0(b))), "duplicate")
 
@@ -609,7 +757,7 @@ def selftest() -> int:
         stances = ["supports"] * agree + ["mixed"] * mixed + ["challenges"] * disagree
         return [{"source_id": f"{prefix}{i}", "stance": stance} for i, stance in enumerate(stances)]
 
-    # Too few public-market sources is `emerging`, whatever they say and however many venture firms agree.
+    # Too few sources that can lift a label is `emerging`, whatever they say and however many venture firms agree.
     assert derived_consensus(votes(3)) == "emerging"
     assert derived_consensus(votes(2, 1)) == "emerging"
     venture = votes(6, prefix="v")
@@ -636,6 +784,8 @@ def selftest() -> int:
     # Venture firms cannot lift a label, and their pushback still counts.
     assert derived_consensus(votes(3, 2) + venture, {v["source_id"] for v in venture}) == "majority"
     assert derived_consensus(votes(5) + votes(0, 0, 2, prefix="v"), {"v0", "v1"}) == "contested"
+    # Producers, users and their trade bodies are kept apart the same way; official agencies are not.
+    assert kept_apart_ids([{"source_id": k, "kind": k} for k in SOURCE_KINDS]) == {"industry_participant", "venture_capital"}
     assert loose_date_start("2026-12") == datetime.date(2026, 12, 1) and loose_date_start("2026") == datetime.date(2026, 1, 1)
 
     def guess(own: int, *rows) -> dict:
@@ -676,18 +826,22 @@ def main(argv: list[str]) -> int:
         registry_path = args[index + 1]
         del args[index:index + 2]
     if args == ["--fixture"]:
-        args = [FIXTURE_PATH]
+        return max(check_file(board_path, list_path) for board_path, list_path in FIXTURES)
     if len(args) != 1 or args[0].startswith("--"):
         print(__doc__)
         return 2
+    return check_file(args[0], registry_path)
+
+
+def check_file(board_path: str, registry_path: str) -> int:
     try:
-        board = load_json(args[0])
+        board = load_json(board_path)
         registry = load_json(registry_path)
     except (OSError, UnicodeError, json.JSONDecodeError) as error:
-        print(f"FAIL {args[0]}\n   - cannot read: {error}")
+        print(f"FAIL {board_path}\n   - cannot read: {error}")
         return 1
     errors = validate_board(board, registry)
-    rel = os.path.relpath(args[0], REPO)
+    rel = os.path.relpath(board_path, REPO)
     if errors:
         print(f"FAIL {rel}")
         for error in errors[:40]:

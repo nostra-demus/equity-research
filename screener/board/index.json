@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T01:17:58Z",
+  "generated_at": "2026-12-29T01:50:17Z",
   "inbox": [
     {
       "inbox_id": "INB-20261229-081",
@@ -46,6 +46,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-089",
+      "headline": "Nu Skin Enterprises, Inc. Discloses Proposed Acquisition by Sandlot Partners NS Parent LLC Anticipated to Close in the first half of 2027",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/nu-skin-enterprises-inc-discloses-proposed-acquisition-sandlot-partners-ns-parent-llc",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T00:58:34Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Nu Skin Enterprises announced a proposed acquisition by Sandlot Partners NS Parent LLC, a significant M&A event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Nu Skin Enterprises announced a proposed acquisition by Sandlot Partners NS Parent LLC, a significant M&A event.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nu Skin Enterprises, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -204,20 +253,20 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261229-043",
-      "headline": "CHINA SANDI (00910): EXCHANGE NOTICE - TRADING HALT",
+      "inbox_id": "INB-20261229-110",
+      "headline": "CHINA SANDI (00910): TRADING HALT",
       "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1229/2026122900125.htm",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1229/2026122900173.pdf",
       "source_name": "HKEXnews (HK Exchange Filing)",
       "input_nature": "exchange_announcement",
-      "found_at": "2026-12-29T00:37:00Z",
+      "found_at": "2026-12-29T01:44:00Z",
       "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "China Sandi Holdings Limited has requested a trading halt on the exchange.",
+      "prelim_note": "Trading halt for China Sandi (00910) pending announcement.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 95,
-      "triage_reason": "China Sandi Holdings Limited has requested a trading halt on the exchange.",
+      "triage_reason": "Trading halt for China Sandi (00910) pending announcement.",
       "region": "CN",
       "relevance": "material",
       "materiality_pre_score": 75,
@@ -242,12 +291,61 @@
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "China Sandi Holdings Limited",
+          "name": "China Sandi",
           "ticker": "00910",
           "listing_country": "CN"
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-087",
+      "headline": "DGT: Becoming a substantial holder",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.DGT?key=2924-03179046-2A1719217",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-29T01:19:26Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "A new substantial holder disclosure indicates a significant change in ownership structure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "A new substantial holder disclosure indicates a significant change in ownership structure.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "ownership_activist",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "DGT",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -400,6 +498,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261229-090",
+      "headline": "Sanara MedTech Inc. Announces Completion of Merger",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/sanara-medtech-inc-announces-completion-merger",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T00:58:33Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Sanara MedTech Inc. completed a merger, finalizing a significant corporate transaction.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 93,
+      "triage_reason": "Sanara MedTech Inc. completed a merger, finalizing a significant corporate transaction.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Sanara MedTech Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261229-060",
       "headline": "YESASIA HLDGS (02209): EXCHANGE NOTICE - TRADING HALT",
       "headline_en": null,
@@ -547,6 +694,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261229-101",
+      "headline": "Chip smuggling scandal: Singapore charges Megaspeed over illegal transfer of AI servers worth $160 million to China",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/chip-smuggling-scandal-singapore-charges-megaspeed-over-illegal-transfer-of-ai-servers-worth-160-million-to-china-11798507008605.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T01:30:40Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Megaspeed is charged with illegal transfer of $160 million in AI servers to China, a significant regulatory and legal risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "Megaspeed is charged with illegal transfer of $160 million in AI servers to China, a significant regulatory and legal risk.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory",
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Megaspeed",
+          "ticker": null,
+          "listing_country": "SG"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261229-017",
       "headline": "South Asian Food Inc. Issues Alert on Uneviscerated “Dry Silver Pomfret”",
       "headline_en": null,
@@ -591,6 +788,104 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-107",
+      "headline": "Pentagon Delists China’s CXMT From Chinese Military Companies List",
+      "headline_en": null,
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284818",
+      "source_name": "Business Korea — All English Articles",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T04:31:00Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "The Pentagon removed CXMT from its list of Chinese military companies, reducing regulatory risk for the firm.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "The Pentagon removed CXMT from its list of Chinese military companies, reducing regulatory risk for the firm.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ChangXin Memory Technologies",
+          "ticker": null,
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-109",
+      "headline": "한화에어로스페이스, 2029년 독자 발사체로 우주수송 시장 진출",
+      "headline_en": "Hanwha Aerospace to enter space transport market with proprietary launch vehicle by 2029",
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284817",
+      "source_name": "Business Korea — All Articles (CDN)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T01:00:56Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Hanwha Aerospace announced a strategic expansion into the space transport market with a proprietary launch vehicle by 2029.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "Hanwha Aerospace announced a strategic expansion into the space transport market with a proprietary launch vehicle by 2029.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Hanwha Aerospace",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -694,6 +989,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261229-113",
+      "headline": "Azad Engineering shares worth ₹3,147 crore free up for trade as lock-in period ends",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/azad-engineering-share-price-shareholder-lock-in-ends-today-3147-crore-returns-from-ipo-shareholding-20061795.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T01:27:08Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "The end of a lock-in period for shares worth ₹3,147 crore creates a significant potential supply overhang for Azad Engineering stock.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "The end of a lock-in period for shares worth ₹3,147 crore creates a significant potential supply overhang for Azad Engineering stock.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "ownership_activist",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Azad Engineering",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261229-039",
       "headline": "Gulf Resources, Inc. Completed Acquisition of Bromine and Crude Salt Production Assets",
       "headline_en": null,
@@ -792,6 +1136,104 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261229-097",
+      "headline": "VirnetX Holding Corporation Reports Changes in Certifying Accountant",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/virnetx-holding-corporation-reports-changes-certifying-accountant",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T01:08:36Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "A change in certifying accountant is a potential red flag for corporate governance.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "A change in certifying accountant is a potential red flag for corporate governance.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "accounting_restatement",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "accounting_restatement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "VirnetX Holding Corporation",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-098",
+      "headline": "Predictive Oncology Inc. Enters Service Order to Pay $40,000,000 Toward Deferred Purchase Price",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/predictive-oncology-inc-enters-service-order-pay-40000000-toward-deferred-purchase-price",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T01:08:27Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Predictive Oncology is paying $40 million toward a deferred purchase price, impacting cash flow.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Predictive Oncology is paying $40 million toward a deferred purchase price, impacting cash flow.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Predictive Oncology Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261229-078",
       "headline": "Li Auto proposes granting 103 million share options to CEO tied to HK$1 trillion market cap goal",
       "headline_en": null,
@@ -833,6 +1275,55 @@
           "name": "Li Auto",
           "ticker": null,
           "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-085",
+      "headline": "Axis Bank reports cybersecurity incident, says no impact on operations",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/axis-bank-reports-cybersecurity-incident-says-no-impact-on-operations/articleshow/137125020.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T01:01:55Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Axis Bank reported a cybersecurity incident, which poses operational and reputational risk despite the claim of no impact.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Axis Bank reported a cybersecurity incident, which poses operational and reputational risk despite the claim of no impact.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Axis Bank",
+          "ticker": null,
+          "listing_country": "IN"
         }
       ],
       "size_bucket": "large",
@@ -1037,6 +1528,104 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261229-111",
+      "headline": "Perpetua Resources Corp. Enters Into Equipment Agreement for Stibnite Gold Project",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/perpetua-resources-corp-enters-equipment-agreement-stibnite-gold-project",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T01:28:51Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Perpetua Resources entered into an equipment agreement for its Stibnite Gold Project, marking a concrete operational step toward development.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 86,
+      "triage_reason": "Perpetua Resources entered into an equipment agreement for its Stibnite Gold Project, marking a concrete operational step toward development.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Perpetua Resources Corp.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-102",
+      "headline": "Standard Chartered hit by second online banking outage this month across Asia, Africa",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/business/standard-chartered-hit-by-second-online-banking-outage-this-month-across-asia-africa-20061794.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T01:22:42Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Standard Chartered is experiencing repeated operational failures in its online banking systems.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 85,
+      "triage_reason": "Standard Chartered is experiencing repeated operational failures in its online banking systems.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Standard Chartered",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261229-056",
       "headline": "American Airlines pauses Cuba flights until at least Jan. 2, following post-attack ban by FAA",
       "headline_en": null,
@@ -1234,6 +1823,104 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261229-088",
+      "headline": "Southland Holdings, Inc. Receives Acceptance of Compliance Plan from NYSE American and Delisting Determination for Warrants",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/southland-holdings-inc-receives-acceptance-compliance-plan-nyse-american-and-delisting",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T01:18:33Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "The company received a delisting determination for its warrants, indicating potential compliance issues with exchange listing standards.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 84,
+      "triage_reason": "The company received a delisting determination for its warrants, indicating potential compliance issues with exchange listing standards.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Southland Holdings, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-100",
+      "headline": "Ocean Power Technologies, Inc. Receives Notice from NYSE American Regarding Late Filing of Quarterly Report on Form 10-Q",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/ocean-power-technologies-inc-receives-notice-nyse-american-regarding-late-filing-quarterly",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T00:58:31Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Late filing of a 10-Q is a regulatory compliance issue that can lead to delisting.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 84,
+      "triage_reason": "Late filing of a 10-Q is a regulatory compliance issue that can lead to delisting.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Ocean Power Technologies, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261229-050",
       "headline": "Azitra, Inc. Receives Notice of Non-Compliance from NYSE American",
       "headline_en": null,
@@ -1278,685 +1965,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-031",
-      "headline": "Trump calls Cuba a ‘prison camp’ as he defends US military strikes",
-      "headline_en": null,
-      "url": "https://gulfnews.com/world/americas/trump-calls-cuba-a-prison-camp-as-he-defends-us-military-strikes-1.500798907",
-      "source_name": "Gulf News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T23:59:24Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Official defense of military strikes on Cuba by the US President.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 84,
-      "triage_reason": "Official defense of military strikes on Cuba by the US President.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 9,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "geopolitical",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-059",
-      "headline": "Constitutional Court to hold 1st preparatory hearing for chief justice's impeachment trial",
-      "headline_en": null,
-      "url": "https://en.yna.co.kr/view/AEN20261229002200315",
-      "source_name": "Yonhap News Agency — All News (English)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T00:37:02Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "The impeachment trial of a chief justice represents a significant institutional and political risk in South Korea.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 81,
-      "triage_reason": "The impeachment trial of a chief justice represents a significant institutional and political risk in South Korea.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-006",
-      "headline": "LI AUTO-W (02015): PROPOSED ADOPTION OF THE 2027 POST-IPO EMPLOYEE SHARE INCENTIVE PLAN, THE SCHEME MANDATE LIMIT AND THE SERVICE PROVIDER SUBLIMIT AND PROPOSED GRANT OF SHARE OPTIONS TO MR. LI XIANG",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1229/2026122900091.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-28T23:48:00Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Li Auto is proposing a new post-IPO share incentive plan and a grant of options to its CEO, impacting future dilution.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 80,
-      "triage_reason": "Li Auto is proposing a new post-IPO share incentive plan and a grant of options to its CEO, impacting future dilution.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "management",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Li Auto",
-          "ticker": "02015",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-046",
-      "headline": "ReTo Eco-Solutions, Inc. Announces Pricing of $6 Million Registered Direct Offering",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/reto-eco-solutions-inc-announces-pricing-6-million-registered-direct-offering",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T00:28:36Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "The company is raising $6 million through a direct offering, which is dilutive to existing shareholders.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 80,
-      "triage_reason": "The company is raising $6 million through a direct offering, which is dilutive to existing shareholders.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "ReTo Eco-Solutions, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-021",
-      "headline": "Hyperscale Data, Inc. Stockholders Approve Reverse Stock Split and Note Conversion",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/hyperscale-data-inc-stockholders-approve-reverse-stock-split-and-note-conversion",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T23:48:36Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Reverse stock split often signals distress or compliance issues for small-cap stocks.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 80,
-      "triage_reason": "Reverse stock split often signals distress or compliance issues for small-cap stocks.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Hyperscale Data, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-023",
-      "headline": "Golden Heaven Group Holdings Ltd. Enters into Share Purchase Agreement for $18,600,000 Offering",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/golden-heaven-group-holdings-ltd-enters-share-purchase-agreement-18600000-offering",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-28T23:38:49Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Company announced a $18.6 million share offering.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 80,
-      "triage_reason": "Company announced a $18.6 million share offering.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Golden Heaven Group Holdings Ltd.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-055",
-      "headline": "SCHEDULE 13D - Creative Media & Community Trust Corp (0000908311) (Subject)",
-      "headline_en": null,
-      "url": "https://www.sec.gov/Archives/edgar/data/908311/000149854726000110/0001498547-26-000110-index.htm",
-      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-12-29T00:42:52Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Schedule 13D filing indicates a significant ownership stake (over 5%) in Creative Media & Community Trust Corp.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 79,
-      "triage_reason": "Schedule 13D filing indicates a significant ownership stake (over 5%) in Creative Media & Community Trust Corp.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Creative Media & Community Trust Corp",
-          "ticker": "CMCT",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-054",
-      "headline": "SCHEDULE 13D - CIM GROUP, INC. (0001498547) (Filed by)",
-      "headline_en": null,
-      "url": "https://www.sec.gov/Archives/edgar/data/1498547/000149854726000110/0001498547-26-000110-index.htm",
-      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-12-29T00:42:52Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Schedule 13D filing indicates a significant ownership stake (over 5%) in Creative Media & Community Trust Corp by CIM Group.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 78,
-      "triage_reason": "Schedule 13D filing indicates a significant ownership stake (over 5%) in Creative Media & Community Trust Corp by CIM Group.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 6,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Creative Media & Community Trust Corp",
-          "ticker": "CMCT",
-          "listing_country": "US"
-        },
-        {
-          "name": "CIM GROUP, INC.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-070",
-      "headline": "SCHEDULE 13D/A - FAIRFAX FINANCIAL HOLDINGS LTD/ CAN (0000915191) (Filed by)",
-      "headline_en": null,
-      "url": "https://www.sec.gov/Archives/edgar/data/915191/000094787126001135/0000947871-26-001135-index.htm",
-      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-12-29T00:49:07Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Fairfax Financial Holdings filed an amended 13D, indicating a change in their significant ownership position.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 77,
-      "triage_reason": "Fairfax Financial Holdings filed an amended 13D, indicating a change in their significant ownership position.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Fairfax Financial Holdings",
-          "ticker": null,
-          "listing_country": "CA"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-032",
-      "headline": "SPX: Becoming a substantial holder from MUFG",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.SPX?key=2924-03179029-3A709884",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-29T00:15:40Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "MUFG has become a substantial holder in News Corp, indicating a significant change in ownership structure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 77,
-      "triage_reason": "MUFG has become a substantial holder in News Corp, indicating a significant change in ownership structure.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "News Corp",
-          "ticker": "NWS",
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-069",
-      "headline": "SCHEDULE 13D/A - Under Armour, Inc. (0001336917) (Subject)",
-      "headline_en": null,
-      "url": "https://www.sec.gov/Archives/edgar/data/1336917/000094787126001135/0000947871-26-001135-index.htm",
-      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-12-29T00:49:07Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "An amendment to a Schedule 13D filing for Under Armour indicates a change in significant shareholder position or intent.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 76,
-      "triage_reason": "An amendment to a Schedule 13D filing for Under Armour indicates a change in significant shareholder position or intent.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Under Armour",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-045",
-      "headline": "Southland Holdings, Inc. Enters into WSCC Zurich Loss Settlement Agreement and Assignment",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/southland-holdings-inc-enters-wscc-zurich-loss-settlement-agreement-and-assignment",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T00:28:39Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Southland Holdings, Inc. entered into a loss settlement agreement and assignment with WSCC Zurich.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 76,
-      "triage_reason": "Southland Holdings, Inc. entered into a loss settlement agreement and assignment with WSCC Zurich.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Southland Holdings, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-001",
-      "headline": "LI AUTO-W (02015): VOLUNTARY ANNOUNCEMENT AMENDMENT OF THE 2021 SHARE INCENTIVE PLAN AND PROPOSED SURRENDER OF CEO AWARD SHARES",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1229/2026122900093.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-28T23:49:00Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Li Auto is amending its share incentive plan and the CEO is surrendering award shares, which impacts equity dilution and management compensation structure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 75,
-      "triage_reason": "Li Auto is amending its share incentive plan and the CEO is surrendering award shares, which impacts equity dilution and management compensation structure.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "management",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Li Auto",
-          "ticker": "02015",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-040",
-      "headline": "Banco Macro S.A. Reports Relevant Event Regarding Share Acquisition",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/banco-macro-sa-reports-relevant-event-regarding-share-acquisition-11",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T00:08:42Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Banco Macro S.A. reported a relevant event regarding share acquisition.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 73,
-      "triage_reason": "Banco Macro S.A. reported a relevant event regarding share acquisition.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "ownership_activist",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Banco Macro S.A.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -326747,6 +326755,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-021cb7d43110",
+      "idea_version": "IDEAV-1e334ab2a315ab8f",
+      "idea_version_started_at": "2026-12-29T01:37:30Z",
+      "ticker": "MU",
+      "company": "Micron Technology, Inc.",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The US removal of Chinese memory producer CXMT from the Pentagon blacklist permits expanded supply from a key Chinese competitor into global supply chains, threatening DRAM market pricing power.",
+      "why_now": "The Pentagon decision was reported on December 29, 2026.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 67,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "policy_conditional",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-0b9fe7518248"
+      ],
+      "primary_source_event_id": "EVT-0b9fe7518248",
+      "source_headlines": [
+        "US Removes Chinese Memory Linchpin CXMT from Pentagon Blacklist"
+      ],
+      "source_headline": "US Removes Chinese Memory Linchpin CXMT from Pentagon Blacklist",
+      "source_url": "https://www.bloomberg.com/news/articles/2026-12-29/us-removes-chinese-memory-linchpin-cxmt-from-pentagon-blacklist",
+      "source_name": "Bloomberg",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-29T00:23:31Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-29T01:37:30Z",
+      "updated_at": "2026-12-29T01:37:30Z",
+      "decay_at": "2026-12-30T12:23:31Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-8239e24e9708",
       "idea_version": "IDEAV-1d26fdbcc5a44d09",
       "idea_version_started_at": "2026-12-28T17:22:13Z",
@@ -327447,6 +327525,148 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-4ecf8bb31ab3",
+      "idea_version": "IDEAV-084d978204252480",
+      "idea_version_started_at": "2026-12-29T01:37:30Z",
+      "ticker": "NUS",
+      "company": "Nu Skin Enterprises, Inc.",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Nu Skin announced a proposed buyout by Sandlot Partners NS Parent LLC, which typically provides a price floor or premium over current trading levels.",
+      "why_now": "The proposed acquisition was disclosed on December 29, 2026, with an anticipated closing window in the first half of 2027.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 60,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-296312b13b23"
+      ],
+      "primary_source_event_id": "EVT-296312b13b23",
+      "source_headlines": [
+        "Nu Skin Enterprises, Inc. Discloses Proposed Acquisition by Sandlot Partners NS Parent LLC Anticipated to Close in the first half of 2027"
+      ],
+      "source_headline": "Nu Skin Enterprises, Inc. Discloses Proposed Acquisition by Sandlot Partners NS Parent LLC Anticipated to Close in the first half of 2027",
+      "source_url": "https://www.nasdaq.com/articles/nu-skin-enterprises-inc-discloses-proposed-acquisition-sandlot-partners-ns-parent-llc",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-29T00:58:34Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-29T01:37:30Z",
+      "updated_at": "2026-12-29T01:37:30Z",
+      "decay_at": "2026-12-30T12:58:34Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-05912cd9fdd0",
+      "idea_version": "IDEAV-4d4932bb805db728",
+      "idea_version_started_at": "2026-12-29T01:37:30Z",
+      "ticker": "WULF",
+      "company": "TeraWulf Inc.",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "TeraWulf's subsidiary completed a massive $5.25 billion senior secured notes offering, significantly extending liquidity and capital access for infrastructure buildouts.",
+      "why_now": "The debt financing completion was announced on December 29, 2026.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 60,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-3bd3e324f6a1"
+      ],
+      "primary_source_event_id": "EVT-3bd3e324f6a1",
+      "source_headlines": [
+        "TeraWulf Subsidiary Raylan Finance Completes $5.25 billion Senior Secured Notes Offering"
+      ],
+      "source_headline": "TeraWulf Subsidiary Raylan Finance Completes $5.25 billion Senior Secured Notes Offering",
+      "source_url": "https://www.nasdaq.com/articles/terawulf-subsidiary-raylan-finance-completes-525-billion-senior-secured-notes-offering",
+      "source_name": "Nasdaq",
+      "materiality_max": 94,
+      "newest_source_at": "2026-12-29T00:18:30Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-29T01:37:30Z",
+      "updated_at": "2026-12-29T01:37:30Z",
+      "decay_at": "2026-12-30T12:18:30Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-47d6ca173e9c",
       "idea_version": "IDEAV-12de008e4affb669",
       "idea_version_started_at": "2026-12-28T01:32:22Z",
@@ -327511,6 +327731,78 @@
       "surfaced_at": "2026-12-28T01:32:22Z",
       "updated_at": "2026-12-28T01:32:22Z",
       "decay_at": "2026-12-29T11:37:14Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-83131c32c3ef",
+      "idea_version": "IDEAV-d7444fca6f33fa0b",
+      "idea_version_started_at": "2026-12-29T01:37:30Z",
+      "ticker": "NXT",
+      "company": "NextDC Ltd",
+      "exchange": "ASX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "NextDC rejected control bids from Goodman Group and Digital Realty, signaling potential ongoing takeover premiums or bidding competition for data center assets.",
+      "why_now": "NextDC publicly rejected the unsolicited takeover pressure on December 29, 2026.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-8f6b2ee80e0d"
+      ],
+      "primary_source_event_id": "EVT-8f6b2ee80e0d",
+      "source_headlines": [
+        "NextDC rejects Goodman, Digital Realty control push; Albanese urges de-escalation on Cuba; Trump’s Havana attack is all about his legacy"
+      ],
+      "source_headline": "NextDC rejects Goodman, Digital Realty control push; Albanese urges de-escalation on Cuba; Trump’s Havana attack is all about his legacy",
+      "source_url": "https://www.afr.com/markets/equity-markets/nextdc-rejects-goodman-digital-realty-control-push-albanese-urges-de-escalation-on-cuba-trump-s-havana-attack-is-all-about-his-legacy-20261229-p61p6q?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-29T00:54:45Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-29T01:37:30Z",
+      "updated_at": "2026-12-29T01:37:30Z",
+      "decay_at": "2026-12-30T12:54:45Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -329807,76 +330099,6 @@
       "surfaced_at": "2026-12-27T05:44:06Z",
       "updated_at": "2026-12-27T05:44:06Z",
       "decay_at": "2026-12-28T17:29:04Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-b6c0f11fb03b",
-      "idea_version": "IDEAV-1df62cfd6ecb4190",
-      "idea_version_started_at": "2026-12-26T01:19:35Z",
-      "ticker": "CVX",
-      "company": "Chevron Corporation",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The airstrike on a fuel vessel at Yemen's Ras Isa port threatens regional energy supply chains, likely driving up global crude oil prices and benefiting integrated oil producers.",
-      "why_now": "The attack occurred on 2026-12-26, creating immediate supply disruption concerns in the Red Sea corridor.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "commodity_conditional",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-5ad30b0aa51e"
-      ],
-      "primary_source_event_id": "EVT-5ad30b0aa51e",
-      "source_headlines": [
-        "Airstrike hits fuel vessel at Yemen’s Ras Isa port, military sources say"
-      ],
-      "source_headline": "Airstrike hits fuel vessel at Yemen’s Ras Isa port, military sources say",
-      "source_url": "https://www.deccanherald.com/world/west-asia/airstrike-hits-fuel-vessel-at-yemens-ras-isa-port-military-sources-say-4267954",
-      "source_name": "Deccan Herald",
-      "materiality_max": 99,
-      "newest_source_at": "2026-12-26T00:35:10Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-26T01:19:35Z",
-      "updated_at": "2026-12-26T01:19:35Z",
-      "decay_at": "2026-12-27T12:35:10Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -332244,78 +332466,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-37a5e72c530e",
-      "idea_version": "IDEAV-06133434e39bfe87",
-      "idea_version_started_at": "2026-12-26T00:54:40Z",
-      "ticker": "BRK.B",
-      "company": "Berkshire Hathaway",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The massive capital expenditure signal indicates a significant deployment of cash reserves into productive assets, which historically signals management's confidence in long-term value creation and capital allocation efficiency.",
-      "why_now": "The announcement was made on 2026-12-26, signaling an immediate shift in capital deployment strategy.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 16,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-58dccc132cee"
-      ],
-      "primary_source_event_id": "EVT-58dccc132cee",
-      "source_headlines": [
-        "Warren Buffett’s successor sends a $357 billion signal"
-      ],
-      "source_headline": "Warren Buffett’s successor sends a $357 billion signal",
-      "source_url": "https://www.thestreet.com/investing/warren-buffetts-successor-sends-a-357-billion-signal",
-      "source_name": "TheStreet",
-      "materiality_max": 89,
-      "newest_source_at": "2026-12-26T00:47:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-26T00:54:40Z",
-      "updated_at": "2026-12-26T00:54:40Z",
-      "decay_at": "2026-12-27T12:47:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-5add5f11aa6a",
       "idea_version": "IDEAV-45c70c6ef552b0c9",
       "idea_version_started_at": "2026-12-27T10:28:52Z",
@@ -332821,79 +332971,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-56bdb2cb09e0",
-      "idea_version": "IDEAV-e746f2bc192af120",
-      "idea_version_started_at": "2026-12-26T00:14:30Z",
-      "ticker": "STK",
-      "company": "Stake.com",
-      "exchange": null,
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The UK government's move to ban unlicensed gambling firms from sports sponsorships forces a loss of critical marketing channels for Stake, impacting its user acquisition and brand visibility in a key market.",
-      "why_now": "The regulatory crackdown is live as of December 26, 2026, with specific pressure mounting on Everton FC to terminate their existing partnership.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 14,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 7,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "policy_conditional",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-0d800dd9db8b",
-        "EVT-fca891885d1e"
-      ],
-      "primary_source_event_id": "EVT-0d800dd9db8b",
-      "source_headlines": [
-        "Everton risk breaking law unless they ditch unlicensed sponsor Stake",
-        "UK to Ban Unlicensed Gambling Firms From Sporting Sponsorship"
-      ],
-      "source_headline": "Everton risk breaking law unless they ditch unlicensed sponsor Stake",
-      "source_url": "https://www.cityam.com/everton-risk-breaking-law-unless-they-ditch-unlicensed-sponsor-stake/",
-      "source_name": "City A.M.",
-      "materiality_max": 86,
-      "newest_source_at": "2026-12-26T00:02:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-26T00:14:30Z",
-      "updated_at": "2026-12-26T00:14:30Z",
-      "decay_at": "2026-12-27T12:02:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-4e13044da814",
       "idea_version": "IDEAV-28b4ca1df86a3947",
       "idea_version_started_at": "2026-12-26T05:45:09Z",
@@ -333194,33 +333271,33 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 549,
+    "total_count": 546,
     "shown_count": 497,
-    "hidden_count": 52,
+    "hidden_count": 49,
     "side_counts": {
       "long": {
-        "total_count": 274,
+        "total_count": 272,
         "shown_count": 250,
-        "hidden_count": 24
+        "hidden_count": 22
       },
       "short": {
-        "total_count": 278,
+        "total_count": 277,
         "shown_count": 250,
-        "hidden_count": 28
+        "hidden_count": 27
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 3133,
-      "oldest_retained_at": "2026-12-08T14:21:16Z",
+      "evicted_count": 3136,
+      "oldest_retained_at": "2026-12-08T15:16:00Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1964,
-          "oldest_retained_at": "2026-12-15T21:17:30Z"
+          "evicted_count": 1966,
+          "oldest_retained_at": "2026-12-15T22:47:16Z"
         },
         "short": {
-          "evicted_count": 1173,
-          "oldest_retained_at": "2026-12-08T14:21:16Z"
+          "evicted_count": 1174,
+          "oldest_retained_at": "2026-12-08T15:16:00Z"
         }
       }
     },
@@ -336879,8 +336956,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-27T12:47:00Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-29T01:38:15Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -336952,8 +337029,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-27T12:35:10Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-29T01:38:15Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -337028,8 +337105,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-27T12:02:00Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-29T01:38:15Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -370172,8 +370249,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3724,
-    "live_count": 41,
+    "surfaced_total": 3728,
+    "live_count": 45,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -370192,9 +370269,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 590,
-    "news_picked_today": 87,
-    "news_dropped_today": 304
+    "news_seen_today": 800,
+    "news_picked_today": 127,
+    "news_dropped_today": 431
   },
   "book_momentum": {
     "live_count": 8,

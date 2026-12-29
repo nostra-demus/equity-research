@@ -95,13 +95,20 @@ Every async surface ships all three from its first version:
 - **Empty** — honest: name what was searched or filtered and what would fill it. "No events match
   scope: filings" beats "Nothing here".
 - **Error** — recoverable: say what failed and give a retry affordance.
-- **The full-width bar means "you cannot use the cockpit right now"**: the engine is unreachable, your
-  connection dropped, your sign-in expired. Nothing else gets one. Our own upkeep belongs in the Status
-  menu (`upkeepNote`): the small dot turns red and the menu says what is wrong, in plain words.
-  - Shipping a new version is silent, whatever the watcher reports: every merge waits a few minutes for
-    checks and a build, and nobody using the cockpit can act on that. It is mentioned only after 30
-    minutes (`UPDATE_STUCK_MS`).
-  - A data feed that stopped is mentioned there, and the screen that uses the data says how old it is.
+- **A message is for the person who can act on it.** Someone using the cockpit is told what they can do
+  something about, and how old or incomplete the numbers in front of them are. How the app is being run
+  (a release, a feed job, the scanner's queue, a provider on hold) is never put in front of them: no bar,
+  no button that changes its words, no coloured dot or count. It is written down where whoever looks after
+  the app goes looking: the Status menu (`upkeepNote`) and the News scanner panel.
+  - The full-width bar and the red Status dot mean "you cannot use the cockpit right now": the engine is
+    unreachable, your connection dropped, your sign-in expired. Nothing else gets either.
+  - Shipping a new version is silent. An open tab moves to it by itself at a moment nobody would notice
+    (`lib/freshVersion.ts`) and comes back to the same place. A panel whose store flag ends in `Open` holds
+    that off while it is open, with nothing to wire. A choice kept only inside a component (a filter, a
+    sub-tab, a picked row) marks its element `data-holds-reload`. Unsent text and work in flight always hold.
+  - A release that is stuck is mentioned in the Status menu only after 30 minutes (`UPDATE_STUCK_MS`).
+  - A data feed that stopped is mentioned there too, and the screen that uses the data says how old it is
+    or why a comparison is missing, without repair steps.
 - Degraded results (fallback provider, partial fetch) are never cached as final — refetch on the
   next natural trigger.
 - Background refresh keeps the last successful content mounted. Only an explicit lane/filter change
@@ -127,7 +134,7 @@ merging.**
 | `src/components/wire/*` — `WireSurface`, `WireContext`, `SubjectChips`, `SubjectPulse`, `WireLaunchBar` | the shared, config-driven wire surface (§7) | screener, commodity |
 | `src/components/screener/{EventRail,EventDetail,ThemesView,FeedFilters,CompanyView,LiveFeed,PulseMap,SendToResearchMenu}.tsx` | the wire's organs — screener-named for history, cross-swarm in effect | screener, commodity |
 | `src/lib/{dedup,scope,taxonomy,themes,wire}.ts` | wire data plumbing: dedup clusters, event scope, taxonomy, theme grouping, wire config | screener, commodity |
-| `src/components/screener/{ThemeDesk,ThemeReader,HypeCycleView,HypePlot,HypeReadings,SectorMap,AgreementBar,ThemeSourcesView}.tsx` + `themedesk.css`, `src/lib/{themeDesk,hypeCurve,hypeReadings,sectorMap}.ts`, `ui/shared/theme-board.ts` | the themes desk (§10) — the front page of any swarm whose manifest declares `theme_board:` | screener |
+| `src/components/screener/{ThemeDesk,ThemeReader,HypeCycleView,HypePlot,HypeReadings,SectorMap,AgreementBar,PriceOutlook,LeadingCompanies,ThemeSourcesView}.tsx` + `themedesk.css`, `src/lib/{themeDesk,hypeCurve,hypeReadings,sectorMap,priceOutlook,leadingCompanies}.ts`, `ui/shared/theme-board.ts` | the themes desk (§10) — for any swarm whose manifest declares `theme_board:`: the front page of a flow swarm, the Themes tab of a swarm on the wire surface | screener, commodity |
 | `src/components/LaunchConfirm.tsx` | the launch confirm dialog | all swarms |
 | `src/components/CommandBar.tsx` | top bar: swarm switcher, theme toggle, status | all swarms |
 | `src/components/datalibrary/*` — `DataLibrary`, `DataLibraryFilters` | the cross-swarm data-pipeline library: connector registry + pool freshness + recommended-to-add (guarded by `ui/server/test/datalibrary-purity.test.ts`) | all swarms |
@@ -189,7 +196,7 @@ and chat-first; the rules that keep it that way:
 
 ## 9. Workspace panels
 
-- A swarm whose manifest declares `theme_board:` opens on the themes desk (§10) instead of the tabbed
+- A flow swarm whose manifest declares `theme_board:` opens on the themes desk (§10) instead of the tabbed
   workspace described in the next bullet. The tabbed workspace stays in the tree as the stage for a flow
   swarm without that block, and as the deploy-skew fallback (§5) when the engine does not yet serve it.
 - Ideas includes a Themes reading tab before Events. Themes use the existing validated, evidence-bound
@@ -217,13 +224,22 @@ and chat-first; the rules that keep it that way:
 
 ## 10. Themes desk
 
-The front page of a swarm that declares `theme_board:` in its `SWARM.md` (rules for the board itself:
+The front page of a flow swarm that declares `theme_board:` in its `SWARM.md`, and what the Themes tab
+opens on the wire surface of any other swarm that declares it (rules for the board itself:
 `frameworks/screener/THEME_BOARD.md`). One reading surface: themes in the left bar, one theme at a time
 in the pane, then the companies the sources name inside that theme.
 
 - **Mounted by the manifest, on a positive match.** `/api/swarms` carries `themeBoard` only when the
   swarm declares the block and the server can serve it; the stage mounts the desk on that field alone
   (§5). No swarm id appears in the desk, its helpers or the server reader (CLAUDE.md §26).
+- **The board decides what the desk shows.** The manifest gives the name and whose voices they are
+  (`title`, `voices`). The links above the themes come from what the board carries: the hype cycle, or
+  "Where prices are heading"; "Leading companies worldwide" when companies are listed for their size;
+  "Sources we read" always. A board without one of these has no empty page for it.
+- **On the wire surface the desk takes the main pane, beside the news rail.** The price tiles step aside
+  while it is open, because it has its own prices. Themes grouped from the news are a different thing, so
+  they are not mixed in: when there are any that passed their checks, one link at the foot of the bar opens
+  them. With none there is no link and no "nothing yet" page.
 - **Read-only.** The desk reads `GET /api/swarm/theme-board` and nothing else. It never starts a run:
   a theme is not a signal. The refresh command is shown as text for the operator, never executed.
 - **The browser re-checks the board.** `checkThemeBoardRead` runs the shared contract
@@ -236,8 +252,9 @@ in the pane, then the companies the sources name inside that theme.
   or carries the "Our inference" tag the board gave it. Stance is a glyph plus a word (✓ Agrees,
   ✕ Disagrees, ≈ In two minds), never colour alone. Inside each group the sources that disagree or
   are in two minds are listed first and are never folded, however many there are: the "Show all" fold
-  keeps every one of them and can only tuck away agreement (`foldedCount`). Venture capital firms are their own
-  group, with a note that they cannot lift the theme's label and that their pushback counts against it.
+  keeps every one of them and can only tuck away agreement (`foldedCount`). Venture capital firms, and producers,
+  users and their trade bodies, are each their own group, with a note that they cannot lift the theme's label
+  and that their pushback counts against it.
 - **The agreement label follows the balance of views, and a bar of the same counts sits beside it.**
   Four labels, each its own word and its own look: "Widely agreed" (solid chip), "Mostly agreed"
   (outline in the same colour), "Divided" (amber wash), "Early" (blue wash). The board carries the
@@ -303,6 +320,19 @@ in the pane, then the companies the sources name inside that theme.
   - "Where the readings come from" shows the firms as chips with their count of readings; the
     publications and the full list of readings are folded (`<details>`), because the picture is the
     answer and the tables are the proof.
+- **Price outlook.** The second angle of a board that has no hype cycle (`PriceOutlook.tsx`, data in
+  `src/lib/priceOutlook.ts`). The job of the picture is "how far from today's price, and which way", so
+  every scale is percent change from the latest price and the latest price is the one strong line. Inside a
+  theme: one row per forecaster, highest first, with name, period, a dot on the scale and the number, so
+  the picture is also its own table. Across the board: one row per price, every forecaster a dot on one
+  shared scale, a short thick tick at the middle forecast, and the middle change printed at the end of the
+  row. A filled dot is an average over a period and a hollow one is a price on one date, because the two are
+  not the same thing. Colour never says "up is good": a higher price helps one company and hurts another, so
+  all dots are the one accent. A row says all of it in words for a screen reader and opens its theme.
+- **Leading companies.** On a board that lists companies for their size, the theme's table has the columns
+  Company, Side, Why, How big: the last one is the fact and the page it was read on. The desk also has one
+  page with every company by kind of goods and industry (`LeadingCompanies.tsx`), each with a tag for every
+  theme that helps (▲) or hurts (▼) it. A company no source names carries "Our inference" on its reason.
 - **Who gains and who loses is a map, not two lists.** The section is a back-to-back bar chart
   (`SectorMap.tsx`, data in `src/lib/sectorMap.ts`): one centre line, losers to its left, gainers to its
   right, and one band per standard sector across both sides, so a sector with industries on both sides

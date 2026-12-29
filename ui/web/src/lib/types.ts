@@ -696,7 +696,7 @@ export interface SwarmWireMeta {
 // `themeBoard` is present ONLY when the swarm's manifest declares a `theme_board:` block AND the server is new
 // enough to serve it. The stage opens on the themes desk on that positive match alone — an old server or an
 // undeclared swarm omits the key and the previous stage renders unchanged (deploy-skew fail-closed, DESIGN.md §2).
-export interface SwarmThemeBoardMeta { refreshCommand: string | null }
+export interface SwarmThemeBoardMeta { refreshCommand: string | null; title?: string; voices?: string }
 export interface SwarmMeta { id: string; label: string; color: string; unit: string; order: number; layout: string; verdictField?: string; wire?: SwarmWireMeta; themeBoard?: SwarmThemeBoardMeta }
 
 // ---- screener board (the canonical pipeline state the Pipeline panel renders) ----

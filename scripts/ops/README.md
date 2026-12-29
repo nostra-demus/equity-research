@@ -316,7 +316,10 @@ for the same program. Every 120s `deploy.sh` publishes writer intent only after
 that proof. An already-running
 research/scanner lifecycle finishes safely, but no new provider lifecycle is admitted ahead of the pending
 deployment; this bounds convergence to the current lifecycle plus one deploy tick instead of letting the
-one-minute backlog drain starve releases indefinitely. The deployer then:
+one-minute backlog drain starve releases indefinitely. The tick waits up to `DEPLOY_DRAIN_WAIT_SECS`
+(default 60) for that lifecycle to finish, so a news scan in progress costs seconds and not another two
+minutes. If another code PR merges during the wait, the tick still installs the commit it has just proven,
+and the newer one follows once its own checks pass. The deployer then:
 1. `git fetch`; if `origin/main` is ahead, **fast-forward only** (never resets — an unpushed local data
    commit makes it *skip*, never discard). The launchd interval is the default merge debounce; there is no
    additional quiet-period delay unless an operator explicitly configures one;
@@ -349,9 +352,10 @@ The watcher publishes its view for the cockpit in `ui/server/.state/deployment-s
 `data_only` — a *current* program, no lag clock — so the engine's own publications never show as a pending
 production update, even while a research run holds the deploy barrier and the marker cannot advance. Only a
 real program change starts the clock. The cockpit says nothing about it for the first 30 minutes, because
-waiting for checks and a build is how every release goes. After that the dot on the Status menu turns red
-and the menu names the specific blocker (checks not green, dirty checkout, local divergence, failed build,
-stuck audit) instead of a one-size "delayed". It is never a bar across the page.
+waiting for checks and a build is how every release goes. After that the Status menu, once opened, names the
+specific blocker (checks not green, dirty checkout, local divergence, failed build, stuck audit) instead of a
+one-size "delayed". Nothing outside that menu points at it, because the people using the cockpit cannot act
+on it: whoever looks after the app checks the menu or `deployment-status.json`.
 
 The first rollout is intentionally different: the installed watcher still understands only explicit manual
 receipts, so it cannot authorize its own upgrade. Grant the GitHub App `Actions: read`, then perform one

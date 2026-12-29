@@ -50,7 +50,7 @@ exclusive = deploy.index('exec 10>>"$RUN_BARRIER_LOCK"')
 busy = deploy.index('if [ "$barrier_rc" -ne 0 ]')
 admitted = deploy.index('CLEAR_DEPLOY_INTENT_ON_EXIT=1', busy)
 locked_authorization = deploy.index('AUTHORIZED_CODE_COMMIT="$(ensure_deploy_authorization "$REMOTE")"', admitted)
-fast_forward = deploy.index('"$GIT" merge --ff-only origin/main', locked_authorization)
+fast_forward = deploy.index('"$GIT" merge --ff-only "$REMOTE"', locked_authorization)
 assert dirty_before_token < authorization < dirty_preflight < publish < exclusive < busy < admitted < locked_authorization < fast_forward
 
 reconcile = deploy.index('reconcile_build() {')
@@ -126,3 +126,99 @@ printf '%s' "$failed"
 
 print('test-deploy-priority.sh: a wrapper newly enrolled in the self-update list heals on an empty $changed')
 PY2
+
+# A ready release must not lose its turn: the tick waits for the work it asked to stop, and a merge that lands
+# meanwhile does not replace the release this tick has already proven.
+python3 -I - "$DEPLOY" <<'PY3'
+from pathlib import Path
+import fcntl
+import re
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+
+deploy = Path(sys.argv[1]).read_text(encoding="utf-8")
+
+waiter = deploy.split("<<'PYRUNBARRIER'\n", 1)[1].split("\nPYRUNBARRIER\n", 1)[0]
+with tempfile.TemporaryDirectory() as tmp:
+    lock = Path(tmp) / "barrier.lock"
+    lock.touch(mode=0o600)
+
+    def tick(wait: str, release_after: "float | None") -> "tuple[int, float]":
+        holder = lock.open("r+")
+        fcntl.flock(holder, fcntl.LOCK_SH)
+        timer = threading.Timer(release_after, holder.close) if release_after is not None else None
+        if timer:
+            timer.start()
+        started = time.monotonic()
+        code = subprocess.run(
+            ["/bin/bash", "-c", 'exec 10>>"$1"; "$2" -I -c "$3" "$1" "$4" 10<&10', "tick", str(lock), sys.executable, waiter, wait],
+            timeout=30,
+        ).returncode
+        took = time.monotonic() - started
+        if timer:
+            timer.join()
+        holder.close()
+        return code, took
+
+    code, took = tick("20", 1.0)
+    assert code == 0 and took < 5, f"a holder that lets go within the wait must not cost the tick: rc={code} {took:.1f}s"
+    code, took = tick("1", None)
+    assert code == 3 and took < 5, f"a holder that keeps going still defers the release: rc={code} {took:.1f}s"
+    code, took = tick("0", None)
+    assert code == 3 and took < 5, f"without a published intent the tick never waits: rc={code} {took:.1f}s"
+    for malformed in ("soon", "nan", ""):
+        assert tick(malformed, None)[0] == 4, f"a malformed wait fails closed: {malformed!r}"
+assert '[ ! -f "$DEPLOY_INTENT" ] || drain_wait="$DRAIN_WAIT_SECS"' in deploy
+
+
+def function(name: str) -> str:
+    return re.search(rf"^{name}\(\) {{(?:[^\n]*}}$|\n.*?^}}$)", deploy, re.M | re.S).group(0)
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    repo = Path(tmp) / "repo"
+    repo.mkdir()
+
+    def git(*args: str) -> str:
+        return subprocess.run(["git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@example.com", *args],
+                              check=True, capture_output=True, text=True).stdout.strip()
+
+    def commit(path: str, text: str) -> str:
+        (repo / path).parent.mkdir(parents=True, exist_ok=True)
+        (repo / path).write_text(text)
+        git("add", "-A")
+        git("commit", "-qm", text)
+        return git("rev-parse", "HEAD")
+
+    git("init", "-q", "-b", "main")
+    live = commit("ui/app.ts", "live")
+    proven = commit("ui/app.ts", "proven")
+    data = commit("screener/board.json", "data")
+    newer = commit("ui/app.ts", "newer")
+    git("checkout", "-q", "-b", "rewritten", live)
+    rewritten = commit("ui/app.ts", "rewritten")
+
+    def target(head: str, hint: str, remote: str) -> str:
+        driver = "\n".join([
+            f'git_repo() {{ git -C "{repo}" "$@"; }}', "GIT=git_repo", f'PYTHON="{sys.executable}"', f'OPS="{tmp}"',
+            function("valid_git_sha"), function("provider_barrier_delta_required"), function("release_target"),
+            f'release_target "{head}" "{hint}" "{remote}"',
+        ])
+        return subprocess.run(["/bin/bash", "-c", driver], check=True, capture_output=True, text=True).stdout.strip()
+
+    assert target(live, proven, newer) == proven, "newer unproven code must not replace the proven release"
+    assert target(proven, proven, newer) == proven, "the same when the checkout already holds the proven source"
+    assert target(live, proven, data) == data, "research data on top of the proven program is taken along"
+    assert target(live, proven, proven) == proven
+    assert target(data, proven, newer) == newer, "never move the checkout backwards"
+    assert target(live, proven, rewritten) == rewritten, "a commit no longer in main is never installed"
+    assert target(live, "", newer) == newer, "nothing was proven, so nothing is kept"
+
+pin = deploy.index('REMOTE="$(release_target "$LOCAL" "$REMOTE_HINT" "$ORIGIN_TIP")"')
+assert pin < deploy.index('AUTHORIZED_CODE_COMMIT="$(ensure_deploy_authorization "$REMOTE")"'), "the kept release is authorized again"
+
+print("test-deploy-priority.sh: a ready release waits out the drain and survives a merge that lands meanwhile")
+PY3

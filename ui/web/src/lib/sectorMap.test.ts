@@ -110,8 +110,8 @@ const company = (name: string, side: ThemeCompany['side'], sector?: GicsSector, 
   assert.ok(sectorMapSummary(map).endsWith('Energy and Materials have industries on both sides.'))
 }
 
-// ---- the frozen fixture and the published board: every row is on the map once, every tie resolves ----
-for (const rel of ['frameworks/screener/fixtures/theme_board.json', 'screener/themes/board.json']) {
+// ---- the frozen fixtures and the published boards: every row is on the map once, every tie resolves ----
+for (const rel of ['frameworks/screener/fixtures/theme_board.json', 'screener/themes/board.json', 'frameworks/commodity/fixtures/theme_board.json', 'commodity/themes/board.json']) {
   const board = loaded(rel)
   let tied = 0
   for (const theme of board.themes) {

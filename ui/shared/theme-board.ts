@@ -11,7 +11,7 @@
 
 export const THEME_BOARD_SCHEMA_VERSION = 'theme-board/v1'
 
-export const SOURCE_KINDS = ['asset_manager', 'sell_side', 'alternative_manager', 'hedge_fund', 'independent_research', 'venture_capital'] as const
+export const SOURCE_KINDS = ['official_body', 'asset_manager', 'sell_side', 'alternative_manager', 'hedge_fund', 'independent_research', 'industry_participant', 'venture_capital'] as const
 export const SOURCE_STATUSES = ['read', 'paywalled', 'unreachable', 'no_recent_outlook'] as const
 export const DOCUMENT_ACCESS = ['primary', 'secondary'] as const
 export const VIEW_STANCES = ['supports', 'challenges', 'mixed'] as const
@@ -20,7 +20,8 @@ export const COMPANY_SIDES = ['beneficiary', 'harmed', 'mixed'] as const
 export const CLAIM_BASES = ['source', 'inference'] as const
 export const GICS_SECTORS = ['Energy', 'Materials', 'Industrials', 'Consumer Discretionary', 'Consumer Staples', 'Health Care', 'Financials',
   'Information Technology', 'Communication Services', 'Utilities', 'Real Estate'] as const
-export const THEME_CATEGORIES = ['technology', 'rates_and_money', 'energy_and_resources', 'geopolitics', 'credit', 'consumer', 'health', 'regions', 'portfolio'] as const
+export const THEME_CATEGORIES = ['technology', 'rates_and_money', 'energy_and_resources', 'geopolitics', 'credit', 'consumer', 'health', 'regions', 'portfolio',
+  'oil_gas_coal', 'precious_metals', 'base_metals', 'critical_minerals', 'agriculture'] as const
 export const CONSENSUS_LABELS = ['consensus', 'majority', 'contested', 'emerging'] as const
 export const HYPE_PHASES = ['innovation_trigger', 'peak_of_inflated_expectations', 'trough_of_disillusionment', 'slope_of_enlightenment', 'plateau_of_productivity'] as const
 export const HYPE_POSITIONS = ['early', 'mid', 'late'] as const
@@ -102,7 +103,32 @@ export interface ThemeCompany {
   sub_sector?: string
   side: CompanySide
   note: string
+  /** The sources that named the company. Empty = nobody named it: it is here as one of the industry's largest
+   *  listed names, `proof_of_scale` shows that, and the note is the engine's own reasoning. */
   source_refs: string[]
+  country?: string
+  proof_of_scale?: ProofOfScale
+}
+/** The dated page that shows a company is one of the largest in its industry. */
+export interface ProofOfScale {
+  fact: string
+  source_name: string
+  url: string
+  published: string
+  retrieved: string
+}
+/** Where the sources of one theme put one price, beside the latest price. Every number is a source's own. */
+export interface PriceOutlook {
+  commodity: string
+  unit: string
+  latest: { value: number; as_of: string; source_name: string; url: string }
+  forecasts: PriceForecast[]
+}
+export interface PriceForecast {
+  source_id: string
+  doc_id: string
+  value: number
+  period: string // what the number is for, as the source states it: '2027 average', 'end of 2027'
 }
 export interface ChangeTrigger {
   trigger: string
@@ -136,7 +162,10 @@ export interface InvestorTheme {
   sectors: SectorRow[]
   companies: ThemeCompany[]
   what_would_change_it: ChangeTrigger[]
-  hype_cycle: ThemeHype
+  /** The board's second angle on a theme (THEME_BOARD.md §7). A technology-led board places every theme on
+   *  the hype cycle; a commodity board has no hype cycle and shows where the sources put the price instead. */
+  hype_cycle?: ThemeHype
+  price_outlook?: PriceOutlook[]
   first_seen: string
   updated: string
 }
@@ -176,7 +205,8 @@ export interface ThemeBoard {
   method: string
   sources: ThemeSource[]
   themes: InvestorTheme[]
-  hype_cycle_reference: { note: string; reports: HypeReport[]; placements: HypePlacement[] }
+  /** Present exactly when the themes carry `hype_cycle`. */
+  hype_cycle_reference?: { note: string; reports: HypeReport[]; placements: HypePlacement[] }
 }
 /** One row of the trusted list (frameworks/screener/theme_sources.json): who may be cited, and why. */
 export interface TrustedSource {
@@ -234,6 +264,12 @@ class Check {
     if (v === null) return null
     if (typeof v !== 'string' || !v.trim()) { this.fail(`${where}.${key}`, 'must be text or null'); return null }
     return v
+  }
+  positive(o: Obj, key: string, where: string): number {
+    const v = o[key]
+    if (typeof v === 'number' && Number.isFinite(v) && v > 0) return v
+    this.fail(`${where}.${key}`, 'must be a number above zero')
+    return 1
   }
   oneOf<T extends string>(o: Obj, key: string, where: string, allowed: readonly T[]): T {
     const v = o[key]
@@ -313,10 +349,42 @@ function parseCompany(c: Check, v: unknown, where: string): ThemeCompany | null 
   const sector = o.sector === undefined ? undefined : c.oneOf(o, 'sector', where, GICS_SECTORS)
   const sub = o.sub_sector === undefined ? undefined : c.str(o, 'sub_sector', where)
   if (sub !== undefined && sector === undefined) c.fail(where, 'a company tied to a sub-sector must name its sector')
+  const country = o.country === undefined ? undefined : c.str(o, 'country', where)
+  const proof = o.proof_of_scale === undefined ? undefined : parseProof(c, o.proof_of_scale, `${where}.proof_of_scale`)
+  const source_refs = c.ids(o, 'source_refs', where)
+  if (!source_refs.length && !proof) c.fail(where, 'a company needs a source that names it, or a page that shows its size (proof_of_scale)')
   return {
     name: c.str(o, 'name', where), ticker: c.nullableStr(o, 'ticker', where), exchange: c.nullableStr(o, 'exchange', where),
     ...(sector ? { sector } : {}), ...(sector && sub ? { sub_sector: sub } : {}),
-    side: c.oneOf(o, 'side', where, COMPANY_SIDES), note: c.str(o, 'note', where), source_refs: c.ids(o, 'source_refs', where),
+    side: c.oneOf(o, 'side', where, COMPANY_SIDES), note: c.str(o, 'note', where), source_refs,
+    ...(country ? { country } : {}), ...(proof ? { proof_of_scale: proof } : {}),
+  }
+}
+
+function parseProof(c: Check, v: unknown, where: string): ProofOfScale | undefined {
+  const o = c.obj(v, where)
+  if (!o) return undefined
+  return {
+    fact: c.str(o, 'fact', where), source_name: c.str(o, 'source_name', where), url: c.str(o, 'url', where, HTTPS),
+    published: c.str(o, 'published', where, LOOSE_DATE), retrieved: c.str(o, 'retrieved', where, FULL_DATE),
+  }
+}
+
+function parsePriceOutlook(c: Check, v: unknown, where: string): PriceOutlook | null {
+  const o = c.obj(v, where)
+  if (!o) return null
+  const latest = c.obj(o.latest, `${where}.latest`) || {}
+  return {
+    commodity: c.str(o, 'commodity', where), unit: c.str(o, 'unit', where),
+    latest: {
+      value: c.positive(latest, 'value', `${where}.latest`), as_of: c.str(latest, 'as_of', `${where}.latest`, FULL_DATE),
+      source_name: c.str(latest, 'source_name', `${where}.latest`), url: c.str(latest, 'url', `${where}.latest`, HTTPS),
+    },
+    forecasts: c.list(o, 'forecasts', where, 1).flatMap((x, i) => {
+      const at = `${where}.forecasts[${i}]`
+      const f = c.obj(x, at)
+      return f ? [{ source_id: c.str(f, 'source_id', at, ID), doc_id: c.str(f, 'doc_id', at, ID), value: c.positive(f, 'value', at), period: c.str(f, 'period', at) }] : []
+    }),
   }
 }
 
@@ -360,7 +428,10 @@ function parseTheme(c: Check, v: unknown, where: string): InvestorTheme | null {
     sectors: keep(c.list(o, 'sectors', where, 2).map((x, i) => parseSector(c, x, `${where}.sectors[${i}]`))),
     companies: keep(c.list(o, 'companies', where).map((x, i) => parseCompany(c, x, `${where}.companies[${i}]`))),
     what_would_change_it: keep(c.list(o, 'what_would_change_it', where, 1).map((x, i) => parseTrigger(c, x, `${where}.what_would_change_it[${i}]`))),
-    hype_cycle: parseHype(c, o.hype_cycle, `${where}.hype_cycle`),
+    ...(o.hype_cycle === undefined ? {} : { hype_cycle: parseHype(c, o.hype_cycle, `${where}.hype_cycle`) }),
+    ...(o.price_outlook === undefined ? {} : {
+      price_outlook: keep(c.list(o, 'price_outlook', where, 1).map((x, i) => parsePriceOutlook(c, x, `${where}.price_outlook[${i}]`))),
+    }),
     first_seen: c.str(o, 'first_seen', where, FULL_DATE), updated: c.str(o, 'updated', where, FULL_DATE),
   }
 }
@@ -409,14 +480,18 @@ export function parseThemeBoard(value: unknown): { ok: true; board: ThemeBoard }
   const keep = <T>(items: (T | null)[]): T[] => items.filter((x): x is T => x !== null)
   const sources = keep(c.list(o, 'sources', 'board', 1).map((x, i) => parseSource(c, x, `sources[${i}]`)))
   const themes = keep(c.list(o, 'themes', 'board', 1).map((x, i) => parseTheme(c, x, `themes[${i}]`)))
-  const ref = c.obj(o.hype_cycle_reference, 'hype_cycle_reference') || {}
+  // The hype cycle is all or nothing: a board either places every theme on it, with the placements it used, or
+  // has no hype cycle at all. Half of one would leave themes missing from the curve with no word about it.
+  const hasHype = o.hype_cycle_reference !== undefined || themes.some((t) => t.hype_cycle)
+  for (const t of themes) if (hasHype && !t.hype_cycle) c.fail(`theme ${t.theme_id}`, 'has no hype_cycle while the board carries one')
+  const ref = hasHype ? c.obj(o.hype_cycle_reference, 'hype_cycle_reference') || {} : { reports: [], placements: [] }
   const reports = keep(c.list(ref, 'reports', 'hype_cycle_reference').map((x, i) => parseReport(c, x, `hype_cycle_reference.reports[${i}]`)))
   const placements = keep(c.list(ref, 'placements', 'hype_cycle_reference').map((x, i) => parsePlacement(c, x, `hype_cycle_reference.placements[${i}]`)))
   const board: ThemeBoard = {
     schema_version: THEME_BOARD_SCHEMA_VERSION,
     generated_at: c.str(o, 'generated_at', 'board'), as_of: c.str(o, 'as_of', 'board', FULL_DATE),
     horizon: c.str(o, 'horizon', 'board'), method: c.str(o, 'method', 'board'),
-    sources, themes, hype_cycle_reference: { note: c.str(ref, 'note', 'hype_cycle_reference'), reports, placements },
+    sources, themes, ...(hasHype ? { hype_cycle_reference: { note: c.str(ref, 'note', 'hype_cycle_reference'), reports, placements } } : {}),
   }
 
   // References the screen follows. A dangling one would render a view with no source or a dead link.
@@ -442,10 +517,11 @@ export function parseThemeBoard(value: unknown): { ok: true; board: ThemeBoard }
     const where = `theme ${t.theme_id}`
     if (themeIds.has(t.theme_id)) c.fail('themes', `duplicate theme ${t.theme_id}`)
     themeIds.add(t.theme_id)
-    for (const v of t.views) {
+    const cited = [...t.views.map((v) => ({ ...v, what: 'view' })), ...(t.price_outlook ?? []).flatMap((p) => p.forecasts.map((f) => ({ ...f, what: 'price' })))]
+    for (const v of cited) {
       const docs = docsBySource.get(v.source_id)
-      if (!docs) c.fail(where, `a view names an unknown source ${v.source_id}`)
-      else if (!docs.has(v.doc_id)) c.fail(where, `a view names a document ${v.doc_id} that ${v.source_id} does not list`)
+      if (!docs) c.fail(where, `a ${v.what} names an unknown source ${v.source_id}`)
+      else if (!docs.has(v.doc_id)) c.fail(where, `a ${v.what} names a document ${v.doc_id} that ${v.source_id} does not list`)
     }
     const refs = [...t.sectors, ...t.companies, ...t.what_would_change_it].flatMap((r) => r.source_refs)
     for (const r of refs) if (!docsBySource.has(r)) c.fail(where, `cites an unknown source ${r}`)
@@ -455,8 +531,8 @@ export function parseThemeBoard(value: unknown): { ok: true; board: ThemeBoard }
         c.fail(where, `${co.name} is tied to "${co.sector}: ${co.sub_sector}", which is not a sector row of this theme`)
       }
     }
-    if (t.hype_cycle.gartner_ref && !byTech.has(t.hype_cycle.gartner_ref)) c.fail(where, `names an unknown Gartner placement ${t.hype_cycle.gartner_ref}`)
-    for (const r of t.hype_cycle.reading_refs || []) if (!readingIds.has(r)) c.fail(where, `names an unknown reading ${r}`)
+    if (t.hype_cycle?.gartner_ref && !byTech.has(t.hype_cycle.gartner_ref)) c.fail(where, `names an unknown Gartner placement ${t.hype_cycle.gartner_ref}`)
+    for (const r of t.hype_cycle?.reading_refs || []) if (!readingIds.has(r)) c.fail(where, `names an unknown reading ${r}`)
   }
   return c.errors.length ? { ok: false, errors: c.errors } : { ok: true, board }
 }
@@ -484,16 +560,27 @@ export function parseTrustedSources(value: unknown): TrustedSource[] {
 
 /** Plain names for the source kinds. Venture capital is named as such wherever a source is shown. */
 export const SOURCE_KIND_LABEL: Record<SourceKind, string> = {
+  official_body: 'Official agency',
   asset_manager: 'Asset manager',
   sell_side: 'Bank research',
   alternative_manager: 'Private-markets manager',
   hedge_fund: 'Hedge fund',
   independent_research: 'Independent research',
+  industry_participant: 'Producer, user or trade body',
   venture_capital: 'Venture capital',
 }
 
-/** Venture investors speak about technology and private companies, not listed markets — shown as their own group. */
-export const isPublicMarketKind = (kind: SourceKind): boolean => kind !== 'venture_capital'
+/** The kinds that cannot lift a theme's label, and why (THEME_BOARD.md §3). Their views are shown as their own
+ *  group and their pushback still counts. Venture firms invest in private companies, not listed markets;
+ *  producers, users and their trade bodies earn more or pay less if the theme comes true. */
+export const KINDS_KEPT_APART: readonly SourceKind[] = ['industry_participant', 'venture_capital']
+export const countsTowardLabel = (kind: SourceKind): boolean => !KINDS_KEPT_APART.includes(kind)
+
+/** Why a kind is shown apart, said above its group. */
+export const KEPT_APART_NOTE: Partial<Record<SourceKind, string>> = {
+  industry_participant: 'These sources sell or buy the goods in question, or speak for those who do. They know the market well, and they also gain or lose from the answer.',
+  venture_capital: 'Venture capital firms invest in private companies, not listed markets.',
+}
 
 export const CATEGORY_LABEL: Record<ThemeCategory, string> = {
   technology: 'Technology',
@@ -505,6 +592,11 @@ export const CATEGORY_LABEL: Record<ThemeCategory, string> = {
   health: 'Health',
   regions: 'Regions',
   portfolio: 'Portfolio',
+  oil_gas_coal: 'Oil, gas and coal',
+  precious_metals: 'Precious metals',
+  base_metals: 'Base metals',
+  critical_minerals: 'Critical minerals',
+  agriculture: 'Farm goods and fertiliser',
 }
 
 export const CONSENSUS_LABEL: Record<ConsensusLabel, string> = { consensus: 'Widely agreed', majority: 'Mostly agreed', contested: 'Divided', emerging: 'Early' }
@@ -516,12 +608,15 @@ export const CONSENSUS_MEANING: Record<ConsensusLabel, string> = {
   consensus: 'At least 4 in 5 sources agree, and no more than 1 in 10 disagrees.',
   majority: 'At least 3 in 5 sources agree, and fewer than 1 in 4 disagrees.',
   contested: 'Fewer than 3 in 5 sources agree, or at least 1 in 4 disagrees.',
-  emerging: '3 or fewer public-market sources describe it so far: too early to call agreement.',
+  emerging: '3 or fewer sources that can lift a label describe it so far: too early to call agreement.',
 }
 
-/** Said under the label on a theme that venture capital firms speak to: what they cannot do to it. The
- *  label must also hold among public-market sources alone (THEME_BOARD.md §1 rule 7 and §3). */
-export const CONSENSUS_COUNTING_NOTE = 'Venture capital firms cannot lift a label.'
+/** Said under the label on a theme that a kept-apart kind speaks to: what it cannot do to the label. The label
+ *  must also hold among the other sources alone (THEME_BOARD.md §1 rule 7 and §3). */
+export const CONSENSUS_COUNTING_NOTE: Partial<Record<SourceKind, string>> = {
+  industry_participant: 'Producers, users and their trade bodies cannot lift a label.',
+  venture_capital: 'Venture capital firms cannot lift a label.',
+}
 
 export const HYPE_PHASE_LABEL: Record<HypePhase, string> = {
   innovation_trigger: 'Innovation trigger',
@@ -539,11 +634,19 @@ export const TIME_TO_PLATEAU_LABEL: Record<TimeToPlateau, string> = {
   not_stated: 'not stated',
 }
 
-export interface ThemeTally { sources: number; publicMarket: number; venture: number; supports: number; challenges: number; mixed: number }
+export interface ThemeTally {
+  sources: number
+  /** Sources that can lift the label, and those of a kind kept apart, by kind. */
+  counted: number
+  apart: Partial<Record<SourceKind, number>>
+  supports: number
+  challenges: number
+  mixed: number
+}
 
 /** How many distinct sources speak to a theme, and how they lean. A source with several views counts once,
  *  under its least favourable stance (challenges > mixed > supports), so dissent is never averaged away.
- *  Venture capital firms are counted apart from public-market sources (they do not add to the label). */
+ *  The kinds that cannot lift a label are counted apart (KINDS_KEPT_APART). */
 export function themeTally(theme: Pick<InvestorTheme, 'views'>, sources: readonly Pick<ThemeSource, 'source_id' | 'kind'>[]): ThemeTally {
   const rank: Record<ViewStance, number> = { supports: 0, mixed: 1, challenges: 2 }
   const worst = new Map<string, ViewStance>()
@@ -551,14 +654,23 @@ export function themeTally(theme: Pick<InvestorTheme, 'views'>, sources: readonl
     const prev = worst.get(v.source_id)
     if (!prev || rank[v.stance] > rank[prev]) worst.set(v.source_id, v.stance)
   }
-  const venture = new Set(sources.filter((s) => !isPublicMarketKind(s.kind)).map((s) => s.source_id))
-  const tally: ThemeTally = { sources: worst.size, publicMarket: 0, venture: 0, supports: 0, challenges: 0, mixed: 0 }
+  const kinds = new Map(sources.map((s) => [s.source_id, s.kind]))
+  const tally: ThemeTally = { sources: worst.size, counted: 0, apart: {}, supports: 0, challenges: 0, mixed: 0 }
   for (const [id, stance] of worst) {
     tally[stance] += 1
-    if (venture.has(id)) tally.venture += 1
-    else tally.publicMarket += 1
+    const kind = kinds.get(id)
+    if (!kind || countsTowardLabel(kind)) tally.counted += 1
+    else tally.apart[kind] = (tally.apart[kind] ?? 0) + 1
   }
   return tally
+}
+
+/** A board whose every theme sits on the hype cycle. `withHypeCycle` is how a screen asks for one: null means
+ *  this board has no hype cycle, so nothing about it is shown (parseThemeBoard refuses a half-placed board). */
+export type HypeTheme = InvestorTheme & { hype_cycle: ThemeHype }
+export type HypeBoard = Omit<ThemeBoard, 'themes' | 'hype_cycle_reference'> & { themes: HypeTheme[]; hype_cycle_reference: NonNullable<ThemeBoard['hype_cycle_reference']> }
+export function withHypeCycle(board: ThemeBoard): HypeBoard | null {
+  return board.hype_cycle_reference && board.themes.every((t) => t.hype_cycle) ? (board as HypeBoard) : null
 }
 
 /** "2026-12-08" -> "8 Dec 2026"; "2026-12" -> "Dec 2026"; "2026" -> "2026". Never guesses a missing day. */

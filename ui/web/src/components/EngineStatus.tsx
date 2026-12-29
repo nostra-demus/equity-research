@@ -4,7 +4,8 @@ import type { DeploymentLag, HealthState, MarketFeedStatus } from '../lib/types'
 
 // Two presentational pieces, both reading the heartbeat `health` from the store (logic lives there):
 //  - EngineStatusPill: the detailed indicator inside the top-bar status menu, and the only place our own
-//                      upkeep (a stuck update, a price feed that stopped) gets explained
+//                      upkeep (a stuck update, a price feed that stopped) gets explained. Nothing outside the
+//                      menu points at it: the person using the cockpit cannot act on it
 //  - OfflineBanner:    the full-width strip for when this person cannot use the cockpit (mounted in App):
 //                      engine offline, no connection, sign-in expired. Nothing else (DESIGN.md §4)
 
@@ -37,6 +38,19 @@ export function EngineStatusPill() {
     </button>
   )
   return note ? <div>{pill}<p className="barmenu__note">{note.body}</p></div> : pill
+}
+
+/** This tab runs an older copy of the app and has not found an unnoticed moment to reload (lib/freshVersion.ts). */
+export function NewVersionRow() {
+  const ready = useStore((s) => s.newVersionReady)
+  const reload = useStore((s) => s.reloadToNewVersion)
+  if (!ready) return null
+  return (
+    <button className="barmenu__item" onClick={reload}>
+      <b>Load the newest version</b>
+      <span>This tab is a version behind</span>
+    </button>
+  )
 }
 
 type BannerMeta = { title: string; body: string; cta: 'retry' | 'reload' }

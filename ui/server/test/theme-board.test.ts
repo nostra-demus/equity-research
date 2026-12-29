@@ -2,18 +2,21 @@
 // contract (ui/shared/theme-board.ts) and the server reader (theme-board.ts).
 //
 // What this proves, and why each part can fail:
-//   1. the screener manifest POSITIVELY declares the board; research and commodity declare none, and an
+//   1. the screener and commodity manifests POSITIVELY declare a board; research declares none, and an
 //      undeclared board serializes as an ABSENT key (the client's deploy-skew gate);
 //   2. a manifest block that names an upward path, a non-JSON file, a file outside the swarm's own data
 //      root, or a trusted list outside schemas_root declares NOTHING (fail closed);
 //   3. the value lists in ui/shared/theme-board.ts are identical to the JSON Schema's enums, so the two
 //      gates (Python at publish time, TypeScript at serve time) cannot drift apart silently;
 //   4. the frozen fixture passes, and each kind of damage the screen could not survive is refused;
+//   4a. the two kinds of board (hype cycle, price outlook with leading companies) both pass, and half of
+//      either is refused;
 //   4b. on blank text the publish gate (Python) is at least as strict as the serve gate (this contract),
 //      so a board that publishes cannot then be refused whole by the screen for an empty field;
 //   5. the reader answers missing / invalid / ok honestly, never falls back to another file, and refuses
 //      a link that leaves the store folder.
-// CI reads only the frozen fixture (frameworks/screener/fixtures/theme_board.json), never the live board.
+// This file reads only the frozen fixtures (frameworks/{screener,commodity}/fixtures/theme_board.json), never a
+// live board.
 // Run: npx tsx test/theme-board.test.ts
 process.env.ENGINE_ACTIVITY_LOG_DISABLED = '1'
 import assert from 'node:assert/strict'
@@ -39,6 +42,7 @@ const tmpdirs: string[] = []
 const tmp = (prefix: string) => { const d = fs.mkdtempSync(path.join(os.tmpdir(), prefix)); tmpdirs.push(d); return d }
 const readJson = (rel: string) => JSON.parse(fs.readFileSync(path.join(repoRoot, rel), 'utf8'))
 const fixture = () => readJson('frameworks/screener/fixtures/theme_board.json')
+const commodityFixture = () => readJson('frameworks/commodity/fixtures/theme_board.json')
 const errorsOf = (value: unknown): string[] => { const r = shared.parseThemeBoard(value); return r.ok ? [] : r.errors }
 
 // ---- 1. the REAL repo manifests ----
@@ -54,14 +58,23 @@ check('the screener manifest declares the themes board, resolved to repo-relativ
   }
 })
 
-check('research and commodity declare NO themes board → the key is absent, not null (fail-closed)', () => {
-  for (const id of ['research', 'commodity']) {
-    const s = swarms.find((x) => x.id === id)
-    assert.ok(s, `${id} swarm not discovered`)
-    assert.equal(s!.themeBoard, undefined)
-    assert.ok(!('themeBoard' in JSON.parse(JSON.stringify(s))), 'themeBoard must serialize as ABSENT')
-    assert.equal(readThemeBoard(s!), null, 'an undeclared swarm has no board to read (the endpoint 404s)')
-  }
+check('the commodity manifest declares its own board, trusted list, title and voices', () => {
+  const s = swarms.find((x) => x.id === 'commodity')
+  assert.ok(s, 'commodity SWARM.md not discovered')
+  assert.deepEqual(s!.themeBoard, {
+    path: 'commodity/themes/board.json', sources: 'frameworks/commodity/theme_sources.json', command: 'themes',
+    title: 'Commodity themes', voices: 'energy and farm agencies, banks, research houses and big producers',
+  })
+  assert.equal(themeBoardRefreshCommand(s!), '/commodity:themes')
+  for (const rel of [s!.themeBoard!.sources!, '.claude/commands/commodity/themes.md']) assert.ok(fs.existsSync(path.join(repoRoot, rel)), `${rel} is declared or referenced but missing`)
+})
+
+check('research declares NO themes board → the key is absent, not null (fail-closed)', () => {
+  const s = swarms.find((x) => x.id === 'research')
+  assert.ok(s, 'research swarm not discovered')
+  assert.equal(s!.themeBoard, undefined)
+  assert.ok(!('themeBoard' in JSON.parse(JSON.stringify(s))), 'themeBoard must serialize as ABSENT')
+  assert.equal(readThemeBoard(s!), null, 'an undeclared swarm has no board to read (the endpoint 404s)')
 })
 
 // ---- 2. parseThemeBoardDecl edge cases via a tmpdir AGENTS_DIR in a subprocess ----
@@ -86,6 +99,8 @@ check('a theme_board block outside its narrow shape declares nothing', () => {
   write('tbsourcepath', 'theme_board:\n  path: tbsourcepath/board.json\n  sources: ../secrets.json\n')
   write('tbnoschemas', 'theme_board:\n  path: tbnoschemas/board.json\n  sources: list.json\n', false)
   write('tbbadcommand', 'theme_board:\n  path: tbbadcommand/board.json\n  command: "themes; rm -rf"\n')
+  write('tbtitled', 'theme_board:\n  path: tbtitled/board.json\n  title: Weather themes\n  voices: weather offices\n')
+  write('tblongtitle', `theme_board:\n  path: tblongtitle/board.json\n  title: ${'long '.repeat(20)}\n`)
 
   const probe = path.join(repo, 'probe.ts')
   fs.writeFileSync(probe, [
@@ -101,7 +116,8 @@ check('a theme_board block outside its narrow shape declares nothing', () => {
   const by = (id: string) => { const s = out.find((x) => x.id === id); assert.ok(s, `tmp swarm ${id} not discovered: ${r.stdout}`); return s!.themeBoard }
   assert.deepEqual(by('tbfull'), { path: 'tbfull/themes/board.json', sources: 'frameworks/tb/list.json', command: 'themes' })
   assert.deepEqual(by('tbminimal'), { path: 'tbminimal/board.json' }, 'path alone is a valid declaration')
-  for (const id of ['tbnone', 'tbempty', 'tbupward', 'tbforeign', 'tbprompt', 'tbnotjson', 'tbsourcepath', 'tbnoschemas', 'tbbadcommand']) {
+  assert.deepEqual(by('tbtitled'), { path: 'tbtitled/board.json', title: 'Weather themes', voices: 'weather offices' })
+  for (const id of ['tbnone', 'tbempty', 'tbupward', 'tbforeign', 'tbprompt', 'tbnotjson', 'tbsourcepath', 'tbnoschemas', 'tbbadcommand', 'tblongtitle']) {
     assert.equal(by(id), null, `${id} must declare no themes board`)
   }
 })
@@ -140,9 +156,13 @@ check('every enum in theme_board.schema.json equals its TypeScript list (same va
   assert.deepEqual(Object.keys(shared.CONSENSUS_MEANING).sort(), [...shared.CONSENSUS_LABELS].sort())
   assert.deepEqual(Object.keys(shared.HYPE_PHASE_LABEL).sort(), [...shared.HYPE_PHASES].sort())
   assert.deepEqual(Object.keys(shared.TIME_TO_PLATEAU_LABEL).sort(), [...shared.TIME_TO_PLATEAU].sort())
-  const registry = readJson('frameworks/screener/theme_sources.json')
-  const freeAccess = new Set<string>(registry.sources.map((s: any) => s.free_access))
-  for (const v of freeAccess) assert.ok((shared.FREE_ACCESS as readonly string[]).includes(v), `trusted list uses free_access '${v}' the screen does not know`)
+  // a kind that cannot lift a label always says why, above its sources and under the label
+  assert.deepEqual(Object.keys(shared.KEPT_APART_NOTE).sort(), [...shared.KINDS_KEPT_APART].sort())
+  assert.deepEqual(Object.keys(shared.CONSENSUS_COUNTING_NOTE).sort(), [...shared.KINDS_KEPT_APART].sort())
+  for (const list of ['frameworks/screener/theme_sources.json', 'frameworks/commodity/theme_sources.json']) {
+    const freeAccess = new Set<string>(readJson(list).sources.map((s: any) => s.free_access))
+    for (const v of freeAccess) assert.ok((shared.FREE_ACCESS as readonly string[]).includes(v), `${list} uses free_access '${v}' the screen does not know`)
+  }
 })
 
 // ---- 4. the runtime contract ----
@@ -216,6 +236,45 @@ check('each kind of damage the screen could not survive is refused', () => {
   assert.ok(errorsOf(flood).length <= 40, 'the error list is bounded however broken the file is')
 })
 
+check('a board with a price outlook and leading companies passes unchanged, and has no hype cycle', () => {
+  const raw = commodityFixture()
+  const r = shared.parseThemeBoard(raw)
+  assert.ok(r.ok, `fixture refused: ${JSON.stringify(!r.ok && r.errors.slice(0, 5))}`)
+  if (!r.ok) return
+  assert.deepEqual(r.board, raw, 'a valid board must come out exactly as it went in (nothing dropped or invented)')
+  assert.equal(shared.withHypeCycle(r.board), null)
+  const prices = r.board.themes.flatMap((t) => t.price_outlook ?? [])
+  assert.ok(prices.length >= 4 && r.board.themes.some((t) => !t.price_outlook), 'the fixture holds themes with a price and one without')
+  const companies = r.board.themes.flatMap((t) => t.companies)
+  assert.ok(companies.some((c) => c.proof_of_scale && !c.source_refs.length) && companies.some((c) => c.source_refs.length), 'the fixture holds a company listed for its size and one a source names')
+
+  const f = shared.parseThemeBoard(fixture())
+  assert.ok(f.ok && shared.withHypeCycle(f.board), 'the other fixture places every theme on the hype cycle')
+})
+
+check('half a second angle, or a company nothing vouches for, is refused', () => {
+  const priced = (b: any) => b.themes.find((t: any) => t.price_outlook).price_outlook[0]
+  const cases: [string, () => any, (b: any) => void, RegExp][] = [
+    ['one theme missing from the hype cycle', fixture, (b) => { delete b.themes[0].hype_cycle }, /has no hype_cycle while the board carries one/],
+    ['themes on the hype cycle with no list of placements', fixture, (b) => { delete b.hype_cycle_reference }, /hype_cycle_reference: must be an object/],
+    ['a price from a source the board does not list', commodityFixture, (b) => { priced(b).forecasts[0].source_id = 'ghost-source' }, /a price names an unknown source ghost-source/],
+    ['a price from a document its source does not list', commodityFixture, (b) => { priced(b).forecasts[0].doc_id = 'ghost-doc' }, /a price names a document ghost-doc/],
+    ['a price of zero', commodityFixture, (b) => { priced(b).forecasts[0].value = 0 }, /forecasts\[0\]\.value: /],
+    ['a price written as text', commodityFixture, (b) => { priced(b).forecasts[0].value = '$80' }, /forecasts\[0\]\.value: /],
+    ['no latest price to compare with', commodityFixture, (b) => { delete priced(b).latest }, /latest/],
+    ['a price outlook with no forecast', commodityFixture, (b) => { priced(b).forecasts = [] }, /forecasts: needs at least 1 item/],
+    ['a script link on the latest price', commodityFixture, (b) => { priced(b).latest.url = 'javascript:alert(1)' }, /url: has the wrong format/],
+    ['a company with no source and no proof of its size', commodityFixture, (b) => { const c = b.themes[0].companies.find((x: any) => !x.source_refs.length); delete c.proof_of_scale }, /needs a source that names it, or a page that shows its size/],
+    ['a script link on a proof of size', commodityFixture, (b) => { b.themes[0].companies.find((x: any) => x.proof_of_scale).proof_of_scale.url = 'javascript:alert(1)' }, /proof_of_scale\.url: has the wrong format/],
+  ]
+  for (const [name, make, damage, expected] of cases) {
+    const b = make()
+    damage(b)
+    const errors = errorsOf(b)
+    assert.ok(errors.some((e) => expected.test(e)), `${name}: expected an error matching ${expected}, got ${JSON.stringify(errors.slice(0, 3))}`)
+  }
+})
+
 // The fixture stays in the older shape on purpose (a board written before this rule must still be read), so
 // the combined one is built here: Gartner's chart and one survey place the same technology.
 const combinedFixture = () => {
@@ -273,6 +332,14 @@ check('blank text: whatever the serve gate refuses, the publish gate refuses fir
   // The Python validator decides what is published; this contract decides what is shown, and it refuses
   // the WHOLE board on one bad field. So a blank the validator lets through would take every theme off
   // the screen. Blank every text (and null) field of the fixture in turn and hold the two gates to that order.
+  const boards = [
+    { make: combinedFixture, registry: 'frameworks/screener/theme_sources.json', atLeast: 20, needs: 'ticker = ""' },
+    { make: commodityFixture, registry: 'frameworks/commodity/theme_sources.json', atLeast: 20, needs: 'proof_of_scale.fact = ""' },
+  ]
+  for (const b of boards) blankTextGates(b.make, b.registry, b.atLeast, b.needs)
+})
+
+function blankTextGates(make: () => any, registry: string, atLeast: number, needs: string) {
   const leaves: (string | number)[][] = []
   const seen = new Set<string>()
   const walk = (node: unknown, at: (string | number)[]) => {
@@ -283,28 +350,28 @@ check('blank text: whatever the serve gate refuses, the publish gate refuses fir
       if (!seen.has(shape)) { seen.add(shape); leaves.push(at) }
     }
   }
-  walk(combinedFixture(), [])
+  walk(make(), [])
   const refusedAtServe: { where: string; board: unknown }[] = []
   for (const at of leaves) for (const blank of ['', '   ']) {
-    const b = combinedFixture()
+    const b = make()
     let parent: any = b
     for (const k of at.slice(0, -1)) parent = parent[k]
     parent[at[at.length - 1]] = blank
     if (errorsOf(b).length) refusedAtServe.push({ where: `${at.join('.')} = ${JSON.stringify(blank)}`, board: b })
   }
-  assert.ok(refusedAtServe.some((c) => c.where.endsWith('ticker = ""')), 'an empty ticker is refused at serve time (null is the only "no ticker")')
-  assert.ok(refusedAtServe.length >= 20, `only ${refusedAtServe.length} blank fields were refused at serve time; the walk is not reaching the board`)
+  assert.ok(refusedAtServe.some((c) => c.where.endsWith(needs)), `a blank must be refused at serve time: ${needs}`)
+  assert.ok(refusedAtServe.length >= atLeast, `only ${refusedAtServe.length} blank fields were refused at serve time; the walk is not reaching the board`)
   const dir = tmp('theme-gates-')
   const file = path.join(dir, 'candidates.json')
   fs.writeFileSync(file, JSON.stringify(refusedAtServe.map((c) => c.board)))
-  const probe = 'import json, sys\nsys.path.insert(0, sys.argv[1])\nimport validate_theme_board as v\nregistry = v.load_json(v.REGISTRY_PATH)\n'
+  const probe = 'import json, sys\nsys.path.insert(0, sys.argv[1])\nimport validate_theme_board as v\nregistry = v.load_json(sys.argv[3])\n'
     + 'print(json.dumps([bool(v.validate_board(board, registry)) for board in json.load(open(sys.argv[2], encoding="utf-8"))]))\n'
-  const r = spawnSync('python3', ['-B', '-c', probe, path.join(repoRoot, 'scripts'), file], { encoding: 'utf8' })
+  const r = spawnSync('python3', ['-B', '-c', probe, path.join(repoRoot, 'scripts'), file, path.join(repoRoot, registry)], { encoding: 'utf8' })
   assert.equal(r.status, 0, `the publish validator could not be run: ${r.stderr}`)
   const refusedAtPublish: boolean[] = JSON.parse(r.stdout)
   const leaked = refusedAtServe.filter((_, i) => !refusedAtPublish[i]).map((c) => c.where)
   assert.deepEqual(leaked, [], 'the publish validator accepts a board the screen would refuse whole')
-})
+}
 
 check('extra keys from a newer writer are ignored, not fatal and not passed through', () => {
   const b = fixture()
@@ -322,24 +389,25 @@ check('reading helpers: a source counts once under its least favourable stance; 
     { source_id: 'a', stance: 'supports' }, { source_id: 'a', stance: 'challenges' }, { source_id: 'b', stance: 'supports' },
     { source_id: 'c', stance: 'mixed' }, { source_id: 'c', stance: 'supports' }, { source_id: 'd', stance: 'supports' },
   ] } as unknown as shared.InvestorTheme
-  const kinds = [{ source_id: 'a', kind: 'asset_manager' }, { source_id: 'b', kind: 'sell_side' }, { source_id: 'c', kind: 'venture_capital' }, { source_id: 'd', kind: 'venture_capital' }] as const
-  assert.deepEqual(shared.themeTally(theme, kinds), { sources: 4, publicMarket: 2, venture: 2, supports: 2, challenges: 1, mixed: 1 })
-  assert.deepEqual(shared.themeTally(theme, []), { sources: 4, publicMarket: 4, venture: 0, supports: 2, challenges: 1, mixed: 1 }, 'an unknown source is never silently treated as venture')
+  const kinds = [{ source_id: 'a', kind: 'asset_manager' }, { source_id: 'b', kind: 'sell_side' }, { source_id: 'c', kind: 'venture_capital' }, { source_id: 'd', kind: 'industry_participant' }] as const
+  assert.deepEqual(shared.themeTally(theme, kinds), { sources: 4, counted: 2, apart: { venture_capital: 1, industry_participant: 1 }, supports: 2, challenges: 1, mixed: 1 })
+  assert.deepEqual(shared.themeTally(theme, []), { sources: 4, counted: 4, apart: {}, supports: 2, challenges: 1, mixed: 1 }, 'an unknown source is never silently kept apart')
   assert.equal(shared.formatLooseDate('2026-12-08'), '8 Dec 2026')
   assert.equal(shared.formatLooseDate('2026-12'), 'Dec 2026')
   assert.equal(shared.formatLooseDate('2026'), '2026')
   assert.equal(shared.formatLooseDate('2026-13'), '2026-13', 'an impossible month is shown as written, never guessed')
   assert.equal(shared.formatLooseDate('soon'), 'soon')
-  assert.equal(shared.isPublicMarketKind('venture_capital'), false)
-  assert.ok(shared.SOURCE_KINDS.filter((k) => k !== 'venture_capital').every((k) => shared.isPublicMarketKind(k)))
+  assert.deepEqual(shared.SOURCE_KINDS.filter((k) => !shared.countsTowardLabel(k)), ['industry_participant', 'venture_capital'])
   assert.equal(shared.SOURCE_KIND_LABEL.venture_capital, 'Venture capital')
 })
 
 check('the trusted list parser keeps good rows and drops damaged ones', () => {
   const registry = readJson('frameworks/screener/theme_sources.json')
-  const rows = shared.parseTrustedSources(registry)
-  assert.equal(rows.length, registry.sources.length, 'every row of the real trusted list must be readable')
-  assert.ok(rows.every((r) => r.where_to_look.every((u) => u.startsWith('https://'))))
+  for (const list of [registry, readJson('frameworks/commodity/theme_sources.json')]) {
+    const rows = shared.parseTrustedSources(list)
+    assert.equal(rows.length, list.sources.length, 'every row of a real trusted list must be readable')
+    assert.ok(rows.every((r) => r.where_to_look.every((u) => u.startsWith('https://'))))
+  }
   const damaged = shared.parseTrustedSources({ sources: [
     registry.sources[0], { ...registry.sources[1], kind: 'influencer' }, { ...registry.sources[2], source_id: 'Bad Id' },
     { ...registry.sources[3], where_to_look: ['javascript:alert(1)', 'https://example.com/ok'] }, 'nonsense', null,

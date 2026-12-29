@@ -1826,21 +1826,17 @@ export function startNewsIngester(): void {
               onYield: () => log('deployment pending — yielding the current news cycle'),
             },
           )
+          // Making way for an update is routine and already in the log. It is not a fault of this look, so it
+          // never becomes the note people read.
+          if (providerDeployPending(STATE_DIR)) return
           lastNote = summary.note || null
-          if (providerDeployPending(STATE_DIR)) {
-            lastNote = 'Deployment pending; the background news cycle yielded safely.'
-            return
-          }
           // AUTO-FIX (under the SAME cycle lock so it can't overlap a drain and double-spend a budget file):
           // re-read any degraded THE STORY entries still on the wire, so a momentarily-missed article fixes
           // itself without a human reopening it. Budget-gated, capped, never throws, and bounded by its own
           // per-fetch timeouts — AWAITED to completion (not raced) so it can't overlap the next tick either.
           if (budgetHasHeadroom()) await healEnrichCache({ hasBudget: budgetHasHeadroom, log })
         } catch (e: any) {
-          if (providerDeployPending(STATE_DIR)) {
-            lastNote = 'Deployment pending; the background news cycle yielded safely.'
-            return
-          }
+          if (providerDeployPending(STATE_DIR)) return
           log(`cycle error: ${e?.message || e}`)
           lastNote = `cycle error: ${e?.message || e}`
         }
@@ -1887,10 +1883,7 @@ export function startNewsIngester(): void {
       ))
       lastNote = summary.note || null
     } catch (e: any) {
-      if (providerDeployPending(STATE_DIR)) {
-        lastNote = 'Deployment pending; the background news drain yielded safely.'
-        return
-      }
+      if (providerDeployPending(STATE_DIR)) return
       log(`drain error: ${e?.message || e}`)
     } finally {
       running = false

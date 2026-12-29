@@ -113,7 +113,7 @@ export function ModelView() {
     catch (e) { setError(e instanceof Error ? e.message : 'Could not start the signal engine.') }
     finally { setStartingEngine(false) }
   }
-  return <section className="model" aria-label="Universe Model">
+  return <section className="model" aria-label="Universe Model" data-holds-reload={page > 0 || undefined}>
     <div className="model__heading"><div><h2>Model</h2><p>Market cap &gt; $2bn · average volume &gt; 50k</p></div>
       <a href={UNIVERSE_URL} target="_blank" rel="noreferrer">Open Finviz universe ↗</a></div>
     <div className="model__status" role="status">

@@ -70,7 +70,7 @@ export function WatchlistStage() {
   const bothCount = read?.rows.filter((r) => r.origin === 'both').length ?? 0
 
   return (
-    <div className="wl">
+    <div className="wl" data-holds-reload={showArchived || (selected && selected !== rows[0]) || undefined}>
       <div className="wl__head">
         <div className="wl__titleblock">
           <div className="wl__title">{showArchived ? 'Archived' : 'Watchlist'}</div>

@@ -7,8 +7,8 @@
 // helpers then return nothing to show.
 
 import {
-  HYPE_PHASE_LABEL, type HypeAgreement, type HypeMapping, type HypePlacement, type HypeReport, type HypeReportKind, type HypeSlot,
-  type InvestorTheme, type ThemeBoard,
+  HYPE_PHASE_LABEL, type HypeAgreement, type HypeBoard, type HypeMapping, type HypePlacement, type HypeReport, type HypeReportKind,
+  type HypeSlot, type HypeTheme,
 } from '../../../shared/theme-board'
 import { ALL_SLOTS, slotIndex } from './hypeCurve'
 
@@ -53,7 +53,7 @@ export function rangeWords(range: { low: HypeSlot; high: HypeSlot }): string {
 export const rangeWidth = (range: { low: HypeSlot; high: HypeSlot }): number => Math.max(0, slotIndex(range.high) - slotIndex(range.low))
 
 /** True when any theme's place is our own combined one: the board is then our own hype cycle, not Gartner's. */
-export const isCombinedBoard = (board: Pick<ThemeBoard, 'themes'>): boolean => board.themes.some((t) => t.hype_cycle.basis === 'combined')
+export const isCombinedBoard = (board: Pick<HypeBoard, 'themes'>): boolean => board.themes.some((t) => t.hype_cycle.basis === 'combined')
 
 export interface FirmReading {
   reading: HypePlacement
@@ -63,7 +63,7 @@ export interface FirmReading {
   firm: string
 }
 
-type Reference = ThemeBoard['hype_cycle_reference']
+type Reference = HypeBoard['hype_cycle_reference']
 
 /** One firm reading joined to its publication. A reading with no known report is named after its source. */
 export function joinReading(reading: HypePlacement, reference: Pick<Reference, 'reports'>): FirmReading {
@@ -74,7 +74,7 @@ export function joinReading(reading: HypePlacement, reference: Pick<Reference, '
 /** The firms' readings a combined place was worked out from, earliest on the curve first; inside one place
  *  they keep the board's order. Empty for a place that is not combined. A reference the board does not
  *  carry is left out, never invented. */
-export function themeReadings(theme: Pick<InvestorTheme, 'hype_cycle'>, reference: Reference): FirmReading[] {
+export function themeReadings(theme: Pick<HypeTheme, 'hype_cycle'>, reference: Reference): FirmReading[] {
   const byId = new Map(reference.placements.filter((p) => p.reading_id).map((p) => [p.reading_id as string, p]))
   return (theme.hype_cycle.reading_refs ?? [])
     .flatMap((id) => (byId.has(id) ? [joinReading(byId.get(id)!, reference)] : []))
@@ -110,14 +110,14 @@ export function readingsCountWords(readings: readonly FirmReading[]): string {
  *  is: solid when the firms agree, a ring when they differ, a dashed ring when one firm or none places it.
  *  A board from before our own hype cycle keeps its two looks (Gartner's chart, or our reading). */
 export type MarkerLook = 'gartner' | 'inference' | 'agree' | 'differ' | 'thin'
-export function markerLook(theme: Pick<InvestorTheme, 'hype_cycle'>, combinedBoard: boolean): MarkerLook {
+export function markerLook(theme: Pick<HypeTheme, 'hype_cycle'>, combinedBoard: boolean): MarkerLook {
   const hype = theme.hype_cycle
   if (hype.basis === 'combined') return hype.agreement === 'agree' ? 'agree' : hype.agreement === 'single' ? 'thin' : 'differ'
   return combinedBoard && hype.basis === 'inference' ? 'thin' : hype.basis
 }
 
 /** Where a theme's place comes from, in one sentence without a closing full stop. */
-export function placeBasisWords(theme: Pick<InvestorTheme, 'hype_cycle'>, board: Pick<ThemeBoard, 'themes' | 'hype_cycle_reference'>): string {
+export function placeBasisWords(theme: Pick<HypeTheme, 'hype_cycle'>, board: Pick<HypeBoard, 'themes' | 'hype_cycle_reference'>): string {
   const hype = theme.hype_cycle
   if (hype.basis === 'gartner') return 'Placement copied from Gartner’s chart, as reported'
   if (hype.basis === 'inference') return isCombinedBoard(board) ? 'No firm places this theme: our own reading alone' : 'Placed by our own reading of the sources'
@@ -143,7 +143,7 @@ export function readingsBySlot(reference: Reference): { slot: HypeSlot; readings
 }
 
 /** Which themes each reading feeds, by reading id, in board order. A reading no theme uses has no entry. */
-export function themesByReading(themes: readonly Pick<InvestorTheme, 'theme_id' | 'hype_cycle'>[]): Map<string, string[]> {
+export function themesByReading(themes: readonly Pick<HypeTheme, 'theme_id' | 'hype_cycle'>[]): Map<string, string[]> {
   const out = new Map<string, string[]>()
   for (const theme of themes) for (const id of theme.hype_cycle.reading_refs ?? []) out.set(id, [...(out.get(id) ?? []), theme.theme_id])
   return out
