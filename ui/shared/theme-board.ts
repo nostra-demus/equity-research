@@ -24,9 +24,9 @@ export const THEME_CATEGORIES = ['technology', 'rates_and_money', 'energy_and_re
 export const CONSENSUS_LABELS = ['consensus', 'contested', 'emerging'] as const
 export const HYPE_PHASES = ['innovation_trigger', 'peak_of_inflated_expectations', 'trough_of_disillusionment', 'slope_of_enlightenment', 'plateau_of_productivity'] as const
 export const HYPE_POSITIONS = ['early', 'mid', 'late'] as const
-export const HYPE_BASES = ['gartner', 'inference'] as const
+export const HYPE_BASES = ['gartner', 'inference', 'combined'] as const
 export const TIME_TO_PLATEAU = ['under_2_years', '2_to_5_years', '5_to_10_years', 'over_10_years', 'not_stated'] as const
-export const HYPE_EVIDENCE = ['gartner_page', 'secondary_report'] as const
+export const HYPE_EVIDENCE = ['gartner_page', 'secondary_report', 'publisher_page'] as const
 export const REPORT_ACCESS = ['paywalled', 'public'] as const
 export const FREE_ACCESS = ['free', 'partly_free', 'paywalled'] as const
 

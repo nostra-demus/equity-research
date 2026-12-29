@@ -153,7 +153,7 @@
         "position": { "$ref": "#/definitions/position" },
         "basis": {
           "type": "string",
-          "enum": ["combined", "inference", "gartner"],
+          "enum": ["gartner", "inference", "combined"],
           "description": "combined = the best guess worked out from every firm's reading named in reading_refs plus our own reading (one vote per firm, weighted median; the checker recomputes it). inference = our own read only, because no firm places the theme; always shown labelled. gartner = older boards only: the phase is copied from one Gartner placement."
         },
         "reading_refs": { "type": "array", "minItems": 1, "maxItems": 20, "uniqueItems": true, "items": { "$ref": "#/definitions/id" }, "description": "The hype_cycle_reference.placements[].reading_id this theme's position is worked out from. Required when basis is combined." },
@@ -235,7 +235,7 @@
         "report_id": { "$ref": "#/definitions/id" },
         "evidence": {
           "type": "string",
-          "enum": ["gartner_page", "publisher_page", "secondary_report"],
+          "enum": ["gartner_page", "secondary_report", "publisher_page"],
           "description": "gartner_page = read on a free Gartner page. publisher_page = read on the firm's own free page. secondary_report = a dated third-party description or copy of the firm's work; shown labelled as unverified."
         },
         "reading_id": { "$ref": "#/definitions/id", "description": "Unique id of this row. One row = one firm's reading of one subject, so technology_id may repeat when every row carries a reading_id." },
