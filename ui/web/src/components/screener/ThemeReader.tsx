@@ -10,7 +10,7 @@ import { useStore } from '../../lib/store'
 import { HypePlot } from './HypePlot'
 import { COMPANY_SIDE_GLYPH, COMPANY_SIDE_LABEL, SectorMap } from './SectorMap'
 import { companyRowIndex, mapRowKey } from '../../lib/sectorMap'
-import { foldedCount, sourceNames, stanceLine, STANCE_LABEL, viewsBySourceKind, type SourceViews, type ViewGroup } from '../../lib/themeDesk'
+import { clickGlide, foldedCount, sourceNames, stanceLine, STANCE_LABEL, viewsBySourceKind, type SourceViews, type ViewGroup } from '../../lib/themeDesk'
 import {
   CATEGORY_LABEL, CONSENSUS_LABEL, CONSENSUS_MEANING, HYPE_PHASE_LABEL, TIME_TO_PLATEAU_LABEL, formatLooseDate,
   type InvestorTheme, type ThemeBoard, type ThemeTally, type ViewStance,
@@ -112,12 +112,12 @@ export function ThemeReader({ board, theme, number, tally, numbers, tallies, pre
   const groups = useMemo(() => viewsBySourceKind(theme, board.sources), [theme, board.sources])
   // The map and the companies table point at each other: a company's chip on the map shows its row in the
   // table, and a company's sector in the table shows its row on the map. `at` makes a repeat click count.
-  const [mapTarget, setMapTarget] = useState<{ key: string; at: number } | null>(null)
-  const [companyTarget, setCompanyTarget] = useState<{ index: number; at: number } | null>(null)
+  const [mapTarget, setMapTarget] = useState<{ key: string; at: number; behavior: ScrollBehavior } | null>(null)
+  const [companyTarget, setCompanyTarget] = useState<{ index: number; at: number; behavior: ScrollBehavior } | null>(null)
   const companiesRef = useRef<HTMLTableSectionElement>(null)
   useEffect(() => {
     if (!companyTarget) return
-    companiesRef.current?.querySelector(`[data-company="${companyTarget.index}"]`)?.scrollIntoView({ block: 'center' })
+    companiesRef.current?.querySelector(`[data-company="${companyTarget.index}"]`)?.scrollIntoView({ block: 'center', behavior: companyTarget.behavior })
   }, [companyTarget])
   const [filter, setFilter] = useState<'all' | ViewStance>('all')
 
@@ -133,7 +133,7 @@ export function ThemeReader({ board, theme, number, tally, numbers, tallies, pre
   const hype = theme.hype_cycle
   const others = board.themes.length - 1 // the themes drawn beside this one on the hype cycle
   const placement = hype.gartner_ref ? board.hype_cycle_reference.placements.find((p) => p.technology_id === hype.gartner_ref) ?? null : null
-  const jump = (id: string) => document.getElementById(`treader-${id}`)?.scrollIntoView({ block: 'start' })
+  const jump = (id: string, behavior: ScrollBehavior) => document.getElementById(`treader-${id}`)?.scrollIntoView({ block: 'start', behavior })
 
   const filters: { id: 'all' | ViewStance; label: string; n: number }[] = [
     { id: 'all', label: 'Everyone', n: tally.sources },
@@ -168,7 +168,7 @@ export function ThemeReader({ board, theme, number, tally, numbers, tallies, pre
       </header>
 
       <nav className="treader__jump" aria-label="Sections of this theme">
-        {SECTIONS.map((s) => <button key={s.id} type="button" onClick={() => jump(s.id)}>{s.label}</button>)}
+        {SECTIONS.map((s) => <button key={s.id} type="button" onClick={(e) => jump(s.id, clickGlide(e))}>{s.label}</button>)}
       </nav>
 
       <section id="treader-changing" className="treader__section treader__two">
@@ -187,7 +187,7 @@ export function ThemeReader({ board, theme, number, tally, numbers, tallies, pre
         <p className="treader__lede">Sectors and their industries, if the theme plays out the way these sources describe. Losers are left of the centre line and gainers right of it. A longer bar means more sources say it; it does not mean a larger effect. Select a row to read why.</p>
         <SectorMap
           theme={theme} sources={board.sources} target={mapTarget}
-          onOpenCompany={(index) => { setMapTarget(null); setCompanyTarget({ index, at: Date.now() }) }}
+          onOpenCompany={(index, behavior) => { setMapTarget(null); setCompanyTarget({ index, at: Date.now(), behavior }) }}
         />
       </section>
 
@@ -224,7 +224,7 @@ export function ThemeReader({ board, theme, number, tally, numbers, tallies, pre
                           {rowIndex >= 0 && (
                             <button
                               type="button" className="treader__cosub" title="Show this industry on the map above"
-                              onClick={() => { setCompanyTarget(null); setMapTarget({ key: mapRowKey(rowIndex), at: Date.now() }) }}
+                              onClick={(e) => { setCompanyTarget(null); setMapTarget({ key: mapRowKey(rowIndex), at: Date.now(), behavior: clickGlide(e) }) }}
                             >
                               <span aria-hidden>↑</span> {c.sub_sector}
                             </button>

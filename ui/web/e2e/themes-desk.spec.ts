@@ -256,6 +256,39 @@ test('the "Hype cycle" button on a theme lands on the curve itself, with that th
   await expect(narrow.locator('.hype__marker--current')).toBeInViewport()
 })
 
+test('a section button glides to its section for a pointer, and lands at once for the keyboard or reduced motion', async ({ page, context }) => {
+  await serveBoard(context, () => ({ json: okRead }))
+  // Record how each move is asked for, then let the browser carry it out.
+  await page.addInitScript(() => {
+    const moves: string[] = []
+    ;(window as unknown as { __moves: string[] }).__moves = moves
+    const real = Element.prototype.scrollIntoView
+    Element.prototype.scrollIntoView = function (arg?: boolean | ScrollIntoViewOptions) {
+      moves.push(typeof arg === 'object' && arg ? arg.behavior ?? 'unset' : 'unset')
+      return real.call(this, arg)
+    }
+  })
+  await page.goto('/e2e/themes.html')
+  const reader = page.getByRole('article')
+  await expect(reader.getByRole('heading', { level: 2 })).toHaveText(board.themes[0].title)
+  const nav = reader.getByRole('navigation', { name: 'Sections of this theme' })
+  const moves = () => page.evaluate(() => (window as unknown as { __moves: string[] }).__moves)
+
+  await nav.getByRole('button', { name: 'Who says what' }).click()
+  expect(await moves()).toEqual(['smooth'])
+  await expect(reader.getByRole('heading', { name: 'Who says what' })).toBeInViewport()
+
+  await nav.getByRole('button', { name: 'Companies named' }).focus()
+  await page.keyboard.press('Enter')
+  expect(await moves()).toEqual(['smooth', 'auto'])
+  await expect(reader.getByRole('heading', { name: 'Companies the sources name' })).toBeInViewport()
+
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await nav.getByRole('button', { name: 'Hype cycle' }).click()
+  expect(await moves()).toEqual(['smooth', 'auto', 'auto'])
+  await expect(reader.getByRole('heading', { name: 'Where it sits on the hype cycle' })).toBeInViewport()
+})
+
 test('every theme sits on the hype cycle, by mouse and by keyboard, with the Gartner reference in words', async ({ page, context }) => {
   await serveBoard(context, () => ({ json: okRead }))
   await page.goto('/e2e/themes.html')

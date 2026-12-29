@@ -280,6 +280,13 @@ in the pane, then the companies the sources name inside that theme.
   that opens that row on the map, and the map shows the company as a chip under the row that goes back
   to its line in the table. A board written before companies were filed still loads: the column says
   "Not filed" and nothing is tied.
+- **Moves down the theme page glide.** The section buttons under the header, a company chip on the map
+  and a company's industry link in the table all move the pane. For a pointer click the pane glides
+  there (the browser's own smooth scroll), so the reader sees where the page went; the owner asked for
+  this (2026-12-29). It lands at once when the control was worked from the keyboard or when the reader
+  asked the system for reduced motion (§3). The rule is one function, `glideBehavior` in
+  `src/lib/themeDesk.ts`. Opening another theme still starts at the top with no glide: that is a new
+  page, not a move within one.
 - **What the page leaves out.** The board records what would change each theme
   (`what_would_change_it`), and the refresh still gathers and checks it. The theme page does not show
   it: the owner asked for that section to be removed (2026-12-29). Bringing it back is a change to

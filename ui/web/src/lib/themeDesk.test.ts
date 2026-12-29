@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import {
-  SOURCE_KIND_GROUP_LABEL, SOURCE_STATUS_LABEL, boardAgeDays, boardCounts, checkThemeBoardRead, foldedCount, sourceGroups, sourceNames, stanceLine, viewsBySourceKind,
+  SOURCE_KIND_GROUP_LABEL, SOURCE_STATUS_LABEL, boardAgeDays, boardCounts, checkThemeBoardRead, clickGlide, foldedCount, glideBehavior, sourceGroups, sourceNames, stanceLine, viewsBySourceKind,
 } from './themeDesk'
 import {
   SOURCE_KINDS, SOURCE_STATUSES, parseThemeBoard, parseTrustedSources, themeTally, type InvestorTheme, type ThemeBoard, type ThemeSource,
@@ -98,6 +98,17 @@ for (const theme of board.themes) {
   assert.equal(stanceLine({ supports: 0, challenges: 2, mixed: 0 }), '2 disagree')
   assert.equal(stanceLine({ supports: 0, challenges: 0, mixed: 0 }), '')
   assert.deepEqual(sourceNames(['bank-1', 'ghost', 'am-2'], sources), ['Bank One', 'Manager Two'])
+}
+
+// ---- a click-initiated move glides for a pointer, and lands at once for the keyboard or reduced motion ----
+{
+  assert.equal(glideBehavior(1, false), 'smooth', 'a mouse or touch click glides')
+  assert.equal(glideBehavior(2, false), 'smooth', 'so does the second click of a double click')
+  assert.equal(glideBehavior(0, false), 'auto', 'Enter or Space on the control lands at once')
+  assert.equal(glideBehavior(1, true), 'auto', 'reduced motion lands at once')
+  assert.equal(glideBehavior(0, true), 'auto')
+  assert.equal(clickGlide({ detail: 1 }), 'smooth', 'with no window to ask (this test), motion is not reduced')
+  assert.equal(clickGlide({ detail: 0 }), 'auto')
 }
 
 // ---- the sources view: the trusted list joined to what the board read ----

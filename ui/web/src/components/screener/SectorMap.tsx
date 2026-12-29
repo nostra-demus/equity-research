@@ -16,7 +16,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { buildSectorMap, sectorMapSummary, weightLabel, type MapLane, type MapRow } from '../../lib/sectorMap'
-import { sourceNames } from '../../lib/themeDesk'
+import { clickGlide, sourceNames } from '../../lib/themeDesk'
 import type { CompanySide, InvestorTheme, ThemeCompany, ThemeSource } from '../../../../shared/theme-board'
 
 export const COMPANY_SIDE_LABEL: Record<CompanySide, string> = { beneficiary: 'Gains', harmed: 'Loses', mixed: 'Mixed' }
@@ -42,7 +42,7 @@ function Row({ entry, gains, open, target, sources, onToggle, onOpenCompany, com
   target: boolean
   sources: readonly ThemeSource[]
   onToggle: () => void
-  onOpenCompany: (index: number) => void
+  onOpenCompany: (index: number, behavior: ScrollBehavior) => void
   companyIndex: (c: ThemeCompany) => number
 }) {
   const { row } = entry
@@ -64,7 +64,7 @@ function Row({ entry, gains, open, target, sources, onToggle, onOpenCompany, com
           {entry.companies.map((c) => (
             <li key={`${c.name}-${companyIndex(c)}`}>
               <button
-                type="button" className="smap__chip" onClick={() => onOpenCompany(companyIndex(c))}
+                type="button" className="smap__chip" onClick={(e) => onOpenCompany(companyIndex(c), clickGlide(e))}
                 aria-label={`${c.name}: ${COMPANY_SIDE_LABEL[c.side].toLowerCase()}. Show it in the companies table.`}
               >
                 <span aria-hidden className={`smap__chipside smap__chipside--${c.side}`}>{COMPANY_SIDE_GLYPH[c.side]}</span>{companyChipLabel(c)}
@@ -91,9 +91,9 @@ export function SectorMap({ theme, sources, target, onOpenCompany }: {
   theme: InvestorTheme
   sources: readonly ThemeSource[]
   /** A row to bring into view and open: set when the reader follows a company's sector up from the table. */
-  target: { key: string; at: number } | null
-  /** Show a company in the table below (its index in `theme.companies`). */
-  onOpenCompany: (index: number) => void
+  target: { key: string; at: number; behavior: ScrollBehavior } | null
+  /** Show a company in the table below (its index in `theme.companies`), travelling there as `behavior` says. */
+  onOpenCompany: (index: number, behavior: ScrollBehavior) => void
 }) {
   const model = useMemo(() => buildSectorMap(theme), [theme])
   const keys = useMemo(() => model.lanes.flatMap((lane) => [...lane.loses, ...lane.gains].map((r) => r.key)), [model])
@@ -112,7 +112,7 @@ export function SectorMap({ theme, sources, target, onOpenCompany }: {
   useEffect(() => {
     if (!target) return
     setOpen((prev) => (prev.has(target.key) ? prev : new Set(prev).add(target.key)))
-    rootRef.current?.querySelector(`[data-row="${target.key}"]`)?.scrollIntoView({ block: 'center' })
+    rootRef.current?.querySelector(`[data-row="${target.key}"]`)?.scrollIntoView({ block: 'center', behavior: target.behavior })
   }, [target])
 
   const side = (lane: MapLane, gains: boolean) => {
