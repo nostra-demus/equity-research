@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T02:46:03Z",
+  "generated_at": "2026-12-29T02:52:33Z",
   "inbox": [
     {
       "inbox_id": "INB-20261229-081",
@@ -328742,6 +328742,79 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-60e8fc353a88",
+      "idea_version": "IDEAV-5676d01cff726b8c",
+      "idea_version_started_at": "2026-12-29T02:46:48Z",
+      "ticker": "JUNS",
+      "company": "Jupiter Neurosciences, Inc.",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The filing of a Schedule 13D by Ikarian Capital indicates an activist stake, which often precedes efforts to influence management, strategic direction, or potential M&A activity.",
+      "why_now": "The 13D filing was made public on 2026-12-29, signaling immediate investor interest and potential volatility.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 14,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-21b4fea26682",
+        "EVT-9198f4189753"
+      ],
+      "primary_source_event_id": "EVT-21b4fea26682",
+      "source_headlines": [
+        "SCHEDULE 13D - JUPITER NEUROSCIENCES, INC. (0001679628) (Subject)",
+        "SCHEDULE 13D - Ikarian Capital, LLC (0001778253) (Filed by)"
+      ],
+      "source_headline": "SCHEDULE 13D - JUPITER NEUROSCIENCES, INC. (0001679628) (Subject)",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1679628/000119312526511070/0001193125-26-511070-index.htm",
+      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
+      "materiality_max": 94,
+      "newest_source_at": "2026-12-29T02:30:03Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-29T02:46:48Z",
+      "updated_at": "2026-12-29T02:46:48Z",
+      "decay_at": "2026-12-30T14:30:03Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-f4a0ac692ffe",
       "idea_version": "IDEAV-16b3c8f7b4057fc0",
       "idea_version_started_at": "2026-12-28T08:58:36Z",
@@ -331016,148 +331089,6 @@
       "surfaced_at": "2026-12-26T04:10:09Z",
       "updated_at": "2026-12-27T01:07:49Z",
       "decay_at": "2026-12-28T12:32:21Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-7c6921220f81",
-      "idea_version": "IDEAV-405169439e015e6f",
-      "idea_version_started_at": "2026-12-26T02:09:40Z",
-      "ticker": "AVGO",
-      "company": "Broadcom Inc.",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Michael Burry has reportedly sold his stake in Nvidia and bought Broadcom, suggesting a preference for Broadcom's prospects over Nvidia's.",
-      "why_now": "This is based on reported portfolio changes by Michael Burry in 2027.",
-      "conviction": 50,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 57,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 11,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "pair_trade",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-fc3d8de632d3"
-      ],
-      "primary_source_event_id": "EVT-fc3d8de632d3",
-      "source_headlines": [
-        "US Markets: Michael Burry dumps Nvidia for Broadcom in 2027; Why JPMorgan, Bernstein and Jefferies see upside"
-      ],
-      "source_headline": "US Markets: Michael Burry dumps Nvidia for Broadcom in 2027; Why JPMorgan, Bernstein and Jefferies see upside",
-      "source_url": "https://www.livemint.com/market/stock-market-news/us-markets-michael-burry-dumps-nvidia-for-broadcom-in-2027-why-jpmorgan-bernstein-and-jefferies-see-upside-11798248141171.html",
-      "source_name": "Mint",
-      "materiality_max": 63,
-      "newest_source_at": "2026-12-26T01:59:53Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-26T02:09:40Z",
-      "updated_at": "2026-12-26T02:09:40Z",
-      "decay_at": "2026-12-27T13:59:53Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-4c9fa5ff615c",
-      "idea_version": "IDEAV-80975185d6fba6c3",
-      "idea_version_started_at": "2026-12-26T02:09:40Z",
-      "ticker": "ALGT",
-      "company": "Allegiant Travel Company",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Allegiant Air is exiting a major market, which is likely to negatively impact its revenue and profitability.",
-      "why_now": "The news of the market exit is current as of December 26, 2026.",
-      "conviction": 45,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 57,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 11,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-aa7b64c31731"
-      ],
-      "primary_source_event_id": "EVT-aa7b64c31731",
-      "source_headlines": [
-        "Allegiant Air exits major market"
-      ],
-      "source_headline": "Allegiant Air exits major market",
-      "source_url": "https://www.thestreet.com/travel/allegiant-air-exits-major-market",
-      "source_name": "TheStreet",
-      "materiality_max": 57,
-      "newest_source_at": "2026-12-26T02:02:23Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-26T02:09:40Z",
-      "updated_at": "2026-12-26T02:09:40Z",
-      "decay_at": "2026-12-27T14:02:23Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -333629,33 +333560,33 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 547,
+    "total_count": 545,
     "shown_count": 497,
-    "hidden_count": 50,
+    "hidden_count": 48,
     "side_counts": {
       "long": {
-        "total_count": 272,
+        "total_count": 271,
         "shown_count": 250,
-        "hidden_count": 22
+        "hidden_count": 21
       },
       "short": {
-        "total_count": 278,
+        "total_count": 277,
         "shown_count": 250,
-        "hidden_count": 28
+        "hidden_count": 27
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 3137,
-      "oldest_retained_at": "2026-12-08T15:16:00Z",
+      "evicted_count": 3139,
+      "oldest_retained_at": "2026-12-08T15:26:59Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1967,
-          "oldest_retained_at": "2026-12-15T22:51:55Z"
+          "evicted_count": 1968,
+          "oldest_retained_at": "2026-12-15T23:40:26Z"
         },
         "short": {
-          "evicted_count": 1174,
-          "oldest_retained_at": "2026-12-08T15:16:00Z"
+          "evicted_count": 1175,
+          "oldest_retained_at": "2026-12-08T15:26:59Z"
         }
       }
     },
@@ -337239,8 +337170,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-27T14:02:23Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-29T02:47:02Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -337313,8 +337244,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-27T13:59:53Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-29T02:47:02Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -370604,8 +370535,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3734,
-    "live_count": 49,
+    "surfaced_total": 3735,
+    "live_count": 50,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
