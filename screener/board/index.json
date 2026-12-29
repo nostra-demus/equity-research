@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-29T16:20:19Z",
+  "generated_at": "2026-12-29T16:21:56Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261229-632",
+      "headline": "ECA2026-1002 - Information Regarding the Merger of Finward Bancorp (FNWD)",
+      "headline_en": null,
+      "url": "http://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2026-1002",
+      "source_name": "Nasdaq Trader — Current Headlines / Market Alerts",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-29T21:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "The merger of Finward Bancorp is a confirmed corporate transaction.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The merger of Finward Bancorp is a confirmed corporate transaction.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Finward Bancorp",
+          "ticker": "FNWD",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261229-554",
       "headline": "CIRC (01763): DISCLOSEABLE TRANSACTION ENTERING INTO THE CAPITAL INCREASE AGREEMENT",
@@ -1906,55 +1955,6 @@
           "name": "Yokohama Rubber",
           "ticker": null,
           "listing_country": "JP"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-385",
-      "headline": "Coca-Cola India’s Profit Slides 15% To ₹524 Crore, Weak Summer Demand Takes The Fizz Out Of Sales",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/coca-cola-indias-profit-slides-15-to-524-crore-weak-summer-demand-takes-the-fizz-out-of-sales",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T09:40:08Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Coca-Cola India reported a 15% profit decline to ₹524 crore due to weak demand.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Coca-Cola India reported a 15% profit decline to ₹524 crore due to weak demand.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Coca-Cola India",
-          "ticker": null,
-          "listing_country": "IN"
         }
       ],
       "size_bucket": "large",
@@ -329241,78 +329241,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-68ad580c40b0",
-      "idea_version": "IDEAV-47b1707c52d48488",
-      "idea_version_started_at": "2026-12-28T05:39:53Z",
-      "ticker": "HYBE",
-      "company": "Hybe",
-      "exchange": "KRX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Prosecutors are questioning the chief executive regarding alleged W263 billion IPO fraud, creating significant governance and legal risk for the company.",
-      "why_now": "The investigation news broke today, December 28, 2026, introducing immediate regulatory and reputational uncertainty.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "governance_turnaround",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-3d22f8129bdd"
-      ],
-      "primary_source_event_id": "EVT-3d22f8129bdd",
-      "source_headlines": [
-        "Prosecutors question Hybe chief over alleged W263b IPO fraud"
-      ],
-      "source_headline": "Prosecutors question Hybe chief over alleged W263b IPO fraud",
-      "source_url": "https://www.koreaherald.com/article/10981679",
-      "source_name": "The Korea Herald — All News",
-      "materiality_max": 94,
-      "newest_source_at": "2026-12-28T04:21:20Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-28T05:39:53Z",
-      "updated_at": "2026-12-28T05:39:53Z",
-      "decay_at": "2026-12-29T16:21:20Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-ab82153bc578",
       "idea_version": "IDEAV-f12356ebf5ab8004",
       "idea_version_started_at": "2026-12-29T01:57:54Z",
@@ -332238,6 +332166,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-68ad580c40b0",
+      "idea_version": "IDEAV-47b1707c52d48488",
+      "idea_version_started_at": "2026-12-28T05:39:53Z",
+      "ticker": "HYBE",
+      "company": "Hybe",
+      "exchange": "KRX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Prosecutors are questioning the chief executive regarding alleged W263 billion IPO fraud, creating significant governance and legal risk for the company.",
+      "why_now": "The investigation news broke today, December 28, 2026, introducing immediate regulatory and reputational uncertainty.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "governance_turnaround",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-3d22f8129bdd"
+      ],
+      "primary_source_event_id": "EVT-3d22f8129bdd",
+      "source_headlines": [
+        "Prosecutors question Hybe chief over alleged W263b IPO fraud"
+      ],
+      "source_headline": "Prosecutors question Hybe chief over alleged W263b IPO fraud",
+      "source_url": "https://www.koreaherald.com/article/10981679",
+      "source_name": "The Korea Herald — All News",
+      "materiality_max": 94,
+      "newest_source_at": "2026-12-28T04:21:20Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-28T05:39:53Z",
+      "updated_at": "2026-12-28T05:39:53Z",
+      "decay_at": "2026-12-29T16:21:20Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-9d8361f512d2",
       "idea_version": "IDEAV-0206d79e233b4ffb",
       "idea_version_started_at": "2026-12-28T00:08:50Z",
@@ -333907,9 +333907,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 553,
+    "total_count": 554,
     "shown_count": 497,
-    "hidden_count": 56,
+    "hidden_count": 57,
     "side_counts": {
       "long": {
         "total_count": 277,
@@ -333917,9 +333917,9 @@
         "hidden_count": 27
       },
       "short": {
-        "total_count": 279,
+        "total_count": 280,
         "shown_count": 250,
-        "hidden_count": 29
+        "hidden_count": 30
       }
     },
     "retention": {
@@ -333938,6 +333938,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-68ad580c40b0",
+        "idea_version": "IDEAV-47b1707c52d48488",
+        "idea_version_started_at": "2026-12-28T05:39:53Z",
+        "ticker": "HYBE",
+        "company": "Hybe",
+        "exchange": "KRX",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "Prosecutors are questioning the chief executive regarding alleged W263 billion IPO fraud, creating significant governance and legal risk for the company.",
+        "why_now": "The investigation news broke today, December 28, 2026, introducing immediate regulatory and reputational uncertainty.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "governance_turnaround",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-3d22f8129bdd"
+        ],
+        "primary_source_event_id": "EVT-3d22f8129bdd",
+        "source_headlines": [
+          "Prosecutors question Hybe chief over alleged W263b IPO fraud"
+        ],
+        "source_headline": "Prosecutors question Hybe chief over alleged W263b IPO fraud",
+        "source_url": "https://www.koreaherald.com/article/10981679",
+        "source_name": "The Korea Herald — All News",
+        "materiality_max": 94,
+        "newest_source_at": "2026-12-28T04:21:20Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-28T05:39:53Z",
+        "updated_at": "2026-12-28T05:39:53Z",
+        "decay_at": "2026-12-29T16:21:20Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-29T16:21:20Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-bd856ddd0165",
         "idea_version": "IDEAV-5f04934b5071c714",
@@ -370806,87 +370881,12 @@
         "archived_at": "2026-12-13T01:58:38Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-566c30d89fda",
-        "idea_version": "IDEAV-bb8f6ef6973ff064",
-        "idea_version_started_at": "2026-12-10T03:21:31Z",
-        "ticker": "BMY",
-        "company": "Bristol Myers Squibb",
-        "exchange": "NYSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "Nearing a $2 billion acquisition of a blood cancer biotech risks near-term cash outlay and execution risk before commercial synergies materialize.",
-        "why_now": "Reported near completion on December 10, 2026.",
-        "conviction": 55,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 18,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-83b4e9035280"
-        ],
-        "primary_source_event_id": "EVT-83b4e9035280",
-        "source_headlines": [
-          "Bristol Myers Squibb nears $2bn deal for blood cancer biotech"
-        ],
-        "source_headline": "Bristol Myers Squibb nears $2bn deal for blood cancer biotech",
-        "source_url": "https://www.ft.com/content/01f8637e-e2c2-489d-b184-bc0f3f7af974?syn-25a6b1a6=1",
-        "source_name": "Financial Times",
-        "materiality_max": 91,
-        "newest_source_at": "2026-12-10T01:00:01Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-10T03:21:31Z",
-        "updated_at": "2026-12-10T03:21:31Z",
-        "decay_at": "2026-12-11T13:00:01Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-13T01:19:03Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3752,
-    "live_count": 47,
+    "live_count": 46,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -370905,9 +370905,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 19460,
-    "news_picked_today": 1486,
-    "news_dropped_today": 12421
+    "news_seen_today": 19484,
+    "news_picked_today": 1489,
+    "news_dropped_today": 12442
   },
   "book_momentum": {
     "live_count": 8,
