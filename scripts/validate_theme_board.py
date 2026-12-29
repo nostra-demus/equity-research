@@ -50,7 +50,7 @@ Rules it enforces (frameworks/screener/THEME_BOARD.md states them for the author
 
 Usage:
     python3 scripts/validate_theme_board.py <board.json> [--registry <theme_sources.json>]
-    python3 scripts/validate_theme_board.py --fixture     # the committed fixture + the trusted list
+    python3 scripts/validate_theme_board.py --fixture     # each committed fixture + its trusted list
     python3 scripts/validate_theme_board.py --selftest    # prove each rule can fail
 
 Exit 0 = valid; 1 = violations printed; 2 = usage.
@@ -72,6 +72,11 @@ SCHEMA_PATH = os.path.join(REPO, "frameworks", "screener", "theme_board.schema.j
 REGISTRY_PATH = os.path.join(REPO, "frameworks", "screener", "theme_sources.json")
 HYPE_SCALES_PATH = os.path.join(REPO, "frameworks", "screener", "hype_scales.json")
 FIXTURE_PATH = os.path.join(REPO, "frameworks", "screener", "fixtures", "theme_board.json")
+# Every committed fixture beside the trusted list that judges it: one board per second angle.
+FIXTURES = [
+    (FIXTURE_PATH, REGISTRY_PATH),
+    (os.path.join(REPO, "frameworks", "commodity", "fixtures", "theme_board.json"), os.path.join(REPO, "frameworks", "commodity", "theme_sources.json")),
+]
 
 MAX_QUOTE_WORDS = 30
 MAX_DOCUMENT_AGE_DAYS = 400
@@ -820,18 +825,22 @@ def main(argv: list[str]) -> int:
         registry_path = args[index + 1]
         del args[index:index + 2]
     if args == ["--fixture"]:
-        args = [FIXTURE_PATH]
+        return max(check_file(board_path, list_path) for board_path, list_path in FIXTURES)
     if len(args) != 1 or args[0].startswith("--"):
         print(__doc__)
         return 2
+    return check_file(args[0], registry_path)
+
+
+def check_file(board_path: str, registry_path: str) -> int:
     try:
-        board = load_json(args[0])
+        board = load_json(board_path)
         registry = load_json(registry_path)
     except (OSError, UnicodeError, json.JSONDecodeError) as error:
-        print(f"FAIL {args[0]}\n   - cannot read: {error}")
+        print(f"FAIL {board_path}\n   - cannot read: {error}")
         return 1
     errors = validate_board(board, registry)
-    rel = os.path.relpath(args[0], REPO)
+    rel = os.path.relpath(board_path, REPO)
     if errors:
         print(f"FAIL {rel}")
         for error in errors[:40]:

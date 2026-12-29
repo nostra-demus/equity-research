@@ -367,6 +367,7 @@
 .price__key { flex-shrink: 0; width: 11px; height: 11px; }
 .price__key--point, .price__dot--point { background: var(--surface-1); }
 .price__key--now { width: 2px; height: 14px; border: 0; border-radius: 1px; background: var(--text-muted); }
+.price__key--middle { width: 3px; height: 14px; border: 0; border-radius: 2px; background: var(--text); }
 .price__cards { margin-top: 6px; }
 .price__card { margin-top: 12px; padding: 14px 16px 10px; border-radius: var(--r-lg); border: 1px solid var(--hairline); background: var(--surface-1); }
 .price__card h4 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: 0 0 8px; font-size: 14px; font-weight: var(--type-weight-semibold); }

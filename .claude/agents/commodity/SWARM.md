@@ -63,6 +63,9 @@ routing:
     - Research More
   continue: []
 sources:
+  theme_board:
+    registry: frameworks/commodity/theme_sources.json
+    note: "PUBLISHED-OUTLOOK tier: what the agencies, banks, research houses and producers on the trusted list expect over the next 6 to 12 months. These sources feed ONLY the themes board (commodity/themes/board.json). A forecast is an opinion about the future: no module may cite the board as evidence of a price, a balance or a stock level. Free material only. The registry changes only through a reviewed pull request (CLAUDE.md §28)."
   # Commodity research leans on PUBLIC PRIMARY data (§4 hierarchy: official body > exchange >
   # data vendor > reputable dated web). Agents fetch these live (WebSearch/WebFetch) and cite
   # them per §5; an optional data/<COMMODITY>/ pool holds user-uploaded notes/screenshots.
@@ -143,6 +146,14 @@ Every agent still obeys the root `CLAUDE.md` (§3 no source = no claim, §4 hier
 plain English, §24 avoid-big-risks) and this swarm's `MODULE_RULES.md`. A commodity thesis is a
 `Commodity-conditional` thesis by classification (§14): it turns on external drivers, so conviction is
 capped accordingly and the verdict is honest about what it depends on.
+
+## The commodity themes board
+
+The runs above go deep on one commodity. The themes board goes wide: **what do the agencies, banks, research houses and large producers who follow commodities say will change over the next 6 to 12 months, and who gains and who loses?** It is what the Themes tab opens.
+
+- One published file, `commodity/themes/board.json`, written by `/commodity:themes` and by nothing else, declared in this manifest's `theme_board:` block. The rules are `frameworks/screener/THEME_BOARD.md` (shared with the Screener's board; its section 10 lists the differences), and `scripts/validate_theme_board.py` checks it before it is published.
+- It carries each source's own price forecast beside the latest price, in place of the Screener's hype cycle, and the largest listed companies in each industry with a page that proves their size.
+- **It reports; it does not conclude.** It has no `Action:` verdict and no forecast of the engine's own. A theme never starts a run and never changes a verdict. The themes grouped from the news stay beside it: when there are any, the board links to them.
 
 ## Learning loop
 

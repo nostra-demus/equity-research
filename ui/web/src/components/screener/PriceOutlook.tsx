@@ -12,12 +12,13 @@ import { changeScale, changeWords, formatChange, formatPrice, onScale, priceCall
 import { sourceNames } from '../../lib/themeDesk'
 import { formatLooseDate, type PriceOutlook, type ThemeBoard, type ThemeSource } from '../../../../shared/theme-board'
 
-function Legend() {
+function Legend({ middle = false }: { middle?: boolean }) {
   return (
     <ul className="hype__legend" aria-label="How to read the dots">
       <li><span className="price__key" aria-hidden /> The average over a period</li>
       <li><span className="price__key price__key--point" aria-hidden /> The price at one point in time</li>
       <li><span className="price__key price__key--now" aria-hidden /> The latest price</li>
+      {middle && <li><span className="price__key price__key--middle" aria-hidden /> The middle forecast</li>}
     </ul>
   )
 }
@@ -112,7 +113,7 @@ export function PriceOverview({ board, onOpenTheme }: { board: ThemeBoard; onOpe
         <p className="treader__eyebrow">All themes</p>
         <h2 id="price-title">Where prices are heading</h2>
         <p className="treader__summary">{calls} forecasts for {prices} prices. Each dot is one forecaster’s number compared with the latest price. Dots to the right of the line expect a higher price, dots to the left a lower one.</p>
-        <Legend />
+        <Legend middle />
       </header>
       <div className="price__board" ref={rootRef} onMouseLeave={() => setTip(null)}>
         <div className="price__row price__row--head" aria-hidden><span /><Ticks scale={scale} /><span>Middle forecast</span></div>
