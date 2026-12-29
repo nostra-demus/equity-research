@@ -127,6 +127,9 @@ check('every enum in theme_board.schema.json equals its TypeScript list (same va
     ['hype_placement.time_to_plateau', shared.TIME_TO_PLATEAU, def('hype_placement').properties.time_to_plateau.enum],
     ['hype_placement.evidence', shared.HYPE_EVIDENCE, def('hype_placement').properties.evidence.enum],
     ['hype_report.access', shared.REPORT_ACCESS, def('hype_report').properties.access.enum],
+    ['hype_report.kind', shared.HYPE_REPORT_KINDS, def('hype_report').properties.kind.enum],
+    ['hype_placement.mapping', shared.HYPE_MAPPINGS, def('hype_placement').properties.mapping.enum],
+    ['theme_hype.agreement', shared.HYPE_AGREEMENTS, def('theme_hype').properties.agreement.enum],
   ]
   for (const [name, ts, json] of pairs) assert.deepEqual([...ts], json, `${name}: the TypeScript list and the JSON Schema enum differ`)
   assert.equal(schema.properties.schema_version.const, shared.THEME_BOARD_SCHEMA_VERSION)
@@ -213,6 +216,59 @@ check('each kind of damage the screen could not survive is refused', () => {
   assert.ok(errorsOf(flood).length <= 40, 'the error list is bounded however broken the file is')
 })
 
+// The fixture stays in the older shape on purpose (a board written before this rule must still be read), so
+// the combined one is built here: Gartner's chart and one survey place the same technology.
+const combinedFixture = () => {
+  const b = fixture()
+  const ref = b.hype_cycle_reference
+  const chart = ref.placements[0]
+  Object.assign(chart, { reading_id: 'gartner-row', stage_in_source: 'Drawn at the Peak', mapping: 'own_hype_cycle', phase: 'peak_of_inflated_expectations', position: 'mid' })
+  ref.reports.find((r: any) => r.report_id === chart.report_id).kind = 'hype_cycle'
+  ref.reports.push({
+    report_id: 'survey', title: 'Example survey', publisher: 'Example Firm', published: '2026-09', url: 'https://www.example.com/report', access: 'public',
+    kind: 'maturity_survey', scale: 'adoption_steps', scale_note: 'Five adoption steps, mapped by the reviewed table.',
+  })
+  ref.placements.push({
+    ...chart, reading_id: 'survey-row', stage_in_source: '4 of 5, scaling', mapping: 'translated', scale_step: 'scaling', phase: 'slope_of_enlightenment', position: 'mid',
+    time_to_plateau: 'not_stated', report_id: 'survey', evidence: 'publisher_page', source_name: 'Example Firm', url: 'https://www.example.com/page', published: '2026-09',
+  })
+  const peak = { phase: 'peak_of_inflated_expectations', position: 'mid' }
+  b.themes[0].hype_cycle = {
+    ...peak, basis: 'combined', reading_refs: ['gartner-row', 'survey-row'], own_reading: { ...peak, position: 'late' },
+    range: { low: peak, high: { phase: 'slope_of_enlightenment', position: 'mid' } }, agreement: 'mixed', rationale: 'Two firms and our own reading, worked out by the fixed rule.',
+  }
+  return b
+}
+
+check('a combined hype-cycle position: both gates accept it, and the reader keeps every firm and our own vote', () => {
+  const raw = combinedFixture()
+  const file = path.join(tmp('theme-combined-'), 'board.json')
+  fs.writeFileSync(file, JSON.stringify(raw))
+  const gate = spawnSync('python3', ['-B', path.join(repoRoot, 'scripts', 'validate_theme_board.py'), file], { encoding: 'utf8' })
+  assert.equal(gate.status, 0, `the publish gate refused it: ${gate.stdout}`)
+  const r = shared.parseThemeBoard(raw)
+  assert.ok(r.ok, `the reader refused a board the publish gate accepts: ${JSON.stringify(!r.ok && r.errors)}`)
+  if (!r.ok) return
+  assert.deepEqual(r.board.themes[0].hype_cycle, raw.themes[0].hype_cycle)
+  const rows = r.board.hype_cycle_reference.placements.filter((p) => p.reading_id)
+  assert.deepEqual(rows.map((p) => [p.reading_id, p.stage_in_source, p.mapping]), [['gartner-row', 'Drawn at the Peak', 'own_hype_cycle'], ['survey-row', '4 of 5, scaling', 'translated']])
+  assert.equal(r.board.hype_cycle_reference.reports.at(-1)?.scale_note, 'Five adoption steps, mapped by the reviewed table.')
+  const damaged: [string, (b: any) => void, RegExp][] = [
+    ['a reading the board does not list', (b) => { b.themes[0].hype_cycle.reading_refs = ['ghost-row'] }, /unknown reading ghost-row/],
+    ['no readings at all', (b) => { b.themes[0].hype_cycle.reading_refs = [] }, /must name the readings/],
+    ['no vote of our own', (b) => { delete b.themes[0].hype_cycle.own_reading }, /own_reading: must be an object/],
+    ['half a range', (b) => { delete b.themes[0].hype_cycle.range.high }, /range\.high: must be an object/],
+    ['an unknown agreement', (b) => { b.themes[0].hype_cycle.agreement = 'unanimous' }, /agreement: must be one of/],
+    ['one technology placed twice with nothing to tell the rows apart', (b) => { delete b.hype_cycle_reference.placements.at(-1).reading_id }, /duplicate technology/],
+    ['two rows under one id', (b) => { b.hype_cycle_reference.placements.at(-1).reading_id = 'gartner-row' }, /duplicate reading/],
+  ]
+  for (const [name, damage, expected] of damaged) {
+    const b = combinedFixture()
+    damage(b)
+    assert.ok(errorsOf(b).some((e) => expected.test(e)), `${name}: expected ${expected}, got ${JSON.stringify(errorsOf(b).slice(0, 3))}`)
+  }
+})
+
 check('blank text: whatever the serve gate refuses, the publish gate refuses first', () => {
   // The Python validator decides what is published; this contract decides what is shown, and it refuses
   // the WHOLE board on one bad field. So a blank the validator lets through would take every theme off
@@ -227,10 +283,10 @@ check('blank text: whatever the serve gate refuses, the publish gate refuses fir
       if (!seen.has(shape)) { seen.add(shape); leaves.push(at) }
     }
   }
-  walk(fixture(), [])
+  walk(combinedFixture(), [])
   const refusedAtServe: { where: string; board: unknown }[] = []
   for (const at of leaves) for (const blank of ['', '   ']) {
-    const b = fixture()
+    const b = combinedFixture()
     let parent: any = b
     for (const k of at.slice(0, -1)) parent = parent[k]
     parent[at[at.length - 1]] = blank

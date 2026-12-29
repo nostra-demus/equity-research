@@ -7,6 +7,7 @@ It is a reading of other people's published views, consolidated. It is not the e
 - Data file: `screener/themes/board.json` (one file, rewritten whole on each refresh).
 - Schema: `frameworks/screener/theme_board.schema.json`.
 - Trusted list: `frameworks/screener/theme_sources.json`.
+- Hype-cycle scales: `frameworks/screener/hype_scales.json` (how each firm's own words map to our five phases, §7).
 - Checker: `scripts/validate_theme_board.py` (run before every publish; a board that fails is not published).
 - Producer: `/screener:themes` (`.claude/commands/screener/themes.md`).
 - Reader: the cockpit, through the server. The UI never reads agent prose.
@@ -82,17 +83,26 @@ Each theme lists observable developments that would weaken or break it (§8, §1
 
 Every theme is plotted on the five phases of the technology hype cycle: Innovation Trigger → Peak of Inflated Expectations → Trough of Disillusionment → Slope of Enlightenment → Plateau of Productivity. The chart is a second angle on the same theme: how far the story has run.
 
-**The reference.** `hype_cycle_reference` records the latest Gartner Hype Cycle reports and the placements that can be read for free. Gartner's full charts are for subscribers. So a placement is one of:
+It is **our own hype cycle**: a best guess worked out from every reputable firm that says something free about how far a technology or a story has come, plus our own reading. It is not Gartner's chart, and the screen says so.
 
-- `evidence: gartner_page` — read on a free gartner.com page; or
-- `evidence: secondary_report` — a dated third-party description of Gartner's chart. It is shown as "reported by <source>, unverified" (§5).
+**The readings.** `hype_cycle_reference.reports` lists the firms' publications; `placements` holds one row per firm per subject. A row records what the firm itself said (`stage_in_source`, with its number), where it was read, and where that lands on our five phases. Firms worth checking at every refresh, all with free material:
 
-Never state a Gartner placement from memory. If no free evidence places a technology, it is not in the reference.
+| What they publish (`kind`) | Firms |
+| --- | --- |
+| Hype-cycle charts (`hype_cycle`) | Gartner. Its charts are for subscribers, so use its free releases and articles (gartner.com, gartner.co.jp), the copies its clients officially offer to the public, and dated write-ups. |
+| Maturity scores and adoption surveys (`maturity_survey`) | McKinsey (Technology Trends Outlook, State of AI), BCG, PwC, Forrester, HFS Research, Capgemini, InfoQ, IoT Analytics, Roland Berger, Deloitte, KPMG, ABI Research |
+| Technology radars (`technology_radar`) | Munich Re and ERGO, Thoughtworks, DHL |
+| Investor surveys and holdings (`market_positioning`) | Bank of America fund manager surveys, Natixis, Morgan Stanley and Goldman Sachs prime brokerage, Citi, the Federal Reserve's market-contact survey, the CFTC's futures positions |
+| Data that test a story (`data_check`) | Central banks and statistics offices, Bank of America Institute card data, PwC's media outlook |
 
-**Placing a theme.**
+- A row is `gartner_page` (read on Gartner's own site), `publisher_page` (read on the firm's own site) or `secondary_report` (a dated description or copy hosted by someone else, shown as "reported by <source>, unverified", §5).
+- Never state a placement from memory, never log in, never use a leaked copy. If a firm says nothing about a theme, it has no row for it. Do not stretch a reading to a theme it is not about.
+- A reading is at most 400 days old.
+- Write the firm's name the same way everywhere (`publisher`): one firm has one vote, whichever of its offices or reports it came from.
 
-- `basis: gartner` — only when the theme **is** a technology Gartner places (physical AI, AI agents, generative AI). The theme copies that entry's phase and position, and names it in `gartner_ref`.
-- `basis: inference` — for every other theme, including every theme that is not a technology (interest rates, gold, India). This is the engine's own read of where the investor story stands. It is **not Gartner's view** and the screen says so. It may name a related Gartner entry in `gartner_ref` as context. Use this rubric and say in `rationale` which line applied and on what evidence:
+**Translating a firm's words.** Only Gartner draws a hype cycle. Every other firm uses its own scale, and `frameworks/screener/hype_scales.json` fixes what each step of each scale means on our curve. The report names the `scale` and says in `scale_note`, in one plain sentence, how it maps; the row names the `scale_step`. The checker refuses any other position. Changing that file moves themes without new evidence, so it is a reviewed code change. A survey of how many companies use something says how far it has come, never that people are let down by it, so those scales cannot show a trough.
+
+**Our own reading** (`own_reading`) is one vote among the firms, read from the investor sources with this rubric:
 
 | Phase | The investor story looks like this |
 | --- | --- |
@@ -103,6 +113,17 @@ Never state a Gartner placement from memory. If no free evidence places a techno
 | Plateau of Productivity | Sources treat it as a settled background fact. Few argue about it. |
 
 `position` is `early`, `mid` or `late` inside the phase. Use `mid` unless the evidence says otherwise.
+
+**Working out the position** (`basis: combined`). The curve is 15 slots: five phases, each early, mid and late.
+
+1. `reading_refs` names the readings used. Once a theme uses one firm's reading of a subject, it must use every firm's reading of that subject, so a firm that disagrees cannot be left out. Each firm is then reduced to one slot. If it has several readings of the theme, take the middle one; its own hype-cycle chart outranks its other scales.
+2. A firm that drew the theme on a hype-cycle chart counts twice. Every other firm counts once. Our own reading counts once.
+3. The position is the slot where half the votes are reached, counting from the start of the curve. It is never an average: a firm at the peak and a firm on the slope would average out to a trough neither of them described. A tie takes the earlier slot, because saying a story has matured needs more proof than saying it has not.
+4. `range` is the earliest and the latest vote, ours included. `agreement` is `single` when only one firm places the theme; otherwise `agree` (3 slots apart or fewer), `mixed` (4 to 6) or `split` (more).
+
+`scripts/validate_theme_board.py` repeats this sum and refuses a board that differs. To move a theme, bring a new reading. `rationale` says in one or two plain sentences what drove the result and which firm disagrees most.
+
+`basis: inference` is for a theme no firm places: the position is our own reading alone and the screen says so. `basis: gartner` is the older form (one Gartner entry copied through `gartner_ref`); it still validates, and new boards do not use it.
 
 ## 8. Writing standard
 

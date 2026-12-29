@@ -6,7 +6,7 @@ import type { ProviderParityCanaryStatus } from '../lib/api'
 import { captureAskOpener } from '../lib/askFocus'
 import { decisionColor, fmtAgo, fmtMinutes, nextSweepLabel, resetIn, resolveVerdict, usageColor, usageLabel } from '../lib/format'
 import { plainKind } from '../lib/plain'
-import { EngineStatusPill, stuckUpdateNote } from './EngineStatus'
+import { EngineStatusPill, upkeepNote } from './EngineStatus'
 import { todayOutcomeCopy } from './screener/pipelineDiagnosticsView'
 import { ThemeToggle } from './ThemeToggle'
 import { RunHistory } from './RunHistory'
@@ -831,16 +831,16 @@ function StatusMenu({ screenerMode, showScanner, showBridge, onOpenPerformance }
   const backlog = status?.backlog?.count ?? 0
   const bad = health === 'engine-offline' || health === 'your-network' || health === 'session-expired'
   const updating = health === 'updating'
-  // The whole outside-the-menu signal for a stuck release: this dot turns red. Not the accent colour —
+  // The whole outside-the-menu signal for our own upkeep: this dot turns red. Not the accent colour —
   // --good IS the accent in every theme, so that would look the same as healthy.
-  const updateStuck = useStore((s) => s.health === 'online' && stuckUpdateNote(s.deploymentLag) !== null)
+  const needsUpkeep = useStore((s) => upkeepNote(s) !== null)
   return (
     <BarMenu
       alert={bad || backlog > 0}
       closeOnNavigation
       title="Engine, provider and background scanner status"
       label={<>
-        <span className={`barmenu__dot${bad || updateStuck ? ' is-bad' : updating ? ' is-updating' : ''}`} />
+        <span className={`barmenu__dot${bad || needsUpkeep ? ' is-bad' : updating ? ' is-updating' : ''}`} />
         {updating ? 'Updating…' : 'Status'}
         {backlog > 0 && <em>{backlog > 999 ? `${Math.round(backlog / 1000)}k` : backlog}</em>}
       </>}
