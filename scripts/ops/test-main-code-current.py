@@ -188,9 +188,13 @@ for bad in (lambda: checker.judge(github.branch("feature")), lambda: checker.jud
 # The workflow asks on the two events that can change the answer, for code pushes only, and on a timer. It never
 # runs a pull request's own files: every event runs the copy of this script that is on main.
 workflow = (ROOT / ".github" / "workflows" / "main-code-current.yml").read_text(encoding="utf-8")
-for root in mcc.DATA_ROOTS:
-    assert f'- "{root}/**"' in workflow, root
-assert workflow.count('/**"') == len(mcc.DATA_ROOTS) == 4
+# The security scan skips the same pushes, and nothing else.
+scan = (ROOT / ".github" / "workflows" / "codeql.yml").read_text(encoding="utf-8")
+for text in (workflow, scan):
+    for root in mcc.DATA_ROOTS:
+        assert f'- "{root}/**"' in text, root
+    assert text.count('/**"') == len(mcc.DATA_ROOTS) == 4
+assert scan.index("  pull_request:") < scan.index("  push:") < scan.index("paths-ignore:") < scan.index("  schedule:")
 assert "pull_request_target" not in workflow and "ref:" not in workflow
 assert re.search(r'^    - cron: "\d+,\d+,\d+,\d+ \* \* \* \*"$', workflow, re.M), "a missed run must repair itself"
 assert 'workflows: ["CI"]' in workflow and (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8").startswith("name: CI\n")
