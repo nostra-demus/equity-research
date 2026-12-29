@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T01:50:17Z",
+  "generated_at": "2026-12-29T01:57:18Z",
   "inbox": [
     {
       "inbox_id": "INB-20261229-081",
@@ -837,6 +837,55 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-115",
+      "headline": "American Airlines suspends Cuba flights through the New Year after US strikes",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/business/aviation/american-airlines-suspends-cuba-flights-through-the-new-year-after-us-strikes-20061804.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T01:43:00Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "American Airlines is suspending flights to Cuba due to geopolitical instability, impacting operational capacity and revenue.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "American Airlines is suspending flights to Cuba due to geopolitical instability, impacting operational capacity and revenue.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "American Airlines",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1911,55 +1960,6 @@
       "companies": [
         {
           "name": "Ocean Power Technologies, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-050",
-      "headline": "Azitra, Inc. Receives Notice of Non-Compliance from NYSE American",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/azitra-inc-receives-notice-non-compliance-nyse-american",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T00:08:40Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "The company received a non-compliance notice from the NYSE, which poses a risk to its listing status.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 84,
-      "triage_reason": "The company received a non-compliance notice from the NYSE, which poses a risk to its listing status.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Azitra, Inc.",
           "ticker": null,
           "listing_country": "US"
         }
@@ -370269,9 +370269,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 800,
-    "news_picked_today": 127,
-    "news_dropped_today": 431
+    "news_seen_today": 823,
+    "news_picked_today": 132,
+    "news_dropped_today": 449
   },
   "book_momentum": {
     "live_count": 8,
