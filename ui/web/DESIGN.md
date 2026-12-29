@@ -136,6 +136,7 @@ merging.**
 | `src/components/screener/{EventRail,EventDetail,ThemesView,FeedFilters,CompanyView,LiveFeed,PulseMap,SendToResearchMenu}.tsx` | the wire's organs — screener-named for history, cross-swarm in effect | screener, commodity |
 | `src/lib/{dedup,scope,taxonomy,themes,wire}.ts` | wire data plumbing: dedup clusters, event scope, taxonomy, theme grouping, wire config | screener, commodity |
 | `src/components/screener/{ThemeDesk,ThemeReader,HypeCycleView,HypePlot,HypeReadings,SectorMap,AgreementBar,PriceOutlook,LeadingCompanies,ThemeSourcesView}.tsx` + `themedesk.css`, `src/lib/{themeDesk,hypeCurve,hypeReadings,sectorMap,priceOutlook,leadingCompanies}.ts`, `ui/shared/theme-board.ts` | the themes desk (§10) — for any swarm whose manifest declares `theme_board:`: the front page of a flow swarm, the Themes tab of a swarm on the wire surface | screener, commodity |
+| `src/components/answer/*` — `AnswerStage`, `PriceTrack`, `DecisionParts` + `answer.css`, `src/lib/answer.ts` | the answer page: what the engine decided about one company or commodity, and the price line every scenario sits on | every run swarm (research, commodity) |
 | `src/components/RunParts.tsx` + `src/styles/run-parts.css`, `src/lib/runPopup.ts` | what every run popup is made of: provider and model choice, cost and time, plan usage, and their wording | all swarms, desktop and phone |
 | `src/components/{RunPopup,LaunchConfirm,ResumeConfirm}.tsx` | the popup shell, and the two dialogs that use it: a new run and a continued one | all swarms |
 | `src/components/CommandBar.tsx` | top bar: swarm switcher, theme toggle, status | all swarms |
@@ -430,3 +431,17 @@ Agreed on 2026-12-29 after a sweep of every screen. Each rule names the screen t
   says how many more are below. Cutting text in half is not a layout.
 - **One class name, one owner.** Every stylesheet is on the page at once, so a name used in two files mixes
   two designs. `lib/styleClashes.test.ts` fails the build on it.
+- **Open on the answer.** Picking a company or a commodity opens the call, not the diagram of how it was made.
+  The page reads top to bottom: the verdict and its reason, the prices on one line, what each check found,
+  the biggest risk, and what to look at next. How it ran is a tab beside it, and it comes up by itself only
+  while a run is under way. (`AnswerStage`, `effectiveResearchView`.) A run with no call yet says so in one
+  line and shows the diagram.
+- **A price range is a line, not a list of numbers.** Floor, likely value, ceiling and today's price sit on
+  one scale, each with its chance. Labels that would touch move to their own row; none is dropped, and a
+  price outside the range is drawn outside it. (`PriceTrack`, `pricePicture`, `placeLabels`.)
+- **Draw only what was measured.** A finding is For, Mixed or Against, so it is one of three places. A force
+  on a commodity has a direction and no size, so every bar has the same length. Never let a longer bar
+  suggest a number that nobody recorded. "Not checked" is its own state, never "Mixed".
+- **One call, one wording.** The tile, the page and the report read the call from the same field after the
+  second look has been applied. Two screens that disagree about one call are a bug in the data path, not in
+  the label. (`resolveDisplayFields`.)

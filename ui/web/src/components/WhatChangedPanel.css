@@ -124,13 +124,6 @@
 .wc__chip[data-tone='better'] { color: var(--accent-bright); }
 .wc__chip[data-tone='worse'] { color: var(--bad); }
 .wc__chip[data-tone='call'] { color: var(--conv-warn); border-color: var(--conv-warn); }
-/* first_version has nothing to open. A control that LOOKS pressable and isn't teaches the user the panel
-   is broken — so it renders as a plain span with no hover, no press, no pointer. */
-.wc__chip--inert { cursor: default; }
-@media (hover: hover) and (pointer: fine) {
-  .wc__chip--inert:hover { border-color: var(--hairline); color: var(--text-faint); }
-}
-.wc__chip--inert:active { transform: none; }
 
 /* Reduced motion: drop the movement, keep the truthful end state. */
 @media (prefers-reduced-motion: reduce) {

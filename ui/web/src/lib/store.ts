@@ -6,7 +6,7 @@ import { api, ensureMode, EXACT_DECISION_LAUNCH_CONTRACT, isQueuedLaunchResponse
 import type { ArchiveQuery, FeedFacets, SearchCursor } from './api'
 import { downstreamCascade, type CascadeNode } from './cascade'
 import { moduleLabel, preferRunRoot, resolveVerdict } from './format'
-import { coerceViewForWebgl, isPersistableView, isResearchView, normalizeStoredView, type ResearchView } from './researchView'
+import { coerceViewForWebgl, isResearchView, isRunView, storedRunView, type ResearchView, type RunView } from './researchView'
 import { isNewerVersion, reloadIfUnnoticed, reloadNow, takeSavedPlace, watchPresence, type Place } from './freshVersion'
 import type { WatchMessagesRead, WatchRowInput, WatchlistRead } from './types'
 import { displayHeadline, originalHeadline, plainRoute, plainStage } from './plain'
@@ -121,13 +121,11 @@ function saveRead(s: Set<string>): void {
   try { localStorage.setItem(READ_KEY, JSON.stringify([...s].slice(-4000))) } catch {}
 }
 
-// The research stage's renderer: the 3D globe (default) or the flat 2D constellation. A per-browser
-// presentation preference like the theme — persisted to localStorage, never leaves the machine. The flat
-// constellation is the default; the globe is an explicit choice and is remembered once made. init()
-// coerces a stored 'globe' back to 'constellation' when WebGL is unavailable (no strand).
+// How the map of checks is drawn: flat, or wrapped on a globe. A per-browser presentation preference like the
+// theme, kept in localStorage. init() coerces a stored 'globe' back to flat when WebGL is unavailable.
 const VIEW_KEY = 'nsw.researchView'
-function loadView(): ResearchView {
-  try { return normalizeStoredView(localStorage.getItem(VIEW_KEY)) } catch { return 'constellation' }
+function loadRunView(): RunView {
+  try { return storedRunView(localStorage.getItem(VIEW_KEY)) } catch { return 'constellation' }
 }
 // One-time, cached WebGL capability probe (a context creation, immediately released). The globe needs it;
 // the toggle disables the Globe option and we coerce away from it when this is false.
@@ -765,6 +763,8 @@ interface State {
   runStream: StreamRow[]
   coreBloom: boolean
   decision: any | null
+  /** the picked subject's call is being read, so an empty `decision` does not yet mean there is none */
+  decisionLoading: boolean
   runRoot: string | null
   scRailFullScreen: boolean
   toggleRailFullScreen: () => void
@@ -855,8 +855,10 @@ interface State {
   // first entry instead of flashing "no subjects yet" before the list resolves.
   swarmSubjectsLoading: boolean
   loadSwarmSubjects: (swarmId: string) => Promise<void>
-  // research stage renderer: the 3D globe (default) or the flat 2D constellation. Persisted.
+  // what the stage shows (lib/researchView.ts). Not persisted: every visit lands on the answer.
   researchView: ResearchView
+  /** how the map of checks is drawn, flat or globe: the one view choice kept between visits */
+  runView: RunView
   // ---- watchlist (the research stage's third view) ----
   watchlist: WatchlistRead | null
   watchlistLoading: boolean
@@ -1957,6 +1959,7 @@ export const useStore = create<State>((set, get) => ({
   runStream: [],
   coreBloom: false,
   decision: null,
+  decisionLoading: false,
   runRoot: null,
   scRailFullScreen: false,
   toggleRailFullScreen: () => set((s) => ({ scRailFullScreen: !s.scRailFullScreen })),
@@ -2039,7 +2042,8 @@ export const useStore = create<State>((set, get) => ({
   swarmSubjectList: [],
   swarmSubjectRuns: {},
   swarmSubjectsLoading: false,
-  researchView: loadView(),
+  researchView: 'answer',
+  runView: loadRunView(),
   watchlist: null,
   watchlistLoading: false,
   watchlistError: null,
@@ -2156,7 +2160,7 @@ export const useStore = create<State>((set, get) => ({
     // a previously-persisted 'globe' back to the flat constellation so a no-WebGL browser is never stranded.
     const webglOK = detectWebGL()
     // Coerce ONLY a globe view — a stored 'watchlist' must survive a WebGL-less browser.
-    set({ webglOK, researchView: coerceViewForWebgl(get().researchView, webglOK) })
+    set({ webglOK, researchView: coerceViewForWebgl(get().researchView, webglOK), runView: coerceViewForWebgl(get().runView, webglOK) })
     // Resolve live/static FIRST — independent of the heavy company data — and start the engine heartbeat
     // immediately in live mode. The heartbeat (not these data loads) owns `connected`/`health`, so a slow
     // or failing /api/swarm or /api/tickers can no longer pin the whole UI at "connecting"/"offline".
@@ -2253,7 +2257,12 @@ export const useStore = create<State>((set, get) => ({
     chatPendingBaseline = null
     chatAbort?.abort(); chatAbort = null // a new subject → drop any in-flight chat + its thread
     // the completion plan is per-subject disk truth — never let a previous subject's plan survive a switch
-    set({ selectToken: token, requestedResearchRun: isResearch ? runRoot ?? null : null, selectedTicker: t, constellationSwarm: sw, dataStatus: null, dataLoading: isResearch, dataScan: null, nodeRuntime: {}, decision: null, runRoot: null, reports: { memo: false, thesis: false, dossier: false }, moduleReports: {}, coreBloom: false, selectedNodeKey: null, runStream: [], activeRuns, openOutput: null, thesisPlan: null, thesisPlanExecution: null, thesisPlanOpen: false, thesisPlanError: null, intake: null, dataNeeds: null, whatChanged: null, whatChangedOpen: false, intakeFocusKeys: new Set(), intakePlanKeys: new Set(), intakeAnalyzing: false, runActivity: {}, thesisPlanIntake: null, liveQuote: null, liveQuoteAt: null, launchConfirm: null, launchPending: get().launchPending?.selection ? null : get().launchPending, readinessGate: null, readinessGateQueue: [], readinessRecovery: {}, ...CHAT_RESET })
+    set({ selectToken: token, requestedResearchRun: isResearch ? runRoot ?? null : null, selectedTicker: t, constellationSwarm: sw, dataStatus: null, dataLoading: isResearch, dataScan: null, nodeRuntime: {}, decision: null, decisionLoading: true, runRoot: null, reports: { memo: false, thesis: false, dossier: false }, moduleReports: {}, coreBloom: false, selectedNodeKey: null, runStream: [], activeRuns, openOutput: null, thesisPlan: null, thesisPlanExecution: null, thesisPlanOpen: false, thesisPlanError: null, intake: null, dataNeeds: null, whatChanged: null, whatChangedOpen: false, intakeFocusKeys: new Set(), intakePlanKeys: new Set(), intakeAnalyzing: false, runActivity: {}, thesisPlanIntake: null, liveQuote: null, liveQuoteAt: null, launchConfirm: null, launchPending: get().launchPending?.selection ? null : get().launchPending, readinessGate: null, readinessGateQueue: [], readinessRecovery: {}, ...CHAT_RESET })
+    // Read beside the graph, not after it: the answer is the first thing a person sees, and it waits for
+    // neither the map of checks nor the document scan. An explicit runRoot (a run-history pick) loads THAT
+    // run's decision, so the manifest and the call on screen stay on the same run.
+    const decisionRead = api.decision(t, isResearch ? undefined : sw, isResearch ? runRoot : undefined).catch(() => null)
+      .then((decision) => { if (get().selectToken === token) set({ decision, decisionLoading: false }) })
     let graph: SwarmGraph
     try {
       graph = isResearch ? await api.swarm(t) : await api.swarmGraph(sw, t)
@@ -2290,15 +2299,7 @@ export const useStore = create<State>((set, get) => ({
     // AFTER the manifest set runRoot: the version delta must target the run the banner is about to show,
     // not whatever run resolving the bare ticker would pick.
     if (isResearch) void get().refreshWhatChanged()
-    try {
-      // honor the run-history pick: an explicit runRoot loads THAT run's decision (not the standing run's),
-      // so the manifest and the decision banner stay on the same run instead of mixing an older verdict in.
-      const decision = await api.decision(t, isResearch ? undefined : sw, isResearch ? runRoot : undefined)
-      if (get().selectToken !== token) return
-      set({ decision })
-    } catch {
-      if (get().selectToken === token) set({ decision: null })
-    }
+    await decisionRead
     // AFTER the decision: the live price is only meaningful next to the call it re-bases, and forcing
     // past the TTL is right here because the ticker just changed (the cached price is another company's).
     if (isResearch) void get().refreshLiveQuote(true)
@@ -2823,10 +2824,10 @@ export const useStore = create<State>((set, get) => ({
   // the morph target, which the scene animates as one continuous wrap/unwrap. No renderer swap.
   setResearchView: (v) => {
     if (v === 'globe' && !get().webglOK) return // never strand into a view WebGL can't render
-    // The watchlist is a destination, not a home — see isPersistableView. Selecting it leaves the
-    // remembered stage view alone, so a reload returns you to the constellation or globe you were on.
-    try { if (isPersistableView(v)) localStorage.setItem(VIEW_KEY, v) } catch {}
     set({ researchView: v })
+    if (!isRunView(v)) return
+    set({ runView: v })
+    try { localStorage.setItem(VIEW_KEY, v) } catch {}
   },
 
   setWatchlistShowArchived: (v) => set({ watchlistShowArchived: v }),
@@ -5317,7 +5318,7 @@ export const useStore = create<State>((set, get) => ({
       dataScanRequest = null
       set({
         constellationSwarm: to, selectedTicker: null, graph: null, nodesByKey: new Map(),
-        dataStatus: null, dataLoading: false, dataScan: null, nodeRuntime: {}, decision: null, runRoot: null,
+        dataStatus: null, dataLoading: false, dataScan: null, nodeRuntime: {}, decision: null, decisionLoading: false, runRoot: null,
         reports: { memo: false, thesis: false, dossier: false }, moduleReports: {}, selectedNodeKey: null,
         readinessGate: null, readinessGateQueue: [], readinessRecovery: {}, ...CHAT_RESET,
       })
@@ -8049,7 +8050,7 @@ function reconcileSelection(get: () => State, set: (p: Partial<State>) => void):
   const sel = get().selectedTicker
   const list = get().tickers
   if (sel && list.length > 0 && !list.some((t) => t.ticker === sel)) {
-    set({ selectedTicker: null, dataStatus: null, dataLoading: false, dataScan: null, decision: null, runRoot: null, nodeRuntime: {}, reports: { memo: false, thesis: false, dossier: false }, moduleReports: {}, selectedNodeKey: null, openOutput: null, readinessGate: null, readinessGateQueue: [], readinessRecovery: {} })
+    set({ selectedTicker: null, dataStatus: null, dataLoading: false, dataScan: null, decision: null, decisionLoading: false, runRoot: null, nodeRuntime: {}, reports: { memo: false, thesis: false, dossier: false }, moduleReports: {}, selectedNodeKey: null, openOutput: null, readinessGate: null, readinessGateQueue: [], readinessRecovery: {} })
     return sel
   }
   return null

@@ -1,57 +1,54 @@
-// The research stage's view preference (lib/researchView.ts).
-//
-// These functions replace a one-liner that silently swallowed cross-company values, so the cases that
-// matter are the ones the old code got wrong: destinations never becoming the next landing page, and
-// non-WebGL views surviving a browser without WebGL. Run: npx tsx src/lib/researchView.test.ts
+// What the stage shows (lib/researchView.ts). The cases that matter are the ones that went wrong before:
+// a list becoming the next landing page, and a browser without WebGL throwing people out of a view that
+// needs none. Run: npx tsx src/lib/researchView.test.ts
 import assert from 'node:assert/strict'
-import { coerceViewForWebgl, effectiveResearchView, isPersistableView, normalizeStoredView } from './researchView'
+import { coerceViewForWebgl, effectiveResearchView, isResearchView, isRunView, storedRunView, type ResearchView } from './researchView'
 
 let passed = 0
 function check(name: string, fn: () => void): void {
   try { fn(); passed++; console.log('  ok ', name) } catch (e) { console.error('  FAIL', name); console.error('   ', e); process.exitCode = 1 }
 }
+const ALL: ResearchView[] = ['answer', 'constellation', 'globe', 'watchlist', 'portfolio', 'tasks']
+const research = { isResearch: true, hasAnswer: true, runView: 'constellation' as const }
 
-check('the two canvas stage views round-trip through storage', () => {
-  assert.equal(normalizeStoredView('constellation'), 'constellation')
-  assert.equal(normalizeStoredView('globe'), 'globe')
-})
-
-check('the watchlist is never restored as a landing view', () => {
-  // it is a destination, not a home — restoring it made a list the app's home screen for anyone who
-  // opened it once, instead of the company they were actually working on
-  assert.equal(normalizeStoredView('watchlist'), 'constellation')
-  assert.equal(isPersistableView('watchlist'), false, 'so it is never written in the first place')
-  assert.equal(normalizeStoredView('tasks'), 'constellation')
-  assert.equal(isPersistableView('tasks'), false, 'the shared task board is a destination too')
-  assert.equal(isPersistableView('constellation'), true)
-  assert.equal(isPersistableView('globe'), true)
-})
-
-check('nothing stored, or junk, opens on the flat constellation', () => {
-  // the globe is the same scene wrapped onto a sphere and the costlier one to paint; it is remembered
-  // once chosen, but it is not what a first visit lands on
-  for (const junk of [null, undefined, '', 'GLOBE', 'nonsense', 42, {}]) {
-    assert.equal(normalizeStoredView(junk as unknown), 'constellation', String(junk))
+check('flat or globe is remembered, and nothing else is', () => {
+  assert.equal(storedRunView('globe'), 'globe')
+  for (const other of ['constellation', 'answer', 'watchlist', 'portfolio', 'tasks', null, undefined, '', 'GLOBE', 42, {}]) {
+    assert.equal(storedRunView(other), 'constellation', String(other))
   }
-  assert.equal(normalizeStoredView('globe'), 'globe', 'an explicit choice is still honoured')
+  assert.deepEqual(ALL.filter(isRunView), ['constellation', 'globe'])
 })
 
-check('no WebGL coerces the globe away — and ONLY the globe', () => {
+check('every view is known by name, and junk is not', () => {
+  assert.ok(ALL.every(isResearchView))
+  for (const junk of [null, undefined, 'ANSWER', 'run', 3]) assert.equal(isResearchView(junk), false)
+})
+
+check('no WebGL takes away the globe, and only the globe', () => {
   assert.equal(coerceViewForWebgl('globe', false), 'constellation')
-  assert.equal(coerceViewForWebgl('watchlist', false), 'watchlist', 'the bug this replaces: the watchlist was stolen on every boot')
-  assert.equal(coerceViewForWebgl('constellation', false), 'constellation')
+  for (const view of ALL.filter((v) => v !== 'globe')) assert.equal(coerceViewForWebgl(view, false), view)
+  for (const view of ALL) assert.equal(coerceViewForWebgl(view, true), view)
 })
 
-check('with WebGL present nothing is coerced', () => {
-  for (const v of ['globe', 'constellation', 'watchlist'] as const) assert.equal(coerceViewForWebgl(v, true), v)
+check('a finished call opens on its answer', () => {
+  assert.equal(effectiveResearchView('answer', research), 'answer')
+  assert.equal(effectiveResearchView('answer', { ...research, isResearch: false }), 'answer', 'a commodity call too')
 })
 
-check('a non-research swarm falls back rather than rendering an empty stage', () => {
-  assert.equal(effectiveResearchView('watchlist', false), 'constellation')
-  assert.equal(effectiveResearchView('watchlist', true), 'watchlist')
-  assert.equal(effectiveResearchView('tasks', false), 'constellation')
-  assert.equal(effectiveResearchView('tasks', true), 'tasks')
-  assert.equal(effectiveResearchView('globe', false), 'globe', 'the globe is shared by every constellation swarm')
+check('without an answer the map of checks shows, flat or globe as last chosen', () => {
+  assert.equal(effectiveResearchView('answer', { ...research, hasAnswer: false }), 'constellation')
+  assert.equal(effectiveResearchView('answer', { ...research, hasAnswer: false, runView: 'globe' }), 'globe')
+  for (const view of ALL.filter((v) => v !== 'answer')) {
+    assert.equal(effectiveResearchView(view, { ...research, hasAnswer: false }), view, 'every other view stands without one')
+  }
+})
+
+check('a research list never leaves another swarm with an empty stage', () => {
+  for (const view of ['watchlist', 'portfolio', 'tasks'] as const) {
+    assert.equal(effectiveResearchView(view, research), view)
+    assert.equal(effectiveResearchView(view, { ...research, isResearch: false }), 'answer')
+    assert.equal(effectiveResearchView(view, { isResearch: false, hasAnswer: false, runView: 'globe' }), 'globe')
+  }
 })
 
 console.log(`\nresearchView.test.ts: ${passed} passed`)
