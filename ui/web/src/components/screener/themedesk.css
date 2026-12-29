@@ -265,6 +265,17 @@
 .hype__key { flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; display: inline-grid; place-items: center; font: 600 10.5px/1 var(--font-mono); border: 2px solid var(--accent); }
 .hype__key--gartner { background: var(--accent); color: var(--accent-ink); }
 .hype__key--inference { background: var(--hype-surface, var(--bg)); color: var(--text); }
+/* Our own hype cycle: the look says how sure a place is. Solid = the firms agree, ring = they differ,
+   dashed ring = one firm or none places it. Fill and line carry it, never colour alone. */
+.hype__key--agree { background: var(--accent); color: var(--accent-ink); }
+.hype__key--differ { background: var(--hype-surface, var(--bg)); color: var(--text); }
+.hype__key--thin { background: var(--hype-surface, var(--bg)); color: var(--text-muted); border-style: dashed; border-color: var(--text-muted); }
+.hype__rangekey { flex-shrink: 0; width: 30px; height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--accent) 42%, transparent); }
+.hype__legend strong { font-weight: var(--type-weight-semibold); color: var(--text); }
+.hype__facts { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 0; }
+.hype__facts > div { min-width: 120px; padding: 10px 14px; border-radius: var(--r-md); border: 1px solid var(--hairline); background: var(--surface-1); }
+.hype__facts dt { font-size: var(--type-sm); letter-spacing: 0.4px; text-transform: uppercase; color: var(--text-faint); }
+.hype__facts dd { margin: 2px 0 0; font: var(--type-weight-metric) 22px/1.2 var(--font-mono); color: var(--text); }
 .hype__key--current { box-shadow: 0 0 0 2px var(--hype-surface, var(--bg)), 0 0 0 4px var(--accent-glow); background: var(--accent); color: var(--accent-ink); }
 .hype__key--other { background: var(--hype-surface, var(--bg)); color: var(--text-muted); border-width: 1.5px; border-color: var(--hairline-strong); }
 .hype__plotroot { position: relative; }
@@ -292,6 +303,9 @@
 }
 .hype__marker--gartner { background: var(--accent); color: var(--accent-ink); }
 .hype__marker--inference { background: var(--hype-surface, var(--bg)); color: var(--text); }
+.hype__marker--agree { background: var(--accent); color: var(--accent-ink); }
+.hype__marker--differ { background: var(--hype-surface, var(--bg)); color: var(--text); }
+.hype__marker--thin { background: var(--hype-surface, var(--bg)); color: var(--text-muted); border-style: dashed; border-color: var(--text-muted); }
 /* One theme's own section points that theme out: it is the only filled marker, larger, with a ring and a
    "This theme" label above it. Every other theme is a plain hollow marker that opens it. Size, fill and the
    label carry the difference together, so it never rests on colour alone. */
@@ -312,6 +326,8 @@
   border: 6px solid transparent; border-bottom-width: 0; border-top-color: var(--accent);
 }
 .hype__band { fill: var(--accent-wash-soft); }
+/* How far apart the readings of one theme are: a thick stretch of the curve itself, under the thin line. */
+.hype__range { fill: none; stroke: color-mix(in srgb, var(--accent) 42%, transparent); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .hype__phase--current { color: var(--text); }
 .hype__marker:active { transform: scale(0.95); }
 .hype__marker--current:active { transform: none; }
@@ -336,6 +352,23 @@
 .hype__lanegrid ul { list-style: none; margin: 0; padding: 0 2px; display: grid; gap: 1px; justify-items: start; }
 .hype__lanegrid li { display: flex; align-items: center; gap: 6px; min-height: 24px; padding: 2px 6px; border-radius: var(--r-sm); font-size: var(--type-sm); line-height: 1.3; color: var(--text-muted); cursor: default; }
 .hype__techmark { flex-shrink: 0; width: 7px; height: 7px; background: var(--text-faint); transform: rotate(45deg); }
+/* One theme's section: who puts the theme where. A firm is a small dot; our own reading is a hollow one. */
+.hype__voicemark { flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.hype__voice--own .hype__voicemark { background: transparent; border: 1.5px solid var(--accent); }
+.hype__voice { color: var(--text); }
+/* The all-themes view: every firm reading as a dot under the place it lands on. A diamond was drawn on the
+   firm's own hype-cycle chart, a round dot was translated from the firm's own scale, so the shape carries
+   the difference. Pointing at a theme lights the readings that theme was worked out from. */
+.hype__lane--rug .hype__lanelabel { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
+.hype__rugkey { display: inline-flex; align-items: center; gap: 7px; letter-spacing: 0; text-transform: none; color: var(--text-muted); }
+.hype__rug { position: relative; }
+.hype__rugcol { position: absolute; top: 0; display: grid; grid-template-columns: repeat(3, 8px); gap: 2px; transform: translateX(-50%); }
+.hype__rugdot { display: block; width: 8px; height: 8px; border-radius: 50%; background: var(--text-muted); }
+.hype__rugdot--chart { border-radius: 1px; transform: rotate(45deg) scale(0.86); background: var(--text); }
+.hype__rug--pointed .hype__rugdot { opacity: 0.3; }
+.hype__rug--pointed .hype__rugdot--lit { opacity: 1; background: var(--accent); }
+@media (hover: hover) and (pointer: fine) { .hype__rugdot:hover { background: var(--accent-bright); opacity: 1; } }
+.hype__voicepos { color: var(--text-faint); }
 .hype__lanegrid li:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 0; }
 @media (hover: hover) and (pointer: fine) { .hype__lanegrid li:hover { background: var(--surface-2); color: var(--text); } }
 @media (hover: hover) and (pointer: fine) {
@@ -358,6 +391,31 @@
 .hype__phasetitle { display: block; font-size: 12.5px; line-height: 1.35; font-weight: 500; }
 .hype__phasemeta { display: block; margin-top: 2px; font-size: var(--type-sm); color: var(--text-faint); }
 .hype__note { margin: 0 0 10px; max-width: 92ch; font-size: 13px; line-height: 1.6; color: var(--text-muted); }
+/* The 15 places of the curve as a strip (HypeReadings.tsx): tinted from the earliest to the latest reading,
+   with the best guess as the one tall, solid cell. */
+.hrange { display: inline-flex; align-items: center; gap: 3px; height: 12px; vertical-align: middle; }
+.hrange__phase { display: inline-flex; align-items: center; gap: 1px; }
+.hrange__cell { width: 7px; height: 2px; border-radius: 1px; background: var(--hairline-strong); }
+.hrange__cell--in { height: 6px; background: color-mix(in srgb, var(--accent) 50%, transparent); }
+.hrange__cell--best { height: 12px; border-radius: 2px; background: var(--accent); }
+.hype__phasecol .hrange { display: flex; margin-top: 5px; }
+.treader__facts dd.treader__hypecard { display: grid; gap: 8px; justify-items: start; }
+/* How far apart the firms are, as a word beside the phase. */
+.hype__agree { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: var(--r-pill); border: 1px solid var(--hairline-strong); font-size: var(--type-sm); font-weight: var(--type-weight-semibold); letter-spacing: 0.3px; text-transform: uppercase; color: var(--text-muted); white-space: nowrap; }
+.hype__agree--agree { border-color: color-mix(in srgb, var(--good) 45%, transparent); color: var(--good); }
+.hype__agree--split { border-color: transparent; background: var(--warn-wash); color: var(--warn-ink); }
+.hype__agree--single { border-style: dashed; }
+.hype__how { display: block; margin-top: 2px; font-size: var(--type-sm); line-height: 1.4; color: var(--text-faint); }
+.hype__readings td, .hype__readings th { vertical-align: top; }
+.hype__ownrow td, .hype__ownrow th { border-top: 1px dashed var(--hairline-strong); }
+.treader__section p.hype__rule, p.hype__rule { margin: 10px 0 14px; max-width: 92ch; font-size: 12px; line-height: 1.5; color: var(--text-faint); }
+.hype__firms { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0 0 14px; padding: 0; }
+.hype__firms li { display: inline-flex; align-items: center; gap: 7px; padding: 3px 10px; border-radius: var(--r-pill); border: 1px solid var(--hairline); background: var(--surface-1); font-size: 12.5px; color: var(--text); }
+.hype__firms li span { font: 600 11px/1 var(--font-mono); color: var(--text-faint); }
+.hype__fold { margin-top: 8px; border-radius: var(--r-md); border: 1px solid var(--hairline); background: var(--surface-1); }
+.hype__fold > summary { padding: 10px 14px; font-size: 13px; font-weight: var(--type-weight-semibold); color: var(--text); cursor: pointer; }
+.hype__fold > summary:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 1px; border-radius: var(--r-md); }
+.hype__fold > .treader__tablewrap { margin: 0; border: 0; border-top: 1px solid var(--hairline); border-radius: 0 0 var(--r-md) var(--r-md); background: transparent; }
 .hype__reports { margin: 0 0 4px; padding: 0 0 0 18px; font-size: 13px; line-height: 1.7; color: var(--text-muted); }
 
 /* ---------- sources ---------- */
