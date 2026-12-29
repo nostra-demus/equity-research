@@ -1,9 +1,9 @@
 {
   "idea_id": "IDEA-154422e5621e",
-  "idea_version": "IDEAV-1520035f4c1f5752",
-  "idea_version_started_at": "2026-12-28T01:49:50Z",
+  "idea_version": "IDEAV-a0486609986472c9",
+  "idea_version_started_at": "2026-12-29T02:31:14Z",
   "ticker": "AXISBANK",
-  "company": "Axis Bank",
+  "company": "Axis Bank Limited",
   "exchange": "NSE",
   "ticker_verified": false,
   "listing_verified": false,
@@ -11,19 +11,19 @@
   "listing_verification_source": null,
   "direction": "short",
   "pair_with": null,
-  "reason": "A confirmed cybersecurity breach creates immediate reputational risk and potential regulatory scrutiny, even if the bank claims operations are currently unaffected.",
-  "why_now": "The breach was reported on 2026-12-28.",
+  "reason": "Axis Bank has suffered a cybersecurity breach involving AI tools, introducing operational disruption, compliance scrutiny, and potential liability risks despite initial statements of limited impact.",
+  "why_now": "Reports surfaced on December 29, 2026, highlighting an ongoing surge in targeted Indian banking cyber incidents.",
   "conviction": 60,
   "conviction_basis": "pre_edge_proxy",
   "trade_score": 45,
   "trade_score_basis": "event_driven_v3",
   "trade_score_breakdown": {
     "evidence": 14,
-    "impact": 15,
+    "impact": 16,
     "specificity": 7,
     "timing": 10,
     "expression": 0,
-    "corroboration": 0,
+    "corroboration": 7,
     "learning_adjustment": 0
   },
   "trade_readiness": "watch_only",
@@ -32,7 +32,6 @@
     "verified listing",
     "live liquidity",
     "dated catalyst",
-    "independent confirmation",
     "live price, liquidity, and consensus"
   ],
   "learning": {
@@ -49,17 +48,19 @@
   "origin_type": "wire",
   "source_themes": [],
   "source_event_ids": [
-    "EVT-4740443740d7"
+    "EVT-86a029671a63",
+    "EVT-f8dc32c789e4"
   ],
-  "primary_source_event_id": "EVT-4740443740d7",
+  "primary_source_event_id": "EVT-86a029671a63",
   "source_headlines": [
-    "Axis Bank reports cybersecurity breach, says operations, customer services unaffected; joins list of affected lenders"
+    "Axis Bank latest to be hit as hackers gain AI tools",
+    "Axis Bank reports cybersecurity incident, says no impact on operations"
   ],
-  "source_headline": "Axis Bank reports cybersecurity breach, says operations, customer services unaffected; joins list of affected lenders",
-  "source_url": "https://www.livemint.com/companies/news/axis-bank-reports-cybersecurity-breach-says-operations-customer-services-unaffected-joins-list-of-affected-lenders-11798420120292.html",
-  "source_name": "Mint",
+  "source_headline": "Axis Bank latest to be hit as hackers gain AI tools",
+  "source_url": "https://timesofindia.indiatimes.com/business/india-business/axis-bank-latest-to-be-hit-as-hackers-gain-ai-tools/articleshow/137124573.cms",
+  "source_name": "The Times of India (Business)",
   "materiality_max": 87,
-  "newest_source_at": "2026-12-28T01:16:29Z",
+  "newest_source_at": "2026-12-29T01:01:55Z",
   "prior_coverage": {
     "has_run": false,
     "latest_run": null,
@@ -67,8 +68,8 @@
     "data_pool_present": false
   },
   "surfaced_at": "2026-12-28T01:49:50Z",
-  "updated_at": "2026-12-28T01:49:50Z",
-  "decay_at": "2026-12-29T13:16:29Z",
+  "updated_at": "2026-12-29T02:31:14Z",
+  "decay_at": "2026-12-30T13:01:55Z",
   "status": "live",
   "promoted_signal_id": null
 }
