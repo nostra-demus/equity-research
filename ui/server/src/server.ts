@@ -17,6 +17,7 @@ import multipart from '@fastify/multipart'
 import { execa } from 'execa'
 import Fastify, { type FastifyInstance, type FastifyReply, type FastifyRequest } from 'fastify'
 import { z } from 'zod'
+import { startCliUpdates } from './cli-updates'
 import { providerDeployIntentPath, providerDeployPending, readDeploymentStatus } from './deploy-barrier'
 import { readActivity, ACTIVITY_FILTER_KINDS, ACTIVITY_FILTER_STATUSES } from './activity-log'
 import { recordDataChange, syncingState, SYNC_WINDOW_MS } from './data-activity'
@@ -8382,6 +8383,7 @@ async function start() {
     void warmFacets(REPO_ROOT, { archiveDir: NEWS.newsArchiveDir })
     // warm the once-per-process claude CLI probes so the FIRST launch click doesn't pay them (~1-4s)
     void warmLaunchProbes()
+    startCliUpdates()
     // Warm Codex Ask's local feature contract without starting a model turn or spending usage. The cache
     // remains bound to the executable identity, so an in-place CLI update is re-verified on the next Ask.
     if (CHAT.allowedModels.some((model) => model.startsWith('codex:'))) {

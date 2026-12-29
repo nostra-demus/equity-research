@@ -84,6 +84,7 @@ import {
   researchMemoryTaskStatus,
   verifyResearchMemoryBeforeSpawn,
 } from './research-memory'
+import { cliUpdateSettled } from './cli-updates'
 import { acquireProviderRunDeployLease } from './deploy-barrier'
 import { assertPrivatePreparedRunRoot, captureOutputLineageAttempt, settleOutputLineageAttempt } from './evidence-lineage'
 import {
@@ -240,6 +241,7 @@ export async function assertProviderAvailable(
     error.body = { provider, availability: 'unavailable', reason }
     throw error
   }
+  await cliUpdateSettled()
   const availability = await getProviderAdapter(provider).getAvailability({ refresh: true, proofId, profileKey })
   if (availability.available) return
   const error: any = new Error(availability.reason || `${provider} is unavailable in this cockpit runtime.`)
@@ -4494,6 +4496,7 @@ export async function launchFullChained(
       ...(failFastTriageFiles.get(name) ?? []),
     ].map((file) => `${name}/${file}`).sort(),
   }))
+  await cliUpdateSettled()
   // Acquire after all read-only graph construction but BEFORE the first marker/filesystem mutation. The
   // subject token and pool claim live until master terminal or abort; child ACKs/finishes never release them.
   const releaseSubjectChain = acquireSubjectChainReservation(ticker, RESEARCH_SWARM_ID)
@@ -5882,6 +5885,7 @@ async function launchRegistered(params: LaunchParams): Promise<LaunchResult> {
   if (params.force) {
     await stopSubjectForForce(subjectId, swarmId)
   }
+  await cliUpdateSettled()
 
   // Force-stop can await a process-tree exit. Re-read ownership after that yield and before admission or
   // any run-root materialization; the pending claim blocks other local cockpits, while this catches an

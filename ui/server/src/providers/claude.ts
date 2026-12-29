@@ -855,6 +855,8 @@ function refreshAvailability(): Promise<ProviderAvailability> {
   // Explicit checks and launch preflights share only an already-running probe. A completed result is
   // useful for display, but launch-time callers still re-prove first-party Max auth.
   availabilityProbe ??= probeAvailability().then((result) => {
+    // An updated CLI can have other options, so they are read again.
+    if (result.cliVersion !== availability?.cliVersion) supportedFlags = null
     availability = result
     availabilityCheckedAt = Date.now()
     // Learn which exact models this CLI runs today. It never holds up, or decides, the check itself.
