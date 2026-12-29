@@ -72,6 +72,11 @@ const STAGES: Record<string, string> = {
 // never a bare machine code.
 export const plainStage = (module?: string | null): string =>
   (module ? STAGES[module] || human(module).replace(/-/g, ' ') : '')
+/** A stage's plain name, for a stage whose module is at hand: the name the module gives itself
+ *  (`stage_label` on its own 99 synthesis, sent as `label`) wins, then the table and slug fallback above.
+ *  This is how a later module reads as "stress test" and not as its slug, with no name added here. */
+export const stageName = (m?: { name: string; label?: string | null } | null): string =>
+  (m?.label && m.label.trim()) || plainStage(m?.name)
 
 // The scanner's theme tags (the gauntlet's event-type vocabulary) → plain words.
 const THEMES: Record<string, string> = {

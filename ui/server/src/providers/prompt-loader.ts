@@ -18,7 +18,7 @@ export const CANONICAL_COMMAND_FRONTMATTER_KEYS = new Set(['description', 'argum
 export const CANONICAL_AGENT_FRONTMATTER_KEYS = new Set([
   'name', 'description', 'tools', 'model', 'layer', 'fail_fast', 'depends_on', 'data_readiness',
   'emits_signal_evidence', 'signal_families', 'reads_from', 'exact_resume', 'memory_profile',
-  'memory_isolation',
+  'memory_isolation', 'stage_label',
 ])
 
 export interface CanonicalCommand {
@@ -69,6 +69,12 @@ function assertModuleMetadata(data: Record<string, unknown>, sourcePath: string)
     if (new Set(normalized).size !== normalized.length) {
       contractError('CANONICAL_FRONTMATTER_INVALID', `${sourcePath}: '${key}' contains duplicate module names.`)
     }
+  }
+  // A display name the cockpit shows for the module. It never reaches a provider prompt, so the only
+  // contract is that it is short plain text on one line.
+  if ('stage_label' in data && (typeof data.stage_label !== 'string' || !data.stage_label.trim()
+      || data.stage_label.length > 40 || /[\r\n]/.test(data.stage_label))) {
+    contractError('CANONICAL_FRONTMATTER_INVALID', `${sourcePath}: 'stage_label' must be one short line of text (40 characters at most).`)
   }
   if ('exact_resume' in data && typeof data.exact_resume !== 'boolean') {
     contractError('CANONICAL_FRONTMATTER_INVALID', `${sourcePath}: 'exact_resume' must be a boolean.`)

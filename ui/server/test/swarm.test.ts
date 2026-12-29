@@ -10,7 +10,7 @@ import { REPO_ROOT } from '../src/config'
 import { createRun, finishRun, setActiveSubjectRun, type RunState } from '../src/registry'
 import { handleFile } from '../src/fs-watcher'
 import { sigIdFor } from '../src/launcher'
-import { buildSwarmGraph, graphForSubject, warmSwarmGraphs } from '../src/roster'
+import { buildSwarmGraph, graphForSubject, parseStageLabel, warmSwarmGraphs } from '../src/roster'
 import { listSwarms, swarmById } from '../src/swarms'
 import { admitRun } from '../src/admission'
 import type { SseEvent } from '../src/types'
@@ -72,6 +72,19 @@ check('screener modules topo-sort by depends_on and carry swarm provenance', () 
   )
   assert.equal(g.swarm?.id, 'screener')
   for (const m of g.modules) assert.equal(m.swarmId, 'screener')
+})
+
+check('a module names itself in plain words on its own 99, and only a module that does carries a label', () => {
+  // The cockpit shows this name for the step (CLAUDE.md §26: the engine keeps no table of module names).
+  const g = buildSwarmGraph('screener')
+  const declared = (m: { moduleDir?: string; name: string }) =>
+    /^stage_label:/m.test(fs.readFileSync(path.join(REPO_ROOT, m.moduleDir!, `99_${m.name}-synthesis.md`), 'utf8').split(/^---$/m)[1] || '')
+  assert.equal(g.modules.find((m) => m.name === 'thesis-integrity')!.label, 'stress test')
+  for (const m of g.modules) assert.equal('label' in m, declared(m), `${m.name}: label must follow its own frontmatter`)
+  assert.equal(parseStageLabel('  stress   test '), 'stress test')
+  for (const bad of [undefined, null, 7, '', '   ', ['stress test'], 'x'.repeat(41)]) assert.equal(parseStageLabel(bad), undefined)
+  // the research payload stays byte-stable: no research module declares one today
+  assert.ok(buildSwarmGraph().modules.every((m) => !('label' in m)))
 })
 
 check('requiredUpstream is run-root-relative via the manifest template (no analyses/ hardcode)', () => {

@@ -667,6 +667,9 @@ export interface ModuleNode {
   /** Optional cross-module inputs consumed when present, but not required for scheduling. */
   readsFrom?: string[]
   exactResume?: boolean
+  /** The module's own plain name for itself (`stage_label` on its 99). Absent when it declares none, or
+   *  when an older server has not sent it: read it through `stageName`, which falls back to the slug. */
+  label?: string
   layers: Record<string, AgentNode[]>
   agentCount: number
   depsComplete?: boolean // ticker graph only: are this module's dependsOn syntheses on disk?

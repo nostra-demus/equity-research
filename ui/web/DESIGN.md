@@ -387,6 +387,40 @@ in the pane, then the companies the sources name inside that theme.
   (which also holds the Python publish gate to being at least as strict as the serve gate on blank
   text) and `static-shell.test.ts`.
 
+**The event check** is the run view the desk hands the stage to (`ScreenerField.tsx`). It has two views of
+the same run, and both tell the same ending.
+
+- **A finished check is a path of steps, not a constellation.** `RunPath.tsx` draws one mark per pipeline
+  step, in order: passed, the step that stopped it, and the steps never reached. The header says how it
+  ended in a few words, the news it was run on, and one short reason. While checks are running the
+  constellation shows them at work; for a finished check it is one button away ("How it ran"), because that
+  is where each single check's report opens.
+- **How a run ended comes from the run, never from the status saved at the lock.** A later step can reject
+  a locked idea without rewriting that status, and the stage once showed such an idea as "early idea" with
+  the rejection in grey. `src/lib/runPath.ts` reads each step's own call in pipeline order, the way the
+  server's `deriveSignalState` does: the path ends at the last terminal call; a first-gate hold a person
+  ran past is spent; a run that picked its companies is finished. Header, path, lit exit and the Continue
+  button all read that one model. A step has decided only when its own report is saved or one of its
+  checks ended the run: a "proceed" from a check partway through a step is not "passed". When no step
+  carries a readable call (the static showcase reads none), the saved facts decide, and a rejection by the
+  review ends the path at the step of the check the review names as its `reviewer`.
+- **The reason is the review's own sentence.** `/api/screener/run` carries `integrityReview` (the highest
+  version of the run's review file, a few plain fields). Its `confidence_note` is the one line shown. A
+  server that does not send it (§5), or a review with no such sentence, falls back to the plain words for
+  the routing value. Nothing is drawn from numbers that exist only inside prose.
+- **A step is named by its own module.** A module may declare `stage_label:` on its 99 synthesis; the
+  server sends it as `label` and `stageName()` prefers it over the slug. No module name is added to the
+  cockpit for a new step (CLAUDE.md §26). The words for an ending are keyed on routing values, which are
+  the swarm's own contract.
+- **Every state is said in words.** Each step carries its state as text under its name, so the colour and
+  the mark are never the only signal. Red is for a rejection only: a check set aside at the first gate is
+  held, in neutral ink, with the override beside it.
+- **Nothing moves.** The result is known when it is drawn, so steps do not animate in. The only motion is
+  the press feedback on a button (§3).
+- **Tests.** Pure logic: `src/lib/runPath.test.ts` (every ending found in the saved runs, plus the cases
+  the server's own test pins). Browser: `e2e/event-check.spec.ts`. Server:
+  `ui/server/test/screener-derive-state-integrity.test.ts` (the review) and `swarm.test.ts` (the label).
+
 ---
 
 *This document is linked from `ui/README.md` and its zero-touch swarm rule is CLAUDE.md §26.

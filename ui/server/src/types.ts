@@ -66,6 +66,8 @@ export interface ModuleNode {
   readsFrom?: string[]
   /** The module command honors the immutable-root/current-input contract for smart partial heading runs. */
   exactResume?: boolean
+  /** The module's own plain name for itself, self-declared as `stage_label` on its 99. Omitted when it declares none. */
+  label?: string
   layers: Record<string, AgentNode[]>
   agentCount: number
   depsComplete?: boolean // ticker-specific (graphForTicker only): are this module's dependsOn synthesis outputs on disk?
