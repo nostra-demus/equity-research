@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T11:54:37Z",
+  "generated_at": "2026-12-29T12:00:52Z",
   "inbox": [
     {
       "inbox_id": "INB-20261229-396",
@@ -496,6 +496,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261229-444",
+      "headline": "Poundstretcher files notice to appoint administrators with thousands of jobs at risk",
+      "headline_en": null,
+      "url": "https://www.cityam.com/poundstretcher-files-notice-to-appoint-administrators-with-thousands-of-jobs-at-risk/",
+      "source_name": "City A.M.",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T11:53:37Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Retailer has given notice to appoint administrators (a UK insolvency process), putting thousands of jobs at risk; no job count is given.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Retailer has given notice to appoint administrators (a UK insolvency process), putting thousands of jobs at risk; no job count is given.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 88,
+      "rank_factors": {
+        "materiality": 88,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "default_distress",
+        "restructuring_layoffs"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Poundstretcher",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261229-424",
       "headline": "Discounter retailer Poundstretcher on brink of administration",
       "headline_en": null,
@@ -540,56 +590,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-433",
-      "headline": "Poundstretcher to appoint administrators with thousands of jobs at risk",
-      "headline_en": null,
-      "url": "https://www.standard.co.uk/business/business-news/poundstretcher-poundland-lancashire-b1310506.html",
-      "source_name": "The Standard (Evening Standard) — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T11:33:44Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Poundstretcher is set to appoint administrators with thousands of jobs at risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Poundstretcher is set to appoint administrators with thousands of jobs at risk.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "default_distress",
-        "restructuring_layoffs"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Poundstretcher",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1868,6 +1868,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261229-446",
+      "headline": "Yemen's Houthis say Saudi airstrike kills 28 in Mocha",
+      "headline_en": null,
+      "url": "https://www.al-monitor.com/originals/2026/12/yemens-houthis-say-saudi-airstrike-kills-28-mocha",
+      "source_name": "Al-Monitor",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T11:46:28Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Houthis claim a Saudi airstrike killed 28 in Mocha, Yemen; the figure is an unverified claim from a party to the conflict, so it is a real escalation signal but not yet confirmed.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Houthis claim a Saudi airstrike killed 28 in Mocha, Yemen; the figure is an unverified claim from a party to the conflict, so it is a real escalation signal but not yet confirmed.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 25,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261229-348",
       "headline": "[마감 시황] 배당락·美 쿠바 공습 악재 뚫은 저가 매수세…코스피 5,238선 회복·코스닥 3.27% 급등",
       "headline_en": "[Closing Market] Low-price buying overcomes dividend ex-date and US air strikes on Cuba... KOSPI recovers 5,238 mark, KOSDAQ surges 3.27%",
@@ -1893,49 +1936,6 @@
         "size": 0,
         "recency": 5,
         "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "geopolitical",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-326",
-      "headline": "How did Chinese social media users respond to the US air strike on Cuba?",
-      "headline_en": null,
-      "url": "https://www.scmp.com/news/china/diplomacy/article/3379657/how-did-chinese-social-media-users-respond-us-air-strike-cuba",
-      "source_name": "South China Morning Post",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T07:53:36Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "A US air strike on Cuba represents a significant geopolitical escalation with potential global market impact.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "A US air strike on Cuba represents a significant geopolitical escalation with potential global market impact.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 9,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "geopolitical",
@@ -329167,79 +329167,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-9d8361f512d2",
-      "idea_version": "IDEAV-0206d79e233b4ffb",
-      "idea_version_started_at": "2026-12-28T00:08:50Z",
-      "ticker": "01801",
-      "company": "Innovent Biologics, Inc.",
-      "exchange": "HKEX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "China's NMPA has accepted the New Drug Application for efdamrofusp alfa, a first-in-class bispecific antibody targeting neovascular age-related macular degeneration, opening a path to a significant new ophthalmic market segment.",
-      "why_now": "The acceptance of the NDA by China's NMPA was officially disclosed on December 27-28, 2026, marking a concrete regulatory milestone towards commercialization.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 18,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 7,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-ad1504e24014",
-        "EVT-6f5916cf46c1"
-      ],
-      "primary_source_event_id": "EVT-ad1504e24014",
-      "source_headlines": [
-        "INNOVENT BIO (01801): VOLUNTARY ANNOUNCEMENT - NMPA ACCEPTED THE NEW DRUG APPLICATION FOR EFDAMROFUSP ALFA FOR NEOVASCULA AGE-RELATED MACULAR DEGENERATION",
-        "Innovent Announces NMPA Acceptance of a New Drug Application for Efdamrofusp Alfa (VEGFR/CR1), a First-in-class Bispecific Antibody for nAMD"
-      ],
-      "source_headline": "INNOVENT BIO (01801): VOLUNTARY ANNOUNCEMENT - NMPA ACCEPTED THE NEW DRUG APPLICATION FOR EFDAMROFUSP ALFA FOR NEOVASCULA AGE-RELATED MACULAR DEGENERATION",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1228/2026122800035.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 94,
-      "newest_source_at": "2026-12-28T00:00:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-28T00:08:50Z",
-      "updated_at": "2026-12-28T00:08:50Z",
-      "decay_at": "2026-12-29T12:00:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-ab82153bc578",
       "idea_version": "IDEAV-f12356ebf5ab8004",
       "idea_version_started_at": "2026-12-29T01:57:54Z",
@@ -332521,6 +332448,79 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-9d8361f512d2",
+      "idea_version": "IDEAV-0206d79e233b4ffb",
+      "idea_version_started_at": "2026-12-28T00:08:50Z",
+      "ticker": "01801",
+      "company": "Innovent Biologics, Inc.",
+      "exchange": "HKEX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "China's NMPA has accepted the New Drug Application for efdamrofusp alfa, a first-in-class bispecific antibody targeting neovascular age-related macular degeneration, opening a path to a significant new ophthalmic market segment.",
+      "why_now": "The acceptance of the NDA by China's NMPA was officially disclosed on December 27-28, 2026, marking a concrete regulatory milestone towards commercialization.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 18,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 7,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-ad1504e24014",
+        "EVT-6f5916cf46c1"
+      ],
+      "primary_source_event_id": "EVT-ad1504e24014",
+      "source_headlines": [
+        "INNOVENT BIO (01801): VOLUNTARY ANNOUNCEMENT - NMPA ACCEPTED THE NEW DRUG APPLICATION FOR EFDAMROFUSP ALFA FOR NEOVASCULA AGE-RELATED MACULAR DEGENERATION",
+        "Innovent Announces NMPA Acceptance of a New Drug Application for Efdamrofusp Alfa (VEGFR/CR1), a First-in-class Bispecific Antibody for nAMD"
+      ],
+      "source_headline": "INNOVENT BIO (01801): VOLUNTARY ANNOUNCEMENT - NMPA ACCEPTED THE NEW DRUG APPLICATION FOR EFDAMROFUSP ALFA FOR NEOVASCULA AGE-RELATED MACULAR DEGENERATION",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1228/2026122800035.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 94,
+      "newest_source_at": "2026-12-28T00:00:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-28T00:08:50Z",
+      "updated_at": "2026-12-28T00:08:50Z",
+      "decay_at": "2026-12-29T12:00:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-661a368ec8c5",
       "idea_version": "IDEAV-3b41069ef37b795c",
       "idea_version_started_at": "2026-12-27T01:07:49Z",
@@ -333757,14 +333757,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 546,
+    "total_count": 547,
     "shown_count": 497,
-    "hidden_count": 49,
+    "hidden_count": 50,
     "side_counts": {
       "long": {
-        "total_count": 274,
+        "total_count": 275,
         "shown_count": 250,
-        "hidden_count": 24
+        "hidden_count": 25
       },
       "short": {
         "total_count": 275,
@@ -333788,6 +333788,82 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-9d8361f512d2",
+        "idea_version": "IDEAV-0206d79e233b4ffb",
+        "idea_version_started_at": "2026-12-28T00:08:50Z",
+        "ticker": "01801",
+        "company": "Innovent Biologics, Inc.",
+        "exchange": "HKEX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "China's NMPA has accepted the New Drug Application for efdamrofusp alfa, a first-in-class bispecific antibody targeting neovascular age-related macular degeneration, opening a path to a significant new ophthalmic market segment.",
+        "why_now": "The acceptance of the NDA by China's NMPA was officially disclosed on December 27-28, 2026, marking a concrete regulatory milestone towards commercialization.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 18,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 7,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-ad1504e24014",
+          "EVT-6f5916cf46c1"
+        ],
+        "primary_source_event_id": "EVT-ad1504e24014",
+        "source_headlines": [
+          "INNOVENT BIO (01801): VOLUNTARY ANNOUNCEMENT - NMPA ACCEPTED THE NEW DRUG APPLICATION FOR EFDAMROFUSP ALFA FOR NEOVASCULA AGE-RELATED MACULAR DEGENERATION",
+          "Innovent Announces NMPA Acceptance of a New Drug Application for Efdamrofusp Alfa (VEGFR/CR1), a First-in-class Bispecific Antibody for nAMD"
+        ],
+        "source_headline": "INNOVENT BIO (01801): VOLUNTARY ANNOUNCEMENT - NMPA ACCEPTED THE NEW DRUG APPLICATION FOR EFDAMROFUSP ALFA FOR NEOVASCULA AGE-RELATED MACULAR DEGENERATION",
+        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1228/2026122800035.pdf",
+        "source_name": "HKEXnews (HK Exchange Filing)",
+        "materiality_max": 94,
+        "newest_source_at": "2026-12-28T00:00:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-28T00:08:50Z",
+        "updated_at": "2026-12-28T00:08:50Z",
+        "decay_at": "2026-12-29T12:00:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-29T12:00:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-64fa09ef0b79",
         "idea_version": "IDEAV-28fe246bb972e352",
@@ -362920,79 +362996,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-67a9303367b0",
-        "idea_version": "IDEAV-ab431bca2ce54fca",
-        "idea_version_started_at": "2026-12-15T07:05:35Z",
-        "ticker": "NEN",
-        "company": "New England Realty Associates Limited Partnership",
-        "exchange": "NYSE MKT",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company received a preliminary acquisition proposal, which typically creates a floor price near the offer value and potential upside if a bidding war ensues or the deal is finalized.",
-        "why_now": "The acquisition proposal was announced on 2026-12-15, making the event live for immediate market reaction.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-8ed886567a92"
-        ],
-        "primary_source_event_id": "EVT-8ed886567a92",
-        "source_headlines": [
-          "New England Realty Associates Limited Partnership Receives Preliminary Acquisition Proposal"
-        ],
-        "source_headline": "New England Realty Associates Limited Partnership Receives Preliminary Acquisition Proposal",
-        "source_url": "https://www.nasdaq.com/articles/new-england-realty-associates-limited-partnership-receives-preliminary-acquisition",
-        "source_name": "Nasdaq",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-15T05:48:40Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-15T07:05:35Z",
-        "updated_at": "2026-12-15T07:05:35Z",
-        "decay_at": "2026-12-16T17:48:40Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-18T05:53:55Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-baa5817d60c5",
         "idea_version": "IDEAV-6851b2a036a87857",
         "idea_version_started_at": "2026-12-15T05:51:36Z",
@@ -370732,7 +370735,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3746,
-    "live_count": 52,
+    "live_count": 51,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -370751,9 +370754,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 16201,
-    "news_picked_today": 975,
-    "news_dropped_today": 9865
+    "news_seen_today": 16291,
+    "news_picked_today": 990,
+    "news_dropped_today": 9916
   },
   "book_momentum": {
     "live_count": 8,
