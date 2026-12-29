@@ -4,10 +4,10 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import {
-  SOURCE_KIND_GROUP_LABEL, SOURCE_STATUS_LABEL, boardAgeDays, boardCounts, checkThemeBoardRead, foldedCount, sectorsOnSide, sourceGroups, sourceNames, stanceLine, viewsBySourceKind,
+  SOURCE_KIND_GROUP_LABEL, SOURCE_STATUS_LABEL, boardAgeDays, boardCounts, checkThemeBoardRead, clickGlide, foldedCount, glideBehavior, sourceGroups, sourceNames, stanceLine, viewsBySourceKind,
 } from './themeDesk'
 import {
-  GICS_SECTORS, SOURCE_KINDS, SOURCE_STATUSES, parseThemeBoard, parseTrustedSources, themeTally, type InvestorTheme, type ThemeBoard, type ThemeSource,
+  SOURCE_KINDS, SOURCE_STATUSES, parseThemeBoard, parseTrustedSources, themeTally, type InvestorTheme, type ThemeBoard, type ThemeSource,
 } from '../../../shared/theme-board'
 
 const repoFile = (rel: string) => JSON.parse(fs.readFileSync(fileURLToPath(new URL(`../../../../${rel}`, import.meta.url)), 'utf8'))
@@ -100,18 +100,15 @@ for (const theme of board.themes) {
   assert.deepEqual(sourceNames(['bank-1', 'ghost', 'am-2'], sources), ['Bank One', 'Manager Two'])
 }
 
-// ---- who gains, who loses: every row lands on its side, grouped in the standard sector order ----
-for (const theme of board.themes) {
-  for (const side of ['beneficiary', 'harmed'] as const) {
-    const groups = sectorsOnSide(theme, side)
-    const rows = groups.flatMap((g) => g.rows)
-    assert.equal(rows.length, theme.sectors.filter((r) => r.side === side).length, `${theme.theme_id}/${side}: no row is dropped`)
-    assert.ok(rows.every((r) => r.side === side))
-    assert.ok(groups.every((g) => g.rows.length > 0 && g.rows.every((r) => r.sector === g.sector)))
-    const order = groups.map((g) => GICS_SECTORS.indexOf(g.sector))
-    assert.deepEqual(order, [...order].sort((x, y) => x - y))
-    assert.equal(new Set(order).size, order.length, 'a sector appears once per side')
-  }
+// ---- a click-initiated move glides for a pointer, and lands at once for the keyboard or reduced motion ----
+{
+  assert.equal(glideBehavior(1, false), 'smooth', 'a mouse or touch click glides')
+  assert.equal(glideBehavior(2, false), 'smooth', 'so does the second click of a double click')
+  assert.equal(glideBehavior(0, false), 'auto', 'Enter or Space on the control lands at once')
+  assert.equal(glideBehavior(1, true), 'auto', 'reduced motion lands at once')
+  assert.equal(glideBehavior(0, true), 'auto')
+  assert.equal(clickGlide({ detail: 1 }), 'smooth', 'with no window to ask (this test), motion is not reduced')
+  assert.equal(clickGlide({ detail: 0 }), 'auto')
 }
 
 // ---- the sources view: the trusted list joined to what the board read ----
