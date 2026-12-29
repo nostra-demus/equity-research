@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-29T04:01:15Z",
+  "generated_at": "2026-12-29T04:11:40Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261229-197",
+      "headline": "KINGFARPROPERTY (01354): MAJOR TRANSACTION ENTERING INTO THE SUPPLEMENTAL AGREEMENT IN RELATION TO THE ACQUISITION OF ENTIRE EQUITY INTEREST IN THE TARGET COMPANY",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1229/2026122900243.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-29T04:04:00Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Kingfar Property is acquiring the entire equity interest in a target company via a supplemental agreement.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Kingfar Property is acquiring the entire equity interest in a target company via a supplemental agreement.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Kingfar Property",
+          "ticker": "01354",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261229-081",
       "headline": "MKR: Suspension from Quotation [price-sensitive]",
@@ -1404,31 +1453,31 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261229-186",
-      "headline": "Union Bank of India plans ₹10,000-crore infrastructure bond issue in January",
+      "inbox_id": "INB-20261229-201",
+      "headline": "Union Bank of India eyes $1 billion infrastructure bond sale, bankers say",
       "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/money-and-banking/union-bank-of-india-plans-10000-crore-infrastructure-bond-issue-in-january/article71867369.ece",
-      "source_name": "The Hindu BusinessLine",
+      "url": "https://economictimes.indiatimes.com/markets/bonds/union-bank-of-india-eyes-1-billion-infrastructure-bond-sale-bankers-say/articleshow/137126908.cms",
+      "source_name": "The Economic Times",
       "input_nature": "news_headline",
-      "found_at": "2026-12-29T03:42:13Z",
+      "found_at": "2026-12-29T03:51:01Z",
       "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Union Bank of India plans to raise 10,000 crore rupees via infrastructure bonds.",
+      "prelim_note": "Union Bank of India is planning a $1 billion infrastructure bond sale.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 90,
-      "triage_reason": "Union Bank of India plans to raise 10,000 crore rupees via infrastructure bonds.",
+      "triage_reason": "Union Bank of India is planning a $1 billion infrastructure bond sale.",
       "region": "IN",
       "relevance": "material",
-      "materiality_pre_score": 60,
+      "materiality_pre_score": 65,
       "rank_factors": {
-        "materiality": 60,
+        "materiality": 65,
         "source_tier": 0,
         "scope": 6,
         "event": 7,
         "size": 2,
         "recency": 5,
-        "materiality_label_floor": 10,
+        "materiality_label_floor": 5,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
@@ -1887,55 +1936,6 @@
           "name": "Gulf Resources, Inc.",
           "ticker": null,
           "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-003",
-      "headline": "MILAN STATION (01150): PROPOSED RIGHTS ISSUE ON THE BASIS OF ONE (1) RIGHTS SHARE FOR EVERY ONE (1) CONSOLIDATED SHARE HELD ON THE RECORD DATE ON A NON-UNDERWRITTEN BASIS",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1229/2026122900033.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-28T22:25:00Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Milan Station is proposing a rights issue on a non-underwritten basis, which is dilutive to existing shareholders.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Milan Station is proposing a rights issue on a non-underwritten basis, which is dilutive to existing shareholders.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Milan Station",
-          "ticker": "01150",
-          "listing_country": "CN"
         }
       ],
       "size_bucket": "small",
@@ -327289,76 +327289,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-eb3a7fca0a16",
-      "idea_version": "IDEAV-4cdf40424e8cb76e",
-      "idea_version_started_at": "2026-12-27T16:28:56Z",
-      "ticker": "VOD",
-      "company": "Vodafone Group",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A confirmed customer data breach exposes the telecom operator to regulatory fines under GDPR, direct remediation costs, and elevated customer churn.",
-      "why_now": "The cyber attack was disclosed on December 27, 2026, posing immediate operational and reputational fallout.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-4f816cc2f543"
-      ],
-      "primary_source_event_id": "EVT-4f816cc2f543",
-      "source_headlines": [
-        "Vodafone data breach: Mobile phone giant says some customer information accessed in cyber attack"
-      ],
-      "source_headline": "Vodafone data breach: Mobile phone giant says some customer information accessed in cyber attack",
-      "source_url": "https://www.standard.co.uk/news/uk/vodafone-data-breach-cyber-attack-hack-b1310335.html",
-      "source_name": "The Standard (Evening Standard) — Business",
-      "materiality_max": 92,
-      "newest_source_at": "2026-12-27T16:06:14Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-27T16:28:56Z",
-      "updated_at": "2026-12-27T16:28:56Z",
-      "decay_at": "2026-12-29T04:06:14Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-36e7982f1561",
       "idea_version": "IDEAV-3ac1ac014757bf66",
       "idea_version_started_at": "2026-12-28T08:18:32Z",
@@ -330793,6 +330723,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-eb3a7fca0a16",
+      "idea_version": "IDEAV-4cdf40424e8cb76e",
+      "idea_version_started_at": "2026-12-27T16:28:56Z",
+      "ticker": "VOD",
+      "company": "Vodafone Group",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A confirmed customer data breach exposes the telecom operator to regulatory fines under GDPR, direct remediation costs, and elevated customer churn.",
+      "why_now": "The cyber attack was disclosed on December 27, 2026, posing immediate operational and reputational fallout.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-4f816cc2f543"
+      ],
+      "primary_source_event_id": "EVT-4f816cc2f543",
+      "source_headlines": [
+        "Vodafone data breach: Mobile phone giant says some customer information accessed in cyber attack"
+      ],
+      "source_headline": "Vodafone data breach: Mobile phone giant says some customer information accessed in cyber attack",
+      "source_url": "https://www.standard.co.uk/news/uk/vodafone-data-breach-cyber-attack-hack-b1310335.html",
+      "source_name": "The Standard (Evening Standard) — Business",
+      "materiality_max": 92,
+      "newest_source_at": "2026-12-27T16:06:14Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-27T16:28:56Z",
+      "updated_at": "2026-12-27T16:28:56Z",
+      "decay_at": "2026-12-29T04:06:14Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-51f801cf0011",
       "idea_version": "IDEAV-aaa8502dff42c55f",
       "idea_version_started_at": "2026-12-26T18:26:28Z",
@@ -333606,9 +333606,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 544,
+    "total_count": 545,
     "shown_count": 497,
-    "hidden_count": 47,
+    "hidden_count": 48,
     "side_counts": {
       "long": {
         "total_count": 271,
@@ -333616,9 +333616,9 @@
         "hidden_count": 21
       },
       "short": {
-        "total_count": 276,
+        "total_count": 277,
         "shown_count": 250,
-        "hidden_count": 26
+        "hidden_count": 27
       }
     },
     "retention": {
@@ -333637,6 +333637,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-eb3a7fca0a16",
+        "idea_version": "IDEAV-4cdf40424e8cb76e",
+        "idea_version_started_at": "2026-12-27T16:28:56Z",
+        "ticker": "VOD",
+        "company": "Vodafone Group",
+        "exchange": "NASDAQ",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "A confirmed customer data breach exposes the telecom operator to regulatory fines under GDPR, direct remediation costs, and elevated customer churn.",
+        "why_now": "The cyber attack was disclosed on December 27, 2026, posing immediate operational and reputational fallout.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-4f816cc2f543"
+        ],
+        "primary_source_event_id": "EVT-4f816cc2f543",
+        "source_headlines": [
+          "Vodafone data breach: Mobile phone giant says some customer information accessed in cyber attack"
+        ],
+        "source_headline": "Vodafone data breach: Mobile phone giant says some customer information accessed in cyber attack",
+        "source_url": "https://www.standard.co.uk/news/uk/vodafone-data-breach-cyber-attack-hack-b1310335.html",
+        "source_name": "The Standard (Evening Standard) — Business",
+        "materiality_max": 92,
+        "newest_source_at": "2026-12-27T16:06:14Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-27T16:28:56Z",
+        "updated_at": "2026-12-27T16:28:56Z",
+        "decay_at": "2026-12-29T04:06:14Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-29T04:06:14Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-f8710fa2cf67",
         "idea_version": "IDEAV-9ed2aa46e7e7ced3",
@@ -370503,86 +370576,12 @@
         "archived_at": "2026-12-12T01:00:39Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-40819af81f1f",
-        "idea_version": "IDEAV-d63547cdf8d945ae",
-        "idea_version_started_at": "2026-12-09T00:46:59Z",
-        "ticker": "F",
-        "company": "Ford Motor Company",
-        "exchange": "NYSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "Persistent quality control issues and rising recall counts directly inflate warranty costs and erode operating margins.",
-        "why_now": "The CEO's public admission on 2026-12-09 confirms that operational fixes are not yet yielding the expected results.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 60,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 14,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "priced-in risk",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "priced",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-cabb4c34a032"
-        ],
-        "primary_source_event_id": "EVT-cabb4c34a032",
-        "source_headlines": [
-          "Ford CEO admitted quality isn't fixed, and recall count agrees"
-        ],
-        "source_headline": "Ford CEO admitted quality isn't fixed, and recall count agrees",
-        "source_url": "https://www.thestreet.com/automotive/ford-ceo-admitted-quality-isnt-fixed-and-recall-count-agrees",
-        "source_name": "TheStreet",
-        "materiality_max": 85,
-        "newest_source_at": "2026-12-09T00:03:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-09T00:46:59Z",
-        "updated_at": "2026-12-09T00:46:59Z",
-        "decay_at": "2026-12-10T12:03:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-12T00:19:08Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3737,
-    "live_count": 52,
+    "live_count": 51,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -370601,9 +370600,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1484,
-    "news_picked_today": 263,
-    "news_dropped_today": 858
+    "news_seen_today": 1523,
+    "news_picked_today": 270,
+    "news_dropped_today": 875
   },
   "book_momentum": {
     "live_count": 8,
