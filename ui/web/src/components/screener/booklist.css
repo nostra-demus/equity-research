@@ -80,12 +80,27 @@ button.bookrow__main:focus-visible { outline: 2px solid var(--accent); outline-o
 .bookrow__act { height: 28px; padding: 0 10px; font-size: var(--type-body); color: var(--text-muted); white-space: nowrap; }
 @media (hover: hover) and (pointer: fine) { .bookrow__act:hover { color: var(--text); } }
 
+/* "Check now": the one filled button is on the late rows, where a check is the thing to do */
+.bookrow__checknow { height: 28px; padding: 0 12px; font-size: var(--type-body); white-space: nowrap; }
+.bookrow__checking { align-self: center; padding: 0 4px; font-size: var(--type-body); color: var(--text-muted); white-space: nowrap; }
+/* its second step opens under the row it belongs to: who runs it, then Start or Cancel */
+.bookrow__confirm {
+  grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+  padding: 9px 12px; border: 1px solid var(--hairline-strong); border-radius: var(--r-md); background: var(--surface-2);
+}
+.bookrow__confirm:focus { outline: none; }
+.bookrow__confirm:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.bookrow__ask { flex: 1 1 260px; min-width: 0; font-size: var(--type-body); line-height: var(--type-leading-meta); color: var(--text); }
+.bookrow__confirmacts { display: flex; gap: 6px; margin-left: auto; }
+.bookrow__start { height: 28px; padding: 0 12px; font-size: var(--type-body); white-space: nowrap; }
+
 .bookrow--skeleton { grid-template-columns: 38px minmax(0, 1fr); border-bottom: 0; }
 
 /* a narrow drawer: the "when" line drops under the headline, so nothing is cut to fit */
 @container (max-width: 700px) {
   .bookrow { grid-template-columns: 34px minmax(0, 1fr) auto; row-gap: 6px; }
   .bookrow__due { grid-column: 2 / -1; grid-row: 2; }
+  .bookrow__confirm { grid-row: 3; }
 }
 
 @media (prefers-reduced-motion: reduce) { .bookfind__filterbtn:active { transform: none; } }

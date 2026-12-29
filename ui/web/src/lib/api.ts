@@ -1064,6 +1064,11 @@ export const api = {
     if ((await ensureMode()) === 'static') throw STATIC_ERR()
     return post(`/api/screener/handoff`, { thesisId, ticker, ...providerLaunchFields(selection) })
   },
+  // "Check now": start one tracked idea's due check by hand, on the frozen run choice.
+  checkIdeaNow: async (thesisId: string, checkpointId: string, selection: FrozenProviderLaunch): Promise<ProviderReceiptFields & { runId?: string; preflight?: LaunchPreflight }> => {
+    if ((await ensureMode()) === 'static') throw STATIC_ERR()
+    return post(`/api/screener/conviction/${encodeURIComponent(thesisId)}/check`, { checkpointId, ...providerLaunchFields(selection) })
+  },
   // ---- wire event → research data bridge (event-level twin of the thesis handoff above) ----
   // Which tracked subjects this event was already routed to. Fail-closed to [] (old server / static).
   eventResearchLinks: async (eventId: string): Promise<EventResearchLink[]> => {

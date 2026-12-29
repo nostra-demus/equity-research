@@ -1144,6 +1144,8 @@ interface State {
   openThesisDetail: (thesisId: string) => Promise<void>
   closeThesisDetail: () => void
   sendToResearch: (thesisId: string, ticker: string, poolPresent: boolean) => Promise<void>
+  // "Check now": a person starts one tracked idea's due check by hand (the engine names which one)
+  checkIdeaNow: (thesisId: string, checkpointId: string) => Promise<void>
   // event-level twin of sendToResearch: route ONE wire event into a tracked subject's data pool as a
   // tier-10 note — the doc-intake machinery then flags the affected orbs in the research tab.
   sendEventToResearch: (it: FeedItem, ticker: string) => Promise<boolean>
@@ -6801,6 +6803,37 @@ export const useStore = create<State>((set, get) => ({
     }
   },
 
+  // "Check now": the same tracked launch as every other one. Freeze the run choice, send one request, and
+  // on admission open Activity at once. The board is read again either way, so the row shows the check
+  // running, or loses a button the engine has just refused.
+  checkIdeaNow: async (thesisId, checkpointId) => {
+    if (get().staticMode) return get().setToast({ msg: 'Read-only showcase — checks run on your machine via npm run dev', tone: 'info' })
+    if (isLaunchHealthBlocked(get().health)) return get().setToast({ msg: 'Engine offline — live runs are paused until it reconnects.', tone: 'info' })
+    const provider = get().runProvider
+    const refusal = providerLaunchBlockedReason(get().providers[provider], get().providers.catalogState)
+      && await recheckLaunchProvider(get, provider)
+    if (refusal) return get().setToast(refusal)
+    const execution = captureProviderLaunch(get(), provider)
+    if (!execution) return get().setToast({ msg: 'The selected execution profile could not be frozen. Check the provider again.', tone: 'bad' })
+    set({ launchPending: { key: `check:${thesisId}`, label: 'Starting the check…', ticker: thesisId } })
+    try {
+      const res = await api.checkIdeaNow(thesisId, checkpointId, execution)
+      if (!res.runId || !trackedLaunchResponseMatches(res, execution, get().providers.catalogState, false)) {
+        throw Object.assign(new Error('The engine did not return an exact provider receipt for the check.'), { body: { code: 'provider_receipt_mismatch' } })
+      }
+      revealAcceptedTrackedLaunch(set, get)
+      scCheckWatch.add(res.runId)
+      connectScreenerRun(get, res.runId, `${thesisId}::${checkpointId}`)
+      get().setToast({ msg: 'Check started. The idea updates here when it finishes.', tone: 'good' })
+    } catch (e: any) {
+      // a refusal that carries a code (no longer due, already running, not admitted) is an answer, not a fault
+      get().setToast({ msg: e?.message ? String(e.message) : 'The check could not be started', tone: e?.body?.code ? 'info' : 'bad' })
+    } finally {
+      set({ launchPending: null })
+      void get().scRefreshBoard()
+    }
+  },
+
   // Event-level twin of sendToResearch: the note write is synchronous server-side, so the toast can
   // speak in the past tense. Returns whether the send landed (drives the "✓ sent" row without a
   // refetch). The user stays on the wire — the actionable toast offers the jump, so triaging three
@@ -7321,6 +7354,8 @@ export const useStore = create<State>((set, get) => ({
                 tone: 'good',
               }
             : { msg: `Sending ${handoff.ticker} to research failed (${e.reason}) — the memo may not be saved. Try again from the idea board.`, tone: 'bad' })
+        } else if (scCheckWatch.delete(e.runId)) {
+          get().setToast(checkEndToast(e, eventProvider))
         } else if (scSweepWatch.has(e.runId)) {
           scSweepWatch.delete(e.runId)
           if (e.type === 'run-done') {
@@ -7401,6 +7436,10 @@ export const useStore = create<State>((set, get) => ({
           })
           break
         }
+        if (scCheckWatch.delete(e.runId)) {
+          get().setToast(checkEndToast(e, eventProvider))
+          break
+        }
         // A sweep ("scan now") is not a signal — no orbs, no checks, no selected-signal reload. Announce the
         // scan on its own terms and refresh the wire so the new leads it just wrote appear immediately.
         if (scSweepWatch.has(e.runId)) {
@@ -7423,6 +7462,10 @@ export const useStore = create<State>((set, get) => ({
         if (handoff) {
           scHandoffWatch.delete(e.runId)
           get().setToast({ msg: `Sending ${handoff.ticker} to research failed (${e.reason}) — the memo may not be saved. Try again from the idea board.`, tone: 'bad' })
+          break
+        }
+        if (scCheckWatch.delete(e.runId)) {
+          get().setToast(checkEndToast(e, eventProvider))
           break
         }
         // A sweep failure must NOT borrow the signal copy below: a sweep has no saved checks, and it never
@@ -8261,6 +8304,14 @@ const scRunSubjects = new Map<string, string>()
 // as the CLI spawns, so "memo seeded" is only true at run-done — these runs get a tailored
 // completion/failure toast instead of the generic "Screener run complete".
 const scHandoffWatch = new Map<string, { ticker: string; poolPresent: boolean }>()
+// "Check now" runs being watched for their end. The launch returns when the run is admitted, so what the
+// check found is only true at run-done: these runs say so in their own words, never in a signal run's.
+const scCheckWatch = new Set<string>()
+function checkEndToast(e: { type: string; reason?: string; message?: string }, provider?: RunProvider): Toast {
+  if (e.type === 'run-done') return { msg: 'Check finished. The idea now shows what it found.', tone: 'good' }
+  if (/cancel/i.test(String(e.reason || ''))) return { msg: 'Check stopped.', tone: 'info' }
+  return { msg: `The check could not finish: ${plainReason(e.reason, e.message, provider)}.`, tone: 'bad' }
+}
 // Sweep ("scan now") runs in flight. A sweep has no signal, no orbs, no board entry and does NOT resume on
 // its own (_maybeAutoResume only relaunches SIG- ids), so it must never inherit the signal-run copy — this
 // tags the runId so run-done/run-error branch to sweep-specific messages.

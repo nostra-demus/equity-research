@@ -118,7 +118,7 @@ import { listSwarms, RESEARCH_SWARM_ID, swarmById } from './swarms'
 import { readThemeBoard, themeBoardRefreshCommand } from './theme-board'
 import { getNewsDiagnostics, getNewsStatus, newsProviderSpendingAllowed, startNewsIngester } from './news/scheduler'
 import { parseTrendRange, readPipelineTrend, readPipelineTrendEvents } from './news/provider-routing'
-import { startConvictionLoop } from './conviction-dispatch'
+import { claimManualCheck, startConvictionLoop, type ManualCheckRefusal } from './conviction-dispatch'
 import { startReviewLoop } from './review-dispatch'
 import { runAutotuneOnce, startAutotuneLoop } from './news/rank-weights-autotune'
 import { getAutotuneState, readChanges, revertChange, setAutotunePaused, setAutotunePins } from './news/rank-weights-audit'
@@ -7567,6 +7567,40 @@ app.post('/api/screener/conviction/:id/restore', { config: { rateLimit: { max: 1
     return { ok: true, message: stdout.trim() }
   } catch (e: any) {
     return reply.code(500).send({ error: e?.message || 'restore failed' })
+  }
+})
+
+// "Check now": a person starts one tracked idea's due check by hand. It is the same tracked
+// /screener:validate run the conviction loop fires for a due check, on the provider and profile the person
+// chose, through the same launcher (admission, Activity, cancel, publication). Only the check the loop
+// itself would run next for that idea can be started, and never while one is already running for it.
+const ConvictionCheckBody = z.object({
+  ...ProviderLaunchFields,
+  checkpointId: z.string().regex(/^CHK-[a-f0-9]{8}-[0-9]{2}$/),
+})
+const MANUAL_CHECK_REFUSALS: Record<ManualCheckRefusal, string> = {
+  no_due_check: 'This idea has no check that is due. Nothing was started.',
+  check_moved: 'This idea’s next check has changed since the list was loaded. Nothing was started.',
+  check_running: 'A check is already running for this idea. Nothing new was started.',
+}
+app.post('/api/screener/conviction/:id/check', { config: { rateLimit: { max: 60, timeWindow: '1 minute' } } }, async (req, reply) => {
+  const thesisId = (req.params as any).id as string
+  if (!THESIS_RE.test(thesisId)) return reply.code(400).send({ error: 'invalid thesis id' })
+  const parsed = ConvictionCheckBody.safeParse(req.body)
+  if (!parsed.success) return reply.code(400).send({ error: 'invalid body', detail: parsed.error.flatten() })
+  const { user, userVia } = identify(req)
+  const claim = claimManualCheck(thesisId, parsed.data.checkpointId)
+  if (!claim.ok) return reply.code(409).send({ error: MANUAL_CHECK_REFUSALS[claim.code], code: claim.code })
+  try {
+    return await launch({
+      kind: 'conviction', thesisId, checkpointId: parsed.data.checkpointId,
+      provider: parsed.data.provider, reasoningLevel: parsed.data.reasoningLevel, model: parsed.data.model,
+      expectedProfileKey: parsed.data.expectedProfileKey,
+      user, userVia, onTerminal: () => claim.release() })
+  } catch (e: any) {
+    claim.release()
+    const body = e?.body && typeof e.body === 'object' ? e.body : null
+    return reply.code(e?.statusCode || 500).send({ error: e?.message || 'check failed', ...(body || {}) })
   }
 })
 

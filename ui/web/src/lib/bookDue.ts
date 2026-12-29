@@ -5,7 +5,7 @@
 // it was a month late or half a year late, so the one idea worth a look was lost among seven that had long
 // gone stale. Red is now kept for a check missed in the last 30 days; anything older is "gone stale", a
 // group of its own that can be cleared in one go (hidden, never deleted).
-import type { BoardSignal, BoardThesis, BookFilterState } from './types'
+import type { BoardSignal, BoardThesis, BookFilterState, ScreenerBoard } from './types'
 import { plainTheme } from './plain'
 
 /** One row of the list: a checked event joined to the idea it produced, if it produced one. */
@@ -177,4 +177,16 @@ export function narrowingWords(f: BookFilterState): string[] {
     f.checkpoint ? CHECK_WORDS[f.checkpoint] || f.checkpoint : '',
     f.source ? f.source : '',
   ].filter(Boolean)
+}
+
+/** Can this idea's due check be started by hand, or is one running for it? The engine says both
+ *  (`dueChecks`), by the rule its own route enforces. Each answer is matched exactly: a board without the
+ *  list, from an engine that has no such route, or an entry that says neither, offers nothing. */
+export function manualCheck(board: ScreenerBoard | null | undefined, thesisId: string | undefined):
+  { state: 'none' | 'running' } | { state: 'offered'; checkpointId: string } {
+  const due = thesisId && Array.isArray(board?.dueChecks) ? board.dueChecks.find((d) => d?.thesisId === thesisId) : undefined
+  if (due?.running === true) return { state: 'running' }
+  return due?.running === false && typeof due.checkpointId === 'string' && due.checkpointId
+    ? { state: 'offered', checkpointId: due.checkpointId }
+    : { state: 'none' }
 }

@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import { moduleWorker } from './module-worker'
 import path from 'node:path'
 import { DATA_DIR, NEWS, REPO_ROOT, STATE_DIR } from './config'
+import { manualChecks } from './conviction-dispatch'
 import { IN_FLIGHT_STATUSES, listRuns } from './registry'
 import { listModuleNames } from './roster'
 import { resolveInsideScreener } from './sandbox'
@@ -72,7 +73,11 @@ function withScreenerRuns(board: ReturnType<typeof readScreenerBoardFiles>) {
   // dropped connection). Computed fresh from disk every fetch — the in-memory registry is wiped on
   // an engine restart, so the run folders are the only surviving truth.
   const resumable = listResumableSignals(new Set(live.map((r) => r.subjectId)))
-  return { ...board, live, resumable }
+  // The one check per tracked idea a person may start by hand ("Check now"): its date has arrived and it
+  // has no result. `running` says one is in flight for that idea, so the page shows that instead of the
+  // button. Read fresh on every fetch, by the same rule the route enforces, so the page offers a press
+  // only where it would be accepted. A page that sees no such field (an engine from before it) offers none.
+  return { ...board, live, resumable, dueChecks: manualChecks() }
 }
 
 export function screenerBoard() {

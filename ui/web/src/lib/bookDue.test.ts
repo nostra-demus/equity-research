@@ -1,7 +1,7 @@
 // The tracked-ideas list: which ideas are late, which have gone stale, and the words for each.
 import assert from 'node:assert/strict'
-import { LATE_WINDOW_DAYS, bookRows, checkDue, bookSummary, daysFromNow, dueLabel, dueRead, dueWords, groupByDue, lateFraction, narrowingWords, staleSpan, type DueRow } from './bookDue'
-import type { BookFilterState } from './types'
+import { LATE_WINDOW_DAYS, bookRows, checkDue, bookSummary, daysFromNow, dueLabel, dueRead, dueWords, groupByDue, lateFraction, manualCheck, narrowingWords, staleSpan, type DueRow } from './bookDue'
+import type { BookFilterState, ScreenerBoard } from './types'
 
 // midday UTC, so "today" is 29 Dec in every time zone a test machine is likely to be set to
 const NOW = Date.parse('2026-12-29T12:00:00Z')
@@ -147,6 +147,29 @@ check('the filters in force, in the words shown while the panel is closed', () =
   assert.equal(words[0], 'early ideas')
   assert.ok(words.includes('has proof') && words.includes('strength 80 or more') && words.includes('days to weeks') && words.includes('check overdue') && words.includes('Reuters'))
   assert.ok(!words.some((w) => /_/.test(w)), 'a theme is said in plain words, never as its code')
+})
+
+check('"Check now" is offered only where the engine says a press would be accepted', () => {
+  const A = 'THS-SIG-20260620-aaaaaaaa-v1'
+  const B = 'THS-SIG-20260620-bbbbbbbb-v1'
+  const board = (extra: Record<string, unknown>) => ({ signals: [], theses: [], ...extra }) as unknown as ScreenerBoard
+  const offer = (running: unknown) => [{ thesisId: A, checkpointId: 'CHK-aaaaaaaa-01', running }]
+  assert.deepEqual(manualCheck(board({ dueChecks: offer(false) }), A), { state: 'offered', checkpointId: 'CHK-aaaaaaaa-01' })
+  assert.deepEqual(manualCheck(board({ dueChecks: offer(true) }), A), { state: 'running' }, 'one is in flight for the idea')
+  assert.deepEqual(manualCheck(board({ dueChecks: offer(false) }), B), { state: 'none' }, 'another idea is not offered')
+  // an engine from before the route sends no list: no button, whatever the dates on the board say
+  assert.deepEqual(manualCheck(board({}), A), { state: 'none' })
+  assert.deepEqual(manualCheck(board({ dueChecks: 'yes' }), A), { state: 'none' })
+  assert.deepEqual(manualCheck(board({ dueChecks: [null] }), A), { state: 'none' })
+  // each answer is matched exactly: an entry that says neither "running" nor "not running" offers nothing
+  assert.deepEqual(manualCheck(board({ dueChecks: offer(undefined) }), A), { state: 'none' })
+  assert.deepEqual(manualCheck(board({ dueChecks: offer('no') }), A), { state: 'none' })
+  assert.deepEqual(manualCheck(board({ dueChecks: [{ thesisId: A, running: false }] }), A), { state: 'none' }, 'an offer that names no check is no offer')
+  assert.deepEqual(manualCheck(null, A), { state: 'none' })
+  assert.deepEqual(manualCheck(board({ dueChecks: offer(false) }), undefined), { state: 'none' })
+  // other runs on the board do not turn an offer into "running": only the engine's own word does
+  const live = [{ runId: 'r', kind: 'conviction', subjectId: `${B}::CHK-bbbbbbbb-01`, runRoot: null, startedAt: 0 }]
+  assert.deepEqual(manualCheck(board({ dueChecks: offer(false), live }), A).state, 'offered')
 })
 
 console.log(`bookDue.test.ts: ${passed} checks passed`)
