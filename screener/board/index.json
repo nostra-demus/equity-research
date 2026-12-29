@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T10:20:34Z",
+  "generated_at": "2026-12-29T10:25:06Z",
   "inbox": [
     {
       "inbox_id": "INB-20261229-359",
@@ -441,6 +441,50 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-394",
+      "headline": "Death toll of Israel's genocide in Gaza exceeds 75,000",
+      "headline_en": null,
+      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/death-toll-israels-genocide-gaza-exceeds-75000",
+      "source_name": "Middle East Eye",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T10:20:18Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "The reported death toll of over 75,000 in Gaza constitutes a major geopolitical event with significant global economic and political implications.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The reported death toll of over 75,000 in Gaza constitutes a major geopolitical event with significant global economic and political implications.",
+      "region": "OTHER",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 90,
+      "rank_factors": {
+        "materiality": 90,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector",
+        "regulatory"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1871,55 +1915,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-374",
-      "headline": "Solar Industries bags ₹3,400 crore export orders for defence products over five years",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/stocks/solar-industries-bags-rs3400-crore-export-orders-for-defence-products-over-five-years-20062183.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T09:50:28Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Solar Industries secured ₹3,400 crore in export orders for defence products over five years.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "Solar Industries secured ₹3,400 crore in export orders for defence products over five years.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Solar Industries",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -370723,9 +370718,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 15325,
-    "news_picked_today": 764,
-    "news_dropped_today": 9221
+    "news_seen_today": 15364,
+    "news_picked_today": 773,
+    "news_dropped_today": 9251
   },
   "book_momentum": {
     "live_count": 8,
