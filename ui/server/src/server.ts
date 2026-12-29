@@ -83,7 +83,7 @@ import { notifyFeedbackResolved } from './feedback-email'
 import { runReadiness } from './readiness'
 import { IN_FLIGHT_STATUSES, getRun, listRuns, subscribe, unsubscribe, type SseClient } from './registry'
 import { agentNamesForModule, buildSwarmGraph, findRunRootForSubject, graphForSubject, graphForTicker, listModuleNames, swarmSubjects, swarmSubjectSummaries, terminalModuleName, warmSwarmGraphs } from './roster'
-import { clearRunMarker, isValidCalendarISODate, listAllCalls, listRunsForTicker, readDecision, readMarkdown, readPrompt, readPublishedCallsMarkdown, readRunsMarkdown, resolveRunRoot, runManifest, todayISO, writeRunMarker } from './outputs'
+import { clearRunMarker, isValidCalendarISODate, listAllCalls, listRunsForTicker, readDecision, readMarkdown, readPrompt, readPublishedCallsDecision, readPublishedCallsMarkdown, readRunsMarkdown, resolveRunRoot, runManifest, todayISO, writeRunMarker } from './outputs'
 import { readIbkrPaperPortfolio } from './ibkr-paper'
 import { ibkrPaperExecution } from './ibkr-paper-execution'
 import { drainIbkrPaperAutoSync } from './ibkr-paper-auto-sync'
@@ -4967,14 +4967,15 @@ const watchMonitor = createWatchMonitor({
 async function buildWatchlist() {
   const { entries, unreadable } = readEntries()
   const decoration = readSizingDecoration()
-  const engine = readEngineWatch(await standingCalls(), decoration)
+  const calls = await standingCalls()
+  const engine = readEngineWatch(calls, decoration)
   // One batched quote call for the whole list — grouped by ticker so two listings of one ticker can never
   // swap prices (see quoteListings).
   const quotes = await quoteListings([
     ...engine.map((e) => ({ key: e.listing.listing_key, ticker: e.listing.ticker, currency: e.listing.currency, exchange: e.listing.exchange, companyName: e.listing.company_name, entryPrice: e.entry_price })),
     ...entries.map((e) => ({ key: e.listing.listing_key, ticker: e.listing.ticker, currency: e.listing.currency, exchange: e.listing.exchange, companyName: e.listing.company_name, entryPrice: null })),
   ], (s) => getQuotes(s))
-  const merged = mergeWatchlist({ entries, engine, quotes, today: todayISO() })
+  const merged = mergeWatchlist({ entries, engine, quotes, calls, today: todayISO() })
   return {
     ...merged,
     // Each row carries what it is waiting for and where it stands. Absent when the watcher is switched off,
@@ -6885,22 +6886,23 @@ app.post('/api/calls/paper-positions/:contractId/close', async (req, reply) => {
 
 // Narrow click-through for artifacts advertised by /api/calls. Reading through the same published Git
 // authority prevents a dirty doer checkout from showing different bytes from the row the user clicked.
-app.get('/api/calls/artifact', async (req, reply) => {
-  const p = (req.query as any)?.path as string
-  try {
-    return await readPublishedCallsMarkdown(p)
-  } catch (e: any) {
-    if (e?.code === 'CALLS_AUTHORITY_UNAVAILABLE') {
-      return reply.code(503).send({
-        error: 'The published Calls artifact is temporarily unavailable. Retry after the repository refreshes.',
-        code: e.code,
-      })
-    }
-    return reply.code(e?.statusCode || (e?.code === 'ENOENT' ? 404 : 400)).send({
-      error: String(e?.message || 'Cannot read published Calls artifact'),
-      code: e?.code,
+function publishedCallsError(e: any, reply: FastifyReply) {
+  if (e?.code === 'CALLS_AUTHORITY_UNAVAILABLE') {
+    return reply.code(503).send({
+      error: 'The published Calls artifact is temporarily unavailable. Retry after the repository refreshes.',
+      code: e.code,
     })
   }
+  return reply.code(e?.statusCode || (e?.code === 'ENOENT' ? 404 : 400)).send({
+    error: String(e?.message || 'Cannot read published Calls artifact'),
+    code: e?.code,
+  })
+}
+app.get('/api/calls/artifact', async (req, reply) => {
+  try { return await readPublishedCallsMarkdown((req.query as any)?.path) } catch (e) { return publishedCallsError(e, reply) }
+})
+app.get('/api/calls/decision', async (req, reply) => {
+  try { return await readPublishedCallsDecision((req.query as any)?.runRoot) } catch (e) { return publishedCallsError(e, reply) }
 })
 
 // ---------- screener swarm (dedicated, sandboxed readers — /api/output stays locked to analyses/) ----------

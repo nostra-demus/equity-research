@@ -41,7 +41,7 @@ test('private memo follows selected research company and opens only the full aut
   release()
   await expect(page.getByRole('link', { name: 'Read full memo · 2024-10-07' })).toHaveCount(0)
   const article = page.locator('#workspace-report .reader')
-  await expect(article.getByText('Memo — TEST')).toBeVisible()
+  await expect(article.getByText('Memo · 1 Apr 2025 · Private')).toBeVisible()
   await expect(article.getByText('A synthetic final paragraph.')).toBeVisible()
   await expect(article.getByRole('cell', { name: 'Base' })).toBeVisible()
   expect(reads).toBe(1)
@@ -60,7 +60,7 @@ test('private memo follows selected research company and opens only the full aut
   await page.getByRole('navigation', { name: 'Workspace panels' }).getByRole('button', { name: 'Report', exact: true }).click()
   await expect(article.getByRole('alert')).toBeVisible()
   await expect(article.getByText('A synthetic final paragraph.')).toHaveCount(0)
-  await expect(article.getByText('2025-04-01 · Private')).toHaveCount(0)
+  await expect(article.getByText('1 Apr 2025')).toHaveCount(0)
   await page.keyboard.press('Escape')
   await expect(article).toHaveCount(0)
 

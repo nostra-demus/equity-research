@@ -4,14 +4,14 @@ import {
   biggestRisk, callAge, callLine, checkRows, forceRows, horizonText, isShortCall, percentText,
   pricePicture, priceText, watchPoints, weightedTarget, type CheckRow, type ForceRow,
 } from '../../lib/answer'
-import { ABSENT_PRICE_COPY, decisionColor, livePriceLabel, livePriceTitle, resolveConfidence, resolveVerdict, resolveVerdictOriginal, shortDay, stampDayUTC, verdictIsCapped } from '../../lib/format'
+import { ABSENT_PRICE_COPY, decisionColor, livePriceLabel, livePriceTitle, resolveVerdict, resolveVerdictOriginal, shortDay, stampDayUTC, verdictIsCapped } from '../../lib/format'
 import { commodityCall } from '../../lib/commodityDecision'
 import { intakeResting } from '../../lib/intake'
 import type { QuoteAbsentReason } from '../../lib/types'
 import { DataFilesPanel } from '../DataFilesPanel'
 import { DataNeedsDock } from '../dataneeds/DataNeedsDock'
 import { IntakeDock } from '../intake/IntakeDock'
-import { CallTools, CommodityHorizon, NewerDataNotice, PriceBandNotice, ReportButtons, Said, WhatChangedChip } from './DecisionParts'
+import { CallMeters, CallTools, CommodityHorizon, NewerDataNotice, PriceBandNotice, ReportButtons, Said, WhatChangedChip } from './DecisionParts'
 import { PriceTrack } from './PriceTrack'
 import './answer.css'
 
@@ -29,20 +29,6 @@ function useFreshQuote() {
       window.removeEventListener('focus', onReturn)
     }
   }, [refresh])
-}
-
-function Meter({ label, value, was, quiet, title }: { label: string; value: number; was?: number | null; quiet?: boolean; title: string }) {
-  const moved = typeof was === 'number' && was !== value ? was : null
-  return (
-    <div className="ansmeter" title={title}>
-      <span className="ansmeter__label">{label}</span>
-      <span className="ansmeter__value"><b>{Math.round(value)}</b>{moved !== null && ` was ${Math.round(moved)}`}<span className="sr-only"> out of 100</span></span>
-      <span className="ansmeter__track" aria-hidden>
-        <i className={quiet ? 'is-quiet' : ''} style={{ width: `${Math.max(0, Math.min(100, value))}%` }} />
-        {moved !== null && <em style={{ left: `${moved}%` }} />}
-      </span>
-    </div>
-  )
 }
 
 const STANCES = [['against', 'Against'], ['mixed', 'Mixed'], ['for', 'For']] as const
@@ -156,9 +142,6 @@ export function AnswerStage() {
   const currency = decision.currency ?? decision.current_price?.currency
   const madeOn: string | undefined = decision.decision_date
   const age = callAge(madeOn, Date.now())
-  const confidence = resolveConfidence(decision)
-  const own = typeof decision.confidence_score === 'number' ? decision.confidence_score : decision.confidence
-  const twoNumbers = typeof decision.conviction === 'number' && typeof decision.analysis_confidence === 'number'
 
   // A quote is only ever shown against the company it was fetched for: a slow answer landing after a
   // switch must not paint one company's price onto another's call.
@@ -200,16 +183,7 @@ export function AnswerStage() {
               <h1 style={{ color: decisionColor(word) }}>{word}</h1>
               <Said text={unproven ? 'The forecast behind this call did not pass its checks, so no direction is shown.' : callLine(decision, verdictField)} />
             </div>
-            <div className="ans__meters">
-              {unproven ? null : twoNumbers ? (
-                <>
-                  <Meter label="Conviction" value={decision.conviction} title={`How much to bet on the call. It drives the size of a position.${decision.sizing_hint?.action ? ` Suggested: ${decision.sizing_hint.action}.` : ''}`} />
-                  <Meter label="Understanding" value={decision.analysis_confidence} quiet title="How well the company is understood: how complete the data is, how well the checks agree and how good the sources are. Not a reason to buy." />
-                </>
-              ) : confidence.value !== null && (
-                <Meter label="Confidence" value={commodity?.confidence ?? confidence.value} was={confidence.isPostReview && typeof own === 'number' ? own : null} title="Confidence in the call: the evidence and the conviction together." />
-              )}
-            </div>
+            <CallMeters decision={decision} commodity={commodity} unproven={unproven} />
             <div className="ans__acts">
               {isResearch ? <ReportButtons /> : <button type="button" className="tierbtn" onClick={openThesis}>Dossier</button>}
               {isResearch && <div className="ans__tools"><CallTools decision={decision} /><WhatChangedChip /></div>}
