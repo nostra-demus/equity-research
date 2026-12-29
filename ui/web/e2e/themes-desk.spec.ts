@@ -83,6 +83,14 @@ test('themes in the left bar, one theme at a time, with gainers, losers, named c
   }
   if (tally.venture) await expect(views.getByText('do not count toward this theme', { exact: false })).toBeVisible()
 
+  // The page has these sections and no others. The board still records what would change a theme, but
+  // that section was taken off the page at the owner's request.
+  await expect(reader.getByRole('navigation', { name: 'Sections of this theme' }).getByRole('button'))
+    .toHaveText(['What is changing', 'Who gains, who loses', 'Companies named', 'Who says what', 'Hype cycle'])
+  await expect(reader.getByRole('heading', { name: 'What would change it' })).toHaveCount(0)
+  expect(second.what_would_change_it.length).toBeGreaterThan(0)
+  await expect(reader.getByText(second.what_would_change_it[0].trigger)).toHaveCount(0)
+
   // One theme to the next from the bottom of the page.
   const third = board.themes[2]
   await reader.locator('.treader__pager').getByRole('button', { name: new RegExp(third.title.slice(0, 20).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) }).click()
