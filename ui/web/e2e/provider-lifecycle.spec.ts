@@ -75,8 +75,9 @@ test('an Access login redirect is sign-in expiry, not an engine outage', async (
   expect((await state(request)).spawnCount).toBe(0)
 })
 
-// The phone app keeps its own copy of the provider list, so its Run button needs its own check: it must send the
-// run when the provider is fine, and check once more when the last answer was a failure.
+// The phone starts the same paid run as the desktop, so it asks the same way first: Run opens the choice with its
+// price, a provider whose last answer was a failure is checked again by itself, and only the second tap spends.
+const confirmPhoneRun = (page: Page) => page.getByRole('dialog').getByRole('button', { name: 'Run Supply Demand' })
 async function openPhoneRun(page: Page, lastCheck: 'available' | 'unavailable', check: Promise<void> = Promise.resolve()): Promise<string[]> {
   const profiles = {
     claude: { key: 'claude:opus:default', parentModel: 'opus', parentReasoning: 'default' },
@@ -128,21 +129,23 @@ async function openPhoneChat(page: Page, subject: string): Promise<void> {
 for (const lastCheck of ['available', 'unavailable'] as const) {
   test(`phone Run reaches the engine when the last provider check said ${lastCheck}`, async ({ page }) => {
     const launches = await openPhoneRun(page, lastCheck)
+    await expect(page.getByRole('dialog').getByRole('radio', { name: 'Codex' })).toBeVisible()
+    expect(launches).toEqual([])
+    await confirmPhoneRun(page).click()
     await expect(page.getByText('fixture engine received the run')).toBeVisible()
     expect(launches).toEqual(['claude GOLD'])
   })
 }
 
-test('phone Run starts nothing if the user moves to another subject during the provider check', async ({ page }) => {
+test('phone Run cannot start before the check answers, and starts nothing when it is closed', async ({ page }) => {
   let finishCheck = () => {}
   const launches = await openPhoneRun(page, 'unavailable', new Promise<void>((resolve) => { finishCheck = resolve }))
-  await expect(page.getByRole('button', { name: 'Starting…' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Checking…' })).toBeDisabled()
+  await page.keyboard.press('Escape')
   await openPhoneChat(page, 'SUGAR')
-  const answered = page.waitForResponse('**/api/providers/claude/check')
-  finishCheck()
-  await (await answered).finished()
-  // The next Run is accepted only after the first check has ended, so its launch proves the first sent none.
   await page.getByRole('button', { name: /^Run Supply Demand/ }).click()
+  finishCheck()
+  await confirmPhoneRun(page).click()
   await expect(page.getByText('fixture engine received the run')).toBeVisible()
   expect(launches).toEqual(['claude SUGAR'])
 })
@@ -154,15 +157,17 @@ for (const provider of ['claude', 'codex'] as const) {
     await expect(page.getByTestId('lifecycle-harness')).toHaveAttribute('data-ready', 'yes')
 
     await page.getByTestId('run-full').click()
-    const launchDialog = page.locator('.modal').filter({ hasText: 'Run the full pipeline on KAR' })
+    const launchDialog = page.locator('.modal').filter({ hasText: 'Run full research on KAR' })
     await expect(launchDialog).toBeVisible()
     await expect(page.getByRole('radio', { name: provider === 'claude' ? 'Claude' : 'Codex' })).toHaveAttribute('aria-checked', 'true')
     if (provider === 'codex') {
-      await expect(launchDialog).toContainText('Allowance impact')
+      await expect(launchDialog).toContainText('In your plan')
       await expect(launchDialog).not.toContainText('$')
     }
-    await page.getByPlaceholder('KAR').fill('KAR')
-    await page.getByRole('button', { name: 'Queue full run' }).click()
+    const start = page.getByRole('button', { name: 'Start after the update' })
+    await expect(start).toBeDisabled() // A full run always needs the subject typed first, for either provider.
+    await page.getByLabel('Type KAR to confirm').fill('KAR')
+    await start.click()
 
     await expect(page.getByText('Waiting for update').first()).toBeVisible()
     let fixture = await waitForState(request, (value) => value.pending.length === 1)
@@ -203,8 +208,7 @@ for (const provider of ['claude', 'codex'] as const) {
     const completeRun = page.getByRole('button').filter({ hasText: 'Complete run' })
     await expect(completeRun).toBeVisible()
     await completeRun.click()
-    await expect(page.getByRole('dialog')).toContainText('Continue saved work')
-    await expect(page.getByRole('dialog')).toContainText('Completed work stays intact; only the unfinished work runs.')
+    await expect(page.getByRole('dialog')).toContainText('are done and kept')
     await expect(page.getByRole('dialog')).toContainText(provider === 'claude' ? 'Opus' : 'Sol + Terra')
     await page.getByRole('button', { name: 'Complete remaining work' }).click()
 

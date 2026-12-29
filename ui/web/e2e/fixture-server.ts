@@ -153,6 +153,8 @@ function preflight(provider: Provider, agentCount: number) {
     estimateEvidence: {
       source: 'comparable_completed_runs', provider, profileKey: fields.profileKey,
       durationSampleSize: 3, costSampleSize: provider === 'claude' ? 3 : 0,
+      time: { runs: 3, scope: 'same', model: 'same' },
+      ...(provider === 'claude' ? { cost: { runs: 3, scope: 'same', model: 'same' } } : {}),
     },
     willCommitToMain: true, estCommits: 2, requiresTypedConfirm: true,
     creditPreflight: { ok: true, checked: true },
