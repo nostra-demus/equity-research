@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T04:56:45Z",
+  "generated_at": "2026-12-29T05:04:08Z",
   "inbox": [
     {
       "inbox_id": "INB-20261229-219",
@@ -239,6 +239,55 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-239",
+      "headline": "Himadri Speciality plans 100 GW lithium-ion battery materials capacity over the next six years",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/business/companies/himadri-speciality-chemical-lithium-ion-battery-material-capacity-alpha-article-20061870.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T04:58:38Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Himadri Speciality announced a massive 100 GW capacity expansion plan for battery materials.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Himadri Speciality announced a massive 100 GW capacity expansion plan for battery materials.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Himadri Speciality Chemical",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1352,6 +1401,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261229-237",
+      "headline": "TMX: Reinstatement to Quotation [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.TMX?key=2924-03179114-6A1362344",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-29T04:51:41Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Reinstatement to quotation is a significant event for a company previously suspended from trading.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 93,
+      "triage_reason": "Reinstatement to quotation is a significant event for a company previously suspended from trading.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "TMX",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261229-090",
       "headline": "Sanara MedTech Inc. Announces Completion of Merger",
       "headline_en": null,
@@ -1788,148 +1886,44 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261229-234",
-      "headline": "Cyient DLM shares crash 42% in 3 days; ₹1,790 crore m-cap gone; what went wrong? Should you buy or sell or hold?",
+      "inbox_id": "INB-20261229-240",
+      "headline": "China Property Tycoon’s Tax Bill Is Worth More Than Her Company",
       "headline_en": null,
-      "url": "https://www.livemint.com/market/stock-market-news/cyient-dlm-shares-crash-42-in-3-days-rs-1-790-crore-m-cap-gone-what-went-wrong-should-you-buy-or-sell-or-hold-11798518938567.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T04:39:17Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Cyient DLM shares have experienced a significant 42% decline in value over three days, indicating a major loss of investor confidence or negative fundamental news.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "Cyient DLM shares have experienced a significant 42% decline in value over three days, indicating a major loss of investor confidence or negative fundamental news.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Cyient DLM",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-201",
-      "headline": "Union Bank of India eyes $1 billion infrastructure bond sale, bankers say",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/markets/bonds/union-bank-of-india-eyes-1-billion-infrastructure-bond-sale-bankers-say/articleshow/137126908.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T03:51:01Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Union Bank of India is planning a $1 billion infrastructure bond sale.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "Union Bank of India is planning a $1 billion infrastructure bond sale.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "debt_credit",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Union Bank of India",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-161",
-      "headline": "Hong Kong’s MTR Seeks $2.2 Billion in Debut Panda Bond Offering",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-29/hong-kong-s-mtr-seeks-2-2-billion-in-debut-panda-bond-offering",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-29/china-property-tycoon-s-tax-bill-is-worth-more-than-her-company",
       "source_name": "Bloomberg",
       "input_nature": "news_headline",
-      "found_at": "2026-12-29T02:37:28Z",
+      "found_at": "2026-12-29T04:48:13Z",
       "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "MTR is raising $2.2 billion in a debut Panda bond offering, representing a significant capital markets event.",
+      "prelim_note": "A tax bill exceeding the company's value signals severe financial distress for the property tycoon's firm.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 90,
-      "triage_reason": "MTR is raising $2.2 billion in a debut Panda bond offering, representing a significant capital markets event.",
+      "triage_reason": "A tax bill exceeding the company's value signals severe financial distress for the property tycoon's firm.",
       "region": "CN",
       "relevance": "material",
-      "materiality_pre_score": 70,
+      "materiality_pre_score": 60,
       "rank_factors": {
-        "materiality": 70,
+        "materiality": 60,
         "source_tier": 0,
         "scope": 6,
-        "event": 7,
-        "size": 2,
+        "event": 9,
+        "size": 0,
         "recency": 5,
-        "materiality_label_floor": 0,
+        "materiality_label_floor": 10,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
         "source_tier_id": "news",
-        "event_id": "debt_credit",
-        "size_bucket": "large"
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
       },
       "event_types": [
-        "debt_credit"
+        "default_distress"
       ],
       "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "MTR Corporation",
-          "ticker": null,
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "large",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -370662,9 +370656,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2694,
-    "news_picked_today": 320,
-    "news_dropped_today": 1965
+    "news_seen_today": 2728,
+    "news_picked_today": 329,
+    "news_dropped_today": 1990
   },
   "book_momentum": {
     "live_count": 8,
