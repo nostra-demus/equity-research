@@ -742,6 +742,7 @@ def selftest() -> int:
     expect_priced("leading company with no proof", lambda b: theme0(b)["companies"][-1].pop("proof_of_scale"), "needs proof_of_scale")
     expect_priced("proof from the future", lambda b: theme0(b)["companies"][-1]["proof_of_scale"].update({"published": "2999"}), "proof_of_scale.published")
     expect_priced("unknown board rule", lambda b: None, "may only hold", {**registry, "board_rules": {"anything_goes": True}})
+    expect_priced("board rules that are not an object", lambda b: None, "may only hold", {**registry, "board_rules": "price_outlook"})
     expect("company nobody names", lambda b: theme0(b)["companies"][0].update({"source_refs": []}), "only when a source names it")
     expect("a theme left off the hype cycle", lambda b: theme0(b).pop("hype_cycle"), "not placed on the hype cycle")
     expect("no hype-cycle reference", lambda b: b.pop("hype_cycle_reference"), "hype_cycle_reference — required")
