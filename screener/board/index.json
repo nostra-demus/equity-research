@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T08:41:12Z",
+  "generated_at": "2026-12-29T08:49:52Z",
   "inbox": [
     {
       "inbox_id": "INB-20261229-255",
@@ -491,6 +491,56 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-347",
+      "headline": "Poundstretcher ‘nearing administration’ with thousands of jobs at risk",
+      "headline_en": null,
+      "url": "https://www.independent.co.uk/news/business/poundstretcher-poundland-lancashire-holly-williams-b3109437.html",
+      "source_name": "The Independent — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T08:39:26Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Poundstretcher is nearing administration, putting thousands of jobs at risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Poundstretcher is nearing administration, putting thousands of jobs at risk.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress",
+        "restructuring_layoffs"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Poundstretcher",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1230,6 +1280,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261229-348",
+      "headline": "[마감 시황] 배당락·美 쿠바 공습 악재 뚫은 저가 매수세…코스피 5,238선 회복·코스닥 3.27% 급등",
+      "headline_en": "[Closing Market] Low-price buying overcomes dividend ex-date and US air strikes on Cuba... KOSPI recovers 5,238 mark, KOSDAQ surges 3.27%",
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284896",
+      "source_name": "Business Korea — All Articles (CDN)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T08:16:07Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "The headline reports a US military strike on Cuba, a significant geopolitical escalation.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "The headline reports a US military strike on Cuba, a significant geopolitical escalation.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261229-326",
       "headline": "How did Chinese social media users respond to the US air strike on Cuba?",
       "headline_en": null,
@@ -1816,104 +1909,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-338",
-      "headline": "Premier Explosives Shares Surge The Most In Over A Month After Rs 375 Crore Defence Order Win",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/markets/premier-explosives-shares-surge-the-most-in-over-a-month-after-rs-375-crore-defence-order-win-12525284#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T08:06:12Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Company secured a significant new defence order worth Rs 375 crore.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "Company secured a significant new defence order worth Rs 375 crore.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Premier Explosives",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-159",
-      "headline": "SCHEDULE 13D - JUPITER NEUROSCIENCES, INC. (0001679628) (Subject)",
-      "headline_en": null,
-      "url": "https://www.sec.gov/Archives/edgar/data/1679628/000119312526511070/0001193125-26-511070-index.htm",
-      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-12-29T02:30:03Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Jupiter Neurosciences is the subject of a Schedule 13D filing by Ikarian Capital.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "Jupiter Neurosciences is the subject of a Schedule 13D filing by Ikarian Capital.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Jupiter Neurosciences, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -370719,9 +370714,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 14561,
-    "news_picked_today": 636,
-    "news_dropped_today": 8647
+    "news_seen_today": 14648,
+    "news_picked_today": 650,
+    "news_dropped_today": 8720
   },
   "book_momentum": {
     "live_count": 8,
