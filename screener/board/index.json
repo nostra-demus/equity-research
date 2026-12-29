@@ -1,6 +1,104 @@
 {
-  "generated_at": "2026-12-29T13:46:53Z",
+  "generated_at": "2026-12-29T13:52:01Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261229-516",
+      "headline": "SC 14D9 - SPORTSMAN'S WAREHOUSE HOLDINGS, INC. (0001132105) (Subject)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1132105/000119312526511410/0001193125-26-511410-index.htm",
+      "source_name": "SEC EDGAR — Latest SC 14D9 (Target's Tender-Offer Response)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-29T13:46:13Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Sportsman's Warehouse Holdings filed a SC 14D9 in response to the tender offer from Great Outdoors Group.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Sportsman's Warehouse Holdings filed a SC 14D9 in response to the tender offer from Great Outdoors Group.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Sportsman's Warehouse Holdings, Inc.",
+          "ticker": "SPWH",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-512",
+      "headline": "BII TRANS TECH (01522): DISCLOSEABLE TRANSACTION ACQUISITION OF EQUITY INTERESTS IN THE TARGET COMPANY",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1229/2026122901501.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-29T13:46:00Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "BII Trans Tech announced a discloseable acquisition of equity interests in a target company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "BII Trans Tech announced a discloseable acquisition of equity interests in a target company.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "BII Trans Tech",
+          "ticker": "01522",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261229-504",
       "headline": "OCEAN ONE HLDG (09876): MAJOR TRANSACTION IN RELATION TO ACQUISITION OF PROPERTY",
@@ -43,55 +141,6 @@
           "name": "Ocean One Holding",
           "ticker": "09876",
           "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-503",
-      "headline": "SC TO-T - SPORTSMAN'S WAREHOUSE HOLDINGS, INC. (0001132105) (Subject)",
-      "headline_en": null,
-      "url": "https://www.sec.gov/Archives/edgar/data/1132105/000110465926141162/0001104659-26-141162-index.htm",
-      "source_name": "SEC EDGAR — Latest SC TO-T (Third-Party Tender Offer)",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-12-29T13:00:55Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Sportsman's Warehouse Holdings, Inc. is the subject of a third-party tender offer filed by Great Outdoors Group, LLC.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Sportsman's Warehouse Holdings, Inc. is the subject of a third-party tender offer filed by Great Outdoors Group, LLC.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Sportsman's Warehouse Holdings, Inc.",
-          "ticker": null,
-          "listing_country": "US"
         }
       ],
       "size_bucket": "small",
@@ -1904,49 +1953,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-189",
-      "headline": "U.S. Navy Struggles To Build Submarine As Cost Climbs By $11.7 Billion",
-      "headline_en": null,
-      "url": "https://www.forbes.com/sites/zitaballingerfletcher/2026/12/28/us-navy-struggles-to-build-submarine-as-cost-climbs-by-117-billion/",
-      "source_name": "Forbes",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T03:42:07Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "The US Navy submarine program faces a significant cost overrun of $11.7 billion, impacting defense budget allocations and contractor expectations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "The US Navy submarine program faces a significant cost overrun of $11.7 billion, impacting defense budget allocations and contractor expectations.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -370891,9 +370897,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 17378,
-    "news_picked_today": 1196,
-    "news_dropped_today": 10797
+    "news_seen_today": 17444,
+    "news_picked_today": 1212,
+    "news_dropped_today": 10847
   },
   "book_momentum": {
     "live_count": 8,
