@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T23:18:27Z",
+  "generated_at": "2026-12-29T23:39:07Z",
   "inbox": [
     {
       "inbox_id": "INB-20261229-662",
@@ -1035,6 +1035,61 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261229-672",
+      "headline": "Ambros Therapeutics Announces Closing of Merger with Werewolf Therapeutics and Previously Announced Oversubscribed Private Placement of $150 Million",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/ambros-therapeutics-announces-closing-merger-werewolf-therapeutics-and-previously",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T23:00:40Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Ambros Therapeutics closed a merger with Werewolf Therapeutics and raised $150 million in a private placement.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Ambros Therapeutics closed a merger with Werewolf Therapeutics and raised $150 million in a private placement.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna",
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Ambros Therapeutics",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Werewolf Therapeutics",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261229-671",
       "headline": "Another airline company files for Chapter 11 bankruptcy",
       "headline_en": null,
@@ -1898,56 +1953,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-492",
-      "headline": "Liberty Global to Sell Stake in Belgium’s Wyre for €711 Million",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-29/liberty-global-to-sell-stake-in-belgium-s-wyre-for-711-million",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T12:25:41Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Liberty Global agreed to sell its stake in Belgium's Wyre for €711 million.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Liberty Global agreed to sell its stake in Belgium's Wyre for €711 million.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 78,
-      "rank_factors": {
-        "materiality": 78,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 7,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna",
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Liberty Global",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -371097,9 +371102,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 26180,
-    "news_picked_today": 1982,
-    "news_dropped_today": 18046
+    "news_seen_today": 26282,
+    "news_picked_today": 2006,
+    "news_dropped_today": 18124
   },
   "book_momentum": {
     "live_count": 8,
