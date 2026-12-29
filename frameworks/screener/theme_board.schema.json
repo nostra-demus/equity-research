@@ -2,10 +2,10 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "frameworks/screener/theme_board.schema.json",
   "title": "Investor themes board",
-  "description": "The screener's investor themes board: what the largest public-market investors and sell-side houses say will change over the next 6 to 12 months, consolidated into themes. Each theme carries attributed views (short verbatim quotes with links), the sectors and sub-sectors that gain and lose, the companies the sources themselves name, what would change the view, and a place on the technology hype cycle. Written to screener/themes/board.json by /screener:themes (rules: frameworks/screener/THEME_BOARD.md). The cockpit reads this file through the server — it never scrapes prose. Cross-reference rules a schema cannot express (ids resolve, quote length, document freshness, consensus counts) are enforced by scripts/validate_theme_board.py.",
+  "description": "The screener's investor themes board: what the largest public-market investors and sell-side houses say will change over the next 6 to 12 months, consolidated into themes. Each theme carries attributed views (short verbatim quotes with links), the sectors and sub-sectors that gain and lose, the companies the sources themselves name, what would change the view, and a place on the technology hype cycle. Written to screener/themes/board.json by /screener:themes (rules: frameworks/screener/THEME_BOARD.md). The commodity themes board (commodity/themes/board.json, by /commodity:themes) uses the same shape with a price outlook in place of the hype cycle. The cockpit reads this file through the server — it never scrapes prose. Cross-reference rules a schema cannot express (ids resolve, quote length, document freshness, consensus counts) are enforced by scripts/validate_theme_board.py.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "generated_at", "as_of", "horizon", "method", "sources", "themes", "hype_cycle_reference"],
+  "required": ["schema_version", "generated_at", "as_of", "horizon", "method", "sources", "themes"],
   "properties": {
     "schema_version": { "const": "theme-board/v1" },
     "generated_at": { "type": "string", "format": "date-time" },
@@ -47,7 +47,7 @@
       "properties": {
         "source_id": { "$ref": "#/definitions/id" },
         "name": { "type": "string", "minLength": 2, "maxLength": 80 },
-        "kind": { "type": "string", "enum": ["asset_manager", "sell_side", "alternative_manager", "hedge_fund", "independent_research", "venture_capital"], "description": "venture_capital firms invest in private companies; the screen shows their views under their own label so they are not read as public-market positioning." },
+        "kind": { "type": "string", "enum": ["official_body", "asset_manager", "sell_side", "alternative_manager", "hedge_fund", "independent_research", "industry_participant", "venture_capital"], "description": "official_body = a government agency or an intergovernmental or study-group body that publishes the statistics a market is judged on. industry_participant = a producer, a user, or their trade body: it knows its market and has a stake in the answer. venture_capital firms invest in private companies. The last two are shown under their own label and can never lift a theme's consensus label (THEME_BOARD.md section 3)." },
         "status": {
           "type": "string",
           "enum": ["read", "paywalled", "unreachable", "no_recent_outlook"],
@@ -123,8 +123,22 @@
         "sector": { "$ref": "#/definitions/gics_sector", "description": "Where the board files the company. This is the board's own filing, not a source's statement: the sector of the row named in sub_sector when there is one, otherwise the standard group of the company's main business." },
         "sub_sector": { "type": "string", "minLength": 3, "maxLength": 90, "description": "Present only when the company falls under one of this theme's sector rows: that row's sub_sector, word for word, with sector equal to that row's sector. Leave it out when no row of this theme names the company's industry." },
         "side": { "type": "string", "enum": ["beneficiary", "harmed", "mixed"] },
-        "note": { "type": "string", "minLength": 12, "maxLength": 320, "description": "What the source said about this company. A company appears here only because a cited source named it — the board never adds names of its own." },
-        "source_refs": { "type": "array", "items": { "$ref": "#/definitions/id" }, "uniqueItems": true, "minItems": 1, "maxItems": 12 }
+        "note": { "type": "string", "minLength": 12, "maxLength": 320, "description": "What the source said about this company. When source_refs is empty the note is the engine's own reasoning, and the screen marks it as inference." },
+        "source_refs": { "type": "array", "items": { "$ref": "#/definitions/id" }, "uniqueItems": true, "maxItems": 12, "description": "The sources that named the company. May be empty only on a board whose trusted list allows leading companies, and then proof_of_scale is required (THEME_BOARD.md section 5)." },
+        "country": { "type": "string", "minLength": 2, "maxLength": 60, "description": "Where the company is based, in plain words." },
+        "proof_of_scale": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["fact", "source_name", "url", "published", "retrieved"],
+          "description": "The dated page that shows the company is one of the largest listed names in this industry worldwide.",
+          "properties": {
+            "fact": { "type": "string", "minLength": 8, "maxLength": 200, "description": "The size, rank or output the page states, with its number." },
+            "source_name": { "type": "string", "minLength": 2, "maxLength": 80 },
+            "url": { "$ref": "#/definitions/https_url" },
+            "published": { "$ref": "#/definitions/loose_date" },
+            "retrieved": { "type": "string", "format": "date" }
+          }
+        }
       }
     },
     "change_trigger": {
@@ -179,14 +193,14 @@
     "theme": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["theme_id", "title", "summary", "category", "consensus", "what_is_changing", "why_now", "views", "sectors", "companies", "what_would_change_it", "hype_cycle", "first_seen", "updated"],
+      "required": ["theme_id", "title", "summary", "category", "consensus", "what_is_changing", "why_now", "views", "sectors", "companies", "what_would_change_it", "first_seen", "updated"],
       "properties": {
         "theme_id": { "$ref": "#/definitions/id" },
         "title": { "type": "string", "minLength": 6, "maxLength": 80 },
         "summary": { "type": "string", "minLength": 30, "maxLength": 420 },
         "category": {
           "type": "string",
-          "enum": ["technology", "rates_and_money", "energy_and_resources", "geopolitics", "credit", "consumer", "health", "regions", "portfolio"]
+          "enum": ["technology", "rates_and_money", "energy_and_resources", "geopolitics", "credit", "consumer", "health", "regions", "portfolio", "oil_gas_coal", "precious_metals", "base_metals", "critical_minerals", "agriculture"]
         },
         "consensus": {
           "type": "string",
@@ -199,9 +213,49 @@
         "sectors": { "type": "array", "minItems": 2, "maxItems": 40, "items": { "$ref": "#/definitions/sector_row" } },
         "companies": { "type": "array", "maxItems": 60, "items": { "$ref": "#/definitions/company" } },
         "what_would_change_it": { "type": "array", "minItems": 1, "maxItems": 8, "items": { "$ref": "#/definitions/change_trigger" } },
-        "hype_cycle": { "$ref": "#/definitions/theme_hype" },
+        "hype_cycle": { "$ref": "#/definitions/theme_hype", "description": "Required on every theme of a board whose trusted list asks for the hype cycle as its second angle, and left out of every theme otherwise (THEME_BOARD.md section 7)." },
+        "price_outlook": {
+          "type": "array", "minItems": 1, "maxItems": 4,
+          "items": { "$ref": "#/definitions/price_outlook" },
+          "description": "Only on a board whose trusted list asks for the price outlook as its second angle (THEME_BOARD.md section 7b). Left out when no source gives a number."
+        },
         "first_seen": { "type": "string", "format": "date" },
         "updated": { "type": "string", "format": "date" }
+      }
+    },
+    "price_outlook": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["commodity", "unit", "latest", "forecasts"],
+      "description": "Where the sources of this theme put one price, beside the latest price. Every number is copied from a cited document; the board makes no forecast of its own.",
+      "properties": {
+        "commodity": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "unit": { "type": "string", "minLength": 2, "maxLength": 40, "description": "The unit of every number in this row, in plain words (e.g. '$ a barrel')." },
+        "latest": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["value", "as_of", "source_name", "url"],
+          "properties": {
+            "value": { "type": "number", "exclusiveMinimum": 0 },
+            "as_of": { "type": "string", "format": "date" },
+            "source_name": { "type": "string", "minLength": 2, "maxLength": 80 },
+            "url": { "$ref": "#/definitions/https_url" }
+          }
+        },
+        "forecasts": {
+          "type": "array", "minItems": 1, "maxItems": 20,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["source_id", "doc_id", "value", "period"],
+            "properties": {
+              "source_id": { "$ref": "#/definitions/id" },
+              "doc_id": { "$ref": "#/definitions/id" },
+              "value": { "type": "number", "exclusiveMinimum": 0 },
+              "period": { "type": "string", "minLength": 4, "maxLength": 60, "description": "What the number is for, as the source states it (e.g. '2027 average', 'end of 2027'). Averages and end-of-period calls are never mixed without saying so." }
+            }
+          }
+        }
       }
     },
     "hype_report": {

@@ -6,9 +6,9 @@
 // group so a "show more" fold can never be what hides the dissent (CLAUDE.md §3: do not hide contradictions).
 
 import {
-  SOURCE_KINDS, isPublicMarketKind, parseThemeBoard, parseTrustedSources,
+  CONSENSUS_COUNTING_NOTE, KINDS_KEPT_APART, SOURCE_KINDS, countsTowardLabel, parseThemeBoard, parseTrustedSources,
   type FreeAccess, type InvestorTheme, type SourceKind, type SourceStatus,
-  type ThemeBoard, type ThemeBoardRead, type ThemeDocument, type ThemeSource, type ThemeView, type TrustedSource, type ViewStance,
+  type ThemeBoard, type ThemeBoardRead, type ThemeDocument, type ThemeSource, type ThemeTally, type ThemeView, type TrustedSource, type ViewStance,
 } from '../../../shared/theme-board'
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
@@ -45,7 +45,7 @@ export interface SourceViews {
 export interface ViewGroup {
   kind: SourceKind
   label: string
-  /** false for venture capital: shown and counted in the balance, but it can never lift the theme's label. */
+  /** false for the kinds kept apart (KINDS_KEPT_APART): shown and counted in the balance, but they can never lift the theme's label. */
   countsTowardLabel: boolean
   sources: SourceViews[]
   supports: number
@@ -54,7 +54,7 @@ export interface ViewGroup {
 }
 
 /** A theme's views, one entry per source, grouped by the kind of source. Groups follow the fixed kind
- *  order (venture capital last). Inside a group, sources that disagree come first, then those in two
+ *  order (the kinds that cannot lift a label last). Inside a group, sources that disagree come first, then those in two
  *  minds, then those that agree; ties keep the board's own order. */
 export function viewsBySourceKind(theme: Pick<InvestorTheme, 'views'>, sources: readonly ThemeSource[]): ViewGroup[] {
   const byId = new Map(sources.map((s) => [s.source_id, s]))
@@ -78,7 +78,7 @@ export function viewsBySourceKind(theme: Pick<InvestorTheme, 'views'>, sources: 
     // Array.prototype.sort is stable, so equal stances keep the board's order.
     members.sort((a, b) => STANCE_RANK[b.stance] - STANCE_RANK[a.stance])
     groups.push({
-      kind, label: SOURCE_KIND_GROUP_LABEL[kind], countsTowardLabel: isPublicMarketKind(kind), sources: members,
+      kind, label: SOURCE_KIND_GROUP_LABEL[kind], countsTowardLabel: countsTowardLabel(kind), sources: members,
       supports: members.filter((m) => m.stance === 'supports').length,
       challenges: members.filter((m) => m.stance === 'challenges').length,
       mixed: members.filter((m) => m.stance === 'mixed').length,
@@ -96,13 +96,29 @@ export function foldedCount(members: readonly Pick<SourceViews, 'stance'>[], fol
 
 /** Group headings: the kind of source, in the plural. Venture capital is always named as such. */
 export const SOURCE_KIND_GROUP_LABEL: Record<SourceKind, string> = {
+  official_body: 'Official agencies',
   asset_manager: 'Asset managers',
   sell_side: 'Bank research',
   alternative_manager: 'Private-markets managers',
   hedge_fund: 'Hedge funds',
   independent_research: 'Independent research',
+  industry_participant: 'Producers, users and their trade bodies',
   venture_capital: 'Venture capital firms',
 }
+
+/** "21 public-market, 10 venture capital", or on a board that reads the industry itself "14 from outside the
+ *  industry, 2 from inside it": how many sources can lift a label and how many are kept apart. */
+export function sourceMix(counted: number, apart: ThemeTally['apart'], sources: readonly Pick<ThemeSource, 'kind'>[]): string {
+  const industry = sources.some((s) => s.kind === 'industry_participant')
+  const parts = [`${counted} ${industry ? 'from outside the industry' : 'public-market'}`]
+  if (apart.industry_participant) parts.push(`${apart.industry_participant} from inside it`)
+  if (apart.venture_capital) parts.push(`${apart.venture_capital} venture capital`)
+  return parts.join(', ')
+}
+
+/** What the kinds kept apart cannot do, for each one that speaks to the theme; empty when none does. */
+export const countingNotes = (apart: ThemeTally['apart']): string =>
+  KINDS_KEPT_APART.filter((kind) => apart[kind]).map((kind) => CONSENSUS_COUNTING_NOTE[kind]).join(' ')
 
 export const STANCE_LABEL: Record<ViewStance, string> = { supports: 'Agrees', challenges: 'Disagrees', mixed: 'In two minds' }
 
@@ -209,7 +225,7 @@ export function sourceGroups(board: Pick<ThemeBoard, 'sources' | 'themes'>, trus
   return groups
 }
 
-export interface BoardCounts { listed: number; read: number; publicMarketRead: number; ventureRead: number; paywalled: number; noRecentOutlook: number; unreachable: number; notOnBoard: number }
+export interface BoardCounts { listed: number; read: number; countedRead: number; apartRead: ThemeTally['apart']; paywalled: number; noRecentOutlook: number; unreachable: number; notOnBoard: number }
 
 /** The headline counts, from the same rows the sources view lists — so the two can never disagree. */
 export function boardCounts(groups: readonly SourceGroup[]): BoardCounts {
@@ -218,8 +234,8 @@ export function boardCounts(groups: readonly SourceGroup[]): BoardCounts {
   return {
     listed: rows.length,
     read: read.length,
-    publicMarketRead: read.filter((r) => isPublicMarketKind(r.kind)).length,
-    ventureRead: read.filter((r) => !isPublicMarketKind(r.kind)).length,
+    countedRead: read.filter((r) => countsTowardLabel(r.kind)).length,
+    apartRead: Object.fromEntries(KINDS_KEPT_APART.map((kind) => [kind, read.filter((r) => r.kind === kind).length])),
     paywalled: rows.filter((r) => r.status === 'paywalled').length,
     noRecentOutlook: rows.filter((r) => r.status === 'no_recent_outlook').length,
     unreachable: rows.filter((r) => r.status === 'unreachable').length,

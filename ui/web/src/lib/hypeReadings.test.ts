@@ -5,7 +5,7 @@ import {
   joinReading, markerLook, placeBasisWords, rangeWidth, rangeWords, readFrom, readingsBySlot, readingsCountWords, slotWords, themeReadings, themesByReading,
 } from './hypeReadings'
 import {
-  HYPE_AGREEMENTS, HYPE_MAPPINGS, HYPE_REPORT_KINDS, type HypePhase, type HypePlacement, type HypePosition, type HypeReport, type ThemeBoard, type ThemeHype,
+  HYPE_AGREEMENTS, HYPE_MAPPINGS, HYPE_REPORT_KINDS, type HypeBoard, type HypePhase, type HypePlacement, type HypePosition, type HypeReport, type ThemeHype,
 } from '../../../shared/theme-board'
 
 // ---- every value the board may carry has words on the screen ----
@@ -21,7 +21,7 @@ const reading = (reading_id: string, technology_id: string, report_id: string, p
   reading_id, technology_id, technology: technology_id, phase, position, time_to_plateau: 'not_stated', report_id, evidence: 'publisher_page',
   source_name: 'Its own site', url: 'https://example.com/r', published: '2026-10-01', retrieved: '2026-12-28', mapping: 'translated', stage_in_source: 'Piloting', ...extra,
 })
-const reference: ThemeBoard['hype_cycle_reference'] = {
+const reference: HypeBoard['hype_cycle_reference'] = {
   note: 'Our own hype cycle.',
   reports: [report('g-ai', 'Gartner', 'hype_cycle'), report('mck', 'McKinsey', 'maturity_survey'), report('g-sec', 'Gartner', 'hype_cycle'), report('tw', 'Thoughtworks', 'technology_radar')],
   placements: [
@@ -43,8 +43,8 @@ const robots = { theme_id: 'robots', hype_cycle: hype({
 }) }
 const alone = { theme_id: 'alone', hype_cycle: hype({ basis: 'inference', phase: 'plateau_of_productivity', position: 'early' }) }
 const copied = { theme_id: 'copied', hype_cycle: hype({ basis: 'gartner', gartner_ref: 'agents' }) }
-const combined = { themes: [agents, robots, alone], hype_cycle_reference: reference } as unknown as ThemeBoard
-const older = { themes: [copied, alone], hype_cycle_reference: reference } as unknown as ThemeBoard
+const combined = { themes: [agents, robots, alone], hype_cycle_reference: reference } as unknown as HypeBoard
+const older = { themes: [copied, alone], hype_cycle_reference: reference } as unknown as HypeBoard
 
 // ---- which kind of board this is ----
 assert.equal(isCombinedBoard(combined), true)

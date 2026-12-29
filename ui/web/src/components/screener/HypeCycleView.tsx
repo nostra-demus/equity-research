@@ -21,7 +21,7 @@ import {
   HYPE_AGREEMENT_SHORT, HYPE_REPORT_KIND_LABEL, firmReports, firmsOf, isCombinedBoard, joinReading, markerLook, themeReadings, type MarkerLook,
 } from '../../lib/hypeReadings'
 import {
-  HYPE_PHASES, HYPE_PHASE_LABEL, TIME_TO_PLATEAU_LABEL, formatLooseDate, type InvestorTheme, type ThemeBoard, type ThemeTally,
+  HYPE_PHASES, HYPE_PHASE_LABEL, TIME_TO_PLATEAU_LABEL, formatLooseDate, type HypeBoard, type HypeTheme, type ThemeTally,
 } from '../../../../shared/theme-board'
 import { HypePlot } from './HypePlot'
 import { HypeRangeStrip, HypeReadingsTable } from './HypeReadings'
@@ -34,7 +34,7 @@ const LOOKS: { look: MarkerLook; label: string; meaning: string }[] = [
 ]
 
 export function HypeCycleView({ board, numbers, tallies, onOpenTheme }: {
-  board: ThemeBoard
+  board: HypeBoard
   numbers: Map<string, number>
   tallies: Map<string, ThemeTally>
   onOpenTheme: (id: string) => void
@@ -47,7 +47,7 @@ export function HypeCycleView({ board, numbers, tallies, onOpenTheme }: {
   const looks = new Map<MarkerLook, number>()
   for (const t of board.themes) looks.set(markerLook(t, combined), (looks.get(markerLook(t, combined)) ?? 0) + 1)
   /** Under a theme's title in the list: its place in the phase and, on our own hype cycle, who is behind it. */
-  const behind = (t: InvestorTheme): string => {
+  const behind = (t: HypeTheme): string => {
     const hype = t.hype_cycle
     if (hype.basis === 'gartner') return 'Gartner, as reported'
     if (hype.basis === 'inference') return combined ? 'our reading alone' : 'our reading'

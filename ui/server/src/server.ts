@@ -620,7 +620,7 @@ app.get('/api/swarms', async () =>
   listSwarms().map((s) => ({
     id: s.id, label: s.label, color: s.color, unit: s.unit, order: s.order, layout: s.layout, verdictField: s.routing?.verdictField,
     ...(s.wire ? { wire: s.wire } : {}),
-    ...(s.themeBoard ? { themeBoard: { refreshCommand: themeBoardRefreshCommand(s) } } : {}),
+    ...(s.themeBoard ? { themeBoard: { refreshCommand: themeBoardRefreshCommand(s), title: s.themeBoard.title, voices: s.themeBoard.voices } } : {}),
   })),
 )
 

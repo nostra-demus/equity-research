@@ -47,7 +47,7 @@ test('themes in the left bar, one theme at a time, with gainers, losers, named c
   await bar.getByRole('button', { name: new RegExp(second.title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) }).click()
   await expect(reader.getByRole('heading', { level: 2 })).toHaveText(second.title)
   const tally = themeTally(second, board.sources)
-  await expect(reader.getByText(`${tally.sources} sources: ${tally.publicMarket} public-market`, { exact: false })).toBeVisible()
+  await expect(reader.getByText(`${tally.sources} sources: ${tally.counted} public-market`, { exact: false })).toBeVisible()
 
   // Who gains and who loses, as a map: losers left of the centre line and gainers right of it, every
   // industry the board names drawn once, inference said plainly.
@@ -84,7 +84,7 @@ test('themes in the left bar, one theme at a time, with gainers, losers, named c
     await expect(views.locator('.treader__source')).toHaveCount(tally.challenges)
     await views.getByRole('button', { name: /^Everyone/ }).click()
   }
-  if (tally.venture) await expect(views.getByText('cannot lift this theme', { exact: false })).toBeVisible()
+  if (tally.apart.venture_capital) await expect(views.getByText('cannot lift this theme', { exact: false })).toBeVisible()
 
   // The page has these sections and no others. The board still records what would change a theme, but
   // that section was taken off the page at the owner's request.

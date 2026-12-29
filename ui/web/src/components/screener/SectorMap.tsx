@@ -60,7 +60,7 @@ function Row({ entry, gains, open, target, sources, onToggle, onOpenCompany, com
         </span>
       </button>
       {entry.companies.length > 0 && (
-        <ul className="smap__chips" aria-label={`Companies the sources name in ${row.sub_sector}`}>
+        <ul className="smap__chips" aria-label={`Companies in ${row.sub_sector}`}>
           {entry.companies.map((c) => (
             <li key={`${c.name}-${companyIndex(c)}`}>
               <button
@@ -87,13 +87,15 @@ function Row({ entry, gains, open, target, sources, onToggle, onOpenCompany, com
   )
 }
 
-export function SectorMap({ theme, sources, target, onOpenCompany }: {
+export function SectorMap({ theme, sources, target, onOpenCompany, companyKey = 'A company the sources name' }: {
   theme: InvestorTheme
   sources: readonly ThemeSource[]
   /** A row to bring into view and open: set when the reader follows a company's sector up from the table. */
   target: { key: string; at: number; behavior: ScrollBehavior } | null
   /** Show a company in the table below (its index in `theme.companies`), travelling there as `behavior` says. */
   onOpenCompany: (index: number, behavior: ScrollBehavior) => void
+  /** What a company chip stands for on this board, for the legend. */
+  companyKey?: string
 }) {
   const model = useMemo(() => buildSectorMap(theme), [theme])
   const keys = useMemo(() => model.lanes.flatMap((lane) => [...lane.loses, ...lane.gains].map((r) => r.key)), [model])
@@ -136,7 +138,7 @@ export function SectorMap({ theme, sources, target, onOpenCompany }: {
         <ul className="smap__legend" aria-label="How to read the map">
           <li><span className="smap__blocks smap__blocks--gain" aria-hidden><i /><i /><i /></span> One block for each source that says it</li>
           <li><span className="smap__blocks smap__blocks--none" aria-hidden><i /></span> Our inference, no source</li>
-          <li><span className="smap__chip smap__chip--key" aria-hidden>ABC</span> A company the sources name</li>
+          <li><span className="smap__chip smap__chip--key" aria-hidden>ABC</span> {companyKey}</li>
         </ul>
         <button type="button" className="treader__more smap__all" aria-pressed={allOpen} onClick={() => setOpen(allOpen ? new Set() : new Set(keys))}>
           {allOpen ? 'Hide the reasons' : 'Show every reason'}
