@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T03:17:14Z",
+  "generated_at": "2026-12-29T03:21:02Z",
   "inbox": [
     {
       "inbox_id": "INB-20261229-081",
@@ -304,6 +304,49 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-174",
+      "headline": "US Military Strikes On Cuba Draw Global Condemnation As Canada, Brazil, Mexico, EU And African Union Urge Restraint",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/world/us-military-strikes-on-cuba-draw-global-condemnation-as-canada-brazil-mexico-eu-and-african-union-urge-restraint",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T02:30:40Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "A US military strike on Cuba is a military escalation that drew condemnation from Canada, Brazil, Mexico, the EU and the African Union, so it raises geopolitical risk across markets.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "A US military strike on Cuba is a military escalation that drew condemnation from Canada, Brazil, Mexico, the EU and the African Union, so it raises geopolitical risk across markets.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 13,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1914,55 +1957,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-078",
-      "headline": "Li Auto proposes granting 103 million share options to CEO tied to HK$1 trillion market cap goal",
-      "headline_en": null,
-      "url": "https://cnevpost.com/2026/12/29/li-auto-proposes-granting-share-options-to-ceo/?ref=rss",
-      "source_name": "CnEVPost",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T01:04:47Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Li Auto is proposing a significant share option grant of 103 million shares to its CEO, tied to a performance milestone of HK$1 trillion market cap.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Li Auto is proposing a significant share option grant of 103 million shares to its CEO, tied to a performance milestone of HK$1 trillion market cap.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Li Auto",
-          "ticker": null,
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -370553,9 +370547,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1285,
-    "news_picked_today": 221,
-    "news_dropped_today": 719
+    "news_seen_today": 1309,
+    "news_picked_today": 225,
+    "news_dropped_today": 739
   },
   "book_momentum": {
     "live_count": 8,
