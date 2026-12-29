@@ -46,7 +46,8 @@ write(`${supersededRoot}/decision_record.json`, JSON.stringify({
 }, null, 2) + '\n')
 write(`${supersededRoot}/final_thesis.md`, '# DUP — corrected-away call retained for audit\n')
 write(`${supersededRoot}/corrections.json`, JSON.stringify({
-  schema: 'corrections/v1', superseded_by: { run_root: supersedingRoot, reason: 'Test correction', date: '2026-08-11' }, errata: [],
+  schema: 'corrections/v1', superseded_by: { run_root: supersedingRoot, reason: 'Test correction', date: '2026-08-11' },
+  errata: [{ field: 'entry_price', kind: 'note_clear', reason: 'Test erratum' }],
 }, null, 2) + '\n')
 write(`${supersedingRoot}/decision_record.json`, JSON.stringify({
   ticker: 'DUP', decision_date: '2026-08-11', decision: 'Avoid', basket: 'Rejected',
@@ -98,7 +99,7 @@ const publishedText = (rel: string): string => execFileSync(
 )
 
 const {
-  isPublishedCallsArtifactPath, listAllCalls, publishedIntegrityStatus, readPublishedCallsMarkdown, structuredReviewFields,
+  isPublishedCallsArtifactPath, listAllCalls, publishedIntegrityStatus, readPublishedCallsDecision, readPublishedCallsMarkdown, structuredReviewFields,
 } = await import('../src/outputs')
 const { publishedTreeAuthority, publishedTreePaths } = await import('../src/published-git')
 
@@ -196,6 +197,32 @@ for (const rel of [
   await assert.rejects(() => readPublishedCallsMarkdown(rel),
     (error: any) => error?.code === 'INVALID_CALLS_ARTIFACT_PATH')
 }
+
+// The card above a report opened from Calls reads the same published record as its row, never the working tree.
+assert.equal(JSON.parse(fs.readFileSync(path.join(repo, `${olderRoot}/decision_record.json`), 'utf8')).decision, 'Avoid')
+assert.equal((await readPublishedCallsDecision(olderRoot)).decision, 'Watchlist')
+assert.ok(Array.isArray((await readPublishedCallsDecision(supersededRoot))._corrections_applied),
+  'its append-only corrections are applied, as they are on the row')
+await assert.rejects(() => readPublishedCallsDecision('analyses/LOCAL_2026-08-14'), (error: any) => error?.code === 'ENOENT', 'an unpublished run has no published record')
+for (const bad of [`${olderRoot}/..`, 'analyses', undefined as any]) {
+  await assert.rejects(() => readPublishedCallsDecision(bad), (error: any) => error?.statusCode === 400)
+}
+
+// What a watched name needs from its reviews: the last price that still stands, and the day the last review asked for.
+const older = dirty.calls.find((call: any) => call.run_root === olderRoot)
+assert.deepEqual(older?.latest_review_price, { value: 110, on: '2026-08-13' })
+assert.equal(older?.latest_next_check?.date, '2026-09-30')
+const adHoc = (day: string, version: string, price: number | null) => {
+  const rel = `${olderRoot}/reviews/${day}_ad-hoc_decision_review${version}.json`
+  write(rel, JSON.stringify({ review_window: 'ad-hoc', review_date: day, review_price: price }) + '\n')
+  return rel
+}
+const later = [adHoc('2026-08-20', '', 90), adHoc('2026-08-20', '_v2', 120), adHoc('2026-08-25', '', 60), adHoc('2026-08-25', '_v2', null)]
+execFileSync('git', ['-C', repo, 'add', '--', ...later])
+execFileSync('git', ['-C', repo, 'commit', '-q', '-m', 'two corrected reviews', '--', ...later])
+const corrected = await listAllCalls(await publishedTreeAuthority('analyses', repo, execFileSync('git', ['-C', repo, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim()))
+assert.deepEqual(corrected.calls.find((call: any) => call.run_root === olderRoot)?.latest_review_price, { value: 120, on: '2026-08-20' },
+  'a correction replaces the price it corrects, and one that withdraws a price leaves the withdrawn one out')
 
 // A static materialization with no analyses directory projects byte-for-byte the same result.
 fs.rmSync(path.join(repo, 'analyses'), { recursive: true, force: true })

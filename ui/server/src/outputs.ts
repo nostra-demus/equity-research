@@ -97,6 +97,20 @@ export async function readPublishedCallsMarkdown(relPath: string): Promise<{ pat
   return { path: relPath, markdown: authority.readRequired(relPath).toString('utf8') }
 }
 
+/** The record behind a Calls row: the published bytes with their append-only corrections, as the row reads them. */
+export async function readPublishedCallsDecision(runRoot: string): Promise<Record<string, any>> {
+  if (typeof runRoot !== 'string' || !/^analyses\/[A-Z0-9.\-]{1,40}_\d{4}-\d{2}-\d{2}$/.test(runRoot)) {
+    throw Object.assign(new Error('invalid published Calls run'), { code: 'INVALID_CALLS_ARTIFACT_PATH', statusCode: 400 })
+  }
+  const authority = await publishedTreeAuthority('analyses')
+  const record = `${runRoot}/decision_record.json`
+  if (!authority.paths.has(record)) {
+    throw Object.assign(new Error('published Calls record not found'), { code: 'ENOENT', statusCode: 404 })
+  }
+  await authority.loadRequired([record, `${runRoot}/corrections.json`].filter((p) => authority.paths.has(p)))
+  return applyErrata(requiredPublishedJsonObject(authority, record), publishedCorrections(runRoot, authority))
+}
+
 // Read a prompt (agent definition / module rules / constitution) from the read-only doctrine surface.
 export function readPrompt(relPath: string): { path: string; markdown: string } {
   const real = resolveInsidePrompts(relPath)
@@ -1328,6 +1342,8 @@ async function projectAllCalls(authority: PublishedTreeAuthority) {
     const reviews = listReviewFiles(runRoot, authority)
     const timeline = buildTimeline(d?.review_schedule || {}, reviews, today)
     const latest = pickWinner(reviews) // latest review across ALL windows incl. ad-hoc
+    // a corrected review speaks through its correction only, so a price the correction withdrew stays withdrawn
+    const priced = pickWinner(standingReviewFiles(reviews).filter((r) => (r.review_price ?? 0) > 0))
     const entry = finiteNumber(d?.entry_price)
     const exp = finiteNumber(d?.expected_return_pct)
     const fc = { open: 0, confirmed: 0, falsified: 0, expired: 0, other: 0 }
@@ -1405,6 +1421,8 @@ async function projectAllCalls(authority: PublishedTreeAuthority) {
       latest_review_verdict: latest?.thesis_delta_verdict ?? null,
       latest_review_date: latest?.review_date || null,
       latest_action_now: latest?.action_now ?? null,
+      latest_next_check: latest?.next_check ?? null,
+      latest_review_price: priced ? { value: priced.review_price, on: priced.review_date } : null,
       latest_confidence_update: latest?.confidence_update ?? null,
       next_checkpoint: pending ? { window: pending.window, due_date: pending.due_date, status: pending.status } : null,
       review_count: reviews.length,

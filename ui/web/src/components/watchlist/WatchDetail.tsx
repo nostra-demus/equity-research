@@ -10,7 +10,7 @@ import { useStore } from '../../lib/store'
 import { api } from '../../lib/api'
 import { ABSENT_PRICE_COPY, decisionColor, money, shortDay } from '../../lib/format'
 import type { WatchRow, WatchTriggerEval } from '../../lib/types'
-import { absenceReason, nearestTarget, stillToMove } from '../../lib/watchlistView'
+import { absenceReason, composerPrefill, nearestTarget, stillToMove } from '../../lib/watchlistView'
 import { dateWords, gapWords, hasResearchPrice, quoteNote, rowSignal, rowStatus } from '../../lib/watchStatus'
 import { WatchPlanSection } from './WatchPlan'
 
@@ -142,11 +142,7 @@ export function WatchDetail({ row }: { row: WatchRow | null }) {
   // Hoisted so TypeScript narrows it for the callback below — a closure cannot narrow a property access.
   const thesisPath = row.final_thesis_path
   const edit = () =>
-    openComposer(
-      { ticker: row.ticker, company_name: row.company_name, currency: row.currency, exchange: row.exchange,
-        why: row.why, conviction: row.conviction, review_date: row.review_date, triggers: row.triggers },
-      row.entry_id,
-    )
+    openComposer(composerPrefill(row), row.entry_id)
   const assign = async (assignee: 'AB' | 'NV' | 'CK' | null) => {
     setAssigning(true)
     try {
@@ -526,8 +522,7 @@ export function WatchDetail({ row }: { row: WatchRow | null }) {
           onUse={(sc, currency) =>
             openComposer(
               {
-                ticker: row.ticker, company_name: row.company_name, currency: currency || row.currency, exchange: row.exchange,
-                why: row.why, conviction: row.conviction, review_date: row.review_date,
+                ...composerPrefill(row), currency: currency || row.currency,
                 triggers: [
                   ...(row.triggers ?? []),
                   // level and currency come from the record; DIRECTION is a draft the composer shows for

@@ -2,27 +2,34 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { useStore } from '../lib/store'
 import { api, isStatic } from '../lib/api'
+import { horizonText } from '../lib/answer'
 import { currentCalls, publishedCalls, publishedCallsScorecard, publishedCallUpdates, publishedNeedsAttention } from '../lib/callsView'
-import { callReturnValue, callTrackingSnapshot, latestCompletedReview } from '../lib/callsTracking'
-import { publishedPaperPortfolio } from '../lib/paperPortfolioView'
-import { decisionColor } from '../lib/format'
-import type { CallSummary, CallsScorecard, CallTimelineEntry, CallsResult, CallUpdate, IbkrPaperPortfolioRead, NeedsAttentionRow } from '../lib/types'
+import { FLAT_PCT, callChart, overdueText, type CallRow } from '../lib/callsChart'
+import { callReturnValue, callTrackingSnapshot, latestCompletedReview, signedPercent as ret } from '../lib/callsTracking'
+import { decisionColor, shortDay } from '../lib/format'
+import { PaperPortfolioPanel } from './PaperPortfolioPanel'
+import type { CallSummary, CallsScorecard, CallTimelineEntry, CallsResult, CallUpdate, NeedsAttentionRow } from '../lib/types'
 import './CallsTracker.css'
 
-// every call the engine has made + what's happened since — a card per call with a visual timeline
-// (an amber line that fills up to "now" through the dated review checkpoints).
+// Every call the engine has made and what happened since. It opens on one chart: a bar per company for how far
+// the price moved, coloured only where the call took a side. Everything else is behind ⋯, one view at a time:
+// each past call with its reviews, what changed, checks past their date, and the simulated paper account.
 
 const dash = (v: unknown) => (v === null || v === undefined || v === '' ? '—' : String(v))
-function ret(v?: number | null): string {
-  return typeof v !== 'number' ? '—' : v >= 0 ? `+${v.toFixed(1)}%` : `${v.toFixed(1)}%`
-}
 function money(cur?: string | null, v?: number | null): string {
   if (v === null || v === undefined) return '—'
   return `${(cur || '').trim()} ${v}`.trim()
 }
 
 type TLNode = { kind: 'call' | CallTimelineEntry['status']; label: string; sub: string; subTone?: 'pos' | 'neg'; reached: boolean; title: string; onClick?: () => void }
-type CallsView = 'current' | 'history' | 'updates'
+type CallsView = 'chart' | 'history' | 'updates' | 'overdue' | 'paper'
+const VIEWS: Record<CallsView, [title: string, sub: string]> = {
+  chart: ['Calls', 'How far each price has moved since the call'],
+  history: ['Every call', 'Newest first, with each review since'],
+  updates: ['What changed', 'New calls and reviews, newest first'],
+  overdue: ['Past their date', 'Forecasts and stop conditions nobody has answered yet'],
+  paper: ['Paper portfolio', 'What the calls would have done with simulated money'],
+}
 
 export function CallsTracker() {
   const close = useStore((s) => s.closeCalls)
@@ -43,11 +50,11 @@ export function CallsTracker() {
   const anyRunForTicker = useStore((s) => s.anyRunForTicker)
   const launchPending = useStore((s) => s.launchPending)
   const [data, setData] = useState<CallsResult | null>(null)
-  const [paperData, setPaperData] = useState<IbkrPaperPortfolioRead | null>(null)
-  const [paperLoading, setPaperLoading] = useState(true)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-  const [view, setView] = useState<CallsView>('current')
+  const [view, setView] = useState<CallsView>('chart')
+  const [menu, setMenu] = useState(false)
+  const [tick, setTick] = useState(0) // each press of Refresh, for the views that read their own data
   const staticMode = isStatic()
 
   const reqGen = useRef(0)
@@ -78,26 +85,17 @@ export function CallsTracker() {
     const id = setInterval(load, 15_000) // settle in newly-filed reviews / dashboards
     return () => clearInterval(id)
   }, [load])
-  const loadPaper = useCallback(async () => {
-    try {
-      const read = publishedPaperPortfolio(await api.paperPortfolio())
-      if (mounted.current) setPaperData(read)
-    } catch {
-      if (mounted.current) setPaperData(null)
-    } finally {
-      if (mounted.current) setPaperLoading(false)
+  useEffect(() => {
+    // Escape steps back one level: the menu, then the view behind it, then the panel.
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      if (menu) setMenu(false)
+      else if (view !== 'chart') setView('chart')
+      else close()
     }
-  }, [])
-  useEffect(() => {
-    loadPaper()
-    const id = setInterval(loadPaper, 15_000)
-    return () => clearInterval(id)
-  }, [loadPaper])
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close()
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [close])
+  }, [close, menu, view])
 
   // The published endpoint is versioned independently from the browser bundle. Fail closed if an old or
   // partial deploy sends a non-array field instead of letting one malformed payload take down the panel.
@@ -107,22 +105,50 @@ export function CallsTracker() {
     .map((call) => call?.run_root)
     .filter((root): root is string => typeof root === 'string' && root.length > 0)), [current])
   const updates = useMemo(() => publishedCallUpdates(data?.updates), [data?.updates])
-  const needsAttention = useMemo(() => publishedNeedsAttention(data?.needs_attention), [data?.needs_attention])
+  const overdue = useMemo(() => publishedNeedsAttention(data?.needs_attention), [data?.needs_attention])
   const scorecard = useMemo(() => publishedCallsScorecard(data?.scorecard), [data?.scorecard])
-  const visibleCalls = view === 'current' ? current : calls
+  const chart = useMemo(() => callChart(current), [current])
+  const [title, sub] = VIEWS[view]
+  const go = (next: CallsView) => { setView(next); setMenu(false) }
+  const card = (c: CallSummary, historical = false) => (
+    <CallCard
+      key={c.run_root}
+      c={c}
+      historical={historical}
+      busy={anyRunForTicker(c.ticker) || launchPending?.ticker === c.ticker} // pending covers the click→ack window; refreshActiveRuns covers the rest
+      staticMode={staticMode}
+      onUpdate={() => updateCall(c.ticker)}
+      onFileDue={(w) => fileDueReview(c.ticker, w)}
+      onOpen={openCallFile}
+      onCopyNote={copyStageOne}
+    />
+  )
 
   return (
     <motion.div className="calls" initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }} transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}>
       <div className="calls__head">
-        <div style={{ minWidth: 0 }}>
-          <div className="calls__title">Calls</div>
-          <div className="calls__sub">What the engine believes now, what it believed before, and what changed</div>
+        {view !== 'chart' && <button className="btn btn--ghost btn--mini" onClick={() => setView('chart')}>← Calls</button>}
+        <div className="calls__heading">
+          <div className="calls__title">{title}</div>
+          <div className="calls__sub">{sub}</div>
         </div>
         <div className="calls__tools">
-          {!staticMode && <button className="btn btn--ghost btn--mini" onClick={() => refreshDashboard()} title="Rebuild the downloadable dashboard (/research:track)">Rebuild</button>}
-          <button className="btn btn--ghost btn--mini" onClick={() => data?.dashboard ? openCallFile(data.dashboard, 'Calls dashboard') : setToast({ msg: 'No dashboard yet — Rebuild to generate one', tone: 'info' })} title="Open the latest markdown dashboard">Dashboard ↧</button>
-          <button className="btn btn--ghost btn--mini" onClick={() => { load(true); loadPaper() }} disabled={loading} title="Read the latest Calls history and IBKR Paper portfolio">{loading ? 'Loading…' : 'Refresh ↻'}</button>
-          <button className="btn btn--ghost" style={{ height: 30 }} onClick={close} aria-label="Close">✕</button>
+          <button className="btn btn--ghost btn--mini" onClick={() => { load(true); setTick((n) => n + 1) }} disabled={loading} title="Read the latest calls">{loading ? 'Loading…' : 'Refresh ↻'}</button>
+          <button className="btn btn--ghost btn--mini" aria-label="More about the calls" aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>⋯</button>
+          <button className="btn btn--ghost btn--mini" onClick={close} aria-label="Close">✕</button>
+          {menu && (
+            <>
+              <div className="calls__scrim" onClick={() => setMenu(false)} />
+              <div className="dlmenu calls__menu" role="menu" aria-label="More about the calls">
+                <MenuItem name="Every call" sub={`${calls.length} so far, older ones included, and the score`} onClick={() => go('history')} />
+                <MenuItem name="What changed" sub={`${updates.length} new calls and reviews`} onClick={() => go('updates')} />
+                {overdue.length > 0 && <MenuItem name="Past their date" sub={`${overdue.length} checks nobody has answered yet`} onClick={() => go('overdue')} />}
+                <MenuItem name="Paper portfolio" sub="simulated money, not a real account" onClick={() => go('paper')} />
+                <MenuItem name="Open the written summary" sub="the latest one on file" onClick={() => { setMenu(false); if (data?.dashboard) openCallFile(data.dashboard, 'Calls dashboard'); else setToast({ msg: 'No summary yet. Rebuild it to make one.', tone: 'info' }) }} />
+                {!staticMode && <MenuItem name="Rebuild the written summary" sub="starts a run" onClick={() => { setMenu(false); refreshDashboard() }} />}
+              </div>
+            </>
+          )}
         </div>
       </div>
 
@@ -133,55 +159,34 @@ export function CallsTracker() {
             <button className="btn btn--ghost btn--mini" onClick={() => load(true)}>Try again</button>
           </div>
         )}
-        <PaperPortfolioPanel portfolio={paperData} loading={paperLoading} staticMode={staticMode} onRefresh={loadPaper} />
-        {calls.length === 0 ? (
-          <div className="calls__empty">{loading ? 'Loading…' : "No calls yet. Run the full pipeline on a company and its verdict appears here to track over time."}</div>
-        ) : (
+        {view === 'paper' ? (
+          <PaperPortfolioPanel staticMode={staticMode} tick={tick} />
+        ) : calls.length === 0 ? (
+          <div className="calls__empty">{loading ? 'Loading…' : 'No calls yet. Run the full research on a company and its call appears here.'}</div>
+        ) : view === 'updates' ? (
+          <CallsUpdates rows={updates} staticMode={staticMode} onOpen={openCallFile} />
+        ) : view === 'overdue' ? (
+          <OverdueChecks rows={overdue} onOpen={openCallFile} />
+        ) : view === 'history' ? (
           <>
             {scorecard && <CallsScorecardPanel scorecard={scorecard} />}
-            <div className="calls__viewbar">
-              <div className="seg calls__tabs" role="tablist" aria-label="Calls view">
-                {([
-                  ['current', 'Current', current.length],
-                  ['history', 'History', calls.length],
-                  ['updates', 'Updates', updates.length],
-                ] as const).map(([key, label, count]) => (
-                  <button
-                    key={key}
-                    className={`seg__btn${view === key ? ' seg__btn--on' : ''}`}
-                    role="tab"
-                    aria-selected={view === key}
-                    onClick={() => setView(key)}
-                  >
-                    {label} <span className="calls__tabcount">{count}</span>
-                  </button>
-                ))}
-              </div>
-              <div className="calls__count" title={data?.authority_commit ? `Published source commit ${data.authority_commit}` : undefined}>
-                {view === 'current' && <><b>{current.length}</b> current compan{current.length === 1 ? 'y' : 'ies'}</>}
-                {view === 'history' && <><b>{calls.length}</b> dated call{calls.length === 1 ? '' : 's'} across {current.length} compan{current.length === 1 ? 'y' : 'ies'}</>}
-                {view === 'updates' && <><b>{updates.length}</b> recorded change{updates.length === 1 ? '' : 's'}</>}
-                {staticMode ? ' · read-only showcase' : data?.authority_commit ? ' · published history' : ''}
-              </div>
-            </div>
-            {view === 'current' && needsAttention.length > 0 && <NeedsAttentionPanel rows={needsAttention} onOpen={openCallFile} />}
-            {view === 'updates' ? (
-              <CallsUpdates rows={updates} staticMode={staticMode} onOpen={openCallFile} />
-            ) : (
-              visibleCalls.map((c) => (
-                <CallCard
-                  key={c.run_root}
-                  c={c}
-                  historical={view === 'history' && !currentRoots.has(c.run_root)}
-                  busy={anyRunForTicker(c.ticker) || launchPending?.ticker === c.ticker} // pending covers the click→ack window; refreshActiveRuns covers the rest
-                  staticMode={staticMode}
-                  onUpdate={() => updateCall(c.ticker)}
-                  onFileDue={(w) => fileDueReview(c.ticker, w)}
-                  onOpen={openCallFile}
-                  onCopyNote={copyStageOne}
-                />
-              ))
+            {calls.map((c) => card(c, !currentRoots.has(c.run_root)))}
+          </>
+        ) : (
+          <>
+            {chart.sided.length > 0 && (
+              <ChartGroup
+                title="Calls that took a side" scale={chart.scale} rows={chart.sided} card={card}
+                note={([['ours', 'our way'], ['against', 'against us'], ['flat', 'about flat']] as const).filter(([k]) => chart.tally[k] > 0).map(([k, words]) => `${chart.tally[k]} ${words}`).join(' · ')}
+              />
             )}
+            {chart.watching.length > 0 && <ChartGroup title="Only watching, no position" note="Not scored" scale={chart.scale} rows={chart.watching} card={card} />}
+            <div className="cchart__foot">
+              <p>Price only, at each call’s last review. Not compared with the market, so it does not prove a call was right or wrong. About flat means within {FLAT_PCT}%.</p>
+              {current.some((c) => c.integrity_status !== 'verified') && <p>○ some figures in that report are not verified yet.</p>}
+              {calls.length > current.length && <p>Latest call per company. {calls.length - current.length} older {calls.length - current.length === 1 ? 'one is' : 'ones are'} under ⋯, Every call.</p>}
+              {overdue.length > 0 && <p>{overdue.length} {overdue.length === 1 ? 'check is' : 'checks are'} past {overdue.length === 1 ? 'its' : 'their'} date. <button type="button" className="cchart__link" onClick={() => setView('overdue')}>See {overdue.length === 1 ? 'it' : 'them'}</button></p>}
+            </div>
           </>
         )}
       </div>
@@ -189,135 +194,45 @@ export function CallsTracker() {
   )
 }
 
-function portfolioMoney(currency: string | null | undefined, value: number | null | undefined): string {
-  if (typeof value !== 'number' || !Number.isFinite(value)) return '—'
-  try {
-    return new Intl.NumberFormat(undefined, {
-      style: currency ? 'currency' : 'decimal', currency: currency || undefined,
-      maximumFractionDigits: Math.abs(value) >= 1_000 ? 0 : 2,
-    }).format(value)
-  } catch {
-    return `${currency || ''} ${value.toLocaleString()}`.trim()
-  }
+function MenuItem({ name, sub, onClick }: { name: string; sub: string; onClick: () => void }) {
+  return <button className="dlmenu__item" role="menuitem" onClick={onClick}><b>{name}</b><span>{sub}</span></button>
 }
 
-function historicalStateLabel(state: NonNullable<IbkrPaperPortfolioRead['history']['call_states']>[number]): string {
-  if (state.state === 'blocked') return `Blocked · ${String(state.block_reason || 'safety check').replaceAll('_', ' ')}`
-  if (state.state === 'no_position') return 'No position'
-  return `${state.state === 'open' ? 'Open' : 'Closed'} · ${state.allocation_pct}% ${state.side}`
-}
+const OUTCOME = { ours: 'Our way', against: 'Against us', flat: 'About flat' } as const
 
-function historicalMarkLabel(state: NonNullable<IbkrPaperPortfolioRead['history']['call_states']>[number]): string {
-  if (!state.price_as_of) return 'No price check available'
-  if (state.mark_source === 'review') return `Review ${state.price_as_of}`
-  if (state.mark_source === 'later_call') return `Closed ${state.price_as_of}`
-  return `Call date ${state.price_as_of} · no later price check`
-}
-
-function PaperPortfolioPanel({ portfolio, loading, staticMode, onRefresh }: { portfolio: IbkrPaperPortfolioRead | null; loading: boolean; staticMode: boolean; onRefresh: () => Promise<void> }) {
-  const setToast = useStore((s) => s.setToast)
-  const [busy, setBusy] = useState<string | null>(null)
-  const account = portfolio?.account
-  const targetPositions = portfolio?.target.positions ?? []
-  const actualPositions = account?.positions ?? []
-  const openOrders = portfolio?.open_orders ?? []
-  const history = portfolio?.history
-  const historyAvailable = history?.available === true
-  const status = portfolio?.status ?? (loading ? 'loading' : 'unavailable')
-  const statusLabel = status === 'connected' ? 'Connected' : status === 'loading' ? 'Connecting…' : status === 'disabled' && staticMode ? 'Live only' : 'Disconnected'
-  const targetLabel = portfolio?.target.valid
-    ? targetPositions.length
-      ? `${targetPositions.length} sized target${targetPositions.length === 1 ? '' : 's'}`
-      : '100% cash · no trade'
-    : 'Target blocked'
-  const ready = portfolio?.execution.status === 'ready' && portfolio.execution.can_execute && !staticMode
-  const syncNeeded = targetPositions.length > 0 || actualPositions.length > 0 || openOrders.some((row) => row.nostra_managed)
-  const automatic = portfolio?.execution.automatic
-  const lastAutomatic = automatic?.last_attempt
-
-  const act = async (key: string, question: string, run: () => Promise<{ detail: string; skipped: { ticker: string; reason: string }[] }>) => {
-    if (!window.confirm(question)) return
-    setBusy(key)
-    try {
-      const result = await run()
-      const skipped = result.skipped.length ? ` ${result.skipped.map((row) => `${row.ticker}: ${row.reason}`).join(' ')}` : ''
-      setToast({ msg: `${result.detail}${skipped}`, tone: result.skipped.length ? 'info' : 'good' })
-      await onRefresh()
-    } catch (error: any) {
-      setToast({ msg: String(error?.message || 'IBKR Paper action failed'), tone: 'info' })
-    } finally { setBusy(null) }
-  }
-
+/** Bars on one shared scale either side of the price at the call. A row opens the whole call under it. */
+function ChartGroup({ title, note, rows, scale, card }: { title: string; note: string; rows: CallRow[]; scale: number; card: (c: CallSummary) => React.ReactNode }) {
+  const [open, setOpen] = useState<string | null>(null)
   return (
-    <section className={`paperport paperport--${status}`} aria-label="IBKR simulated paper portfolio" aria-busy={busy !== null}>
-      <div className="paperport__head">
-        <div>
-          <span className="paperport__eyebrow">Simulated · paper only</span>
-          <strong>Nostra automated portfolio</strong>
-          <small>{portfolio?.connection.detail || (loading ? 'Reading the local TWS paper account…' : 'IBKR Paper is temporarily unavailable.')}</small>
-        </div>
-        <span className="paperport__status" role="status" aria-live="polite"><i />{statusLabel}</span>
-      </div>
-      <div className="paperport__model">
-        <div className="paperport__modelhead">
-          <div><span>Historical model portfolio</span><strong>{historyAvailable ? `${history!.present_value.toFixed(2)} NAV` : '—'}</strong><small>{history?.detail || 'Reading all published calls…'}</small></div>
-          <div><span>Result</span><strong className={(history?.total_return_pct ?? 0) < 0 ? 'tone--bad' : 'tone--good'}>{historyAvailable ? ret(history!.total_return_pct) : '—'}</strong><small>{historyAvailable ? `${history!.cash_value.toFixed(2)} cash · ${history!.invested_value.toFixed(2)} invested` : 'Unavailable'}</small></div>
-          <div><span>Old calls shown</span><strong>{historyAvailable ? history!.calls_examined : '—'}</strong><small>{historyAvailable ? `${history!.trade_calls} model trades · ${history!.non_trade_calls} intentional no-trades` : 'No cash signal inferred'}</small></div>
-        </div>
-        {[...(history?.call_states ?? [])].reverse().map((state) => (
-          <div className={`paperport__callstate paperport__callstate--${state.state}`} key={state.call_id} title={state.detail}>
-            <span><b>{state.ticker}</b> {state.decision}<small>{state.decision_date || 'date unavailable'} · confidence {state.confidence ?? '—'}</small></span>
-            <span><b>{historicalStateLabel(state)}</b><small>{state.allocation_pct ? `${state.conviction} conviction sizing` : 'No model cash used'}</small></span>
-            <span><b>{state.entry_price === null ? 'Price unavailable' : `${state.currency || ''} ${state.entry_price}${state.mark_source === 'decision' || state.current_price === null ? '' : ` → ${state.current_price}`}`}</b><small>{state.position_return_pct !== null && state.mark_source !== 'decision' ? `Position result ${ret(state.position_return_pct)} · value ${state.current_value_units?.toFixed(2)} from ${state.allocation_pct?.toFixed(2)}` : state.price_move_pct !== null ? `Price move ${ret(state.price_move_pct)} · not portfolio P&L` : 'No later result yet'}</small></span>
-            <span><b>{state.current_action || 'Not reviewed yet'}</b><small>{historicalMarkLabel(state)}{state.next_check_date ? ` · Next ${state.next_check_label || 'check'} ${state.next_check_date}` : ''}</small></span>
-            <small className="paperport__callstate-detail">{state.detail}{state.current_action_reason ? ` Current review: ${state.current_action_reason}` : ''}</small>
-          </div>
-        ))}
-      </div>
-      <div className="paperport__metrics">
-        <div><span>Portfolio value</span><strong>{portfolioMoney(account?.currency, account?.net_liquidation)}</strong></div>
-        <div><span>Cash</span><strong>{portfolioMoney(account?.currency, account?.total_cash)}</strong></div>
-        <div><span>Invested</span><strong>{portfolioMoney(account?.currency, account?.gross_position_value)}</strong></div>
-        <div><span>Unrealized P&amp;L</span><strong>{portfolioMoney(account?.currency, account?.unrealized_pnl)}</strong></div>
-      </div>
-      <div className="paperport__truth">
-        <div>
-          <span>Nostra target</span>
-          <strong>{targetLabel}</strong>
-          <small>{portfolio?.target.detail || 'Building the current target from published Calls history.'}{portfolio?.target.generated_at ? ` · ${portfolio.target.generated_at}` : ''}</small>
-        </div>
-        <div>
-          <span>IBKR Paper now</span>
-          <strong>{actualPositions.length ? `${actualPositions.length} holding${actualPositions.length === 1 ? '' : 's'}` : account ? '100% cash · no holdings' : 'Not available'}</strong>
-          <small>{portfolio?.reconciliation.detail || 'Open TWS in Paper mode on port 7497 to compare.'}</small>
-        </div>
-      </div>
-      {(targetPositions.length > 0 || actualPositions.length > 0) && (
-        <div className="paperport__positions">
-          {targetPositions.map((row) => <span key={`target-${row.ticker}`}><b>{row.ticker}</b> {row.decision} · target {ret(row.model_weight_pct)} · {row.conviction} {row.confidence}</span>)}
-        </div>
-      )}
-      {(openOrders.length > 0 || actualPositions.length > 0) && (
-        <div className="paperport__brokerrows">
-          {openOrders.map((row) => (
-            <div className="paperport__brokerrow" key={`order-${row.order_id}`}>
-              <span><b>{row.symbol}</b> {row.action} {row.total_quantity ?? '—'} · {row.status} · {row.nostra_managed ? 'Nostra' : 'manual/other'}</span>
-              {row.can_cancel && <button className="btn btn--ghost btn--mini" disabled={!ready || busy !== null} onClick={() => act(`cancel-${row.order_id}`, `Cancel this unfilled ${row.symbol} PAPER order?`, () => api.paperOrderCancel(row.order_id))}>{busy === `cancel-${row.order_id}` ? 'Cancelling…' : 'Cancel order'}</button>}
-            </div>
-          ))}
-          {actualPositions.map((row) => (
-            <div className="paperport__brokerrow" key={`position-${row.contract_id}`}>
-              <span><b>{row.symbol}</b> {row.quantity} shares · {ret(row.portfolio_weight_pct)} · P&amp;L {portfolioMoney(row.currency, row.unrealized_pnl)}</span>
-              <button className="btn btn--ghost btn--mini" disabled={!ready || busy !== null} onClick={() => act(`close-${row.contract_id}`, `Close the entire ${row.symbol} PAPER position at market? Its value returns to cash after the fill.`, () => api.paperPositionClose(row.contract_id))}>{busy === `close-${row.contract_id}` ? 'Closing…' : 'Close to cash'}</button>
-            </div>
-          ))}
-        </div>
-      )}
-      <div className={`paperport__lock${ready ? ' paperport__lock--ready' : ''}`} role="status" aria-live="polite">
-        <span>{automatic?.enabled ? 'Automatic paper execution on' : ready ? 'Paper execution ready' : portfolio?.execution.status === 'ready' ? 'View only · operator controls locked' : 'Execution locked'}</span>
-        <small>{portfolio?.execution.detail || 'No order can be sent.'} Low conviction = 5%. High conviction = 10% at confidence 75+.{lastAutomatic ? ` Last automatic result: ${lastAutomatic.outcome.replace(/_/g, ' ')} at ${lastAutomatic.at}${lastAutomatic.ticker ? ` after ${lastAutomatic.ticker} research` : ''} — ${lastAutomatic.detail}` : automatic?.enabled ? ' Waiting for the next verified published Research call.' : ''}</small>
-        {ready && <button className="btn btn--amber btn--mini" disabled={busy !== null || !portfolio?.target.valid || !syncNeeded} onClick={() => act('sync', `Reconcile IBKR PAPER to the verified current Nostra target now${targetPositions.length ? ` (${targetPositions.length} position${targetPositions.length === 1 ? '' : 's'})` : ' (100% cash)'}? Any required close must fill before a replacement opens. Historical calls will not be backdated.`, () => api.paperPortfolioSync())}>{busy === 'sync' ? 'Sending…' : syncNeeded ? 'Sync now' : 'No trade now'}</button>}
-      </div>
+    <section className="cchart" aria-label={title}>
+      <h3 className="cchart__head">{title}<span>{note}</span></h3>
+      <ul>
+        {rows.map((r) => {
+          const id = r.call.run_root
+          const width = r.move === null ? 0 : Math.max(0.6, (Math.abs(r.move) / scale) * 50)
+          const read = r.move === null ? 'No review has recorded a price yet.'
+            : `${r.asOf ? `Price at the review on ${shortDay(r.asOf)}` : 'Price at the last review'}${r.price === null ? '' : `: ${money(r.call.currency, r.price)}`}${r.call.entry_price === null ? '' : `, against ${money(r.call.currency, r.call.entry_price)} at the call`}.`
+          return (
+            <li key={id}>
+              <button type="button" className={`cchart__row${open === id ? ' is-open' : ''}`} aria-expanded={open === id} title={read} onClick={() => setOpen(open === id ? null : id)}>
+                <span className="cchart__who">
+                  <b>{r.call.ticker}</b>
+                  {r.call.decision !== 'Watchlist' && <span>{r.label}</span>}
+                  <small>{shortDay(r.call.decision_date)}</small>
+                  {r.unchecked && <i role="img" aria-label="some figures not verified yet">○</i>}
+                </span>
+                <span className="cchart__track">
+                  {r.move === null ? <small>no price recorded yet</small>
+                    : <span className={`cchart__bar cchart__bar--${r.outcome ?? 'none'}`} style={{ width: `${width}%`, [r.move < 0 ? 'right' : 'left']: '50%' }} />}
+                </span>
+                <span className="cchart__move">{r.move === null ? '' : ret(r.move)}</span>
+                <span className="cchart__say">{r.outcome && <em className={`cchart__pill cchart__pill--${r.outcome}`}>{OUTCOME[r.outcome]}</em>}</span>
+              </button>
+              {open === id && card(r.call)}
+            </li>
+          )
+        })}
+      </ul>
     </section>
   )
 }
@@ -388,39 +303,23 @@ function CallsUpdates({ rows, staticMode, onOpen }: { rows: CallUpdate[]; static
   )
 }
 
-// Ranked "needs attention now" list — AS_forecast_overdue / AW_kill_criteria_overdue (scripts/eval.py),
-// live: a forecast whose window closed with no resolution, or a kill criterion whose named monitor
-// event already passed unchecked (CLAUDE.md §8/§19), or a forecast verdict a later review flipped
-// without owning it (check BR). Previously visible only by running
-// `/research:eval` by hand; this is what makes them actionable without leaving the cockpit.
-function NeedsAttentionPanel({ rows, onOpen }: { rows: NeedsAttentionRow[]; onOpen: (path: string, title: string) => void }) {
-  const [open, setOpen] = useState(true)
-  if (!Array.isArray(rows) || rows.length === 0) return null
+const OVERDUE_KIND = { forecast: 'Forecast', kill_criteria: 'Stop condition', forecast_reversal: 'Two reviews disagree' } as const
+
+/** Forecasts whose window closed with no answer, stop conditions whose event passed unchecked, and answers a
+ *  later review flipped without saying so (scripts/eval.py AS, AW, BR; CLAUDE.md §8 and §19). */
+function OverdueChecks({ rows, onOpen }: { rows: NeedsAttentionRow[]; onOpen: (path: string, title: string) => void }) {
   return (
-    <div className="needsattn">
-      <div className="needsattn__head" onClick={() => setOpen((o) => !o)}>
-        <span className="needsattn__title">⚠ Needs attention now</span>
-        <span className="needsattn__count">{rows.length}</span>
-        <span className="needsattn__toggle">{open ? '▾' : '▸'}</span>
-      </div>
-      {open && (
-        <div className="needsattn__list">
-          {rows.map((r, i) => (
-            <div
-              key={`${r.run_root}-${r.type}-${i}`}
-              className="needsattn__row"
-              title={r.description}
-              onClick={() => onOpen(r.final_thesis_path, `Investment Thesis — ${r.ticker}`)}
-            >
-              <span className="needsattn__kind">{r.type === 'forecast' ? 'forecast' : r.type === 'forecast_reversal' ? 'reversal' : 'kill criterion'}</span>
-              <span className="needsattn__tkr">{r.ticker}</span>
-              <span className="needsattn__due">{r.type === 'forecast_reversal' ? 'flipped' : 'due'} {r.due_date || 'undated'}</span>
-              <span className="needsattn__desc">{r.description}</span>
-            </div>
-          ))}
-        </div>
-      )}
-    </div>
+    <ul className="overdue">
+      {rows.map((r, i) => (
+        <li key={`${r.run_root}-${r.type}-${i}`}>
+          <button type="button" title={r.description} onClick={() => onOpen(r.final_thesis_path, `Investment Thesis — ${r.ticker}`)}>
+            <b>{r.ticker}</b>
+            <span>{overdueText(r.description)}</span>
+            <small>{OVERDUE_KIND[r.type]} · {r.due_date ? shortDay(r.due_date) : 'no date'}</small>
+          </button>
+        </li>
+      ))}
+    </ul>
   )
 }
 
@@ -492,7 +391,7 @@ function CallCard({ c, historical, busy, staticMode, onUpdate, onFileDue, onOpen
           <span className="callcard__name" title={dash(c.company)}>{dash(c.company)}</span>
           <span className="callcard__tkr">{c.ticker}{c.exchange ? ` · ${c.exchange}` : ''}</span>
         </div>
-        <div className="callcard__when">{dash(c.decision_date)}<br />{dash(c.time_horizon)} horizon</div>
+        <div className="callcard__when" title={c.time_horizon ?? undefined}>{dash(c.decision_date)}{horizonText(c.time_horizon) && <><br />{horizonText(c.time_horizon)} horizon</>}</div>
       </div>
 
       <div className="calltrack">

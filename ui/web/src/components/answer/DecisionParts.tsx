@@ -4,8 +4,8 @@
 import { useState, type ReactNode } from 'react'
 import { firstSentence } from '../../lib/answer'
 import { isLaunchHealthBlocked, useStore } from '../../lib/store'
-import { decisionColor, money, shortDay } from '../../lib/format'
-import type { CommodityHorizonCard } from '../../lib/commodityDecision'
+import { decisionColor, money, resolveConfidence, shortDay } from '../../lib/format'
+import type { CommodityDecisionProjection, CommodityHorizonCard } from '../../lib/commodityDecision'
 import type { CallVsLive, WhatChangedRead } from '../../lib/types'
 
 // the three shareable tiers of a finished run
@@ -60,6 +60,40 @@ function Metric({ label, value, unit, valueColor }: {
       <span className="decision__mval" style={valueColor ? { color: valueColor } : undefined}>
         {value}{unit && <span className="decision__munit">{unit}</span>}
       </span>
+    </div>
+  )
+}
+
+function Meter({ label, value, was, quiet, title }: { label: string; value: number; was?: number | null; quiet?: boolean; title: string }) {
+  const moved = typeof was === 'number' && was !== value ? was : null
+  return (
+    <div className="ansmeter" title={title}>
+      <span className="ansmeter__label">{label}</span>
+      <span className="ansmeter__value"><b>{Math.round(value)}</b>{moved !== null && ` was ${Math.round(moved)}`}<span className="sr-only"> out of 100</span></span>
+      <span className="ansmeter__track" aria-hidden>
+        <i className={quiet ? 'is-quiet' : ''} style={{ width: `${Math.max(0, Math.min(100, value))}%` }} />
+        {moved !== null && <em style={{ left: `${moved}%` }} />}
+      </span>
+    </div>
+  )
+}
+
+/** How sure the call is: conviction beside understanding where the record keeps both, else the one number,
+ *  with what it was before the review that changed it. */
+export function CallMeters({ decision, commodity, unproven }: { decision: any; commodity?: CommodityDecisionProjection | null; unproven?: boolean }) {
+  const confidence = resolveConfidence(decision)
+  const own = typeof decision.confidence_score === 'number' ? decision.confidence_score : decision.confidence
+  const twoNumbers = typeof decision.conviction === 'number' && typeof decision.analysis_confidence === 'number'
+  return (
+    <div className="ans__meters">
+      {unproven ? null : twoNumbers ? (
+        <>
+          <Meter label="Conviction" value={decision.conviction} title={`How much to bet on the call. It drives the size of a position.${decision.sizing_hint?.action ? ` Suggested: ${decision.sizing_hint.action}.` : ''}`} />
+          <Meter label="Understanding" value={decision.analysis_confidence} quiet title="How well the company is understood: how complete the data is, how well the checks agree and how good the sources are. Not a reason to buy." />
+        </>
+      ) : confidence.value !== null && (
+        <Meter label="Confidence" value={commodity?.confidence ?? confidence.value} was={confidence.isPostReview && typeof own === 'number' ? own : null} title="Confidence in the call: the evidence and the conviction together." />
+      )}
     </div>
   )
 }

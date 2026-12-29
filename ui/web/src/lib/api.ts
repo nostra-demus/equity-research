@@ -1260,6 +1260,11 @@ export const api = {
     if ((await ensureMode()) === 'static') return staticOutput(path)
     return get(`/api/calls/artifact?path=${encodeURIComponent(path)}`)
   },
+  // The record behind that same row, for the card above the report.
+  callDecision: async (ticker: string, runRoot: string): Promise<any> => {
+    if ((await ensureMode()) === 'static') return snap.decisions[ticker]
+    return get(`/api/calls/decision?runRoot=${encodeURIComponent(runRoot)}`)
+  },
   // Read-only prompt surface (agent definitions / module rules / constitution). Works in both modes:
   // live -> the engine's sandboxed /api/prompt; static -> the bundled snapshot under data/prompts/.
   prompt: async (path: string): Promise<{ path: string; markdown: string }> => {

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
@@ -7,8 +7,11 @@ import { api } from '../lib/api'
 import { captureAskOpener } from '../lib/askFocus'
 import { buildReportHtml, parseMeta, safeName } from '../lib/export'
 import { fmtClock } from '../lib/eta'
+import { stampDayUTC } from '../lib/format'
 import { CONSTITUTION_PATH, moduleOfNodeKey, moduleRulesPath, promptFileName, promptPathForNodeKey, splitFrontmatter } from '../lib/prompts'
 import { reportIntegrityView, reportStatus } from '../lib/reportIntegrity'
+import { openReport, reportHeading } from '../lib/reportOpening'
+import { ReportCall, useReportCall } from './answer/ReportCall'
 import { Spin } from './Spin'
 import { PrivateMemoMarkdown, usePrivateMemoContent } from './PrivateMemoContent'
 
@@ -43,6 +46,7 @@ export function OutputReader({ output, escapeEnabled = true }: { escapeEnabled?:
   const scSelectedSignal = useStore((s) => s.scSelectedSignal)
   const scSelectSignal = useStore((s) => s.scSelectSignal)
   const setToast = useStore((s) => s.setToast)
+  const selectedTicker = useStore((s) => s.selectedTicker)
   const launchPending = useStore((s) => s.launchPending)
   const nodeRuntime = useStore((s) => s.nodeRuntime)
   const now = useStore((s) => s.now) // shared 1s clock — ticks while any orb runs
@@ -62,6 +66,21 @@ export function OutputReader({ output, escapeEnabled = true }: { escapeEnabled?:
   const content = privateDoc ? privateRead.body ?? '' : md
   const reportView = useMemo(() => reportIntegrityView(content), [content])
   const Markdown = privateDoc ? PrivateMemoMarkdown : ReactMarkdown
+  const call = useReportCall(output)
+  // only the run's own thesis is written in parts; a dossier joins many files and repeats those headings inside
+  const opened = useMemo(() => openReport(reportView.body, /(?:^|\/)final_thesis\.md$/.test(output.path ?? '')), [reportView.body, output.path])
+  const [part, setPart] = useState(0)
+  const shown = Math.min(part, opened.parts.length - 1)
+  const bodyRef = useRef<HTMLDivElement | null>(null), partsRef = useRef<HTMLElement | null>(null), textRef = useRef<HTMLDivElement | null>(null)
+  // A new part starts at its first line, just under the row of parts. Measured from the text: the row itself
+  // sticks to the top, so its own place moves with the scroll.
+  const goToPart = (to: number) => {
+    setPart(to)
+    const body = bodyRef.current, row = partsRef.current, text = textRef.current
+    if (!body || !row || !text) return
+    const start = body.scrollTop + text.getBoundingClientRect().top - body.getBoundingClientRect().top - row.offsetHeight
+    if (body.scrollTop > start) body.scrollTop = start
+  }
 
   useEffect(() => {
     setLoadFailed(false)
@@ -143,6 +162,13 @@ export function OutputReader({ output, escapeEnabled = true }: { escapeEnabled?:
   // identically with the local control plane and on the static Cloudflare showcase
   // (which has no /api backend). The styling matches ui/server/src/export.ts.
   const meta = parseMeta(output.path || '', output.title, output.verdict)
+  const isResearchRun = privateDoc || !!output.path?.startsWith('analyses/')
+  const subject = output.privateMemo?.ticker ?? meta.ticker ?? (call.wholeRun ? selectedTicker ?? undefined : undefined)
+  const madeOn = output.privateMemo ? (privateRead.body !== null ? output.privateMemo.date : undefined) : meta.date ?? call.decision?.decision_date
+  const heading = reportHeading({
+    title: output.title, subject, company: call.decision?.company_name,
+    date: [stampDayUTC(madeOn), privateDoc && 'Private'].filter(Boolean).join(' · '),
+  })
   const saveBlob = (blob: Blob, filename: string) => {
     const u = URL.createObjectURL(blob)
     const a = document.createElement('a')
@@ -233,7 +259,7 @@ export function OutputReader({ output, escapeEnabled = true }: { escapeEnabled?:
     }
     if (!rerunTarget) return null
     if (busy) return <button className="btn" style={{ height: 30 }} disabled><Spin /> Running{runElapsed ? ` · ${runElapsed}` : '…'}</button>
-    return <button className="btn btn--amber" style={{ height: 30 }} disabled={busy} onClick={() => launchRerun(rerunTarget)} title="Re-run this orb and everything downstream of it, to the Memo">Re-run ↻</button>
+    return <button className="btn" style={{ height: 30 }} disabled={busy} onClick={() => launchRerun(rerunTarget)} title="Re-run this orb and everything downstream of it, to the Memo">Re-run ↻</button>
   }
 
   // Chat about THIS output — opens the side panel pre-scoped to the open orb / module / run, answered
@@ -260,9 +286,9 @@ export function OutputReader({ output, escapeEnabled = true }: { escapeEnabled?:
     return <button className="btn" style={{ height: 30 }} onClick={(event) => { captureAskOpener(event.currentTarget); void onClick() }} title="Ask questions about this output — answered only from what the engine wrote">Chat ▸</button>
   }
 
-  // the Prompt control — view/download the exact instructions this orb + its module run on, so anyone
-  // can read them and send back a sharper version. Sits right of the run control, left of Download.
-  function promptButton() {
+  // Everything about how a report is made sits behind one quiet button: view or download the exact
+  // instructions this orb + its module run on, so anyone can read them and send back a sharper version.
+  function moreButton() {
     if (!promptRows.length) return null
     return (
       <div style={{ position: 'relative' }}>
@@ -270,16 +296,17 @@ export function OutputReader({ output, escapeEnabled = true }: { escapeEnabled?:
           className={`btn${promptView ? ' btn--amber' : ''}`}
           style={{ height: 30 }}
           aria-expanded={promptMenu}
+          aria-label="More"
           onClick={() => { setPromptMenu((o) => !o); setMenu(false) }}
-          title="View or download the prompt behind this orb"
+          title="The instructions this report was written to"
         >
-          Prompt ▾
+          ⋯
         </button>
         {promptMenu && (
           <>
             <div style={{ position: 'fixed', inset: 0, zIndex: 51 }} onClick={() => setPromptMenu(false)} />
             <div className="dlmenu pmenu">
-              <div className="pmenu__label">View · or ↓ to download (.md)</div>
+              <div className="pmenu__label">What it was told to do · ↓ saves a copy</div>
               {promptRows.map((row) => (
                 <div className="pmenu__row" key={row.path}>
                   <button className="pmenu__view" onClick={() => viewPrompt(row)}>
@@ -318,7 +345,7 @@ export function OutputReader({ output, escapeEnabled = true }: { escapeEnabled?:
       <div className="md">
         <p style={{ color: 'var(--text-muted)' }}>{lead}</p>
         {agentNode?.description && <p style={{ color: 'var(--text-faint)' }}>{agentNode.description}</p>}
-        {promptPath && <p style={{ color: 'var(--text-faint)' }}>You can {live ? 'read its prompt while it runs' : 'still read its prompt'} — use <b>Prompt ▾</b> above to see exactly what it {live ? 'is doing' : 'will do'}.</p>}
+        {promptPath && <p style={{ color: 'var(--text-faint)' }}>You can {live ? 'read its prompt while it runs' : 'still read its prompt'} — use <b>⋯</b> above to see exactly what it {live ? 'is doing' : 'will do'}.</p>}
       </div>
     )
   }
@@ -363,18 +390,13 @@ export function OutputReader({ output, escapeEnabled = true }: { escapeEnabled?:
   return (
     <motion.div role="region" aria-label="Report" className="reader" initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }} transition={{ duration: reduce ? 0 : 0.24, ease: [0.16, 1, 0.3, 1] }}>
       <div className="reader__head">
-        <div className="reader__heading">
-          <div className="reader__title">
-            <span className={`reader__${status.tone}`}>{status.tone === 'done' ? '✓ ' : status.tone === 'running' ? '● ' : '○ '}{status.label}{status.tone === 'running' && runElapsed ? ` · ${runElapsed}` : ''}</span>{' '}
-            <span className="reader__titletext" title={output.title}>{output.title}</span>
-          </div>
-          {output.privateMemo ? <div className="reader__path">{privateRead.body !== null ? output.privateMemo.date + ' · ' : ''}Private</div> : output.verdict ? <div className="reader__verdict">{output.verdict}</div> : output.path ? <div className="reader__path">{output.path}</div> : null}
-        </div>
-        <button className="btn btn--ghost reader__close" style={{ height: 30 }} onClick={close} aria-label="Close report">Close ✕</button>
+        <h2 className="reader__title">
+          {status.tone !== 'done' && !reportView.warning && <span className={`reader__${status.tone}`}>{status.tone === 'running' ? '● ' : '○ '}{status.label}{status.tone === 'running' && runElapsed ? ` · ${runElapsed}` : ''}</span>}
+          <span className="reader__titletext" title={output.path}>{heading.who}</span>
+          {heading.what && <span className="reader__what">{heading.what}</span>}
+        </h2>
         <div className="reader__actions">
-          {!privateDoc && runButton()}
           {!privateDoc && chatButton()}
-          {!privateDoc && promptButton()}
           {/* An embedded document has no markdown behind it, so the four export items (all of which are
               built FROM the markdown and bail on an empty body) would be a menu where every click does
               nothing. Hand over the file itself instead — same origin, so `download` applies. */}
@@ -396,9 +418,12 @@ export function OutputReader({ output, escapeEnabled = true }: { escapeEnabled?:
               )}
             </div>
           )}
+          {!privateDoc && runButton()}
+          {!privateDoc && moreButton()}
+          <button className="btn btn--ghost" style={{ height: 30 }} onClick={close} aria-label="Close report">Close ✕</button>
         </div>
       </div>
-      <div className="reader__body">
+      <div className="reader__body" ref={bodyRef}>
         {promptView ? promptBody() : output.pending ? pendingBody() : privateDoc && privateRead.failed ? (
           <p role="alert">This memo couldn’t be opened. Check your sign-in or <button className="btn" onClick={privateRead.retry}>try again</button>.</p>
         ) : (privateDoc ? privateRead.body === null : loading) ? (
@@ -406,17 +431,14 @@ export function OutputReader({ output, escapeEnabled = true }: { escapeEnabled?:
         ) : (
           <>
             {reportView.warning && (
-              <section className="reportcheck" role="region" aria-label="Report integrity warning">
-                <strong>This report is not ready to use</strong>
-                <p>The report was generated, but its integrity checks did not pass. The findings below must be resolved before these figures can be treated as verified.</p>
-                <details>
-                  <summary>Show what failed</summary>
-                  <div className="reportcheck__details md">
-                    <Markdown remarkPlugins={[remarkGfm]}>{reportView.warning.details}</Markdown>
-                  </div>
-                </details>
-              </section>
+              <details className="reportcheck" role="region" aria-label="Report integrity warning">
+                <summary><b>Not fully checked.</b> <span>Some figures did not pass our own checks yet.</span> <em>Show which</em></summary>
+                <div className="reportcheck__details md">
+                  <Markdown remarkPlugins={[remarkGfm]}>{reportView.warning.details}</Markdown>
+                </div>
+              </details>
             )}
+            {call.wholeRun && call.decision && <ReportCall decision={call.decision} isResearch={isResearchRun} />}
             {output.embedUrl ? (
               /* The browser's own PDF viewer, EMBEDDED. A top-level navigation to a PDF is what Chrome's
                  "download PDFs instead of opening them" setting intercepts — no response header can
@@ -425,9 +447,31 @@ export function OutputReader({ output, escapeEnabled = true }: { escapeEnabled?:
                  the very thing that stops Chrome's viewer from rendering (chromium 40328564). */
               <iframe className="out__embed" src={output.embedUrl} title={output.title} />
             ) : (
-              <div className="md">
-                <Markdown remarkPlugins={[remarkGfm]}>{reportView.body}</Markdown>
-              </div>
+              <>
+                {opened.parts.length > 1 && (
+                  <nav className="reader__parts" aria-label="Parts of this report" ref={partsRef}>
+                    {opened.parts.map((one, i) => (
+                      <button key={one.key} type="button" aria-current={i === shown ? 'true' : undefined} onClick={() => goToPart(i)}>{one.name}</button>
+                    ))}
+                  </nav>
+                )}
+                <div className="md" ref={textRef}>
+                  {shown === 0 && opened.intro && <Markdown remarkPlugins={[remarkGfm]}>{opened.intro}</Markdown>}
+                  <Markdown remarkPlugins={[remarkGfm]}>{opened.parts[shown].text}</Markdown>
+                </div>
+                {shown + 1 < opened.parts.length && (
+                  <button type="button" className="reader__next" onClick={() => goToPart(shown + 1)}>Next: {opened.parts[shown + 1].name} <span aria-hidden>▸</span></button>
+                )}
+                {(opened.made || (output.path && !privateDoc)) && (
+                  <details className="reader__made">
+                    <summary>How this report was made</summary>
+                    <div className="md">
+                      {opened.made && <Markdown remarkPlugins={[remarkGfm]}>{opened.made}</Markdown>}
+                      {output.path && <p>Saved as <code>{output.path}</code></p>}
+                    </div>
+                  </details>
+                )}
+              </>
             )}
           </>
         )}

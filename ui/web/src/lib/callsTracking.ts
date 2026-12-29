@@ -47,7 +47,8 @@ function money(currency: string | null | undefined, value: number | null | undef
   return `${(currency || '').trim()} ${amount}`.trim()
 }
 
-function signedPct(value: number): string {
+export function signedPercent(value?: number | null): string {
+  if (!finite(value)) return '—'
   const formatted = Math.abs(value).toFixed(1)
   if (formatted === '0.0') return '0.0%'
   return `${value > 0 ? '+' : '−'}${formatted}%`
@@ -86,7 +87,7 @@ function reviewWindowRank(row: CallTimelineEntry): number {
   return fixed[row.window.trim().toLowerCase()] ?? 50000
 }
 
-function completedReviews(timeline: CallTimelineEntry[]): CallTimelineEntry[] {
+export function completedReviews(timeline: CallTimelineEntry[]): CallTimelineEntry[] {
   const byCheckpoint = new Map<string, CallTimelineEntry>()
   for (const row of timeline) {
     if (row.status !== 'done') continue
@@ -268,7 +269,7 @@ export function callTrackingSnapshot(call: CallSummary): CallTrackingSnapshot {
     price: money(call.currency, latest.review_price),
     returnLabel: finite(call.entry_price) ? 'Delta from call' : 'Return at check',
     returnFromCall: observedReturn != null
-      ? signedPct(observedReturn)
+      ? signedPercent(observedReturn)
       : 'Return not recorded',
     returnTone: 'neutral' as const,
     benchmarkDelta: benchmarkDelta == null ? null
@@ -277,7 +278,7 @@ export function callTrackingSnapshot(call: CallSummary): CallTrackingSnapshot {
         : benchmarkDelta > 0
         ? `${Math.abs(benchmarkDelta).toFixed(1)}pp ahead of benchmark`
         : `${Math.abs(benchmarkDelta).toFixed(1)}pp behind benchmark`,
-    sincePrevious: sincePrevious == null ? (previous ? 'Change since previous review not available' : 'First review — no previous-review delta yet') : `${signedPct(sincePrevious)} since previous review`,
+    sincePrevious: sincePrevious == null ? (previous ? 'Change since previous review not available' : 'First review — no previous-review delta yet') : `${signedPercent(sincePrevious)} since previous review`,
   } : null
 
   const next = call.next_checkpoint

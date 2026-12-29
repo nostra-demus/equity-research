@@ -4,7 +4,19 @@
 // A distance is only honest with its unit: a price trigger's distance is a percentage of today's price, a
 // dated trigger's is a count of days, and there is no exchange rate between them. So nothing here ever
 // returns a bare number — a distance travels with its unit or it does not travel.
-import type { WatchTrigger, WatchRow, WatchTriggerEval } from './types'
+import type { WatchTrigger, WatchRow, WatchRowInput, WatchTriggerEval } from './types'
+
+/** What the add-or-edit form opens with for a name already on the list. */
+export const composerPrefill = (row: WatchRow): WatchRowInput => ({
+  ticker: row.ticker, company_name: row.company_name, currency: row.currency, exchange: row.exchange,
+  why: row.why, conviction: row.conviction, review_date: row.review_date, triggers: row.triggers,
+})
+
+/** The same form with the price question already open, waiting for a number. */
+export const pricePrefill = (row: WatchRow): WatchRowInput => ({
+  ...composerPrefill(row),
+  triggers: [...(row.triggers ?? []), { kind: 'price_level', direction: 'at_or_below', level: 0, currency: row.currency ?? '' }],
+})
 
 export interface Distance { unit: 'pct' | 'days'; value: number }
 
