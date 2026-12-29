@@ -37,7 +37,7 @@ function levelOf(row: WatchRow): { kind: LevelKind; value: number; currency: str
 /** The live price, else the one the last review recorded, always saying which. */
 function priceOf(row: WatchRow, currency: string): { value: number; words: string } | null {
   const q = row.quote
-  if (q) return q.currency === currency ? { value: q.price, words: `${q.stale || q.as_of_is_close ? 'last' : 'now'} ${priceText(currency, q.price, true)}` } : null
+  if (q) return q.currency === currency ? { value: q.price, words: `${q.stale || q.as_of_is_close ? 'last' : 'now'} ${priceText(currency, q.price, true)}${q.delayed && !q.stale && !q.as_of_is_close ? ', delayed' : ''}` } : null
   const seen = row.looked?.price
   return seen && seen.currency === currency ? { value: seen.value, words: `last ${priceText(currency, seen.value, true)}, ${shortDay(seen.on)}` } : null
 }

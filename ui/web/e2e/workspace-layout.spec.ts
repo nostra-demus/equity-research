@@ -124,7 +124,8 @@ test('navigation can open another tool then bring its document forward without c
 test('a thesis opens on its decision, one part at a time, with the run notes at the end', async ({ page }) => {
   await page.route('**/api/**', (route) => {
     const url = decodeURIComponent(route.request().url())
-    if (url.includes('/output/decision')) return route.fulfill({ json: { run_root: url.includes('ACME') ? 'analyses/ACME_2026-07-25' : 'analyses/OTHER_2026-01-01', company_name: 'Acme Corporation',
+    if (url.includes('/output/decision')) return route.fulfill({ json: { run_root: 'analyses/ACME_2026-07-25', decision: 'Avoid', confidence_score: 12 } }) // edited on disk, not published
+    if (url.includes('/calls/decision')) return route.fulfill({ json: { run_root: url.includes('ACME') ? 'analyses/ACME_2026-07-25' : 'analyses/OTHER_2026-01-01', company_name: 'Acme Corporation',
       decision: 'Watchlist', suggested_action: 'Wait for a lower price.', confidence_score: 61, currency: 'USD', entry_price: 100,
       scenarios: [{ label: 'Bull', probability: 30, price_target: 130 }, { label: 'Base', probability: 40, price_target: 105 }, { label: 'Bear', probability: 30, price_target: 70 }] } })
     if (url.includes('final_thesis.md')) return route.fulfill({ json: { path: 'x', markdown: '# ACME — Investment Dossier (2026-07-25)\n\nAcme makes anvils.\n\nRun date: 2026-07-25 | Modules: earnings\n\n## Table of Contents\n\n- Part I\n\n'
@@ -137,7 +138,7 @@ test('a thesis opens on its decision, one part at a time, with the run notes at 
   const reader = page.getByRole('region', { name: 'Report', exact: true })
   await expect(reader.locator('.reader__title')).toHaveText('Acme CorporationInvestment thesis · 25 Jul 2026')
   const card = reader.getByRole('region', { name: 'The call' })
-  await expect(card.getByRole('heading', { name: 'Watchlist' })).toBeVisible()
+  await expect(card.getByRole('heading', { name: 'Watchlist' }), 'the published call, like the published text under it').toBeVisible()
   await expect(card.getByRole('img')).toHaveAttribute('aria-label', /Price at the call: \$100/)
   await expect(reader.getByText('Acme makes anvils.')).toBeVisible()
   await expect(reader.getByText('Run date: 2026-07-25')).toBeHidden()

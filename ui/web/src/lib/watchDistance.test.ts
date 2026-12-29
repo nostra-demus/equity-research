@@ -12,6 +12,7 @@ const drop = { kind: 'pct_drop', trigger_id: 't', drop_pct: 10, reference: { val
 const under = row('BG', { looked: seen(88.39), watch: plan('buy', 100) })
 assert.deepEqual([closeness(under)!.words, closeness(under)!.tone], ['Below the buy price of $100 (last $88.39, 9 Dec)', 'good'], 'with no live price, the last review’s price speaks, and says its day')
 assert.equal(closeness(row('ORCL', { quote: live(144.79), watch: plan('fair', 133.77) }))!.words, '8% above the fair value of $133.77 (now $144.79)')
+assert.equal(closeness(row('ORCL', { quote: live(144.79, { delayed: true }), watch: plan('fair', 133.77) }))!.words, '8% above the fair value of $133.77 (now $144.79, delayed)', 'a delayed price never passes for a live one')
 assert.equal(closeness(row('V', { quote: live(422.65, { as_of_is_close: true }), triggers: [drop], watch: plan('buy', 300) }))!.words, '29% above your price of $327.83 (last $422.65)', 'your own price comes before the research’s')
 assert.equal(closeness(row('WSE', { triggers: [{ kind: 'price_level', trigger_id: 't', direction: 'at_or_below', level: 10.5, currency: 'USD' }] }))!.words, 'Buy at or below $10.50. Waiting for a price')
 assert.equal(closeness(row('UP', { triggers: [{ kind: 'price_level', trigger_id: 't', direction: 'at_or_above', level: 50, currency: 'USD' }] })), null, 'an alert for a rise is not a price to buy at')

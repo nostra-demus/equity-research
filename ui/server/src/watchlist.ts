@@ -524,7 +524,8 @@ export interface StandingCall {
   next_checkpoint?: { due_date?: string | null; status?: string | null } | null
   latest_review_date?: string | null
   latest_action_now?: { label?: string | null } | null
-  timeline?: { status?: string | null; review_date?: string | null; review_price?: number | null }[]
+  latest_next_check?: { date?: string | null } | null
+  latest_review_price?: { value: number | null; on: string } | null
 }
 
 /** When the engine last looked at a name, what it said, the price it saw, and when it looks again. */
@@ -538,20 +539,19 @@ export interface LastLook {
 /** Read off the reviews filed since the newest call on this listing (`calls` is newest first). The sizing file's
  *  own `next_review` is a copy from the day it was built: it still said 30 August for a name reviewed on
  *  9 December. Null for a name that was never researched. */
-export function lastLook(calls: StandingCall[], listing: WatchListing): LastLook | null {
+export function lastLook(calls: StandingCall[], listing: WatchListing, today: string): LastLook | null {
   const mine = calls.find((c) => normTicker(String(c.ticker ?? '')) === normTicker(listing.ticker)
     && (!c.currency || !listing.currency || c.currency === listing.currency))
   const on = mine?.latest_review_date ?? mine?.decision_date
   if (!mine || !on) return null
-  const priced = (mine.timeline ?? [])
-    .filter((t) => t.status === 'done' && t.review_date && typeof t.review_price === 'number' && Number.isFinite(t.review_price) && t.review_price > 0)
-    .sort((a, b) => String(b.review_date).localeCompare(String(a.review_date)))[0]
-  const due = mine.next_checkpoint?.due_date
+  const priced = mine.latest_review_price
+  // the day the last review asked for comes before the calendar drawn up on the day of the call
+  const asked = mine.latest_next_check?.date, due = asked || mine.next_checkpoint?.due_date
   return {
     on,
     said: (mine.latest_review_date && mine.latest_action_now?.label) || null,
-    price: priced ? { value: priced.review_price as number, currency: mine.currency ?? null, on: priced.review_date as string } : null,
-    next: due ? { on: due, overdue: mine.next_checkpoint?.status === 'overdue' } : null,
+    price: priced?.value ? { value: priced.value, currency: mine.currency ?? null, on: priced.on } : null,
+    next: due ? { on: due, overdue: asked ? asked < today : mine.next_checkpoint?.status === 'overdue' } : null,
   }
 }
 
@@ -883,7 +883,7 @@ export function mergeWatchlist(input: MergeInput): { rows: MergedWatchRow[]; arc
       assignee: entry?.assignee ?? null,
       task_id: entry?.task_id ?? null,
       engine,
-      looked: lastLook(input.calls ?? [], listing),
+      looked: lastLook(input.calls ?? [], listing, input.today),
       resurfaced,
       archive: arch,
       quote: q.quote,
