@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T10:49:04Z",
+  "generated_at": "2026-12-29T10:50:40Z",
   "inbox": [
     {
       "inbox_id": "INB-20261229-395",
@@ -327477,6 +327477,78 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-0b04b83fe247",
+      "idea_version": "IDEAV-f33f38d1794e84b5",
+      "idea_version_started_at": "2026-12-29T10:49:35Z",
+      "ticker": "CARE",
+      "company": "National Medical Care Co.",
+      "exchange": "TADAWUL",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company issued guidance projecting a 4-5% revenue decline directly resulting from a government-mandated healthcare tariff revision.",
+      "why_now": "The guidance was disclosed on 2026-12-29, creating an immediate downward adjustment to revenue expectations.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-5fd71ed4d2a4"
+      ],
+      "primary_source_event_id": "EVT-5fd71ed4d2a4",
+      "source_headlines": [
+        "‎Saudi hospital operator Care sees 4-5% revenue decline on healthcare tariff revision"
+      ],
+      "source_headline": "‎Saudi hospital operator Care sees 4-5% revenue decline on healthcare tariff revision",
+      "source_url": "https://www.argaam.com/en/article/articledetail/id/1964251",
+      "source_name": "Argaam — Company Disclosures (English)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-29T10:49:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-29T10:49:35Z",
+      "updated_at": "2026-12-29T10:49:35Z",
+      "decay_at": "2026-12-30T22:49:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-36476ef9f3c4",
       "idea_version": "IDEAV-6b801a955da8a903",
       "idea_version_started_at": "2026-12-29T10:31:01Z",
@@ -332558,78 +332630,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-c4bc869b3add",
-      "idea_version": "IDEAV-d11409a6da87f051",
-      "idea_version_started_at": "2026-12-26T11:17:50Z",
-      "ticker": "AMBUJACEM",
-      "company": "Ambuja Cements",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company faces a new GST tax and penalty demand of ₹102 crore, which will negatively impact short-term cash flow and earnings as they contest the order.",
-      "why_now": "The tax order was reported on 2026-12-26 and the company has stated its intent to file an appeal, creating immediate uncertainty.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 15,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-17cafbbc889b"
-      ],
-      "primary_source_event_id": "EVT-17cafbbc889b",
-      "source_headlines": [
-        "Ambuja Cements gets GST orders involving ₹102 cr in tax & penalty, plans to file appeal"
-      ],
-      "source_headline": "Ambuja Cements gets GST orders involving ₹102 cr in tax & penalty, plans to file appeal",
-      "source_url": "https://www.thehindubusinessline.com/companies/ambuja-cements-gets-gst-orders-involving-102-cr-in-tax-penalty-plans-to-file-appeal/article71858848.ece",
-      "source_name": "The Hindu BusinessLine",
-      "materiality_max": 95,
-      "newest_source_at": "2026-12-26T10:48:40Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-26T11:17:50Z",
-      "updated_at": "2026-12-26T11:17:50Z",
-      "decay_at": "2026-12-27T22:48:40Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-661a368ec8c5",
       "idea_version": "IDEAV-3b41069ef37b795c",
       "idea_version_started_at": "2026-12-27T01:07:49Z",
@@ -333722,9 +333722,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 543,
+    "total_count": 542,
     "shown_count": 497,
-    "hidden_count": 46,
+    "hidden_count": 45,
     "side_counts": {
       "long": {
         "total_count": 273,
@@ -333732,23 +333732,23 @@
         "hidden_count": 23
       },
       "short": {
-        "total_count": 273,
+        "total_count": 272,
         "shown_count": 250,
-        "hidden_count": 23
+        "hidden_count": 22
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 3145,
-      "oldest_retained_at": "2026-12-09T00:40:00Z",
+      "evicted_count": 3146,
+      "oldest_retained_at": "2026-12-09T02:21:44Z",
       "side_counts": {
         "long": {
           "evicted_count": 1968,
           "oldest_retained_at": "2026-12-15T23:40:26Z"
         },
         "short": {
-          "evicted_count": 1181,
-          "oldest_retained_at": "2026-12-09T00:40:00Z"
+          "evicted_count": 1182,
+          "oldest_retained_at": "2026-12-09T02:21:44Z"
         }
       }
     },
@@ -337100,8 +337100,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-27T22:48:40Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-29T10:49:49Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -370697,8 +370697,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3744,
-    "live_count": 55,
+    "surfaced_total": 3745,
+    "live_count": 56,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
