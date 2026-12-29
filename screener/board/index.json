@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T11:35:26Z",
+  "generated_at": "2026-12-29T11:44:09Z",
   "inbox": [
     {
       "inbox_id": "INB-20261229-396",
@@ -491,6 +491,155 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-424",
+      "headline": "Discounter retailer Poundstretcher on brink of administration",
+      "headline_en": null,
+      "url": "https://www.bbc.co.uk/news/articles/cq999y8ezkxxo?at_medium=RSS&at_campaign=rss",
+      "source_name": "BBC News — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T11:34:35Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Retailer Poundstretcher is on the brink of administration, a major insolvency event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Retailer Poundstretcher is on the brink of administration, a major insolvency event.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Poundstretcher",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-433",
+      "headline": "Poundstretcher to appoint administrators with thousands of jobs at risk",
+      "headline_en": null,
+      "url": "https://www.standard.co.uk/business/business-news/poundstretcher-poundland-lancashire-b1310506.html",
+      "source_name": "The Standard (Evening Standard) — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T11:33:44Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Poundstretcher is set to appoint administrators with thousands of jobs at risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Poundstretcher is set to appoint administrators with thousands of jobs at risk.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress",
+        "restructuring_layoffs"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Poundstretcher",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-431",
+      "headline": "Liberty Global to sell stake in Belgian unit ahead of Ziggo listing",
+      "headline_en": null,
+      "url": "https://www.ft.com/content/2fece22d-2002-4327-afda-dcd588b94f84",
+      "source_name": "Financial Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T11:08:44Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Liberty Global plans to sell its stake in a Belgian unit ahead of a listing.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Liberty Global plans to sell its stake in a Belgian unit ahead of a listing.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna",
+        "strategic_review"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Liberty Global",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1787,135 +1936,6 @@
         "size": 0,
         "recency": 5,
         "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "geopolitical",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-319",
-      "headline": "'Shame On Trump': Javed Akhtar Slams US President Trump For Military Strikes On Cuba",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/entertainment/javed-akhtar-slams-donald-trump-for-unjustified-strikes-on-cuba-12524822#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T07:00:41Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "The headline reports US military strikes on Cuba, a geopolitical escalation, but gives no target, casualty or market figures and comes from a commentary reaction piece rather than an official source.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "The headline reports US military strikes on Cuba, a geopolitical escalation, but gives no target, casualty or market figures and comes from a commentary reaction piece rather than an official source.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 9,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "geopolitical",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-254",
-      "headline": "'Homeland Or Death, We Will Prevail!': Cuba President Díaz-Canel Leads Hundreds In Havana Protest Against US Military Strikes | Watch",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/world/homeland-or-death-we-will-prevail-cuba-president-daz-canel-leads-hundreds-in-havana-protest-against-us-military-strikes-watch",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T05:13:58Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Escalating tensions and protests following US military strikes in Cuba signal geopolitical instability.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "Escalating tensions and protests following US military strikes in Cuba signal geopolitical instability.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 9,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "geopolitical",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-182",
-      "headline": "US military strikes on Cuba divide 2028 Presidential hopefuls",
-      "headline_en": null,
-      "url": "https://www.deccanherald.com/world/us-military-strikes-on-cuba-divide-2028-presidential-hopefuls-4270809",
-      "source_name": "Deccan Herald",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T03:03:35Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Headline reports US military strikes on Cuba, a geopolitical escalation; the article is political reaction, so the strike itself is not confirmed from a primary source here.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "Headline reports US military strikes on Cuba, a geopolitical escalation; the article is political reaction, so the strike itself is not confirmed from a primary source here.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 9,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 15,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "geopolitical",
@@ -327211,76 +327231,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-47d6ca173e9c",
-      "idea_version": "IDEAV-12de008e4affb669",
-      "idea_version_started_at": "2026-12-28T01:32:22Z",
-      "ticker": "CCL",
-      "company": "Carnival Corporation",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The breach of sensitive customer booking data increases litigation risk and potential reputational damage, which typically weighs on near-term margins.",
-      "why_now": "The breach was reported on December 27, 2026, with the impact on customer trust likely to manifest in upcoming booking cycles.",
-      "conviction": 50,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 60,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 14,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-c5a0ba1439d7"
-      ],
-      "primary_source_event_id": "EVT-c5a0ba1439d7",
-      "source_headlines": [
-        "Scammers have Carnival's Princess customers' real booking details"
-      ],
-      "source_headline": "Scammers have Carnival's Princess customers' real booking details",
-      "source_url": "https://www.thestreet.com/travel/carnival-corp-s-7-7-billion-edge-just-became-a-scam-target",
-      "source_name": "TheStreet",
-      "materiality_max": 86,
-      "newest_source_at": "2026-12-27T23:37:14Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-28T01:32:22Z",
-      "updated_at": "2026-12-28T01:32:22Z",
-      "decay_at": "2026-12-29T11:37:14Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-e7da8e109977",
       "idea_version": "IDEAV-3963d386257349d6",
       "idea_version_started_at": "2026-12-29T02:31:14Z",
@@ -331634,6 +331584,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-47d6ca173e9c",
+      "idea_version": "IDEAV-12de008e4affb669",
+      "idea_version_started_at": "2026-12-28T01:32:22Z",
+      "ticker": "CCL",
+      "company": "Carnival Corporation",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The breach of sensitive customer booking data increases litigation risk and potential reputational damage, which typically weighs on near-term margins.",
+      "why_now": "The breach was reported on December 27, 2026, with the impact on customer trust likely to manifest in upcoming booking cycles.",
+      "conviction": 50,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 60,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 14,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-c5a0ba1439d7"
+      ],
+      "primary_source_event_id": "EVT-c5a0ba1439d7",
+      "source_headlines": [
+        "Scammers have Carnival's Princess customers' real booking details"
+      ],
+      "source_headline": "Scammers have Carnival's Princess customers' real booking details",
+      "source_url": "https://www.thestreet.com/travel/carnival-corp-s-7-7-billion-edge-just-became-a-scam-target",
+      "source_name": "TheStreet",
+      "materiality_max": 86,
+      "newest_source_at": "2026-12-27T23:37:14Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-28T01:32:22Z",
+      "updated_at": "2026-12-28T01:32:22Z",
+      "decay_at": "2026-12-29T11:37:14Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-3f4cdca69cd5",
       "idea_version": "IDEAV-4c2884f0d60f57be",
       "idea_version_started_at": "2026-12-27T18:22:45Z",
@@ -333737,9 +333757,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 544,
+    "total_count": 545,
     "shown_count": 497,
-    "hidden_count": 47,
+    "hidden_count": 48,
     "side_counts": {
       "long": {
         "total_count": 274,
@@ -333747,9 +333767,9 @@
         "hidden_count": 24
       },
       "short": {
-        "total_count": 273,
+        "total_count": 274,
         "shown_count": 250,
-        "hidden_count": 23
+        "hidden_count": 24
       }
     },
     "retention": {
@@ -333768,6 +333788,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-47d6ca173e9c",
+        "idea_version": "IDEAV-12de008e4affb669",
+        "idea_version_started_at": "2026-12-28T01:32:22Z",
+        "ticker": "CCL",
+        "company": "Carnival Corporation",
+        "exchange": "NYSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The breach of sensitive customer booking data increases litigation risk and potential reputational damage, which typically weighs on near-term margins.",
+        "why_now": "The breach was reported on December 27, 2026, with the impact on customer trust likely to manifest in upcoming booking cycles.",
+        "conviction": 50,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 60,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 14,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-c5a0ba1439d7"
+        ],
+        "primary_source_event_id": "EVT-c5a0ba1439d7",
+        "source_headlines": [
+          "Scammers have Carnival's Princess customers' real booking details"
+        ],
+        "source_headline": "Scammers have Carnival's Princess customers' real booking details",
+        "source_url": "https://www.thestreet.com/travel/carnival-corp-s-7-7-billion-edge-just-became-a-scam-target",
+        "source_name": "TheStreet",
+        "materiality_max": 86,
+        "newest_source_at": "2026-12-27T23:37:14Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-28T01:32:22Z",
+        "updated_at": "2026-12-28T01:32:22Z",
+        "decay_at": "2026-12-29T11:37:14Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-29T11:37:14Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-fae1e9310643",
         "idea_version": "IDEAV-2f143b8a8bf2bd0e",
@@ -370632,87 +370725,12 @@
         "archived_at": "2026-12-12T05:31:06Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-d2e6aafde25e",
-        "idea_version": "IDEAV-662bcea132cd0478",
-        "idea_version_started_at": "2026-12-09T07:46:40Z",
-        "ticker": "PAH3",
-        "company": "Porsche Automobil Holding SE",
-        "exchange": "XETRA",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "Porsche Automobil Holding's earnings are highly sensitive to Volkswagen's performance due to its significant stake, and the downward revision in guidance signals deteriorating cash flow expectations.",
-        "why_now": "The guidance revision was announced today, December 9, 2026.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-d1cd6c865c1b"
-        ],
-        "primary_source_event_id": "EVT-d1cd6c865c1b",
-        "source_headlines": [
-          "Porsche Automobil Revises FY26 Earnings View In Line With Volkswagen's Update"
-        ],
-        "source_headline": "Porsche Automobil Revises FY26 Earnings View In Line With Volkswagen's Update",
-        "source_url": "https://www.nasdaq.com/articles/porsche-automobil-revises-fy26-earnings-view-line-volkswagens-update",
-        "source_name": "Nasdaq",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-09T05:17:22Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-09T07:46:40Z",
-        "updated_at": "2026-12-09T07:46:40Z",
-        "decay_at": "2026-12-10T17:17:22Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-12T05:31:06Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3746,
-    "live_count": 54,
+    "live_count": 53,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -370731,9 +370749,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 16042,
-    "news_picked_today": 942,
-    "news_dropped_today": 9739
+    "news_seen_today": 16158,
+    "news_picked_today": 965,
+    "news_dropped_today": 9832
   },
   "book_momentum": {
     "live_count": 8,
