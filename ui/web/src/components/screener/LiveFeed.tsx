@@ -76,7 +76,6 @@ function WireRow({ group }: { group: StoryGroup }) {
         </a>
         <div className="wire__meta">
           <span>{it.source_name}</span>
-          {it.via === 'rss' && <span className="pcard__chip wire__via">RSS</span>}
           {origHl && <span className="pcard__chip wire__via" title={`Translated to English — original: ${origHl}`}>EN</span>}
           {it.region && <span>{it.region}</span>}
           {otherSources.length > 0 && (

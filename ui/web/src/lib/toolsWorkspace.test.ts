@@ -49,8 +49,12 @@ assert.match(bar, /class="tickerpick providerpick"/,
 const globalCss = fs.readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../styles/global.css'), 'utf8')
 assert.match(globalCss, /\.barmenu__panel\[hidden\]\s*\{\s*display:\s*none;/,
   'a mounted closed menu remains visually hidden')
-assert.match(globalCss, /@media \(max-width: 1700px\)[\s\S]*\.brand__name, \.swarmswitch__label \{ display: none; \}/,
-  'the top bar yields brand and switcher text before a new action can create a clipping band')
+assert.match(globalCss, /@media \(max-width: 1200px\) \{ \.brand__name \{ display: none; \} \}/,
+  'the app name gives way first on a narrow bar')
+assert.match(globalCss, /\.swarmswitch__item:not\(\.swarmswitch__item--on\) \.swarmswitch__label \{ display: none; \}/,
+  'the tab a person is on keeps its name at every width')
+assert.doesNotMatch(globalCss, /^\s*(?:\.brand__name, )?\.swarmswitch__label \{ display: none/m,
+  'three unnamed dots do not say which tab is which')
 
 const priorWindow = (globalThis as any).window
 const priorFetch = globalThis.fetch

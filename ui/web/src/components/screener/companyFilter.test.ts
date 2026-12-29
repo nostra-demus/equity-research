@@ -4,9 +4,10 @@
 // matches an item tagged with that exact ticker OR named in its headline/company blob.
 // Run: npx tsx src/components/screener/companyFilter.test.ts
 import assert from 'node:assert/strict'
+import { useStore } from '../../lib/store'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { archiveFiltersActive, clearSecondaryFilters, emptyFilters, FeedFilters, filtersActive, keywordReadAsNote, matchesFilters, type Filterable, type FeedFilterState } from './FeedFilters'
+import { archiveFiltersActive, clearPanelFilters, emptyFilters, FeedFilters, filtersActive, keywordReadAsNote, matchesFilters, type Filterable, type FeedFilterState } from './FeedFilters'
 import { mergeCompanyOptions, rankOption, resolveKeywordCompanies, resolveTypedCompany } from './CompanyFilter'
 import { baseTicker, cleanTicker, companyNameMatches, coreCompanyName, groupListingCountry } from '../../lib/symbology'
 import { EventRail } from './EventRail'
@@ -30,15 +31,34 @@ check('a surface can promote the company picker without leaving a duplicate in a
   assert.match(standard, /Filter by company/, 'other FeedFilters surfaces keep the company picker by default')
 })
 
-check('the rail renders one primary company picker directly after geography', () => {
+check('search and filters stay beside the list on every tab, Themes included, which reads the place and the subject', () => {
+  const before = useStore.getState().themesView
+  useStore.setState({ themesView: 'board' })
+  ;(globalThis as any).localStorage = { getItem: (key: string) => (key === 'nsw.filterPanelOpen' ? '1' : null), setItem: () => {} }
   const rail = renderToStaticMarkup(createElement(EventRail))
-  assert.equal((rail.match(/role="combobox"/g) || []).length, 1, 'the collapsed rail must render exactly one company combobox')
-  const geography = rail.indexOf('aria-label="Filter by geography')
-  const company = rail.indexOf('aria-label="Filter by company or ticker"')
-  assert.ok(geography >= 0 && company > geography, 'the primary company filter must follow the geography row')
+  delete (globalThis as any).localStorage
+  useStore.setState({ themesView: before })
+  assert.ok(rail.includes('evrail__filterbtn') && rail.includes('aria-label="Filter by geography'), 'the country picker is one press away on Themes')
+  assert.ok(rail.includes('aria-label="Search the news"'), 'the news list beside the themes can still be searched')
 })
 
-check('clearing advanced filters preserves primary geography and company', () => {
+check('the rail opens on search, order and Filter; the panel holds one company picker after geography', () => {
+  const closed = renderToStaticMarkup(createElement(EventRail))
+  assert.equal((closed.match(/role="combobox"/g) || []).length, 0, 'the company picker waits behind Filter')
+  assert.equal((closed.match(/aria-label="Filter by/g) || []).length, 0, 'no filter control is loose in the header')
+  for (const control of ['aria-label="Search the news"', 'aria-label="Order of the list"', 'aria-expanded="false"']) assert.ok(closed.includes(control), control)
+  assert.ok(!/\bRSS\b/.test(closed))
+
+  ;(globalThis as any).localStorage = { getItem: (key: string) => (key === 'nsw.filterPanelOpen' ? '1' : null), setItem: () => {} }
+  const rail = renderToStaticMarkup(createElement(EventRail))
+  delete (globalThis as any).localStorage
+  assert.equal((rail.match(/role="combobox"/g) || []).length, 1, 'the open panel must render exactly one company combobox')
+  const geography = rail.indexOf('aria-label="Filter by geography')
+  const company = rail.indexOf('aria-label="Filter by company or ticker"')
+  assert.ok(geography >= 0 && company > geography, 'the company filter must follow the geography row')
+})
+
+check('clearing the filter panel empties the panel and keeps the search box beside it', () => {
   const company = { ticker: 'AMZN', name: 'Amazon.com Inc', aliases: ['Amazon'], tickerAliases: ['AMZN.NE'], listingCountry: 'US' }
   const current: FeedFilterState = {
     ...emptyFilters(),
@@ -55,10 +75,10 @@ check('clearing advanced filters preserves primary geography and company', () =>
     company,
     text: 'tariffs',
   }
-  const cleared = clearSecondaryFilters(current)
-  assert.equal(cleared.country, 'US')
-  assert.equal(cleared.geoRegion, 'North America')
-  assert.deepEqual(cleared.company, company)
+  const cleared = clearPanelFilters(current)
+  assert.equal(cleared.country, '')
+  assert.equal(cleared.geoRegion, '')
+  assert.equal(cleared.company, null)
   assert.deepEqual(cleared.themes, new Set())
   assert.equal(cleared.region, '')
   assert.equal(cleared.source, '')
@@ -67,7 +87,7 @@ check('clearing advanced filters preserves primary geography and company', () =>
   assert.equal(cleared.linkage, '')
   assert.equal(cleared.gicsSector, '')
   assert.equal(cleared.gicsSubSector, '')
-  assert.equal(cleared.text, '')
+  assert.equal(cleared.text, 'tariffs')
 })
 
 // ---- exact ticker ----

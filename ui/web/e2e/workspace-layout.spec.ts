@@ -219,7 +219,7 @@ test('people see a message only when they can act on it; upkeep is written down 
   }, newsStatus)
   const events = page.locator('.evrail__head')
   await expect(events).toContainText('Watching · last look 0m ago')
-  await expect(events).toContainText('today · at least 40 checked · at least 9 kept · at least 31 ignored')
+  await expect(events.locator('.evrail__status')).toHaveAttribute('title', 'Today: at least 40 checked · at least 9 kept · at least 31 ignored')
   await expect(events).not.toContainText(/timed out|provider|backlog|did not finish|⚠/i)
 
   // What the person can act on, or needs to know because nothing works: the dot turns red in every theme and
@@ -337,7 +337,7 @@ test('the open tab and a commodity selected behind the screener survive the move
   })
   // A list the person narrowed or switched holds the move off: that choice lives only on this page.
   const rail = page.locator('.evrail')
-  await rail.getByRole('radio', { name: 'Everything' }).click()
+  await rail.getByRole('radio', { name: 'All', exact: true }).click()
   await expect(rail).toHaveAttribute('data-holds-reload', 'true')
   await page.evaluate(async () => {
     Object.defineProperty(document, 'hidden', { configurable: true, get: () => true })
@@ -345,7 +345,7 @@ test('the open tab and a commodity selected behind the screener survive the move
     await (await import('/src/lib/store.ts')).useStore.getState()._tickHealth()
   })
   expect(await read()).toMatch(/^old /)
-  await rail.getByRole('radio', { name: 'Wire' }).click()
+  await rail.getByRole('radio', { name: 'News', exact: true }).click()
   await expect(rail).not.toHaveAttribute('data-holds-reload', 'true')
   for (const [tab, back] of [
     [{ themesView: 'board', calendarOpen: false, ideasOpen: false, universeView: 'events' }, 'SIG-1 board false false events'],
