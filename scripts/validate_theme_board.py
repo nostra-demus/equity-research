@@ -141,7 +141,8 @@ def combine_readings(readings: list[tuple[str, dict]], own: dict) -> dict:
         charted = [row for row in rows if row.get("mapping") == "own_hype_cycle"]
         slot = weighted_median([(hype_slot(row), 1) for row in charted or rows])
         votes.append((slot, OWN_CHART_WEIGHT if charted else 1))
-    low, high = min(votes)[0], max(votes)[0]
+    slots = [slot for slot, _ in votes]
+    low, high = min(slots), max(slots)
     spread = high - low
     if len(by_firm) == 1:
         agreement = "single"
