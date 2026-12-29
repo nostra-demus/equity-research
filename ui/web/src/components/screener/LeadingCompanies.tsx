@@ -32,10 +32,10 @@ export function LeadingCompanies({ board, onOpenTheme }: { board: ThemeBoard; on
           <h3>{g.label}</h3>
           <div className="treader__tablewrap">
             <table className="treader__companies leaders__table">
-              <thead><tr><th scope="col">Company</th><th scope="col">Country</th><th scope="col">How big</th><th scope="col">Themes</th></tr></thead>
+              <thead><tr><th scope="col">Company</th><th scope="col">How big</th><th scope="col">Themes</th></tr></thead>
               {g.industries.map((industry) => (
                 <tbody key={industry.name}>
-                  <tr><th scope="colgroup" colSpan={4} className="leaders__industry">{industry.name}</th></tr>
+                  <tr><th scope="colgroup" colSpan={3} className="leaders__industry">{industry.name}</th></tr>
                   {industry.companies.map((c) => <Row key={c.name} company={c} onOpenTheme={onOpenTheme} />)}
                 </tbody>
               ))}
@@ -53,8 +53,8 @@ function Row({ company: c, onOpenTheme }: { company: LeadingCompany; onOpenTheme
       <th scope="row">
         <span className="treader__coname">{c.name}</span>
         {c.ticker && <span className="treader__ticker">{c.ticker}{c.exchange ? ` · ${c.exchange}` : ''}</span>}
+        {c.country && <span className="treader__ticker">{c.country}</span>}
       </th>
-      <td>{c.country ?? <span className="treader__muted">Not stated</span>}</td>
       <td><SizeProof proof={c.proof} /></td>
       <td>
         <ul className="leaders__themes">

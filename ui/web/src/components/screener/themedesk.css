@@ -406,7 +406,8 @@
 .leaders__theme:active { transform: scale(0.98); }
 .leaders__theme:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 1px; }
 .leaders__proof { font-size: 12px; }
-.leaders__table { min-width: 720px; }
+.leaders__table { min-width: 540px; }
+.leaders__table td:last-child { width: 38%; }
 @media (hover: hover) and (pointer: fine) { .leaders__theme:hover { border-color: var(--accent); } }
 
 /* ---------- sources ---------- */
