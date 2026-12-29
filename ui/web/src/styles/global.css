@@ -1803,7 +1803,8 @@ a { color: inherit; }
 .switchyard__exit--lit .switchyard__exit-label { color: var(--accent-bright); }
 
 /* ================= signal intake modal ================= */
-.intake { width: min(560px, 94vw); padding: 20px 22px 18px; }
+/* .modal.intake, not .intake: the New-data dock (IntakeDock.css) owns that name and would stretch this popup. */
+.modal.intake { display: block; width: min(560px, 94vw); max-height: calc(100dvh - 24px); padding: 20px 22px 18px; overflow-y: auto; border-color: var(--hairline-strong); border-radius: var(--r-lg); background: var(--surface-1); }
 .intake__title { font-size: 16px; font-weight: 600; }
 .intake__sub { font-size: 12px; color: var(--text-muted); margin: 4px 0 14px; line-height: 1.5; }
 .intake__label { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.4px; text-transform: uppercase; color: var(--text-muted); margin: 12px 0 6px; }
@@ -1814,7 +1815,8 @@ a { color: inherit; }
 .intake__input { width: 100%; box-sizing: border-box; background: var(--bg-2); border: 1px solid var(--hairline-strong); border-radius: var(--r-md); color: var(--text); font-size: 13px; font-family: var(--font-sans); padding: 9px 11px; resize: vertical; }
 .intake__input:focus { outline: none; border-color: var(--accent-deep); box-shadow: 0 0 0 3px var(--accent-wash-soft); }
 .intake__actions { display: flex; align-items: center; gap: 10px; margin-top: 16px; justify-content: flex-end; }
-.intake__est { font-size: 11px; color: var(--text-faint); margin-right: auto; font-family: var(--font-mono); }
+.intake__actions .btn { flex: none; white-space: nowrap; }
+.intake__est { font-size: 12px; line-height: 1.4; color: var(--text-muted); margin-right: auto; }
 
 /* ================= idea pipeline board ================= */
 .pipeline { position: absolute; top: 0; right: 0; bottom: 0; width: min(1040px, 96%); z-index: 50; background: var(--surface-1); border-left: 1px solid var(--hairline-strong); box-shadow: var(--shadow-2); display: flex; flex-direction: column; }

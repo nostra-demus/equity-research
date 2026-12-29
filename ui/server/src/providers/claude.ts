@@ -823,6 +823,13 @@ async function proveAvailability(): Promise<ProviderAvailability> {
   const auth = await askClaude(['auth', 'status', '--json'], env)
   let parsed: unknown
   try { parsed = JSON.parse(auth.stdout || '') } catch { parsed = null }
+  if (!parsed) {
+    // Signed out still answers in JSON. Anything else means the program itself is broken, and signing in won't help.
+    return {
+      available: false, availability: 'unavailable', cliVersion: String(version.stdout || '').trim() || undefined,
+      reason: `Claude Code could not answer about its sign-in. ${String(auth.stderr || '').trim().split('\n')[0].slice(0, 300)}`.trim(),
+    }
+  }
   if (auth.failed || auth.exitCode !== 0 || !isClaudeSubscriptionAuth(parsed, env)) {
     return {
       available: false,

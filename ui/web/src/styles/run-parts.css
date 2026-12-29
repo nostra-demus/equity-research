@@ -34,6 +34,7 @@
 .runest__tile b { font-size: 19px; font-weight: 600; letter-spacing: -0.2px; }
 .runest__tile b.runest__unknown { color: var(--text-muted); font-size: 15px; line-height: 24px; }
 .runest__tile small { color: var(--text-muted); font-size: 11px; line-height: 1.4; }
+.runest__basis { grid-column: 1 / -1; color: var(--text-muted); font-size: 12px; line-height: 1.4; }
 .runest__wait { position: relative; height: 20px; margin: 4px 0 20px; overflow: hidden; border-radius: var(--r-sm); background: var(--surface-3); }
 .runest__wait::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, var(--hairline-strong), transparent); animation: runest-wait 1.4s var(--ease) infinite; }
 

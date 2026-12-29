@@ -26,7 +26,7 @@ assert.equal(minutesText([110, 115]), 'About 2 hours')
 // ---- what a number rests on is always said next to it ----
 assert.equal(basisText({ runs: 9, scope: 'same', model: 'same' }), 'From 9 past runs.')
 assert.equal(basisText({ runs: 1, scope: 'same', model: 'earlier', modelLabel: 'Opus 5' }), 'From just 1 past run on Opus 5, an older model.')
-assert.equal(basisText({ runs: 2, scope: 'scaled', model: 'earlier' }), 'Rough guess from only 2 past runs of another size on older models.')
+assert.equal(basisText({ runs: 2, scope: 'scaled', model: 'earlier' }), 'Rough guess from only 2 other runs on older models.')
 
 // ---- a missing number is said to be missing, never filled in ----
 for (const preflight of [
@@ -34,7 +34,7 @@ for (const preflight of [
   estimate({ estCostUsdRange: [0, 0], estMinutesRange: [0, 0] }),
 ]) {
   assert.deepEqual([costTile(preflight, null).known, timeTile(preflight).known], [false, false])
-  assert.equal(costTile(preflight, null).note, 'No finished Claude run to go by yet.')
+  assert.equal(costTile(preflight, null).note, 'No run like this has finished on Claude yet.')
   assert.equal(priceLine(preflight), '', 'a button beside no known price says nothing')
 }
 assert.equal(costTile(undefined, null).note, 'The estimate could not be read.')
@@ -42,8 +42,10 @@ assert.equal(priceLine(undefined), '')
 
 // ---- the dollar figure never reads as a bill when a plan pays for it ----
 const read = (patch: Partial<Usage> = {}): Usage => ({ ok: true, checked: true, ...patch } as Usage)
-assert.equal(costTile(estimate(), read()).note, 'From 9 past runs. At list price; it counts toward your Claude plan.')
-assert.equal(costTile(estimate(), null).note, 'From 9 past runs. At Claude’s list prices.')
+assert.equal(costTile(estimate(), read()).note, 'List price. It counts toward your Claude plan.')
+assert.equal(costTile(estimate(), null).note, 'Claude’s list price.')
+assert.equal(costTile(estimate(), null).basis, 'From 9 past runs.')
+assert.equal(timeTile(estimate()).basis, costTile(estimate(), null).basis, 'one basis is said once, under both numbers')
 const codex = estimate({ provider: 'codex', estCostUsdRange: [0, 0] })
 assert.deepEqual(costTile(codex, null).value, 'In your plan')
 assert.equal(priceLine(codex), 'uses your ChatGPT plan, 2.5 – 3.5 hours')
@@ -90,6 +92,7 @@ for (const [patch, text] of [
   [{ enabled: false }, /switched off/],
   [{ available: false, status: 'unknown', reason: 'probe timed out' }, /Couldn’t check Codex/],
   [{ available: false, status: 'unavailable', reason: 'Codex ChatGPT auth file is missing. Run `codex login` and choose ChatGPT login.' }, /signed out/],
+  [{ available: false, status: 'unavailable', reason: 'Codex ChatGPT login probe failed: Not logged in' }, /signed out/],
   [{ available: false, status: 'unavailable', reason: 'the sandbox probe failed' }, /can’t run right now/],
 ] as const) {
   const notice = providerNotice('codex', providers(patch))!

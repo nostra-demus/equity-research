@@ -88,7 +88,7 @@ function pastRuns(rows: ActivityRow[], input: EstimateInput): PastRun[] {
 /**
  * What past runs say this one will cost and take. It answers from the closest history there is and says how
  * close that is: the same run on the same model, then the same run on an earlier version of that model, then
- * other runs scaled by their number of steps. A new model therefore starts from its predecessor's history and
+ * other runs scaled by their number of steps, this tab's own runs first. A new model therefore starts from its predecessor's history and
  * moves to its own as runs finish. With no history at all it answers nothing.
  */
 export function estimateRun(input: EstimateInput): RunEstimate {
@@ -99,13 +99,16 @@ export function estimateRun(input: EstimateInput): RunEstimate {
   const sameScope = (run: PastRun) => run.kind === input.kind && run.swarm === swarm
     && run.module === input.module && run.agent === input.agent
   const sameModel = (run: PastRun) => run.modelId !== undefined && run.modelId === input.modelId
-  const wholeRun = input.kind === 'full' || input.kind === 'module' || input.kind === 'rerun'
+  // A news check stops as soon as one step says no, so its price says nothing about a run that does every step.
+  const everyStep = (kind: RunKind) => kind === 'full' || kind === 'module' || kind === 'rerun'
 
   const pick = (valueOf: (run: PastRun) => number | undefined, scalable: (run: PastRun) => boolean, round: (value: number) => number) => {
     const known = history.filter((run) => (valueOf(run) ?? 0) > 0)
     const tiers: Array<[EstimateBasis['scope'], EstimateBasis['model'], (run: PastRun) => boolean]> = [
       ['same', 'same', (run) => sameScope(run) && sameModel(run)],
       ['same', 'earlier', sameScope],
+      ['scaled', 'same', (run) => scalable(run) && run.swarm === swarm && sameModel(run)],
+      ['scaled', 'earlier', (run) => scalable(run) && run.swarm === swarm],
       ['scaled', 'same', (run) => scalable(run) && sameModel(run)],
       ['scaled', 'earlier', scalable],
     ]
@@ -133,7 +136,7 @@ export function estimateRun(input: EstimateInput): RunEstimate {
 
   // Codex reports no price per run: it is covered by the ChatGPT plan, and a made-up dollar figure is worse.
   const cost = input.provider === 'claude'
-    ? pick((run) => run.costUsd, () => wholeRun, (value) => value < 10 ? Math.round(value * 10) / 10 : Math.round(value))
+    ? pick((run) => run.costUsd, (run) => everyStep(input.kind) && everyStep(run.kind), (value) => value < 10 ? Math.round(value * 10) / 10 : Math.round(value))
     : undefined
   // Steps run side by side, so time only carries over between runs of the same kind.
   const time = pick((run) => run.minutes, (run) => run.kind === input.kind, (value) => Math.max(1, Math.round(value)))

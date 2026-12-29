@@ -35,6 +35,8 @@ try {
 
   // Only a different kind of run exists, on a version nobody recorded.
   run({ kind: 'module', module: 'a', swarm: 'research' }, { minutes: 30, costUsd: 8 })
+  // A news check stops early, so its few cents never stand in for a run that does every step.
+  run({ kind: 'signal', swarm: 'screener', agentCount: 20 }, { minutes: 4, costUsd: 0.5 })
   assert.deepEqual(ask(), {
     cost: { range: [20, 20], basis: { runs: 1, scope: 'scaled', model: 'earlier' } },
   }, 'cost scales by steps and says so. Time does not carry over from another kind of run')
@@ -69,6 +71,11 @@ try {
   assert.deepEqual(ask({ swarm: 'research', agentCount: 21 }), {
     cost: { range: [44, 44], basis: { runs: 1, scope: 'same', model: 'same', modelLabel: 'Opus 5.6' } },
     time: { range: [60, 60], basis: { runs: 1, scope: 'same', model: 'same', modelLabel: 'Opus 5.6' } },
+  })
+
+  // A run nobody has done yet is scaled from its own tab first, before any other tab's runs.
+  assert.deepEqual(ask({ kind: 'module', module: 'new', agentCount: 10 }).cost, {
+    range: [11, 13], basis: { runs: 5, scope: 'scaled', model: 'same', modelLabel: 'Opus 5.6' },
   })
 
   // Another choice of model never borrows Opus prices.

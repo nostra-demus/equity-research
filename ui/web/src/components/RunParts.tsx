@@ -96,6 +96,8 @@ export function RunChoice({ provider, profileKey, disabled = false, onProvider, 
 export function RunEstimate({ provider, preflight, pricing = false }: { provider: RunProvider; preflight?: LaunchPreflight; pricing?: boolean }) {
   const usage = usePlanUsage(provider)
   const tiles: Array<[string, EstimateTile]> = [['Cost', costTile(preflight, usage)], ['Time', timeTile(preflight)]]
+  // Both numbers nearly always rest on the same runs: say that once, under them.
+  const shared = !pricing && tiles[0][1].basis === tiles[1][1].basis ? tiles[0][1].basis : ''
   return (
     <div className="runest" aria-busy={pricing}>
       {tiles.map(([name, tile]) => (
@@ -104,11 +106,13 @@ export function RunEstimate({ provider, preflight, pricing = false }: { provider
           {pricing ? <span className="runest__wait" aria-label="Working it out" /> : (
             <>
               <b className={tile.known ? undefined : 'runest__unknown'}>{tile.value}</b>
-              <small>{tile.note}</small>
+              {tile.note && <small>{tile.note}</small>}
+              {!shared && tile.basis && <small>{tile.basis}</small>}
             </>
           )}
         </div>
       ))}
+      {shared && <small className="runest__basis">{shared}</small>}
     </div>
   )
 }

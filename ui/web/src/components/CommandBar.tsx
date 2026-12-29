@@ -17,6 +17,23 @@ import { Spin } from './Spin'
 import { PlanUsage, RunChoice } from './RunParts'
 import { PerformancePanel, PerformanceStatusChip } from './PerformancePanel'
 
+// A menu of the top bar closes on a click anywhere else, or on Escape. A full-page click-catcher cannot do
+// this here: the bar's blur makes it the containing block, so a fixed catcher covers the bar and not the page.
+function useMenuDismiss(open: boolean, close: () => void) {
+  const wrap = useRef<HTMLDivElement | null>(null)
+  const latest = useRef(close)
+  latest.current = close
+  useEffect(() => {
+    if (!open) return
+    const away = (event: MouseEvent) => { if (!wrap.current?.contains(event.target as Node)) latest.current() }
+    const key = (event: KeyboardEvent) => { if (event.key === 'Escape') latest.current() }
+    document.addEventListener('mousedown', away)
+    document.addEventListener('keydown', key)
+    return () => { document.removeEventListener('mousedown', away); document.removeEventListener('keydown', key) }
+  }, [open])
+  return wrap
+}
+
 function BrandMark() {
   return (
     <svg className="brand__mark" viewBox="0 0 18 18" fill="none">
@@ -191,44 +208,42 @@ function StopControl() {
   const cancelRun = useStore((s) => s.cancelRun)
   const stopEverything = useStore((s) => s.stopEverything)
   const [armAll, setArmAll] = useState(false)
+  const wrap = useMenuDismiss(open, () => { setOpen(false); setArmAll(false) })
   if (!active.length) return null
   return (
-    <div className="tickerpick">
+    <div className="tickerpick" ref={wrap}>
       <button className="stopctl" onClick={() => setOpen(!open)} title="Something is running — click to see it, stop one thing, or stop everything">
         <span className="stopctl__square">■</span>
         {active.length} running
       </button>
       {open && (
-        <>
-          <div style={{ position: 'fixed', inset: 0, zIndex: 39 }} onClick={() => { setOpen(false); setArmAll(false) }} />
-          <div className="tickerpick__menu stopctl__menu">
-            <div className="stopctl__head">Running now</div>
-            {active.map((r) => (
-              <div key={r.runId} className="stopctl__row">
-                <span className="stopctl__kind">{plainKind(r.kind)}</span>
-                <span className="stopctl__subject mono">{r.ticker}</span>
-                <button className="btn btn--ghost stopctl__stop" onClick={() => void cancelRun(r.runId)} title="Stop just this one">
-                  stop
-                </button>
-              </div>
-            ))}
-            <button
-              className={`btn stopctl__all${armAll ? ' btn--armed' : ' btn--ghost'}`}
-              onClick={() => {
-                if (!armAll) {
-                  setArmAll(true)
-                  setTimeout(() => setArmAll(false), 4000)
-                  return
-                }
-                setArmAll(false)
-                void stopEverything()
-              }}
-            >
-              {armAll ? `yes — stop all ${active.length} ▸` : 'Stop everything'}
-            </button>
-            <div className="stopctl__note">Stopping also halts a full run's later steps — nothing new starts on its own.</div>
-          </div>
-        </>
+        <div className="tickerpick__menu stopctl__menu">
+          <div className="stopctl__head">Running now</div>
+          {active.map((r) => (
+            <div key={r.runId} className="stopctl__row">
+              <span className="stopctl__kind">{plainKind(r.kind)}</span>
+              <span className="stopctl__subject mono">{r.ticker}</span>
+              <button className="btn btn--ghost stopctl__stop" onClick={() => void cancelRun(r.runId)} title="Stop just this one">
+                stop
+              </button>
+            </div>
+          ))}
+          <button
+            className={`btn stopctl__all${armAll ? ' btn--armed' : ' btn--ghost'}`}
+            onClick={() => {
+              if (!armAll) {
+                setArmAll(true)
+                setTimeout(() => setArmAll(false), 4000)
+                return
+              }
+              setArmAll(false)
+              void stopEverything()
+            }}
+          >
+            {armAll ? `yes — stop all ${active.length} ▸` : 'Stop everything'}
+          </button>
+          <div className="stopctl__note">Stopping also halts a full run's later steps — nothing new starts on its own.</div>
+        </div>
       )}
     </div>
   )
@@ -290,6 +305,7 @@ function TickerPicker() {
   const swarmSubjectList = useStore((s) => s.swarmSubjectList)
   const swarmSubjectRuns = useStore((s) => s.swarmSubjectRuns)
   const [open, setOpen] = useState(false)
+  const wrap = useMenuDismiss(open, () => setOpen(false))
   // which company's run history is expanded inside the dropdown (research only; same shared surface as the
   // first-time picker). A company only offers it when it has >1 run.
   const [expanded, setExpanded] = useState<string | null>(null)
@@ -300,44 +316,41 @@ function TickerPicker() {
   // All hooks above are called unconditionally, so this early return is rules-of-hooks safe.
   if (activeSwarm !== 'research') {
     return (
-      <div className="tickerpick">
+      <div className="tickerpick" ref={wrap}>
         <button className="tickerpick__btn" onClick={() => setOpen((o) => !o)}>
           {selected && activeRunsByTicker.has(selected) && <span className="pulsedot" style={{ flexShrink: 0 }} title="Run in progress" />}
           <span className="tickerpick__ticker">{selected || 'Select commodity'}</span>
           <span className="tickerpick__caret">▾</span>
         </button>
         {open && (
-          <>
-            <div style={{ position: 'fixed', inset: 0, zIndex: 39 }} onClick={() => setOpen(false)} />
-            <div className="tickerpick__menu">
-              {swarmSubjectList.map((s) => {
-                const run = swarmSubjectRuns[s]
-                const running = activeRunsByTicker.has(s)
-                return (
-                  <button
-                    key={s}
-                    className={`tickerpick__item${s === selected ? ' tickerpick__item--active' : ''}`}
-                    onClick={() => { selectTicker(s); setOpen(false) }}
-                  >
-                    <span className="tickerpick__sym">{s}</span>
-                    {running && <span className="pulsedot" style={{ flexShrink: 0 }} title="Run in progress" />}
-                    {/* flex:1 spacer that also carries the confidence when this subject has a verdict — pushes
-                        the verdict to the right, matching the research branch's row layout */}
-                    <span className="tickerpick__meta">{run?.verdict && run.confidence != null ? `conf ${run.confidence}` : ''}</span>
-                    {run?.verdict && (
-                      <span style={{ color: decisionColor(run.verdict), fontSize: 11, fontWeight: 600 }}>{run.verdict}</span>
-                    )}
-                  </button>
-                )
-              })}
-              {!swarmSubjectList.length && (
-                <div style={{ padding: '12px', color: 'var(--text-faint)', fontSize: 12, lineHeight: 1.55 }}>
-                  No commodities yet. Add a <b style={{ color: 'var(--text-muted)' }}>## NAME</b> section to
-                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10.5, wordBreak: 'break-all' }}> frameworks/commodity/COMMODITY_PROFILES.md</span>, or run <span className="kbd">/commodity:full GOLD</span>.
-                </div>
-              )}
-            </div>
-          </>
+          <div className="tickerpick__menu">
+            {swarmSubjectList.map((s) => {
+              const run = swarmSubjectRuns[s]
+              const running = activeRunsByTicker.has(s)
+              return (
+                <button
+                  key={s}
+                  className={`tickerpick__item${s === selected ? ' tickerpick__item--active' : ''}`}
+                  onClick={() => { selectTicker(s); setOpen(false) }}
+                >
+                  <span className="tickerpick__sym">{s}</span>
+                  {running && <span className="pulsedot" style={{ flexShrink: 0 }} title="Run in progress" />}
+                  {/* flex:1 spacer that also carries the confidence when this subject has a verdict — pushes
+                      the verdict to the right, matching the research branch's row layout */}
+                  <span className="tickerpick__meta">{run?.verdict && run.confidence != null ? `conf ${run.confidence}` : ''}</span>
+                  {run?.verdict && (
+                    <span style={{ color: decisionColor(run.verdict), fontSize: 11, fontWeight: 600 }}>{run.verdict}</span>
+                  )}
+                </button>
+              )
+            })}
+            {!swarmSubjectList.length && (
+              <div style={{ padding: '12px', color: 'var(--text-faint)', fontSize: 12, lineHeight: 1.55 }}>
+                No commodities yet. Add a <b style={{ color: 'var(--text-muted)' }}>## NAME</b> section to
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10.5, wordBreak: 'break-all' }}> frameworks/commodity/COMMODITY_PROFILES.md</span>, or run <span className="kbd">/commodity:full GOLD</span>.
+              </div>
+            )}
+          </div>
         )}
       </div>
     )
@@ -345,7 +358,7 @@ function TickerPicker() {
   const sel = tickers.find((t) => t.ticker === selected)
   const canAdd = driveEnabled && !staticMode
   return (
-    <div className="tickerpick">
+    <div className="tickerpick" ref={wrap}>
       <button className="tickerpick__btn" onClick={() => setOpen((o) => !o)}>
         {!connected && <span className="readiness__dot" style={{ background: 'var(--bad)' }} title="Control plane offline" />}
         {connected && sel?.valid === false && <span className="readiness__dot" style={{ background: 'var(--bad)' }} title={`Unusable name — ${sel.invalidReason}`} />}
@@ -355,88 +368,85 @@ function TickerPicker() {
         <span className="tickerpick__caret">▾</span>
       </button>
       {open && (
-        <>
-          <div style={{ position: 'fixed', inset: 0, zIndex: 39 }} onClick={() => setOpen(false)} />
-          <div className="tickerpick__menu">
-            {tickers.map((t) => {
-              const isExp = expanded === t.ticker
-              const canExpand = t.valid !== false && t.runCount > 1
-              return (
-                <div key={t.ticker} className="tickerpick__itemwrap">
-                  <button
-                    className={`tickerpick__item${t.ticker === selected ? ' tickerpick__item--active' : ''}${t.valid === false ? ' tickerpick__item--invalid' : ''}`}
-                    aria-expanded={canExpand ? isExp : undefined}
-                    onClick={(e) => {
-                      // the chevron toggles history in place; the rest of the row opens the company (and closes the menu)
-                      if ((e.target as HTMLElement).closest('.rh-disc')) { toggleExpand(t.ticker); return }
-                      selectTicker(t.ticker)
-                      setOpen(false)
-                    }}
-                    onKeyDown={(e) => {
-                      // Keyboard parity with the in-stage picker: the chevron is pointer-only + aria-hidden, so
-                      // →/← on the focused row open/close its run history (Enter/Space still select the company).
-                      if (canExpand && e.key === 'ArrowRight' && !isExp) { e.preventDefault(); toggleExpand(t.ticker) }
-                      else if (isExp && e.key === 'ArrowLeft') { e.preventDefault(); toggleExpand(t.ticker) }
-                    }}
-                  >
-                    {canExpand ? (
-                      <span className={`rh-disc${isExp ? ' is-open' : ''}`} title={`${t.runCount} runs — ${isExp ? 'hide' : 'show'} history`} aria-hidden>
-                        <svg className="rh-chev" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden><path d="m9 6 6 6-6 6" /></svg>
-                      </span>
-                    ) : (
-                      <span className="rh-disc-sp" aria-hidden />
-                    )}
-                    <span className="tickerpick__sym">{t.ticker}</span>
-                    {activeRunsByTicker.has(t.ticker) && <span className="pulsedot" style={{ flexShrink: 0 }} title="Run in progress" />}
-                    {t.valid === false ? (
-                      <span className="tickerpick__warn" title={`${t.invalidReason}. Rename the Drive folder to ${t.suggestedTicker}.`}>⚠ rename → {t.suggestedTicker}</span>
-                    ) : t.syncing ? (
-                      <span className="tickerpick__meta tickerpick__meta--sync"><span className="pulsedot" style={{ flexShrink: 0 }} /> syncing… {t.fileCount} file{t.fileCount === 1 ? '' : 's'}</span>
-                    ) : (
-                      <span className="tickerpick__meta">
-                        {t.runCount > 1 && <><span className="rh-runs">{t.runCount} runs</span><span className="rh-sep"> · </span></>}
-                        {t.fileCount} file{t.fileCount === 1 ? '' : 's'}
-                      </span>
-                    )}
-                    {t.valid !== false && t.latestRun?.decision && (
-                      <span style={{ color: decisionColor(t.latestRun.decision), fontSize: 11, fontWeight: 600 }}>{t.latestRun.decision}</span>
-                    )}
-                    {t.hasNewerPartial && (
-                      <span className="rh-refresh" title="A newer re-run has looked at more recent data but hasn’t produced an updated call yet — so the verdict shown is from your last complete analysis. Open the ▸ history to see the re-run.">⟳ newer run</span>
-                    )}
-                  </button>
-                  {isExp && (
-                    <RunHistory
-                      ticker={t.ticker}
-                      standingRunRoot={t.latestRun?.runRoot ?? null}
-                      onOpen={(rr) => { selectTicker(t.ticker, rr); setOpen(false) }}
-                    />
+        <div className="tickerpick__menu">
+          {tickers.map((t) => {
+            const isExp = expanded === t.ticker
+            const canExpand = t.valid !== false && t.runCount > 1
+            return (
+              <div key={t.ticker} className="tickerpick__itemwrap">
+                <button
+                  className={`tickerpick__item${t.ticker === selected ? ' tickerpick__item--active' : ''}${t.valid === false ? ' tickerpick__item--invalid' : ''}`}
+                  aria-expanded={canExpand ? isExp : undefined}
+                  onClick={(e) => {
+                    // the chevron toggles history in place; the rest of the row opens the company (and closes the menu)
+                    if ((e.target as HTMLElement).closest('.rh-disc')) { toggleExpand(t.ticker); return }
+                    selectTicker(t.ticker)
+                    setOpen(false)
+                  }}
+                  onKeyDown={(e) => {
+                    // Keyboard parity with the in-stage picker: the chevron is pointer-only + aria-hidden, so
+                    // →/← on the focused row open/close its run history (Enter/Space still select the company).
+                    if (canExpand && e.key === 'ArrowRight' && !isExp) { e.preventDefault(); toggleExpand(t.ticker) }
+                    else if (isExp && e.key === 'ArrowLeft') { e.preventDefault(); toggleExpand(t.ticker) }
+                  }}
+                >
+                  {canExpand ? (
+                    <span className={`rh-disc${isExp ? ' is-open' : ''}`} title={`${t.runCount} runs — ${isExp ? 'hide' : 'show'} history`} aria-hidden>
+                      <svg className="rh-chev" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden><path d="m9 6 6 6-6 6" /></svg>
+                    </span>
+                  ) : (
+                    <span className="rh-disc-sp" aria-hidden />
                   )}
-                </div>
-              )
-            })}
-            {!tickers.length && (
-              <div style={{ padding: '12px', color: 'var(--text-faint)', fontSize: 12, lineHeight: 1.55 }}>
-                {connected ? (
-                  <>
-                    No ticker folders found in your Google Drive data folder:
-                    <div style={{ marginTop: 6, fontFamily: 'var(--font-mono)', fontSize: 10.5, color: 'var(--text-muted)', wordBreak: 'break-all' }}>{dataDir || 'data/'}</div>
-                    <div style={{ marginTop: 6 }}>Drop a <b style={{ color: 'var(--text-muted)' }}>&lt;TICKER&gt;/</b> folder of filings there.</div>
-                  </>
-                ) : (
-                  <>
-                    <span style={{ color: 'var(--bad)' }}>Control plane offline.</span>
-                    <div style={{ marginTop: 6 }}>Start it: <span className="kbd">cd ui &amp;&amp; npm run dev</span></div>
-                    <div style={{ marginTop: 4, color: 'var(--text-faint)' }}>The UI reconnects automatically.</div>
-                  </>
+                  <span className="tickerpick__sym">{t.ticker}</span>
+                  {activeRunsByTicker.has(t.ticker) && <span className="pulsedot" style={{ flexShrink: 0 }} title="Run in progress" />}
+                  {t.valid === false ? (
+                    <span className="tickerpick__warn" title={`${t.invalidReason}. Rename the Drive folder to ${t.suggestedTicker}.`}>⚠ rename → {t.suggestedTicker}</span>
+                  ) : t.syncing ? (
+                    <span className="tickerpick__meta tickerpick__meta--sync"><span className="pulsedot" style={{ flexShrink: 0 }} /> syncing… {t.fileCount} file{t.fileCount === 1 ? '' : 's'}</span>
+                  ) : (
+                    <span className="tickerpick__meta">
+                      {t.runCount > 1 && <><span className="rh-runs">{t.runCount} runs</span><span className="rh-sep"> · </span></>}
+                      {t.fileCount} file{t.fileCount === 1 ? '' : 's'}
+                    </span>
+                  )}
+                  {t.valid !== false && t.latestRun?.decision && (
+                    <span style={{ color: decisionColor(t.latestRun.decision), fontSize: 11, fontWeight: 600 }}>{t.latestRun.decision}</span>
+                  )}
+                  {t.hasNewerPartial && (
+                    <span className="rh-refresh" title="A newer re-run has looked at more recent data but hasn’t produced an updated call yet — so the verdict shown is from your last complete analysis. Open the ▸ history to see the re-run.">⟳ newer run</span>
+                  )}
+                </button>
+                {isExp && (
+                  <RunHistory
+                    ticker={t.ticker}
+                    standingRunRoot={t.latestRun?.runRoot ?? null}
+                    onOpen={(rr) => { selectTicker(t.ticker, rr); setOpen(false) }}
+                  />
                 )}
               </div>
-            )}
-            {canAdd && (
-              <button className="tickerpick__add" onClick={() => { openAddCompany(); setOpen(false) }}>+ Add a company</button>
-            )}
-          </div>
-        </>
+            )
+          })}
+          {!tickers.length && (
+            <div style={{ padding: '12px', color: 'var(--text-faint)', fontSize: 12, lineHeight: 1.55 }}>
+              {connected ? (
+                <>
+                  No ticker folders found in your Google Drive data folder:
+                  <div style={{ marginTop: 6, fontFamily: 'var(--font-mono)', fontSize: 10.5, color: 'var(--text-muted)', wordBreak: 'break-all' }}>{dataDir || 'data/'}</div>
+                  <div style={{ marginTop: 6 }}>Drop a <b style={{ color: 'var(--text-muted)' }}>&lt;TICKER&gt;/</b> folder of filings there.</div>
+                </>
+              ) : (
+                <>
+                  <span style={{ color: 'var(--bad)' }}>Control plane offline.</span>
+                  <div style={{ marginTop: 6 }}>Start it: <span className="kbd">cd ui &amp;&amp; npm run dev</span></div>
+                  <div style={{ marginTop: 4, color: 'var(--text-faint)' }}>The UI reconnects automatically.</div>
+                </>
+              )}
+            </div>
+          )}
+          {canAdd && (
+            <button className="tickerpick__add" onClick={() => { openAddCompany(); setOpen(false) }}>+ Add a company</button>
+          )}
+        </div>
       )}
     </div>
   )
@@ -502,6 +512,7 @@ function ProviderSelector() {
   const selectTicker = useStore((s) => s.selectTicker)
   const openActivity = useStore((s) => s.openActivity)
   const [open, setOpen] = useState(false)
+  const wrap = useMenuDismiss(open, () => setOpen(false))
   const [canInspectCanary, setCanInspectCanary] = useState(false)
   const [canLaunchCanary, setCanLaunchCanary] = useState(false)
   const [canaryOpen, setCanaryOpen] = useState(false)
@@ -617,7 +628,7 @@ function ProviderSelector() {
   }
 
   return (
-    <div className="tickerpick providerpick">
+    <div className="tickerpick providerpick" ref={wrap}>
       <div className="providerseg providerseg--top" role="radiogroup" aria-label="Run new work with">
         {(['claude', 'codex'] as RunProvider[]).map((provider) => (
           <button key={provider} role="radio" aria-checked={selected === provider} className={`providerseg__btn${selected === provider ? ' providerseg__btn--on' : ''}`} disabled={providers[provider].checked && !providers[provider].enabled} title={used(provider) >= 0 ? `${used(provider)}% of the plan is used` : undefined} onClick={() => choose(provider)}>
@@ -629,16 +640,13 @@ function ProviderSelector() {
         <span className="creditbadge__dot" style={{ background: dotColor }} />Usage<span aria-hidden>▾</span>
       </button>
       {open && (
-        <>
-          <div style={{ position: 'fixed', inset: 0, zIndex: 39 }} onClick={() => setOpen(false)} />
-          <div className="tickerpick__menu providermenu">
-            <span className="runpop__k">New runs use</span>
-            <RunChoice provider={selected} profileKey={profileKey} onProvider={choose} onProfile={(key) => setProfile(selected, key)} />
-            <PlanUsage provider={selected} profileKey={profileKey} />
-            {providers[selected].usage?.isUsingOverage && <div className="planuse__warn">Runs are using paid extra usage right now.</div>}
-            <span className="planuse__none">Your choice is remembered. A run that is already going keeps the model it started with.</span>
-          </div>
-        </>
+        <div className="tickerpick__menu providermenu">
+          <span className="runpop__k">New runs use</span>
+          <RunChoice provider={selected} profileKey={profileKey} onProvider={choose} onProfile={(key) => setProfile(selected, key)} />
+          <PlanUsage provider={selected} profileKey={profileKey} />
+          {providers[selected].usage?.isUsingOverage && <div className="planuse__warn">Runs are using paid extra usage right now.</div>}
+          <span className="planuse__none">Your choice is remembered. A run that is already going keeps the model it started with.</span>
+        </div>
       )}
       {canaryOpen && canInspectCanary && typeof document !== 'undefined' && createPortal((
         <div className="scrim" onClick={() => { if (!canarySubmitting) setCanaryOpen(false) }}>
@@ -723,15 +731,7 @@ function FeedbackButton() {
 
 function BarMenu({ label, title, children, alert = false, workspace = false, closeOnNavigation = false }: { label: React.ReactNode; title: string; children: React.ReactNode; alert?: boolean; workspace?: boolean; closeOnNavigation?: boolean }) {
   const [open, setOpen] = useState(false)
-  const wrap = useRef<HTMLDivElement | null>(null)
-  useEffect(() => {
-    if (!open) return
-    const away = (event: MouseEvent) => { if (!wrap.current?.contains(event.target as Node)) setOpen(false) }
-    const key = (event: KeyboardEvent) => { if (event.key === 'Escape') setOpen(false) }
-    document.addEventListener('mousedown', away)
-    document.addEventListener('keydown', key)
-    return () => { document.removeEventListener('mousedown', away); document.removeEventListener('keydown', key) }
-  }, [open])
+  const wrap = useMenuDismiss(open, () => setOpen(false))
   return (
     <div className="barmenu" ref={wrap}>
       <button className={`btn btn--ghost barmenu__trigger${alert ? ' barmenu__trigger--alert' : ''}`} data-memory-entry={workspace ? 'true' : undefined} data-tools-entry={workspace ? 'true' : undefined} aria-expanded={open} onClick={() => setOpen(!open)} title={title}>{label}<span aria-hidden>▾</span></button>

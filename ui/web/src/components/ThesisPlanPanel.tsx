@@ -6,12 +6,8 @@ import { Spin } from './Spin'
 import type { ModulePlanEntry, ThesisPlan } from '../lib/types'
 import './ThesisPlanPanel.css'
 import { providerLaunchBlockedReason } from '../lib/provider'
-import { costTile } from '../lib/runPopup'
+import { costTile, priceLine } from '../lib/runPopup'
 import { PlanUsage, RunChoice, RunEstimate } from './RunParts'
-
-/** Historical ranges are evidence, not quotes. Round their observed endpoints so the UI does not imply
- * precision beyond the completed comparable runs that produced them. */
-const band = ([lo, hi]: [number, number]) => `${Math.round(lo)}–${Math.round(hi)}`
 
 /** "2026-07-03" → "Jul 3". Falls back to the raw string for anything unexpected. */
 function shortDate(iso?: string | null): string {
@@ -44,12 +40,12 @@ function rowCopy(m: ModulePlanEntry, willRerun: boolean, locked: boolean, newest
       : { badge: 'Keep', tone: 'reuse', note: `kept despite newer data — ${m.staleReason || 'this module never read it'}` }
   }
   if (m.state === 'partial') {
-    if (m.blockedBy.length) return { badge: 'Run', tone: 'run', note: `${m.doneAgents} of ${m.totalAgents} orbs done — waits on ${blockerList(m.blockedBy)} first` }
-    if (m.staleReason) return { badge: 'Run', tone: 'run', note: `started ${shortDate(m.sourceDate)}; newer data landed ${shortDate(newestDate)} — runs all ${m.totalAgents} orbs fresh` }
-    return { badge: 'Run', tone: 'run', note: `${m.doneAgents} of ${m.totalAgents} orbs done from ${shortDate(m.sourceDate)} — resumes the last ${m.willRunAgents}` }
+    if (m.blockedBy.length) return { badge: 'Run', tone: 'run', note: `${m.doneAgents} of ${m.totalAgents} steps done — waits on ${blockerList(m.blockedBy)} first` }
+    if (m.staleReason) return { badge: 'Run', tone: 'run', note: `started ${shortDate(m.sourceDate)}; newer data landed ${shortDate(newestDate)} — runs all ${m.totalAgents} steps fresh` }
+    return { badge: 'Run', tone: 'run', note: `${m.doneAgents} of ${m.totalAgents} steps done from ${shortDate(m.sourceDate)} — resumes the last ${m.willRunAgents}` }
   }
   if (m.blockedBy.length) return { badge: 'Run', tone: 'run', note: `waits on ${blockerList(m.blockedBy)} to run first` }
-  return { badge: 'Run', tone: 'run', note: `never run — runs all ${m.totalAgents} orbs` }
+  return { badge: 'Run', tone: 'run', note: `never run — runs all ${m.totalAgents} steps` }
 }
 
 function ModuleRow({ m, plan, i }: { m: ModulePlanEntry; plan: ThesisPlan; i: number }) {
@@ -107,8 +103,8 @@ function ModuleRow({ m, plan, i }: { m: ModulePlanEntry; plan: ThesisPlan; i: nu
           }}
           title={providerProblem || (
             m.state === 'partial' && !m.staleReason
-              ? `Run ${moduleLabel(m.module)} now — resumes the ${m.willRunAgents} remaining orb${m.willRunAgents === 1 ? '' : 's'}`
-              : `Run ${moduleLabel(m.module)} now — ${m.willRunAgents} orb${m.willRunAgents === 1 ? '' : 's'}`
+              ? `Run ${moduleLabel(m.module)} now — resumes the ${m.willRunAgents} remaining step${m.willRunAgents === 1 ? '' : 's'}`
+              : `Run ${moduleLabel(m.module)} now — ${m.willRunAgents} step${m.willRunAgents === 1 ? '' : 's'}`
           )}
         >
           {pillPending ? <Spin /> : badge}
@@ -241,13 +237,14 @@ export function ThesisPlanPanel() {
 
         {!loading && !error && plan && (
           <>
+            <div className="tpp__scroll">
             {!intake && canRun && staleCount > 0 && (
               <div className="tpp__intake tpp__intake--cta">
                 <div className="tpp__intake-lede">
                   <span className="tpp__intake-mark" aria-hidden />
                   <div className="tpp__intake-copy">
                     <div className="tpp__intake-head">Newer data landed — scope it before re-running everything</div>
-                    <div className="tpp__intake-note">Let intake read the new documents and re-run only the orbs they actually change.</div>
+                    <div className="tpp__intake-note">Let intake read the new documents and re-run only the steps they actually change.</div>
                   </div>
                 </div>
                 <button className="tpp__intake-reset" title={providerProblem || undefined} onClick={async () => { await analyzeThenScope(); await reopen() }} disabled={analyzing || busyOnTicker}>
@@ -281,7 +278,7 @@ export function ThesisPlanPanel() {
                 </span>
                 <span className="tpp__text">
                   <span className="tpp__name">the memo</span>
-                  <span className="tpp__note">the master synthesizer — runs last, once every module is in</span>
+                  <span className="tpp__note">the final report — written last, once every module is in</span>
                 </span>
                 <span className="tpp__badge tpp__badge--run">Run</span>
               </div>
@@ -294,7 +291,7 @@ export function ThesisPlanPanel() {
               <div className="tpp__hint">Click a module marked <b>Reuse</b> or <b>Keep</b> to rebuild it instead.</div>
             )}
             {plan.modules.some((m) => m.runnable) && (
-              <div className="tpp__hint">Click a <b>Run</b> pill to run just that module now, resuming any orbs already done.</div>
+              <div className="tpp__hint">Click a <b>Run</b> pill to run just that module now, resuming any steps already done.</div>
             )}
 
             {plan.carry.length > 0 && (
@@ -340,7 +337,10 @@ export function ThesisPlanPanel() {
               </div>
             )}
 
+            </div>
+
             <div className="modal__actions">
+              {canRun && !pricing && priceLine(p) && <span className="tpp__price">To finish: {priceLine(p)}</span>}
               <button className="btn btn--ghost" disabled={starting} onClick={close}>{canRun ? 'Cancel' : 'Close'}</button>
               {canRun && exactSourceRequired && exactSavedRun && (
                 <button className="btn btn--ghost" disabled={busyOnTicker} onClick={() => { close(); void resumeRun(exactSavedRun) }}>

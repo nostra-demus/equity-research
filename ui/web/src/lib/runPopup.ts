@@ -19,34 +19,42 @@ export function minutesText([low, high]: [number, number]): string {
 
 /** What the number rests on, said next to it. */
 export function basisText(basis: EstimateBasis): string {
-  const runs = basis.runs === 1 ? 'just 1 past run' : basis.runs === 2 ? 'only 2 past runs' : `${basis.runs} past runs`
+  const kind = basis.scope === 'same' ? 'past' : 'other'
+  const runs = basis.runs === 1 ? `just 1 ${kind} run` : `${basis.runs === 2 ? 'only ' : ''}${basis.runs} ${kind} runs`
   const model = basis.model === 'same' ? ''
     : basis.modelLabel ? ` on ${basis.modelLabel}, an older model` : ' on older models'
-  return basis.scope === 'same' ? `From ${runs}${model}.` : `Rough guess from ${runs} of another size${model}.`
+  return basis.scope === 'same' ? `From ${runs}${model}.` : `Rough guess from ${runs}${model}.`
 }
 
-export interface EstimateTile { value: string; note: string; known: boolean }
+export interface EstimateTile {
+  value: string
+  note: string
+  /** What the number rests on. Empty when it rests on nothing that has to be said. */
+  basis: string
+  known: boolean
+}
 
 export function costTile(preflight: LaunchPreflight | undefined, usage: Usage | null | undefined): EstimateTile {
   if (preflight?.provider === 'codex') {
-    return { value: 'In your plan', note: 'Uses your ChatGPT plan. Codex gives no price per run.', known: true }
+    return { value: 'In your plan', note: 'Uses your ChatGPT plan. Codex gives no price per run.', basis: '', known: true }
   }
   const basis = preflight?.estimateEvidence?.cost
   if (!preflight || !basis || !(preflight.estCostUsdRange[1] > 0)) return unknownTile(preflight)
   // Only a Claude plan reports limits, so a plan reading is the proof that this is not billed by the dollar.
-  const plan = usage?.checked ? 'At list price; it counts toward your Claude plan.' : 'At Claude’s list prices.'
-  return { value: moneyText(preflight.estCostUsdRange), note: `${basisText(basis)} ${plan}`, known: true }
+  const note = usage?.checked ? 'List price. It counts toward your Claude plan.' : 'Claude’s list price.'
+  return { value: moneyText(preflight.estCostUsdRange), note, basis: basisText(basis), known: true }
 }
 
 export function timeTile(preflight: LaunchPreflight | undefined): EstimateTile {
   const basis = preflight?.estimateEvidence?.time
   if (!preflight || !basis || !(preflight.estMinutesRange[1] > 0)) return unknownTile(preflight)
-  return { value: minutesText(preflight.estMinutesRange), note: basisText(basis), known: true }
+  return { value: minutesText(preflight.estMinutesRange), note: '', basis: basisText(basis), known: true }
 }
 
 const unknownTile = (preflight: LaunchPreflight | undefined): EstimateTile => ({
   value: 'Not known yet',
-  note: preflight ? `No finished ${providerLabel(preflight.provider ?? 'claude')} run to go by yet.` : 'The estimate could not be read.',
+  note: preflight ? `No run like this has finished on ${providerLabel(preflight.provider ?? 'claude')} yet.` : 'The estimate could not be read.',
+  basis: '',
   known: false,
 })
 
@@ -121,8 +129,8 @@ export function providerNotice(provider: RunProvider, providers: ProvidersRead, 
   if (!status.enabled) return { tone: 'bad', text: `${name} is switched off on the computer that runs this app.`, other: true }
   if (status.status === 'unknown') return { tone: 'bad', text: `Couldn’t check ${name} just now.`, detail: status.reason, again: true, other: true }
   if (status.available) return null
-  // The server ends a signed-out reason with the exact command that fixes it.
-  if (/`(codex login|claude auth login)`/.test(status.reason ?? '')) {
+  // The server names the exact command that signs in, or passes on the CLI's own "Not logged in".
+  if (/`(codex login|claude auth login)`|not logged in/i.test(status.reason ?? '')) {
     return { tone: 'bad', text: `${name} is signed out. It has to be signed in again on the computer that runs this app.`, detail: status.reason, again: true, other: true }
   }
   return { tone: 'bad', text: `${name} can’t run right now.`, detail: status.reason, again: true, other: true }
