@@ -1465,7 +1465,7 @@ a { color: inherit; }
   .decision-dock { padding-left: var(--stage-reserve, 20px); }
 }
 .decision {
-  pointer-events: auto; cursor: pointer;
+  pointer-events: auto;
   display: flex; align-items: center; flex-wrap: wrap;
   column-gap: 20px; row-gap: 10px;
   max-width: min(1100px, 100%);
@@ -1475,34 +1475,12 @@ a { color: inherit; }
   background: var(--surface-1); border: 1px solid var(--hairline-strong); border-bottom: none;
   box-shadow: var(--shadow-up);
 }
-@media (hover: hover) and (pointer: fine) {
-  /* Instant border-color change on hover — DESIGN.md §3 permits animating ONLY transform/opacity, so the
-     border feedback is applied statically rather than transitioned. */
-  .decision:hover { border-color: var(--accent-deep); }
-}
-.decision__verdict { display: flex; flex-direction: column; gap: 2px; }
 .decision__eyebrow {
   font-size: 9px; font-weight: 600; letter-spacing: 0.9px; text-transform: uppercase; color: var(--text-faint);
 }
-.decision__callrow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .decision__call { font-size: 16px; font-weight: 700; letter-spacing: 0.2px; line-height: 1.1; }
-/* "⚠ CAPPED" — the engine's own red-team downgraded this call, so the verdict beside it IS the cap.
-   Deliberately quieter than .decision__call (9.5px vs 16px, outline not fill): it qualifies the verdict,
-   it must not compete with it. Same pill language as CallsTracker's .flag--warn so a capped call reads
-   identically on the dashboard and here — restated rather than imported, because that stylesheet ships
-   with a lazily-mounted component and this banner must not depend on it having been loaded. */
-.decision__capflag {
-  font-size: 9.5px; font-weight: 700; letter-spacing: 0.3px; padding: 2px 8px;
-  border-radius: var(--r-pill); border: 1px solid currentColor; color: var(--accent-bright);
-  white-space: nowrap; flex-shrink: 0; cursor: help;
-}
-.decision__divider { width: 1px; height: 28px; background: var(--hairline-strong); }
-/* the metric strip: each cell a small uppercase caption over a prominent, tabular-figure value */
-.decision__metrics { display: flex; align-items: center; flex-wrap: wrap; column-gap: 22px; row-gap: 8px; }
+.decision__when { color: var(--text-muted); font-size: 12px; }
 .decision__metric { display: flex; flex-direction: column; gap: 3px; }
-/* the scenario band under the target — a second, quieter line inside the same cell, so the exit level and
-   the distribution it sits in read as one thing and the metric strip gains no new row */
-.decision__msub { font-size: 10px; color: var(--text-faint); font-variant-numeric: tabular-nums; letter-spacing: 0.2px; }
 .decision__mlabel {
   font-size: 8.5px; font-weight: 600; letter-spacing: 0.7px; text-transform: uppercase;
   color: var(--text-faint); white-space: nowrap;
@@ -1512,18 +1490,6 @@ a { color: inherit; }
   font-variant-numeric: tabular-nums; white-space: nowrap;
 }
 .decision__munit { font-size: 10px; font-weight: 500; color: var(--text-faint); margin-left: 1px; }
-.decision--commodity { width: min(1240px, 100%); max-width: min(1240px, 100%); display: block; cursor: pointer; }
-.decision__commodity-lead {
-  display: grid; grid-template-columns: minmax(150px, 1fr) minmax(145px, auto) minmax(95px, auto) minmax(260px, 2fr);
-  align-items: center; gap: 18px; padding-bottom: 11px; border-bottom: 1px solid var(--hairline);
-}
-.decision__commodity-lead .decision__metric:last-child .decision__mval {
-  font-size: 11px; font-weight: 500; line-height: 1.35; white-space: normal; color: var(--text-muted);
-}
-.decision__conflict {
-  padding: 2px 7px; border: 1px solid var(--bad); border-radius: var(--r-pill);
-  color: var(--bad); font-size: 8.5px; font-weight: 700; letter-spacing: .35px; white-space: nowrap;
-}
 .decision__horizons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 10px; }
 .decision__horizon {
   min-width: 0; padding: 10px 12px; border: 1px solid var(--hairline); border-radius: var(--r-md);
@@ -1540,7 +1506,6 @@ a { color: inherit; }
   margin-top: 10px;
 }
 .decision__horizon-metrics .decision__mval { font-size: 12px; }
-.decision__horizon-na { min-height: 30px; margin: 9px 0 0; color: var(--text-muted); font-size: 11px; line-height: 1.45; }
 .decision__evidence { margin-top: 9px; padding-top: 8px; border-top: 1px solid var(--hairline); font-size: 10px; color: var(--text-muted); }
 .decision__evidence summary { width: fit-content; color: var(--accent-bright); cursor: pointer; }
 .decision__evidence-row { display: grid; grid-template-columns: minmax(180px, 1fr) auto auto; gap: 7px; align-items: center; margin-top: 6px; }
@@ -1549,21 +1514,14 @@ a { color: inherit; }
   padding: 2px 5px; border-radius: var(--r-sm); background: var(--surface-3); color: var(--text-faint); font-size: 9px;
 }
 @container (max-width: 850px) {
-  .decision__commodity-lead { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .decision__horizons { grid-template-columns: 1fr; }
   .decision__horizon-metrics { grid-template-columns: repeat(3, minmax(70px, 1fr)); }
 }
 @container (max-width: 520px) {
-  .decision__commodity-lead { grid-template-columns: 1fr; }
   .decision__horizon-metrics { grid-template-columns: repeat(2, minmax(70px, 1fr)); }
   .decision__evidence-row { grid-template-columns: 1fr; }
 }
-/* the sizing action hint (→ trim / add) — a quiet accent pill, an action next to the numbers */
-.decision__hint {
-  align-self: center; font-size: 10.5px; font-weight: 500; color: var(--accent-bright);
-  white-space: nowrap; padding: 3px 10px; border-radius: var(--r-pill); background: var(--accent-wash);
-}
-/* the three run tiers (memo / thesis / full dossier), opened from below the orb */
+/* the reports of a run (memo / thesis / full dossier) */
 .decision__tiers { display: flex; align-items: center; gap: 6px; }
 .tierbtn {
   font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.2px; line-height: 1;
@@ -1572,10 +1530,6 @@ a { color: inherit; }
   cursor: pointer; transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
 }
 .tierbtn:hover { background: var(--accent-wash); color: var(--accent-bright); border-color: var(--accent-deep); }
-.tierbtn--off, .tierbtn--off:hover {
-  color: var(--text-faint); background: transparent; border-color: var(--hairline);
-  cursor: default; opacity: 0.55;
-}
 
 /* "a newer re-run exists, this call is your last complete one" — the plain-English strip that rides
    ABOVE the decision inside the same card. flex-basis:100% + order:-1 makes it a full-width first row of
@@ -3754,9 +3708,12 @@ a { color: inherit; }
 
 .wlc__foot { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 18px; border-top: 1px solid var(--hairline); background: var(--surface-1); }
 
-/* ---- research stage view toggle (Constellation | Globe) — stage-anchored, clones themes__viewtoggle ---- */
-.viewtoggle {
+/* ---- stage tabs, with the flat/globe switch of the map beside them — stage-anchored, clones themes__viewtoggle ---- */
+.viewbar {
   position: absolute; top: 14px; right: 14px; z-index: 21; /* above DataFilesPanel/DecisionBanner (z20), below overlays */
+  display: flex; gap: 8px;
+}
+.viewtoggle {
   display: inline-flex; gap: 0; background: var(--surface-2); border: 1px solid var(--hairline);
   border-radius: var(--r-pill); padding: 2px; box-shadow: var(--shadow-1);
 }
@@ -3875,7 +3832,7 @@ a { color: inherit; }
   .topbar__spacer { display: none; }
   .brand { flex: 1 1 calc(100% - 78px); }
   .barmenu__panel { position: fixed; top: 58px; left: 10px; right: 10px; width: auto; max-height: calc(100vh - 70px); overflow-y: auto; }
-  .viewtoggle { left: 10px; right: 10px; width: auto; overflow-x: auto; justify-content: flex-start; }
+  .viewbar { left: 10px; right: 10px; overflow-x: auto; }
   .viewtoggle__btn { flex: 0 0 auto; }
   .tasks__head { flex-direction: column; gap: 12px; }
   .tasks__tools { width: 100%; margin-left: 0; justify-content: flex-start; }

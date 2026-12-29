@@ -150,3 +150,11 @@ export function commodityDecisionProjection(value: any): CommodityDecisionProjec
     horizons: [tactical, strategic],
   }
 }
+
+/** The word a commodity's call is shown as, on every tab. A record that should carry the two-horizon forecast
+ *  and holds none that passes its checks shows no direction, whatever its own action says. */
+export function commodityCall(decision: any, verdict: string | null): { projection: CommodityDecisionProjection | null; unproven: boolean; word: string | null } {
+  const projection = commodityDecisionProjection(decision)
+  const unproven = !projection && typeof decision?.decision_date === 'string' && decision.decision_date >= '2026-08-10'
+  return { projection, unproven, word: unproven ? 'Research More' : projection?.action ?? verdict }
+}

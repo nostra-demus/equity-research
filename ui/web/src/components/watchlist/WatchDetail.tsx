@@ -559,7 +559,7 @@ export function WatchDetail({ row }: { row: WatchRow | null }) {
                 <button
                   className="btn btn--mini"
                   title="Open this name in the research view, where the new-data analysis scopes which orbs the fresh evidence actually invalidates"
-                  onClick={() => { setResearchView('constellation'); void selectTicker(row.ticker) }}
+                  onClick={() => { setResearchView('answer'); void selectTicker(row.ticker) }}
                 >
                   Check for new data
                 </button>

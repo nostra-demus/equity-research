@@ -1,18 +1,11 @@
 /* Selected-call evidence gaps. Cross-swarm: all emphasis comes from the inherited accent family. */
 .dneeds {
-  position: absolute; right: 18px; top: 56px; z-index: 19;
-  display: flex; flex-direction: column;
-  width: min(440px, calc(100vw - 36px));
-  max-height: calc(100% - 56px - var(--dneeds-bottom-reserve, 18px));
-  background: var(--datafiles-bg); border: 1px solid var(--accent-wash);
-  border-radius: var(--r-md); box-shadow: var(--shadow-2); backdrop-filter: blur(8px);
-  overflow: hidden; font-size: 12px;
-  animation: dneeds-in 260ms var(--ease-out) both;
+  flex: none; overflow: hidden; background: var(--surface-1); border: 1px solid var(--hairline);
+  border-radius: var(--r-lg); font-size: 12px;
 }
-@keyframes dneeds-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
 
 .dneeds__head {
-  display: flex; flex: none; align-items: flex-start; gap: 9px; width: 100%; padding: 11px 12px;
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 14px 18px;
   text-align: left; cursor: pointer; background: transparent; border: 0; color: inherit;
   transition: background var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
 }
@@ -22,34 +15,20 @@
   outline: 2px solid var(--accent); outline-offset: -2px;
 }
 @media (hover: hover) and (pointer: fine) { .dneeds__head:hover { background: var(--surface-3); } }
-.dneeds__chev { margin-top: 3px; font-size: 9px; color: var(--accent-bright); transition: transform var(--dur-fast) var(--ease); }
+.dneeds__chev { font-size: 10px; color: var(--text-faint); transition: transform var(--dur-fast) var(--ease); }
 .dneeds__chev[data-open="true"] { transform: rotate(90deg); }
-.dneeds__heading { min-width: 0; display: flex; flex: 1; flex-direction: column; gap: 3px; }
-.dneeds__title { font-size: 12.5px; font-weight: 650; color: var(--text); letter-spacing: 0.1px; }
-.dneeds__subtitle { color: var(--text-muted); font-size: 10.5px; line-height: 1.42; max-width: 54ch; }
+.dneeds__title { flex: 1; min-width: 0; font-size: 13px; color: var(--text); }
+.dneeds__subtitle { margin: 0; color: var(--text-muted); font-size: 11.5px; line-height: 1.45; }
 .dneeds__count {
   flex: none; min-width: 21px; padding: 2px 6px; text-align: center; font-size: 10.5px;
   color: var(--accent-bright); background: var(--accent-wash); border-radius: var(--r-pill);
   font-variant-numeric: tabular-nums;
 }
 
-.dneeds__body {
-  display: flex; min-height: 0; flex: 1 1 auto; flex-direction: column; gap: 8px;
-  padding: 2px 12px 12px; overflow-y: auto;
-  overscroll-behavior: contain;
-}
-.dneeds__integrity, .dneeds__empty {
+.dneeds__body { display: flex; flex-direction: column; gap: 10px; padding: 0 18px 16px; }
+.dneeds__integrity {
   padding: 8px 9px; border-radius: var(--r-sm); border: 1px solid var(--hairline);
   color: var(--text-muted); background: var(--surface-2); font-size: 10px; line-height: 1.4;
-}
-.dneeds__integrity--blocked {
-  display: grid; gap: 2px; color: var(--conv-warn);
-  border-color: color-mix(in srgb, var(--conv-warn) 42%, var(--hairline));
-}
-.dneeds__integrity--blocked span:first-child { color: var(--text); font-weight: 650; font-size: 11px; }
-.dneeds__body::-webkit-scrollbar { width: 7px; }
-.dneeds__body::-webkit-scrollbar-thumb {
-  background: var(--hairline-strong); border: 2px solid transparent; border-radius: var(--r-pill); background-clip: padding-box;
 }
 
 .dneed {
@@ -180,14 +159,10 @@
 @media (hover: hover) and (pointer: fine) { .dneeds__add:hover { background: var(--accent-wash); } }
 
 @media (max-width: 760px) {
-  .dneeds {
-    position: fixed; top: 52px; right: 10px; left: 10px; width: auto;
-    max-height: calc(100dvh - 52px - var(--dneeds-bottom-reserve, 18px));
-  }
   .dneed__impact { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dneeds, .dneed, .dneed__search-skeleton { animation: none; }
+  .dneed, .dneed__search-skeleton { animation: none; }
   .dneeds__head, .dneeds__chev, .dneed__find, .dneed__add-source, .dneeds__add { transition: none; }
 }

@@ -112,12 +112,10 @@ function checkedLabel(iso: string | undefined, stale: boolean | undefined): stri
   return `Checked ${date}${stale ? ' · recheck due' : ''}`
 }
 
-export function DataNeedsPanel({ needs, integrityWarnings, schemaVersion, open, style, searchByNeed, uploadByNeed = {}, canUploadFiling = false, onToggle, onSearch, onToggleUpload = () => {}, onProvider = () => {}, onSourceUrl = () => {}, onFile = () => {}, onAnalyze = () => {}, onRunOrb = () => {}, onUploadFiling = () => {} }: {
+export function DataNeedsPanel({ needs, integrityWarnings, open, searchByNeed, uploadByNeed = {}, canUploadFiling = false, onToggle, onSearch, onToggleUpload = () => {}, onProvider = () => {}, onSourceUrl = () => {}, onFile = () => {}, onAnalyze = () => {}, onRunOrb = () => {}, onUploadFiling = () => {} }: {
   needs: DataNeed[]
   integrityWarnings: string[]
-  schemaVersion?: '2.0'
   open: boolean
-  style?: CSSProperties
   searchByNeed: Record<string, NeedSearchState>
   uploadByNeed?: Record<string, NeedUploadState>
   canUploadFiling?: boolean
@@ -131,39 +129,33 @@ export function DataNeedsPanel({ needs, integrityWarnings, schemaVersion, open, 
   onRunOrb?: (command: IntakeRerunCommand) => void
   onUploadFiling?: (need: DataNeed) => void
 }) {
+  if (!needs.length && !integrityWarnings.length) return null // nothing a person could do here
   return (
-    <aside className="dneeds" style={style} aria-label="What would improve this call">
+    <aside className="dneeds" aria-label="What would improve this call">
       <button
         className="dneeds__head"
         onClick={onToggle}
         aria-expanded={open}
         aria-controls="data-needs-call-panel"
       >
-        <span className="dneeds__chev" data-open={open} aria-hidden>▸</span>
-        <span className="dneeds__heading">
-          <span className="dneeds__title">What would improve this call</span>
-          <span className="dneeds__subtitle">
-            Closing these gaps would improve understanding, but evidence can strengthen, weaken, or leave the call unchanged. It never guarantees conviction.
-          </span>
+        {needs.length > 0 && <span className="dneeds__count">{needs.length}</span>}
+        <span className="dneeds__title">
+          {needs.length > 0 ? `thing${needs.length === 1 ? '' : 's'} would improve this call` : 'Data guidance unavailable'}
         </span>
-        <span className="dneeds__count">{needs.length}</span>
+        <span className="dneeds__chev" data-open={open} aria-hidden>▸</span>
       </button>
       {open && (
         <div className="dneeds__body" id="data-needs-call-panel">
-          {needs.length === 0 && integrityWarnings.length > 0 ? (
-            <div className="dneeds__integrity dneeds__integrity--blocked" role="status">
-              <span>Data guidance unavailable</span>
-              <span>Refresh or rerun this call.</span>
-            </div>
-          ) : integrityWarnings.length > 0 ? (
+          {needs.length > 0 && (
+            <p className="dneeds__subtitle">
+              Closing these gaps would improve understanding, but evidence can strengthen, weaken, or leave the call unchanged. It never guarantees conviction.
+            </p>
+          )}
+          {integrityWarnings.length > 0 && (
             <div className="dneeds__integrity" role="status">
-              Some guidance could not be verified and is hidden. Refresh or rerun this call.
+              {needs.length > 0 ? 'Some guidance could not be verified and is hidden. ' : ''}Refresh or rerun this call.
             </div>
-          ) : needs.length === 0 && schemaVersion === '2.0' ? (
-            <div className="dneeds__empty">This call did not identify an active data gap.</div>
-          ) : needs.length === 0 ? (
-            <div className="dneeds__empty">This older call did not produce structured data guidance. Rerun to generate it.</div>
-          ) : null}
+          )}
           {needs.map((need, index) => (
             <NeedCard
               key={need.need_id}

@@ -1,6 +1,6 @@
 import { DeferredPanel } from './components/DeferredPanel'
 import { UniverseWorkspace } from './components/screener/UniverseWorkspace'
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useStore } from './lib/store'
 import { CommandBar } from './components/CommandBar'
@@ -8,7 +8,7 @@ import { SwarmField } from './components/swarm/SwarmField'
 import { ViewToggle } from './components/swarm/ViewToggle'
 import { WatchlistStage } from './components/watchlist/WatchlistStage'
 import { WatchComposer } from './components/watchlist/WatchComposer'
-import { effectiveResearchView } from './lib/researchView'
+import { isCrossCompany } from './lib/researchView'
 import { GLOBE } from './components/swarm/globe/globe-consts'
 import { ScreenerField } from './components/screener/ScreenerField'
 import { ThemeDesk, ThemeDeskPending } from './components/screener/ThemeDesk'
@@ -37,7 +37,8 @@ import { ReadinessWarnings } from './components/ReadinessWarnings'
 import { DataUploadEmptyState } from './components/DataUploadEmptyState'
 import { DataFilesPanel } from './components/DataFilesPanel'
 import { IntakeDock } from './components/intake/IntakeDock'
-import { DataNeedsDock } from './components/dataneeds/DataNeedsDock'
+import { AnswerStage } from './components/answer/AnswerStage'
+import { useStageView } from './components/answer/useStageView'
 import { DataPipelinePanel } from './components/pipeline/DataPipelinePanel'
 import { DecisionBanner } from './components/DecisionBanner'
 import { OfflineBanner } from './components/EngineStatus'
@@ -65,8 +66,9 @@ function GlobeLoading() {
   )
 }
 
-// The research stage shows ONE of two SEPARATE renderers, chosen by researchView: the DOM constellation
-// (SwarmField — the original, fully-accessible flat view, untouched) or the lazy 3D globe (GlobeStage). The
+// The stage opens on the answer (AnswerStage) and shows one view at a time (lib/researchView.ts). The map of
+// checks behind it has two SEPARATE renderers: the DOM constellation (SwarmField — the original,
+// fully-accessible flat view, untouched) or the lazy 3D globe (GlobeStage). The
 // constellation is NEVER rebuilt in WebGL. Switching is a coordinated crossfade, not a hard cut: the
 // constellation fades + scales out as the globe fades in and WRAPS flat→sphere — and on the way back the
 // globe UNWRAPS toward flat as it dissolves into the constellation. AnimatePresence keeps the outgoing
@@ -83,33 +85,42 @@ function useActiveWireConfig() {
 }
 
 function ResearchStage() {
-  const view = useStore((s) => s.researchView)
+  const { view: effective } = useStageView()
   const webglOK = useStore((s) => s.webglOK)
-  const isResearch = useStore((s) => s.constellationSwarm === 'research')
   const wireConfig = useActiveWireConfig()
   const reduced = useMemo(
     () => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches,
     [],
   )
-  // researchView is one preference shared by every constellation swarm; the watchlist is research-only,
-  // so a commodity swarm falls back rather than rendering an empty stage. Not written back — the research
-  // preference has to survive the detour.
-  const effective = effectiveResearchView(view, isResearch)
+  const onAnswer = effective === 'answer'
   const onWatchlist = effective === 'watchlist'
   const onPortfolio = effective === 'portfolio'
   const onTasks = effective === 'tasks'
-  // The company-scoped furniture — upload prompts, the document rail, the decision banner — belongs to
-  // the company on the stage. A CROSS-COMPANY view has no such subject, so every one of these must sit
-  // out: with an empty pool the upload empty-state renders straight over the portfolio, and there is no
-  // way to dismiss it because it is not a dialog.
-  const onCrossCompany = onWatchlist || onPortfolio || onTasks
+  // Upload prompts, the document rail and the decision bar describe the checks of the one company on the map.
+  // The answer carries its own, and a cross-company list has no such company: over an empty pool the upload
+  // prompt would render straight on top of it, with no way to dismiss it.
+  const onRun = !onAnswer && !isCrossCompany(effective)
   const onGlobe = webglOK && effective === 'globe'
   const ease = [0.23, 1, 0.32, 1] as const
   const W = GLOBE.WRAP_SECONDS // wrap/unwrap duration, shared with GlobeScene's morph
+  // The flat map waits for the globe to unwrap onto it, but only when there was a globe to unwrap.
+  const before = useRef(effective)
+  const unwrapping = before.current === 'globe'
+  useEffect(() => { before.current = effective }, [effective])
   const home = (
     <>
       <AnimatePresence>
-        {onTasks ? (
+        {onAnswer ? (
+          <motion.div
+            key="answer"
+            className="stageview"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1, transition: { duration: reduced ? 0 : 0.22, ease } }}
+            exit={{ opacity: 0, transition: { duration: reduced ? 0 : 0.16, ease } }}
+          >
+            <AnswerStage />
+          </motion.div>
+        ) : onTasks ? (
           <motion.div
             key="tasks"
             className="stageview"
@@ -168,32 +179,28 @@ function ResearchStage() {
             key="constellation"
             className="stageview"
             initial={{ opacity: 0 }}
-            animate={{ opacity: 1, transition: { duration: reduced ? 0 : W * 0.28, delay: reduced ? 0 : W * 0.72, ease } }}
-            exit={{ opacity: 0, transition: { duration: reduced ? 0 : 0.6, ease } }}
+            animate={{ opacity: 1, transition: { duration: reduced ? 0 : unwrapping ? W * 0.28 : 0.22, delay: reduced || !unwrapping ? 0 : W * 0.72, ease } }}
+            exit={{ opacity: 0, transition: { duration: reduced ? 0 : effective === 'globe' ? 0.6 : 0.16, ease } }}
           >
             <SwarmField />
           </motion.div>
         )}
       </AnimatePresence>
       <ViewToggle />
-      {/* Every dock below is about the ONE selected company — its pool, its intake, its call. Beside a
-          cross-company list they would be stale-but-plausible at best, and a verdict banner under a list
-          of names it does not describe is a provenance failure. Not rendering the rail's children also
-          releases the stage's reserved left column, so the list gets full width with no extra CSS. */}
-      {!onCrossCompany && <DataUploadEmptyState />}
-      {/* The left rail. These two docks are about the SAME subject — this company's documents — and
-          share the left edge. They used to be two independent absolute overlays anchored to OPPOSITE
-          edges (the pool at bottom:18px, intake at top:70px): expand both and they grew into each
-          other until z-index picked a winner. One flex column cannot overlap itself. Intake sits on
-          top (it is the transient, "look at this now" surface); the pool keeps its bottom anchor. */}
-      {!onCrossCompany && (
-        <div className="stagerail">
-          <IntakeDock />
-          <DataFilesPanel />
-        </div>
+      {/* The left rail. These two docks are about the SAME subject, this company's documents, and share the
+          left edge: one flex column cannot overlap itself. Intake sits on top (it is the transient, "look at
+          this now" surface); the pool keeps its bottom anchor. Not rendering the rail's children also
+          releases the stage's reserved left column, so every other view gets the full width. */}
+      {onRun && (
+        <>
+          <DataUploadEmptyState />
+          <div className="stagerail">
+            <IntakeDock />
+            <DataFilesPanel />
+          </div>
+          <DecisionBanner />
+        </>
       )}
-      {!onCrossCompany && <DataNeedsDock />}
-      {!onCrossCompany && <DecisionBanner />}
     </>
   )
   // A constellation swarm whose manifest DECLARES a wire (SWARM.md `wire:` → /api/swarms) renders the
