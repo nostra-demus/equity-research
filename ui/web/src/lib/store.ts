@@ -781,7 +781,7 @@ interface State {
    *  opening them" setting turns any inline PDF into a download no header can override — whereas an
    *  embedded frame still renders. So a PDF thesis opens in the cockpit rather than depending on how the
    *  reader's browser happens to be configured. */
-  openOutput: { privateMemo?: PrivateMemoTarget; path?: string; title: string; verdict?: string | null; nodeKey?: string; pending?: boolean; body?: string; embedUrl?: string; publishedCalls?: boolean } | null
+  openOutput: { privateMemo?: PrivateMemoTarget; path?: string; title: string; verdict?: string | null; nodeKey?: string; pending?: boolean; body?: string; embedUrl?: string; publishedCalls?: boolean; wholeRun?: boolean } | null
   // ---- chat with your data (closed-book Q&A over a scope's synthesized output) ----
   chatOpen: boolean
   chatScope: ChatScope
@@ -3628,7 +3628,7 @@ export const useStore = create<State>((set, get) => ({
       // reader's prompt/re-run target from the returned path; research keeps the master node.
       const runRoot = get().runRoot
       const rel = !isResearch && runRoot && res.path.startsWith(`${runRoot}/`) ? res.path.slice(runRoot.length + 1).replace(/\.md$/, '') : null
-      set({ openOutput: { path: res.path, title: isResearch ? `Investment Thesis — ${t}` : `Dossier — ${t}`, verdict: resolveVerdict(get().decision, vf), nodeKey: isResearch ? 'master/synthesizer' : rel ?? undefined } })
+      set({ openOutput: { path: res.path, title: isResearch ? `Investment Thesis — ${t}` : `Dossier — ${t}`, verdict: resolveVerdict(get().decision, vf), nodeKey: isResearch ? 'master/synthesizer' : rel ?? undefined, wholeRun: true } })
     } catch (e: any) {
       // Tell "there is no thesis yet" (404) apart from "we could not ask" (500, timeout, tunnel drop). Only
       // the first means the thesis is unbuilt. Showing a completion plan for the second would turn a failed

@@ -4967,14 +4967,15 @@ const watchMonitor = createWatchMonitor({
 async function buildWatchlist() {
   const { entries, unreadable } = readEntries()
   const decoration = readSizingDecoration()
-  const engine = readEngineWatch(await standingCalls(), decoration)
+  const calls = await standingCalls()
+  const engine = readEngineWatch(calls, decoration)
   // One batched quote call for the whole list — grouped by ticker so two listings of one ticker can never
   // swap prices (see quoteListings).
   const quotes = await quoteListings([
     ...engine.map((e) => ({ key: e.listing.listing_key, ticker: e.listing.ticker, currency: e.listing.currency, exchange: e.listing.exchange, companyName: e.listing.company_name, entryPrice: e.entry_price })),
     ...entries.map((e) => ({ key: e.listing.listing_key, ticker: e.listing.ticker, currency: e.listing.currency, exchange: e.listing.exchange, companyName: e.listing.company_name, entryPrice: null })),
   ], (s) => getQuotes(s))
-  const merged = mergeWatchlist({ entries, engine, quotes, today: todayISO() })
+  const merged = mergeWatchlist({ entries, engine, quotes, calls, today: todayISO() })
   return {
     ...merged,
     // Each row carries what it is waiting for and where it stands. Absent when the watcher is switched off,

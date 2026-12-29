@@ -32,6 +32,9 @@ const dher = `> ⚠️ **PROVISIONAL — the automated finish-gate found an inte
 # DHER`
 assert.equal(reportIntegrityView(dher).body, '# DHER')
 
+const indiamart = dher.replace('Resolve the remaining verification findings, re-run the check, and re-publish before relying on this thesis.', 'Resolve the flagged issue(s) before relying on these numbers — see each violation above.')
+assert.equal(reportIntegrityView(indiamart).body, '# DHER', 'every wording the finish-gate has used is taken out of the report text')
+
 const ordinary = '# Clean report\n\nNo warning.'
 assert.deepEqual(reportIntegrityView(ordinary), { body: ordinary, warning: null })
 
@@ -41,7 +44,7 @@ assert.deepEqual(reportIntegrityView(laterQuote), { body: laterQuote, warning: n
 const malformed = `> ⚠️ **PROVISIONAL — the automated finish-gate found an integrity issue; this thesis was committed UNVERIFIED.**\n> reason without the required resolution line\n\n# Report`
 assert.deepEqual(reportIntegrityView(malformed), { body: malformed, warning: null })
 
-console.log('reportIntegrity: 6 checks passed')
+console.log('reportIntegrity: 7 checks passed')
 
 const idle = { running: false, queued: false, pending: false, loading: false, failed: false, warning: false }
 assert.deepEqual(reportStatus({ ...idle, warning: true }), { label: 'Unverified', tone: 'pending' })

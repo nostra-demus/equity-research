@@ -3547,6 +3547,13 @@ export interface WatchRow {
   assignee: TaskAssignee | null
   task_id: string | null
   engine: WatchEngineRow | null
+  /** The engine's last look at this name. Null when it never looked; absent from an older engine. */
+  looked?: {
+    on: string
+    said: string | null
+    price: { value: number; currency: string | null; on: string } | null
+    next: { on: string; overdue: boolean } | null
+  } | null
   /** Came back because the engine changed what it says about a name you had archived. */
   resurfaced: boolean
   archive: { at: string; by: string; reason: string; muted_fingerprint: string | null; mute_scope: 'assertion' | 'listing' } | null

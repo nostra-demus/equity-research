@@ -445,3 +445,13 @@ Agreed on 2026-12-29 after a sweep of every screen. Each rule names the screen t
 - **One call, one wording.** The tile, the page and the report read the call from the same field after the
   second look has been applied. Two screens that disagree about one call are a bug in the data path, not in
   the label. (`resolveDisplayFields`.)
+- **Compare like with like on one scale.** Calls are one chart: every company's move since its call on the same
+  line, grouped by whether it went our way, against us, or barely moved. A name we only watch took no side, so
+  its bar is grey whatever the price did. Records, settings and past versions wait behind ⋯. (`callChart`.)
+- **Say how far, not only where.** A watched price is a distance: "8% above your price of $328", drawn from one
+  fixed mark so a whole list reads down it. A name with no buy price says so and offers to set one. A row gets a
+  coloured chip only when something happened to it. (`closeness`, `barSpan`, `lookWords`.)
+- **A report opens on what it decided.** The header says whose report it is, which one and from when. Under it: one
+  line if some figures are not yet proven, the call with its price line, then the text one part at a time. Notes on
+  how the file was made are folded at the end; a correction never is. Downloads keep the untouched file.
+  (`openReport`, `ReportCall`.)

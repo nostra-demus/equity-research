@@ -2,8 +2,10 @@ import { useEffect, useMemo, useState } from 'react'
 import { useStore } from '../../lib/store'
 import { WatchDetail } from './WatchDetail'
 import { WatchInbox } from './WatchInbox'
-import { ABSENT_PRICE_COPY, money, shortDay } from '../../lib/format'
-import { NEEDS_YOU, dateParts, quoteNote, rowSignal, rowStatus, sortRows, waitingParts } from '../../lib/watchStatus'
+import { ABSENT_PRICE_COPY, localDay } from '../../lib/format'
+import { LEVEL_AT, barSpan, byCloseness, closeness, lookWords } from '../../lib/watchDistance'
+import { NEEDS_YOU, researchSaysBuy, rowSignal, rowStatus } from '../../lib/watchStatus'
+import { pricePrefill } from '../../lib/watchlistView'
 import type { WatchRow } from '../../lib/types'
 
 // The watchlist stage: one table of names — the ones that need you first — and one panel for the name picked.
@@ -13,10 +15,10 @@ import type { WatchRow } from '../../lib/types'
 // pool or a verdict banner belonging to whichever company happened to be selected, sitting beside a list of
 // other names, would be worse than absent.
 //
-// Each row carries a signal — what happened to the name, in plain words, in a colour that always means the
-// same thing — and what it is waiting for, in the research's own terms, under column labels that say what each
-// value is. The table and the panel scroll on their own, and the messages open from the header on demand, so
-// the names always get the screen.
+// A row answers two questions: how far is the price from the one being waited for, and when did anyone last look.
+// The names closest to a price come first. A signal appears only on a name something happened to: a label on
+// every row would tell none of them apart. The table and the panel scroll on their own, and the messages open
+// from the header on demand, so the names always get the screen.
 export function WatchlistStage() {
   const read = useStore((s) => s.watchlist)
   const loading = useStore((s) => s.watchlistLoading)
@@ -40,7 +42,7 @@ export function WatchlistStage() {
       (r.company_name ?? '').toLowerCase().includes(needle) ||
       r.why.toLowerCase().includes(needle) ||
       r.tags.some((t) => t.includes(needle))
-    return sortRows(source.filter(hit))
+    return byCloseness(source.filter(hit))
   }, [source, q])
   // The table's two groups: what needs you, then everything being watched quietly. Archived names are one group.
   const groups = useMemo(() => {
@@ -74,11 +76,9 @@ export function WatchlistStage() {
       <div className="wl__head">
         <div className="wl__titleblock">
           <div className="wl__title">{showArchived ? 'Archived' : 'Watchlist'}</div>
-          {/* What is on the list — and, always on screen, where each half of it came from (CLAUDE.md §5). */}
-          <div className="wl__count">
-            {source.length} {source.length === 1 ? 'name' : 'names'}
+          <div className="wl__count" title={showArchived ? undefined : `${engineOnly} from research, ${mineOnly} yours${bothCount > 0 ? `, ${bothCount} both` : ''}`}>
+            {source.length} {source.length === 1 ? 'name' : 'names'}{!showArchived && source.length > 1 && ', closest to a buy price first'}
             {!showArchived && needYou > 0 && <> · <b>{needYou} {needYou === 1 ? 'needs' : 'need'} you</b></>}
-            {!showArchived && <> · {engineOnly} from research · {mineOnly} yours{bothCount > 0 ? <> · {bothCount} both</> : null}</>}
             {read && !read.quotes_enabled && (staticMode ? <> · read-only snapshot, no live prices</> : <> · prices are off in this engine</>)}
             {read?.unreadable.length ? <> · {read.unreadable.length} entr{read.unreadable.length === 1 ? 'y' : 'ies'} could not be read</> : null}
           </div>
@@ -127,19 +127,16 @@ export function WatchlistStage() {
               {/* The column labels, kept in view while the names scroll under them. Each row's own text carries its
                   labels too, so this row is for the eye only. */}
               <div className="wlist__cols" aria-hidden="true">
-                <span>Status</span>
                 <span>Name</span>
-                <span>Waiting for</span>
-                <span className="wlist__col--date">Next date</span>
-                <span className="wlist__num">Live price</span>
-                <span />
+                <span>How far from the buy price</span>
+                <span>Last looked at</span>
               </div>
               {groups.map((g) => (
                 <section key={g.key} className="wlist__group" aria-label={`${g.label}: ${g.rows.length}`}>
-                  <h3 className="wlist__grouphead">{g.label}<span>{g.rows.length}</span></h3>
+                  {groups.length > 1 && <h3 className="wlist__grouphead">{g.label}<span>{g.rows.length}</span></h3>}
                   <ul className="wlist__rows">
                     {g.rows.map((r) => (
-                      <WatchListRow key={r.listing_key} row={r} selected={selected?.listing_key === r.listing_key} onSelect={setPicked} />
+                      <WatchListRow key={r.listing_key} row={r} selected={selected?.listing_key === r.listing_key} onSelect={setPicked} canEdit={!staticMode && !showArchived} />
                     ))}
                   </ul>
                 </section>
@@ -153,66 +150,38 @@ export function WatchlistStage() {
   )
 }
 
-/** One name as a table row: its signal, the name, its price, what it waits for, and its next date. */
-function WatchListRow({ row, selected, onSelect }: { row: WatchRow; selected: boolean; onSelect: (key: string) => void }) {
-  const sig = rowSignal(row)
-  const w = row.watch
-  const wait = waitingParts(row)
-    ?? (w?.headline ? { label: 'Now', value: w.headline } : null)
-    ?? (row.why ? { label: 'Why you’re watching', value: row.why } : null)
-    ?? (row.engine?.size_in_trigger ? { label: 'From the research', value: `“${row.engine.size_in_trigger}”` } : null)
-  // "Review": the day to re-check this name — yours, else the research's own next review. A review price is the
-  // same idea in price (re-check here, not buy), so the one word keeps one meaning.
-  const date = dateParts(w?.next_date) ?? (row.review_date ? { label: 'Review', value: shortDay(row.review_date) } : null)
-  const move = w?.day_move_pct
-  const unread = w?.unread ?? 0
+/** One name as a table row: who, how far the price is from the one it waits for, and the last look at it. The
+ *  whole row picks the name; "Set one" sits on top of it as its own button. */
+function WatchListRow({ row, selected, onSelect, canEdit }: { row: WatchRow; selected: boolean; onSelect: (key: string) => void; canEdit: boolean }) {
+  const openComposer = useStore((s) => s.openWatchComposer)
+  const signal = rowSignal(row)
+  const near = closeness(row)
+  const look = lookWords(row, localDay(new Date().toISOString()))
+  const unread = row.watch?.unread ?? 0
+  const bar = near?.gap == null ? null : barSpan(near.gap)
   return (
-    <li>
-      <button type="button" className={`wrow${selected ? ' is-sel' : ''}`} aria-pressed={selected} onClick={() => onSelect(row.listing_key)}>
-        <span className="wrow__st">
-          <span className={`wst wst--${sig.tone}`} title={sig.meaning}>{sig.label}</span>
-        </span>
-        <span className="wrow__who">
-          <span className="wrow__sym">
-            {row.ticker}
-            {row.origin !== 'engine' && <span className="wl__mine" aria-label="you added this">·</span>}
+    <li className={`wrow${selected ? ' is-sel' : ''}${near?.tone === 'good' ? ' is-good' : ''}`}>
+      <button type="button" className="wrow__who" aria-pressed={selected} onClick={() => onSelect(row.listing_key)}>
+        <b>{row.ticker}</b>
+        <span className="wrow__co">{row.company_name ?? ''}</span>
+        {unread > 0 && <i className="wrow__dot" title={`${unread} unread ${unread === 1 ? 'message' : 'messages'}`} aria-label={`${unread} unread messages`} />}
+      </button>
+      <span className="wrow__far">
+        {bar && near && (
+          <span className="wrow__track" aria-hidden>
+            <i className={`is-${near.tone}`} style={{ left: `${bar.left}%`, width: `${bar.width}%` }} />
+            <em style={{ left: `${LEVEL_AT}%` }} />
           </span>
-          <span className="wrow__co">{row.company_name ?? ''}</span>
-        </span>
-        <Cell parts={wait} lead />
-        <Cell parts={date} className="wrow__cell--date" />
-        <span className="wrow__px">
-          {row.quote ? (
-            <>
-              <span className="wrow__pxval">{money(row.quote.currency, row.quote.price)}</span>
-              <span className="wrow__meta">{quoteNote(row.quote, move)}</span>
-            </>
-          ) : (
-            <span className="wrow__none" title={row.quote_reason ? ABSENT_PRICE_COPY[row.quote_reason] : 'No live price for this listing.'}>no price</span>
+        )}
+        <span className={`wrow__words${near ? ` is-${near.tone}` : ' is-none'}`} title={!row.quote && row.quote_reason ? ABSENT_PRICE_COPY[row.quote_reason] : undefined}>
+          {near ? near.words : researchSaysBuy(row) ? 'The research says buy, so only its warnings are watched' : 'No buy price set'}
+          {!near && canEdit && !researchSaysBuy(row) && (
+            <button type="button" className="wrow__set" onClick={() => openComposer(pricePrefill(row), row.entry_id)}>Set one</button>
           )}
         </span>
-        {unread > 0
-          ? <span className="wrow__dot" title={`${unread} unread ${unread === 1 ? 'message' : 'messages'}`} aria-label={`${unread} unread messages`} />
-          : <span aria-hidden />}
-      </button>
+        {signal.tone !== 'grey' && signal.tone !== 'off' && <span className={`wst wst--${signal.tone}`} title={signal.meaning}>{signal.label}</span>}
+      </span>
+      <span className="wrow__look" title={look.what}>{look.on} <span className={look.late ? 'is-late' : undefined}>{look.then}</span></span>
     </li>
-  )
-}
-
-/** A value with its quiet label above it — or a dash, so an empty cell reads as empty rather than as a gap.
- *  `lead` marks the column the list exists for: what this name is waiting for carries the weight that today's
- *  price used to, so the eye lands on the thing that has not happened yet. */
-function Cell({ parts, className = '', lead = false }: { parts: { label: string; value: string } | null; className?: string; lead?: boolean }) {
-  return (
-    <span className={`wrow__cell ${lead ? 'wrow__cell--lead ' : ''}${className}`.trim()}>
-      {parts ? (
-        <>
-          <span className="wrow__label">{parts.label}</span>
-          <span className="wrow__value" title={parts.value}>{parts.value}</span>
-        </>
-      ) : (
-        <span className="wrow__none">—</span>
-      )}
-    </span>
   )
 }

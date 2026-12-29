@@ -248,6 +248,7 @@ export interface MergedWatchRow {
   assignee: WatchEntry['assignee']
   task_id: string | null
   engine: EngineWatchRow | null
+  looked: LastLook | null
   /** Set when an archived engine row came back because the engine changed what it says. */
   resurfaced: boolean
   archive: WatchArchive | null
@@ -520,7 +521,38 @@ export interface StandingCall {
   entry_price?: number | null
   run_root: string
   final_thesis_path?: string | null
-  next_checkpoint?: { due_date?: string | null } | null
+  next_checkpoint?: { due_date?: string | null; status?: string | null } | null
+  latest_review_date?: string | null
+  latest_action_now?: { label?: string | null } | null
+  timeline?: { status?: string | null; review_date?: string | null; review_price?: number | null }[]
+}
+
+/** When the engine last looked at a name, what it said, the price it saw, and when it looks again. */
+export interface LastLook {
+  on: string
+  said: string | null
+  price: { value: number; currency: string | null; on: string } | null
+  next: { on: string; overdue: boolean } | null
+}
+
+/** Read off the reviews filed since the newest call on this listing (`calls` is newest first). The sizing file's
+ *  own `next_review` is a copy from the day it was built: it still said 30 August for a name reviewed on
+ *  9 December. Null for a name that was never researched. */
+export function lastLook(calls: StandingCall[], listing: WatchListing): LastLook | null {
+  const mine = calls.find((c) => normTicker(String(c.ticker ?? '')) === normTicker(listing.ticker)
+    && (!c.currency || !listing.currency || c.currency === listing.currency))
+  const on = mine?.latest_review_date ?? mine?.decision_date
+  if (!mine || !on) return null
+  const priced = (mine.timeline ?? [])
+    .filter((t) => t.status === 'done' && t.review_date && typeof t.review_price === 'number' && Number.isFinite(t.review_price) && t.review_price > 0)
+    .sort((a, b) => String(b.review_date).localeCompare(String(a.review_date)))[0]
+  const due = mine.next_checkpoint?.due_date
+  return {
+    on,
+    said: (mine.latest_review_date && mine.latest_action_now?.label) || null,
+    price: priced ? { value: priced.review_price as number, currency: mine.currency ?? null, on: priced.review_date as string } : null,
+    next: due ? { on: due, overdue: mine.next_checkpoint?.status === 'overdue' } : null,
+  }
 }
 
 /**
@@ -782,6 +814,8 @@ export interface MergeInput {
   entries: WatchEntry[]
   engine: EngineWatchRow[]
   quotes?: Map<string, { quote: LiveQuote | null; reason: AbsentReason | null }>
+  /** Every standing call, newest first, for when each name was last looked at. */
+  calls?: StandingCall[]
   today: string
 }
 
@@ -849,6 +883,7 @@ export function mergeWatchlist(input: MergeInput): { rows: MergedWatchRow[]; arc
       assignee: entry?.assignee ?? null,
       task_id: entry?.task_id ?? null,
       engine,
+      looked: lastLook(input.calls ?? [], listing),
       resurfaced,
       archive: arch,
       quote: q.quote,
