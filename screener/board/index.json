@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T09:08:04Z",
+  "generated_at": "2026-12-29T09:19:03Z",
   "inbox": [
     {
       "inbox_id": "INB-20261229-255",
@@ -1631,6 +1631,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261229-356",
+      "headline": "QINGDAO PORT (06198): ANNOUNCEMENT CONNECTED TRANSACTION IN RELATION TO THE DISPOSAL OF THE TARGET ASSETS",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1229/2026122900638.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-29T09:05:00Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Qingdao Port announced a connected-party disposal of target assets; the headline gives no deal value, so the size and direction cannot be judged yet.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "Qingdao Port announced a connected-party disposal of target assets; the headline gives no deal value, so the size and direction cannot be judged yet.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 62,
+      "rank_factors": {
+        "materiality": 62,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 8,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Qingdao Port International",
+          "ticker": "06198",
+          "listing_country": "HK"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261229-208",
       "headline": "CHINA OVS PPT (02669): Connected Transaction - Disposal of Equity Interest of a Subsidiary",
       "headline_en": null,
@@ -1729,6 +1778,104 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261229-357",
+      "headline": "HUADIAN POWER (01071): CONNECTED TRANSACTION - FORMATION OF A JOINT VENTURE COMPANY",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1229/2026122900630.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-29T09:04:00Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Huadian Power announces a connected transaction to form a joint venture company; the headline gives no capital amount.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "Huadian Power announces a connected transaction to form a joint venture company; the headline gives no capital amount.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Huadian Power International Corporation Limited",
+          "ticker": "01071",
+          "listing_country": "HK"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-354",
+      "headline": "CHARMACY PHAR (02289): INSIDE INFORMATION RECOGNITION OF ASSET IMPAIRMENT LOSS FOLLOWING THE REORGANISATION OF A SUPPLIER",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1229/2026122900668.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-29T09:13:00Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "Inside-information disclosure of an asset impairment loss linked to a supplier's reorganisation; the loss amount is not stated in the headline.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "Inside-information disclosure of an asset impairment loss linked to a supplier's reorganisation; the loss amount is not stated in the headline.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 62,
+      "rank_factors": {
+        "materiality": 62,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 7,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 8,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "accounting_restatement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "accounting_restatement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Charmacy Pharmaceutical",
+          "ticker": "02289",
+          "listing_country": "HK"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261229-352",
       "headline": "YUE DA INTL (00629): DISCLOSEABLE TRANSACTION - REVERSE FACTORING AGREEMENT",
       "headline_en": null,
@@ -1773,143 +1920,6 @@
           "listing_country": "HK"
         }
       ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-262",
-      "headline": "From F1 circuit to European ports: Inside Gautam Adani's Rs 45,000 crore shopping spree in 2026",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/markets/stocks/news/from-f1-circuit-to-european-ports-inside-gautam-adanis-rs-45000-crore-shopping-spree-in-2026/articleshow/137129294.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T05:59:23Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Gautam Adani's group executed a Rs 45,000 crore expansion spree in 2026, indicating significant capital deployment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Gautam Adani's group executed a Rs 45,000 crore expansion spree in 2026, indicating significant capital deployment.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Adani Group",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-196",
-      "headline": "US hits Cuban military plant that officials said in April made fuel-saving stoves, repaired fishing boats",
-      "headline_en": null,
-      "url": "https://www.deccanherald.com/world/us-hits-cuban-military-plant-that-officials-said-in-april-made-fuel-saving-stoves-repaired-fishing-boats-4270830",
-      "source_name": "Deccan Herald",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T03:52:20Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "The US military strike on a Cuban facility represents a significant geopolitical escalation and potential expansion of sanctions/conflict risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "The US military strike on a Cuban facility represents a significant geopolitical escalation and potential expansion of sanctions/conflict risk.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory",
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-172",
-      "headline": "Here's what's in the China chip curbs bill Trump will let become law",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/news/world/heres-whats-in-the-china-chip-curbs-bill-trump-will-let-become-law/article71867282.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T02:53:40Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "Trump will allow China chip curbs bill to become law, impacting the semiconductor industry.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Trump will allow China chip curbs bill to become law, impacting the semiconductor industry.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory",
-        "macro_sector"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -326841,76 +326851,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-58ee02405050",
-      "idea_version": "IDEAV-742bcb0705ce7b9d",
-      "idea_version_started_at": "2026-12-27T22:09:16Z",
-      "ticker": "INVZ",
-      "company": "Innoviz Technologies",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company significantly reduced its 2026 revenue guidance, signaling a material slowdown in its lidar technology adoption and commercial pipeline.",
-      "why_now": "The guidance revision was issued on December 27, 2026, and will likely trigger a re-rating of the stock's growth multiple in the next trading session.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 67,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-852f36171a22"
-      ],
-      "primary_source_event_id": "EVT-852f36171a22",
-      "source_headlines": [
-        "Innoviz Lowers 2026 Revenue Guidance"
-      ],
-      "source_headline": "Innoviz Lowers 2026 Revenue Guidance",
-      "source_url": "https://www.nasdaq.com/articles/innoviz-lowers-2026-revenue-guidance",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-27T21:14:49Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-27T21:19:29Z",
-      "updated_at": "2026-12-27T22:09:16Z",
-      "decay_at": "2026-12-29T09:14:49Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-b0b9aea8196d",
       "idea_version": "IDEAV-689cc2364fc15c86",
       "idea_version_started_at": "2026-12-28T13:26:37Z",
@@ -330492,6 +330432,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-58ee02405050",
+      "idea_version": "IDEAV-742bcb0705ce7b9d",
+      "idea_version_started_at": "2026-12-27T22:09:16Z",
+      "ticker": "INVZ",
+      "company": "Innoviz Technologies",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company significantly reduced its 2026 revenue guidance, signaling a material slowdown in its lidar technology adoption and commercial pipeline.",
+      "why_now": "The guidance revision was issued on December 27, 2026, and will likely trigger a re-rating of the stock's growth multiple in the next trading session.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 67,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-852f36171a22"
+      ],
+      "primary_source_event_id": "EVT-852f36171a22",
+      "source_headlines": [
+        "Innoviz Lowers 2026 Revenue Guidance"
+      ],
+      "source_headline": "Innoviz Lowers 2026 Revenue Guidance",
+      "source_url": "https://www.nasdaq.com/articles/innoviz-lowers-2026-revenue-guidance",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-27T21:14:49Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-27T21:19:29Z",
+      "updated_at": "2026-12-27T22:09:16Z",
+      "decay_at": "2026-12-29T09:14:49Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-b6a28ae07983",
       "idea_version": "IDEAV-64ea35ed2b51d1bf",
       "idea_version_started_at": "2026-12-26T14:15:00Z",
@@ -333719,9 +333729,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 544,
+    "total_count": 545,
     "shown_count": 497,
-    "hidden_count": 47,
+    "hidden_count": 48,
     "side_counts": {
       "long": {
         "total_count": 273,
@@ -333729,9 +333739,9 @@
         "hidden_count": 23
       },
       "short": {
-        "total_count": 274,
+        "total_count": 275,
         "shown_count": 250,
-        "hidden_count": 24
+        "hidden_count": 25
       }
     },
     "retention": {
@@ -333750,6 +333760,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-58ee02405050",
+        "idea_version": "IDEAV-742bcb0705ce7b9d",
+        "idea_version_started_at": "2026-12-27T22:09:16Z",
+        "ticker": "INVZ",
+        "company": "Innoviz Technologies",
+        "exchange": "NASDAQ",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company significantly reduced its 2026 revenue guidance, signaling a material slowdown in its lidar technology adoption and commercial pipeline.",
+        "why_now": "The guidance revision was issued on December 27, 2026, and will likely trigger a re-rating of the stock's growth multiple in the next trading session.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 67,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-852f36171a22"
+        ],
+        "primary_source_event_id": "EVT-852f36171a22",
+        "source_headlines": [
+          "Innoviz Lowers 2026 Revenue Guidance"
+        ],
+        "source_headline": "Innoviz Lowers 2026 Revenue Guidance",
+        "source_url": "https://www.nasdaq.com/articles/innoviz-lowers-2026-revenue-guidance",
+        "source_name": "Nasdaq",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-27T21:14:49Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-27T21:19:29Z",
+        "updated_at": "2026-12-27T22:09:16Z",
+        "decay_at": "2026-12-29T09:14:49Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-29T09:14:49Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-3f4cdca69cd5",
         "idea_version": "IDEAV-4c2884f0d60f57be",
@@ -370617,87 +370700,12 @@
         "archived_at": "2026-12-12T05:11:02Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-0a95f9cbd8ef",
-        "idea_version": "IDEAV-081e015425882b9b",
-        "idea_version_started_at": "2026-12-09T02:02:46Z",
-        "ticker": "VLL",
-        "company": "Vista Land & Lifescapes",
-        "exchange": "PSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "Vista Land bonds have been halted pending disclosure on payments, indicating potential default distress.",
-        "why_now": "The halt was reported on December 9, 2026, making this an immediate concern.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 20,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "balance_sheet_survival",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-1c3eea28da98"
-        ],
-        "primary_source_event_id": "EVT-1c3eea28da98",
-        "source_headlines": [
-          "Philippines’ Vista Land Bonds Halted Pending Payment Disclosure"
-        ],
-        "source_headline": "Philippines’ Vista Land Bonds Halted Pending Payment Disclosure",
-        "source_url": "https://www.bloomberg.com/news/articles/2026-12-09/philippines-vista-land-bonds-halted-pending-payment-disclosure",
-        "source_name": "Bloomberg",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-09T00:48:57Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-09T02:02:46Z",
-        "updated_at": "2026-12-09T02:02:46Z",
-        "decay_at": "2026-12-10T12:48:57Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-12T01:00:39Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3742,
-    "live_count": 54,
+    "live_count": 53,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -370716,9 +370724,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 14812,
-    "news_picked_today": 669,
-    "news_dropped_today": 8829
+    "news_seen_today": 14877,
+    "news_picked_today": 680,
+    "news_dropped_today": 8883
   },
   "book_momentum": {
     "live_count": 8,
