@@ -421,6 +421,38 @@ the same run, and both tell the same ending.
   the server's own test pins). Browser: `e2e/event-check.spec.ts`. Server:
   `ui/server/test/screener-derive-state-integrity.test.ts` (the review) and `swarm.test.ts` (the label).
 
+**The tracked ideas list** is the Activity drawer of the desk (`PipelineBoard.tsx`): every event that was
+put through the checks, as one row each.
+
+- **Red is for a check missed in the last 30 days.** Every idea past its check date once said "overdue,
+  action required" in red, so one idea a month late was lost among seven that were half a year late. Now a
+  missed check is **Late** (30 days or fewer, the only red on the page) or **Gone stale** (longer ago, in
+  neutral ink). `checkDue` in `src/lib/bookDue.ts` is that one rule; the list, its filters and the idea's own
+  timeline (`ConvictionCard.tsx`) all read it, so they cannot disagree. Days are whole calendar days: a
+  check is due all through its date and one day late only from the next.
+- **Groups, in the order a person acts on them:** Late, On time, Gone stale. Each has one pill that counts
+  it in words ("7 missed by 4 to 7 months"). The line under the title counts the whole book and never a
+  filtered view of it.
+- **One row, one line of facts (§12).** How strong the idea is, the headline, what is to be checked, the
+  date, how late in words, and a bar. Source, the day it was checked, company count and materiality are in
+  the row's tooltip. An event that came in with no headline is named by the idea it produced.
+- **The bar is one scale for the whole list.** Its length is days late over the longest lateness on the
+  list, and the scale never drops below 90 days, so a small miss is never drawn as a full bar. An idea that
+  is not late has no bar: nothing was missed, so there is nothing to draw (§12, "Draw only what was
+  measured").
+- **Clearing never deletes.** "Hide" on a row and "Hide all N" on the stale group use the existing soft
+  hide: an override on the board, an Undo in the message, and the Hidden tray to bring any idea back. The
+  word is "Hide", not "Archive", because Archived already means ideas the engine closed by their own rules.
+- **Events that are not tracked ideas** (set aside, noted, or turned down) are folded under the list in one
+  line. They open by themselves only when there is nothing tracked to read first, or a search is on.
+- **Filters wait behind one button (§12).** The drawer opens on search, order and "Filter · N"
+  (`BookFilters.tsx`). The count and the "Only …" line come from `narrowingWords`, so the button, the line
+  and the list cannot drift apart. Clear empties the panel and leaves the search box, which shows its own
+  text.
+- **Nothing moves.** The board is read again every 30 seconds, and a row that slid in by itself would read
+  as news. The only motion is the press feedback on a button (§3).
+- **Tests.** Pure logic: `src/lib/bookDue.test.ts`. Browser: `e2e/runs-list.spec.ts`.
+
 ---
 
 *This document is linked from `ui/README.md` and its zero-touch swarm rule is CLAUDE.md §26.

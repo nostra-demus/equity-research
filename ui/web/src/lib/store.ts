@@ -1289,6 +1289,8 @@ interface State {
   restoreConviction: (thesisId: string) => Promise<void>
   hideIdea: (signalId: string) => Promise<void>
   restoreIdea: (signalId: string) => Promise<void>
+  /** Hide several ideas in one go: the tracked-ideas list's "Gone stale" group. One Undo brings them back. */
+  hideIdeas: (signalIds: string[]) => Promise<void>
   scRebuildBoard: () => Promise<void>
   setStopListOpen: (open: boolean) => void
   stopEverything: () => Promise<void>
@@ -1920,6 +1922,66 @@ async function verifyScopedRerunCapability(
   return planOrigin
 }
 
+// Hide ideas from the live book, or bring them back. Optimistic: the rows leave (or return) at once, one
+// message says what happened with one Undo, and the board is then read again from the server, which also
+// puts back any idea whose call failed. The calls go one after another on purpose: each appends one
+// override and rebuilds the board on the server, and those must not race each other.
+// Whole calls take turns too, and `hideAsked` holds the newest thing asked of every idea the engine has
+// not answered yet. So two quick clicks on one idea (hide a whole group, then restore one of them from
+// the tray) reach the engine in the order they were made, and the last one stands.
+const hideAsked = new Map<string, boolean>()
+let hideTurn: Promise<void> = Promise.resolve()
+async function setIdeasHidden(set: (fn: (s: State) => Partial<State>) => void, get: () => State, signalIds: string[], hide: boolean): Promise<void> {
+  const ids = [...new Set(signalIds)]
+  if (!ids.length) return
+  if (get().staticMode) return get().setToast({ msg: 'Read-only showcase — actions run on your machine via npm run dev', tone: 'info' })
+  if (HARD_DOWN.has(get().health)) return get().setToast({ msg: 'Engine offline — try again once it reconnects.', tone: 'info' })
+  // Put what was asked for on screen. Nothing to flip, nothing set: the list redraws only when a row changed.
+  const paint = (asked: ReadonlyMap<string, boolean> = hideAsked) => set((s) => {
+    const flips = (sig: ScreenerBoard['signals'][number]) => asked.has(sig.signal_id) && !!sig.hidden !== asked.get(sig.signal_id)
+    return s.scBoard?.signals.some(flips)
+      ? { scBoard: { ...s.scBoard, signals: s.scBoard.signals.map((sig) => (flips(sig) ? { ...sig, hidden: asked.get(sig.signal_id) } : sig)) } }
+      : s
+  })
+  for (const id of ids) hideAsked.set(id, hide)
+  paint()
+  const turn = hideTurn.then(async () => {
+    const done: string[] = []
+    const failed: string[] = []
+    let why = ''
+    for (const id of ids) {
+      if (hideAsked.get(id) !== hide) continue // a newer click on this idea took its place before this one was sent
+      try {
+        await api.hideSignal(id, hide ? 'hide' : 'restore')
+        done.push(id)
+      } catch (e: any) {
+        failed.push(id)
+        why ||= e?.message || ''
+      }
+      // a board refresh can land part-way with the engine's half-done view: keep what was asked for on screen
+      paint()
+    }
+    // Answered: from here the engine's own board speaks for these. A newer click on one keeps its place.
+    for (const id of ids) if (hideAsked.get(id) === hide) hideAsked.delete(id)
+    paint(new Map(failed.filter((id) => !hideAsked.has(id)).map((id) => [id, !hide])))
+    const sent = done.length + failed.length
+    if (!sent) return
+    const n = (k: number) => (k === 1 ? 'Idea' : `${k} ideas`)
+    if (failed.length) {
+      const verb = hide ? 'hide' : 'restore'
+      get().setToast({ msg: sent === 1 ? why || `Could not ${verb} the idea` : `Could not ${verb} ${failed.length} of ${sent} ideas`, tone: 'bad' })
+    } else if (hide) {
+      get().setToast({ msg: `${n(done.length)} hidden from your book`, tone: 'info', action: { label: 'Undo', onClick: () => void setIdeasHidden(set, get, done, false) } })
+    } else {
+      get().setToast({ msg: `${n(done.length)} restored to your book`, tone: 'good' })
+    }
+    await get().scRefreshBoard()
+    paint() // the refreshed board can be older than a click still waiting its turn
+  })
+  hideTurn = turn.catch(() => {})
+  return turn
+}
+
 export const useStore = create<State>((set, get) => ({
   connected: true,
   health: 'connecting',
@@ -2082,7 +2144,7 @@ export const useStore = create<State>((set, get) => ({
   pipelinesError: null,
   dlFilters: emptyDlFilters(),
   scBookFilters: emptyBookFilters(),
-  scBookSort: 'rank',
+  scBookSort: 'checkpoint', // by check date: the most overdue first, then the soonest
   scBookArchivedOpen: false,
   scThesisDetail: null,
   scSelectedEvent: null,
@@ -6678,35 +6740,12 @@ export const useStore = create<State>((set, get) => ({
     }
   },
 
-  // Soft-delete: hide one idea from the live book (an append-only override; the engine's ledger/run are
-  // untouched, so it's reversible). Optimistic — the card leaves at once — with an inline Undo, and the
-  // board is reconciled from the server after, which also un-does the optimistic hide if the call failed.
-  hideIdea: async (signalId) => {
-    if (get().staticMode) return get().setToast({ msg: 'Read-only showcase — actions run on your machine via npm run dev', tone: 'info' })
-    if (HARD_DOWN.has(get().health)) return get().setToast({ msg: 'Engine offline — try again once it reconnects.', tone: 'info' })
-    set((s) => ({ scBoard: s.scBoard ? { ...s.scBoard, signals: s.scBoard.signals.map((sig) => (sig.signal_id === signalId ? { ...sig, hidden: true } : sig)) } : s.scBoard }))
-    try {
-      await api.hideSignal(signalId, 'hide')
-      get().setToast({ msg: 'Idea hidden from your book', tone: 'info', action: { label: 'Undo', onClick: () => void get().restoreIdea(signalId) } })
-    } catch (e: any) {
-      set((s) => ({ scBoard: s.scBoard ? { ...s.scBoard, signals: s.scBoard.signals.map((sig) => (sig.signal_id === signalId ? { ...sig, hidden: false } : sig)) } : s.scBoard }))
-      get().setToast({ msg: e?.message || 'Could not hide the idea', tone: 'bad' })
-    }
-    await get().scRefreshBoard()
-  },
-  restoreIdea: async (signalId) => {
-    if (get().staticMode) return get().setToast({ msg: 'Read-only showcase — actions run on your machine via npm run dev', tone: 'info' })
-    if (HARD_DOWN.has(get().health)) return get().setToast({ msg: 'Engine offline — try again once it reconnects.', tone: 'info' })
-    set((s) => ({ scBoard: s.scBoard ? { ...s.scBoard, signals: s.scBoard.signals.map((sig) => (sig.signal_id === signalId ? { ...sig, hidden: false } : sig)) } : s.scBoard }))
-    try {
-      await api.hideSignal(signalId, 'restore')
-      get().setToast({ msg: 'Idea restored to your book', tone: 'good' })
-    } catch (e: any) {
-      set((s) => ({ scBoard: s.scBoard ? { ...s.scBoard, signals: s.scBoard.signals.map((sig) => (sig.signal_id === signalId ? { ...sig, hidden: true } : sig)) } : s.scBoard }))
-      get().setToast({ msg: e?.message || 'Could not restore the idea', tone: 'bad' })
-    }
-    await get().scRefreshBoard()
-  },
+  // Soft-delete: hide ideas from the live book (one append-only override per idea; the engine's ledger and
+  // run folders are untouched, so it is reversible from the Hidden tray). One idea and a whole group (the
+  // list's "Gone stale") take the same path: see setIdeasHidden.
+  hideIdea: (signalId) => setIdeasHidden(set, get, [signalId], true),
+  restoreIdea: (signalId) => setIdeasHidden(set, get, [signalId], false),
+  hideIdeas: (signalIds) => setIdeasHidden(set, get, signalIds, true),
   // Force a server-side board rebuild from the live ledger (picks up runs that finished since the last
   // snapshot), then swap in the fresh board. Falls back to a plain re-read if the rebuild endpoint fails.
   scRebuildBoard: async () => {
