@@ -78,6 +78,8 @@ def write_fixture(root, thesis_md, sidecar=True, price_targets=False):
     rec = {
         "ticker": "TEST", "decision_date": PRE_CUTOFF_DATE, "decision": "Watchlist",
         "entry_price": 100, "confidence_score": 50, "data_sufficiency_score": 60,
+        "exchange": "NYSE", "currency": "USD", "benchmark": "S&P 500",  # check BU: measurable against the market
+        "entry_price_timestamp": "2026-05-29", "entry_price_source": "fixture close, 2026-05-29",
         "scenarios": [
             {"label": label, "probability": probability, "return_pct": return_pct,
              "probability_basis": "judgment", "conditions": [condition],

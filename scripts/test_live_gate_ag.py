@@ -91,6 +91,8 @@ def write_fixture(root, calibration_feedback, confidence_inputs=None):
     rec = {
         "ticker": "TEST", "decision_date": PRE_CUTOFF_DATE, "decision": "Watchlist",
         "entry_price": 100, "confidence_score": 50, "data_sufficiency_score": 60,
+        "exchange": "NYSE", "currency": "USD", "benchmark": "S&P 500",  # check BU: measurable against the market
+        "entry_price_timestamp": "2026-05-29", "entry_price_source": "fixture close, 2026-05-29",
         "thesis_type": ["Company-specific"],
         "scenarios": [
             {"label": label, "probability": probability, "return_pct": return_pct,
@@ -189,6 +191,12 @@ def main():
         print("  [XX] full.md Step 10B.1 BO call does NOT gate (and cut reviews off) on `_live_date`")
     else:
         print("  [ok] full.md Step 10B.1 BO call gates and cuts reviews off on `_live_date`")
+
+    if not re.search(r"eval_bu_benchmark_measurable\(\s*_live_date\s*,", block):
+        bad += 1
+        print("  [XX] full.md Step 10B.1 BU call is missing or does NOT gate on `_live_date`")
+    else:
+        print("  [ok] full.md Step 10B.1 BU call gates on `_live_date`")
 
     if not re.search(r"_calib_summary_asof\(\s*_live_date\s*\)", block):
         bad += 1
@@ -328,6 +336,26 @@ def main():
             else:
                 bad += 1
                 print(f"  [XX] BO live gate, {name}: expected {verdict} with {diagnostics!r}. Got:\n{output}")
+        # check BU — a call that can never be scored against the market, run through the unmodified block. The
+        # complete record is already the PASS case above, so each edit below is the only reason for the flag.
+        for index, (name, edit, diagnostic) in enumerate([
+            ("blank benchmark", {"benchmark": ""}, "names no comparator"),
+            ("price dated to a Saturday", {"entry_price_timestamp": "2026-05-30"}, "is a Saturday"),
+            ("intraday timestamp", {"entry_price_timestamp": "2026-05-29T14:26:00-05:00"}, "not a plain YYYY-MM-DD"),
+        ]):
+            sandbox = os.path.join(tmp, f"bu_case{index}")
+            run_root = os.path.join(sandbox, "analyses", f"TEST_{PRE_CUTOFF_DATE}")
+            write_fixture(run_root, {"status": "not_available"}, None)
+            with open(os.path.join(run_root, "decision_record.json"), encoding="utf-8") as f:
+                rec = json.load(f)
+            with open(os.path.join(run_root, "decision_record.json"), "w", encoding="utf-8") as f:
+                json.dump({**rec, **edit}, f)
+            output = run_block(block_path, sandbox, run_root)
+            if "GATE: PROVISIONAL — " in output and diagnostic in output:
+                print(f"  [ok] BU live gate, {name} -> PROVISIONAL")
+            else:
+                bad += 1
+                print(f"  [XX] BU live gate, {name}: expected PROVISIONAL with {diagnostic!r}. Got:\n{output}")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

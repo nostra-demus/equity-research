@@ -1301,7 +1301,7 @@ Populate each field as follows. All of these come from work you have already don
 | schema_version | hardcode `"1.0"` |
 | ticker | run ticker / metadata |
 | company_name | final thesis / raw data / module outputs if available |
-| exchange | raw data / metadata if available |
+| exchange | **required, never blank** (check BU): the listing venue of the rated line, from raw data / metadata |
 | currency | price/financial data source if available |
 | decision_date | exact `YYYY-MM-DD` suffix of `<RUN_ROOT>`; the final candidate must copy it exactly |
 | run_root | actual run root path |
@@ -1312,9 +1312,9 @@ Populate each field as follows. All of these come from work you have already don
 | basket | mapping from `frameworks/DECISION_LEDGER.md` |
 | entry_price | current price used in final thesis |
 | entry_price_source | source used for current price |
-| entry_price_timestamp | date/time of price source |
-| benchmark | benchmark used in thesis, if available |
-| sector_benchmark | sector benchmark used, if available |
+| entry_price_timestamp | the trading session the price belongs to, as a plain `YYYY-MM-DD`. A quote exported on a weekend or market holiday is the last session's close: record THAT session's date and keep the export date (and any time of day) in `entry_price_source`. If the session cannot be established, leave the date as the source gives it and accept the check BU flag — never guess a date. |
+| benchmark | **Required, never blank** (check BU). The broad market PRICE index for the rated line's own venue and currency, name only — see `DECISION_LEDGER.md` §4 for the usual choices. Naming the yardstick is a convention, not an evidence claim, so it needs no pool source. If an earlier run of this company named one for the same line, keep it. Only "Insufficient Data — Refuse To Rate" may leave it blank. |
+| sector_benchmark | one named sector index in the same currency, if a published one exists; else blank — never a loose peer basket |
 | time_horizon | final thesis time horizon |
 | scenario_horizon_days | exact integer calendar-day horizon of the §8 source scenario targets; required for a final Ideas projection |
 | expected_return_pct | expected return from valuation/scenario math |
