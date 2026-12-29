@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T01:50:17Z",
+  "generated_at": "2026-12-29T01:59:23Z",
   "inbox": [
     {
       "inbox_id": "INB-20261229-081",
@@ -837,6 +837,55 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261229-115",
+      "headline": "American Airlines suspends Cuba flights through the New Year after US strikes",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/business/aviation/american-airlines-suspends-cuba-flights-through-the-new-year-after-us-strikes-20061804.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T01:43:00Z",
+      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
+      "prelim_note": "American Airlines is suspending flights to Cuba due to geopolitical instability, impacting operational capacity and revenue.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "American Airlines is suspending flights to Cuba due to geopolitical instability, impacting operational capacity and revenue.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "American Airlines",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1911,55 +1960,6 @@
       "companies": [
         {
           "name": "Ocean Power Technologies, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261229-050",
-      "headline": "Azitra, Inc. Receives Notice of Non-Compliance from NYSE American",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/azitra-inc-receives-notice-non-compliance-nyse-american",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T00:08:40Z",
-      "sweep_file": "screener/inbox/2026-12-29_sweep.json",
-      "prelim_note": "The company received a non-compliance notice from the NYSE, which poses a risk to its listing status.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 84,
-      "triage_reason": "The company received a non-compliance notice from the NYSE, which poses a risk to its listing status.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Azitra, Inc.",
           "ticker": null,
           "listing_country": "US"
         }
@@ -328958,6 +328958,77 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-ab82153bc578",
+      "idea_version": "IDEAV-f12356ebf5ab8004",
+      "idea_version_started_at": "2026-12-29T01:57:54Z",
+      "ticker": "02335",
+      "company": "Micot Pharma-B",
+      "exchange": "HKEX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The successful Phase III clinical trial results for MT1013 provide a clear path to commercialization for the company's core product in the CKD-SHPT market.",
+      "why_now": "The confirmatory trial results were officially filed on 2026-12-28, providing immediate validation of the company's primary revenue driver.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-7638d9e3f614"
+      ],
+      "primary_source_event_id": "EVT-7638d9e3f614",
+      "source_headlines": [
+        "MICOT PHARMA-B (02335): BETTER-THAN-EXPECTED TOP-LINE RESULTS FROM THE CONFIRMATORY PHASE III CLINICAL TRIAL IN CHINA OF MT1013 FOR INJECTION, THE COMPANY'S CORE PRODUCT, FOR THE TREATMENT OF SECONDARY HYPERPARATHYROIDISM IN PATIENTS WITH CHRONIC KIDNEY DISEASE (CKD-SHPT) UNDERGOING MAINTENANCE HEMODIALYSIS"
+      ],
+      "source_headline": "MICOT PHARMA-B (02335): BETTER-THAN-EXPECTED TOP-LINE RESULTS FROM THE CONFIRMATORY PHASE III CLINICAL TRIAL IN CHINA OF MT1013 FOR INJECTION, THE COMPANY'S CORE PRODUCT, FOR THE TREATMENT OF SECONDARY HYPERPARATHYROIDISM IN PATIENTS WITH CHRONIC KIDNEY DISEASE (CKD-SHPT) UNDERGOING MAINTENANCE HEMODIALYSIS",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1229/2026122900087.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 92,
+      "newest_source_at": "2026-12-28T22:57:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-29T01:57:54Z",
+      "updated_at": "2026-12-29T01:57:54Z",
+      "decay_at": "2026-12-30T10:57:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-f8710fa2cf67",
       "idea_version": "IDEAV-9ed2aa46e7e7ced3",
       "idea_version_started_at": "2026-12-27T14:44:35Z",
@@ -329456,6 +329527,77 @@
       "surfaced_at": "2026-12-28T01:10:08Z",
       "updated_at": "2026-12-28T01:10:08Z",
       "decay_at": "2026-12-29T13:00:23Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-59d2359744d8",
+      "idea_version": "IDEAV-5fd809b801e9f17c",
+      "idea_version_started_at": "2026-12-29T01:57:54Z",
+      "ticker": "01150",
+      "company": "Milan Station",
+      "exchange": "HKEX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A non-underwritten rights issue on a 1-for-1 basis signals significant dilution and potential balance sheet distress for the retailer.",
+      "why_now": "The proposal was announced in an exchange filing on 2026-12-28, and the non-underwritten nature creates immediate overhang risk.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 18,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-d47ea3dc078a"
+      ],
+      "primary_source_event_id": "EVT-d47ea3dc078a",
+      "source_headlines": [
+        "MILAN STATION (01150): PROPOSED RIGHTS ISSUE ON THE BASIS OF ONE (1) RIGHTS SHARE FOR EVERY ONE (1) CONSOLIDATED SHARE HELD ON THE RECORD DATE ON A NON-UNDERWRITTEN BASIS"
+      ],
+      "source_headline": "MILAN STATION (01150): PROPOSED RIGHTS ISSUE ON THE BASIS OF ONE (1) RIGHTS SHARE FOR EVERY ONE (1) CONSOLIDATED SHARE HELD ON THE RECORD DATE ON A NON-UNDERWRITTEN BASIS",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1229/2026122900033.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 87,
+      "newest_source_at": "2026-12-28T22:25:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-29T01:57:54Z",
+      "updated_at": "2026-12-29T01:57:54Z",
+      "decay_at": "2026-12-30T10:25:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -330309,77 +330451,6 @@
       "surfaced_at": "2026-12-22T00:42:20Z",
       "updated_at": "2026-12-26T18:26:28Z",
       "decay_at": "2026-12-28T06:16:13Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-9a15ea504d7b",
-      "idea_version": "IDEAV-19f24bb86ad51d65",
-      "idea_version_started_at": "2026-12-26T02:09:40Z",
-      "ticker": "HMC",
-      "company": "Honda Motor Co.",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Honda is reportedly considering acquiring a small stake in Nissan, which could lead to strategic benefits and potential integration.",
-      "why_now": "The news is fresh as of December 26, 2026, indicating ongoing discussions.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 62,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 16,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "pair_trade",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-7f82f6260b0d"
-      ],
-      "primary_source_event_id": "EVT-7f82f6260b0d",
-      "source_headlines": [
-        "Honda weighs acquiring small stake in Nissan"
-      ],
-      "source_headline": "Honda weighs acquiring small stake in Nissan",
-      "source_url": "https://mainichi.jp/english/articles/20261226/p2g/00m/0bu/005000c",
-      "source_name": "The Mainichi",
-      "materiality_max": 91,
-      "newest_source_at": "2026-12-26T01:45:11Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-26T02:09:40Z",
-      "updated_at": "2026-12-26T02:09:40Z",
-      "decay_at": "2026-12-27T13:45:11Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -333271,14 +333342,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 546,
+    "total_count": 545,
     "shown_count": 497,
-    "hidden_count": 49,
+    "hidden_count": 48,
     "side_counts": {
       "long": {
-        "total_count": 272,
+        "total_count": 271,
         "shown_count": 250,
-        "hidden_count": 22
+        "hidden_count": 21
       },
       "short": {
         "total_count": 277,
@@ -333288,12 +333359,12 @@
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 3136,
+      "evicted_count": 3137,
       "oldest_retained_at": "2026-12-08T15:16:00Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1966,
-          "oldest_retained_at": "2026-12-15T22:47:16Z"
+          "evicted_count": 1967,
+          "oldest_retained_at": "2026-12-15T22:51:55Z"
         },
         "short": {
           "evicted_count": 1174,
@@ -336881,8 +336952,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-27T13:45:11Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-29T01:58:19Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -370249,8 +370320,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3728,
-    "live_count": 45,
+    "surfaced_total": 3730,
+    "live_count": 47,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -370269,9 +370340,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 800,
-    "news_picked_today": 127,
-    "news_dropped_today": 431
+    "news_seen_today": 823,
+    "news_picked_today": 132,
+    "news_dropped_today": 449
   },
   "book_momentum": {
     "live_count": 8,

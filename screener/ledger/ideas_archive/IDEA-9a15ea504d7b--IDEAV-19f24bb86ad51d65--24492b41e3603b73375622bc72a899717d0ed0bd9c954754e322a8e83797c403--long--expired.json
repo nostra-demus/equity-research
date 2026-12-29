@@ -1,13 +1,13 @@
 {
   "schema_version": "idea-archive/v1",
-  "archived_at": "2026-12-17T11:49:30Z",
+  "archived_at": "2026-12-29T01:58:19Z",
   "archive_reason": "expired_pruned",
   "snapshot": {
-    "idea_id": "IDEA-d90e49927595",
-    "idea_version": "IDEAV-cd5acaeccb43e445",
-    "idea_version_started_at": "2026-12-14T15:13:32Z",
-    "ticker": "BHC",
-    "company": "Bausch Health Companies Inc.",
+    "idea_id": "IDEA-9a15ea504d7b",
+    "idea_version": "IDEAV-19f24bb86ad51d65",
+    "idea_version_started_at": "2026-12-26T02:09:40Z",
+    "ticker": "HMC",
+    "company": "Honda Motor Co.",
     "exchange": "NYSE",
     "ticker_verified": true,
     "listing_verified": true,
@@ -15,15 +15,15 @@
     "listing_verification_source": "yahoo_symbol_directory",
     "direction": "long",
     "pair_with": null,
-    "reason": "The launch of a $1.5 billion sale of its Central and Eastern European portfolio provides a significant liquidity event to address the company's levered balance sheet.",
-    "why_now": "The sale process was reported as launched on December 14, 2026.",
-    "conviction": 60,
+    "reason": "Honda is reportedly considering acquiring a small stake in Nissan, which could lead to strategic benefits and potential integration.",
+    "why_now": "The news is fresh as of December 26, 2026, indicating ongoing discussions.",
+    "conviction": 55,
     "conviction_basis": "pre_edge_proxy",
-    "trade_score": 66,
+    "trade_score": 62,
     "trade_score_basis": "event_driven_v3",
     "trade_score_breakdown": {
       "evidence": 14,
-      "impact": 20,
+      "impact": 16,
       "specificity": 15,
       "timing": 10,
       "expression": 7,
@@ -34,6 +34,7 @@
     "missing_checks": [
       "live liquidity",
       "dated catalyst",
+      "price and market expectations",
       "independent confirmation",
       "live price, liquidity, and consensus"
     ],
@@ -46,31 +47,31 @@
       "basis": "not_enough_outcomes",
       "evidenceIds": []
     },
-    "priced_in": "room",
-    "thesis_type": "balance_sheet_survival",
+    "priced_in": "unknown",
+    "thesis_type": "pair_trade",
     "origin_type": "wire",
     "source_themes": [],
     "source_event_ids": [
-      "EVT-ca865276beb9"
+      "EVT-7f82f6260b0d"
     ],
-    "primary_source_event_id": "EVT-ca865276beb9",
+    "primary_source_event_id": "EVT-7f82f6260b0d",
     "source_headlines": [
-      "Bausch Health Said to Launch $1.5 Billion Sale of CEE Portfolio"
+      "Honda weighs acquiring small stake in Nissan"
     ],
-    "source_headline": "Bausch Health Said to Launch $1.5 Billion Sale of CEE Portfolio",
-    "source_url": "https://www.bloomberg.com/news/articles/2026-12-14/bausch-health-said-to-launch-1-5-billion-sale-of-cee-portfolio",
-    "source_name": "Bloomberg",
-    "materiality_max": 100,
-    "newest_source_at": "2026-12-14T10:47:16Z",
+    "source_headline": "Honda weighs acquiring small stake in Nissan",
+    "source_url": "https://mainichi.jp/english/articles/20261226/p2g/00m/0bu/005000c",
+    "source_name": "The Mainichi",
+    "materiality_max": 91,
+    "newest_source_at": "2026-12-26T01:45:11Z",
     "prior_coverage": {
       "has_run": false,
       "latest_run": null,
       "latest_decision": null,
       "data_pool_present": false
     },
-    "surfaced_at": "2026-12-14T15:13:32Z",
-    "updated_at": "2026-12-14T15:13:32Z",
-    "decay_at": "2026-12-15T22:47:16Z",
+    "surfaced_at": "2026-12-26T02:09:40Z",
+    "updated_at": "2026-12-26T02:09:40Z",
+    "decay_at": "2026-12-27T13:45:11Z",
     "status": "live",
     "promoted_signal_id": null
   }
