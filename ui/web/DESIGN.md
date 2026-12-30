@@ -511,11 +511,13 @@ Changes to it are code — they ride the normal code-PR review (CLAUDE.md §28).
 
 Beside an open theme: every listed company in it, run through the investor's own framework. The owner asked for it on 2026-12-30: a right panel, the simplest and most intuitive there can be, that can go full screen, with a funnel ("i like funnel view").
 
-- **The funnel is the panel.** One row per point of the framework, in the framework's own order and with its own numbers. Point 13 (sector, then names) comes first because everything is counted from it. Point 2 (adoption) is one answer for the whole theme, so its row states it and has no bar.
+- **The funnel is the panel.** One row per point of the framework, in the framework's own order and with its own numbers. The market comes before all of them. Point 13 (sector, then names) is next because everything is counted from it. Point 2 (adoption) is one answer for the whole theme, so its row states it and has no bar.
 - A row says four things: the point, its setting, how many are left (the bar, centred, so the rows together draw a funnel) and how many it dropped. A step that is off keeps its place and its level, and shows a thin line, no number.
 - **Everything is set where it is read.** The switch in the row turns a step on and off, and the level in the row can be typed over; the counts follow every key. No popup and no settings page.
+- **The market is one choice, for every theme** (the owner, 2026-12-30: "US companies, global, so we can go market by market"). It starts on all of them. A company belongs to one market: its home market, wherever its shares trade, so TSMC is Taiwan. The provider's country is the legal seat, so a member of the S&P 500, which takes only companies run from the US, is US whatever its seat (Eaton is registered in Ireland). A theme with nobody in the chosen market says so and never shows another market in its place. A new market needs no new control: it gets a row once its companies are in the data.
 - **An open step is a picture of its own companies, and the picture is the control.** The kind of picture follows the kind of question (the owner, 2026-12-30: "find the best visualization which allows me to easily select"):
   - a number: a small bar chart of the companies that reach the step, with the level as a handle on it. What the handle passes turns grey while it moves. The keyboard moves the same handle.
+  - the market: one ring and one bar per market, and only one can be on.
   - sectors and suppliers: one tick and one bar per group; the heading ticks a whole side.
   - governance and guidance, which have answers and no scale: one tile per answer, with its count.
   - adoption: the hype curve. It is read, not set.
