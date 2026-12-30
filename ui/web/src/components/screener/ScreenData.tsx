@@ -65,5 +65,5 @@ function Says({ c, check }: { c: ScreenCompany; check: Check }) {
   if (check.key === 'earnings' && c.loss_making) return <span>Loses money</span>
   if (!source || value === null) return <span>{c.covered ? 'No number' : 'Outside our numbers'}</span>
   const name = (from: SourceId) => (from === 'filing' && c.filing ? <a href={c.filing.url} target="_blank" rel="noreferrer">Filing ↗</a> : SOURCE_NAME[from])
-  return <span><b>{check.say(value)}</b> {name(source.from)}, {day(source.at)}{source.other !== undefined && <> <span aria-hidden>·</span> <b>{check.say(source.other)}</b> {name(otherSource(check.key, source.from))}, {day(source.other_at!)}</>}</span>
+  return <span><b>{check.say(value)}</b> {name(source.from)}, {day(source.at)}{source.other !== undefined && source.other_at !== undefined && <> <span aria-hidden>·</span> <b>{check.say(source.other)}</b> {name(otherSource(check.key, source.from))}, {day(source.other_at)}</>}</span>
 }

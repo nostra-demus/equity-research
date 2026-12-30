@@ -58,11 +58,13 @@ export async function zipLines(file: string, wanted: RegExp, line: (text: string
 /** The same for a table: the first line names the columns, and each row comes as the wanted ones, in the order asked. */
 export async function zipTable(file: string, wanted: RegExp, separator: string, columns: string[], row: (...values: string[]) => void, check?: () => void): Promise<void> {
   let places: number[] | null = null
+  let last = 0
   await zipLines(file, wanted, (text) => {
     const cells = text.split(separator)
-    if (places) { if (cells.length > Math.max(...places)) row(...places.map((i) => cells[i])); return }
+    if (places) { if (cells.length > last) row(...places.map((i) => cells[i])); return }
     const names = cells.map((name) => name.replace(/^\u00ef\u00bb\u00bf/, '').trim().toUpperCase()) // a file can open with a byte-order mark
     places = columns.map((name) => names.indexOf(name))
     if (places.includes(-1)) throw new Error('The columns of the SEC file have changed.')
+    last = Math.max(...places)
   }, check)
 }

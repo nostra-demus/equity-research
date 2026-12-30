@@ -157,9 +157,10 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
     const change = take('price', yearChange(line, r('price'), r('perf52w')), r('perf52w'), 'finviz', true)
     // The funds' shares at today's price, against the whole company's. That also holds where one US share stands for
     // several of the company's own. Two listed classes are two lines for the funds and one company here, so not then.
-    const held = line?.funds && group.length === 1 && price !== null && cap !== null && cap > 0 && splitIn(line.last[1], price) === 1 ? line.funds * price / (cap * 1e6) * 100 : null
+    const reports = market?.funds
+    const held = reports && line?.funds && group.length === 1 && price !== null && cap !== null && cap > 0 && splitIn(line.last[1], price) === 1 ? line.funds * price / (cap * 1e6) * 100 : null
     // Lent-out shares are reported twice, so a little over 100 is real. Far over it, the two do not belong together.
-    const funds = take('owners', held !== null && held <= 130 ? { value: held, at: market!.funds!.end } : null, r('instOwn'), 'finviz', !!market?.funds && now - Date.parse(market.funds.end) < FRESH_FUNDS_MS)
+    const funds = take('owners', reports && held && held <= 130 ? { value: held, at: reports.end } : null, r('instOwn'), 'finviz', !!reports && now - Date.parse(reports.end) < FRESH_FUNDS_MS)
     // A rank needs one measure for the whole industry. Banks file their sales after interest, Finviz counts it all.
     const sales = take('sales', own(book?.sales && book.sales / 1e6), cap !== null && ps !== null && ps > 0 ? { value: cap / ps, at: r('PS')!.at } : null, 'finviz')
     // A property trust writes down buildings that keep their value, so its P/E says little. No P/E is shown.
