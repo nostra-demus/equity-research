@@ -1,8 +1,9 @@
 {
   "schema_version": 1,
-  "note": "How each firm's own words translate to our five phases. A placement that is not itself a hype-cycle chart names one step here (scale + scale_step), and the validator refuses it if its phase or position differs. Changing a step moves themes without any new evidence, so it is a reviewed code change, never part of a board refresh. Only `investor_mood` and `story_against_data` can show a trough: a survey of how many companies use something says how far it has come, never that people are disappointed in it.",
+  "note": "How each firm's own words translate to our five phases. A placement that is not itself a hype-cycle chart names one step here (scale + scale_step), and the validator refuses it if its phase or position differs. Changing a step moves themes without any new evidence, so it is a reviewed code change, never part of a board refresh. Only `investor_mood`, `story_against_data` and `stated_judgement` can show a trough: a survey of how many companies use something says how far it has come, never that people are disappointed in it.",
   "scales": {
     "adoption_steps": {
+      "scale_note": "Scored in five steps, from first experiments to fully rolled out. Testing lands late in the Trigger, piloting at the Peak and scaling on the Slope. It measures use, not mood, so it cannot show a Trough.",
       "used_for": "Five-step adoption scores, as in McKinsey's Technology Trends Outlook.",
       "steps": {
         "frontier": { "means": "Mostly unproven; few organisations invest in it.", "phase": "innovation_trigger", "position": "early" },
@@ -13,6 +14,7 @@
       }
     },
     "adopter_groups": {
+      "scale_note": "Groups technologies by who uses them. Innovators sit in the Trigger, early adopters at the Peak, the early majority on the Slope and the late majority on the Plateau. It cannot show a Trough.",
       "used_for": "The innovators-to-late-majority curve, as in InfoQ's trends reports.",
       "steps": {
         "innovators": { "means": "Only the first few users.", "phase": "innovation_trigger", "position": "mid" },
@@ -22,6 +24,7 @@
       }
     },
     "share_using": {
+      "scale_note": "A survey share: how many already get the result or use it at scale. Under 2.5% is the Trigger, up to 16% the Peak, up to 50% the Slope, and above that the Plateau. It cannot show a Trough.",
       "used_for": "Surveys that give the share of the target market using something at scale or getting its result. Trying it or planning it does not count. The cut-offs are the standard adopter groups: 2.5%, 16%, 50% and 84%.",
       "steps": {
         "under_2_5_percent": { "means": "Innovators only.", "phase": "innovation_trigger", "position": "late" },
@@ -32,6 +35,7 @@
       }
     },
     "maturity_steps": {
+      "scale_note": "Rates industrial technologies in five steps. 'Years out' sits in the Trigger, 'coming up' at the Peak, 'nearing maturity' on the Slope and 'fairly mature' on the Plateau. It cannot show a Trough.",
       "used_for": "Five-step maturity ratings, as in IoT Analytics' industrial technology ranking.",
       "steps": {
         "far_on_the_horizon": { "means": "Not usable for years.", "phase": "innovation_trigger", "position": "early" },
@@ -42,6 +46,7 @@
       }
     },
     "years_to_value": {
+      "scale_note": "Says how long until wide business value. More than five years is the Trigger, two to five years the Peak, and under two years the start of the Slope. It cannot show a Trough.",
       "used_for": "Firms that say how long until wide business value, as in Forrester's emerging technologies list.",
       "steps": {
         "over_5_years": { "means": "More than five years away.", "phase": "innovation_trigger", "position": "mid" },
@@ -50,6 +55,7 @@
       }
     },
     "radar_rings": {
+      "scale_note": "A radar with rings. 'Hold' and 'assess' sit in the Trigger, 'trial' at the Peak and 'adopt' on the Slope. It cannot show a Trough.",
       "used_for": "Technology radars with adopt, trial, assess and hold rings, where hold means watch.",
       "steps": {
         "hold": { "means": "Put it on the watch list.", "phase": "innovation_trigger", "position": "early" },
@@ -59,6 +65,7 @@
       }
     },
     "investor_mood": {
+      "scale_note": "Shows how many investors hold the trade or name the worry. Few is the Trigger, a top answer is the Peak, a fall by half or more is the Trough, and coming back into favour is the Slope.",
       "used_for": "Investor surveys and holdings data: how many investors hold the trade, or name the worry.",
       "steps": {
         "other_way": { "means": "Investors lean the other way.", "phase": "innovation_trigger", "position": "early" },
@@ -77,6 +84,7 @@
       }
     },
     "story_against_data": {
+      "scale_note": "Tests the story against figures. Not in the data yet is the Trigger, no longer clearly supported is past the Peak, contradicted is the Trough, and long settled is the Plateau.",
       "used_for": "Official or company data that tests whether a story is true.",
       "steps": {
         "not_in_data_yet": { "means": "The data do not show it yet.", "phase": "innovation_trigger", "position": "mid" },
@@ -85,6 +93,21 @@
         "data_against": { "means": "A widely told story the latest data contradict.", "phase": "trough_of_disillusionment", "position": "early" },
         "data_confirm": { "means": "Once doubted, now visible in the data.", "phase": "slope_of_enlightenment", "position": "mid" },
         "long_settled": { "means": "Visible in the data for years and not disputed.", "phase": "plateau_of_productivity", "position": "mid" }
+      }
+    },
+    "stated_judgement": {
+      "scale_note": "The author says in words how far the story has run. 'Only beginning' sits in the Trigger, 'ahead of itself' at the Peak, 'let down' in the Trough, 'working and spreading' on the Slope and 'settled fact' on the Plateau.",
+      "used_for": "A named expert, or a research body, that says in its own words how far a story has run. Agreeing or disagreeing with the story is not enough. The row must quote the words.",
+      "steps": {
+        "years_away": { "means": "Real, but years from mattering.", "phase": "innovation_trigger", "position": "mid" },
+        "only_beginning": { "means": "It has started, and most of it is still ahead.", "phase": "innovation_trigger", "position": "late" },
+        "ahead_of_itself": { "means": "Excitement, spending or prices have run ahead of what it delivers.", "phase": "peak_of_inflated_expectations", "position": "mid" },
+        "peak_passed": { "means": "The high point is behind it and doubts are spreading.", "phase": "peak_of_inflated_expectations", "position": "late" },
+        "let_down": { "means": "It has disappointed: the promise or the trade has broken.", "phase": "trough_of_disillusionment", "position": "mid" },
+        "near_the_low": { "means": "It has fallen far enough that little hope is left in it.", "phase": "trough_of_disillusionment", "position": "late" },
+        "turning_up": { "means": "The first firm evidence has arrived after the doubts.", "phase": "slope_of_enlightenment", "position": "early" },
+        "working_and_spreading": { "means": "It works and is spreading, with real limits left.", "phase": "slope_of_enlightenment", "position": "mid" },
+        "settled_fact": { "means": "The argument is over; it is part of normal life.", "phase": "plateau_of_productivity", "position": "early" }
       }
     }
   }

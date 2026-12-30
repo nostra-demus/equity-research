@@ -297,39 +297,48 @@ in the pane, then the companies the sources name inside that theme.
   phase by phase. Hover and keyboard focus show the same tooltip, and nothing depends on it: "Themes by
   phase" and the Gartner reference table repeat every mark in words, with links and dates.
 - **Our own hype cycle.** When any theme's place is `combined`, the board is our own hype cycle: each
-  place is a best guess the publish gate worked out from what several firms publish, plus our own
-  reading (`frameworks/screener/THEME_BOARD.md` §7). The screen shows that result and never works it
+  place is a best guess the publish gate worked out from what organisations and named experts publish,
+  plus our own reading (`frameworks/screener/THEME_BOARD.md` §7). The screen shows that result and never works it
   out again (`src/lib/hypeReadings.ts`, `HypeReadings.tsx`). A tag in the heading of both views says in
   three words that it is ours and not Gartner's (`OWN_HYPE_CYCLE_TAG`); no paragraph says it. What each mark means:
-  - *A marker's look says how sure its place is*: solid = the firms agree, ring = they differ (`mixed`
-    and `split`), dashed ring = one firm or none places it. Fill and line carry it, never colour alone,
+  - *A marker's look says how sure its place is*: solid = the sources agree, ring = they differ (`mixed`
+    and `split`), dashed ring = one or none places it. Fill and line carry it, never colour alone,
     and the legend lists only the looks on show, each with its count of themes. What a look is measured
     by is its key's tooltip.
-  - *The range is a thick stretch of the curve itself* (`hypeRangePath`), from the earliest to the
-    latest vote, drawn under the thin line. It follows the curve and is never a straight line across
+  - *The range is a thick stretch of the curve itself* (`hypeRangePath`), where the middle half
+    of the votes fall, drawn under the thin line. It follows the curve and is never a straight line across
     it. All themes' ranges at once would lie on top of each other on one curve, so the all-themes view
     draws the range of the theme under the pointer or the keyboard focus only; one theme's own section
     always draws its own. A theme whose votes share one place has no stretch. The words say "vote",
-    not "reading", for the range: a firm with several readings votes with its middle one, so one of
-    its readings can sit outside the stretch, and the tooltip of the range's key says so (`HYPE_VOTE_RULE`).
-  - *Every firm reading is a dot under the place it lands on* (all-themes view): a diamond was drawn on
-    the firm's own hype-cycle chart, a round dot was translated from the firm's own scale. Pointing at
-    a theme lights the readings it was worked out from. Dots are not tab stops (there can be a hundred);
+    not "reading", for the range: a quarter of the votes lie before the stretch and a quarter after it, and
+    a source with several readings votes with its middle one. The tooltip of the range's key says how the
+    vote works (`HYPE_VOTE_RULE`).
+  - *Every reading is a dot under the place it lands on* (all-themes view): a diamond was drawn on
+    its own hype-cycle chart, a round dot was translated from its own scale or words. Pointing at
+    a theme lights the readings it was worked out from. Dots are not tab stops (there are hundreds);
     the folded table of all readings names each one, so nothing depends on pointing at a dot.
-  - *The strip* (`HypeRangeStrip`): the curve's 15 places in five groups of three, tinted from the
-    earliest to the latest vote, with the best guess as the one tall, solid cell. It stands beside every
+  - *The strip* (`HypeRangeStrip`): the curve's 15 places in five groups of three, tinted where the
+    middle half of the votes fall, with the best guess as the one tall, solid cell. It stands beside every
     theme in "Themes by phase", so a range never depends on hover.
   - *The curve in miniature* (`HypeMiniCurve`): the theme page's top card. The curve, a faint band over
     the theme's phase, the stretch of the votes and one dot at the best guess, drawn with the big
     drawing's own geometry so the dot sits where the marker sits below. Beside it: the phase and place
-    in words, and the agreement chip (or "Our inference" when no firm places the theme).
-  - *One theme's section* names who puts the theme where in a row under the curve (firms as solid dots,
-    our own reading hollow, each a tab stop with the firm's own words), then a table with one row per
-    reading: the firm, what it was describing, its own words, where that lands on our curve, and where
-    it was read. A copy hosted by someone else reads "reported by <source>, unverified". Our own reading
-    is the last row. The voting rule is not printed under the table: it is the tooltip of the range's key.
-  - "Where the readings come from" shows the firms as chips with their count of readings; the
-    publications and the full list of readings are folded (`<details>`), because the picture is the
+    in words, and the agreement chip (or "Our inference" when nobody places the theme).
+  - *One theme's section* names who puts the theme where in a row under the curve (others as solid dots,
+    our own reading hollow, each a tab stop with their own words), then a table with one row per
+    reading: who, what they were describing, their own words, where that lands on our curve, and where
+    it was read. The table is in two groups, organisations and people, each with its count, and a person's
+    role stands under the name. Above it stands the real count ("11 organisations, 5 people"); a theme below
+    the floor of 10 and 5 wears the tag "Fewer than our 10 and 5" there, with where we looked as its tooltip,
+    and says what it is short of in "Themes by phase" ("4 of 5 people"). A copy hosted by someone else reads
+    "reported by <source>, unverified". Our own reading is the last row. The voting rule is not printed under the table: it is the tooltip of the range's key.
+  - *Two small marks on a row, words in a box so they never rest on colour*: "Disagrees" (this reading argues
+    against the theme) and "Moved it" (this vote moved the theme at the last refresh).
+  - *What moved*: a theme whose place changed at the last refresh wears "Moved from the peak, early" beside
+    its agreement chip and, unboxed, in "Themes by phase", with who moved it as the tooltip. The next refresh clears it.
+    It never appears in the top card, which stays short.
+  - "Where the readings come from" shows who was read as chips with their count of readings, organisations
+    and people apart, those with the most first and the rest folded; the publications and the full list of readings are folded (`<details>`), because the picture is the
     answer and the tables are the proof. The board's own note on how the readings were gathered opens
     the first fold.
 - **Price outlook.** The second angle of a board that has no hype cycle (`PriceOutlook.tsx`, data in
