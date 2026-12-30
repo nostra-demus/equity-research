@@ -11,7 +11,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { readFeed } from './feed'
 import { barsPrograms } from './sources/approved-domains'
-import { readExchangeRequests, type ExchangeRequests } from './exchange-requests'
+import { outboundHosts, readExchangeRequests, type ExchangeRequests, type OutboundHosts } from './exchange-requests'
 
 const HEALTH_FILE = 'news-source-health.json'
 
@@ -125,6 +125,7 @@ export interface SourcesReport {
   }
   sources: SourceRow[]
   exchange_requests: ExchangeRequests // every request really sent to an exchange that forbids programs, by address
+  outbound_hosts: OutboundHosts // every host the engine asked since it started, so a missing one is told from a missing count
 }
 
 const MS_H = 3_600_000
@@ -164,6 +165,7 @@ export function buildSourcesReport(repoRoot: string, stateDir: string, opts: { n
     coverage: { connection_coverage_pct: 0, groups: [], critical_gaps: [], repair_active: 0 },
     sources: [],
     exchange_requests: { since: null, requests: [] },
+    outbound_hosts: outboundHosts(),
   }
   try {
     // 1. roster — every RSS feed (by source_name) + the fixed JSON-adapter sources
@@ -335,6 +337,7 @@ export function buildSourcesReport(repoRoot: string, stateDir: string, opts: { n
       },
       sources: rows,
       exchange_requests: sent,
+      outbound_hosts: outboundHosts(),
     }
   } catch {
     return empty
