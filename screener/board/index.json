@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T06:28:14Z",
+  "generated_at": "2026-12-30T06:49:02Z",
   "inbox": [
     {
       "inbox_id": "INB-20261230-048",
@@ -800,6 +800,55 @@
           "name": "Velaris Therapeutics, Inc.",
           "ticker": null,
           "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-295",
+      "headline": "Rs 11,740 cr F&O shocker! Cupid crashes 23% to record its worst day since listing. What lies ahead?",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/rs-7650-cr-gone-cupid-shares-crash-15-after-fo-entry-is-the-200-rally-in-2026-over/articleshow/137159613.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T05:38:02Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Cupid crashed 23% following an Rs 11,740 crore F&O shocker, marking its worst day since listing.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Cupid crashed 23% following an Rs 11,740 crore F&O shocker, marking its worst day since listing.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": -1,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Cupid",
+          "ticker": null,
+          "listing_country": "IN"
         }
       ],
       "size_bucket": "small",
@@ -1704,6 +1753,110 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261230-298",
+      "headline": "Naver-Dunamu merger blocked over stablecoin monopoly fears",
+      "headline_en": null,
+      "url": "https://www.koreaherald.com/article/10984366",
+      "source_name": "The Korea Herald — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T06:32:37Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Korean regulators have blocked the Naver–Dunamu merger over fears of a stablecoin monopoly; the headline gives no deal value, so the financial size is unknown.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 93,
+      "triage_reason": "Korean regulators have blocked the Naver–Dunamu merger over fears of a stablecoin monopoly; the headline gives no deal value, so the financial size is unknown.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Naver",
+          "ticker": "035420",
+          "listing_country": "KR"
+        },
+        {
+          "name": "Dunamu",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-282",
+      "headline": "Tesla Bans Cybercab Resales Under Threat Of A $50,000 Fine",
+      "headline_en": null,
+      "url": "https://www.carscoops.com/2359696/tesla-cybercab-resale-ban/",
+      "source_name": "Carscoops",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T06:03:15Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Tesla is imposing a $50,000 fine on Cybercab resales, which may impact secondary market liquidity and brand perception.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 93,
+      "triage_reason": "Tesla is imposing a $50,000 fine on Cybercab resales, which may impact secondary market liquidity and brand perception.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tesla",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261230-213",
       "headline": "China Curbs ‘Cash-for-Clunkers’ Subsidy, Showing Stimulus Limits",
       "headline_en": null,
@@ -1842,158 +1995,6 @@
           "name": "Dunamu",
           "ticker": null,
           "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-196",
-      "headline": "Kingdom Holding sells foreign stakes valued at SAR 7.7bn",
-      "headline_en": null,
-      "url": "https://english.mubasher.info/news/21595642/Kingdom-Holding-sells-foreign-stakes-valued-at-SAR-7-7bn",
-      "source_name": "Mubasher — Saudi Tadawul (TDWL) News, English",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T04:26:02Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Kingdom Holding has divested foreign assets valued at SAR 7.7bn, impacting its liquidity and portfolio composition.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "Kingdom Holding has divested foreign assets valued at SAR 7.7bn, impacting its liquidity and portfolio composition.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Kingdom Holding",
-          "ticker": null,
-          "listing_country": "SA"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-132",
-      "headline": "Watchdog rejects Naver Financial-Dunamu merger over competition concerns",
-      "headline_en": null,
-      "url": "https://en.yna.co.kr/view/AEN20261230003500320",
-      "source_name": "Yonhap News Agency — All News (English)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T03:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "South Korean regulators blocked the merger between Naver Financial and Dunamu, preventing a significant consolidation in the fintech sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "South Korean regulators blocked the merger between Naver Financial and Dunamu, preventing a significant consolidation in the fintech sector.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Naver Financial",
-          "ticker": null,
-          "listing_country": "KR"
-        },
-        {
-          "name": "Dunamu",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-056",
-      "headline": "SBI stock drops 2% as digital banking outage raises concerns",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/markets/stocks/news/sbi-shares-fall-2-after-digital-banking-outage/articleshow/137155029.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T00:38:40Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "SBI stock dropped 2% following a digital banking outage, highlighting operational and reputational risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "SBI stock dropped 2% following a digital banking outage, highlighting operational and reputational risk.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "State Bank of India",
-          "ticker": null,
-          "listing_country": "IN"
         }
       ],
       "size_bucket": "large",
@@ -328812,75 +328813,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-336e9c9e4e5f",
-      "idea_version": "IDEAV-489c75bb09251bd5",
-      "idea_version_started_at": "2026-12-28T19:28:38Z",
-      "ticker": "AYTU",
-      "company": "Aytu BioPharma, Inc.",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The filing of a 15-12G indicates the company is terminating the registration of its securities, signaling a potential delisting or significant distress.",
-      "why_now": "The filing was processed on 2026-12-28, creating an immediate liquidity and solvency risk for shareholders.",
-      "conviction": 85,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 75,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 18,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-a8555b824507"
-      ],
-      "primary_source_event_id": "EVT-a8555b824507",
-      "source_headlines": [
-        "15-12G - AYTU BIOPHARMA, INC (0001385818) (Filer)"
-      ],
-      "source_headline": "15-12G - AYTU BIOPHARMA, INC (0001385818) (Filer)",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/1385818/000110465926140921/0001104659-26-140921-index.htm",
-      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-28T18:46:09Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-28T19:28:38Z",
-      "updated_at": "2026-12-28T19:28:38Z",
-      "decay_at": "2026-12-30T06:46:09Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-021cb7d43110",
       "idea_version": "IDEAV-1e334ab2a315ab8f",
       "idea_version_started_at": "2026-12-29T01:37:30Z",
@@ -332811,6 +332743,75 @@
       "promoted_signal_id": null,
       "feedback": null,
       "stale": false
+    },
+    {
+      "idea_id": "IDEA-336e9c9e4e5f",
+      "idea_version": "IDEAV-489c75bb09251bd5",
+      "idea_version_started_at": "2026-12-28T19:28:38Z",
+      "ticker": "AYTU",
+      "company": "Aytu BioPharma, Inc.",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The filing of a 15-12G indicates the company is terminating the registration of its securities, signaling a potential delisting or significant distress.",
+      "why_now": "The filing was processed on 2026-12-28, creating an immediate liquidity and solvency risk for shareholders.",
+      "conviction": 85,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 75,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 18,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-a8555b824507"
+      ],
+      "primary_source_event_id": "EVT-a8555b824507",
+      "source_headlines": [
+        "15-12G - AYTU BIOPHARMA, INC (0001385818) (Filer)"
+      ],
+      "source_headline": "15-12G - AYTU BIOPHARMA, INC (0001385818) (Filer)",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1385818/000110465926140921/0001104659-26-140921-index.htm",
+      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-28T18:46:09Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-28T19:28:38Z",
+      "updated_at": "2026-12-28T19:28:38Z",
+      "decay_at": "2026-12-30T06:46:09Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
     },
     {
       "idea_id": "IDEA-b19df79a9ea4",
@@ -336904,9 +336905,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 554,
+    "total_count": 555,
     "shown_count": 497,
-    "hidden_count": 57,
+    "hidden_count": 58,
     "side_counts": {
       "long": {
         "total_count": 280,
@@ -336914,9 +336915,9 @@
         "hidden_count": 30
       },
       "short": {
-        "total_count": 277,
+        "total_count": 278,
         "shown_count": 250,
-        "hidden_count": 27
+        "hidden_count": 28
       }
     },
     "retention": {
@@ -336935,6 +336936,78 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-336e9c9e4e5f",
+        "idea_version": "IDEAV-489c75bb09251bd5",
+        "idea_version_started_at": "2026-12-28T19:28:38Z",
+        "ticker": "AYTU",
+        "company": "Aytu BioPharma, Inc.",
+        "exchange": "NASDAQ",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The filing of a 15-12G indicates the company is terminating the registration of its securities, signaling a potential delisting or significant distress.",
+        "why_now": "The filing was processed on 2026-12-28, creating an immediate liquidity and solvency risk for shareholders.",
+        "conviction": 85,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 75,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 18,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "balance_sheet_survival",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-a8555b824507"
+        ],
+        "primary_source_event_id": "EVT-a8555b824507",
+        "source_headlines": [
+          "15-12G - AYTU BIOPHARMA, INC (0001385818) (Filer)"
+        ],
+        "source_headline": "15-12G - AYTU BIOPHARMA, INC (0001385818) (Filer)",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1385818/000110465926140921/0001104659-26-140921-index.htm",
+        "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-28T18:46:09Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-28T19:28:38Z",
+        "updated_at": "2026-12-28T19:28:38Z",
+        "decay_at": "2026-12-30T06:46:09Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-30T06:46:09Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-1d17bed4cb54",
         "idea_version": "IDEAV-ec6e9b1ca49eb878",
@@ -373795,85 +373868,12 @@
         "archived_at": "2026-12-13T17:13:10Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-173af2945d4d",
-        "idea_version": "IDEAV-bff7ba3096d963e1",
-        "idea_version_started_at": "2026-12-10T19:10:06Z",
-        "ticker": "MEI",
-        "company": "Methode Electronics",
-        "exchange": "NYSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company cut its annual adjusted EBITDA outlook, reflecting significant margin pressure and operational headwinds.",
-        "why_now": "The guidance cut was announced on 2026-12-10.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 67,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-e1c027eb310c"
-        ],
-        "primary_source_event_id": "EVT-e1c027eb310c",
-        "source_headlines": [
-          "Methode Electronics Cuts Annual Adj. EBITDA Outlook; Shares Plunge In Overnight Trading"
-        ],
-        "source_headline": "Methode Electronics Cuts Annual Adj. EBITDA Outlook; Shares Plunge In Overnight Trading",
-        "source_url": "https://www.nasdaq.com/articles/methode-electronics-cuts-annual-adj-ebitda-outlook-shares-plunge-overnight-trading",
-        "source_name": "Nasdaq",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-10T06:25:49Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-10T04:24:24Z",
-        "updated_at": "2026-12-10T19:10:06Z",
-        "decay_at": "2026-12-11T18:25:49Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-13T06:51:35Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3779,
-    "live_count": 59,
+    "live_count": 58,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -373892,9 +373892,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 5874,
-    "news_picked_today": 418,
-    "news_dropped_today": 4060
+    "news_seen_today": 9282,
+    "news_picked_today": 435,
+    "news_dropped_today": 4787
   },
   "book_momentum": {
     "live_count": 8,
