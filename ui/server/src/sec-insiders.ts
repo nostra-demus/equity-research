@@ -108,9 +108,10 @@ export function insiderTrades({ sets, tickers }: SecInsiders, now: number): Map<
   for (const [ticker, cik] of tickers) { companies.set(ticker, [...companies.get(ticker) ?? [], cik]); listed.add(String(cik)) }
   // Or the list has only the new number, and trades of before are under the old one, which is on no list now.
   const gone = new Set(sets.flatMap((s) => Object.entries(s.companies).flatMap(([cik, c]) => (c.as && !listed.has(cik) && (c.bought || c.sold || c.open) ? c.as.split(' ') : []))))
+  const doubted = new Set(tickers.flatMap(([ticker, cik]) => (gone.has(ticker) ? [cik] : []))) // with all its share classes
   for (const [ticker, ciks] of companies) {
     const reports = sets.flatMap((s) => ciks.flatMap((cik) => s.companies[cik] ?? []))
-    if (!reports.length || gone.has(ticker)) continue
+    if (!reports.length || ciks.some((cik) => doubted.has(cik))) continue
     const fixed = reports.flatMap((r) => r.fixed ?? [])
     const taken = (code: string, [who, , filed]: Trade) => fixed.some(([by, corrects, shows]) => !shows.includes(code) && (corrects === null || corrects === filed) && share(by, who))
     const inYear = (all: Trade[]) => all.filter(([, day]) => day > from)

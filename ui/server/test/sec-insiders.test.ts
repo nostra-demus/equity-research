@@ -63,7 +63,7 @@ try {
     assert.equal(told({ 1: { open: [[[9], on, on]] } }), undefined, 'a purchase without a price'); assert.equal(told({ 1: { open: [[[9], on, on]], bought: [[[8], day, on]] } }), undefined, 'one or two'); assert.deepEqual(told({ 1: { open: [[[9], on, on]], bought: [[[9], day, on]] } }), [1, 0])
     // A number that is on no list now, with trades under the same ticker.
     const old = { 77: { as: 'X XB', bought: [[[9], '2025-11-05', '2025-11-06']] } }
-    assert.equal(told({ 1: {} }, undefined, old), undefined, 'they can be the same company’s'); assert.deepEqual(told({ 1: {} }, [['X', 1], ['Y', 77]], old), [0, 0], 'another company, which wrote the wrong ticker'); assert.deepEqual(told({ 1: {} }, undefined, { 77: { as: 'X' } }), [0, 0])
+    assert.equal(told({ 1: {} }, undefined, old), undefined, 'they can be the same company’s'); assert.equal(told({ 1: {} }, [['XC', 1], ['XB', 1], ['X', 1]], { 77: { ...old[77], as: 'XB' } }), undefined, 'nor by its other class'); assert.deepEqual(told({ 1: {} }, [['X', 1], ['Y', 77]], old), [0, 0], 'another company, which wrote the wrong ticker'); assert.deepEqual(told({ 1: {} }, undefined, { 77: { as: 'X' } }), [0, 0])
   }
 
   // 4. The reader: four quarters, a year.
