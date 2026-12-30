@@ -37,7 +37,7 @@ export function FinvizCompanyData({ ticker, company }: { ticker: string; company
       {!snapshot ? <p role="status">{error || read?.error ? 'Saved data unavailable.' : !read ? 'Loading saved data…'
         : !read.rows.length ? 'Company absent from the current universe.'
           : read.refreshing ? 'Collection in progress…' : 'This view has not been collected yet.'}</p> : <>
-        <p className="model-dialog__meta">Retrieved {new Date(snapshot.retrieved_at).toLocaleString()}{Date.now() - Date.parse(snapshot.retrieved_at) >= FINVIZ_DATA_REFRESH_MS ? read?.error ? ' · last copy' : ' · refresh due' : ''}<br />Third-party data · unverified · quotes delayed</p>
+        <p className="model-dialog__meta">Retrieved {new Date(snapshot.retrieved_at).toLocaleString()}{Date.now() - Date.parse(snapshot.retrieved_at) >= FINVIZ_DATA_REFRESH_MS ? read?.closed ? ' · last copy' : ' · refresh due' : ''}<br />Third-party data · unverified · quotes delayed</p>
         <dl className="model-dialog__fields">{fields.map(([key, value]) => {
           const field = finvizField(key)
           return <div key={key}><dt>{field.label}</dt><dd>{typeof value === 'number' || value === null ? number(value) : value}{value !== null && field.unit && <small>{field.unit}</small>}</dd></div>

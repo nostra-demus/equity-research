@@ -5,6 +5,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { Readable } from 'node:stream'
 import { pipeline } from 'node:stream/promises'
+import { setTimeout as pause } from 'node:timers/promises'
 import { providerDeployPending } from './deploy-barrier'
 
 // One way to read the free files an official source publishes for a whole market: the SEC's (filing-facts.ts,
@@ -76,12 +77,13 @@ export function createSourceStore<T extends { retrieved_at: string }>(file: stri
   collect: (sec: Source, now: number, last: T | null, keep: (part: T) => Promise<void>) => Promise<T>
 }, deps: SourceDeps = {}) {
   const now = deps.now ?? Date.now
-  const wait = deps.wait ?? ((ms) => new Promise<void>((resolve) => { setTimeout(resolve, ms).unref() }))
   let saved: T | null = null
   let loaded: Promise<void> | null = null
   let pending: Promise<void> | null = null
   let nextAt = 0
   const closing = new AbortController()
+  // Cut off by a shutdown like a request: close() waits for the read, and nothing else may be left to keep the process up.
+  const wait = deps.wait ?? ((ms: number) => pause(ms, undefined, { ref: false, signal: closing.signal }).catch(() => {}))
   let closed = false
   let timer: ReturnType<typeof setInterval> | null = null
   const load = () => loaded ??= (async () => {

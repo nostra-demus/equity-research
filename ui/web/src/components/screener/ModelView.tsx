@@ -106,6 +106,8 @@ export function ModelView() {
     return () => { alive = false; controller?.abort(); clearInterval(timer); window.removeEventListener('focus', tick); document.removeEventListener('visibilitychange', tick) }
   }, [priceCompanies])
   const eventCoverage = read?.events
+  // A closed source is a fact with a line of its own, so it never hides a failure of something else.
+  const failure = error || (read?.closed ? null : read?.error || read?.data?.error) || eventCoverage?.error
   const retryable = read?.engine?.status !== 'running' && (read?.engine?.status === 'blocked' || !!read?.engine?.failed_reports)
   const runEngine = async () => {
     setStartingEngine(true); setError(null)
@@ -131,9 +133,10 @@ export function ModelView() {
     </div>
     {read?.engine?.error && <p role="alert">{read.engine.error}</p>}
     {!!read?.rows.length && read.rows.every((row) => row.signals === null) && <p role="status">Event coverage unavailable · signals unscored.</p>}
-    {(error || read?.error || read?.data?.error || eventCoverage?.error) && <div className="model__error" role="alert"><span>{error || read?.error || read?.data?.error || eventCoverage?.error}{(read?.error || read?.data?.error) && read?.next_refresh_at && ` Retry after ${date(read.next_refresh_at)}.`}</span>
+    {read?.closed && <p role="status">{read.error}</p>}
+    {failure && <div className="model__error" role="alert"><span>{failure}{(read?.error || read?.data?.error) && read?.next_refresh_at && ` Retry after ${date(read.next_refresh_at)}.`}</span>
       {read?.error?.startsWith('Model updated.') ? <button type="button" onClick={() => window.location.reload()}>Reload</button>
-        : !(read?.closed && !error && !eventCoverage?.error) && <button type="button" disabled={loading} onClick={() => void refresh()}>Retry</button>}</div>}
+        : <button type="button" disabled={loading} onClick={() => void refresh()}>Retry</button>}</div>}
     {priceError && !!shown.length && <p role="status">Price feed unavailable · saved prices shown.</p>}
     <details className="model__rules"><summary>Data & coverage</summary>
       <p>{read?.closed ? 'Finviz is no longer read: its companies, prices and data are the last copy, each with its own date.' : 'Finviz universe and company data refresh in the background. Free Finviz prices are delayed.'} Visible prices use the existing CNBC feed every {MODEL_PRICE_REFRESH_MS / 1000}s, with its market timestamp and delivery status.</p>

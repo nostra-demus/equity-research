@@ -27,6 +27,8 @@ export interface FinvizDataRead {
   source_url: string
   refreshing: boolean
   error: string | null
+  /** Set once the source may not be read any more: what is here is the last copy, and no newer one will come. */
+  closed?: true
   fields?: Record<string, { label: string; unit: string }> // Unit catalog for engine/export consumers.
   rows: { ticker: string; company: string; views: FinvizData }[]
 }

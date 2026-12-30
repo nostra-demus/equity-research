@@ -39,7 +39,7 @@ try {
     const app = Fastify(); const universe = registerUniverseModel(app, root, root, ''); await app.ready()
     const grid = (await app.inject({ url: '/api/screener/universe-model', headers: { 'x-nostra-model': MODEL_CLIENT_VERSION } })).json()
     assert.equal(grid.error, FINVIZ_CLOSED); assert.equal(grid.closed, true)
-    assert.equal((await app.inject('/api/screener/universe-model/data?ticker=CO&company=Company%20Inc')).json().error, FINVIZ_CLOSED)
+    const data = (await app.inject('/api/screener/universe-model/data?ticker=CO&company=Company%20Inc')).json(); assert.deepEqual([data.error, data.closed], [FINVIZ_CLOSED, true])
     const companies = await universe.companies(); await universe.price('CO')
     if (root === dir) assert.deepEqual([companies.closed, companies.rows.length], [true, 1])
     else assert.deepEqual([companies.rows, companies.failed], [[], { retry_at: null }], 'with nothing saved it says so, and promises no next try')

@@ -492,7 +492,7 @@ export function registerUniverseModel(app: FastifyInstance, stateDir: string, ro
       .map((row) => ({ ticker: row.ticker, company: row.company, views: row.finviz ?? {} }))
     const keys = new Set(rows.flatMap((row) => Object.values(row.views).flatMap((view) => view
       ? [...Object.keys(view.text), ...Object.keys(view.numbers), ...(view.range52w ? ['range52w.low', 'range52w.high'] : [])] : [])))
-    return { source_url: UNIVERSE_URL, refreshing: read.refreshing || !!read.data?.refreshing, error: read.error || read.data?.error || null,
+    return { source_url: UNIVERSE_URL, refreshing: read.refreshing || !!read.data?.refreshing, error: read.error || read.data?.error || null, ...(read.closed ? { closed: true as const } : {}),
       fields: Object.fromEntries([...keys].map((key) => [key, finvizField(key)])), rows }
   })
   app.addHook('onClose', async () => { await engine.close(); await model.close() })
