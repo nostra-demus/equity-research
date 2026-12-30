@@ -490,7 +490,7 @@ export function registerUniverseModel(app: FastifyInstance, stateDir: string, ro
       if (!read.complete) return { rows: [], news_days: null, failed: read.error && !read.refreshing ? { retry_at: read.next_refresh_at } : null }
       const observed = events(read.rows.map(({ finviz: _data, ...row }) => row))
       const data = new Map(read.rows.map((row) => [row.ticker, row.finviz]))
-      return { rows: observed.rows.map((row) => ({ ...row, finviz: data.get(row.ticker), adverse: observed.adverse(row) })), news_days: observed.events?.archive_days || null, failed: null }
+      return { rows: observed.rows.map((row) => ({ ...row, finviz: data.get(row.ticker), window: observed.window(row) })), news_days: observed.events?.archive_days || null, failed: null }
     },
   }
 }
