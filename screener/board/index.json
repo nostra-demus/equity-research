@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T10:02:07Z",
+  "generated_at": "2026-12-30T10:10:58Z",
   "inbox": [
     {
       "inbox_id": "INB-20261230-478",
@@ -191,6 +191,111 @@
           "name": "Lufax",
           "ticker": "06623",
           "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-497",
+      "headline": "Yes Bank board approves ₹53,180 crore SMBC capital infusion; Open offer price at ₹22.1 apiece",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/yes-bank-share-price-board-approves-53180-crore-smbc-capital-infusion-open-offer-rate-promoter-stake-target-structure-20062888.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T10:01:28Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "The board approved a ₹53,180 crore (about $6 billion) capital infusion from SMBC, which strengthens the bank's capital but triggers an open offer at ₹22.1 per share that dilutes existing holders.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The board approved a ₹53,180 crore (about $6 billion) capital infusion from SMBC, which strengthens the bank's capital but triggers an open offer at ₹22.1 per share that dilutes existing holders.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 82,
+      "rank_factors": {
+        "materiality": 82,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 3,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capital_actions",
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Yes Bank",
+          "ticker": "YESBANK",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-502",
+      "headline": "Sumitomo Mitsui to Take Control of Yes Bank in $5.7 Billion Deal",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-30/sumitomo-mitsui-to-take-control-of-yes-bank-in-5-7-billion-deal",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T10:00:32Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Sumitomo Mitsui is to take control of Yes Bank in a $5.7 billion deal, a named deal value.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Sumitomo Mitsui is to take control of Yes Bank in a $5.7 billion deal, a named deal value.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 88,
+      "rank_factors": {
+        "materiality": 88,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna",
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Yes Bank",
+          "ticker": "YESBANK",
+          "listing_country": "IN"
+        },
+        {
+          "name": "Sumitomo Mitsui Financial Group",
+          "ticker": "SMFG",
+          "listing_country": "JP"
         }
       ],
       "size_bucket": "mid",
@@ -1746,6 +1851,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261230-496",
+      "headline": "CHI ECO LAND MT (08507): VOLUNTARY ANNOUNCEMENT - FRAMEWORK AGREEMENT IN RELATION TO POSSIBLE ACQUISITION",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/gem/2026/1230/2026123000852.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-30T09:57:00Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "A framework agreement for a possible acquisition is an early, non-binding step with no deal value stated in the headline.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "A framework agreement for a possible acquisition is an early, non-binding step with no deal value stated in the headline.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 58,
+      "rank_factors": {
+        "materiality": 58,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 12,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "CHI ECO LAND MT",
+          "ticker": "08507",
+          "listing_country": "HK"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261230-446",
       "headline": "HI SUN TECH (00818): SUPPLEMENTAL ANNOUNCEMENT DISCLOSEABLE TRANSACTION AMENDMENTS TO TERMS OF SHARE OPTIONS GRANTED AND THE FINTECH GLOBAL SHARE INCENTIVE SCHEME",
       "headline_en": null,
@@ -1841,159 +1995,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-001",
-      "headline": "CHINA FEIHE (06186): RESIGNATION OF PRESIDENT",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123000071.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-29T23:54:00Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "The president of China Feihe has resigned, which is a significant management change.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "The president of China Feihe has resigned, which is a significant management change.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "executive_exit",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "executive_exit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "China Feihe",
-          "ticker": "06186",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-003",
-      "headline": "CHINA SANDI (00910): CONNECTED TRANSACTION PROPOSED RESTRUCTURING INVOLVING, INTER ALIA, (1) AMENDMENTS TO THE TERMS AND CONDITIONS OF THE EXISTING CONVERTIBLE BONDS; AND (2) ISSUE OF NEW CONVERTIBLE BONDS UNDER SPECIFIC MANDATE; AND (3) PROPOSED RIGHTS ISSUE ON THE BASIS OF THREE (3) RIGHTS SHARES FOR EVERY ONE (1) EXISTING SHARE HELD ON THE RECORD DATE ON A FULLY UNDERWRITTEN BASIS; AND RESUMPTION OF TRADING",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123000009.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-29T22:12:00Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "China Sandi announced a complex restructuring involving convertible bonds and a rights issue.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "China Sandi announced a complex restructuring involving convertible bonds and a rights issue.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "restructuring_layoffs",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "restructuring_layoffs",
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "China Sandi",
-          "ticker": "00910",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-476",
-      "headline": "Samsung SDI to take full ownership of U.S. battery JV with Stellantis",
-      "headline_en": null,
-      "url": "https://en.yna.co.kr/view/AEN20261230008400320",
-      "source_name": "Yonhap News Agency — All News (English)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T09:31:53Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Samsung SDI is taking full ownership of its U.S. battery joint venture with Stellantis, a significant strategic consolidation of its manufacturing footprint.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Samsung SDI is taking full ownership of its U.S. battery joint venture with Stellantis, a significant strategic consolidation of its manufacturing footprint.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Samsung SDI",
-          "ticker": null,
-          "listing_country": "KR"
-        },
-        {
-          "name": "Stellantis",
-          "ticker": null,
-          "listing_country": "NL"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -373813,9 +373814,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 17108,
-    "news_picked_today": 782,
-    "news_dropped_today": 9245
+    "news_seen_today": 17207,
+    "news_picked_today": 806,
+    "news_dropped_today": 9317
   },
   "book_momentum": {
     "live_count": 8,
