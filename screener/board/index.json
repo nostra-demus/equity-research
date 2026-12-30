@@ -1,6 +1,56 @@
 {
-  "generated_at": "2026-12-30T14:39:22Z",
+  "generated_at": "2026-12-30T14:46:17Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261230-706",
+      "headline": "YUZHOU GROUP (01628): INSIDE INFORMATION (1) UPDATE ON THE LIQUIDITY OF THE GROUP (2) UPDATE ON THE DEBT RESTRUCTURING",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123001769.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-30T14:30:00Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Yuzhou Group, a distressed property developer, updated its liquidity position and debt restructuring talks in an inside-information filing, which signals ongoing default-related stress; no figures are given in the headline.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Yuzhou Group, a distressed property developer, updated its liquidity position and debt restructuring talks in an inside-information filing, which signals ongoing default-related stress; no figures are given in the headline.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 78,
+      "rank_factors": {
+        "materiality": 78,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress",
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Yuzhou Group",
+          "ticker": "01628",
+          "listing_country": "HK"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261230-705",
       "headline": "S. DRAGON (08493): INSIDE INFORMATION (1) KEY FINDINGS OF THE INTERNAL CONTROL REVIEW; AND (2) CONTINUED SUSPENSION OF TRADING",
@@ -1958,60 +2008,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-461",
-      "headline": "SK Hynix to Buy About $7 Billion of Equipment From ASML",
-      "headline_en": null,
-      "url": "https://www.wsj.com/business/deals/sk-hynix-to-buy-about-7-billion-of-equipment-from-asml-ce538762?mod=rss_markets_main",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T09:31:00Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "SK Hynix announced a $7 billion equipment purchase from ASML, representing a major capital expenditure commitment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "SK Hynix announced a $7 billion equipment purchase from ASML, representing a major capital expenditure commitment.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SK Hynix",
-          "ticker": null,
-          "listing_country": "KR"
-        },
-        {
-          "name": "ASML",
-          "ticker": null,
-          "listing_country": "NL"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -373553,9 +373549,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 20003,
-    "news_picked_today": 1307,
-    "news_dropped_today": 11471
+    "news_seen_today": 20051,
+    "news_picked_today": 1315,
+    "news_dropped_today": 11487
   },
   "book_momentum": {
     "live_count": 8,
