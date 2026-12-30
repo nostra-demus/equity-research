@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T05:39:56Z",
+  "generated_at": "2026-12-30T06:04:56Z",
   "inbox": [
     {
       "inbox_id": "INB-20261230-048",
@@ -857,6 +857,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261230-215",
+      "headline": "Dixon Tech Shares Take A 12% Hit, Abandoned HKC Deal Raises Growth Concerns",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/dixon-tech-shares-take-a-12-hit-abandoned-hkc-deal-raises-growth-concerns",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T05:20:42Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Dixon shares fell 12% after an abandoned HKC deal, which raises doubt about its growth plan; the headline gives no deal value.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "Dixon shares fell 12% after an abandoned HKC deal, which raises doubt about its growth plan; the headline gives no deal value.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 62,
+      "rank_factors": {
+        "materiality": 62,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 8,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Dixon Technologies",
+          "ticker": "DIXON",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261230-138",
       "headline": "South Korea Blocks Naver’s Takeover of Top Crypto Exchange",
       "headline_en": null,
@@ -1099,6 +1148,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-216",
+      "headline": "ONGC Raises US Capital Commitment To $50,000, Eyes Stronger Overseas Energy Footprint",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/ongc-raises-us-capital-commitment-to-50000-eyes-stronger-overseas-energy-footprint",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T05:09:11Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "ONGC raised its US capital commitment to $50,000, but the headline does not state the unit (likely thousands, i.e. $50 million), so the size cannot be confirmed.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "ONGC raised its US capital commitment to $50,000, but the headline does not state the unit (likely thousands, i.e. $50 million), so the size cannot be confirmed.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 58,
+      "rank_factors": {
+        "materiality": 58,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 12,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ONGC",
+          "ticker": "ONGC",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1854,135 +1952,31 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261230-162",
-      "headline": "Dixon Tech shares crash 10% after terminating JV with HKC; firm set to go solo",
+      "inbox_id": "INB-20261230-214",
+      "headline": "Ashok Leyland completes merger of Hinduja Leyland Finance with NDL Ventures",
       "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/markets/stocks/news/dixon-tech-shares-in-focus-after-terminating-jv-with-hkc-firm-set-to-go-solo/articleshow/137157330.cms",
-      "source_name": "The Economic Times",
+      "url": "https://www.thehindubusinessline.com/companies/ashok-leyland-completes-merger-of-hinduja-leyland-finance-with-ndl-ventures/article71871406.ece",
+      "source_name": "The Hindu BusinessLine",
       "input_nature": "news_headline",
-      "found_at": "2026-12-30T03:32:54Z",
+      "found_at": "2026-12-30T05:48:22Z",
       "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Dixon Technologies terminated a joint venture with HKC, impacting its operational strategy and causing a 10% share price decline.",
+      "prelim_note": "Ashok Leyland completed a merger of Hinduja Leyland Finance with NDL Ventures; the headline gives no deal value or stake change, so the financial effect cannot be sized.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 90,
-      "triage_reason": "Dixon Technologies terminated a joint venture with HKC, impacting its operational strategy and causing a 10% share price decline.",
+      "triage_reason": "Ashok Leyland completed a merger of Hinduja Leyland Finance with NDL Ventures; the headline gives no deal value or stake change, so the financial effect cannot be sized.",
       "region": "IN",
       "relevance": "material",
-      "materiality_pre_score": 75,
+      "materiality_pre_score": 52,
       "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "operations",
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Dixon Technologies",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-108",
-      "headline": "Hyundai and Kia settle with 50 states and DC over engine fire risk",
-      "headline_en": null,
-      "url": "https://gulfnews.com/auto/news/hyundai-and-kia-settle-with-50-states-and-dc-over-engine-fire-risk-1.500799983",
-      "source_name": "Gulf News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T01:57:49Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Hyundai and Kia have reached a settlement with 50 US states and DC regarding engine fire risks, resolving a major legal liability.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "Hyundai and Kia have reached a settlement with 50 US states and DC regarding engine fire risks, resolving a major legal liability.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 72,
-      "rank_factors": {
-        "materiality": 72,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Hyundai Motor Company",
-          "ticker": "005380",
-          "listing_country": "KR"
-        },
-        {
-          "name": "Kia Corporation",
-          "ticker": "000270",
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-096",
-      "headline": "Dixon Technologies Shares In Focus After HKC Joint Venture Deal Falls Through",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/markets/dixon-technologies-shares-in-focus-after-hkc-joint-venture-deal-falls-through-12528476#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T01:52:59Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "The termination of a joint venture deal with HKC impacts Dixon Technologies' expansion strategy and operational outlook.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "The termination of a joint venture deal with HKC impacts Dixon Technologies' expansion strategy and operational outlook.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
+        "materiality": 52,
         "source_tier": 0,
         "scope": 5,
         "event": 9,
         "size": 1,
         "recency": 5,
-        "materiality_label_floor": 5,
+        "materiality_label_floor": 18,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "multi_name",
@@ -1992,13 +1986,13 @@
       },
       "event_types": [
         "mna",
-        "operations"
+        "capital_actions"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Dixon Technologies",
-          "ticker": null,
+          "name": "Ashok Leyland",
+          "ticker": "ASHOKLEY",
           "listing_country": "IN"
         }
       ],
@@ -374041,9 +374035,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2560,
-    "news_picked_today": 334,
-    "news_dropped_today": 2205
+    "news_seen_today": 4252,
+    "news_picked_today": 337,
+    "news_dropped_today": 2970
   },
   "book_momentum": {
     "live_count": 8,
