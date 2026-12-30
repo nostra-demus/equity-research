@@ -1,6 +1,104 @@
 {
-  "generated_at": "2026-12-30T12:14:51Z",
+  "generated_at": "2026-12-30T12:22:53Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261230-628",
+      "headline": "FAMEGLOW (03774): JOINT ANNOUNCEMENT (1) CLOSE OF THE UNCONDITIONAL MANDATORY CASH OFFER BY OCTAL CAPITAL LIMITED AND GET NICE SECURITIES LIMITED FOR AND ON BEHALF OF SHENG ZHAN INTERNATIONAL LIMITED TO ACQUIRE ALL THE ISSUED SHARES OF FAMEGLOW HOLDINGS LIMITED (OTHER THAN THOSE ALREADY OWNED BY THE OFFEROR, MR. MAN AND PARTIES ACTING IN CONCERT WITH ANY OF THEM); (2) RESULTS OF THE OFFER; (3) SETTLEMENT OF THE OFFER; (4) PUBLIC FLOAT OF THE COMPANY; (5) RESIGNATION OF DIRECT",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123001387.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-30T12:13:00Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Completion of a mandatory cash offer and subsequent changes in board composition represent a major change in ownership and control.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Completion of a mandatory cash offer and subsequent changes in board composition represent a major change in ownership and control.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "FAMEGLOW HOLDINGS LIMITED",
+          "ticker": "03774",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-629",
+      "headline": "XIANGYU B2803 (05486): Settlement of Tender Offer by Xiangyu Investment (BVI) Co., Ltd. to purchase for cash of the U.S.$300,000,000 5.3 per cent. Guaranteed Bonds due 2028",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123001379.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-30T12:12:00Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Settlement of a tender offer for $300 million in bonds impacts the company's capital structure and debt obligations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Settlement of a tender offer for $300 million in bonds impacts the company's capital structure and debt obligations.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "debt_credit",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "XIANGYU B2803",
+          "ticker": "05486",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261230-573",
       "headline": "ITC NEOCLOUD (00199): SUPPLEMENTAL ANNOUNCEMENT RELATING TO DISCLOSEABLE TRANSACTION REGARDING THE ACQUISITION OF 80% EQUITY INTEREST IN AN ARTIFICIAL INTELLIGENCE COMPUTING SERVICE COMPANY HOLDING 26 DELIVERED HIGH PERFORMANCE SERVERS AND RMB648.96 MILLION CUSTOMER CONTRACTS; AND TERMINATION OF DISCLOSEABLE TRANSACTION",
@@ -387,6 +485,60 @@
           "name": "SK Hynix",
           "ticker": null,
           "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-635",
+      "headline": "SK Hynix To Spend $6.9 Billion on ASML Equipment as AI Chip Demand Surges",
+      "headline_en": null,
+      "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64499236/sk-hynix-to-spend-6-9-billion-on-asml-equipment-as-ai-chip-demand-surges",
+      "source_name": "Benzinga",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T12:11:43Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "SK Hynix is committing $6.9 billion to purchase ASML equipment to expand AI chip capacity.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SK Hynix is committing $6.9 billion to purchase ASML equipment to expand AI chip capacity.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SK Hynix",
+          "ticker": null,
+          "listing_country": "KR"
+        },
+        {
+          "name": "ASML",
+          "ticker": null,
+          "listing_country": null
         }
       ],
       "size_bucket": "mega",
@@ -1850,158 +2002,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-173",
-      "headline": "Middle East conflict: Projectile hits tanker at Saudi Aramco's Jazan refinery",
-      "headline_en": null,
-      "url": "https://www.thenationalnews.com/news/mena/2026/12/30/live-saudi-aramco-jazan-tanker-hit/",
-      "source_name": "The National — All News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T03:54:28Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "A projectile hit a tanker at Saudi Aramco's Jazan refinery, representing a significant security and supply chain risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "A projectile hit a tanker at Saudi Aramco's Jazan refinery, representing a significant security and supply chain risk.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Saudi Aramco",
-          "ticker": null,
-          "listing_country": "SA"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-137",
-      "headline": "Physicswallah to acquire 65.85% stake in SmartSchool Education in ₹169-crore deal",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/news/education/physicswallah-to-acquire-6585-stake-in-smartschool-education-in-169-crore-deal/article71870455.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T03:07:05Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Physicswallah is acquiring a 65.85% stake in SmartSchool Education for ₹169 crore.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Physicswallah is acquiring a 65.85% stake in SmartSchool Education for ₹169 crore.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Physicswallah",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "SmartSchool Education",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-130",
-      "headline": "Bukit Sembawang buys Lee Rubber Kallang site at S$1 billion total land cost",
-      "headline_en": null,
-      "url": "https://www.businesstimes.com.sg/property/bukit-sembawang-buys-lee-rubber-kallang-site-s1-billion-total-land-cost",
-      "source_name": "The Business Times (Singapore)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T02:32:58Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Bukit Sembawang Estates acquired a land site for S$1 billion, a significant capital commitment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Bukit Sembawang Estates acquired a land site for S$1 billion, a significant capital commitment.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Bukit Sembawang Estates",
-          "ticker": null,
-          "listing_country": "SG"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -329737,77 +329737,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-05912cd9fdd0",
-      "idea_version": "IDEAV-4d4932bb805db728",
-      "idea_version_started_at": "2026-12-29T01:37:30Z",
-      "ticker": "WULF",
-      "company": "TeraWulf Inc.",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "TeraWulf's subsidiary completed a massive $5.25 billion senior secured notes offering, significantly extending liquidity and capital access for infrastructure buildouts.",
-      "why_now": "The debt financing completion was announced on December 29, 2026.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 60,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-3bd3e324f6a1"
-      ],
-      "primary_source_event_id": "EVT-3bd3e324f6a1",
-      "source_headlines": [
-        "TeraWulf Subsidiary Raylan Finance Completes $5.25 billion Senior Secured Notes Offering"
-      ],
-      "source_headline": "TeraWulf Subsidiary Raylan Finance Completes $5.25 billion Senior Secured Notes Offering",
-      "source_url": "https://www.nasdaq.com/articles/terawulf-subsidiary-raylan-finance-completes-525-billion-senior-secured-notes-offering",
-      "source_name": "Nasdaq",
-      "materiality_max": 94,
-      "newest_source_at": "2026-12-29T00:18:30Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-29T01:37:30Z",
-      "updated_at": "2026-12-29T01:37:30Z",
-      "decay_at": "2026-12-30T12:18:30Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-9a8245c32e89",
       "idea_version": "IDEAV-9624ff456f1794ce",
       "idea_version_started_at": "2026-12-30T02:13:34Z",
@@ -334387,6 +334316,77 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-05912cd9fdd0",
+      "idea_version": "IDEAV-4d4932bb805db728",
+      "idea_version_started_at": "2026-12-29T01:37:30Z",
+      "ticker": "WULF",
+      "company": "TeraWulf Inc.",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "TeraWulf's subsidiary completed a massive $5.25 billion senior secured notes offering, significantly extending liquidity and capital access for infrastructure buildouts.",
+      "why_now": "The debt financing completion was announced on December 29, 2026.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 60,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-3bd3e324f6a1"
+      ],
+      "primary_source_event_id": "EVT-3bd3e324f6a1",
+      "source_headlines": [
+        "TeraWulf Subsidiary Raylan Finance Completes $5.25 billion Senior Secured Notes Offering"
+      ],
+      "source_headline": "TeraWulf Subsidiary Raylan Finance Completes $5.25 billion Senior Secured Notes Offering",
+      "source_url": "https://www.nasdaq.com/articles/terawulf-subsidiary-raylan-finance-completes-525-billion-senior-secured-notes-offering",
+      "source_name": "Nasdaq",
+      "materiality_max": 94,
+      "newest_source_at": "2026-12-29T00:18:30Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-29T01:37:30Z",
+      "updated_at": "2026-12-29T01:37:30Z",
+      "decay_at": "2026-12-30T12:18:30Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-47d6ca173e9c",
       "idea_version": "IDEAV-12de008e4affb669",
       "idea_version_started_at": "2026-12-28T01:32:22Z",
@@ -336695,14 +336695,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 541,
+    "total_count": 542,
     "shown_count": 497,
-    "hidden_count": 44,
+    "hidden_count": 45,
     "side_counts": {
       "long": {
-        "total_count": 268,
+        "total_count": 269,
         "shown_count": 250,
-        "hidden_count": 18
+        "hidden_count": 19
       },
       "short": {
         "total_count": 276,
@@ -336726,6 +336726,80 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-05912cd9fdd0",
+        "idea_version": "IDEAV-4d4932bb805db728",
+        "idea_version_started_at": "2026-12-29T01:37:30Z",
+        "ticker": "WULF",
+        "company": "TeraWulf Inc.",
+        "exchange": "NASDAQ",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "TeraWulf's subsidiary completed a massive $5.25 billion senior secured notes offering, significantly extending liquidity and capital access for infrastructure buildouts.",
+        "why_now": "The debt financing completion was announced on December 29, 2026.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 60,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "priced-in risk",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "priced",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-3bd3e324f6a1"
+        ],
+        "primary_source_event_id": "EVT-3bd3e324f6a1",
+        "source_headlines": [
+          "TeraWulf Subsidiary Raylan Finance Completes $5.25 billion Senior Secured Notes Offering"
+        ],
+        "source_headline": "TeraWulf Subsidiary Raylan Finance Completes $5.25 billion Senior Secured Notes Offering",
+        "source_url": "https://www.nasdaq.com/articles/terawulf-subsidiary-raylan-finance-completes-525-billion-senior-secured-notes-offering",
+        "source_name": "Nasdaq",
+        "materiality_max": 94,
+        "newest_source_at": "2026-12-29T00:18:30Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-29T01:37:30Z",
+        "updated_at": "2026-12-29T01:37:30Z",
+        "decay_at": "2026-12-30T12:18:30Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-30T12:18:30Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-2c8697fc45c7",
         "idea_version": "IDEAV-29d697ce61fceb83",
@@ -367043,80 +367117,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-2ab582426bb4",
-        "idea_version": "IDEAV-2abd7d4c73cbbf3d",
-        "idea_version_started_at": "2026-12-16T02:32:06Z",
-        "ticker": "MIN",
-        "company": "Mineral Resources",
-        "exchange": "ASX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Redeeming US$750 million of high-yield 9.25% notes substantially reduces annual interest expense and deleverages the balance sheet.",
-        "why_now": "Official ASX regulatory filing published on December 16, 2026.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-d33a83423af7"
-        ],
-        "primary_source_event_id": "EVT-d33a83423af7",
-        "source_headlines": [
-          "MIN: MinRes redeems US$750 million 9.25% Notes"
-        ],
-        "source_headline": "MIN: MinRes redeems US$750 million 9.25% Notes",
-        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.MIN?key=2924-03175384-6A1360823",
-        "source_name": "ASX (Australia Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-16T01:36:37Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-16T02:32:06Z",
-        "updated_at": "2026-12-16T02:32:06Z",
-        "decay_at": "2026-12-17T13:36:37Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-19T01:58:31Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-c60431da8fec",
         "idea_version": "IDEAV-d70404ee43d08006",
         "idea_version_started_at": "2026-12-16T02:32:06Z",
@@ -373665,7 +373665,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3793,
-    "live_count": 69,
+    "live_count": 68,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
