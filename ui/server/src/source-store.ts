@@ -129,7 +129,6 @@ export function createSourceStore<T extends { retrieved_at: string; full_at?: st
   let pending: Promise<void> | null = null
   let nextAt = 0
   let fullAt: string | null = null
-  let whole = false
   let since: string | null = null
   let step: string | null = null
   let asked = 0
@@ -144,7 +143,7 @@ export function createSourceStore<T extends { retrieved_at: string; full_at?: st
   const load = () => loaded ??= (async () => {
     try {
       const value: unknown = JSON.parse(await fs.readFile(file, 'utf8'))
-      if (spec.valid(value)) { saved = value; whole = value.retrieved_at !== UNFINISHED; fullAt = value.full_at ?? (whole ? value.retrieved_at : null); nextAt = Date.parse(value.retrieved_at) + spec.every }
+      if (spec.valid(value)) { saved = value; fullAt = value.full_at ?? (value.retrieved_at === UNFINISHED ? null : value.retrieved_at); nextAt = Date.parse(value.retrieved_at) + spec.every }
     } catch { /* First use, or a damaged file: read it again from the SEC. */ }
   })()
   const time = (ms: number) => new Date(ms).toISOString()
@@ -190,9 +189,9 @@ export function createSourceStore<T extends { retrieved_at: string; full_at?: st
     try {
       const value = await spec.collect(sec, now(), saved, unfinished)
       if (before && spec.size(value) < before.size * THIN) { if (saved !== before.value) await unfinished(before.value); throw new Error('far fewer companies than the last time.') }
-      if (missing.length) { await unfinished(value); whole = false; again(missing.join(' ')); return }
+      if (missing.length) { await unfinished(value); again(missing.join(' ')); return }
       await save(value)
-      fullAt = value.retrieved_at; whole = true; error = null; failures = 0
+      fullAt = value.retrieved_at; error = null; failures = 0
       nextAt = now() + spec.every
       for (const left of await fs.readdir(path.dirname(file)).catch(() => [])) if (left.startsWith(`${path.basename(file)}.`) && left.endsWith('.part')) await drop(path.join(path.dirname(file), left))
     } catch (e) {
@@ -211,7 +210,7 @@ export function createSourceStore<T extends { retrieved_at: string; full_at?: st
     /** Where the reading stands, for a screen that says so. */
     status(): SourceStatus {
       return { state: pending ? 'reading' : error ? (missing.length ? 'partly' : 'failed') : fullAt ? 'read' : 'waiting',
-        step: pending ? step ?? (asked ? `file ${asked}` : null) : null, since, read_at: fullAt, whole, error, retry_at: pending || !nextAt ? null : time(Math.max(nextAt, now())), every_hours: spec.every / 3_600_000,
+        step: pending ? step ?? (asked ? `file ${asked}` : null) : null, since, read_at: fullAt, whole: !!saved && saved.retrieved_at !== UNFINISHED, error, retry_at: pending || !nextAt ? null : time(Math.max(nextAt, now())), every_hours: spec.every / 3_600_000,
         holds: saved && (spec.holds?.(saved) ?? { companies: spec.size(saved), of: null, left_out: {}, days: {} }) }
     },
     /** Look once a minute whether the next read is due, so the first person to open the screen has numbers. */
