@@ -5,8 +5,8 @@
 // place is. One theme's own section passes `currentId`: that theme is then the one filled, larger marker
 // with a "This theme" label above it, and every other theme is a plain hollow marker that opens it.
 //
-// A place the board worked out from several firms (`combined`) also has a range, the earliest and the
-// latest vote. It is drawn as a thick stretch of the curve itself: always for the pointed-out theme, and
+// A place the board worked out from several sources (`combined`) also has a range: where the middle half of
+// the votes fall. It is drawn as a thick stretch of the curve itself: always for the pointed-out theme, and
 // for the theme under the pointer or the keyboard focus in the all-themes view (all of them at once would
 // lie on top of each other on one curve). Under the curve, one theme's section names who puts the theme
 // where, phase by phase; the all-themes view draws every firm reading as a dot under the place it lands on
@@ -32,8 +32,8 @@ const STACK_GAP = 32 // SVG units between stacked theme markers (the plot never 
 const MARKER_CLEAR = 22 // SVG units kept clear above the highest marker
 const PIN_CLEAR = 74 // SVG units kept clear above the pointed-out marker, for its label
 const CURRENT_STEP = 10 // extra SVG units between the pointed-out marker and the stack under it
-const RUG_PER_ROW = 3 // dots side by side under one place; the peak's three places are too close for more
-const RUG_STEP = 10 // px from one row of dots to the next
+const RUG_PER_ROW = 5 // dots side by side under one place; the peak's three places are too close for more
+const RUG_STEP = 7 // px from one row of dots to the next
 
 interface Tip { title: string; lines: string[]; x: number; y: number }
 /** One entry of the row under the curve in one theme's section: a firm, or us, at the place it reads. */
@@ -96,7 +96,7 @@ export function HypePlot({ board, numbers, tallies, onOpenTheme, currentId, lane
       else byPlace.set(key, { key, phase: reading.phase, position: reading.position, name: firm, own: false, words: [said] })
     }
     const own = theme.hype_cycle.own_reading
-    return [...byPlace.values(), ...(own ? [{ key: 'own', phase: own.phase, position: own.position, name: 'Our own reading', own: true, words: ['One vote among the firms, read from the investor sources'] }] : [])]
+    return [...byPlace.values(), ...(own ? [{ key: 'own', phase: own.phase, position: own.position, name: 'Our own reading', own: true, words: ['One vote, read from the investor sources'] }] : [])]
   }, [current, reference])
 
   // On a pane narrower than the plot the drawing scrolls sideways. Bring the pointed-out marker to the
@@ -124,7 +124,7 @@ export function HypePlot({ board, numbers, tallies, onOpenTheme, currentId, lane
     showTip(el, `${numbers.get(t.theme_id)}. ${t.title}`, [
       `${HYPE_PHASE_LABEL[t.hype_cycle.phase]}, ${t.hype_cycle.position} in the phase`,
       placeBasisWords(t, board),
-      ...(t.hype_cycle.range ? [`Votes run from ${rangeWords(t.hype_cycle.range)}`] : []),
+      ...(t.hype_cycle.range ? [`The middle half of the votes: ${rangeWords(t.hype_cycle.range)}`] : []),
       `Views: ${CONSENSUS_LABEL[t.consensus].toLowerCase()} · ${tallies.get(t.theme_id)?.sources ?? 0} sources`,
     ])
   }
@@ -138,12 +138,12 @@ export function HypePlot({ board, numbers, tallies, onOpenTheme, currentId, lane
   const usedBy = useMemo(() => themesByReading(board.themes), [board.themes])
   const rugRows = Math.max(0, ...rug.map((column) => Math.ceil(column.readings.length / RUG_PER_ROW)))
   const lit = useMemo(() => new Set(board.themes.find((t) => t.theme_id === pointedAt)?.hype_cycle.reading_refs ?? []), [board.themes, pointedAt])
-  const readingTip = (el: Element, { reading, firm }: FirmReading) => {
+  const readingTip = (el: Element, { reading, firm, person }: FirmReading) => {
     const feeds = (usedBy.get(reading.reading_id ?? '') ?? []).map((id) => numbers.get(id)).filter((n) => n !== undefined)
     showTip(el, `${firm}: ${reading.technology}`, [
       reading.stage_in_source ?? slotWords(reading),
       `${HYPE_PHASE_LABEL[reading.phase]}, ${reading.position} in the phase`,
-      `${reading.mapping ? `${HYPE_MAPPING_LABEL[reading.mapping]} · ` : ''}${readFrom(reading, firm)}`,
+      `${reading.mapping ? `${HYPE_MAPPING_LABEL[reading.mapping]} · ` : ''}${readFrom(reading, { firm, person })}`,
       feeds.length > 0 ? `Counts toward theme ${feeds.join(', ')}` : 'No theme uses this reading',
     ])
   }
@@ -158,7 +158,7 @@ export function HypePlot({ board, numbers, tallies, onOpenTheme, currentId, lane
           <div className="hype__plot" style={{ aspectRatio: `${HYPE_BOX.width} / ${height}` }}>
             <svg
               viewBox={`0 ${-lift} ${HYPE_BOX.width} ${height}`} role="img"
-              aria-label={`The hype cycle curve: expectations rise to a peak, fall into a trough, then climb slowly to a plateau.${current ? ` This theme sits in the ${placedIn(current.item.theme)}.` : ''}${current && range ? ` The votes behind it run from ${rangeWords(range)}.` : ''}`}
+              aria-label={`The hype cycle curve: expectations rise to a peak, fall into a trough, then climb slowly to a plateau.${current ? ` This theme sits in the ${placedIn(current.item.theme)}.` : ''}${current && range ? ` The middle half of the votes: ${rangeWords(range)}.` : ''}`}
             >
               {band && <rect className="hype__band" x={hypeX(band[0])} width={hypeX(band[1]) - hypeX(band[0])} y={-lift + 8} height={HYPE_BASELINE_Y + lift - 8} />}
               {HYPE_PHASES.slice(1).map((phase) => (
@@ -201,7 +201,7 @@ export function HypePlot({ board, numbers, tallies, onOpenTheme, currentId, lane
                 <button
                   key={t.theme_id} type="button"
                   className={`hype__marker hype__marker--${currentId ? 'other' : markerLook(t, combined)}`} style={style}
-                  aria-label={`Theme ${n}: ${t.title}. ${placedIn(t)}. ${placeBasisWords(t, board)}.${t.hype_cycle.range ? ` Votes run from ${rangeWords(t.hype_cycle.range)}.` : ''}`}
+                  aria-label={`Theme ${n}: ${t.title}. ${placedIn(t)}. ${placeBasisWords(t, board)}.${t.hype_cycle.range ? ` The middle half of the votes: ${rangeWords(t.hype_cycle.range)}.` : ''}`}
                   onMouseEnter={(e) => themeTip(e.currentTarget, t)} onMouseLeave={hideTip}
                   onFocus={(e) => themeTip(e.currentTarget, t)} onBlur={hideTip}
                   onClick={() => onOpenTheme(t.theme_id)}
@@ -214,7 +214,7 @@ export function HypePlot({ board, numbers, tallies, onOpenTheme, currentId, lane
 
           {lane && voices.length > 0 && (
             <div className="hype__lane hype__lane--firms">
-              <p className="hype__lanelabel">Where each firm puts this theme</p>
+              <p className="hype__lanelabel">Who puts this theme where</p>
               <div className="hype__lanegrid" style={{ gridTemplateColumns: laneColumns }}>
                 <span aria-hidden />
                 {HYPE_PHASES.map((phase) => (
@@ -240,13 +240,13 @@ export function HypePlot({ board, numbers, tallies, onOpenTheme, currentId, lane
           {lane && rug.length > 0 && (
             <div className="hype__lane hype__lane--rug">
               <p className="hype__lanelabel">
-                Every firm reading, under the place it lands on
-                <span className="hype__rugkey"><i className="hype__rugdot hype__rugdot--chart" aria-hidden /> on the firm’s own hype-cycle chart</span>
-                <span className="hype__rugkey"><i className="hype__rugdot" aria-hidden /> translated from the firm’s own scale</span>
+                Every reading, under the place it lands on
+                <span className="hype__rugkey"><i className="hype__rugdot hype__rugdot--chart" aria-hidden /> on its own hype-cycle chart</span>
+                <span className="hype__rugkey"><i className="hype__rugdot" aria-hidden /> translated from its own scale</span>
               </p>
               <div
                 className={lit.size > 0 ? 'hype__rug hype__rug--pointed' : 'hype__rug'} style={{ height: `${rugRows * RUG_STEP}px` }} role="img"
-                aria-label={`${reference.placements.length} firm readings by where they land. ${HYPE_PHASES.map((phase) => `${HYPE_PHASE_LABEL[phase]}: ${reference.placements.filter((p) => p.phase === phase).length}`).join('. ')}. The table of all readings below names each one.`}
+                aria-label={`${reference.placements.length} readings by where they land. ${HYPE_PHASES.map((phase) => `${HYPE_PHASE_LABEL[phase]}: ${reference.placements.filter((p) => p.phase === phase).length}`).join('. ')}. The table of all readings below names each one.`}
               >
                 {rug.map(({ slot, readings }) => (
                   <span key={`${slot.phase}/${slot.position}`} className="hype__rugcol" style={{ left: `${pctX(hypeX(slotT(slot.phase, slot.position)))}%` }}>
