@@ -149,10 +149,9 @@ export function PulseMap({ items, now, onSelect }: { items: FeedItem[]; now: num
             <span className="pulsemap__legend-item">·</span>
             <span>{placed} geograph{placed === 1 ? 'y' : 'ies'} lit</span>
             {hidden > 0 && <span className="pulsemap__legend-item pulsemap__legend-dim">· {hidden} without a location</span>}
-            <span className="pulsemap__legend-item pulsemap__legend-dim">· hover a bloom, click to read</span>
           </div>
         ) : (
-          <div className="pulsemap__legend pulsemap__legend-dim">No located events in this window yet — the map lights up as the scanner reads geographically-placeable news.</div>
+          <div className="pulsemap__legend pulsemap__legend-dim">No located events in this window yet.</div>
         )}
       </div>
     </div>

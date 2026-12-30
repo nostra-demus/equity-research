@@ -22,7 +22,6 @@
   font-size: 10.5px; font-weight: 700; letter-spacing: 0.4px; color: var(--accent-bright);
   background: var(--accent-wash); padding: 2px 7px; border-radius: var(--r-pill);
 }
-.vpg__sub { margin-top: 4px; font-size: 11.5px; line-height: 1.5; color: var(--text-faint); max-width: 62ch; }
 .vpg__headbtns { flex: none; display: flex; gap: 8px; }
 
 /* ---- loading: a skeleton shaped like the content, never a bare spinner (DESIGN.md §4) ---- */
@@ -291,8 +290,7 @@
   font-family: inherit;
 }
 .vpg__reason:focus { outline: none; border-color: var(--accent); }
-.vpg__savefoot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
-.vpg__savenote { font-size: 11px; line-height: 1.45; color: var(--text-faint); }
+.vpg__savefoot { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 8px; }
 .vpg__history { margin-top: 8px; font-size: 11px; color: var(--text-faint); }
 
 /* ---- per-method sub-levers: the ▸ disclosure + typed-field sub-panels ---- */

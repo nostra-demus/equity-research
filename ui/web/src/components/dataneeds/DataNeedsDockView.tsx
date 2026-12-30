@@ -146,9 +146,11 @@ export function DataNeedsPanel({ needs, integrityWarnings, open, searchByNeed, u
       </button>
       {open && (
         <div className="dneeds__body" id="data-needs-call-panel">
+          {/* The caveat is a short tag with the full sentence as its tooltip (DESIGN.md §12, "No paragraph
+              explains the page"). It stays on screen because the header alone could read as a promise. */}
           {needs.length > 0 && (
-            <p className="dneeds__subtitle">
-              Closing these gaps would improve understanding, but evidence can strengthen, weaken, or leave the call unchanged. It never guarantees conviction.
+            <p className="dneeds__subtitle" title="More evidence can strengthen, weaken, or leave the call unchanged. It never guarantees conviction.">
+              Can move the call either way
             </p>
           )}
           {integrityWarnings.length > 0 && (
@@ -313,9 +315,8 @@ export function NeedCard({ need, index, search, upload, canUploadFiling = false,
 
       {!need.built_by && need.filing_required && <div className="dneed__evidence">
         <div className="dneed__label">Add the required filing</div>
-        <p className="dneed__filing-copy">Use the normal company-document lane so the filing keeps its primary-source status.</p>
         {canUploadFiling ? (
-          <button className="dneed__upload-open" onClick={onUploadFiling}>Add filing</button>
+          <button className="dneed__upload-open" title="Uses the normal company-document lane, so the filing keeps its primary-source status." onClick={onUploadFiling}>Add filing</button>
         ) : (
           <span className="dneed__upload-caveat">The standard filing uploader is not available on this host.</span>
         )}
@@ -355,8 +356,7 @@ export function NeedCard({ need, index, search, upload, canUploadFiling = false,
         ) : routed ? (
           <div className="dneed__upload-result" role="status" aria-live="polite">
             <span className="dneed__upload-ok">Uploaded ✓ · Routed with provenance ✓</span>
-            <button className="dneed__read-upload" onClick={onAnalyze}>Read this data</button>
-            <span className="dneed__upload-caveat">Reading decides which checks it actually affects. Nothing reruns automatically.</span>
+            <button className="dneed__read-upload" title="Reading decides which checks it affects. Nothing reruns automatically." onClick={onAnalyze}>Read this data</button>
           </div>
         ) : null}
         {upload?.error && <div className="dneed__upload-error" role="alert">{upload.error}</div>}
@@ -379,7 +379,6 @@ export function NeedCard({ need, index, search, upload, canUploadFiling = false,
                   onChange={(event) => { const file = event.currentTarget.files?.[0]; if (file) onFile(file); event.currentTarget.value = '' }}
                 />
               </label>
-              <span className="dneed__upload-caveat">The file is provenance-checked, then read before any rerun is offered.</span>
             </div>
           ) : (
             <button className="dneed__upload-open" onClick={onToggleUpload}>Upload data</button>

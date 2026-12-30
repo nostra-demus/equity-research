@@ -65,7 +65,7 @@ export function DataCoverage({ coverage, mode }: { coverage: CoverageGroup[]; mo
         )}
       </div>
 
-      {mode === 'guide' && <div className="cov__foot">Put these in the company’s Google Drive folder. This page updates by itself when they arrive.</div>}
+      {mode === 'guide' && <div className="cov__foot">Put these in the company’s Google Drive folder.</div>}
     </div>
   )
 }

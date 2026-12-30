@@ -165,7 +165,7 @@ export function RunChecksMenu({ it }: Props) {
         </button>
       </div>
       <ProviderMiniSelector />
-      {showEst && <span className="evdetail__est">{price && `Past checks: ${price}. `}Stops early when a check says no.</span>}
+      {showEst && price && <span className="evdetail__est" title="A check stops early when a step says no, so it can cost less.">Past checks: {price}</span>}
 
       {open && anchor && createPortal(
         <>
@@ -248,7 +248,6 @@ export function RunChecksMenu({ it }: Props) {
               </>
             )}
 
-            <div className="reportpop__hint">Finished stages are always saved — stopping or a partial run never loses them.</div>
           </div>
         </>,
         document.body,

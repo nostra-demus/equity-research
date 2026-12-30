@@ -280,7 +280,7 @@ function CheckConfirm({ id, headline, starting, onStart, onCancel }: { id: strin
   }, [])
   return (
     <div className="bookrow__confirm" id={id} ref={ref} tabIndex={-1} role="group" aria-label={`Check now: ${headline}`}>
-      <span className="bookrow__ask">Run this idea’s next check now? It is one run on your plan. The idea updates here when it ends.</span>
+      <span className="bookrow__ask">Run this idea’s next check now? It is one run on your plan.</span>
       <ProviderMiniSelector />
       <span className="bookrow__confirmacts">
         <button type="button" className="btn btn--amber bookrow__start" disabled={starting || blocked} title={blocked ? 'The engine is updating or offline. New runs start again when it is back.' : undefined} onClick={onStart}>
@@ -347,7 +347,7 @@ function RecentChecks({ onOpen, onReplay }: { onOpen: (thesisId: string) => void
           <div className="bookempty__icon" aria-hidden="true">◷</div>
           <div className="bookempty__title">No checks yet</div>
           <div className="bookempty__body">
-            Open a news event on the left of the Screener and press “Run the checks”. Every event you run shows up here, grouped by how its next check stands, to reopen any time.
+            Open a news event and press “Run the checks”.
           </div>
         </div>
       </div>

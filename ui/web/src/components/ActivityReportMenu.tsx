@@ -119,7 +119,6 @@ export function ActivityReportMenu({ row, anchor, onClose }: Props) {
                 <span>{it.sub}</span>
               </button>
             ))}
-            <div className="reportpop__hint">each opens with read + Download (PDF · Word · HTML · Markdown)</div>
           </>
         )}
       </div>

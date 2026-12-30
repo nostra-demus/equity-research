@@ -259,7 +259,6 @@ for (const [index, heading] of sectionNames.entries()) {
   prior = position
 }
 assert.match(detailHtml, /Evidence scoped to India · GRID/)
-assert.match(detailHtml, /come from the same slice as the list you opened/)
 assert.match(detailHtml, /Saved evidence — not current/)
 assert.match(detailHtml, /The latest Themes refresh failed/)
 assert.match(detailHtml, /ACME/)
