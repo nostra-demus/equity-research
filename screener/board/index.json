@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T08:21:02Z",
+  "generated_at": "2026-12-30T08:28:06Z",
   "inbox": [
     {
       "inbox_id": "INB-20261230-048",
@@ -100,6 +100,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261230-405",
+      "headline": "Reckitt Settles Most Baby Formula Claims for Up to $425 Million",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-30/reckitt-settles-most-baby-formula-claims-for-up-to-425-million",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T08:16:10Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Reckitt is settling baby formula claims for up to $425 million, a significant financial impact and legal liability resolution.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Reckitt is settling baby formula claims for up to $425 million, a significant financial impact and legal liability resolution.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Reckitt",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261230-398",
       "headline": "Tanker at Aramco refinery struck by projectile, UKMTO says",
       "headline_en": null,
@@ -188,6 +237,55 @@
       "companies": [
         {
           "name": "Patanjali Foods",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-399",
+      "headline": "Honasa Consumer To Acquire 26% Additional Stake In Fang Oral For ₹85 Crore, Expands Premium Personal Care Portfolio",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/honasa-consumer-to-acquire-26-additional-stake-in-fang-oral-for-85-crore-expands-premium-personal-care-portfolio",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T07:38:57Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Honasa Consumer is acquiring an additional 26% stake in Fang Oral for ₹85 crore to expand its portfolio.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Honasa Consumer is acquiring an additional 26% stake in Fang Oral for ₹85 crore to expand its portfolio.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Honasa Consumer",
           "ticker": null,
           "listing_country": "IN"
         }
@@ -1244,6 +1342,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261230-409",
+      "headline": "삼성SDI, 스텔란티스 합작법인 지분 100% 확보",
+      "headline_en": "Samsung SDI secures 100% stake in joint venture with Stellantis",
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=285011",
+      "source_name": "Business Korea — All Articles (CDN)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T08:20:44Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Samsung SDI acquired 100% stake in its joint venture with Stellantis.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "Samsung SDI acquired 100% stake in its joint venture with Stellantis.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Samsung SDI",
+          "ticker": null,
+          "listing_country": "KR"
+        },
+        {
+          "name": "Stellantis",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261230-218",
       "headline": "PhysicsWallah shares jump 5% on SmartSchool acquisition. Why is the edtech firm expanding beyond its core business?",
       "headline_en": null,
@@ -1835,153 +1987,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-337",
-      "headline": "[TSE]Designation of Securities Under Supervision (Examination): Sun* Inc. and 2 Other Issues",
-      "headline_en": null,
-      "url": "https://www.jpx.co.jp/english/news/1021/20261230-24.html",
-      "source_name": "Japan Exchange Group (JPX) — Market News",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-30T07:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "TSE places Sun* Inc. and 2 other issues under examination, a formal exchange step that can lead to delisting; the headline gives no reason or deadline.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "TSE places Sun* Inc. and 2 other issues under examination, a formal exchange step that can lead to delisting; the headline gives no reason or deadline.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 62,
-      "rank_factors": {
-        "materiality": 62,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 8,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Sun* Inc.",
-          "ticker": null,
-          "listing_country": "JP"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-338",
-      "headline": "[TSE]Designation of Securities Under Supervision (Confirmation):SEIWA CHUO HOLDINGS CORPORATION and 3 Other Issue(s)",
-      "headline_en": null,
-      "url": "https://www.jpx.co.jp/english/news/1021/20261230-23.html",
-      "source_name": "Japan Exchange Group (JPX) — Market News",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-30T07:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "TSE confirms its supervision designation for SEIWA CHUO HOLDINGS and 3 other issues, a step that signals delisting risk; the headline gives no reason or deadline.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "TSE confirms its supervision designation for SEIWA CHUO HOLDINGS and 3 other issues, a step that signals delisting risk; the headline gives no reason or deadline.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 68,
-      "rank_factors": {
-        "materiality": 68,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 2,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SEIWA CHUO HOLDINGS CORPORATION",
-          "ticker": null,
-          "listing_country": "JP"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-200",
-      "headline": "SKY BLUE 11 (01010): EXCHANGE NOTICE - TRADING HALT",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123000299.htm",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-30T05:24:00Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Sky Blue 11 has been placed under a trading halt, signaling a significant operational or regulatory event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "Sky Blue 11 has been placed under a trading halt, signaling a significant operational or regulatory event.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Sky Blue 11",
-          "ticker": "01010",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -373800,9 +373805,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 14451,
-    "news_picked_today": 626,
-    "news_dropped_today": 7614
+    "news_seen_today": 14521,
+    "news_picked_today": 640,
+    "news_dropped_today": 7670
   },
   "book_momentum": {
     "live_count": 8,
