@@ -126,8 +126,6 @@ for (const theme of board.themes) {
   assert.ok(counts.paywalled >= 1, 'the fixture keeps a paywalled source, listed and marked')
   assert.equal(counts.notOnBoard, trusted.length - board.sources.length, 'a trusted source the board has no row for is "not read yet", never "read"')
   assert.equal(counts.read + counts.paywalled + counts.noRecentOutlook + counts.unreachable + counts.notOnBoard, counts.listed, 'the counts add up to the list')
-  assert.equal(counts.countedRead + Object.values(counts.apartRead).reduce((n, k) => n + k, 0), counts.read)
-  assert.equal(counts.apartRead.venture_capital, board.sources.filter((s) => s.status === 'read' && s.kind === 'venture_capital').length, 'venture capital is counted apart')
   assert.equal(groups.reduce((n, g) => n + g.read, 0), counts.read)
   const kindOrder = groups.map((g) => SOURCE_KINDS.indexOf(g.kind))
   assert.deepEqual(kindOrder, [...kindOrder].sort((x, y) => x - y))

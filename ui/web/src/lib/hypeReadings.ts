@@ -18,6 +18,13 @@ export const HYPE_AGREEMENT_LABEL: Record<HypeAgreement, string> = {
 
 /** What each word means, in the words of the rule: the curve has 15 places, and the gap is counted between
  *  the earliest and the latest vote, ours included. */
+/** Said in a heading, in three words, wherever our own hype cycle is drawn (THEME_BOARD.md §7: the screen says
+ *  it is not Gartner's chart). */
+export const OWN_HYPE_CYCLE_TAG = 'Our own, not Gartner’s'
+
+/** How a place is worked out. A tooltip on the range's key in both views: the rule is not printed on the page. */
+export const HYPE_VOTE_RULE = 'One vote per firm, plus our own. A firm with several readings votes with its middle one, so a reading can sit outside the range. A firm that drew the theme on its own hype-cycle chart counts twice. The place is where half the votes are reached, never an average.'
+
 export const HYPE_AGREEMENT_MEANING: Record<HypeAgreement, string> = {
   agree: 'The earliest and the latest vote are 3 places apart or fewer, out of 15 on the curve.',
   mixed: 'The earliest and the latest vote are 4 to 6 places apart, out of 15 on the curve.',
@@ -98,12 +105,6 @@ export function readFrom(reading: Pick<HypePlacement, 'evidence' | 'source_name'
   if (reading.evidence === 'gartner_page') return 'Gartner’s own page'
   if (reading.evidence === 'publisher_page') return `${firm}’s own page`
   return `reported by ${reading.source_name}, unverified`
-}
-
-/** "5 readings by 4 firms" / "1 reading by 1 firm". */
-export function readingsCountWords(readings: readonly FirmReading[]): string {
-  const firms = firmsOf(readings).length
-  return `${readings.length} ${readings.length === 1 ? 'reading' : 'readings'} by ${firms} ${firms === 1 ? 'firm' : 'firms'}`
 }
 
 /** How a theme's marker looks in the all-themes view. On our own hype cycle the look says how sure the place

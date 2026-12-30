@@ -18,7 +18,7 @@ function Legend({ middle = false }: { middle?: boolean }) {
       <li><span className="price__key" aria-hidden /> The average over a period</li>
       <li><span className="price__key price__key--point" aria-hidden /> The price at one point in time</li>
       <li><span className="price__key price__key--now" aria-hidden /> The latest price</li>
-      {middle && <li><span className="price__key price__key--middle" aria-hidden /> The middle forecast</li>}
+      {middle && <li><span className="price__key price__key--middle" aria-hidden /> The middle forecast: it mixes periods, so a direction, not a target</li>}
     </ul>
   )
 }
@@ -112,7 +112,7 @@ export function PriceOverview({ board, onOpenTheme }: { board: ThemeBoard; onOpe
       <header className="treader__head">
         <p className="treader__eyebrow">All themes</p>
         <h2 id="price-title">Where prices are heading</h2>
-        <p className="treader__summary">{calls} forecasts for {prices} prices. Each dot is one forecaster’s number compared with the latest price. Dots to the right of the line expect a higher price, dots to the left a lower one.</p>
+        <p className="treader__summary">{calls} forecasts for {prices} prices.</p>
         <Legend middle />
       </header>
       <div className="price__board" ref={rootRef} onMouseLeave={() => setTip(null)}>
@@ -148,9 +148,6 @@ export function PriceOverview({ board, onOpenTheme }: { board: ThemeBoard; onOpe
         ))}
         {tip && <div className="hype__tip" role="presentation" style={{ left: tip.x, top: tip.y }}><strong>{tip.title}</strong><span>{tip.line}</span></div>}
       </div>
-      <p className="treader__muted price__foot">
-        The middle forecast is the one with as many forecasts above it as below. It mixes yearly averages with prices for a single date, so read it as a direction, not a target. These are the forecasters’ numbers, not ours. Select a row to see who said what.
-      </p>
     </article>
   )
 }

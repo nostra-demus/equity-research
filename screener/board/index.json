@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T03:38:52Z",
+  "generated_at": "2026-12-30T06:28:14Z",
   "inbox": [
     {
       "inbox_id": "INB-20261230-048",
@@ -100,6 +100,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261230-220",
+      "headline": "South Korea blocks Naver’s US$11 billion takeover of crypto exchange operator",
+      "headline_en": null,
+      "url": "https://www.straitstimes.com/business/south-korea-blocks-navers-us11-billion-takeover-of-crypto-exchange-operator",
+      "source_name": "The Straits Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T06:02:00Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "South Korea blocked Naver's US$11 billion acquisition of a crypto exchange, a major deal cancellation due to regulatory intervention.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "South Korea blocked Naver's US$11 billion acquisition of a crypto exchange, a major deal cancellation due to regulatory intervention.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Naver",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261230-119",
       "headline": "Hyundai Motor, Kia Agree to $80 Million U.S. Settlement Over Engine Defect Claims",
       "headline_en": null,
@@ -149,6 +199,202 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-280",
+      "headline": "Waaree Energies shares fall as firm cancels Rs 3,900 capex plans for Greenfield Project, but announces these new investments",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/waaree-energies-shares-fall-as-firm-cancels-rs-3900-capex-plans-for-greenfield-project-but-announces-these-new-investments/articleshow/137159571.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T05:34:02Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Cancels a Rs 3,900 crore greenfield capex plan (a capacity cut) while announcing new investments whose size the headline does not state.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Cancels a Rs 3,900 crore greenfield capex plan (a capacity cut) while announcing new investments whose size the headline does not state.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Waaree Energies",
+          "ticker": "WAAREEENER",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-211",
+      "headline": "Indian airline SpiceJet extends flight suspension until Jan 21 amid financial crisis",
+      "headline_en": null,
+      "url": "https://www.khaleejtimes.com/business/aviation/spicejet-extends-flight-suspension-january-21",
+      "source_name": "Khaleej Times — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T05:23:50Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "SpiceJet has extended flight suspensions until January 21 due to an ongoing financial crisis, indicating severe liquidity distress.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SpiceJet has extended flight suspensions until January 21 due to an ongoing financial crisis, indicating severe liquidity distress.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-190",
+      "headline": "Once worth $6b, battery tech hopeful Novonix on brink of collapse",
+      "headline_en": null,
+      "url": "https://www.afr.com/companies/energy/once-worth-6b-battery-tech-hopeful-novonix-on-brink-of-collapse-20261230-p61pdq?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T05:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Novonix is reported to be on the brink of collapse, representing a potential total loss of equity value.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Novonix is reported to be on the brink of collapse, representing a potential total loss of equity value.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Novonix",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-173",
+      "headline": "Middle East conflict: Projectile hits tanker at Saudi Aramco's Jazan refinery",
+      "headline_en": null,
+      "url": "https://www.thenationalnews.com/news/mena/2026/12/30/live-saudi-aramco-jazan-tanker-hit/",
+      "source_name": "The National — All News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T03:54:28Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "A projectile hit a tanker at Saudi Aramco's Jazan refinery, representing a significant security and supply chain risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "A projectile hit a tanker at Saudi Aramco's Jazan refinery, representing a significant security and supply chain risk.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Saudi Aramco",
+          "ticker": null,
+          "listing_country": "SA"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -562,6 +808,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261230-161",
+      "headline": "Dixon Tech shares tank 12% after HKC JV called off; Investor meet at 10 am",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/dixon-technologies-share-price-hkc-jv-called-off-going-solo-on-display-modules-factors-implications-20062421.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T04:03:19Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Dixon Technologies shares fell 12% following the cancellation of a joint venture with HKC.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "Dixon Technologies shares fell 12% following the cancellation of a joint venture with HKC.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Dixon Technologies",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261230-001",
       "headline": "CHINA FEIHE (06186): RESIGNATION OF PRESIDENT",
       "headline_en": null,
@@ -661,6 +956,104 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261230-218",
+      "headline": "PhysicsWallah shares jump 5% on SmartSchool acquisition. Why is the edtech firm expanding beyond its core business?",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/physicswallah-shares-jump-5-on-smartschool-acquisition-why-is-the-edtech-firm-expanding-beyond-its-core-business/articleshow/137159702.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T05:42:43Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "PhysicsWallah is expanding its business model through the acquisition of SmartSchool.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "PhysicsWallah is expanding its business model through the acquisition of SmartSchool.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "PhysicsWallah",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-215",
+      "headline": "Dixon Tech Shares Take A 12% Hit, Abandoned HKC Deal Raises Growth Concerns",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/dixon-tech-shares-take-a-12-hit-abandoned-hkc-deal-raises-growth-concerns",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T05:20:42Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Dixon shares fell 12% after an abandoned HKC deal, which raises doubt about its growth plan; the headline gives no deal value.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "Dixon shares fell 12% after an abandoned HKC deal, which raises doubt about its growth plan; the headline gives no deal value.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 62,
+      "rank_factors": {
+        "materiality": 62,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 8,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Dixon Technologies",
+          "ticker": "DIXON",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261230-138",
       "headline": "South Korea Blocks Naver’s Takeover of Top Crypto Exchange",
       "headline_en": null,
@@ -706,6 +1099,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-158",
+      "headline": "SDHS NEW ENERGY (01250): MAJOR TRANSACTION IN RELATION TO THE EPC CONTRACT",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123000247.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-30T04:04:00Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "SDHS New Energy entered into a major EPC contract, which is a significant operational commitment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "SDHS New Energy entered into a major EPC contract, which is a significant operational commitment.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 0,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": null,
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SDHS New Energy",
+          "ticker": "01250",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -809,6 +1251,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261230-281",
+      "headline": "Johnson & Johnson moves ahead with $5.5 billion talc settlement",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/business/companies/johnson-johnson-moves-ahead-with-5-5-billion-talc-settlement-20062625.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T05:49:10Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Advancing a $5.5 billion talc settlement removes an open litigation overhang but is a large, quantified cash cost.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "Advancing a $5.5 billion talc settlement removes an open litigation overhang but is a large, quantified cash cost.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Johnson & Johnson",
+          "ticker": "JNJ",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261230-107",
       "headline": "E-Mart Operating Profit Forecast to Surge 78% in 2027 as Subsidiaries Recover",
       "headline_en": null,
@@ -854,6 +1345,159 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-216",
+      "headline": "ONGC Raises US Capital Commitment To $50,000, Eyes Stronger Overseas Energy Footprint",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/ongc-raises-us-capital-commitment-to-50000-eyes-stronger-overseas-energy-footprint",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T05:09:11Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "ONGC raised its US capital commitment to $50,000, but the headline does not state the unit (likely thousands, i.e. $50 million), so the size cannot be confirmed.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "ONGC raised its US capital commitment to $50,000, but the headline does not state the unit (likely thousands, i.e. $50 million), so the size cannot be confirmed.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 58,
+      "rank_factors": {
+        "materiality": 58,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 12,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ONGC",
+          "ticker": "ONGC",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-155",
+      "headline": "Oracle borrowing up to $16 billion to buy OpenAI's Jalapeño chips",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/info-tech/oracle-borrowing-up-to-16-billion-to-buy-openais-jalapeno-chips/article71871244.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T04:05:43Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Oracle is borrowing $16 billion to fund a significant commercial purchase of AI chips from OpenAI.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "Oracle is borrowing $16 billion to fund a significant commercial purchase of AI chips from OpenAI.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "debt_credit",
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Oracle",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "OpenAI",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-179",
+      "headline": "IRFC GST notice tax demand cut to ₹50,000 from ₹397 crore; stock rises 3%: Buy, sell or hold before Budget 2027?",
+      "headline_en": null,
+      "url": "https://www.livemint.com/market/stock-market-news/irfc-gst-notice-tax-demand-cut-to-rs-50-000-from-rs-397-crore-stock-rises-3-buy-sell-or-hold-before-budget-2027-11798604684174.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T04:32:43Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "IRFC received a significant reduction in a tax demand from 397 crore to 50,000 rupees.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "IRFC received a significant reduction in a tax demand from 397 crore to 50,000 rupees.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Indian Railway Finance Corporation",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -908,6 +1552,104 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261230-200",
+      "headline": "SKY BLUE 11 (01010): EXCHANGE NOTICE - TRADING HALT",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123000299.htm",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-30T05:24:00Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Sky Blue 11 has been placed under a trading halt, signaling a significant operational or regulatory event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 93,
+      "triage_reason": "Sky Blue 11 has been placed under a trading halt, signaling a significant operational or regulatory event.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Sky Blue 11",
+          "ticker": "01010",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-152",
+      "headline": "CHINA HUAJUN GP (00377): PROPOSED RIGHTS ISSUE ON THE BASIS OF ONE (1) RIGHTS SHARE FOR EVERY TWO (2) EXISTING SHARES HELD ON THE RECORD DATE ON A NON-UNDERWRITTEN BASIS",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123000205.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-30T04:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "China Huajun Group announced a rights issue on a non-underwritten basis, which is dilutive to existing shareholders.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 93,
+      "triage_reason": "China Huajun Group announced a rights issue on a non-underwritten basis, which is dilutive to existing shareholders.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 0,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": null,
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "China Huajun Group",
+          "ticker": "00377",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261230-085",
       "headline": "EOS: Change in substantial holding from SOL",
       "headline_en": null,
@@ -957,6 +1699,201 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-213",
+      "headline": "China Curbs ‘Cash-for-Clunkers’ Subsidy, Showing Stimulus Limits",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-30/china-curbs-cash-for-clunkers-subsidy-showing-stimulus-limits",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T05:12:39Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "China curbing 'cash-for-clunkers' subsidies indicates limits to stimulus, which can impact economic growth and demand.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "China curbing 'cash-for-clunkers' subsidies indicates limits to stimulus, which can impact economic growth and demand.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-163",
+      "headline": "Coinbase confirms $87.5M loss from Christmas Day exploit",
+      "headline_en": null,
+      "url": "https://cointelegraph.com/news/coinbase-confirms-875m-loss-from-christmas-day-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source_name": "Cointelegraph",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T03:58:16Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Coinbase confirmed a $87.5 million loss due to a security exploit.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "Coinbase confirmed a $87.5 million loss due to a security exploit.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Coinbase",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-174",
+      "headline": "South Korea Blocks Naver-Dunamu Merger Over Platform Competition, Stablecoin Risks",
+      "headline_en": null,
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284978",
+      "source_name": "Business Korea — All English Articles",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T07:41:22Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "South Korean regulators blocked the merger between Naver and Dunamu, citing competition and stablecoin risks.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "South Korean regulators blocked the merger between Naver and Dunamu, citing competition and stablecoin risks.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Naver",
+          "ticker": null,
+          "listing_country": "KR"
+        },
+        {
+          "name": "Dunamu",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-196",
+      "headline": "Kingdom Holding sells foreign stakes valued at SAR 7.7bn",
+      "headline_en": null,
+      "url": "https://english.mubasher.info/news/21595642/Kingdom-Holding-sells-foreign-stakes-valued-at-SAR-7-7bn",
+      "source_name": "Mubasher — Saudi Tadawul (TDWL) News, English",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T04:26:02Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Kingdom Holding has divested foreign assets valued at SAR 7.7bn, impacting its liquidity and portfolio composition.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "Kingdom Holding has divested foreign assets valued at SAR 7.7bn, impacting its liquidity and portfolio composition.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Kingdom Holding",
+          "ticker": null,
+          "listing_country": "SA"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1057,944 +1994,6 @@
           "name": "State Bank of India",
           "ticker": null,
           "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-126",
-      "headline": "ROG: Yarrow Stimulation Program Commences",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.ROG?key=2924-03179353-3A709941",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-30T02:38:00Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "ROG commenced a stimulation program at the Yarrow site, a key operational milestone.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "ROG commenced a stimulation program at the Yarrow site, a key operational milestone.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 2,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "operations",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "ROG",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-118",
-      "headline": "Wemade Passes to Chinese Consortium Control",
-      "headline_en": null,
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284960",
-      "source_name": "Business Korea — All English Articles",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T05:50:00Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Wemade is passing control to a Chinese consortium, representing a significant change in ownership and strategic direction.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "Wemade is passing control to a Chinese consortium, representing a significant change in ownership and strategic direction.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Wemade",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-108",
-      "headline": "Hyundai and Kia settle with 50 states and DC over engine fire risk",
-      "headline_en": null,
-      "url": "https://gulfnews.com/auto/news/hyundai-and-kia-settle-with-50-states-and-dc-over-engine-fire-risk-1.500799983",
-      "source_name": "Gulf News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T01:57:49Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Hyundai and Kia have reached a settlement with 50 US states and DC regarding engine fire risks, resolving a major legal liability.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "Hyundai and Kia have reached a settlement with 50 US states and DC regarding engine fire risks, resolving a major legal liability.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 72,
-      "rank_factors": {
-        "materiality": 72,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Hyundai Motor Company",
-          "ticker": "005380",
-          "listing_country": "KR"
-        },
-        {
-          "name": "Kia Corporation",
-          "ticker": "000270",
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-096",
-      "headline": "Dixon Technologies Shares In Focus After HKC Joint Venture Deal Falls Through",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/markets/dixon-technologies-shares-in-focus-after-hkc-joint-venture-deal-falls-through-12528476#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T01:52:59Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "The termination of a joint venture deal with HKC impacts Dixon Technologies' expansion strategy and operational outlook.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "The termination of a joint venture deal with HKC impacts Dixon Technologies' expansion strategy and operational outlook.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Dixon Technologies",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-022",
-      "headline": "The Baldwin Insurance Group, Inc. Subsidiary Issues Notice of Conditional Full Redemption for 7.125% Senior Notes due 2031",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/baldwin-insurance-group-inc-subsidiary-issues-notice-conditional-full-redemption-7125",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T23:48:28Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "The company issued a notice of conditional full redemption for its 7.125% senior notes due 2031, impacting capital structure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "The company issued a notice of conditional full redemption for its 7.125% senior notes due 2031, impacting capital structure.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "debt_credit",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "The Baldwin Insurance Group, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-135",
-      "headline": "SP3: Entitlement Offer Document [price-sensitive]",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.SP3?key=2924-03179355-6A1362424",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-30T02:52:55Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "The company is launching an entitlement offer, which is dilutive to existing shareholders.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "The company is launching an entitlement offer, which is dilutive to existing shareholders.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SP3",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-089",
-      "headline": "ICE: Millennium sale December 2026 [price-sensitive]",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.ICE?key=2924-03179339-6A1362420",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-30T01:50:10Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "ICE announced the sale of the Millennium asset scheduled for December 2026.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "ICE announced the sale of the Millennium asset scheduled for December 2026.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "ICE",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-136",
-      "headline": "Sensex Today | Stock Market LIVE Updates: Nifty may open near 25,350; Kotak Eq downgrades Vinati Org",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/stock-market-live-updates-sensex-nifty-50-today-banks-it-dixon-yes-bank-sagar-defence-lenskart-groww-cupid-waaree-share-price-liveblog-20062414.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T03:11:43Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Kotak Equities downgraded Vinati Organics, which may impact analyst expectations and stock performance.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Kotak Equities downgraded Vinati Organics, which may impact analyst expectations and stock performance.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "credit_rating_downgrade",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "credit_rating_downgrade"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Vinati Organics",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-098",
-      "headline": "Paytm's Rs 165 Target Cut Comes With A Twist, BofA Sees Strong Q3 Momentum Despite UPI MDR Delay",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/markets/paytm-shares-paytms-rs-165-target-cut-comes-with-a-twist-bofa-sees-strong-q3-momentum-despite-upi-mdr-delay-payments-app-bse-nse-sensex-today-12528462#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T01:38:28Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Paytm faces a target price cut to Rs 165, though analysts note potential Q3 momentum.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Paytm faces a target price cut to Rs 165, though analysts note potential Q3 momentum.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Paytm",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-078",
-      "headline": "Dutch fund to lead HDFC Bank class action suit",
-      "headline_en": null,
-      "url": "https://timesofindia.indiatimes.com/business/india-business/dutch-fund-to-lead-hdfc-bank-class-action-suit/articleshow/137155288.cms",
-      "source_name": "The Times of India (Business)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T01:00:35Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "A class action lawsuit led by a major institutional investor poses legal and reputational risk to HDFC Bank.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "A class action lawsuit led by a major institutional investor poses legal and reputational risk to HDFC Bank.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "HDFC Bank",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-068",
-      "headline": "Inside Meta’s Billion-Dollar Push to Gobble Up the World’s Books",
-      "headline_en": null,
-      "url": "https://www.wsj.com/tech/ai/meta-book-scanning-piracy-ai-models-5c354cc4?mod=rss_Technology",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T01:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Meta is committing significant capital to acquire data for AI training, impacting its long-term operational strategy.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Meta is committing significant capital to acquire data for AI training, impacting its long-term operational strategy.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex",
-        "strategic_review"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Meta Platforms",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-123",
-      "headline": "ENT: Proposed issue of securities - ENT",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.ENT?key=2924-03179349-6A1362421",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-30T02:33:30Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Enterprise Metals announced a proposed issue of securities, which may dilute existing shareholders.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Enterprise Metals announced a proposed issue of securities, which may dilute existing shareholders.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Enterprise Metals",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-016",
-      "headline": "NTI: Neurotech secures US patent protection for NTI164 [price-sensitive]",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.NTI?key=2924-03179318-6A1362408",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-30T00:08:00Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Neurotech secured US patent protection for its NTI164 product, strengthening its intellectual property position.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Neurotech secured US patent protection for its NTI164 product, strengthening its intellectual property position.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "product"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Neurotech International",
-          "ticker": "NTI",
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-105",
-      "headline": "Seatrium’s market value soars S$1 billion on major LNG contract win",
-      "headline_en": null,
-      "url": "https://www.businesstimes.com.sg/companies-markets/seatriums-market-value-soars-s1-billion-major-lng-contract-win",
-      "source_name": "The Business Times (Singapore)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T02:13:45Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Seatrium won a major LNG contract boosting its market value by S$1 billion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Seatrium won a major LNG contract boosting its market value by S$1 billion.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Seatrium Ltd",
-          "ticker": null,
-          "listing_country": "SG"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-021",
-      "headline": "XWELL, Inc. Completes Sale of Target Companies on December 21, 2026",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/xwell-inc-completes-sale-target-companies-december-21-2026",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T23:48:28Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "XWELL completed the sale of target companies, finalizing a divestiture.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "XWELL completed the sale of target companies, finalizing a divestiture.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "XWELL, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-144",
-      "headline": "Samsung Shares Poised for Worst Quarter in 26 Years on AI Doubts",
-      "headline_en": null,
-      "url": "https://www.livemint.com/market/samsung-shares-poised-for-worst-quarter-in-26-years-on-ai-doubts-11798601418939.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T03:30:18Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Samsung is facing its worst quarterly performance in 26 years due to skepticism regarding its AI strategy and execution.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Samsung is facing its worst quarterly performance in 26 years due to skepticism regarding its AI strategy and execution.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Samsung Electronics",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-140",
-      "headline": "Google Gemini AI code stolen in cyberattack, raising fears of more sophisticated hacks",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/info-tech/google-gemini-ai-code-stolen-in-cyberattack-raising-fears-of-more-sophisticated-hacks/article71871195.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T03:21:06Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Google reported a theft of Gemini AI source code, posing a significant operational and intellectual property risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Google reported a theft of Gemini AI source code, posing a significant operational and intellectual property risk.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "cybersecurity"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Alphabet",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-131",
-      "headline": "FBI to investigate as Google says hacker stole software code from recently released AI models",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/fbi-to-investigate-as-google-says-hacker-stole-software-code-from-recently-released-ai-models-11798598159619.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T02:44:45Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Google reported a theft of software code from its AI models, triggering an FBI investigation into potential intellectual property loss.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Google reported a theft of software code from its AI models, triggering an FBI investigation into potential intellectual property loss.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "cybersecurity"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Google",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-093",
-      "headline": "NextDC’s spurned suitors accuse CEO of soliciting their interest",
-      "headline_en": null,
-      "url": "https://www.afr.com/companies/financial-services/nextdc-s-spurned-suitors-accuse-ceo-of-soliciting-their-interest-20261230-p61pcc?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T01:59:01Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "NextDC's CEO is being accused by suitors of soliciting interest, which raises governance and credibility concerns.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "NextDC's CEO is being accused by suitors of soliciting interest, which raises governance and credibility concerns.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "NextDC",
-          "ticker": null,
-          "listing_country": null
         }
       ],
       "size_bucket": "large",
@@ -329162,6 +329161,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-5dc59772f97e",
+      "idea_version": "IDEAV-e70ce3d58e6aecfd",
+      "idea_version_started_at": "2026-12-30T04:26:17Z",
+      "ticker": "COIN",
+      "company": "Coinbase Global",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "An explicit 87.5 million dollar loss from a cyber exploit directly hits net income and erodes customer trust in platform security.",
+      "why_now": "Confirmed on December 30, 2026, following the Christmas Day exploit.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-6455a53a1769"
+      ],
+      "primary_source_event_id": "EVT-6455a53a1769",
+      "source_headlines": [
+        "Coinbase confirms $87.5M loss from Christmas Day exploit"
+      ],
+      "source_headline": "Coinbase confirms $87.5M loss from Christmas Day exploit",
+      "source_url": "https://cointelegraph.com/news/coinbase-confirms-875m-loss-from-christmas-day-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source_name": "Cointelegraph",
+      "materiality_max": 92,
+      "newest_source_at": "2026-12-30T03:58:16Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-30T04:26:17Z",
+      "updated_at": "2026-12-30T04:26:17Z",
+      "decay_at": "2026-12-31T15:58:16Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-b2e158570d6f",
       "idea_version": "IDEAV-d46baf5dd9afcf0e",
       "idea_version_started_at": "2026-12-29T21:53:43Z",
@@ -331017,222 +331086,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-1d17bed4cb54",
-      "idea_version": "IDEAV-ec6e9b1ca49eb878",
-      "idea_version_started_at": "2026-12-28T19:28:38Z",
-      "ticker": "4012",
-      "company": "Al Hammadi Holding",
-      "exchange": "TADAWUL",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company issued a guidance update projecting an 8-10% revenue decline due to new healthcare pricing regulations.",
-      "why_now": "The guidance was released on 2026-12-28 and the market has not yet fully adjusted to the specific revenue impact.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-46e1ea0fa233"
-      ],
-      "primary_source_event_id": "EVT-46e1ea0fa233",
-      "source_headlines": [
-        "‎Al Hammadi sees 8-10% revenue drop on healthcare pricing update"
-      ],
-      "source_headline": "‎Al Hammadi sees 8-10% revenue drop on healthcare pricing update",
-      "source_url": "https://www.argaam.com/en/article/articledetail/id/1964127",
-      "source_name": "Argaam — Company Disclosures (English)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-28T18:21:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-28T19:28:38Z",
-      "updated_at": "2026-12-28T19:28:38Z",
-      "decay_at": "2026-12-30T06:21:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-720ec90d34ac",
-      "idea_version": "IDEAV-a9cf3ec3ae6fe79d",
-      "idea_version_started_at": "2026-12-28T17:47:35Z",
-      "ticker": "4009",
-      "company": "Saudi German Health",
-      "exchange": "TADAWUL",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company explicitly guided for a 5.6% reduction in 9M 2026 revenue due to a regulatory pricing update, directly impacting top-line growth.",
-      "why_now": "The guidance was issued on December 28, 2026, and the impact is expected to manifest in the 2026 fiscal results.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 18,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-33b1b5c919ee"
-      ],
-      "primary_source_event_id": "EVT-33b1b5c919ee",
-      "source_headlines": [
-        "‎Saudi German Health expects 5.6% hit to 9M 2026 revenue on pricing update"
-      ],
-      "source_headline": "‎Saudi German Health expects 5.6% hit to 9M 2026 revenue on pricing update",
-      "source_url": "https://www.argaam.com/en/article/articledetail/id/1964130",
-      "source_name": "Argaam — Main News (English)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-28T17:34:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-28T17:47:35Z",
-      "updated_at": "2026-12-28T17:47:35Z",
-      "decay_at": "2026-12-30T05:34:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-09673c3aaa2a",
-      "idea_version": "IDEAV-559cbc6f6ed307d2",
-      "idea_version_started_at": "2026-12-28T17:22:13Z",
-      "ticker": "4007",
-      "company": "Al Hammadi Company for Development and Investment",
-      "exchange": "TSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company explicitly guided for an 8-10% revenue decline due to repricing pressures, indicating margin and top-line compression.",
-      "why_now": "The guidance was issued on 2026-12-28.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 18,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-a5675cdaa834"
-      ],
-      "primary_source_event_id": "EVT-a5675cdaa834",
-      "source_headlines": [
-        "‎Al Hammadi expects 8–10% revenue drop on repricing"
-      ],
-      "source_headline": "‎Al Hammadi expects 8–10% revenue drop on repricing",
-      "source_url": "https://www.argaam.com/en/article/articledetail/id/1964127",
-      "source_name": "Argaam — Main News (English)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-28T17:21:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-28T17:22:13Z",
-      "updated_at": "2026-12-28T17:22:13Z",
-      "decay_at": "2026-12-30T05:21:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-d40739d42c90",
       "idea_version": "IDEAV-bbede852602fd8dd",
       "idea_version_started_at": "2026-12-29T08:40:03Z",
@@ -331299,6 +331152,78 @@
       "surfaced_at": "2026-12-29T08:40:03Z",
       "updated_at": "2026-12-29T08:40:03Z",
       "decay_at": "2026-12-30T20:34:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-a715901dbcb3",
+      "idea_version": "IDEAV-d3fcd805c2f96eac",
+      "idea_version_started_at": "2026-12-30T06:06:02Z",
+      "ticker": "DIXON",
+      "company": "Dixon Technologies",
+      "exchange": "NSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The collapse of the HKC deal removes a key inorganic growth driver, forcing a downward revision of future revenue and capacity expansion expectations.",
+      "why_now": "The deal abandonment was reported on 2026-12-30, triggering an immediate market repricing of the company's growth premium.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 16,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-0ca8a2443135"
+      ],
+      "primary_source_event_id": "EVT-0ca8a2443135",
+      "source_headlines": [
+        "Dixon Tech Shares Take A 12% Hit, Abandoned HKC Deal Raises Growth Concerns"
+      ],
+      "source_headline": "Dixon Tech Shares Take A 12% Hit, Abandoned HKC Deal Raises Growth Concerns",
+      "source_url": "https://www.freepressjournal.in/business/dixon-tech-shares-take-a-12-hit-abandoned-hkc-deal-raises-growth-concerns",
+      "source_name": "Free Press Journal",
+      "materiality_max": 96,
+      "newest_source_at": "2026-12-30T05:20:42Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-30T01:54:34Z",
+      "updated_at": "2026-12-30T06:06:02Z",
+      "decay_at": "2026-12-31T17:20:42Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -331448,6 +331373,78 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-b0571f5b9dc2",
+      "idea_version": "IDEAV-88b5131227728c5f",
+      "idea_version_started_at": "2026-12-30T05:26:03Z",
+      "ticker": "139480",
+      "company": "E-Mart",
+      "exchange": "KRX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company is projected to see a 78% surge in operating profit by 2027 driven by the operational recovery of its various subsidiaries.",
+      "why_now": "The forecast provides a specific multi-year earnings growth catalyst dated for 2027.",
+      "conviction": 45,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 16,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-0041dc60450e"
+      ],
+      "primary_source_event_id": "EVT-0041dc60450e",
+      "source_headlines": [
+        "E-Mart Operating Profit Forecast to Surge 78% in 2027 as Subsidiaries Recover"
+      ],
+      "source_headline": "E-Mart Operating Profit Forecast to Surge 78% in 2027 as Subsidiaries Recover",
+      "source_url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284950",
+      "source_name": "Business Korea — All English Articles",
+      "materiality_max": 95,
+      "newest_source_at": "2026-12-30T05:20:56Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-30T05:26:03Z",
+      "updated_at": "2026-12-30T05:26:03Z",
+      "decay_at": "2026-12-31T17:20:56Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-0215ea4eddcd",
       "idea_version": "IDEAV-1f50d240b97b7072",
       "idea_version_started_at": "2026-12-29T08:40:03Z",
@@ -331514,6 +331511,78 @@
       "surfaced_at": "2026-12-29T08:40:03Z",
       "updated_at": "2026-12-29T08:40:03Z",
       "decay_at": "2026-12-30T20:06:12Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-81f2ba838519",
+      "idea_version": "IDEAV-fc41d5f4f1cd8101",
+      "idea_version_started_at": "2026-12-30T05:09:35Z",
+      "ticker": "IRFC",
+      "company": "Indian Railway Finance Corporation",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company faces a significant reduction in a tax liability claim from ₹397 crore to ₹50,000, directly improving its net cash position and removing a major regulatory overhang.",
+      "why_now": "The news broke on 2026-12-30, ahead of the 2027 Budget, providing an immediate catalyst for a re-rating.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-8038df276c87"
+      ],
+      "primary_source_event_id": "EVT-8038df276c87",
+      "source_headlines": [
+        "IRFC GST notice tax demand cut to ₹50,000 from ₹397 crore; stock rises 3%: Buy, sell or hold before Budget 2027?"
+      ],
+      "source_headline": "IRFC GST notice tax demand cut to ₹50,000 from ₹397 crore; stock rises 3%: Buy, sell or hold before Budget 2027?",
+      "source_url": "https://www.livemint.com/market/stock-market-news/irfc-gst-notice-tax-demand-cut-to-rs-50-000-from-rs-397-crore-stock-rises-3-buy-sell-or-hold-before-budget-2027-11798604684174.html",
+      "source_name": "Mint",
+      "materiality_max": 94,
+      "newest_source_at": "2026-12-30T04:32:43Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-30T05:09:35Z",
+      "updated_at": "2026-12-30T05:09:35Z",
+      "decay_at": "2026-12-31T16:32:43Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -331587,6 +331656,77 @@
       "surfaced_at": "2026-12-29T02:46:48Z",
       "updated_at": "2026-12-29T02:46:48Z",
       "decay_at": "2026-12-30T14:30:03Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-e4878a658d1f",
+      "idea_version": "IDEAV-cde2ba7b0abc1b1c",
+      "idea_version_started_at": "2026-12-30T04:26:17Z",
+      "ticker": "00377",
+      "company": "China Huajun Group",
+      "exchange": "HKEX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A highly dilutive non-underwritten rights issue of one share for every two existing shares increases share supply and signals severe balance sheet stress.",
+      "why_now": "Proposed in the exchange filing on December 30, 2026.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-ba027083b79c"
+      ],
+      "primary_source_event_id": "EVT-ba027083b79c",
+      "source_headlines": [
+        "CHINA HUAJUN GP (00377): PROPOSED RIGHTS ISSUE ON THE BASIS OF ONE (1) RIGHTS SHARE FOR EVERY TWO (2) EXISTING SHARES HELD ON THE RECORD DATE ON A NON-UNDERWRITTEN BASIS"
+      ],
+      "source_headline": "CHINA HUAJUN GP (00377): PROPOSED RIGHTS ISSUE ON THE BASIS OF ONE (1) RIGHTS SHARE FOR EVERY TWO (2) EXISTING SHARES HELD ON THE RECORD DATE ON A NON-UNDERWRITTEN BASIS",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123000205.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 93,
+      "newest_source_at": "2026-12-30T04:00:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-30T04:26:17Z",
+      "updated_at": "2026-12-30T04:26:17Z",
+      "decay_at": "2026-12-31T16:00:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -332601,78 +332741,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-a715901dbcb3",
-      "idea_version": "IDEAV-9fce4dd55e77f32d",
-      "idea_version_started_at": "2026-12-30T01:54:34Z",
-      "ticker": "DIXON",
-      "company": "Dixon Technologies",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The collapse of the HKC joint venture forces the company to bear the full capital expenditure and execution risk of display module manufacturing alone.",
-      "why_now": "The termination of the JV was reported on December 30, 2026.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 16,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-3bcdbb88f72c"
-      ],
-      "primary_source_event_id": "EVT-3bcdbb88f72c",
-      "source_headlines": [
-        "Dixon Tech shares in focus after HKC JV falls through; Co to go solo on display modules"
-      ],
-      "source_headline": "Dixon Tech shares in focus after HKC JV falls through; Co to go solo on display modules",
-      "source_url": "https://www.cnbctv18.com/market/dixon-technologies-share-price-hkc-jv-called-off-going-solo-on-display-modules-factors-implications-20062421.htm",
-      "source_name": "CNBC-TV18",
-      "materiality_max": 84,
-      "newest_source_at": "2026-12-30T01:23:05Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-30T01:54:34Z",
-      "updated_at": "2026-12-30T01:54:34Z",
-      "decay_at": "2026-12-31T13:23:05Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-a03514da97e9",
       "idea_version": "IDEAV-5ad6f69ae286b73b",
       "idea_version_started_at": "2026-12-29T02:31:14Z",
@@ -333166,76 +333234,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-46c1c4ef56f3",
-      "idea_version": "IDEAV-a26a06301ca13e01",
-      "idea_version_started_at": "2026-12-27T05:44:06Z",
-      "ticker": "000660.KS",
-      "company": "SK Hynix",
-      "exchange": "Korea",
-      "direction": "pair",
-      "pair_with": "005930.KS",
-      "reason": "SK Hynix is gaining a competitive advantage in the high-bandwidth memory (HBM) market by initiating early mass production of HBM4E, which directly threatens Samsung's market share and margins in the AI memory segment.",
-      "why_now": "The announcement of early mass production was made on 2026-12-27, creating an immediate competitive dislocation.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-9372aea1a457"
-      ],
-      "primary_source_event_id": "EVT-9372aea1a457",
-      "source_headlines": [
-        "SK hynix starts HBM4E mass production early in race with Samsung"
-      ],
-      "source_headline": "SK hynix starts HBM4E mass production early in race with Samsung",
-      "source_url": "https://www.koreaherald.com/article/10980908",
-      "source_name": "The Korea Herald — Business",
-      "materiality_max": 99,
-      "newest_source_at": "2026-12-27T05:29:04Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-27T05:44:06Z",
-      "updated_at": "2026-12-27T05:44:06Z",
-      "decay_at": "2026-12-28T17:29:04Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-996ced4a593f",
       "idea_version": "IDEAV-bf2b09d72793288d",
       "idea_version_started_at": "2026-12-27T23:09:16Z",
@@ -333516,76 +333514,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-41f871048ef0",
-      "idea_version": "IDEAV-2b937cd4f8c2452a",
-      "idea_version_started_at": "2026-12-27T05:14:17Z",
-      "ticker": "ORCL",
-      "company": "Oracle",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company faces significant financial pressure from rising debt levels and negative cash flow, which may constrain its ability to fund aggressive AI infrastructure expansion.",
-      "why_now": "The market is currently re-evaluating the sustainability of Oracle's AI-driven growth narrative in light of its deteriorating balance sheet as of December 27, 2026.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 62,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 16,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-e0f50cd8ab31"
-      ],
-      "primary_source_event_id": "EVT-e0f50cd8ab31",
-      "source_headlines": [
-        "Oracle's AI growth is strong, but can it overcome rising debt and negative cash flow?"
-      ],
-      "source_headline": "Oracle's AI growth is strong, but can it overcome rising debt and negative cash flow?",
-      "source_url": "https://www.livemint.com/companies/news/oracles-ai-growth-is-strong-but-can-it-overcome-rising-debt-and-negative-cash-flow-11798344227707.html",
-      "source_name": "Mint",
-      "materiality_max": 90,
-      "newest_source_at": "2026-12-27T05:04:29Z",
-      "prior_coverage": {
-        "has_run": true,
-        "latest_run": "analyses/ORCL_2026-08-14",
-        "latest_decision": "Watchlist",
-        "data_pool_present": true
-      },
-      "surfaced_at": "2026-12-25T00:45:05Z",
-      "updated_at": "2026-12-27T05:14:17Z",
-      "decay_at": "2026-12-28T17:04:29Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-36e7982f1561",
       "idea_version": "IDEAV-3ac1ac014757bf66",
       "idea_version_started_at": "2026-12-28T08:18:32Z",
@@ -333720,6 +333648,222 @@
       "surfaced_at": "2026-12-28T01:32:22Z",
       "updated_at": "2026-12-28T01:32:22Z",
       "decay_at": "2026-12-29T11:37:14Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-1d17bed4cb54",
+      "idea_version": "IDEAV-ec6e9b1ca49eb878",
+      "idea_version_started_at": "2026-12-28T19:28:38Z",
+      "ticker": "4012",
+      "company": "Al Hammadi Holding",
+      "exchange": "TADAWUL",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company issued a guidance update projecting an 8-10% revenue decline due to new healthcare pricing regulations.",
+      "why_now": "The guidance was released on 2026-12-28 and the market has not yet fully adjusted to the specific revenue impact.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-46e1ea0fa233"
+      ],
+      "primary_source_event_id": "EVT-46e1ea0fa233",
+      "source_headlines": [
+        "‎Al Hammadi sees 8-10% revenue drop on healthcare pricing update"
+      ],
+      "source_headline": "‎Al Hammadi sees 8-10% revenue drop on healthcare pricing update",
+      "source_url": "https://www.argaam.com/en/article/articledetail/id/1964127",
+      "source_name": "Argaam — Company Disclosures (English)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-28T18:21:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-28T19:28:38Z",
+      "updated_at": "2026-12-28T19:28:38Z",
+      "decay_at": "2026-12-30T06:21:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-720ec90d34ac",
+      "idea_version": "IDEAV-a9cf3ec3ae6fe79d",
+      "idea_version_started_at": "2026-12-28T17:47:35Z",
+      "ticker": "4009",
+      "company": "Saudi German Health",
+      "exchange": "TADAWUL",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company explicitly guided for a 5.6% reduction in 9M 2026 revenue due to a regulatory pricing update, directly impacting top-line growth.",
+      "why_now": "The guidance was issued on December 28, 2026, and the impact is expected to manifest in the 2026 fiscal results.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 18,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-33b1b5c919ee"
+      ],
+      "primary_source_event_id": "EVT-33b1b5c919ee",
+      "source_headlines": [
+        "‎Saudi German Health expects 5.6% hit to 9M 2026 revenue on pricing update"
+      ],
+      "source_headline": "‎Saudi German Health expects 5.6% hit to 9M 2026 revenue on pricing update",
+      "source_url": "https://www.argaam.com/en/article/articledetail/id/1964130",
+      "source_name": "Argaam — Main News (English)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-28T17:34:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-28T17:47:35Z",
+      "updated_at": "2026-12-28T17:47:35Z",
+      "decay_at": "2026-12-30T05:34:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-09673c3aaa2a",
+      "idea_version": "IDEAV-559cbc6f6ed307d2",
+      "idea_version_started_at": "2026-12-28T17:22:13Z",
+      "ticker": "4007",
+      "company": "Al Hammadi Company for Development and Investment",
+      "exchange": "TSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company explicitly guided for an 8-10% revenue decline due to repricing pressures, indicating margin and top-line compression.",
+      "why_now": "The guidance was issued on 2026-12-28.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 18,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-a5675cdaa834"
+      ],
+      "primary_source_event_id": "EVT-a5675cdaa834",
+      "source_headlines": [
+        "‎Al Hammadi expects 8–10% revenue drop on repricing"
+      ],
+      "source_headline": "‎Al Hammadi expects 8–10% revenue drop on repricing",
+      "source_url": "https://www.argaam.com/en/article/articledetail/id/1964127",
+      "source_name": "Argaam — Main News (English)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-28T17:21:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-28T17:22:13Z",
+      "updated_at": "2026-12-28T17:22:13Z",
+      "decay_at": "2026-12-30T05:21:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -334945,78 +335089,6 @@
       "surfaced_at": "2026-12-27T10:07:18Z",
       "updated_at": "2026-12-27T10:07:18Z",
       "decay_at": "2026-12-28T22:02:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-1b994a384f0c",
-      "idea_version": "IDEAV-8afc03a19c2aabf2",
-      "idea_version_started_at": "2026-12-27T06:04:19Z",
-      "ticker": "000660",
-      "company": "SK Hynix",
-      "exchange": "KRX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "SK Hynix's early mass production of HBM4E provides a competitive advantage in high-bandwidth memory supply, likely capturing market share from Samsung in the AI chip supply chain.",
-      "why_now": "The announcement of early production start was made on 2026-12-27.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "pair_trade",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-9372aea1a457"
-      ],
-      "primary_source_event_id": "EVT-9372aea1a457",
-      "source_headlines": [
-        "SK hynix starts HBM4E mass production early in race with Samsung"
-      ],
-      "source_headline": "SK hynix starts HBM4E mass production early in race with Samsung",
-      "source_url": "https://www.koreaherald.com/article/10980908",
-      "source_name": "The Korea Herald — Business",
-      "materiality_max": 99,
-      "newest_source_at": "2026-12-27T05:29:04Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-23T04:26:45Z",
-      "updated_at": "2026-12-27T06:04:19Z",
-      "decay_at": "2026-12-28T17:29:04Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -336826,43 +336898,268 @@
     "schema_version": "ideas-archive/v1",
     "health": {
       "status": "ok",
-      "file_count": 499,
+      "file_count": 498,
       "suppression_count": 1,
       "corrupt_count": 0,
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 555,
+    "total_count": 554,
     "shown_count": 497,
-    "hidden_count": 58,
+    "hidden_count": 57,
     "side_counts": {
       "long": {
-        "total_count": 282,
+        "total_count": 280,
         "shown_count": 250,
-        "hidden_count": 32
+        "hidden_count": 30
       },
       "short": {
-        "total_count": 276,
+        "total_count": 277,
         "shown_count": 250,
-        "hidden_count": 26
+        "hidden_count": 27
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 3161,
-      "oldest_retained_at": "2026-12-10T04:07:17Z",
+      "evicted_count": 3165,
+      "oldest_retained_at": "2026-12-10T06:02:12Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1971,
-          "oldest_retained_at": "2026-12-16T03:53:29Z"
+          "evicted_count": 1973,
+          "oldest_retained_at": "2026-12-16T07:39:55Z"
         },
         "short": {
-          "evicted_count": 1194,
-          "oldest_retained_at": "2026-12-10T04:07:17Z"
+          "evicted_count": 1196,
+          "oldest_retained_at": "2026-12-10T06:02:12Z"
         }
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-1d17bed4cb54",
+        "idea_version": "IDEAV-ec6e9b1ca49eb878",
+        "idea_version_started_at": "2026-12-28T19:28:38Z",
+        "ticker": "4012",
+        "company": "Al Hammadi Holding",
+        "exchange": "TADAWUL",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company issued a guidance update projecting an 8-10% revenue decline due to new healthcare pricing regulations.",
+        "why_now": "The guidance was released on 2026-12-28 and the market has not yet fully adjusted to the specific revenue impact.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-46e1ea0fa233"
+        ],
+        "primary_source_event_id": "EVT-46e1ea0fa233",
+        "source_headlines": [
+          "‎Al Hammadi sees 8-10% revenue drop on healthcare pricing update"
+        ],
+        "source_headline": "‎Al Hammadi sees 8-10% revenue drop on healthcare pricing update",
+        "source_url": "https://www.argaam.com/en/article/articledetail/id/1964127",
+        "source_name": "Argaam — Company Disclosures (English)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-28T18:21:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-28T19:28:38Z",
+        "updated_at": "2026-12-28T19:28:38Z",
+        "decay_at": "2026-12-30T06:21:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-30T06:21:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-720ec90d34ac",
+        "idea_version": "IDEAV-a9cf3ec3ae6fe79d",
+        "idea_version_started_at": "2026-12-28T17:47:35Z",
+        "ticker": "4009",
+        "company": "Saudi German Health",
+        "exchange": "TADAWUL",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company explicitly guided for a 5.6% reduction in 9M 2026 revenue due to a regulatory pricing update, directly impacting top-line growth.",
+        "why_now": "The guidance was issued on December 28, 2026, and the impact is expected to manifest in the 2026 fiscal results.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 18,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-33b1b5c919ee"
+        ],
+        "primary_source_event_id": "EVT-33b1b5c919ee",
+        "source_headlines": [
+          "‎Saudi German Health expects 5.6% hit to 9M 2026 revenue on pricing update"
+        ],
+        "source_headline": "‎Saudi German Health expects 5.6% hit to 9M 2026 revenue on pricing update",
+        "source_url": "https://www.argaam.com/en/article/articledetail/id/1964130",
+        "source_name": "Argaam — Main News (English)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-28T17:34:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-28T17:47:35Z",
+        "updated_at": "2026-12-28T17:47:35Z",
+        "decay_at": "2026-12-30T05:34:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-30T05:34:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-09673c3aaa2a",
+        "idea_version": "IDEAV-559cbc6f6ed307d2",
+        "idea_version_started_at": "2026-12-28T17:22:13Z",
+        "ticker": "4007",
+        "company": "Al Hammadi Company for Development and Investment",
+        "exchange": "TSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company explicitly guided for an 8-10% revenue decline due to repricing pressures, indicating margin and top-line compression.",
+        "why_now": "The guidance was issued on 2026-12-28.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 18,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-a5675cdaa834"
+        ],
+        "primary_source_event_id": "EVT-a5675cdaa834",
+        "source_headlines": [
+          "‎Al Hammadi expects 8–10% revenue drop on repricing"
+        ],
+        "source_headline": "‎Al Hammadi expects 8–10% revenue drop on repricing",
+        "source_url": "https://www.argaam.com/en/article/articledetail/id/1964127",
+        "source_name": "Argaam — Main News (English)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-28T17:21:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-28T17:22:13Z",
+        "updated_at": "2026-12-28T17:22:13Z",
+        "decay_at": "2026-12-30T05:21:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-30T05:21:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-8239e24e9708",
         "idea_version": "IDEAV-1d26fdbcc5a44d09",
@@ -340959,8 +341256,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-28T17:29:04Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-30T06:06:16Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -341034,8 +341331,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-28T17:29:04Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-30T06:06:16Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -341107,8 +341404,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-28T17:04:29Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-30T05:09:47Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -373571,233 +373868,12 @@
         "archived_at": "2026-12-13T06:51:35Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-c1a1a479f11f",
-        "idea_version": "IDEAV-c61fb98ae682f37a",
-        "idea_version_started_at": "2026-12-10T06:18:17Z",
-        "ticker": "HMC",
-        "company": "Honda Motor Co.",
-        "exchange": "NYSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The sudden CEO replacement following a $2.6 billion loss on electric vehicle operations signals deep-seated strategic misalignment and potential further write-downs in the EV segment.",
-        "why_now": "The leadership change was announced on 2026-12-10, creating immediate uncertainty regarding the company's near-term capital allocation and turnaround strategy.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 67,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-95ebb44e52de"
-        ],
-        "primary_source_event_id": "EVT-95ebb44e52de",
-        "source_headlines": [
-          "Honda replaces CEO following $2.6 billion loss on electric cars"
-        ],
-        "source_headline": "Honda replaces CEO following $2.6 billion loss on electric cars",
-        "source_url": "https://www.thehindubusinessline.com/companies/honda-replaces-ceo-following-26-billion-loss-on-electric-cars/article71798160.ece",
-        "source_name": "The Hindu BusinessLine",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-10T05:52:39Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-10T01:28:07Z",
-        "updated_at": "2026-12-10T06:18:17Z",
-        "decay_at": "2026-12-11T17:52:39Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-13T06:06:19Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-97f956c61b2d",
-        "idea_version": "IDEAV-c2d555502ee2a782",
-        "idea_version_started_at": "2026-12-10T06:18:17Z",
-        "ticker": "IVA",
-        "company": "Inventiva SA",
-        "exchange": "NASDAQ",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The failure of the MASH drug trial removes the primary value driver for the company, likely necessitating significant equity dilution or a pivot to preserve cash.",
-        "why_now": "The stock crashed on 2026-12-10 following the trial results, and the market is currently repricing the company's long-term viability.",
-        "conviction": 85,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 60,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "priced-in risk",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "priced",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-a997833be1f3"
-        ],
-        "primary_source_event_id": "EVT-a997833be1f3",
-        "source_headlines": [
-          "Inventiva stock crashes 84%: What went wrong with its MASH drug trial?"
-        ],
-        "source_headline": "Inventiva stock crashes 84%: What went wrong with its MASH drug trial?",
-        "source_url": "https://economictimes.indiatimes.com/markets/us-stocks/news/inventiva-stock-crashes-84-what-went-wrong-with-its-mash-drug-trial/slideshow/136612062.cms",
-        "source_name": "The Economic Times",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-10T05:24:55Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-10T06:18:17Z",
-        "updated_at": "2026-12-10T06:18:17Z",
-        "decay_at": "2026-12-11T17:24:55Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-13T05:27:13Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-b287626666dc",
-        "idea_version": "IDEAV-0d26dff3400af272",
-        "idea_version_started_at": "2026-12-10T19:10:06Z",
-        "ticker": "VLS",
-        "company": "VLS",
-        "exchange": "ASX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company issued a profit warning, indicating a material miss against previous expectations.",
-        "why_now": "The guidance change was filed on 2026-12-10.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-c75133f4159e"
-        ],
-        "primary_source_event_id": "EVT-c75133f4159e",
-        "source_headlines": [
-          "VLS: Profit Guidance [price-sensitive]"
-        ],
-        "source_headline": "VLS: Profit Guidance [price-sensitive]",
-        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.VLS?key=2924-03173356-3A708750",
-        "source_name": "ASX (Australia Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-10T04:07:51Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-10T19:10:06Z",
-        "updated_at": "2026-12-10T19:10:06Z",
-        "decay_at": "2026-12-11T16:07:51Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-13T04:20:48Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3775,
-    "live_count": 58,
+    "surfaced_total": 3779,
+    "live_count": 59,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -373816,9 +373892,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1084,
-    "news_picked_today": 205,
-    "news_dropped_today": 858
+    "news_seen_today": 5874,
+    "news_picked_today": 418,
+    "news_dropped_today": 4060
   },
   "book_momentum": {
     "live_count": 8,

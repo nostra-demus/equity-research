@@ -163,10 +163,6 @@ export function SectorMap({ theme, sources, target, onOpenCompany, companyKey = 
           </section>
         ))}
       </div>
-
-      {model.untouched.length > 0 && (
-        <p className="smap__untouched">No source names these sectors for this theme: {model.untouched.join(', ')}.</p>
-      )}
     </div>
   )
 }

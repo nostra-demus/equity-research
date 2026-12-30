@@ -576,12 +576,6 @@ export const SOURCE_KIND_LABEL: Record<SourceKind, string> = {
 export const KINDS_KEPT_APART: readonly SourceKind[] = ['industry_participant', 'venture_capital']
 export const countsTowardLabel = (kind: SourceKind): boolean => !KINDS_KEPT_APART.includes(kind)
 
-/** Why a kind is shown apart, said above its group. */
-export const KEPT_APART_NOTE: Partial<Record<SourceKind, string>> = {
-  industry_participant: 'These sources sell or buy the goods in question, or speak for those who do. They know the market well, and they also gain or lose from the answer.',
-  venture_capital: 'Venture capital firms invest in private companies, not listed markets.',
-}
-
 export const CATEGORY_LABEL: Record<ThemeCategory, string> = {
   technology: 'Technology',
   rates_and_money: 'Rates and money',
@@ -611,8 +605,10 @@ export const CONSENSUS_MEANING: Record<ConsensusLabel, string> = {
   emerging: '3 or fewer sources that can lift a label describe it so far: too early to call agreement.',
 }
 
-/** Said under the label on a theme that a kept-apart kind speaks to: what it cannot do to the label. The label
- *  must also hold among the other sources alone (THEME_BOARD.md §1 rule 7 and §3). */
+/** What a kept-apart kind cannot do to a label: the tooltip of a theme's label and of that kind's group
+ *  heading. It is not printed on the page: the reader is an investor and knows what a venture firm or a
+ *  producer is (ui/web/DESIGN.md §12). The label must also hold among the other sources alone
+ *  (THEME_BOARD.md §1 rule 7 and §3). */
 export const CONSENSUS_COUNTING_NOTE: Partial<Record<SourceKind, string>> = {
   industry_participant: 'Producers, users and their trade bodies cannot lift a label.',
   venture_capital: 'Venture capital firms cannot lift a label.',

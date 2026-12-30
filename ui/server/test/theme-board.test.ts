@@ -156,8 +156,7 @@ check('every enum in theme_board.schema.json equals its TypeScript list (same va
   assert.deepEqual(Object.keys(shared.CONSENSUS_MEANING).sort(), [...shared.CONSENSUS_LABELS].sort())
   assert.deepEqual(Object.keys(shared.HYPE_PHASE_LABEL).sort(), [...shared.HYPE_PHASES].sort())
   assert.deepEqual(Object.keys(shared.TIME_TO_PLATEAU_LABEL).sort(), [...shared.TIME_TO_PLATEAU].sort())
-  // a kind that cannot lift a label always says why, above its sources and under the label
-  assert.deepEqual(Object.keys(shared.KEPT_APART_NOTE).sort(), [...shared.KINDS_KEPT_APART].sort())
+  // a kind that cannot lift a label always has the words for it (the label's tooltip and its group's)
   assert.deepEqual(Object.keys(shared.CONSENSUS_COUNTING_NOTE).sort(), [...shared.KINDS_KEPT_APART].sort())
   for (const list of ['frameworks/screener/theme_sources.json', 'frameworks/commodity/theme_sources.json']) {
     const freeAccess = new Set<string>(readJson(list).sources.map((s: any) => s.free_access))
