@@ -86,6 +86,7 @@ await check('the second source answers when the first one fails, and says it sta
   assert.equal((await marketPrice(ACME, deps(null, { usPrice: listed(129.1, ago(49)) }))).price, null, 'a read more than a day old is not a current price')
   assert.equal((await marketPrice(ACME, deps(null, { usPrice: listed(129.1, ago(0.3), 'Zenith Mining Corp') }))).price, null, 'nor is another company under the same letters')
   assert.equal((await marketPrice(ACME, deps(null))).reason, 'feed_unavailable')
+  assert.equal((await marketPrice({ ...ACME, entryPrice: 1.3 }, deps([row()], { usPrice: listed(129.1) }))).reason, 'implausible_price', 'nor does it undo the scale check the first one failed')
 })
 await check('outside the US the US list is never asked', async () => {
   let calls = 0
@@ -119,6 +120,13 @@ await check('a data export names its listing in the file name, and no document i
 await check('or in how it opens, whatever its name', async () => {
   const l = await identifyListing('ACME', [doc('a1b2.xls', 'Acme Holdings Co (NYSE:ACME) > Financials > Key Stats\nIn millions')], deps([]))
   assert.deepEqual([l?.exchange, l?.companyName], ['NYSE', 'Acme Holdings Co'])
+})
+await check('documents that name two lines of one company settle nothing, in either order', async () => {
+  const [us, de] = [doc('x.txt', 'Acme Holdings Co (NYSE:ACME) results'), doc('y.txt', 'Acme Holdings Co (XTRA:ACME) results')]
+  assert.equal(await identifyListing('ACME', [us, de], deps([])), null)
+  assert.equal(await identifyListing('ACME', [de, us], deps([])), null)
+  const peers = doc('Peer comps.txt', 'Acme Holdings Co (XTRA:ACME), Zenith (XTRA:ZEN)')
+  assert.equal((await identifyListing('ACME', [peers, us], deps([])))?.exchange, 'NYSE', 'a list of rivals does not outvote the company\'s own documents')
 })
 await check('a rival in the same folder is not the subject', async () => {
   const l = await identifyListing('ACME', [doc('Comparable Analysis.xls', 'Zenith (XTRA:ZEN)  Acme Holdings Co (NYSE:ACME)')], deps([]))

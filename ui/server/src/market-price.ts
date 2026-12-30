@@ -15,7 +15,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { ANALYSES_DIR, DATA_DIR, NEWS, PRICE_NOTE } from './config'
-import { countryCurrency, getQuotes, listingCountry, namesMatch, nameTokens, normCurrency, type AbsentReason, type QuoteDeps } from './news/equity-quote'
+import { countryCurrency, getQuotes, listingCountry, namesMatch, nameTokens, normCurrency, plausibleScale, type AbsentReason, type QuoteDeps } from './news/equity-quote'
 import { baseTicker, companyNameMatches, directoryTickerIdentityKey, normTicker, searchSymbolsEnriched, type SymbolGroup } from './news/symbology'
 import { standingRunDir } from './outputs'
 import { safeSubjectSegment } from './sandbox'
@@ -99,7 +99,7 @@ export async function marketPrice(listing: Listing, deps: MarketPriceDeps = {}):
   ])
   const { quote, reason } = quotes.get(listing.ticker) ?? { quote: null, reason: 'feed_unavailable' as const }
   const second = listed && listed.price > 0 && !!listing.companyName && namesMatch(listing.companyName, listed.company)
-    && now - Date.parse(listed.retrieved_at) <= SECOND_READ_MAX_AGE ? listed : null
+    && plausibleScale(listed.price, listing.entryPrice) && now - Date.parse(listed.retrieved_at) <= SECOND_READ_MAX_AGE ? listed : null
   const base = { key: `${country}:${normTicker(listing.ticker)}`, ticker: listing.ticker, currency }
 
   if (second && (!quote || quote.stale && Date.parse(second.retrieved_at) > Date.parse(quote.retrieved_at!))) {
@@ -202,15 +202,19 @@ export async function identifyListing(folder: string, documents: PoolDocument[],
 
   const texts: string[] = []
   const subjects: Tag[] = []
+  const tagged: Tag[] = [] // in the company's own documents
+  const mentioned: Tag[] = [] // in the ones about others
   const order = [...documents].sort((a, b) => Number(NAMES_OTHERS.test(a.name)) - Number(NAMES_OTHERS.test(b.name)))
   for (const d of order.slice(0, DOCUMENTS_READ)) {
     const text = await d.text().catch(() => '')
     if (!text) continue
     texts.push(text)
     const tags = textTags(text)
-    if (own(tags).length) return listing(own(tags))
+    ;(NAMES_OTHERS.test(d.name) ? mentioned : tagged).push(...own(tags))
     if (!NAMES_OTHERS.test(d.name) && tags[0]?.header && tags[0].company && onItsExchange(tags[0].venue)) subjects.push(tags[0])
   }
+  // Every document has its say, so two that name different lines settle nothing whichever is read first.
+  if (tagged.length || mentioned.length) return listing(tagged.length ? tagged : mentioned)
   // A folder named after the company rather than its symbol: every export must open with the same listing, and
   // either two of them do or its name carries the folder's.
   const named = subjects.some((t) => nameTokens(t.company).has(folder.toLowerCase()))
