@@ -4,6 +4,7 @@ import { createFilingFacts, createForeignFilings, withForeign } from './filing-f
 import { createSecMarket } from './sec-market'
 import { createTaiwanFacts } from './taiwan-facts'
 import { registerThemeScreen } from './theme-screen'
+import { registerFilingLinks } from './company-filings'
 import { registerPrivateMemoRoutes } from './private-memos'
 import { createHash, randomUUID, timingSafeEqual } from 'node:crypto'
 import fs from 'node:fs'
@@ -6928,6 +6929,7 @@ const foreignFilings = createForeignFilings(path.join(STATE_DIR, 'foreign-filing
 const secMarket = createSecMarket(path.join(STATE_DIR, 'sec-market.json'))
 const taiwanFacts = createTaiwanFacts(path.join(STATE_DIR, 'taiwan-facts.json'))
 const dailyReaders = [filingFacts, foreignFilings, secMarket, taiwanFacts]
+registerFilingLinks(app)
 registerThemeScreen(app, { universe: universeModel.companies, filings: async () => withForeign(await filingFacts.read(), await foreignFilings.read()), market: secMarket.read, home: { Taiwan: taiwanFacts.read } })
 app.addHook('onReady', async () => { for (const reader of dailyReaders) reader.start() })
 app.addHook('onClose', async () => { await Promise.all(dailyReaders.map((reader) => reader.close())) })

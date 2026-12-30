@@ -7,7 +7,7 @@ import type { FinvizData } from '../../shared/finviz-data'
 import type { ModelEvent, ModelRow, SignalId } from '../../shared/universe-model'
 import type { WindowNews } from './universe-events'
 import type { InvestorTheme } from '../../shared/theme-board'
-import { officialFor, type MoreId, type ScreenCompany, type ScreenGroup, type ScreenMore, type ScreenNews, type ScreenSide, type ScreenSource, type Sourced, type ThemeScreenRead } from '../../shared/theme-screen'
+import { officialFor, type MoreId, type ScreenCompany, type ScreenGroup, type ScreenMore, type ScreenNews, type ScreenNewsRead, type ScreenSide, type ScreenSource, type Sourced, type ThemeScreenRead } from '../../shared/theme-screen'
 import { PRICE_YEAR_MS, marketSymbol, splitIn, type MarketLine, type SecMarket } from './sec-market'
 
 // The company screen of a theme. The board says which sectors gain and lose; the map (screen_map.json, checked
@@ -61,7 +61,7 @@ export function sameCompany(listed: string, provider: string): boolean {
 /** A covered company as the engine holds it. `window`: what the whole news window holds behind the newest reports. */
 export type ScreenRow = ModelRow & { window: WindowNews | null }
 /** `failed` is set only when nothing was collected yet and the collector is waiting to try again. */
-export interface ScreenUniverse { rows: ScreenRow[]; news_days: number | null; failed: { retry_at: string | null } | null }
+export interface ScreenUniverse { rows: ScreenRow[]; news: ScreenNewsRead; failed: { retry_at: string | null } | null }
 
 /** A company listed only outside the US, in the numbers its home exchange publishes (taiwan-facts.ts). The rest of what
  *  the screen measures has no free source there, and is shown as not known. */
@@ -88,6 +88,8 @@ function found(finviz: FinvizData | undefined, kind: 'numbers' | 'text', key: st
 /** Results are out about forty days after a quarter ends. From here on Finviz can hold a newer quarter than the last
  *  filing, so the two say different things without either being wrong. */
 const FRESH_FILING_MS = 115 * 86_400_000
+/** How far a share stands below its high changes with every price. */
+const FRESH_PRICE_MS = 48 * 60 * 60_000
 /** The fund reports of a quarter are out two months after it, and stand until the next ones are. */
 const FRESH_FUNDS_MS = 170 * 86_400_000
 /** How far two sources may be apart and still say the same: points for a percentage, a share of it for an amount. A price
@@ -184,9 +186,9 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
     }
     // A report whose direction is not known or is mixed is not a clean record: with no red flag beside it, the
     // answer is "not known", never "no red flag".
-    const flags = () => {
-      const bad = newest(group.flatMap((r) => r.window?.bad ?? []))
-      return bad.length || group.every((r) => r.window !== null && !r.window.unclear) ? bad : null
+    const adverse = (kind: 'governance' | 'legal') => {
+      const bad = newest(group.flatMap((r) => r.window?.[kind].bad ?? []))
+      return bad.length || group.every((r) => r.window !== null && !r.window[kind].unclear) ? bad : null
     }
     // One results day brings good and bad reports. The newest three can all be one side of it, so the newest report of
     // every other side is put in with them, and the page can tell a mixed answer from a clean one.
@@ -204,13 +206,17 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
     // For the filters a reader can add. A bank's debt is its stock in trade and its cash flow is its customers' money,
     // so neither says anything there. Finviz leaves a price to cash flow empty where the company spends more than it earns.
     const more = (): ScreenMore | null => {
-      const values: ScreenMore['values'] = {}; const read: string[] = []
-      const put = (id: MoreId, key: string, make: (v: number) => number | null = (v) => v, places = 1) => { const v = r(key); const made = v && make(v.value); if (v && made !== null && Number.isFinite(made)) { values[id] = round(made, places); read.push(v.at) } }
+      const values: ScreenMore['values'] = {}; const read: ScreenMore['read'] = {}; const old: ScreenMore['old'] = {}
+      const put = (id: MoreId, key: string, make: (v: number) => number | null = (v) => v, places = 1) => { const v = r(key); const made = v && make(v.value); if (v && made !== null && Number.isFinite(made)) { values[id] = round(made, places); read[id] = v.at.slice(0, 10) } }
       put('operating_margin', 'operMargin'); put('profit_forecast', 'epsYoY1'); put('dividend', 'dividendYield'); put('short', 'shortInterestShare')
       if (!financial) { put('debt', 'debtEq', (v) => (v >= 0 ? v : null), 2); put('cash_yield', 'PFCF', (v) => (v > 0 ? 100 / v : null)) }
       put('target', 'targetPrice', (v) => (price !== null && price > 0 && v > 0 ? (v / price - 1) * 100 : null))
-      put('below_high', 'high52w', (v) => Math.max(0, -v))
-      return read.length ? { from: 'finviz', at: read.sort()[0].slice(0, 10), values } : null
+      // This one moves with the price every day, so an old reading is no reading.
+      const high = r('high52w')
+      if (high && now - Date.parse(high.at) >= FRESH_PRICE_MS) old.below_high = high.at.slice(0, 10)
+      else put('below_high', 'high52w', (v) => Math.max(0, -v))
+      const days = Object.values(read).sort()
+      return days.length || old.below_high ? { from: 'finviz', at: days[0] ?? old.below_high!, values, ...(days[0] === days[days.length - 1] ? {} : { read }), ...(old.below_high ? { old } : {}) } : null
     }
     const facts: Facts = {
       ticker: row.ticker, name: row.company, industry, country: t('country'),
@@ -227,7 +233,7 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
       insider_own_pct: n('insiderOwn'), insider_change_pct: n('insiderTrans'), institutions_own_pct: funds, price_change_1y_pct: change, more: more(),
       in_news: group.some((r) => Object.values(r.signals ?? {}).some((reports) => reports?.length)),
       contracts: news('contracts'), guidance: outlook(),
-      red_flags: flags(), capacity: news('capacity'),
+      red_flags: adverse('governance'), legal: adverse('legal'), capacity: news('capacity'),
       debt_to_equity: n('debtEq') ?? (book?.equity && book.equity > 0 && book.long_term_debt !== undefined ? round(book.long_term_debt / book.equity, 2) : null), net_margin_pct: n('netMargin') ?? of(book?.net_income, book?.sales), price_to_sales: ps,
     }
     return { tickers: group.map((r) => r.ticker), industry, sales, facts }
@@ -329,8 +335,16 @@ const isTaiwan = (exchange: string | null | undefined) => /^(twse|taiwan)/i.test
 const isUsListing = (exchange: string | null | undefined) => /^(nasdaq|nyse|amex|cboe)/i.test(exchange ?? '')
 const NOTHING = { sources: {}, filing: null, market_cap_musd: null, sales_musd: null, return_pct: null, return_basis: 'capital' as const, gross_margin_pct: null, sales_rank: null, sales_share_pct: null, industry_size: null, forward_pe: null, trailing_pe: null,
   loss_making: false, pe_vs_peers_pct: null, peer_pe: null, sales_growth_pct: null, sales_growth_5y_pct: null, order_book: null, plant: null, insider_own_pct: null, insider_change_pct: null,
-  institutions_own_pct: null, price_change_1y_pct: null, more: null, in_news: false, ai_undercut: false, contracts: null, guidance: null, red_flags: null, capacity: null }
+  institutions_own_pct: null, price_change_1y_pct: null, more: null, in_news: false, ai_undercut: false, contracts: null, guidance: null, red_flags: null, legal: null, capacity: null }
 
+/** The rows that say AI undercuts a kind of business, by the theme they stand in. */
+export function undercutBy(board: { themes: InvestorTheme[] }, map: ScreenMap): { theme: string; rows: string[] }[] {
+  return board.themes.flatMap((theme) => {
+    const marked = map.themes.find((t) => t.theme_id === theme.theme_id)?.rows.filter((r) => r.ai_undercuts) ?? []
+    const rows = theme.sectors.filter((row) => marked.some((r) => r.side === row.side && r.sub_sector === row.sub_sector)).map((row) => row.sub_sector)
+    return rows.length ? [{ theme: theme.title, rows }] : []
+  })
+}
 /** The themes whose map says AI undercuts a kind of business speak for every theme: the same company carries
  *  the same mark wherever it is listed. */
 export function undercutTickers(board: { themes: InvestorTheme[] }, map: ScreenMap, facts: Map<string, Facts>): Set<string> {
@@ -351,8 +365,9 @@ export function registerThemeScreen(app: FastifyInstance, deps: {
   repoRoot?: string
 }) {
   const repoRoot = deps.repoRoot ?? REPO_ROOT
-  // The join is the same for every reader, and the numbers move once an hour: keep it for a minute.
-  let kept: { at: number; facts: Map<string, Facts>; scope: Extract<ThemeScreenRead, { state: 'ok' }>['scope']; filings_end: string | null; news_days: number | null; failed: ScreenUniverse['failed'] } | null = null
+  // The join is the same for every reader, and the numbers move once an hour: keep it for a minute. One without the news
+  // is kept only for a moment, so the next reader gets the news as soon as it is there.
+  let kept: { at: number; facts: Map<string, Facts>; scope: Extract<ThemeScreenRead, { state: 'ok' }>['scope']; filings_end: string | null; news: ScreenNewsRead; failed: ScreenUniverse['failed'] } | null = null
   let pending: Promise<void> | null = null
   const refresh = async () => {
     const [universe, filings, market, home] = await Promise.all([deps.universe(), deps.filings(), deps.market?.() ?? null,
@@ -360,7 +375,7 @@ export function registerThemeScreen(app: FastifyInstance, deps: {
     const times = universe.rows.flatMap((r) => Object.values(r.finviz ?? {}).flatMap((v) => (v ? [v.retrieved_at] : []))).sort()
     kept = { at: Date.now(), facts: companyFacts(universe.rows, filings, Date.now(), market, home.flatMap((m) => m.companies ?? [])),
       scope: { total: universe.rows.length, home: home.flatMap((m) => (m.companies ? [m.name] : [])), oldest: times[0] ?? null, newest: times[times.length - 1] ?? null },
-      filings_end: filings?.newest_end ?? null, news_days: universe.news_days, failed: universe.failed }
+      filings_end: filings?.newest_end ?? null, news: universe.news, failed: universe.failed }
   }
   app.get<{ Querystring: { swarm?: string; theme?: string } }>('/api/swarm/theme-screen', { config: { rateLimit: { max: 240, timeWindow: '1 minute' } } }, async (req, reply) => {
     const swarm = req.query.swarm ? swarmById(req.query.swarm) : undefined
@@ -374,12 +389,12 @@ export function registerThemeScreen(app: FastifyInstance, deps: {
     const parsed = parseScreenMap(file.value)
     if (!parsed.ok) return { state: 'invalid', errors: parsed.errors } satisfies ThemeScreenRead
     // Without the US list there is no screen: a home market alone would look like all there is.
-    if (!kept?.scope.total || Date.now() - kept.at > 60_000) await (pending ??= refresh().finally(() => { pending = null }))
+    if (!kept?.scope.total || Date.now() - kept.at > (kept.news.state === 'reading' ? 5_000 : 60_000)) await (pending ??= refresh().finally(() => { pending = null }))
     if (!kept?.scope.total) return (kept?.failed ? { state: 'unavailable', retry_at: kept.failed.retry_at } : { state: 'loading' }) satisfies ThemeScreenRead
     const built = buildThemeScreen(theme, parsed.map, kept.facts)
     if (!built) return { state: 'unmapped' } satisfies ThemeScreenRead
     const undercut = undercutTickers(board.board, parsed.map, kept.facts)
     for (const c of built.companies) c.ai_undercut ||= undercut.has(c.ticker)
-    return { state: 'ok', theme_id: theme.theme_id, ...built, scope: kept.scope, filings_end: kept.filings_end, news_days: kept.news_days } satisfies ThemeScreenRead
+    return { state: 'ok', theme_id: theme.theme_id, ...built, scope: kept.scope, filings_end: kept.filings_end, news: kept.news, undercut_by: undercutBy(board.board, parsed.map) } satisfies ThemeScreenRead
   })
 }

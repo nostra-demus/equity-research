@@ -9,11 +9,11 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties }
 import { api } from '../../lib/api'
 import { useOpenResearch } from '../../lib/useOpenResearch'
 import {
-  SOURCE_NAME, STEPS, addStep, answersFor, barWords, barsOf, clean, flipStep, freshPicks, freshSettings, googleFinance, inMarket, levelWords, marketsIn, money, noteOf, pickGroups, pickOnly, pickSubsector, placeOn, readLevel, readSettings, removeStep, runFunnel, scorecard, setStep, signOf,
-  sortCompanies, sourcesOf, spread, stepsOf, subsectorName, subsectorsIn, toAdd, toCsv, verdictOf,
+  NEWS_STATE, SOURCE_NAME, STEPS, addStep, answersFor, barWords, barsOf, clean, flipStep, freshPicks, freshSettings, googleFinance, inMarket, levelWords, marketsIn, money, newsGap, noteOf, pickGroups, pickOnly, pickSubsector, placeOn, readDays, readLevel, readSettings, removeStep, runFunnel, scorecard, setStep, signOf,
+  sortCompanies, sourcesOf, spread, stepsOf, subsectorName, subsectorsIn, toAdd, toCsv, tooOld, undercutHere, verdictOf,
   type Picks, type Settings, type SortKey, type Stage, type Step, type StepId, type Verdict,
 } from '../../lib/themeScreen'
-import type { ScreenCompany, ScreenGroup, ThemeScreenRead } from '../../../../shared/theme-screen'
+import type { ScreenCompany, ScreenGroup, ScreenNews, ScreenNewsRead, ThemeScreenRead } from '../../../../shared/theme-screen'
 import { HYPE_PHASE_LABEL, type InvestorTheme } from '../../../../shared/theme-board'
 import { HypeMiniCurve } from './HypeReadings'
 import { ScreenData } from './ScreenData'
@@ -85,7 +85,7 @@ export function ScreenPanel({ swarmId, theme }: { swarmId: string; theme: Invest
         if (next?.state === 'loading') again(RETRY_MS)
         else if (next?.state === 'unavailable') again(60_000)
         else if (next?.state === 'ok') {
-          const gap = next.filings_end === null || next.news_days === null
+          const gap = next.filings_end === null || next.news.state === 'reading' || next.news.state === 'failed'
           again(gap ? gapWait : REFRESH_MS)
           if (gap) gapWait = Math.min(gapWait * 2, REFRESH_MS)
         }
@@ -200,7 +200,9 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
     setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
 
-  const kept = (s: Stage) => (s.id === 'sector' ? s.unknown && `incl. ${count(s.unknown)} supplier${s.unknown === 1 ? '' : 's'}` : s.unknownOut ? `${count(s.unknownOut)} not known left out` : s.unknown && `incl. ${count(s.unknown)} not known`) || ''
+  /** Without the news its filters say nothing, and a row of "not known" would read as a result. */
+  const quiet = data.news.state === 'read' ? '' : NEWS_STATE[data.news.state]
+  const kept = (s: Stage) => (quiet && s.setting !== null && NEWS_STEPS.has(s.id) ? quiet : s.id === 'sector' ? s.unknown && `incl. ${count(s.unknown)} supplier${s.unknown === 1 ? '' : 's'}` : s.unknownOut ? `${count(s.unknownOut)} not known left out` : s.unknown && `incl. ${count(s.unknown)} not known`) || ''
   const rowsOf = (picked: (s: Stage) => boolean) => stages.map((s, i) => {
     if (!picked(s)) return null
     const tested = STEPS.find((x) => x.id === s.id)
@@ -211,7 +213,7 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
         {s.id === 'market' ? <><Markets reached={reached} market={market} pick={(next) => setSettings({ ...settings, market: next })} /><Facts rows={[['Home', 'The country a company is run from, not where its shares trade'], ['Read', `Companies over $2bn: ${['US-listed', ...data.scope.home].join(', ')}`]]} /></>
           : s.id === 'sector' ? <><Groups side="beneficiary" {...choose} /><Groups side="harmed" {...choose} /><Facts rows={[['Counts', `Every company of the row${market === null ? '' : ` ${inMarket(market)}`}, before the filters below. One company can be in two rows`]]} /></>
           : s.id === 'suppliers' ? (s.setting === null ? <p className="screen__measure">No supplier group for this theme</p> : <><Chain {...choose} /><Facts rows={[['Counts', 'Companies of the chosen sectors, before the filters below. One company can be on both sides']]} /></>)
-          : tested && <StepPicture step={tested} reached={reached} settings={settings} setSettings={setSettings} />}
+          : tested && <StepPicture step={tested} reached={reached} settings={settings} setSettings={setSettings} data={data} />}
       </FunnelStep>
     )
   })
@@ -237,10 +239,11 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
     </>
   )
   const passing = clean(last.left, settings)
+  const tests = stages.filter((s) => s.setting !== null && !whom(s)).length
   const listHead = (
     <div className="screen__listhead">
       <h3 aria-live="polite">{count(rows.length)} {rows.length === 1 ? 'company' : 'companies'}{at && <span> {looking === 'dropped' ? (stage.id === 'market' ? 'in the other markets' : `removed by ${stage.label}`) : stage.id === 'market' ? (market === null ? 'in this theme' : inMarket(market)) : `left after ${stage.label}`}</span>}</h3>
-      {!at && !needle && rows.length > 0 && passing < rows.length && <p>{count(passing)} pass every filter, {count(rows.length - passing)} not fully known</p>}
+      {!at && !needle && rows.length > 0 && passing < rows.length && <p>{count(passing)} pass {tests === 1 ? 'the filter that is on' : `all ${tests} filters that are on`}, {count(rows.length - passing)} {rows.length - passing === 1 ? 'has' : 'have'} something not known</p>}
       {at && dropped.length > 0 && (
         <span className="screen__seg">
           <button type="button" aria-pressed={looking === 'left'} onClick={() => setSide('left')}>Left</button>
@@ -348,12 +351,27 @@ function LevelBox({ step, settings, setSettings, onOpen }: { step: Step; setting
 
 /** What stands behind a step, in as few words as it takes: one fact a line. */
 const Facts = ({ rows }: { rows: [string, React.ReactNode][] }) => <dl className="screen__facts">{rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-function RuleFacts({ step, reached, settings }: { step: Step; reached: ScreenCompany[]; settings: Settings }) {
+/** What the archive held: how far back, how much, and its newest report. */
+const newsRead = ({ state, days, reports, newest }: ScreenNewsRead) => (state === 'reading' || !newest ? NEWS_STATE[state === 'read' ? 'reading' : state]
+  : `${state === 'read' ? '' : `${NEWS_STATE[state]}. `}${days} ${days === 1 ? 'day' : 'days'}, ${count(reports)} reports, the newest from ${new Date(newest).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}`)
+const NEWS_STEPS = new Set<StepId>(['governance', 'legal', 'guidance'])
+/** Why the news leaves companies without an answer, with how many each reason has. */
+function newsGaps(step: Step, reached: ScreenCompany[], news: ScreenNewsRead): string {
+  if (step.id !== 'governance' && step.id !== 'legal') return ''
+  const n = new Map<string, number>()
+  for (const c of reached) { const why = newsGap(step.id === 'legal' ? c.legal : c.red_flags, c, news); if (why) n.set(why, (n.get(why) ?? 0) + 1) }
+  return [...n].sort((a, b) => b[1] - a[1]).map(([why, n]) => `${why}: ${count(n)}`).join(' · ')
+}
+function RuleFacts({ step, reached, settings, news }: { step: Step; reached: ScreenCompany[]; settings: Settings; news: ScreenNewsRead }) {
   const { measure, against, source, gap } = step.rule
   const from = sourcesOf(step, reached)
+  const days = readDays(step, reached)
+  const old = tooOld(step, reached)
+  const gaps = old ? `Too old to use: ${count(old.n)}, read ${dayMonth(old.day)}` : newsGaps(step, reached, news)
   return <Facts rows={[
     ['Measures', measure], ...(against ? [['Against', against] as [string, string]] : []), ['Keeps', step.level ? levelWords(step, settings.levels[step.id], signOf(step, settings)) : step.kinds!.pass],
-    ['Source', <>{source}{from.length > 0 && <small>{from.map((f) => `${SOURCE_NAME[f.from]} ${count(f.n)}`).join(' · ')}</small>}</>], ['Not known', gap],
+    ['Source', <>{source}{from.length > 0 && <small>{from.map((f) => `${SOURCE_NAME[f.from]} ${count(f.n)}`).join(' · ')}</small>}{days && <small>Read {days[0] === days[1] ? dayMonth(days[0]) : `${dayMonth(days[0])} to ${dayMonth(days[1])}`}</small>}{NEWS_STEPS.has(step.id) && <small>{newsRead(news)}</small>}</>],
+    ['Not known', <>{gap}{gaps && <small>{gaps}</small>}</>],
   ]} />
 }
 
@@ -365,20 +383,26 @@ const flipUnknown = ({ step, settings, setSettings }: StepProps) => {
 }
 
 /** What an open step shows: the companies that reach it, drawn so that the choice is made on the picture. */
-function StepPicture(props: StepProps) {
+function StepPicture({ data, ...props }: StepProps & { data: Loaded }) {
   const { step, reached, settings, setSettings } = props
   const on = !settings.off.includes(step.id)
-  const undercut = step.id === 'moat' ? reached.filter((c) => c.ai_undercut).length : 0
+  const undercut = step.id === 'moat' ? undercutHere(step, reached, settings) : { n: 0, removes: 0 }
   const strict = on && settings.aiProof
   return (
     <>
       {step.level ? <Dial {...props} /> : <Kinds {...props} />}
-      {step.id === 'moat' && (undercut > 0 || strict) && (
+      {step.id === 'moat' && (undercut.n > 0 || strict) && <>
         <button type="button" className="screen__tickline" aria-pressed={!strict} onClick={() => setSettings({ ...setStep(settings, 'moat', true), aiProof: !strict })}>
-          <i className="screen__tick" aria-hidden>{strict ? '' : '✓'}</i>Undercut by AI<b>{count(undercut)}</b>
+          <i className="screen__tick" aria-hidden>{strict ? '' : '✓'}</i>Undercut by AI<b>{count(undercut.n)}</b>
         </button>
-      )}
-      <RuleFacts step={step} reached={reached} settings={settings} />
+        <Facts rows={[
+          ['Means', `The sources say AI undercuts this kind of business. Not a finding on the company, and not a number`],
+          ['Source', <>The investor sources of {data.undercut_by.map((u) => `“${u.theme}”`).join(' and ') || 'this board'}{data.undercut_by.length > 0 && <small>{data.undercut_by.flatMap((u) => u.rows).join(' · ')}</small>}</>],
+          ['Counts', `${count(undercut.n)} of the ${count(reached.length)} that reach this filter, before its level`],
+          ['Effect', strict ? `Not ticked: all ${count(undercut.n)} are removed, also the ${count(undercut.removes)} that ${levelWords(step, settings.levels.moat)} would keep` : `Ticked: the mark removes nobody. Untick it and ${count(undercut.removes)} more go, which ${levelWords(step, settings.levels.moat)} keeps now`],
+        ]} />
+      </>}
+      <RuleFacts step={step} reached={reached} settings={settings} news={data.news} />
     </>
   )
 }
@@ -403,7 +427,7 @@ function Dial(props: StepProps) {
   const bar = over === null ? null : shown[over]
   return (
     <div className={`screen__dial${settings.off.includes(step.id) ? ' screen__dial--off' : ''}`}>
-      <p className="screen__measure">{count(reached.length)} companies reach this filter{bar && <span>{barWords(step, bar)}<b>{count(bar.stay + bar.go)}</b></span>}</p>
+      <p className="screen__measure">{count(reached.length)} {reached.length === 1 ? 'company reaches' : 'companies reach'} this filter{bar && <span>{barWords(step, bar)}<b>{count(bar.stay + bar.go)}</b></span>}</p>
       <div className="screen__plot" onPointerLeave={() => setOver(null)}
         onPointerMove={(e) => { const box = e.currentTarget.getBoundingClientRect(); setOver(Math.min(shown.length - 1, Math.max(0, Math.floor((e.clientX - box.left) / box.width * shown.length)))) }}>
         {shown.map((b, i) => (
@@ -416,16 +440,17 @@ function Dial(props: StepProps) {
         <span className="screen__handle" style={{ left: `${x(held)}%` }} aria-hidden />
       </div>
       <div className="screen__axis" aria-hidden>{axis.marks.map(([v, words]) => <span key={v} style={{ left: `${x(v)}%` }}>{words}</span>)}</div>
-      {losses > 0 && <Tile place="loss" n={losses} label="Losses" kept={settings.off.includes(step.id)} />}
+      {losses > 0 && <Tile place="loss" n={losses} label={settings.off.includes(step.id) ? 'Lose money' : 'Lose money, removed'} kept={settings.off.includes(step.id)} />}
       {unknown > 0 && <Tile place="none" n={unknown} label="Not known" kept={!none.out} onFlip={none.flip} />}
     </div>
   )
 }
 
-/** A group that stands beside the scale or takes its place. Ticked, it stays. */
+/** A group that stands beside the scale or takes its place. One that can be left out has a tick: ticked, it stays. One
+ *  the rule decides on has none, so it does not look like a choice. */
 function Tile({ n, label, kept, place, grow, onFlip }: { n: number; label: string; kept: boolean; place: 'loss' | 'none' | 'kind'; grow?: number; onFlip?: () => void }) {
-  const inside = <><i className="screen__tick" aria-hidden>{kept ? '✓' : ''}</i><b>{count(n)}</b><span>{label}</span></>
-  const props = { className: `screen__tile screen__tile--${place}${kept ? '' : ' screen__tile--out'}`, style: grow === undefined ? undefined : { flexGrow: grow } }
+  const inside = <>{onFlip && <i className="screen__tick" aria-hidden>{kept ? '✓' : ''}</i>}<b>{count(n)}</b><span>{label}</span></>
+  const props = { className: `screen__tile screen__tile--${place}${kept ? '' : ' screen__tile--out'}${onFlip ? '' : ' screen__tile--fixed'}`, style: grow === undefined ? undefined : { flexGrow: grow } }
   return onFlip ? <button type="button" {...props} aria-pressed={kept} onClick={onFlip}>{inside}</button> : <span {...props}>{inside}</span>
 }
 
@@ -438,7 +463,7 @@ function Kinds(props: StepProps) {
   for (const c of reached) n[verdictOf(step, c, settings)]++
   return (
     <>
-      <p className="screen__measure">{count(reached.length)} companies reach this filter</p>
+      <p className="screen__measure">{count(reached.length)} {reached.length === 1 ? 'company reaches' : 'companies reach'} this filter</p>
       <div className="screen__kinds">
         <Tile place="kind" n={n.pass} label={step.kinds!.pass} kept grow={n.pass} />
         <Tile place="kind" n={n.fail} label={step.kinds!.fail} kept={!on} grow={n.fail} onFlip={() => setSettings(setStep(settings, step.id, !on))} />
@@ -557,17 +582,18 @@ function Chain(props: PickProps) {
   )
 }
 
+const scoreWords = ({ passed, unknown, of }: ReturnType<typeof scorecard>) => `Passes ${passed} of the ${of} filters in the list, on or off${unknown ? `. ${unknown} not known` : ''}`
 const Marks = ({ c, settings }: { c: ScreenCompany; settings: Settings }) => {
   const card = scorecard(c, settings)
   return (
-    <span className="screen__marks" role="img" aria-label={`Passes ${card.passed} of ${card.known} filters it has a number for`}>
+    <span className="screen__marks" role="img" aria-label={scoreWords(card)}>
       {card.marks.map(({ step, verdict }) => <i key={step.id} className={`screen__mark screen__mark--${verdict}`} title={`${step.label}: ${step.show(c) ?? 'not known'}`} />)}
     </span>
   )
 }
 const Score = ({ c, settings }: { c: ScreenCompany; settings: Settings }) => {
   const card = scorecard(c, settings)
-  return <span className="screen__score" title={`Passes ${card.passed} of the ${card.known} filters it has a number for`}><b>{card.passed}</b>/{card.known}</span>
+  return <span className="screen__score" title={scoreWords(card)}><b>{card.passed}</b>/{card.of}{card.unknown > 0 && <small>{card.unknown} not known</small>}</span>
 }
 
 function Row({ c, data, settings, open, toggle }: { c: ScreenCompany; data: Loaded; settings: Settings; open: boolean; toggle: (row: string) => void }) {
@@ -584,6 +610,7 @@ function Row({ c, data, settings, open, toggle }: { c: ScreenCompany; data: Load
   )
 }
 
+const Headlines = ({ news }: { news: ScreenNews[] }) => news.map((n) => <a key={n.url} className="screen__news" href={n.url} target="_blank" rel="noreferrer">{NEWS_SIGN[n.direction] && <i className={`screen__dir screen__dir--${n.direction}`} aria-label={NEWS_SIGN[n.direction]![1]}>{NEWS_SIGN[n.direction]![0]}</i>}{n.headline} <span>{n.source}, {dayMonth(n.reported_at)}</span></a>)
 function Detail({ c, data, settings }: { c: ScreenCompany; data: Loaded; settings: Settings }) {
   const research = useOpenResearch()(c.ticker)
   const google = googleFinance(c)
@@ -595,12 +622,13 @@ function Detail({ c, data, settings }: { c: ScreenCompany; data: Loaded; setting
       </div>
       <ul className="screen__where">{c.groups.map((i) => <li key={i} className={`screen__tag screen__tag--${data.groups[i].side}`}><span aria-hidden>{SIDE_GLYPH[data.groups[i].side]}</span> {data.groups[i].label}</li>)}</ul>
       <dl className="screen__answers">
-        {answersFor(c, settings, data.news_days).map((a) => ({ ...a, sign: a.mixed && a.verdict !== 'fail' ? 'mixed' as const : a.verdict })).map((a) => (
+        {answersFor(c, settings, data.news).map((a) => ({ ...a, sign: a.mixed && a.verdict !== 'fail' ? 'mixed' as const : a.verdict })).map((a) => (
           <div key={a.id}>
             <dt><i className={`screen__sign screen__sign--${a.sign}`} aria-label={MARK[a.sign].word}>{MARK[a.sign].glyph}</i>{a.label}</dt>
             <dd>
               {a.text}{a.link && <> <a className="screen__source" href={a.link.url} target="_blank" rel="noreferrer">{a.link.label} ↗</a></>}{a.source && <> <span className="screen__from">{a.source}</span></>}
-              {a.news?.map((n) => <a key={n.url} className="screen__news" href={n.url} target="_blank" rel="noreferrer">{NEWS_SIGN[n.direction] && <i className={`screen__dir screen__dir--${n.direction}`} aria-label={NEWS_SIGN[n.direction]![1]}>{NEWS_SIGN[n.direction]![0]}</i>}{n.headline} <span>{n.source}, {dayMonth(n.reported_at)}</span></a>)}
+              {a.news && <Headlines news={a.news} />}
+              {a.aside && <><small className="screen__apart">{a.aside.label}</small><Headlines news={a.aside.news} /></>}
             </dd>
           </div>
         ))}
@@ -610,7 +638,7 @@ function Detail({ c, data, settings }: { c: ScreenCompany; data: Loaded; setting
 }
 
 /** The way a column is usually read: best first. */
-const LOW_FIRST = new Set<SortKey>(['monopoly', 'valuation', 'peers', 'governance', 'discovered', 'debt', 'short', 'funds'])
+const LOW_FIRST = new Set<SortKey>(['monopoly', 'valuation', 'peers', 'governance', 'legal', 'discovered', 'debt', 'short', 'funds'])
 
 function Table({ rows, data, settings, sort, setSort, openRow, toggle }: {
   rows: ScreenCompany[]; data: Loaded; settings: Settings; sort: { key: SortKey; down: boolean }; setSort: (s: { key: SortKey; down: boolean }) => void; openRow: string | null; toggle: (row: string) => void

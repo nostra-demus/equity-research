@@ -102,10 +102,10 @@ const legal = await readUniverseEvents('fixture-adverse', '', at, { ...io, scan:
   return { status: 'read' as const, lines: 4, complete: true, next: null }
 } })
 assert.deepEqual(legal.companies[key].legal?.map((r) => r.id), ['c', 'b', 'a'])
-assert.deepEqual([legal.window![key].bad.map((r) => r.id), legal.window![key].unclear], [['fined'], false])
+assert.deepEqual([legal.window![key].legal.bad.map((r) => r.id), legal.window![key].legal.unclear], [['fined'], false]); assert.deepEqual(legal.window![key].governance, { bad: [], unclear: false }, 'a fine is not a report on its management')
 for (const [direction, unclear] of [['unknown', true], ['mixed', true], ['neutral', false], ['positive', false]] as const) {
   const one = await readUniverseEvents(`fixture-${direction}`, '', at, { ...io, scan: (...args: Parameters<typeof scanDayItems>) => { args[4]?.(law('only', '10', direction)); return { status: 'read' as const, lines: 1, complete: true, next: null } } })
-  assert.deepEqual(one.window![key], { bad: [], unclear, outlook: [] }, `a ${direction} report ${unclear ? 'never proves' : 'leaves'} a clean record`)
+  assert.deepEqual(one.window![key], { governance: { bad: [], unclear: false }, legal: { bad: [], unclear }, outlook: [] }, `a ${direction} report ${unclear ? 'never proves' : 'leaves'} a clean record`)
 }
 // Three good reports of one results day hide the bad one from the signals. The window still holds the newest of each side.
 const results = (id: string, day: string, direction: string) => ({ ...law(id, day, direction), event_types: ['earnings_revenue_margin'] }) as typeof event
@@ -118,7 +118,48 @@ const adverseReader = createUniverseEventsReader('', '', async () => legal)
 assert.equal(adverseReader([subject], Date.parse(at)).window({ ...subject, signals: null }), null, 'an archive nobody read has no answer')
 await new Promise(setImmediate)
 const answered = adverseReader([subject, { ...subject, ticker: 'QQQQ', company: 'Quiet Ltd' }], Date.parse(at))
-assert.deepEqual(answered.rows.map((row) => answered.window(row)?.bad.length), [1, 0])
+assert.deepEqual(answered.rows.map((row) => answered.window(row)?.legal.bad.length), [1, 0])
+const archived = (name: string, items: (typeof event)[]) => readUniverseEvents(`fixture-${name}`, '', at, { ...io, scan: (...args: Parameters<typeof scanDayItems>) => { for (const item of items) args[4]?.(item); return { status: 'read' as const, lines: items.length, complete: true, next: null } } })
+// A regulator that puts a rule on a company, and a finance chief who leaves over the accounts, are two kinds of news.
+{
+  const filed = await archived('kinds', [{ ...law('gatekeeper', '10', 'negative'), event_types: ['regulatory'] } as typeof event, { ...law('restated', '11', 'negative'), event_types: ['accounting_restatement'] } as typeof event])
+  assert.deepEqual([filed.window![key].legal.bad.map((r) => r.id), filed.window![key].governance.bad.map((r) => r.id)], [['gatekeeper'], ['restated']])
+}
+// One ticker under several names. Those that fit the company are its own; a US one that does not is no evidence, but
+// rules out a clean record; a foreign one that does not is another company.
+{
+  const tagged = async (...tags: [name: string, country: string, id: string, direction: string][]) => {
+    const filed = await archived(tags.map((t) => t.join()).join(), tags.map(([name, listing_country, id, direction]) => ({ ...law(id, '18', direction), companies: [{ ticker: 'CO0', name, listing_country }] }) as typeof event))
+    const read = createUniverseEventsReader('', '', async () => filed)
+    await read.ready(1000, Date.parse(at))
+    const row = { ...page.rows[0], company: 'Company zero Holdings Ltd' }
+    const got = read([row], Date.parse(at))
+    return { signals: got.rows[0].signals, window: got.window(got.rows[0]) }
+  }
+  const names = await tagged(['Company zero Holdings', 'US', 'a', 'positive'], ['Company zero', 'US', 'b', 'negative'])
+  assert.deepEqual([names.signals!.legal!.map((r) => r.id).sort(), names.window!.legal.bad.map((r) => r.id)], [['a', 'b'], ['b']], 'bad news under the short name is not lost')
+  const brand = await tagged(['Company zero Holdings', 'US', 'a', 'positive'], ['Zeroogle', 'US', 'b', 'negative'])
+  assert.deepEqual([brand.signals!.legal!.map((r) => r.id), brand.window!.legal, brand.window!.governance.unclear], [['a'], { bad: [], unclear: true }, false])
+  const abroad = await tagged(['Company zero Holdings', 'US', 'a', 'positive'], ['Catapult Group', 'AU', 'b', 'negative'])
+  assert.deepEqual([abroad.signals!.legal!.map((r) => r.id), abroad.window!.legal.unclear], [['a'], false], 'a foreign company with the same ticker takes nothing away')
+  assert.equal((await tagged(['Company zero Holdings', 'US', 'a', 'positive'], ['Company zero', 'IN', 'b', 'negative'])).signals, null, 'the same name under a foreign tag is uncertain')
+  assert.equal((await tagged(['Different company', 'US', 'a', 'positive'])).signals, null)
+}
+// An index is trusted for five minutes and read only when somebody asks. The first reader after a quiet spell waits for
+// it, instead of hearing that no company has any news.
+{
+  let now = Date.parse(at); let reads = 0; let let_in = () => {}; let broken = false
+  const quiet = createUniverseEventsReader('', '', async (asked) => { reads++; if (broken) throw new Error('gone'); await new Promise<void>((resolve) => { let_in = resolve; if (reads < 4) resolve() }); return { ...legal, coverage: { ...legal.coverage, checked_at: asked, latest_report_at: at, archive_days: 20, reports_scanned: 4 } } })
+  const state = () => { const got = quiet([subject], now); return [got.news.state, got.rows[0].signals !== null] }
+  assert.deepEqual(state(), ['reading', false], 'nothing was read yet, and that is what it says')
+  await quiet.ready(1000, now); assert.deepEqual(state(), ['read', true]); assert.deepEqual(quiet([subject], now).news, { state: 'read', days: 20, reports: 4, newest: at })
+  for (const minutes of [10, 10]) { now += minutes * 60_000; await quiet.ready(1000, now); assert.deepEqual(state(), ['read', true], 'an open page asks every ten minutes') }
+  assert.equal(reads, 3)
+  // A read that takes too long is not waited for for ever, and the answer is honest meanwhile.
+  now += 10 * 60_000; await quiet.ready(10, now); assert.deepEqual(state(), ['reading', false]); let_in(); await quiet.ready(1000, now); assert.deepEqual(state(), ['read', true])
+  broken = true; now += 10 * 60_000; await quiet.ready(1000, now); assert.deepEqual(state(), ['failed', false])
+  broken = false; reads = 0; now = Date.parse(at) + 49 * 3600000; await quiet.ready(1000, now); assert.deepEqual(state(), ['old', false], 'an archive with nothing new for two days cannot say that nothing happened')
+}
 stamp = 'appended'
 await readUniverseEvents('fixture-cache', '', at, io)
 assert.equal(scans, 2, 'only a changing partition is rebuilt')

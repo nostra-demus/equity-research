@@ -4,18 +4,33 @@ import { coreCompanyName, normTicker } from './news/symbology'
 import { deriveSourceTier } from './news/scope'
 import { deriveMaterialityLabel } from './news/rank'
 import { cleanText } from './news/clean'
+import { namesMatch } from './news/equity-quote'
 import type { FeedItem } from './news/types'
+import type { ScreenNewsRead } from '../../shared/theme-screen'
 import { runDiscoveryInWorker } from './news/ideas/ideas-worker'
 
 /** What the whole window holds. `signals` keeps only the newest three reports of each kind, so its silence about an
- *  older or a contrary one proves nothing. `bad`: bad governance and legal reports. `unclear`: one of those nobody read
- *  a direction from, or a mixed one, which has a loser and does not say which company that is. `outlook`: the newest
- *  good, the newest bad and the newest mixed report on results or guidance. */
-export type WindowNews = { bad: ModelEvent[]; unclear: boolean; outlook: ModelEvent[] }
-const nothing = (): WindowNews => ({ bad: [], unclear: false, outlook: [] })
+ *  older or a contrary one proves nothing. A company's own management and accounts (`governance`) and what courts and
+ *  regulators do to it (`legal`) are two different things and are kept apart. `bad`: its bad reports. `unclear`: one
+ *  nobody read a direction from, or a mixed one, which has a loser and does not say which company that is. `outlook`: the
+ *  newest good, the newest bad and the newest mixed report on results or guidance. */
+export type Adverse = { bad: ModelEvent[]; unclear: boolean }
+export type WindowNews = { governance: Adverse; legal: Adverse; outlook: ModelEvent[] }
+const nothing = (): WindowNews => ({ governance: { bad: [], unclear: false }, legal: { bad: [], unclear: false }, outlook: [] })
 const OUTLOOK_SIGNALS: SignalId[] = ['guidance', 'results']
-const ADVERSE_SIGNALS: SignalId[] = ['governance', 'legal']
-const ADVERSE_KEPT = 3
+const ADVERSE_SIGNALS = ['governance', 'legal'] as const
+const KEPT = 3
+const same = (a: ModelEvent, b: ModelEvent) => a.id === b.id || a.url === b.url
+/** Puts a report into a list, newest first, once. */
+function keep(list: ModelEvent[], report: ModelEvent): void {
+  if (list.some((r) => same(r, report))) return
+  list.push(report)
+  list.sort((a, b) => b.reported_at.localeCompare(a.reported_at)); list.splice(KEPT)
+}
+function keepOutlook(window: WindowNews, report: ModelEvent): void {
+  const held = window.outlook.find((r) => r.direction === report.direction)
+  if (!held || report.reported_at > held.reported_at) window.outlook = [...window.outlook.filter((r) => r !== held), report]
+}
 export type UniverseEventIndex = { coverage: EventCoverage; companies: Record<string, ModelSignals>; window?: Record<string, WindowNews> }
 export const universeCompanyKey = (ticker: string, company: string) => `${normTicker(ticker)}|${coreCompanyName(company)}`
 const timeBounds = new WeakMap<EventCoverage, { from: number; to: number }>()
@@ -110,20 +125,13 @@ export async function readUniverseEvents(root: string, archiveDir: string, nowIS
         for (const report of signals[signal.id] || []) {
           const reportedAt = Date.parse(report.reported_at)
           if (reportedAt < fromMs || reportedAt > now) continue
-          const target = index.companies[company] ??= {}
-          const reports = target[signal.id] ??= []
-          if (!reports.some((r) => r.id === report.id || r.url === report.url)) reports.push(report)
-          reports.sort((a, b) => b.reported_at.localeCompare(a.reported_at)); reports.splice(3)
+          keep((index.companies[company] ??= {})[signal.id] ??= [], report)
           const window = index.window![company] ??= nothing()
-          if (OUTLOOK_SIGNALS.includes(signal.id) && ['positive', 'negative', 'mixed'].includes(report.direction)) {
-            const held = window.outlook.find((r) => r.direction === report.direction)
-            if (!held || report.reported_at > held.reported_at) window.outlook = [...window.outlook.filter((r) => r !== held), report]
-          }
-          if (!ADVERSE_SIGNALS.includes(signal.id)) continue
-          if (report.direction === 'unknown' || report.direction === 'mixed') window.unclear = true
-          if (report.direction !== 'negative' || window.bad.some((r) => r.id === report.id || r.url === report.url)) continue
-          window.bad.push(report)
-          window.bad.sort((a, b) => b.reported_at.localeCompare(a.reported_at)); window.bad.splice(ADVERSE_KEPT)
+          if (OUTLOOK_SIGNALS.includes(signal.id) && ['positive', 'negative', 'mixed'].includes(report.direction)) keepOutlook(window, report)
+          const adverse = ADVERSE_SIGNALS.find((id) => id === signal.id)
+          if (!adverse) continue
+          if (report.direction === 'unknown' || report.direction === 'mixed') window[adverse].unclear = true
+          if (report.direction === 'negative') keep(window[adverse].bad, report)
         }
       }
     }
@@ -135,35 +143,85 @@ export async function readUniverseEvents(root: string, archiveDir: string, nowIS
   return index
 }
 
+/** One company's reports, filed under more than one spelling of its name ("Meta", "Meta Platforms"). */
+function together(parts: { signals: ModelSignals; window: WindowNews | undefined }[], others: (WindowNews | undefined)[]): { signals: ModelSignals; window: WindowNews } {
+  const signals: ModelSignals = {}
+  const window = nothing()
+  for (const part of parts) {
+    for (const [id, reports] of Object.entries(part.signals)) for (const report of reports) keep(signals[id as SignalId] ??= [], report)
+    for (const report of part.window?.outlook ?? []) keepOutlook(window, report)
+    for (const id of ADVERSE_SIGNALS) {
+      for (const report of part.window?.[id].bad ?? []) keep(window[id].bad, report)
+      window[id].unclear ||= !!part.window?.[id].unclear
+    }
+  }
+  // The same ticker under a name that does not fit ("Google" for Alphabet) is no evidence, but it rules out "none bad".
+  for (const id of ADVERSE_SIGNALS) window[id].unclear ||= others.some((w) => !!w && (w[id].unclear || w[id].bad.length > 0))
+  return { signals, window }
+}
+
+/** An index older than this cannot say that something did not happen. */
+const INDEX_GOOD_MS = 5 * 60_000
+const INDEX_EVERY_MS = 60_000
+/** No report for this long means that the archive stopped, not that nothing happened. */
+const ARCHIVE_GOOD_MS = 48 * 60 * 60_000
+
 export function createUniverseEventsReader(root: string, archiveDir: string,
   readIndex = (at: string) => runDiscoveryInWorker<UniverseEventIndex>('readUniverseEvents', [root, archiveDir, at])) {
   let index: UniverseEventIndex | null = null
-  let taggedTickers = new Set<string>()
-  let countryConflicts = new Set<string>()
+  /** Every name a ticker's reports are filed under. `foreign`: tagged with a listing outside the US. */
+  let filed = new Map<string, { name: string; foreign: boolean; key: string }[]>()
   let pending: Promise<void> | null = null
   let checkedAt = 0
   let error: string | null = null
-  return (rows: ModelRow[], now = Date.now()): { rows: ModelRow[]; events: EventCoverage | null; window: (row: ModelRow) => WindowNews | null } => {
-    if (!pending && now - checkedAt >= 60_000) {
-      checkedAt = now
-      pending = readIndex(new Date(now).toISOString()).then((value) => {
-        index = value; error = null
-        taggedTickers = new Set(Object.keys(value.companies).map((key) => key.split('|')[0]))
-        countryConflicts = new Set(Object.keys(value.companies).filter((key) => key.includes('|?')).map((key) => key.split('|')[0]))
-      })
-        .catch(() => { error = 'The event archive could not be read. Event signals are unavailable; retrying in one minute.' })
-        .finally(() => { pending = null })
-    }
+  const start = (now: number) => {
+    if (pending || now - checkedAt < INDEX_EVERY_MS) return
+    checkedAt = now
+    pending = readIndex(new Date(now).toISOString()).then((value) => {
+      index = value; error = null; filed = new Map()
+      for (const key of Object.keys(value.companies)) {
+        const [ticker, name] = key.split('|')
+        const foreign = name.startsWith('?')
+        filed.set(ticker, [...(filed.get(ticker) ?? []), { name: foreign ? name.slice(1) : name, foreign, key }])
+      }
+    })
+      .catch(() => { error = 'The event archive could not be read. Event signals are unavailable; retrying in one minute.' })
+      .finally(() => { pending = null })
+  }
+  // No archive, a failed read or an expired index cannot prove a negative.
+  const current = (now: number) => !!index && !error && now - Date.parse(index.coverage.checked_at) < INDEX_GOOD_MS
+  const fed = (now: number) => !!index?.coverage.latest_report_at && now - Date.parse(index.coverage.latest_report_at) < ARCHIVE_GOOD_MS
+  /** What the archive holds about one company. null: it cannot say. */
+  const about = (row: ModelRow): { signals: ModelSignals; window: WindowNews } | null => {
+    const names = filed.get(normTicker(row.ticker)) ?? []
+    const own = universeCompanyKey(row.ticker, row.company)
+    const fits = names.filter((n) => n.key === own || namesMatch(n.name, row.company))
+    // A foreign company with the same ticker is another company, and says nothing here. This one under a foreign tag
+    // is uncertain identity, and so is a ticker whose reports all carry another name.
+    if (fits.some((n) => n.foreign) || !fits.length && names.some((n) => !n.foreign)) return null
+    return together(fits.map((n) => ({ signals: index!.companies[n.key], window: index!.window?.[n.key] })), names.filter((n) => !n.foreign && !fits.includes(n)).map((n) => index!.window?.[n.key]))
+  }
+  const read = (rows: ModelRow[], now = Date.now()): { rows: ModelRow[]; events: EventCoverage | null; news: ScreenNewsRead; window: (row: ModelRow) => WindowNews | null } => {
+    start(now)
     const coverage: EventCoverage = { checked_at: index?.coverage.checked_at || new Date(now).toISOString(),
       from: new Date(now - 90 * 86_400_000).toISOString(), to: new Date(now).toISOString(), archive_days: 0,
       reports_scanned: 0, latest_report_at: null, ...index?.coverage, refreshing: !!pending, error }
-    // No archive, stale ingestion (>48h), failed read or expired snapshot cannot prove a negative.
-    const available = !!index && !error && now - Date.parse(index.coverage.checked_at) < 5 * 60_000
-      && !!index.coverage.latest_report_at && now - Date.parse(index.coverage.latest_report_at) < 48 * 60 * 60_000
-    // For a row this call returned: null wherever its signals are, because the same archive answers both.
-    const window = (row: ModelRow) => (row.signals === null || !index?.window ? null : index.window[universeCompanyKey(row.ticker, row.company)] ?? nothing())
-    return { events: coverage, window, rows: rows.map((row) => ({ ...row,
-      signals: available && !countryConflicts.has(normTicker(row.ticker)) ? index!.companies[universeCompanyKey(row.ticker, row.company)]
-        || (taggedTickers.has(normTicker(row.ticker)) ? null : {}) : null })) }
+    const available = current(now) && fed(now)
+    const found = new Map(available ? rows.map((row) => [row.ticker, about(row)] as const) : [])
+    return { events: coverage,
+      news: { state: available ? 'read' : error ? 'failed' : current(now) ? 'old' : 'reading', days: coverage.archive_days, reports: coverage.reports_scanned, newest: coverage.latest_report_at },
+      // For a row this call returned: null wherever its signals are, because the same archive answers both.
+      window: (row) => (row.signals === null || !index?.window ? null : found.get(row.ticker)?.window ?? null),
+      rows: rows.map((row) => ({ ...row, signals: found.get(row.ticker)?.signals ?? null })) }
   }
+  /** Waits for the read under way, at most `ms`, where what is held can no longer answer. An index is read only when
+   *  somebody asks, so without this the first reader after a quiet spell is told that no company has any news. */
+  const ready = async (ms: number, now = Date.now()): Promise<void> => {
+    start(now)
+    if (!pending || current(now)) return
+    let timer: ReturnType<typeof setTimeout> | undefined
+    await Promise.race([pending, new Promise<void>((resolve) => { timer = setTimeout(resolve, ms) })])
+    clearTimeout(timer)
+  }
+  return Object.assign(read, { ready })
 }

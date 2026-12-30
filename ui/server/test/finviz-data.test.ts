@@ -140,6 +140,38 @@ try {
   assert.equal(refused.rows[0].finviz!.technical!.text.company, 'Company Inc')
   await identity.close()
 
+  // One company that Finviz returns under another name, or not at all, must not hold up the others. It keeps its last
+  // good data, is named, and waits its turn: the next batches are other companies.
+  {
+    const listed = Array.from({ length: 23 }, (_, i) => `C${String(i).padStart(2, '0')}`)
+    const fake = (url: string, spoil: (ticker: string, view: string) => string | null) => {
+      const q = new URL(url).searchParams; const view = q.get('v')!; const asked = q.get('t')?.split(',') ?? listed
+      const base = page(url); const [model] = base.data.rows
+      const rows = asked.flatMap((ticker) => { const company = q.has('t') ? spoil(ticker, view) : `${ticker} Inc`; return company === null ? [] : [{ ...model, text: { ...model.text, ticker, company } }] })
+      return html({ ...base, data: { ...base.data, totalCount: rows.length, rows: rows.map((row, order) => ({ ...row, numbers: { ...row.numbers, order } })) }, blocks: { news: {} } })
+    }
+    let clock = at; let stage: 'fine' | 'odd' = 'fine'; const views: string[] = []
+    const lane = createUniverseModel(path.join(dir, 'lane.json'), { now: () => clock, wait: async () => { clock += 10 }, fetchPage: async (url) => {
+      const q = new URL(url).searchParams; if (q.get('v') === '351') views.push(q.get('t')!)
+      return fake(url, (ticker, view) => (stage === 'odd' && view === '351' ? ticker === 'C03' ? 'C03 Renamed Inc' : ticker === 'C17' ? null : `${ticker} Inc` : `${ticker} Inc`))
+    } })
+    const step = async () => { await lane.read(); await lane.settled(); return lane.read() }
+    let got = await step(); for (let i = 0; i < 4 && got.data!.captured < got.data!.expected; i++) { clock += 60_000; got = await step() }
+    assert.equal(got.data!.captured, 23 * FINVIZ_VIEWS.length); assert.equal(got.data!.error, null)
+    const before = new Map(got.rows.map((r) => [r.ticker, r.finviz!.technical!.retrieved_at]))
+    stage = 'odd'; clock += FINVIZ_DATA_REFRESH_MS + 60_000; views.length = 0
+    for (let i = 0; i < 6; i++) { got = await step(); await lane.settled(); clock += 60_000 }
+    const read = (ticker: string) => got.rows.find((r) => r.ticker === ticker)!.finviz!.technical!
+    assert.ok(listed.filter((t) => t !== 'C03' && t !== 'C17').every((t) => read(t).retrieved_at > before.get(t)!), 'the rest of the batch, and every batch behind it, is read')
+    assert.deepEqual([read('C03').retrieved_at, read('C03').text.company, read('C17').retrieved_at], [before.get('C03'), 'C03 Inc', before.get('C17')], 'nothing is taken over from an answer about another company')
+    assert.match(got.data!.error!, /2 companies as asked: C03, C17\./)
+    assert.equal(views.filter((v) => v.includes('C03')).length, 1, 'it is not asked for again straight away')
+    stage = 'fine'; clock += 7 * 60 * 60_000
+    for (let i = 0; i < 6; i++) { got = await step(); await lane.settled(); clock += 60_000 }
+    assert.ok(read('C03').retrieved_at > before.get('C03')!, 'after its wait it is asked for again'); assert.equal(got.data!.error, null)
+    await lane.close()
+  }
+
   // Serve the same durable data to a future engine consumer and to a company popup, without
   // attaching all metrics/headlines to every 15-second grid poll or performing any new analysis.
   const row = { ...parsed, finviz: Object.fromEntries(FINVIZ_VIEWS.map((view) => [view.id,
@@ -204,7 +236,7 @@ try {
     assert.equal((await app.inject('/api/screener/universe-model/data')).json().rows.length, 1)
     const inside = await companies()
     assert.deepEqual(inside.rows.map((r) => [r.ticker, Object.keys(r.finviz!).length]), [['CO', 8]], 'a reader inside the engine gets the same numbers')
-    assert.equal(inside.news_days, null, 'no news archive here, so no claim about how many days were read')
+    assert.deepEqual([inside.news.state === 'read', inside.news.days], [false, 0], 'no news archive here, so no claim that anything was read')
   } finally { await app.close() }
 
   // Nothing collected yet: loading while the first sweep runs, and a failure with its next try once it has failed.
@@ -214,7 +246,7 @@ try {
   let refuse = () => {}
   const first = registerUniverseModel(fresh, empty, empty, '', { collector: { wait: async () => {}, fetchPage: () => new Promise((_resolve, reject) => { refuse = () => reject(new Error('HTTP 503')) }) } })
   try {
-    assert.deepEqual(await first.companies(), { rows: [], news_days: null, failed: null })
+    assert.deepEqual(await first.companies(), { rows: [], news: { state: 'reading', days: 0, reports: 0, newest: null }, failed: null })
     for (let i = 0; i < 200 && !(await first.companies()).failed; i++) { refuse(); await new Promise((resolve) => setTimeout(resolve, 5)) }
     assert.match((await first.companies()).failed?.retry_at ?? '', /^\d{4}-/)
   } finally { await fresh.close() }

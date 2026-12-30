@@ -9,18 +9,20 @@
 //   - the market is picked before everything else, and every company is in exactly one;
 //   - settings from an older page keep only what still means something;
 //   - a subsector is chosen inside its own sector row, in every market, and a row is never half on by accident;
-//   - no news at all is not a clean record;
+//   - no news at all is not a clean record, a regulator's news is not a governance failure, and a headline never
+//     changes what a filing's number says;
+//   - a number read too long ago is not used and says so, and every added number has its own day;
 //   - an added filter is in the funnel until it is removed, and leaves nothing behind;
 //   - the spreadsheet cannot carry a formula.
 import assert from 'node:assert/strict'
-import type { ScreenCompany, ScreenGroup } from '../../../shared/theme-screen'
-import { STEPS, addStep, answersFor, barWords, clean, flipStep, noteOf, pickGroups, pickOnly, pickSubsector, removeStep, sourcesOf, stepsOf, subsectorsIn, toAdd, googleFinance, freshPicks, freshSettings, growth, inMarket, levelWords, marketOf, marketsIn, money, readLevel, readSettings, runFunnel, scorecard, setStep, signed, sortCompanies, spread, toCsv, verdictOf, type Settings, type StepId } from './themeScreen'
+import type { ScreenCompany, ScreenGroup, ScreenNewsRead } from '../../../shared/theme-screen'
+import { STEPS, addStep, answersFor, barWords, clean, flipStep, noteOf, pickGroups, pickOnly, pickSubsector, removeStep, sourcesOf, stepsOf, subsectorsIn, toAdd, googleFinance, freshPicks, freshSettings, growth, inMarket, levelWords, marketOf, marketsIn, money, readDays, readLevel, readSettings, reportLink, runFunnel, scorecard, setStep, signed, sortCompanies, spread, toCsv, tooOld, undercutHere, verdictOf, type Settings, type StepId } from './themeScreen'
 import { CHECKS, countData, dataState, worst } from './screenData'
 
 const co = (ticker: string, extra: Partial<ScreenCompany> = {}): ScreenCompany => ({
   ticker, name: `${ticker} Inc`, industry: 'Copper', country: 'USA', exchange: 'NYSE', index: null, groups: [0], named: false, covered: true, sources: {}, filing: null, market_cap_musd: 5000, sales_musd: null, return_pct: null, return_basis: 'capital', gross_margin_pct: null,
   sales_rank: null, sales_share_pct: null, industry_size: null, forward_pe: null, trailing_pe: null, loss_making: false, pe_vs_peers_pct: null, peer_pe: null, sales_growth_pct: null, sales_growth_5y_pct: null, order_book: null, plant: null,
-  insider_own_pct: null, insider_change_pct: null, institutions_own_pct: null, price_change_1y_pct: null, more: null, in_news: false, ai_undercut: false, contracts: null, guidance: null, red_flags: null, capacity: null, ...extra })
+  insider_own_pct: null, insider_change_pct: null, institutions_own_pct: null, price_change_1y_pct: null, more: null, in_news: false, ai_undercut: false, contracts: null, guidance: null, red_flags: null, legal: null, capacity: null, ...extra })
 const groups: ScreenGroup[] = [
   { side: 'beneficiary', sector: 'Industrials', label: 'Grid makers', industries: ['A'] }, { side: 'harmed', sector: 'Materials', label: 'Power users', industries: ['B'] },
   { side: 'supplier', sector: null, label: 'Copper', feeds: 'grid makers', industries: ['C'] }, { side: 'beneficiary', sector: 'Industrials', label: 'Start-ups', industries: [], none_listed: 'Private' }]
@@ -29,13 +31,14 @@ const stepOf = (id: StepId) => STEPS.find((s) => s.id === id)!
 const names = (list: ScreenCompany[]) => list.map((c) => c.ticker).join(' ')
 const stage = (stages: ReturnType<typeof runFunnel>, id: string) => stages.find((s) => s.id === id)!
 const news = (direction: 'positive' | 'negative' | 'mixed', headline = 'x') => ({ headline, url: 'https://example.com/a', source: 'Reuters', reported_at: '2026-12-01T00:00:00Z', direction })
+const archive = { state: 'read' as const, days: 90, reports: 50_000, newest: '2026-12-30T16:00:00Z' }
 
 // Who is looked at comes first: market, sector, suppliers. Then his points in his order, each named after its number,
 // with his word, the period and the comparison under it. Adoption is the panel's: it filters nothing.
 const all = runFunnel([co('A')], groups, freshPicks(groups), freshSettings())
 assert.deepEqual(all.map((s) => s.id), ['market', 'sector', 'suppliers', 'moat', 'monopoly', 'valuation', 'peers', 'scale', 'orders', 'governance', 'guidance', 'discovered', 'capacity'])
 assert.deepEqual(all.slice(3).map((s) => `${s.label} | ${s.note}`), ['Return on capital | Moat · past 12 months', 'Sales rank in industry | Monopoly · past 12 months', 'Price to earnings | Valuation · next year’s forecast', 'P/E against industry | Peers · same or cheaper', 'Sales growth | Scale · latest quarter on a year ago',
-  'Order book growth | Order book · on a year ago', 'Bad governance news | Governance · past 90 days', 'Results and outlook news | Guidance · past 90 days', 'Share price change | Discovered · past 12 months', 'Plant and equipment | Capacity · growth on a year ago'])
+  'Order book growth | Order book · on a year ago', 'Bad governance news | Governance · past 90 days', 'Results and outlook news | Guidance · past 90 days', 'Share price change | Discovered · past 12 months', 'Plant and equipment | Capacity · book value, on a year ago'])
 assert.equal(noteOf(stepOf('peers'), setStep(off(), 'peers', true, -20)), 'Peers · at least 20% cheaper'); assert.equal(noteOf(stepOf('peers'), setStep(off(), 'peers', true, 20)), 'Peers · up to 20% dearer')
 assert.ok(STEPS.every((s) => s.rule.measure && s.rule.source && s.rule.gap && (s.level ? !s.kinds : s.kinds && s.test)), 'every step says what it measures, from where, and what not known means')
 
@@ -157,7 +160,7 @@ assert.ok(STEPS.every((s) => s.rule.measure && s.rule.source && s.rule.gap && (s
   const settings = setStep(off(), 'moat', true, 15)
   const moat = stage(runFunnel([two(20, 9), two(30, 20), two(9, 2)], groups, freshPicks(groups), settings), 'moat')
   assert.deepEqual([moat.left.length, moat.dropped, moat.unknown], [2, 1, 1], 'kept, and counted as not known')
-  assert.equal(spread(stepOf('moat'), [two(20, 9)], settings).unknown, 1); assert.equal(scorecard(two(20, 9), settings).known, 0)
+  assert.equal(spread(stepOf('moat'), [two(20, 9)], settings).unknown, 1); assert.deepEqual([scorecard(two(20, 9), settings).passed, scorecard(two(20, 9), settings).unknown], [0, 10])
   const answer = answersFor(two(20, 9), settings)[0]
   assert.deepEqual([answer.text, answer.mixed, answer.link?.url], ['20% return on capital (to 30 Sept 2026, Finviz says 9%)', true, 'https://www.sec.gov/a'])
   assert.equal(answersFor(two(30, 20), settings)[0].mixed, undefined, 'apart, but the answer is the same')
@@ -182,7 +185,7 @@ assert.ok(STEPS.every((s) => s.rule.measure && s.rule.source && s.rule.gap && (s
   assert.deepEqual([found(official).text, found(official).source], ['Shares +60% in a year, institutions own 70% (fund reports to 30 Sept 2026)', 'SEC prices, 30 Dec']); assert.equal(answersFor(official, off()).find((a) => a.id === 'governance')!.source, undefined, 'the funds say nothing about insiders')
   // A foreign company's filing keeps its currency.
   const taiwan = co('TSM', { plant: { now: 3_600e9, prior: 3_000e9, end: '2025-12-31', url: 'https://www.sec.gov/t', currency: 'TWD' }, order_book: { now: 30e6, prior: 20e6, end: '2026-09-30', url: 'https://www.sec.gov/o' } })
-  assert.deepEqual(answersFor(taiwan, off()).filter((a) => a.link).map((a) => a.text), ['Signed orders $30m, +50% in a year (30 Sept 2026)', 'Plant and equipment TWD 3.6tn, +20% in a year (31 Dec 2025)'])
+  assert.deepEqual(answersFor(taiwan, off()).filter((a) => a.link).map((a) => a.text), ['Contracted sales still to come, all years ahead: $30m, +50% in a year (30 Sept 2026)', 'Plant and equipment, net book value TWD 3.6tn, +20% in a year (31 Dec 2025)'])
   // Last year's earnings stand in for a forecast nobody made, and are called that.
   const twse = (at: string) => ({ from: 'twse' as const, at })
   const hon = co('2317.TW', { exchange: 'TWSE', country: 'Taiwan', return_pct: 9.3, trailing_pe: 13.49, sales_growth_pct: 41.4, sources: { return: twse('2026-09-30'), earnings: twse('2026-12-28'), growth: twse('2026-11-30') } })
@@ -218,8 +221,9 @@ assert.ok(STEPS.every((s) => s.rule.measure && s.rule.source && s.rule.gap && (s
 // Score and order.
 {
   const strong = co('S', { return_pct: 30, forward_pe: 12, sales_growth_pct: 20, market_cap_musd: 1 }); const thin = co('T', { return_pct: 30, market_cap_musd: 900_000 })
-  assert.deepEqual([scorecard(strong, off()).passed, scorecard(strong, off()).known], [3, 3], 'a step that is off is still judged, at the level in its row')
-  assert.deepEqual([scorecard(thin, off()).passed, scorecard(thin, off()).known], [1, 1])
+  const score = (c: ScreenCompany, s = off()) => { const { passed, unknown, of } = scorecard(c, s); return [passed, unknown, of] }
+  assert.deepEqual(score(strong), [3, 7, 10], 'a step that is off is still judged, at the level in its row, and what is not known is counted, never left out')
+  assert.deepEqual(score(thin), [1, 9, 10]); assert.deepEqual(score(strong, addStep(off(), stepOf('debt'))), [3, 8, 11], 'an added filter is one more to answer')
   assert.equal(scorecard(strong, setStep(off(), 'moat', false, 40)).passed, 2)
   assert.equal(names(sortCompanies([thin, strong], off(), 'fits', true)), 'S T', 'one known point must not outrank three')
   assert.equal(names(sortCompanies([co('N'), co('B', { forward_pe: 9 }), co('L', { loss_making: true }), co('A', { forward_pe: 4 })], off(), 'valuation', false)), 'A B L N', 'cheapest first, then losses, then no number')
@@ -236,7 +240,7 @@ assert.ok(STEPS.every((s) => s.rule.measure && s.rule.source && s.rule.gap && (s
 // A filter the reader adds: in the funnel, the marks and the card until it is removed, and then as if it never was.
 {
   const start = freshSettings(); const size = stepOf('size')
-  assert.equal(stepsOf(start).length, 10); assert.deepEqual(toAdd(start).map((g) => `${g.group} ${g.steps.length}`), ['Size 1', 'Profit 3', 'Growth 2', 'Debt, payouts 2', 'Owners 3', 'Market view 3'])
+  assert.equal(stepsOf(start).length, 10); assert.deepEqual(toAdd(start).map((g) => `${g.group} ${g.steps.length}`), ['Size 1', 'Profit 3', 'Growth 2', 'Debt, payouts 2', 'Owners 3', 'Market view 3', 'News 1'])
   const with_ = addStep(start, size)
   assert.equal(stepsOf(with_).length, 11); assert.ok(!toAdd(with_).some((g) => g.group === 'Size')); assert.deepEqual(removeStep(flipStep(setStep(with_, 'size', true, 50), size), size), start)
   const big = co('BIG', { market_cap_musd: 60_000 }); const small = co('SMALL', { market_cap_musd: 3_000 })
@@ -308,21 +312,69 @@ assert.equal(levelWords(stepOf('valuation'), 22), '22× or less')
 {
   const text = (c: ScreenCompany, id: StepId) => answersFor(c, freshSettings()).find((a) => a.id === id)!.text
   assert.equal(text(co('A', { sales_growth_pct: 12, sales_growth_5y_pct: 9 }), 'scale'), 'Latest quarter’s sales +12% on a year ago, +9% a year over five')
-  assert.equal(text(co('A', { order_book: { now: 2.5e9, prior: 2e9, end: '2026-09-30', url: 'https://www.sec.gov/' } }), 'orders'), 'Signed orders $2.5bn, +25% in a year (30 Sept 2026)')
-  assert.equal(text(co('A', { plant: { now: 4.5e8, prior: 4.5e8, end: '2026-09-30', url: 'https://www.sec.gov/' } }), 'capacity'), 'Plant and equipment $450m, 0% in a year (30 Sept 2026)')
+  assert.equal(text(co('A', { order_book: { now: 2.5e9, prior: 2e9, end: '2026-09-30', url: 'https://www.sec.gov/' } }), 'orders'), 'Contracted sales still to come, all years ahead: $2.5bn, +25% in a year (30 Sept 2026)')
+  assert.equal(text(co('A', { plant: { now: 4.5e8, prior: 4.5e8, end: '2026-09-30', url: 'https://www.sec.gov/' } }), 'capacity'), 'Plant and equipment, net book value $450m, 0% in a year (30 Sept 2026)')
   assert.equal(text(co('A', { pe_vs_peers_pct: 0, peer_pe: 14 }), 'peers'), 'In line with its industry’s 14×')
   const orders = { now: 2.5e9, prior: 2e9, end: '2026-09-30', url: 'https://www.sec.gov/' }
-  assert.equal(text(co('A', { order_book: orders, contracts: [news('negative')] }), 'orders'), 'Signed orders $2.5bn, +25% in a year (30 Sept 2026). News since then is bad')
-  assert.ok(!text(co('A', { order_book: { ...orders, end: '2026-12-01' }, contracts: [news('negative')] }), 'orders').includes('since'), 'news the filing already covers is not newer')
+  // An outage or somebody else's deal is no change in the order book: the headline stands apart and the answer is the filing's.
+  const bare = answersFor(co('A', { order_book: orders }), freshSettings()).find((a) => a.id === 'orders')!
+  const beside = answersFor(co('A', { order_book: orders, contracts: [news('negative')] }), freshSettings()).find((a) => a.id === 'orders')!
+  assert.deepEqual({ ...beside, aside: undefined }, { ...bare, aside: undefined }); assert.equal(beside.news, undefined); assert.deepEqual(beside.aside, { label: 'Contract news, not part of the number', news: [news('negative')] })
+  const only = answersFor(co('A', { capacity: [news('positive')] }), freshSettings()).find((a) => a.id === 'capacity')!
+  assert.deepEqual([only.text, only.verdict, only.aside?.news.length], ['No number yet', 'unknown', 1], 'news is no number')
   assert.equal(text(co('A', { guidance: [news('positive'), news('negative')] }), 'guidance'), 'Latest news is mixed')
   const mixed = (c: ScreenCompany) => answersFor(c, freshSettings()).filter((a) => a.mixed).map((a) => a.label)
-  assert.deepEqual([mixed(co('A', { order_book: orders, contracts: [news('negative')], guidance: [news('positive'), news('negative')] })), mixed(co('A', { order_book: orders, contracts: [news('positive')], guidance: [news('negative')] }))], [['Order book growth', 'Results and outlook news'], []])
-  assert.ok(answersFor(co('A'), freshSettings()).every((a) => a.verdict === 'unknown' && a.text === (a.id === 'governance' ? 'News not read for it' : 'No number yet')))
+  assert.deepEqual([mixed(co('A', { order_book: orders, contracts: [news('negative')], guidance: [news('positive'), news('negative')] })), mixed(co('A', { order_book: orders, contracts: [news('positive')], guidance: [news('negative')] }))], [['Results and outlook news'], []])
+  assert.ok(answersFor(co('A'), freshSettings()).every((a) => a.verdict === 'unknown' && a.text === (a.id === 'governance' ? 'No news could be matched to it' : 'No number yet')))
 }
 
-// Governance: news with nothing bad, no news, news nobody could read, and news that is not clear are four answers.
-assert.deepEqual([co('A', { red_flags: [], in_news: true }), co('A', { red_flags: [] }), co('A'), co('A', { in_news: true })].map((c) => { const a = answersFor(c, freshSettings(), 90).find((x) => x.id === 'governance')!; return `${a.verdict}: ${a.text}` }),
-  ['pass: No bad report in 90 days of news', 'unknown: No important news in 90 days', 'unknown: News not read for it', 'unknown: The news is not clear on it'])
+// Governance: news with nothing bad, no news, news of nobody certain, and news that is not clear are four answers. An
+// archive that was not read, or that stopped, is none of them.
+{
+  const said = (c: ScreenCompany, id: StepId = 'governance', read: ScreenNewsRead = archive, settings = freshSettings()) => { const a = answersFor(c, settings, read).find((x) => x.id === id)!; return `${a.verdict}: ${a.text}` }
+  assert.deepEqual([co('A', { red_flags: [], in_news: true }), co('A', { red_flags: [] }), co('A'), co('A', { in_news: true })].map((c) => said(c)),
+    ['pass: No bad report on management or accounts in 90 days of news', 'unknown: No important news in 90 days', 'unknown: No news could be matched to it', 'unknown: A report does not say if it is good or bad for it'])
+  assert.deepEqual((['reading', 'old', 'failed'] as const).map((state) => said(co('A'), 'governance', { ...archive, state })), ['unknown: News not read yet', 'unknown: No new report for two days, so the news says nothing', 'unknown: The news could not be read'])
+  // A regulator that names a company a gatekeeper has not found its managers at fault. It stands beside the answer, and has a filter of its own.
+  const gatekeeper = co('MSFT', { in_news: true, red_flags: [], legal: [news('negative', 'EU names cloud services gatekeepers')] })
+  const calm = answersFor(gatekeeper, freshSettings(), archive).find((a) => a.id === 'governance')!
+  assert.deepEqual([calm.verdict, calm.news, calm.aside], ['pass', undefined, { label: 'Lawsuits and regulators, not counted here', news: gatekeeper.legal }])
+  const asked = addStep(freshSettings(), stepOf('legal'))
+  assert.equal(said(gatekeeper, 'legal', archive, asked), 'fail: Bad report on lawsuits or regulators'); assert.equal(answersFor(gatekeeper, asked, archive).find((a) => a.id === 'governance')!.aside, undefined, 'said once')
+  assert.deepEqual([stage(runFunnel([gatekeeper], groups, freshPicks(groups), freshSettings()), 'governance').dropped, stage(runFunnel([gatekeeper], groups, freshPicks(groups), asked), 'legal').dropped], [0, 1])
+  assert.equal(said(co('BAD', { in_news: true, red_flags: [news('negative', 'Finance chief leaves over restated accounts')], legal: [] })), 'fail: Bad report on management or accounts')
+}
+
+// The tick on what AI undercuts: it counts who reaches the filter, and unticked it removes those the level would keep.
+{
+  const list = [co('KEEP', { return_pct: 30 }), co('HIT', { return_pct: 30, ai_undercut: true }), co('LOW', { return_pct: 3, ai_undercut: true }), co('GAP', { ai_undercut: true })]
+  const ticked = setStep(off(), 'moat', true, 15); const unticked = { ...ticked, aiProof: true }
+  const left = (s: Settings) => stage(runFunnel(list, groups, freshPicks(groups), s), 'moat').left
+  assert.deepEqual(undercutHere(stepOf('moat'), list, ticked), { n: 3, removes: 2 }, 'LOW is under 15% and goes either way')
+  assert.equal(left(ticked).length - left(unticked).length, 2); assert.equal(names(left(unticked)), 'KEEP'); assert.deepEqual(undercutHere(stepOf('moat'), list, unticked), { n: 3, removes: 2 }, 'the same count when it is unticked')
+  const known = { ...ticked, knownOnly: ['moat'] }
+  assert.deepEqual(undercutHere(stepOf('moat'), list, known), { n: 3, removes: 1 }); assert.equal(left(known).length - left({ ...known, aiProof: true }).length, 1)
+}
+
+// Every added number keeps its own day, and one that is too old for a price is not used.
+{
+  const settings = (['debt', 'cash_yield', 'below_high'] as const).reduce((s, id) => addStep(s, stepOf(id)), off())
+  const vrt = co('VRT', { more: { from: 'finviz', at: '2026-12-30', values: { debt: 0.61, cash_yield: 4.4 }, old: { below_high: '2026-12-11' } } })
+  const said = answersFor(vrt, settings).slice(-3).map((a) => [a.id, a.verdict, a.text, a.source])
+  assert.deepEqual(said, [['cash_yield', 'pass', '4.4% · past 12 months', 'Finviz, 30 Dec'], ['debt', 'pass', '0.61× · newest balance sheet', 'Finviz, 30 Dec'], ['below_high', 'unknown', 'Too old to use', 'Finviz, 11 Dec']])
+  const mixed = co('MIX', { more: { from: 'finviz', at: '2026-12-28', values: { debt: 0.5, cash_yield: 5 }, read: { debt: '2026-12-30', cash_yield: '2026-12-28' } } })
+  assert.deepEqual(answersFor(mixed, settings).slice(-3).map((a) => a.source), ['Finviz, 28 Dec', 'Finviz, 30 Dec', undefined]); assert.deepEqual([readDays(stepOf('debt'), [vrt, mixed]), readDays(stepOf('cash_yield'), [vrt, mixed]), readDays(stepOf('moat'), [vrt])], [['2026-12-30', '2026-12-30'], ['2026-12-28', '2026-12-30'], null])
+  assert.deepEqual([tooOld(stepOf('below_high'), [vrt, mixed]), tooOld(stepOf('debt'), [vrt])], [{ n: 1, day: '2026-12-11' }, null])
+  const high = (list: ScreenCompany[]) => stage(runFunnel(list, groups, freshPicks(groups), settings), 'below_high')
+  assert.deepEqual([high([vrt]).note, high([vrt, mixed]).note, high([mixed]).note], ['past 52 weeks · all too old to use', 'past 52 weeks · 1 too old to use', 'past 52 weeks'], 'the closed row says it too'); assert.equal(high([vrt]).unknown, 1)
+}
+
+// The SEC's files name a filing, not the report in it. Our server finds the report, for an old and a new form of the link.
+assert.deepEqual(['https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/', 'https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/0001193125-26-436133-index.htm', 'https://example.com/Archives/edgar/data/789019/000119312526436133/'].map(reportLink),
+  ['/api/screener/filing/789019/0001193125-26-436133', '/api/screener/filing/789019/0001193125-26-436133', 'https://example.com/Archives/edgar/data/789019/000119312526436133/'])
+
+// Equal on the filters: the larger company comes first.
+assert.equal(names(sortCompanies([co('SMALL', { return_pct: 30, market_cap_musd: 3000 }), co('LARGE', { return_pct: 30, market_cap_musd: 90_000 })], off(), 'fits', true)), 'LARGE SMALL')
 
 // The link to Google Finance, in the codes Google itself lists, and none on a guess.
 assert.deepEqual([['CAT', 'NYSE'], ['BRK-B', 'NYSE'], ['NVDA', 'NASD'], ['META', 'NASDAQ'], ['IMO', 'AMEX'], ['BAJAJ-AUTO', 'NSE'], ['6501', 'TSE'], ['2317.TW', 'TWSE']].map(([ticker, exchange]) => googleFinance({ ticker, exchange })!.split('/quote/')[1]),
