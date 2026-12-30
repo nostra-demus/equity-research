@@ -7,7 +7,7 @@ import type { FinvizData } from '../../shared/finviz-data'
 import type { ModelEvent, ModelRow, SignalId } from '../../shared/universe-model'
 import type { WindowNews } from './universe-events'
 import type { InvestorTheme } from '../../shared/theme-board'
-import { officialFor, type ScreenCompany, type ScreenGroup, type ScreenNews, type ScreenSide, type ScreenSource, type Sourced, type ThemeScreenRead } from '../../shared/theme-screen'
+import { officialFor, type MoreId, type ScreenCompany, type ScreenGroup, type ScreenMore, type ScreenNews, type ScreenSide, type ScreenSource, type Sourced, type ThemeScreenRead } from '../../shared/theme-screen'
 import { PRICE_YEAR_MS, marketSymbol, splitIn, type MarketLine, type SecMarket } from './sec-market'
 
 // The company screen of a theme. The board says which sectors gain and lose; the map (screen_map.json, checked
@@ -66,9 +66,11 @@ export interface ScreenUniverse { rows: ScreenRow[]; news_days: number | null; f
 /** A company listed only outside the US, in the numbers that are free there: its home exchange's (taiwan-facts.ts), or its
  *  own yearly report's (europe-facts.ts). The rest of what the screen measures is shown as not known. */
 export type HomeCompany = Pick<ScreenCompany, 'ticker' | 'name' | 'industry' | 'country' | 'exchange' | 'sources' | 'sales_musd' | 'sales_growth_pct' | 'return_pct' | 'return_basis' | 'gross_margin_pct' | 'trailing_pe' | 'loss_making'>
-  & { market_cap_musd: number; net_margin_pct: number | null; price_to_sales: number | null; debt_to_equity?: number | null; filing?: ScreenCompany['filing']
+  & { market_cap_musd: number; net_margin_pct: number | null; price_to_sales: number | null; filing?: ScreenCompany['filing']
     /** Its ticker in the US, where it trades there too. That line is the company then, with more numbers behind it. */
-    us_ticker?: string }
+    us_ticker?: string
+    /** What it has for the filters a reader can add. */
+    more?: ScreenMore }
 
 type Facts = Omit<ScreenCompany, 'groups' | 'named' | 'ai_undercut'> & { debt_to_equity: number | null; net_margin_pct: number | null; price_to_sales: number | null }
 
@@ -199,6 +201,17 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
     const trailing = forward || industry?.startsWith('REIT') ? null
       : (n('PE') ?? 0) > 0 ? { ...r('PE')!, from: 'finviz' as const } : book?.net_income && book.net_income > 0 && cap ? { value: round(cap * 1e6 / book.net_income, 2), at: book.end, from: 'filing' as const } : null
     if (forecast ?? trailing) sources.earnings = { from: trailing?.from ?? 'finviz', at: (forecast ?? trailing)!.at.slice(0, 10) }
+    // For the filters a reader can add. A bank's debt is its stock in trade and its cash flow is its customers' money,
+    // so neither says anything there. Finviz leaves a price to cash flow empty where the company spends more than it earns.
+    const more = (): ScreenMore | null => {
+      const values: ScreenMore['values'] = {}; const read: string[] = []
+      const put = (id: MoreId, key: string, make: (v: number) => number | null = (v) => v, places = 1) => { const v = r(key); const made = v && make(v.value); if (v && made !== null && Number.isFinite(made)) { values[id] = round(made, places); read.push(v.at) } }
+      put('operating_margin', 'operMargin'); put('profit_forecast', 'epsYoY1'); put('dividend', 'dividendYield'); put('short', 'shortInterestShare')
+      if (!financial) { put('debt', 'debtEq', (v) => (v >= 0 ? v : null), 2); put('cash_yield', 'PFCF', (v) => (v > 0 ? 100 / v : null)) }
+      put('target', 'targetPrice', (v) => (price !== null && price > 0 && v > 0 ? (v / price - 1) * 100 : null))
+      put('below_high', 'high52w', (v) => Math.max(0, -v))
+      return read.length ? { from: 'finviz', at: read.sort()[0].slice(0, 10), values } : null
+    }
     const facts: Facts = {
       ticker: row.ticker, name: row.company, industry, country: t('country'),
       // The SEC writes plain "NYSE" for its smaller sister markets too, so it only stands in.
@@ -211,7 +224,8 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
       pe_vs_peers_pct: null, peer_pe: null,
       sales_growth_pct: take('growth', own(book?.quarter_sales && (book.quarter_sales.now / book.quarter_sales.prior - 1) * 100), r('salesQoQ')), sales_growth_5y_pct: n('sales5Years'),
       order_book: filed?.order_book ?? null, plant: filed?.plant ?? null,
-      insider_own_pct: n('insiderOwn'), insider_change_pct: n('insiderTrans'), institutions_own_pct: funds, price_change_1y_pct: change,
+      insider_own_pct: n('insiderOwn'), insider_change_pct: n('insiderTrans'), institutions_own_pct: funds, price_change_1y_pct: change, more: more(),
+      in_news: group.some((r) => Object.values(r.signals ?? {}).some((reports) => reports?.length)),
       contracts: news('contracts'), guidance: outlook(),
       red_flags: flags(), capacity: news('capacity'),
       debt_to_equity: n('debtEq') ?? (book?.equity && book.equity > 0 && book.long_term_debt !== undefined ? round(book.long_term_debt / book.equity, 2) : null), net_margin_pct: n('netMargin') ?? of(book?.net_income, book?.sales), price_to_sales: ps,
@@ -222,7 +236,7 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
   const inUs = new Map(listed.flatMap((b) => b.tickers.map((ticker) => [ticker, b] as const)))
   for (const c of home) if (c.us_ticker) inUs.get(c.us_ticker)?.tickers.push(c.ticker)
   const base = [...listed, ...home.filter((c) => !c.us_ticker || !inUs.has(c.us_ticker)).map(({ us_ticker: _us, ...c }) =>
-    ({ tickers: [c.ticker], industry: c.industry, sales: c.sales_musd, facts: { ...NOTHING, ...c, index: null, covered: true, debt_to_equity: c.debt_to_equity ?? null } satisfies Facts as Facts }))]
+    ({ tickers: [c.ticker], industry: c.industry, sales: c.sales_musd, facts: { ...NOTHING, ...c, index: null, covered: true, debt_to_equity: c.more?.values.debt ?? null } satisfies Facts as Facts }))]
   const industries = new Map<string, typeof base>()
   for (const b of base) if (b.industry) industries.set(b.industry, [...(industries.get(b.industry) ?? []), b])
   for (const members of industries.values()) {
@@ -315,7 +329,7 @@ const isTaiwan = (exchange: string | null | undefined) => /^(twse|taiwan)/i.test
 const isUsListing = (exchange: string | null | undefined) => /^(nasdaq|nyse|amex|cboe)/i.test(exchange ?? '')
 const NOTHING = { sources: {}, filing: null, market_cap_musd: null, sales_musd: null, return_pct: null, return_basis: 'capital' as const, gross_margin_pct: null, sales_rank: null, sales_share_pct: null, industry_size: null, forward_pe: null, trailing_pe: null,
   loss_making: false, pe_vs_peers_pct: null, peer_pe: null, sales_growth_pct: null, sales_growth_5y_pct: null, order_book: null, plant: null, insider_own_pct: null, insider_change_pct: null,
-  institutions_own_pct: null, price_change_1y_pct: null, ai_undercut: false, contracts: null, guidance: null, red_flags: null, capacity: null }
+  institutions_own_pct: null, price_change_1y_pct: null, more: null, in_news: false, ai_undercut: false, contracts: null, guidance: null, red_flags: null, capacity: null }
 
 /** The themes whose map says AI undercuts a kind of business speak for every theme: the same company carries
  *  the same mark wherever it is listed. */

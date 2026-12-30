@@ -4,7 +4,7 @@ import { CLOSES_PAGE, closeFiles, marketSymbol, readCloses, secDate, splitIn, zi
 import { createSourceStore, fetchSecText, type Source, type SourceDeps } from './source-store'
 import { fetchText } from './taiwan-facts'
 import type { HomeCompany } from './theme-screen'
-import type { ScreenSource } from '../../shared/theme-screen'
+import type { MoreId, ScreenMore, ScreenSource } from '../../shared/theme-screen'
 import { zipTable } from './zip-lines'
 
 // The larger listed companies of the UK and thirteen countries of the EU and Norway. No European exchange lets a program
@@ -176,13 +176,15 @@ export function readBook(report: unknown): Book | null {
   const less = (a?: number, b?: number) => (a !== undefined && b !== undefined ? a - Math.abs(b) : undefined)
   const made = less(sales?.now, cost?.now)
   const long = line(['LongtermBorrowings', 'NoncurrentPortionOfNoncurrentBorrowings'], false); const short = line(['CurrentBorrowingsAndCurrentPortionOfNoncurrentBorrowings', 'ShorttermBorrowings'], false)
+  const plant = line(['PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities']); const rights = line(['PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities'])
   const book = {
     start: iso(year.from!), end: iso(year.to - DAY_MS), currency, shares: count(year.to) ?? count(before?.to), sales,
     gross: line(['GrossProfit']) ?? (made === undefined ? undefined : { now: made }),
     operating: line(['ProfitLossFromOperatingActivities']), profit: line(PROFIT), equity: line(['EquityAttributableToOwnersOfParent', 'Equity'], false), later: line(['NoncurrentLiabilities'], false),
     debt: line(['Borrowings'], false) ?? (long && short ? { now: long.now + short.now } : undefined),
-    cash: line(['CashFlowsFromUsedInOperatingActivities']), capex: line(['PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities']),
-    dividends: line(['DividendsPaidToEquityHoldersOfParentClassifiedAsFinancingActivities', 'DividendsPaidClassifiedAsFinancingActivities']),
+    cash: line(['CashFlowsFromUsedInOperatingActivities']),
+    capex: line(['PurchaseOfPropertyPlantAndEquipmentIntangibleAssetsOtherThanGoodwillInvestmentPropertyAndOtherNoncurrentAssets']) ?? (plant && { now: Math.abs(plant.now) + Math.abs(rights?.now ?? 0) }),
+    dividends: line(['DividendsPaidToEquityHoldersOfParentClassifiedAsFinancingActivities', 'DividendsPaidClassifiedAsFinancingActivities', 'DividendsPaid']),
   }
   return Object.fromEntries(Object.entries(book).filter(([, v]) => v !== undefined)) as unknown as Book
 }
@@ -262,12 +264,21 @@ export function europeCompanies({ held, certificates, accounts }: Parts, rates: 
     const earned = !trust && profit.now > 0 ? round(pe, 2) : null
     const filed: ScreenSource = { from: 'annual', at: book.end }
     const margin = of(book.gross)
+    // For the filters a reader can add, by the same rules as Finviz's: no yield where more cash goes out than comes in, and
+    // neither debt nor cash flow for a bank or an insurer.
+    const values: ScreenMore['values'] = {}
+    const put = (id: MoreId, v: number | null, places = 1) => { if (v !== null && Number.isFinite(v)) values[id] = round(v, places) }
+    const yielded = (cash: number) => (cash > 0 ? cash * usd / (size * 1e6) * 100 : null)
+    put('operating_margin', of(book.operating))
+    if (book.dividends) put('dividend', yielded(Math.abs(book.dividends.now)))
+    if (!financial && book.debt && equity && equity.now > 0) put('debt', book.debt.now / equity.now, 2)
+    if (!financial && book.cash && book.capex) put('cash_yield', yielded(book.cash.now - Math.abs(book.capex.now)))
     return [{
       ticker: c.ticker, name: c.name, industry: c.industry, country, exchange, ...(c.us ? { us_ticker: c.us } : {}),
       sources: { size: { from: price.from, at: price.day }, ...(sold ? { sales: filed } : {}), ...(growth !== null ? { growth: filed } : {}), ...(back !== null ? { return: filed } : {}), ...(margin !== null ? { margin: filed } : {}), ...(earned !== null ? { earnings: filed } : {}) },
       market_cap_musd: size, sales_musd: sold ? round(sold.now * rate.over(Date.parse(book.start), end + DAY_MS) / 1e6, 0) : null, sales_growth_pct: growth,
       return_pct: back, return_basis: financial ? 'equity' : 'capital', gross_margin_pct: margin, net_margin_pct: of(profit),
-      filing: { end: book.end, url: account.page }, debt_to_equity: book.debt && equity && equity.now > 0 ? round(book.debt.now / equity.now, 2) : null,
+      filing: { end: book.end, url: account.page }, ...(Object.keys(values).length ? { more: { from: 'annual' as const, at: book.end, values } } : {}),
       trailing_pe: earned, loss_making: !trust && profit.now < 0, price_to_sales: sold ? round(size * 1e6 / (sold.now * usd), 2) : null,
     }]
   })
@@ -315,6 +326,7 @@ async function collect(source: Source, now: number, last: EuropeFacts | null, ke
   await part('certificate prices', async () => {
     const wanted = new Set(EUROPE.flatMap((c) => (c.us ? [marketSymbol(c.us)] : [])))
     const oldest = Object.values(held.shares).map((s) => s.prices.at(-1)![0]).sort()[0]
+    if (!oldest) return
     const from = iso(Date.parse(oldest) - 25 * DAY_MS)
     for (const url of closeFiles(await source.text(CLOSES_PAGE), now)) {
       const [, y, m] = /(\d{4})(\d{2})[ab]\.zip$/i.exec(url) ?? []

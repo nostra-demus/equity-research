@@ -80,11 +80,12 @@ const schneider: Num[] = [
   ['Revenue', Y25, '40000000000', -6], ['Revenue', Y24, '38000000000', -6], ['Revenue', Y25, '9000000000', -6, undefined, { 'ifrs-full:SegmentsAxis': 'su:Energy' }],
   ['CostOfSales', Y25, '-23000000000', -6], ['ProfitLoss', Y25, '4500000000', -6], ['ProfitLossAttributableToOwnersOfParent', Y25, '4400000000', -6], ['ProfitLossAttributableToOwnersOfParent', Y24, '4200000000', -6],
   [EACH, Y25, '8.00', 2, PER('EUR')], ['Equity', END, '32000000000', -6], ['EquityAttributableToOwnersOfParent', END, '30000000000', -6], ['NoncurrentLiabilities', END, '14000000000', -6],
-  ['ProfitLossFromOperatingActivities', Y25, '6500000000', -6], ['NameOfReportingEntityOrOtherMeansOfIdentification', Y25, 'Schneider Electric SE'],
+  ['ProfitLossFromOperatingActivities', Y25, '6500000000', -6], ['Borrowings', END, '12000000000', -6], ['CashFlowsFromUsedInOperatingActivities', Y25, '6000000000', -6], ['PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities', Y25, '1100000000', -6],
+  ['PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities', Y25, '400000000', -6], ['DividendsPaidToEquityHoldersOfParentClassifiedAsFinancingActivities', Y25, '-2200000000', -6], ['NameOfReportingEntityOrOtherMeansOfIdentification', Y25, 'Schneider Electric SE'],
 ]
 {
   const book = readBook(report(SU_LEI, 'EUR', schneider))!
-  assert.deepEqual(book, { start: '2025-01-01', end: '2025-12-31', currency: 'EUR', shares: 550e6, sales: { now: 40e9, prior: 38e9 }, gross: { now: 17e9 }, operating: { now: 6.5e9 }, profit: { now: 4.4e9, prior: 4.2e9 }, equity: { now: 30e9 }, later: { now: 14e9 } })
+  assert.deepEqual(book, { start: '2025-01-01', end: '2025-12-31', currency: 'EUR', shares: 550e6, sales: { now: 40e9, prior: 38e9 }, gross: { now: 17e9 }, operating: { now: 6.5e9 }, profit: { now: 4.4e9, prior: 4.2e9 }, equity: { now: 30e9 }, later: { now: 14e9 }, debt: { now: 12e9 }, cash: { now: 6e9 }, capex: { now: 1.5e9 }, dividends: { now: -2.2e9 } })
   const swap = (concept: string, ...rows: Num[]) => readBook(report(SU_LEI, 'EUR', [...schneider.filter((r) => r[0] !== concept), ...rows]))!
   assert.equal(swap(EACH, [EACH, Y25, '0.02', 2, PER('EUR')]).shares, undefined, 'a rounded two cents can be a quarter off')
   assert.equal(swap(EACH, [EACH, Y25, '0.02', 2, PER('EUR')], [EACH, Y24, '7.50', 2, PER('EUR')]).shares, 560e6, 'then the year before says it better')
@@ -114,11 +115,11 @@ const parts = (over: { prices?: Close[]; closes?: Close[]; account?: Partial<Acc
   assert.deepEqual(one, {
     ticker: 'SU.PA', name: su[0].name, industry: su[0].industry, country: 'France', exchange: 'Euronext Paris', us_ticker: 'SBGSY',
     sources: { size: { from: 'closes', at: '2026-12-14' }, sales: { from: 'annual', at }, growth: { from: 'annual', at }, return: { from: 'annual', at }, margin: { from: 'annual', at }, earnings: { from: 'annual', at } },
-    filing: { end: at, url: 'p' }, debt_to_equity: null,
+    filing: { end: at, url: 'p' }, more: { from: 'annual', at, values: { operating_margin: 16.3, dividend: 1.7, debt: 0.4, cash_yield: 3.6 } },
     market_cap_musd: one.market_cap_musd, sales_musd: 44_000, sales_growth_pct: 5.3, return_pct: 10, return_basis: 'capital', gross_margin_pct: 42.5, net_margin_pct: 11, trailing_pe: 28.65, loss_making: false, price_to_sales: 3.15,
   })
   assert.equal(Math.round(one.market_cap_musd), 151_250, '550 million shares at $275')
-  const joined = companyFacts([], null, now, null, [one]).get('SU.PA')!; assert.deepEqual([joined.filing, joined.covered, joined.sales_rank, joined.forward_pe], [{ end: at, url: 'p' }, true, 1, null], 'in the screen with its report to open')
+  const joined = companyFacts([], null, now, null, [one]).get('SU.PA')!; assert.deepEqual([joined.filing, joined.covered, joined.sales_rank, joined.forward_pe, joined.debt_to_equity], [{ end: at, url: 'p' }, true, 1, null, 0.4], 'in the screen with its report to open')
   const why = (over: Parameters<typeof parts>[0]) => europeCompanies(parts(over), rates, now, su).left_out['SU.PA']
   assert.match(why({ prices: [['2026-03-31', 240], ['2026-04-30', 240], ['2026-06-30', 122]] }), /split/, 'two for one since the report')
   assert.equal(why({ prices: [['2026-02-28', 480], ['2026-03-31', 240], ['2026-06-30', 250]] }), undefined, 'a split before the report is in its share count')
@@ -128,7 +129,8 @@ const parts = (over: { prices?: Close[]; closes?: Close[]; account?: Partial<Acc
   assert.match(why({ account: { book: { ...book, shares: 5.5e6 } } }), /does not fit/, 'pence taken for pounds'); assert.match(why({ account: { book: { ...book, shares: 55e9 } } }), /does not fit/); assert.match(why({ prices: [['2026-06-30', 3]], account: { book: { ...book, profit: { now: 1e8 } } } }), /under/)
   assert.match(europeCompanies({ ...parts(), accounts: {} }, rates, now, su).left_out['SU.PA'], /no yearly report/)
   const as = (industry: string, over = {}) => europeCompanies(parts({ account: { book: { ...book, ...over } } }), rates, now, [{ ...su[0], industry }]).companies[0]
-  const bank = as('Banks - Regional'); assert.deepEqual([bank.sales_musd, bank.sales_growth_pct, bank.return_pct, bank.return_basis, bank.gross_margin_pct], [null, null, 14.7, 'equity', null])
+  const bank = as('Banks - Regional'); assert.deepEqual([bank.sales_musd, bank.sales_growth_pct, bank.return_pct, bank.return_basis, bank.gross_margin_pct], [null, null, 14.7, 'equity', null]); assert.deepEqual(bank.more!.values, { dividend: 1.7 }, 'a bank’s debt is its stock in trade')
+  assert.equal(as('Conglomerates', { cash: { now: 1e9 } }).more!.values.cash_yield, undefined, 'more cash out than in')
   const trust = as('REIT - Office', { profit: { now: -1e9 } }); assert.deepEqual([trust.trailing_pe, trust.loss_making], [null, false], 'a property trust’s profit is a revaluation')
   const loss = as('Conglomerates', { profit: { now: -1e9 } }); assert.deepEqual([loss.trailing_pe, loss.loss_making], [null, true])
 }
