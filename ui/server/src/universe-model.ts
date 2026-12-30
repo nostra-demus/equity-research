@@ -378,6 +378,8 @@ export function createUniverseModel(file: string, deps: {
         const wanted = new Map(task.rows.map((row) => [row.ticker, row.company]))
         const quotes = new Map(page.rows.filter((row) => row.company === wanted.get(row.ticker) && row.finviz?.[task.view.id]).map((row) => [row.ticker, row]))
         const missed = task.rows.filter((row) => !quotes.has(row.ticker))
+        // Not one row of several can be read: that is the page's fault, and no company's.
+        if (!page.rows.length && task.rows.length > 1) throw new Error('Finviz returned no company row that can be read. Last successful data retained.')
         if (missed.length) {
           for (const row of missed) aside.set(asideKey(task.view.id, row), { until: now() + ASIDE_MS, odd: true })
           asked = null
@@ -530,9 +532,9 @@ export function registerUniverseModel(app: FastifyInstance, stateDir: string, ro
       // Before the first full sweep the rows are a part of the list, and a rank or a count over a part is wrong.
       if (!read.complete) return { rows: [], news: { state: 'reading', days: 0, reports: 0, newest: null }, failed: read.error && !read.refreshing ? { retry_at: read.next_refresh_at } : null }
       await events.ready(NEWS_WAIT_MS)
-      const observed = events(read.rows.map(({ finviz: _data, ...row }) => row))
-      const data = new Map(read.rows.map((row) => [row.ticker, row.finviz]))
-      return { rows: observed.rows.map((row) => ({ ...row, finviz: data.get(row.ticker), window: observed.window(row) })), news: observed.news, failed: null }
+      // With their data: the news under a foreign name is read by the company's own country.
+      const observed = events(read.rows)
+      return { rows: observed.rows.map((row) => ({ ...row, window: observed.window(row) })), news: observed.news, failed: null }
     },
   }
 }

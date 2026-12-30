@@ -150,11 +150,12 @@ try {
       const rows = asked.flatMap((ticker) => { const company = q.has('t') ? spoil(ticker, view) : `${ticker} Inc`; return company === null ? [] : [{ ...model, text: { ...model.text, ticker, company } }] })
       return html({ ...base, data: { ...base.data, totalCount: rows.length, rows: rows.map((row, order) => ({ ...row, numbers: { ...row.numbers, order } })) }, blocks: { news: {} } })
     }
-    let clock = at; let stage: 'fine' | 'odd' | 'row' | 'page' = 'fine'; const views: string[] = []
+    let clock = at; let stage: 'fine' | 'odd' | 'row' | 'page' | 'rows' = 'fine'; const views: string[] = []
     const lane = createUniverseModel(path.join(dir, 'lane.json'), { now: () => clock, wait: async () => { clock += 10 }, fetchPage: async (url) => {
       const q = new URL(url).searchParams; if (q.get('v') === '351') views.push(q.get('t')!)
       if (stage === 'page' && q.get('v') === '351' && q.get('t')!.includes('C03')) return '<html>One moment</html>'
       if (stage === 'row' && q.get('v') === '351') return fake(url, (ticker) => (ticker === 'C03' ? ' ' : `${ticker} Inc`))
+      if (stage === 'rows' && q.get('v') === '351') return fake(url, (ticker) => (q.get('t')!.includes('C03') ? ' ' : `${ticker} Inc`))
       return fake(url, (ticker, view) => (stage === 'odd' && view === '351' ? ticker === 'C03' ? 'C03 Renamed Inc' : ticker === 'C17' ? null : `${ticker} Inc` : `${ticker} Inc`))
     } })
     const step = async () => { await lane.read(); await lane.settled(); return lane.read() }
@@ -175,10 +176,12 @@ try {
     const again = async (next: typeof stage, turns = 6, gap = 60_000) => { stage = next; clock += FINVIZ_DATA_REFRESH_MS + 60_000; views.length = 0; const was = new Map(got.rows.map((r) => [r.ticker, r.finviz!.technical!.retrieved_at])); for (let i = 0; i < turns; i++) { got = await step(); await lane.settled(); clock += gap } return listed.filter((t) => read(t).retrieved_at === was.get(t)) }
     assert.deepEqual(await again('row'), ['C03']); assert.match(got.data!.error!, /one company as asked: C03\./)
     // A page nobody can read: the batches behind it get their turn, and its companies come back within the hour, not six.
-    clock += 7 * 60 * 60_000
-    const held = await again('page', 2, 31 * 60_000); assert.ok(held.includes('C03')); assert.equal(held.length, 10, 'only the batch of that page waits'); assert.doesNotMatch(got.data!.error ?? '', /as asked/)
-    stage = 'fine'; clock += 61 * 60_000; for (let i = 0; i < 6; i++) { got = await step(); await lane.settled(); clock += 60_000 }
-    assert.ok(listed.every((t) => clock - Date.parse(read(t).retrieved_at) < FINVIZ_DATA_REFRESH_MS)); assert.equal(got.data!.error, null)
+    for (const spoiled of ['page', 'rows'] as const) {
+      clock += 7 * 60 * 60_000
+      const held = await again(spoiled, 2, 31 * 60_000); assert.ok(held.includes('C03'), spoiled); assert.equal(held.length, 10, 'only the batch of that page waits'); assert.doesNotMatch(got.data!.error ?? '', /as asked/)
+      stage = 'fine'; clock += 61 * 60_000; for (let i = 0; i < 6; i++) { got = await step(); await lane.settled(); clock += 60_000 }
+      assert.ok(listed.every((t) => clock - Date.parse(read(t).retrieved_at) < FINVIZ_DATA_REFRESH_MS), spoiled); assert.equal(got.data!.error, null)
+    }
     await lane.close()
   }
 
@@ -248,6 +251,19 @@ try {
     assert.deepEqual(inside.rows.map((r) => [r.ticker, Object.keys(r.finviz!).length]), [['CO', 8]], 'a reader inside the engine gets the same numbers')
     assert.deepEqual([inside.news.state === 'read', inside.news.days], [false, 0], 'no news archive here, so no claim that anything was read')
   } finally { await app.close() }
+
+  // The whole way from the archive's file to the companies: the same ticker under a short name from the company's own
+  // country rules out a clean record, and says nothing about a US company.
+  for (const [country, unclear] of [['Taiwan', true], ['USA', false]] as const) {
+    const root = path.join(dir, `abroad-${country}`); const time = new Date().toISOString(); const app = Fastify()
+    await fs.mkdir(path.join(root, 'screener/inbox'), { recursive: true })
+    const home = JSON.parse(JSON.stringify(row).replaceAll('Company Inc', 'Zenith Semiconductor Inc')) as typeof row; for (const view of Object.values(home.finviz)) if (view!.text.country) view!.text.country = country
+    await fs.writeFile(path.join(root, path.basename(file)), JSON.stringify({ ...complete, rows: [home] }))
+    await fs.writeFile(path.join(root, 'screener/inbox', `${time.slice(0, 10)}_firehose.ndjson`), [['Zenith Semiconductor', 'US', 'positive'], ['ZSMC', 'TW', 'negative']].map(([name, listing_country, event_direction], i) => JSON.stringify({ kind: 'item', event_id: `EVT-${i}`, headline: `Ruling ${i}`, url: `https://example.test/${i}`,
+      source_name: 'Court', source_tier: 'primary_filing', found_at: time, event_types: ['litigation_enforcement'], event_direction, event_materiality_label: 'high', relevance: 'material', issuer_linkage: 'primary', companies: [{ ticker: 'CO', name, listing_country }] })).join('\n') + '\n')
+    const inside = await registerUniverseModel(app, root, root, '').companies(); await app.close()
+    assert.deepEqual([inside.news.state, inside.rows[0].window!.legal], ['read', { bad: [], unclear }], country)
+  }
 
   // Nothing collected yet: loading while the first sweep runs, and a failure with its next try once it has failed.
   const empty = path.join(dir, 'first-start')

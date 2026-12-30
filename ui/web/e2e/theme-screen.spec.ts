@@ -320,8 +320,9 @@ test('subsectors are ticked inside their sector, alone or together, and kept', a
   await panel(page).getByRole('button', { name: 'Undo reset' }).click()
   await expect(row(page, 'Sector')).toHaveAttribute('aria-label', chosen!); expect(chosen).not.toMatch(/7 left, 1 removed/)
   await expect(panel(page).getByRole('button', { name: 'Undo reset' })).toHaveCount(0); await expect(panel(page).getByRole('button', { name: 'Reset', exact: true })).toHaveCount(1)
-  // It lasts until something else is changed, and works where the browser keeps nothing.
+  // It lasts until something else is changed, and works where the browser keeps nothing. Looking at a level is no change.
   await panel(page).getByRole('button', { name: 'Reset', exact: true }).click()
+  await panel(page).getByRole('textbox', { name: 'Return on capital, level' }).click(); await page.keyboard.press('Escape')
   await page.evaluate(() => { Storage.prototype.setItem = () => { throw new Error('full') }; localStorage.clear() })
   await panel(page).getByRole('button', { name: 'Undo reset' }).click()
   await expect(row(page, 'Sector')).toHaveAttribute('aria-label', chosen!)

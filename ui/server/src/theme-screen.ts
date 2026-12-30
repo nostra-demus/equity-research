@@ -421,7 +421,8 @@ export function registerThemeScreen(app: FastifyInstance, deps: {
     const undercut = undercutTickers(board.board, parsed.map, kept.facts)
     for (const c of built.companies) c.ai_undercut ||= undercut.has(c.ticker)
     const aged = kept.news.state === 'read' && Date.now() - kept.at > NEWS_GOOD_MS
-    if (aged) for (const c of built.companies) Object.assign(c, { in_news: false, contracts: null, guidance: null, red_flags: null, legal: null, capacity: null })
+    // The reports it holds stay true. Only "none" does not.
+    if (aged) for (const c of built.companies) for (const kind of ['contracts', 'guidance', 'red_flags', 'legal', 'capacity'] as const) if (!c[kind]?.length) c[kind] = null
     const news: ScreenNewsRead = aged ? { ...kept.news, state: broken ? 'failed' : 'reading' } : kept.news
     return { state: 'ok', theme_id: theme.theme_id, ...built, scope: kept.scope, filings_end: kept.filings_end, news, undercut_by: undercutBy(board.board, parsed.map) } satisfies ThemeScreenRead
   })
