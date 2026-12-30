@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-30T21:06:39Z",
+  "generated_at": "2026-12-30T21:26:00Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261230-897",
+      "headline": "S-4 - New Titan Holdings, Inc. (0002170196) (Filer)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/2170196/000114036126049886/0001140361-26-049886-index.htm",
+      "source_name": "SEC EDGAR — Latest S-4 (M&A / Exchange-Offer Registration)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-30T21:09:59Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "New Titan Holdings filed an S-4 registration statement for an M&A transaction.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "New Titan Holdings filed an S-4 registration statement for an M&A transaction.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "New Titan Holdings, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261230-858",
       "headline": "NDL Ventures Limited: NDL Ventures Limited has informed the Exchange regarding a press release dated December 30, 2026, titled \"Intimation regarding issuance of Press Release on the completion of Merger ofHinduja Leyland Finance Limited with NDL Ventures Limited\".",
@@ -1929,55 +1978,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-761",
-      "headline": "Snap Agrees To Pay As Much As $500 Million To Settle With States",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/business/snap-agrees-to-pay-as-much-as-500-million-to-settle-with-states-12531868#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T15:31:27Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Snap agrees to pay up to $500 million to settle claims brought by US states; the headline gives the cap, not the final agreed amount or terms.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Snap agrees to pay up to $500 million to settle claims brought by US states; the headline gives the cap, not the final agreed amount or terms.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Snap Inc.",
-          "ticker": "SNAP",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -373522,9 +373522,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 25450,
-    "news_picked_today": 1761,
-    "news_dropped_today": 15383
+    "news_seen_today": 26223,
+    "news_picked_today": 1817,
+    "news_dropped_today": 15735
   },
   "book_momentum": {
     "live_count": 8,
