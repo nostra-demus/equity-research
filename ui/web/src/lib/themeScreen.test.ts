@@ -220,7 +220,7 @@ assert.ok(STEPS.every((s) => s.rule.measure && s.rule.source && s.rule.gap && (s
     ['years ending 30 Jun 2025 to 31 Dec 2025', 'read 11 Dec 2026, period not given', 'read 11 Dec 2026'])
   // A rule names another market once it has been read, and where the shares trade is told apart from the home country.
   assert.deepEqual([wordsFor(stepOf('gross').rule.source, stepOf('gross').rule.home, ['Taiwan']), wordsFor(stepOf('gross').rule.source, stepOf('gross').rule.home, ['Taiwan', 'Europe']), wordsFor('Finviz only', undefined, ['Europe'])],
-    ['The company’s SEC filing, else Finviz. Taiwan: its exchange', 'The company’s SEC filing, else Finviz. Taiwan: its exchange. Europe: its yearly report', 'Finviz only'])
+    ['The company’s SEC filing. Taiwan: its exchange', 'The company’s SEC filing. Taiwan: its exchange. Europe: its yearly report', 'Finviz only'])
   const listed = (ticker: string, from: 'finviz' | 'closes' | 'twse', country: string) => co(ticker, { country, market_cap_musd: 9000, sources: { size: { from, at: '2026-11-30' } } })
   assert.deepEqual(tradesIn([listed('ASML', 'finviz', 'Netherlands'), listed('SU.PA', 'closes', 'France'), listed('2317.TW', 'twse', 'Taiwan'), listed('CAT', 'finviz', 'USA')]), [{ home: null, n: 2 }, { home: 'Europe', n: 1 }, { home: 'Taiwan', n: 1 }])
   const past = co('P', { trailing_pe: 14, sources: { earnings: { from: 'finviz', at: '2026-12-30' } } })

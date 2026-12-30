@@ -11,12 +11,13 @@ import type { ScreenUniverse } from './theme-screen'
 import { readUniverseAssessments, registerUniverseEvidence } from './universe-evidence'
 import { getQuotes } from './news/equity-quote'
 import { providerDeployPending } from './deploy-barrier'
-import { FINVIZ_VIEWS, FINVIZ_DETAIL_VIEWS, FINVIZ_PRICE_VIEWS, FINVIZ_DATA_REFRESH_MS, finvizField, isFinvizData, type FinvizViewId, type FinvizSnapshot, type FinvizDataRead } from '../../shared/finviz-data'
+import { FINVIZ_VIEWS, FINVIZ_DETAIL_VIEWS, FINVIZ_PRICE_VIEWS, FINVIZ_DATA_REFRESH_MS, finvizField, identityOnly, isFinvizData, type FinvizViewId, type FinvizSnapshot, type FinvizDataRead } from '../../shared/finviz-data'
 
 // Finviz is not read. Its robots.txt closes /screener/stocks?* to every program, and that is the only address this
-// collector ever asked, so the code that sent the requests is gone (the owner, 2026-12-30). What was read before stays,
-// each number with its own day, and nothing calls it current. A test hands in `fetchPage`; the app never does.
-export const FINVIZ_CLOSED = 'Finviz does not let programs read its screener pages, so this app no longer does. These are the last numbers read, each with its own date. They are not updated.'
+// collector ever asked, so the code that sent the requests is gone (the owner, 2026-12-30). What was read before stays
+// in the saved file and is not shown, because nothing found says that it may be (the owner, the same day): only who is on
+// the list leaves this file, with the day it was read. A test hands in `fetchPage`; the app never does.
+export const FINVIZ_CLOSED = 'Finviz does not let programs read its screener pages, so this app no longer does. Its saved numbers are not shown. The list of companies is the last one read there.'
 const PAGE_GAP_MS = 2_000
 const MAX_ROWS = 10_000
 const ERROR_BACKOFF_MS = 30 * 60_000
@@ -134,6 +135,13 @@ export function createUniverseModel(file: string, deps: {
   let loaded: Promise<void> | null = null
   let pending: Promise<void> | null = null
   let progress: ModelRow[] = []
+  /** The saved list as it may leave this file once Finviz is closed: the companies, without its numbers. */
+  let listed: { from: ModelRead; rows: ModelRow[] } | null = null
+  const shown = (): ModelRow[] => {
+    if (!unread || !saved) return saved?.rows ?? progress
+    if (listed?.from !== saved) listed = { from: saved, rows: saved.rows.map((row) => ({ ...row, price: null, finviz: identityOnly(row.finviz) })) }
+    return listed.rows
+  }
   let fetched = 0
   let total: number | null = null
   let startedAt: string | null = null
@@ -394,13 +402,13 @@ export function createUniverseModel(file: string, deps: {
       lastReadAt = now()
       if (!unread && !stopped() && !pending && (now() >= nextAt || saved && now() >= detailNextAt && nextDetail())) pending = work().finally(() => { pending = null })
       const completeAt = saved?.completed_at ?? null
-      return { schema_version: MODEL_SCHEMA, source_url: UNIVERSE_URL, rows: saved?.rows ?? progress,
+      return { schema_version: MODEL_SCHEMA, source_url: UNIVERSE_URL, rows: shown(),
         total: saved?.total ?? total, refresh_total: total, refresh_phase: phase, complete: !!saved, refreshing: quoteRefreshing, fetched,
         started_at: startedAt ?? saved?.started_at ?? null, completed_at: completeAt,
         next_refresh_at: nextAt && !unread ? new Date(nextAt).toISOString() : null, ...(unread ? { closed: true as const } : {}),
         stale: unread || !completeAt || now() - Date.parse(completeAt) >= MODEL_REFRESH_MS || !!error, error: unread ? FINVIZ_CLOSED : error, events: null,
-        data: { captured: (saved?.rows ?? []).reduce((sum, row) => sum + Object.keys(row.finviz ?? {}).length, 0),
-          expected: (saved?.rows.length ?? 0) * FINVIZ_VIEWS.length, refreshing: enriching, error: unread ? FINVIZ_CLOSED : detailError ?? missing() } }
+        data: { captured: unread ? 0 : (saved?.rows ?? []).reduce((sum, row) => sum + Object.keys(row.finviz ?? {}).length, 0),
+          expected: unread ? 0 : (saved?.rows.length ?? 0) * FINVIZ_VIEWS.length, refreshing: enriching, error: unread ? FINVIZ_CLOSED : detailError ?? missing() } }
     }
   return {
     read,
@@ -489,7 +497,7 @@ export function registerUniverseModel(app: FastifyInstance, stateDir: string, ro
     const { ticker, company } = req.query
     const read = await model.read()
     const rows = read.rows.filter((row) => (!ticker || row.ticker === ticker) && (!company || row.company === company))
-      .map((row) => ({ ticker: row.ticker, company: row.company, views: row.finviz ?? {} }))
+      .map((row) => ({ ticker: row.ticker, company: row.company, views: read.closed ? {} : row.finviz ?? {} }))
     const keys = new Set(rows.flatMap((row) => Object.values(row.views).flatMap((view) => view
       ? [...Object.keys(view.text), ...Object.keys(view.numbers), ...(view.range52w ? ['range52w.low', 'range52w.high'] : [])] : [])))
     return { source_url: UNIVERSE_URL, refreshing: read.refreshing || !!read.data?.refreshing, error: read.error || read.data?.error || null, ...(read.closed ? { closed: true as const } : {}),

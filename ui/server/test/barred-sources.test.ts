@@ -144,6 +144,10 @@ await check('a feed that leads to a page is not followed there, and every real r
     await (await fetch(`http://finviz.com:${port}/screener/stocks?v=111&t=CO`)).text()
     const report = buildSourcesReport(root, state)
     assert.equal(report.sources.find((s) => s.id === 'barred:finviz.com')!.requests, 1)
+    await (await fetch(`http://stand-in.test:${port}/?key=secret`)).text()
+    const seen = buildSourcesReport(root, state).outbound_hosts
+    assert.ok(seen.since); assert.deepEqual(['finviz.com', 'stand-in.test', 'never-asked.test'].map((h) => seen.hosts.find((x) => x.host === h)?.count), [1, 1, undefined], 'any host is counted, so one that is missing was not asked')
+    assert.doesNotMatch(JSON.stringify(seen), /secret/, 'never more than its name')
     row = report.sources.find((s) => s.id === 'barred:nseindia.com')!
     assert.equal(row.requests, 1)
     assert.deepEqual(report.exchange_requests.requests.filter((r) => !r.published_feed).map((r) => r.host + r.path).sort(), ['finviz.com/screener/stocks', 'www.hkexnews.hk/content/RSS/Good.xml', 'www.nseindia.in/companies-listing/filings'])

@@ -23,11 +23,15 @@ export interface FinvizSnapshot {
   news?: { title: string; url: string; date: string; channel: string }[]
 }
 export type FinvizData = Partial<Record<FinvizViewId, FinvizSnapshot>>
+/** What the engine still says of a company from the last copy: who it is, never a number or a headline of Finviz's. */
+const IDENTITY = ['ticker', 'company', 'sector', 'industry', 'country', 'exchange', 'index']
+export const identityOnly = (finviz: FinvizData | undefined): FinvizData => Object.fromEntries(Object.entries(finviz ?? {}).map(([id, view]) => [id, {
+  source_url: view.source_url, retrieved_at: view.retrieved_at, text: Object.fromEntries(Object.entries(view.text).filter(([key]) => IDENTITY.includes(key))), numbers: {} }]))
 export interface FinvizDataRead {
   source_url: string
   refreshing: boolean
   error: string | null
-  /** Set once the source may not be read any more: what is here is the last copy, and no newer one will come. */
+  /** Set once the source may not be read any more: its numbers are kept on disk and not shown. */
   closed?: true
   fields?: Record<string, { label: string; unit: string }> // Unit catalog for engine/export consumers.
   rows: { ticker: string; company: string; views: FinvizData }[]

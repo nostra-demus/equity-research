@@ -298,14 +298,14 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
         <span className="screen__tools">
           {touched && !checking && <button type="button" className="screen__reset" onClick={reset}>Reset</button>}
           {!touched && undo && !checking && <button type="button" className="screen__reset" onClick={takeBack}>Undo reset</button>}
-          <button type="button" className="screen__datebtn" aria-pressed={checking} title={data.scope.newest ? `Read ${dayMonth(data.scope.newest)}${data.filings_end ? `, filings to ${dayMonth(data.filings_end)}` : ''}` : undefined} onClick={() => setChecking(!checking)}>Data{data.scope.newest && <span> {dayMonth(data.scope.newest)}</span>}</button>
+          <button type="button" className="screen__datebtn" aria-pressed={checking} title={data.scope.stopped ? (data.filings_end ? `Filings to ${dayMonth(data.filings_end)}` : undefined) : data.scope.newest ? `Read ${dayMonth(data.scope.newest)}${data.filings_end ? `, filings to ${dayMonth(data.filings_end)}` : ''}` : undefined} onClick={() => setChecking(!checking)}>Data{data.scope.newest && !data.scope.stopped && <span> {dayMonth(data.scope.newest)}</span>}</button>
           <button type="button" className="screen__icon" aria-label={full ? 'Leave full screen' : 'Full screen'} title={full ? 'Leave full screen (Esc)' : 'Full screen'} onClick={() => setFull(!full)}>
             <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden><path d={full ? 'M6.5 2.5v4h-4M9.5 13.5v-4h4' : 'M9.5 2.5h4v4M6.5 13.5h-4v-4'} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
           {!full && <Close onClose={() => setOpen(false)} />}
         </span>
       </header>
-      {data.scope.stopped && data.scope.newest && here.companies.some((c) => Object.values(c.sources).some((s) => s?.from === 'finviz')) && <p className="screen__stopped">Finviz is no longer read. Its numbers stay as they were on {dayMonth(data.scope.newest)} or before.</p>}
+      {data.scope.stopped && data.scope.newest && <p className="screen__stopped">Finviz is closed to programs, so its numbers are hidden and count as not known. The US company list and its industries are its last ones, from {dayMonth(data.scope.newest)}.</p>}
       {checking ? here.companies.length ? <ScreenData key={market ?? ''} companies={here.companies} /> : none : <div className="screen__body">
         <div className="screen__left">{funnel}</div>
         <div className="screen__right">

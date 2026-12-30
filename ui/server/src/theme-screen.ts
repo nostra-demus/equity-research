@@ -255,8 +255,10 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
     ({ tickers: [c.ticker], industry: c.industry, sales: c.sales_musd, facts: { ...NOTHING, ...c, index: null, covered: true, debt_to_equity: c.more?.values.debt ?? null } satisfies Facts as Facts }))]
   const industries = new Map<string, typeof base>()
   for (const b of base) if (b.industry) industries.set(b.industry, [...(industries.get(b.industry) ?? []), b])
+  const usLines = new Set<unknown>(listed)
   for (const members of industries.values()) {
-    const sold = members.filter((m) => m.sales !== null).sort((a, b) => b.sales! - a.sales!)
+    // Where a company of the US list has no sales figure, nobody's place in the industry is certain, so nobody has one.
+    const sold = members.some((m) => m.sales === null && usLines.has(m)) ? [] : members.filter((m) => m.sales !== null).sort((a, b) => b.sales! - a.sales!)
     const total = sold.reduce((sum, m) => sum + m.sales!, 0)
     sold.forEach((m, i) => { m.facts.sales_rank = i + 1; m.facts.industry_size = sold.length; m.facts.sales_share_pct = total > 0 ? round(m.sales! / total * 100) : null })
     for (const m of members) {
@@ -270,6 +272,7 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
   return new Map(base.flatMap((b) => b.tickers.map((ticker) => [ticker, b.facts] as const)))
 }
 
+const NEEDS = [['min_debt_to_equity', 'debt_to_equity', 'debt figure'], ['max_net_margin', 'net_margin_pct', 'profit margin'], ['min_price_to_sales', 'price_to_sales', 'price to sales']] as const
 function fits(f: Facts, where: MapWhere | undefined): boolean {
   if (!where) return true
   // A row that is about, say, indebted companies takes only those known to be indebted: an unknown is not a match.
@@ -296,7 +299,11 @@ export function buildThemeScreen(theme: InvestorTheme, map: ScreenMap, facts: Ma
   groups.forEach((g, i) => {
     if (!g.members) return
     const industries = new Set(g.members.industries ?? [])
-    for (const f of new Set(facts.values())) if (f.industry && industries.has(f.industry) && fits(f, g.members.where)) add(f.ticker, i)
+    const inside = [...new Set(facts.values())].filter((f) => f.industry && industries.has(f.industry))
+    for (const f of inside) if (fits(f, g.members.where)) add(f.ticker, i)
+    // A row about a number nobody has at the moment is not a row without companies.
+    const needs = NEEDS.find(([key, of]) => g.members!.where?.[key] !== undefined && inside.length && inside.every((f) => f[of] === null))
+    if (needs) g.none_listed = `Not known now: no ${needs[2]} for any company`
     for (const c of g.members.companies ?? []) { const f = facts.get(c.ticker); if (f && sameCompany(c.name, f.name)) add(f.ticker, i) }
   })
 
