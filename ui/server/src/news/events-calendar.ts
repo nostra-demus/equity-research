@@ -244,14 +244,15 @@ function readIndia(stateDir: string): IndiaResults | null {
 
 /** The day a board meets, from "Financial Results |Meeting Date: 08-Aug-2026" or "… Board Meeting to be held on 08-Aug-2026 …". */
 export function meetingDay(text: string): string | null {
-  const m = /(?:Meeting Date:|Board Meeting to be held on)\s*(\d{2}-[A-Za-z]{3}-\d{4})/i.exec(text)
+  const m = /(?:Meeting Date:|Board Meeting to be held on)\s*(\d{1,2}-(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)-\d{4})/i.exec(text)
   const at = m ? Date.parse(`${m[1].replaceAll('-', ' ')} UTC`) : NaN
   return Number.isFinite(at) ? iso(new Date(at)) : null
 }
 
 /** Called with what a news cycle brought, so India's dates cost no request of their own. Never throws. */
 export function noteIndiaResults(stateDir: string, items: RawArticle[], now: Date): void {
-  const notices = items.filter((it) => it.source_name === INDIA_FEED_NAME && it.snippet)
+  // Oldest first: a notice that moves a meeting only counts after the one that announced it, and the feed keeps no order.
+  const notices = items.filter((it) => it.source_name === INDIA_FEED_NAME && it.snippet).sort((a, b) => a.seendate < b.seendate ? -1 : a.seendate > b.seendate ? 1 : 0)
   if (!notices.length) return
   try {
     const held = readIndia(stateDir)
@@ -281,9 +282,10 @@ function indiaResults(stateDir: string, now: Date, until: string): { events: Cal
     const base = { kind: 'earnings' as const, date: line.date, time: null, region: 'IN', title, ticker: null, detail: 'Board meets on results', importance: null, source: 'nse' as const }
     return { id: mkId(base), ...base }
   })
-  const ok = !!held && !!at && now.getTime() - Date.parse(at) < DAY_MS
+  const ok = !!at && now.getTime() - Date.parse(at) < DAY_MS
   return { events, health: { source: 'nse', ok, at, count: events.length,
-    note: !at ? 'Not read yet' : !ok ? 'NSE’s feed of board meetings was not read for a day' : `Board meetings announced since ${held!.since.slice(0, 10)}. One announced earlier is missing` } }
+    note: !at ? 'Not read yet' : !ok ? 'NSE’s feed of board meetings was not read for a day'
+      : held ? `Board meetings announced since ${held.since.slice(0, 10)}. One announced earlier is missing` : 'No board meeting announced since this list began. One announced earlier is missing' } }
 }
 
 // ---- the public entry point ----

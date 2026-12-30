@@ -113,7 +113,7 @@ await check('getCalendar: all sources good → merged, forward, date-sorted, all
 
 await check('India: only meetings on results, the newest notice of a company, and nothing past or beyond the window', async () => {
   const dir = fs.mkdtempSync(path.join(tmp, 'in'))
-  assert.deepEqual([meetingDay('Financial Results/Dividend |Meeting Date: 08-Aug-2026'), meetingDay('X LIMITED has informed the Exchange about Board Meeting to be held on 21-Jul-2026 to consider financial results'), meetingDay('Meeting Date: 45-Foo-2026'), meetingDay('AS ON DATE : 31-MAR-2026')], ['2026-08-08', '2026-07-21', null, null])
+  assert.deepEqual([meetingDay('Financial Results/Dividend |Meeting Date: 08-Aug-2026'), meetingDay('X LIMITED has informed the Exchange about Board Meeting to be held on 21-Jul-2026 to consider financial results'), meetingDay('Meeting Date: 8-Aug-2026'), meetingDay('Meeting Date: 45-Foo-2026'), meetingDay('AS ON DATE : 31-MAR-2026')], ['2026-08-08', '2026-07-21', '2026-08-08', null, null])
   noteIndiaResults(dir, [
     notice('Beta Limited', 'Financial Results/Dividend |Meeting Date: 16-Jul-2026'), notice('Cash Limited', 'Fund Raising |Meeting Date: 16-Jul-2026'), notice('Done Limited', 'Financial Results |Meeting Date: 10-Jul-2026'),
     notice('Far Limited', 'Financial Results |Meeting Date: 20-Aug-2026'), notice('Moved Limited', 'Financial Results |Meeting Date: 17-Jul-2026'), notice('Strange Limited', 'Board meeting Rescheduled |Meeting Date: 18-Jul-2026'),
@@ -123,9 +123,20 @@ await check('India: only meetings on results, the newest notice of a company, an
   // The feed keeps old notices, in any order: the one filed last counts, and a cycle without the feed changes nothing.
   noteIndiaResults(dir, [notice('Moved Limited', 'Board meeting Rescheduled |Meeting Date: 20-Jul-2026', '2026-07-12T06:00:00Z'), notice('Moved Limited', 'Financial Results |Meeting Date: 17-Jul-2026')], NOW()); noteIndiaResults(dir, [], NOW())
   assert.deepEqual((await india(dir)).dates, [['Beta Limited', '2026-07-16'], ['Moved Limited', '2026-07-20']])
+  // The notice that moves a meeting can come before the one that announced it, in the first batch ever read.
+  const first = fs.mkdtempSync(path.join(tmp, 'in1'))
+  noteIndiaResults(first, [notice('Moved Limited', 'Board meeting Rescheduled |Meeting Date: 20-Jul-2026', '2026-07-12T06:00:00Z'), notice('Moved Limited', 'Financial Results |Meeting Date: 7-Jul-2026', '2026-07-01T06:00:00Z'), notice('Moved Limited', 'Financial Results |Meeting Date: 17-Jul-2026')], NOW())
+  assert.deepEqual((await india(first)).dates, [['Moved Limited', '2026-07-20']])
   feedRead(dir, '2026-07-12T06:00:00Z')
   const { snap, dates, health } = await india(dir)
   assert.deepEqual([snap.stale, dates.length, health.ok, health.note], [true, 2, false, 'NSE’s feed of board meetings was not read for a day'], 'the dates stay, and the silence is said')
+})
+
+await check('India: a feed that answers with nothing new on a first start is read, not down', async () => {
+  const dir = fs.mkdtempSync(path.join(tmp, 'in0'))
+  feedRead(dir, '2026-07-13T11:55:00Z')
+  const { snap, dates, health } = await india(dir)
+  assert.deepEqual([snap.stale, dates, health.ok, health.note], [false, [], true, 'No board meeting announced since this list began. One announced earlier is missing'])
 })
 
 await check('getCalendar: a failing macro source keeps the others + marks itself unhealthy + stale', async () => {
