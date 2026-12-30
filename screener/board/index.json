@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T05:35:16Z",
+  "generated_at": "2026-12-30T05:39:32Z",
   "inbox": [
     {
       "inbox_id": "INB-20261230-048",
@@ -1409,6 +1409,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261230-213",
+      "headline": "China Curbs ‘Cash-for-Clunkers’ Subsidy, Showing Stimulus Limits",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-30/china-curbs-cash-for-clunkers-subsidy-showing-stimulus-limits",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T05:12:39Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "China curbing 'cash-for-clunkers' subsidies indicates limits to stimulus, which can impact economic growth and demand.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "China curbing 'cash-for-clunkers' subsidies indicates limits to stimulus, which can impact economic growth and demand.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261230-163",
       "headline": "Coinbase confirms $87.5M loss from Christmas Day exploit",
       "headline_en": null,
@@ -1960,55 +2003,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-022",
-      "headline": "The Baldwin Insurance Group, Inc. Subsidiary Issues Notice of Conditional Full Redemption for 7.125% Senior Notes due 2031",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/baldwin-insurance-group-inc-subsidiary-issues-notice-conditional-full-redemption-7125",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-29T23:48:28Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "The company issued a notice of conditional full redemption for its 7.125% senior notes due 2031, impacting capital structure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "The company issued a notice of conditional full redemption for its 7.125% senior notes due 2031, impacting capital structure.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "debt_credit",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "The Baldwin Insurance Group, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -374047,9 +374041,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2525,
-    "news_picked_today": 326,
-    "news_dropped_today": 2178
+    "news_seen_today": 2560,
+    "news_picked_today": 334,
+    "news_dropped_today": 2205
   },
   "book_momentum": {
     "live_count": 8,
