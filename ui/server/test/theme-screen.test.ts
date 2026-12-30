@@ -392,7 +392,7 @@ try {
     { EUR: { on: () => 1.1, over: () => 1.1 } as unknown as InDollars }, Date.parse(AT), listed)
     put('screener/themes/screen_map.json', { ...good, themes: [{ ...good.themes[0], rows: good.themes[0].rows.map((r: any) => ({ ...r, industries: [listed[0].industry] })) }] })
     const whole = Fastify(); let read: { companies: HomeCompany[] } | null = { companies: [] }
-    let status: SourceStatus = { state: 'failed', step: null, since: AT, read_at: null, error: 'HTTP 503', retry_at: AT, every_hours: 24, holds: null }
+    let status: SourceStatus = { state: 'failed', step: null, since: AT, read_at: null, whole: false, error: 'HTTP 503', retry_at: AT, every_hours: 24, holds: null }
     registerThemeScreen(whole, { repoRoot: root, universe: async () => ({ rows, news: archive, failed: null }), filings: async () => null, home: { Europe: { read: async () => read, status: () => status } } })
     const see = async () => (await whole.inject({ url: `/api/swarm/theme-screen?${here}` })).json()
     const without = await see(); assert.deepEqual([without.scope.home, without.companies.filter((c: any) => c.ticker === 'SU.PA')], [[{ market: 'Europe', companies: null, reading: { step: null, failed: true, retry_at: AT } }], []], 'nobody from a market that is not read yet')
@@ -401,8 +401,11 @@ try {
       const body = await see(); const su = body.companies.find((c: any) => c.ticker === 'SU.PA')
       assert.ok(isThemeScreenRead(body)); assert.deepEqual(body.scope.home, [{ market: 'Europe', companies: 1, reading: { step: null, failed: true, retry_at: AT } }], 'some companies are not the whole market')
       assert.deepEqual([su.country, su.exchange, su.gross_margin_pct, su.sources.margin, su.more.values.operating_margin, su.more.from, su.more.at, su.filing.url], ['France', 'Euronext Paris', 42.5, { from: 'annual', at: '2025-12-31' }, 16.3, 'annual', '2025-12-31', 'https://filings.xbrl.org/su'])
+      // Tried again: still said, also where an earlier read had been a full one.
+      status = { ...status, state: 'reading', step: 'exchange rates', read_at: AT, retry_at: null }; Date.now = () => real() + 240_000
+      assert.deepEqual((await see()).scope.home, [{ market: 'Europe', companies: 1, reading: { step: 'exchange rates', failed: false, retry_at: null } }])
       // Read again a day later: what is there is the whole market, so nothing is missing meanwhile.
-      status = { ...status, state: 'reading', step: 'exchange rates', read_at: AT, error: null }; Date.now = () => real() + 240_000
+      status = { ...status, whole: true, error: null }; Date.now = () => real() + 360_000
       assert.deepEqual((await see()).scope.home, [{ market: 'Europe', companies: 1 }])
     } finally { Date.now = real; await whole.close(); put('screener/themes/screen_map.json', good) }
   }

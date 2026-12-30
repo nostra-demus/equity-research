@@ -177,13 +177,15 @@ try {
   assert.ok(warned.some((w) => /yearly reports not read/.test(w)))
   assert.deepEqual([status.state, status.read_at, status.error, status.retry_at, third.retrieved_at.slice(0, 4)], ['partly', second.retrieved_at, 'yearly reports not read: HTTP 503', new Date(clock + 10 * 60_000).toISOString(), '1970'], 'a part that is missing is said and tried again soon, and the read does not count as a full one')
   assert.deepEqual([status.holds!.companies, status.holds!.of, status.holds!.left_out['no price'], status.holds!.days], [2, EUROPE.length, EUROPE.length - 2, { prices: ['2026-06-30', '2026-09-30'], reports: ['2025-12-31', '2025-12-31'] }])
+  const cut = createEuropeFacts(file, deps); await cut.read()
+  assert.deepEqual([cut.status().state, cut.status().read_at, cut.status().whole], ['reading', second.retrieved_at, false], 'tried again after a restart: the earlier full read does not hide what is missing now'); await cut.close()
   // One report that cannot be read costs its own company only, and is named.
   const newer = (lei: string) => `https://filings.xbrl.org/${lei}/2026-06-30/ESEF/XX/0/report.json`
   json[filingsIndex(2026)] = { data: [filing(SU_LEI, '2026-06-30', '2026-09-20'), filing(RR_LEI, '2026-06-30', '2026-09-20')] }; json[newer(RR_LEI)] = json[newer(SU_LEI)] = { facts: {} }; down = new RegExp(`${SU_LEI}/2026`); asked.length = 0
   const fourth = (await run())!
   assert.deepEqual([asked.filter((u) => /report\.json$/.test(u)).length, fourth.companies.map((c) => c.ticker), status.state, status.error, fourth.full_at], [3, ['RR.L', 'SU.PA'], 'partly', '1 of 2 yearly reports not read: SU.PA.', second.retrieved_at])
   down = null; gone = newer(SU_LEI) // the index names a report that is not there: nothing to try again
-  const fifth = (await run())!; assert.deepEqual([status.state, status.error, status.read_at, fifth.full_at, fifth.retrieved_at], ['read', null, new Date(clock).toISOString(), undefined, new Date(clock).toISOString()])
+  const fifth = (await run())!; assert.deepEqual([status.state, status.whole, status.error, status.read_at, fifth.full_at, fifth.retrieved_at], ['read', true, null, new Date(clock).toISOString(), undefined, new Date(clock).toISOString()])
   console.warn = warn
   fs.writeFileSync(file, '{"version":1}'); down = /h10/; console.warn = () => {}
   assert.equal(await run(), null, 'a damaged file is not used'); console.warn = warn
