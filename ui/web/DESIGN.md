@@ -512,11 +512,21 @@ Changes to it are code — they ride the normal code-PR review (CLAUDE.md §28).
 Beside an open theme: every listed company in it, run through the investor's own framework. The owner asked for it on 2026-12-30: a right panel, the simplest and most intuitive there can be, that can go full screen, with a funnel ("i like funnel view").
 
 - **The funnel is the panel.** One row per point of the framework, in the framework's own order and with its own numbers. Point 13 (sector, then names) comes first because everything is counted from it. Point 2 (adoption) is one answer for the whole theme, so its row states it and has no bar.
-- A row says four things: the point, its setting, how many are left (the bar, centred, so the rows together draw a funnel) and how many it dropped. A step that is off keeps its place and shows a thin line, no number.
-- **A company is dropped only by a number that fails.** With no number it stays, and the hatched ends of the bar are those companies. "Leave out N with no number" is the reader's choice, never the default. Losing money is an answer, not a missing number.
-- **One click, one place.** A click on a step opens its levels under it and turns the list below into who is left there; "Dropped" shows who fell out there. No popup and no settings page.
+- A row says four things: the point, its setting, how many are left (the bar, centred, so the rows together draw a funnel) and how many it dropped. A step that is off keeps its place and its level, and shows a thin line, no number.
+- **Everything is set where it is read.** The switch in the row turns a step on and off, and the level in the row can be typed over; the counts follow every key. No popup and no settings page.
+- **An open step is a picture of its own companies, and the picture is the control.** The kind of picture follows the kind of question (the owner, 2026-12-30: "find the best visualization which allows me to easily select"):
+  - a number: a small bar chart of the companies that reach the step, with the level as a handle on it. What the handle passes turns grey while it moves. The keyboard moves the same handle.
+  - sectors and suppliers: one tick and one bar per group; the heading ticks a whole side.
+  - governance and guidance, which have answers and no scale: one tile per answer, with its count.
+  - adoption: the hype curve. It is read, not set.
+- Companies with no number, and those that lose money, are never put on a scale they have no place on. Each is its own small tile beside the chart, ticked or not. The hatching is the same as on the row's bar.
+- A chart's scale is fixed for its step, so a handle does not move when another step changes who is in the chart. The last bar holds everything beyond the scale.
+- **A company is dropped only by a number that fails.** With no number it stays, and the hatched ends of the bar are those companies. Leaving them out is the reader's choice, never the default. Losing money is an answer, not a missing number.
+- **One click, one place.** A click on a step opens its picture under it and turns the list below into who is left there; "Dropped" shows who fell out there.
 - **What is measured is named, never dressed up.** Moat is a return on capital, monopoly a sales rank in its industry, governance red flags in recent news. The step's own line and the company's card say which. The panel has no judgement of its own to show, so it shows none.
 - **"Fits 7 of 9" counts known points only**, at the reader's level, or at the usual level for a step that is off. The best fit is first by points passed, so a company with one known number cannot lead.
+- **A mixed answer is never shown as a clean one.** Reports within a week of each other that disagree are "Mixed" and count as not known. A filing that passes while newer news is bad keeps its number and loses its tick: an amber diamond, and the words "News since then is bad". Each headline carries its own direction.
+- An open company links to its page on Google Finance, in a new tab. The exchange code is one Google itself lists; where ours cannot be matched to one for certain there is no button.
 - A mark for each point: tall passes, short and red fails, a flat line is not known. The shape says it without the colour, and the table does it with a filled cell, red text and a dash.
 - Full screen is the same funnel beside a table: sort by any point, search, download. Escape returns.
 - It hides to a tab at the edge that still says how many are left. On a stage under 1160px it lies over the theme and starts closed, so the theme is never squeezed.

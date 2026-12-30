@@ -5,7 +5,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { isReservedDataFolder } from '../src/config'
-import { isValidTicker, validateNewTicker, sanitizeUploadFilename } from '../src/sandbox'
+import { TICKER_RE, isValidTicker, validateNewTicker, sanitizeUploadFilename } from '../src/sandbox'
 
 let passed = 0
 function check(name: string, fn: () => void) {
@@ -64,6 +64,7 @@ check('validateNewTicker / isValidTicker reject all-punctuation names (., .., --
     assert.equal(r.ok, false, `${bad} must be rejected`)
     assert.match((r as any).reason, /letter or number/)
     assert.equal(isValidTicker(bad), false, `isValidTicker(${bad}) must be false`)
+    assert.equal(TICKER_RE.test(bad), false, `TICKER_RE, the only ticker check on some routes, must refuse ${bad}`)
   }
   // genuine symbols (incl. dot/hyphen + alphanumerics) still pass
   for (const ok of ['A', 'AAPL', 'BRK-B', 'RELIANCE.NS']) assert.equal(isValidTicker(ok), true, `${ok}`)
