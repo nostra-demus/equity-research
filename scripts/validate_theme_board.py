@@ -47,9 +47,18 @@ Rules it enforces (frameworks/screener/THEME_BOARD.md states them for the author
      theme, beside a latest price with its date and link.
  15. A company is listed because a source names it. Where the trusted list allows leading companies, one
      that no source names may stand too, but only with a dated page that proves its size.
+ 16. The source floor (frameworks/screener/hype_voices.json `floor`; boards dated before it are left as they
+     were). Every theme rests on at least 10 organisations and 5 named people, each counted once however many
+     rows it has, or says in `short_note` where we looked. Only a fresh, checked row of a name on the list
+     may be used: six months old at most from the day the author published it, opened again by an agent that
+     did not gather it, one row per voice and subject (hype-cycle charts aside). A person is an `expert_view` with a role, and does not
+     count beside their own employer: that theme leaves the row out, and other themes may still use it. A judgement in words carries the words. A theme names the readings that
+     argue against it, or says where a critic was looked for.
+ 17. With --previous <board>: a theme whose place changed since that board carries `moved`, worked out by
+     moved_by below, and no other theme does.
 
 Usage:
-    python3 scripts/validate_theme_board.py <board.json> [--registry <theme_sources.json>]
+    python3 scripts/validate_theme_board.py <board.json> [--registry <theme_sources.json>] [--previous <board.json>]
     python3 scripts/validate_theme_board.py --fixture     # each committed fixture + its trusted list
     python3 scripts/validate_theme_board.py --selftest    # prove each rule can fail
 
@@ -71,6 +80,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCHEMA_PATH = os.path.join(REPO, "frameworks", "screener", "theme_board.schema.json")
 REGISTRY_PATH = os.path.join(REPO, "frameworks", "screener", "theme_sources.json")
 HYPE_SCALES_PATH = os.path.join(REPO, "frameworks", "screener", "hype_scales.json")
+HYPE_VOICES_PATH = os.path.join(REPO, "frameworks", "screener", "hype_voices.json")
 FIXTURE_PATH = os.path.join(REPO, "frameworks", "screener", "fixtures", "theme_board.json")
 # Every committed fixture beside the trusted list that judges it: one board per second angle.
 FIXTURES = [
@@ -101,6 +111,9 @@ OWN_CHART_WEIGHT = 2  # a firm that drew the technology on a hype cycle; every o
 AGREE_MAX_SPREAD, MIXED_MAX_SPREAD = 3, 6  # in slots; three slots are one phase
 COMBINED_FIELDS = ("reading_refs", "own_reading", "range", "agreement")
 GARTNER_HOSTS = ("gartner.com", "gartner.co.jp")
+PERSON_KIND = "expert_view"  # a report whose publisher is one named person
+WORDS_SCALE = "stated_judgement"  # read from what an author says, so the row must carry the words
+OWN_VOICE = "Our own reading"
 
 # CLAUDE.md §21. Matched as whole words, case-insensitive, in the engine's own sentences only.
 BANNED_PHRASES = (
@@ -184,41 +197,210 @@ def slot_fields(slot: int) -> dict:
     return {"phase": HYPE_PHASES[slot // len(HYPE_POSITIONS)], "position": HYPE_POSITIONS[slot % len(HYPE_POSITIONS)]}
 
 
+def weighted_quantile(votes: list[tuple[int, int]], part: int, whole: int) -> int:
+    """The slot where part/whole of the weight is reached, counting from the start of the curve."""
+    total = sum(weight for _, weight in votes)
+    running = 0
+    for slot, weight in sorted(votes):
+        running += weight
+        if whole * running >= part * total:
+            return slot
+    raise ValueError("no votes")
+
+
 def weighted_median(votes: list[tuple[int, int]]) -> int:
     """The slot where half the weight is reached, counting from the start of the curve.
 
     Always a slot somebody voted for. An average would not be: a firm at the peak and a firm on the slope
     average out to the trough, a disappointment neither of them described. A tie takes the earlier slot."""
-    total = sum(weight for _, weight in votes)
-    running = 0
-    for slot, weight in sorted(votes):
-        running += weight
-        if 2 * running >= total:
-            return slot
-    raise ValueError("no votes")
+    return weighted_quantile(votes, 1, 2)
 
 
-def combine_readings(readings: list[tuple[str, dict]], own: dict) -> dict:
-    """The best guess from every firm's reading of a theme plus our own: one vote per firm.
+def votes_by_voice(readings: list[tuple[str, dict]], own: dict) -> dict[str, tuple[int, int]]:
+    """Every vote on a theme, as name -> (slot, weight): one per firm or person, plus our own.
 
     `readings` is (publisher, placement). A firm with several readings of the same theme is first reduced to
     one slot, so publishing more never buys more say; its own hype-cycle chart outranks its translated scales."""
     by_firm: dict[str, list[dict]] = {}
+    names: dict[str, str] = {}
     for publisher, placement in readings:
-        by_firm.setdefault(publisher.strip().casefold(), []).append(placement)
-    votes = [(hype_slot(own), 1)]
-    for rows in by_firm.values():
+        key = publisher.strip().casefold()
+        names.setdefault(key, publisher.strip())
+        by_firm.setdefault(key, []).append(placement)
+    votes = {OWN_VOICE: (hype_slot(own), 1)}
+    for key, rows in by_firm.items():
         charted = [row for row in rows if row.get("mapping") == "own_hype_cycle"]
         slot = weighted_median([(hype_slot(row), 1) for row in charted or rows])
-        votes.append((slot, OWN_CHART_WEIGHT if charted else 1))
-    slots = [slot for slot, _ in votes]
-    low, high = min(slots), max(slots)
+        votes[names[key]] = (slot, OWN_CHART_WEIGHT if charted else 1)
+    return votes
+
+
+def combine_readings(readings: list[tuple[str, dict]], own: dict) -> dict:
+    """The best guess from every firm's and every person's reading of a theme plus our own."""
+    by_voice = votes_by_voice(readings, own)
+    votes = list(by_voice.values())
+    # With 15 sources, some of them critics, the earliest and the latest vote are always far apart. Where the
+    # middle half of the votes fall says how far the sources really differ, and one outlier cannot change it.
+    low, high = weighted_quantile(votes, 1, 4), weighted_quantile(votes, 3, 4)
     spread = high - low
-    if len(by_firm) == 1:
+    if len(by_voice) == 2:  # one firm and ourselves
         agreement = "single"
     else:
         agreement = "agree" if spread <= AGREE_MAX_SPREAD else "mixed" if spread <= MIXED_MAX_SPREAD else "split"
     return {**slot_fields(weighted_median(votes)), "range": {"low": slot_fields(low), "high": slot_fields(high)}, "agreement": agreement}
+
+
+def moved_by(before: dict[str, tuple[int, int]], after: dict[str, tuple[int, int]]) -> list[dict]:
+    """The fewest changes of vote that carry a theme from its old place to its new one, strongest first.
+
+    A vote pulls when it adds weight on the new side of the line or takes weight off the old side. Taking the
+    changes by pull and stopping once the place is reached gives the smallest set that explains the move."""
+    old, new = weighted_median(list(before.values())), weighted_median(list(after.values()))
+    if old == new:
+        return []
+    later = new > old
+
+    def pull(vote) -> int:
+        if vote is None:
+            return 0
+        slot, weight = vote
+        return weight if (slot >= new if later else slot <= new) else -weight
+    changes = []
+    for voice in before.keys() | after.keys():
+        gain = pull(after.get(voice)) - pull(before.get(voice))
+        if gain > 0:
+            changes.append((-gain, voice != OWN_VOICE, voice.casefold(), voice))
+    votes, movers = dict(before), []
+    for _, _, _, voice in sorted(changes):
+        votes.pop(voice, None)
+        if voice in after:
+            votes[voice] = after[voice]
+        movers.append({"voice": voice, "change": "left" if voice not in after else "changed" if voice in before else "new"})
+        place = weighted_median(list(votes.values())) if votes else new
+        if place >= new if later else place <= new:
+            break
+    return movers
+
+
+def theme_votes(board: dict, theme: dict) -> dict[str, tuple[int, int]] | None:
+    """The votes behind one theme's combined place. None for any other kind of place."""
+    hype = theme.get("hype_cycle") or {}
+    if hype.get("basis") != "combined":
+        return None
+    reference = board["hype_cycle_reference"]
+    publishers = {report["report_id"]: report["publisher"] for report in reference["reports"]}
+    rows = {row["reading_id"]: row for row in reference["placements"] if "reading_id" in row}
+    return votes_by_voice([(publishers[rows[rid]["report_id"]], rows[rid]) for rid in hype["reading_refs"]], hype["own_reading"])
+
+
+def expected_moves(board: dict, previous: dict) -> dict[str, dict | None]:
+    """theme_id -> the `moved` entry the board must carry for it, or None. A theme that was not on the board
+    before, or whose place was not worked out from votes on both, did not move: there is nothing to compare."""
+    before = {theme["theme_id"]: theme for theme in previous["themes"]}
+    moves: dict[str, dict | None] = {}
+    for theme in board["themes"]:
+        old = before.get(theme["theme_id"])
+        votes, old_votes = theme_votes(board, theme), theme_votes(previous, old) if old else None
+        by = moved_by(old_votes, votes) if votes and old_votes else []
+        moves[theme["theme_id"]] = {"from": slot_fields(hype_slot(old["hype_cycle"])), "since": previous["as_of"], "by": by} if by else None
+    return moves
+
+
+def move_errors(board: dict, previous: dict) -> list[str]:
+    if previous["as_of"] > board["as_of"]:
+        return [f"--previous — that board is newer ({previous['as_of']}) than this one ({board['as_of']})"]
+    moves = expected_moves(board, previous)
+    return [
+        f"themes[{ti}]({theme['theme_id']}).hype_cycle.moved — {theme['hype_cycle'].get('moved')!r} but the board of {previous['as_of']} works out to {moves[theme['theme_id']]!r}"
+        for ti, theme in enumerate(board["themes"]) if theme.get("hype_cycle", {}).get("moved") != moves[theme["theme_id"]]
+    ]
+
+
+def view_date(reading: dict, report: dict) -> datetime.date:
+    """The day the author published the view: a later write-up of an old report does not make it fresh."""
+    return min(loose_date_start(reading["published"]), loose_date_start(report["published"]))
+
+
+def employers_of(voice: dict) -> set[str]:
+    """Whom a person works for: one name or a list, since an adviser may also hold a chair."""
+    employer = voice.get("employer") or []
+    return {employer} if isinstance(employer, str) else set(employer)
+
+
+def validate_voices(voices) -> list[str]:
+    errors: list[str] = []
+    floor = voices.get("floor", {})
+    if sorted(floor) != ["from", "max_age_days", "organisations", "people"]:
+        return ["hype_voices.floor — needs exactly from, max_age_days, organisations and people"]
+    seen: set[str] = set()
+    for index, row in enumerate(voices["voices"]):
+        label = f"hype_voices.voices[{index}]({row.get('name')})"
+        person = row.get("type") == "person"
+        if row.get("type") not in ("organisation", "person"):
+            errors.append(f"{label}.type — must be organisation or person")
+        if str(row.get("name", "")).casefold() in seen or not str(row.get("name", "")).strip():
+            errors.append(f"{label}.name — missing or listed twice")
+        seen.add(str(row.get("name", "")).casefold())
+        if person != bool(str(row.get("role", "")).strip()):
+            errors.append(f"{label}.role — a person needs one, an organisation has none")
+        if len(str(row.get("why_trusted", "")).strip()) < 12:
+            errors.append(f"{label}.why_trusted — say in one sentence why this name is on the list")
+        if not row.get("where_to_look") or not all(str(url).startswith("https://") for url in row["where_to_look"]):
+            errors.append(f"{label}.where_to_look — at least one https page")
+    return errors
+
+
+def floor_errors(theme: dict, as_of: datetime.date, reports: dict, readings: dict, voices: dict) -> list[str]:
+    """The source floor for one theme (rule 16)."""
+    floor, known = voices["floor"], {row["name"]: row for row in voices["voices"]}
+    hype = theme["hype_cycle"]
+    if hype["basis"] != "combined":
+        return [] if hype.get("short_note") else [".short_note — no firm or person places this theme; say where we looked"]
+    errors: list[str] = []
+    organisations: set[str] = set()
+    people: set[str] = set()
+    said: dict[tuple[str, str], str] = {}
+    for reading_id in hype["reading_refs"]:
+        reading = readings.get(reading_id)
+        report = reports.get(reading["report_id"]) if reading else None
+        if report is None:
+            continue  # already reported
+        name, person = report["publisher"], report.get("kind") == PERSON_KIND
+        voice = known.get(name)
+        if voice is None:
+            errors.append(f".reading_refs — {name!r} ({reading_id}) is not in frameworks/screener/hype_voices.json")
+        elif (voice["type"] == "person") != person:
+            errors.append(f".reading_refs — {name!r} is listed as {voice['type']} but {report['report_id']!r} is of kind {report.get('kind')!r}")
+        elif person and report.get("role") != voice["role"]:
+            errors.append(f".reading_refs — {name!r} has the role {report.get('role')!r} on the board and {voice['role']!r} on the list")
+        (people if person else organisations).add(name)
+        if report.get("kind") != "hype_cycle" and said.setdefault((name, reading["technology_id"]), reading_id) != reading_id:
+            errors.append(f".reading_refs — {name!r} is heard twice on one subject ({said[name, reading['technology_id']]}, {reading_id}); keep the newest")
+        age = (as_of - view_date(reading, report)).days
+        if age > floor["max_age_days"]:
+            errors.append(f".reading_refs — {reading_id!r} is a view {age} days old; only views of {floor['max_age_days']} days or less count")
+        if "checked" not in reading:
+            errors.append(f".reading_refs — {reading_id!r} was not checked at its source by a second agent")
+    for name in sorted(people):
+        for employer in employers_of(known.get(name) or {}) & organisations:
+            errors.append(f".reading_refs — {name!r} works for {employer!r}, which already has a vote on this theme")
+    short = len(organisations) < floor["organisations"] or len(people) < floor["people"]
+    counted = f"{len(organisations)} organisations and {len(people)} people"
+    if short and "short_note" not in hype:
+        errors.append(f" — rests on {counted}; the floor is {floor['organisations']} and {floor['people']}. Find more, or say in short_note where we looked")
+    if not short and "short_note" in hype:
+        errors.append(f".short_note — not needed: {counted} meet the floor")
+    if "against" not in hype:
+        errors.append(".against — name the readings that argue against the theme, or give an empty list and a no_dissent_note")
+    else:
+        stray = sorted(set(hype["against"]) - set(hype["reading_refs"]))
+        if stray:
+            errors.append(f".against — {', '.join(stray)} not among this theme's readings")
+        if bool(hype["against"]) == ("no_dissent_note" in hype):
+            errors.append(".no_dissent_note — required when nothing argues against the theme, and only then")
+    if "moved" in hype and hype_slot(hype["moved"]["from"]) == hype_slot(hype):
+        errors.append(".moved — it moved to where it already was")
+    return errors
 
 
 def on_site(url: str, sites) -> bool:
@@ -237,6 +419,8 @@ def reference_errors(reference: dict, as_of: datetime.date, scales: dict) -> tup
         reports[report["report_id"]] = report
         if report.get("scale") is not None and report["scale"] not in scales:
             errors.append(f"{label}.scale — {report['scale']!r} is not in frameworks/screener/hype_scales.json")
+        if ("role" in report) != (report.get("kind") == PERSON_KIND):
+            errors.append(f"{label}.role — a named person has one, and nobody else does")
         match = BANNED_RE.search(report.get("scale_note", ""))
         if match:
             errors.append(f"{label}.scale_note — banned word {match.group(1)!r} (CLAUDE.md §21); say it plainly")
@@ -264,6 +448,11 @@ def reference_errors(reference: dict, as_of: datetime.date, scales: dict) -> tup
         if quote and len(quote.split()) > MAX_QUOTE_WORDS:
             errors.append(f"{label}.quote — {len(quote.split())} words; the limit is {MAX_QUOTE_WORDS}")
 
+        if placement["evidence"] == "own_words" and report is not None and report.get("kind") != PERSON_KIND:
+            errors.append(f"{label}.evidence — 'own_words' is for a named person; this report is of kind {report.get('kind')!r}")
+        if "checked" in placement and not placement["retrieved"] <= placement["checked"] <= as_of.isoformat():
+            errors.append(f"{label}.checked — {placement['checked']} must fall between retrieved {placement['retrieved']} and as_of {as_of}")
+
         if "reading_id" not in placement:
             continue
         if placement["reading_id"] in readings:
@@ -285,11 +474,13 @@ def reference_errors(reference: dict, as_of: datetime.date, scales: dict) -> tup
             step = scales.get(report.get("scale"), {}).get("steps", {}).get(placement.get("scale_step"))
             if step is None:
                 errors.append(f"{label}.scale_step — {placement.get('scale_step')!r} is not a step of the report's scale {report.get('scale')!r}")
+            elif report["scale"] == WORDS_SCALE and not quote:
+                errors.append(f"{label}.quote — a judgement in words must carry the words")
             elif hype_slot(step) != hype_slot(placement):
                 errors.append(f"{label} — {placement['phase']}, {placement['position']} but its scale step {placement['scale_step']!r} means {step['phase']}, {step['position']}")
 
     # "Gartner" and "Gartner Japan" are one firm; two spellings would give it two votes.
-    firms = sorted({reports[row["report_id"]]["publisher"].strip() for row in readings.values() if row["report_id"] in reports}, key=str.casefold)
+    firms = sorted({reports[row["report_id"]]["publisher"].strip() for row in readings.values() if row["report_id"] in reports and reports[row["report_id"]].get("kind") != PERSON_KIND}, key=str.casefold)
     for first in firms:
         for other in firms:
             if other.casefold().startswith(first.casefold() + " "):
@@ -297,7 +488,15 @@ def reference_errors(reference: dict, as_of: datetime.date, scales: dict) -> tup
     return errors, reports, by_technology, readings
 
 
-def theme_hype_errors(hype: dict, as_of: datetime.date, reports: dict, by_technology: dict, readings: dict) -> list[str]:
+def beside_employer(reading_ids: list[str], reports: dict, readings: dict, voices: dict) -> set[str]:
+    """The readings of people who work for one of the organisations that vote among `reading_ids`."""
+    employers = {row["name"]: employers_of(row) for row in voices["voices"]}
+    voice = {rid: reports[readings[rid]["report_id"]] for rid in readings if readings[rid]["report_id"] in reports}
+    firms = {voice[rid]["publisher"] for rid in reading_ids if rid in voice and voice[rid].get("kind") != PERSON_KIND}
+    return {rid for rid, report in voice.items() if report.get("kind") == PERSON_KIND and employers.get(report["publisher"], set()) & firms}
+
+
+def theme_hype_errors(hype: dict, as_of: datetime.date, reports: dict, by_technology: dict, readings: dict, voices: dict) -> list[str]:
     errors: list[str] = []
     ref = hype.get("gartner_ref")
     if ref is not None:
@@ -322,9 +521,11 @@ def theme_hype_errors(hype: dict, as_of: datetime.date, reports: dict, by_techno
         if age > MAX_DOCUMENT_AGE_DAYS:
             errors.append(f".reading_refs — {reading_id!r} was published {reading['published']}, {age} days before as_of; the limit is {MAX_DOCUMENT_AGE_DAYS}")
         named.append(reading)
-    # Leaving a firm out would move the theme and hide the disagreement without any new evidence.
+    # Leaving a firm out would move the theme and hide the disagreement without any new evidence. A person whose
+    # employer votes here is the one exception: that reading may still count on a theme the employer is not on.
     subjects = {reading["technology_id"] for reading in named}
-    left_out = [rid for rid, reading in readings.items() if reading["technology_id"] in subjects and rid not in hype["reading_refs"]]
+    excused = beside_employer(hype["reading_refs"], reports, readings, voices)
+    left_out = [rid for rid, reading in readings.items() if reading["technology_id"] in subjects and rid not in hype["reading_refs"] and rid not in excused]
     if left_out:
         errors.append(f".reading_refs — leaves out {', '.join(left_out)}, which place the same subject; name every firm's reading of it")
     if errors or any("mapping" not in reading or reading["report_id"] not in reports for reading in named):
@@ -474,10 +675,20 @@ def cross_check(board: dict, registry: dict | None) -> list[str]:
 
     rules = board_rules(registry)
     errors += second_angle_errors(board, rules["second_angle"])
-    reports, by_technology, readings = {}, {}, {}
+    reports, by_technology, readings, voices, floored = {}, {}, {}, {}, False
     if "hype_cycle_reference" in board:
         found, reports, by_technology, readings = reference_errors(board["hype_cycle_reference"], as_of, load_json(HYPE_SCALES_PATH)["scales"])
         errors += found
+        voices = load_json(HYPE_VOICES_PATH)
+        errors += validate_voices(voices)
+        floored = board["as_of"] >= voices["floor"]["from"]
+        if floored:
+            # Two rows for one report and subject would show one view twice (a page and a write-up of it).
+            pairs: dict[tuple[str, str], str] = {}
+            for reading_id, reading in readings.items():
+                first = pairs.setdefault((reading["report_id"], reading["technology_id"]), reading_id)
+                if first != reading_id:
+                    errors.append(f"hype_cycle_reference.placements — {first!r} and {reading_id!r} are one report on one subject; keep the one read on the author's own page")
 
     apart_ids = kept_apart_ids(sources.values())
     theme_ids: set[str] = set()
@@ -554,7 +765,9 @@ def cross_check(board: dict, registry: dict | None) -> list[str]:
                     errors.append(f"{label}.companies[{ci}].proof_of_scale.{key} — {proof[key]} is after as_of {as_of}")
 
         if "hype_cycle" in theme:
-            errors += [f"{label}.hype_cycle{error}" for error in theme_hype_errors(theme["hype_cycle"], as_of, reports, by_technology, readings)]
+            errors += [f"{label}.hype_cycle{error}" for error in theme_hype_errors(theme["hype_cycle"], as_of, reports, by_technology, readings, voices)]
+            if floored:
+                errors += [f"{label}.hype_cycle{error}" for error in floor_errors(theme, as_of, reports, readings, voices)]
         errors += price_outlook_errors(label, theme, cited, docs, doc_owner, as_of)
 
         for path, text in own_sentences(theme):
@@ -580,7 +793,7 @@ def blank_text_errors(doc, path: str = "") -> list[str]:
     return []
 
 
-def validate_board(board, registry=None, schema=None) -> list[str]:
+def validate_board(board, registry=None, schema=None, previous=None) -> list[str]:
     schema = schema if schema is not None else load_json(SCHEMA_PATH)
     checker = Checker(schema)
     checker.check(schema, board, "")
@@ -591,7 +804,8 @@ def validate_board(board, registry=None, schema=None) -> list[str]:
         registry_errors = validate_registry(registry)
         if registry_errors:
             return registry_errors
-    return cross_check(board, registry)
+    errors = cross_check(board, registry)
+    return errors + move_errors(board, previous) if previous is not None and not errors else errors
 
 
 def selftest() -> int:
@@ -669,8 +883,8 @@ def selftest() -> int:
         })
         theme0(b)["hype_cycle"] = {
             "phase": "peak_of_inflated_expectations", "position": "mid", "basis": "combined", "reading_refs": ["r-gartner", "r-firm"],
-            "own_reading": dict(zip(("phase", "position"), own)), "agreement": "mixed", "rationale": "Selftest: two firms and our own reading.",
-            "range": {"low": {"phase": "peak_of_inflated_expectations", "position": "mid"}, "high": {"phase": "slope_of_enlightenment", "position": "mid"}},
+            "own_reading": dict(zip(("phase", "position"), own)), "agreement": "agree", "rationale": "Selftest: two firms and our own reading.",
+            "range": {"low": {"phase": "peak_of_inflated_expectations", "position": "mid"}, "high": {"phase": "peak_of_inflated_expectations", "position": "late"}},
         }
 
     good = copy.deepcopy(board)
@@ -682,8 +896,8 @@ def selftest() -> int:
         expect(name, lambda b: (combined(b), mutate(b["hype_cycle_reference"], theme0(b)["hype_cycle"])), needle)
     expect_combined("combined: position chosen by hand", lambda r, h: h.update({"position": "late"}), "work out to 'mid'")
     expect_combined("combined: phase chosen by hand", lambda r, h: h.update({"phase": "slope_of_enlightenment"}), "work out to 'peak_of_inflated_expectations'")
-    expect_combined("combined: range that hides a firm", lambda r, h: h["range"].update({"high": h["own_reading"]}), ".range — ")
-    expect_combined("combined: agreement overstated", lambda r, h: h.update({"agreement": "agree"}), "work out to 'mixed'")
+    expect_combined("combined: range chosen by hand", lambda r, h: h["range"].update({"high": h["range"]["low"]}), ".range — ")
+    expect_combined("combined: agreement chosen by hand", lambda r, h: h.update({"agreement": "split"}), "work out to 'agree'")
     expect_combined("combined: unknown reading", lambda r, h: h.update({"reading_refs": ["r-ghost"]}), "is not a listed reading")
     expect_combined("combined: a firm that disagrees is left out", lambda r, h: h.update({"reading_refs": ["r-firm"]}), "leaves out r-gartner")
     expect_combined("combined: no own reading", lambda r, h: h.pop("own_reading"), "own_reading")
@@ -699,6 +913,126 @@ def selftest() -> int:
     expect_combined("duplicate reading", lambda r, h: r["placements"][-1].update({"reading_id": "r-gartner"}), "duplicate 'r-gartner'")
     expect_combined("repeated technology without a reading id", lambda r, h: r["placements"][-1].pop("reading_id"), "several firms may place it only when")
     expect_combined("repeated technology named as one Gartner entry", lambda r, h: h.update({"gartner_ref": r["placements"][0]["technology_id"]}), "is placed by several firms")
+
+    # The source floor (rule 16) and the marks of what moved (rule 17), on a board dated after the floor began.
+    voices = load_json(HYPE_VOICES_PATH)
+    floor = voices["floor"]
+    organisations = [row for row in voices["voices"] if row["type"] == "organisation" and row["name"] != "Gartner"]
+    people = [row for row in voices["voices"] if row["type"] == "person"]
+    slope = {"phase": "slope_of_enlightenment", "position": "mid"}
+
+    def floored(b):
+        """Theme 0 on exactly the floor: 10 organisations and 5 people, all on one step."""
+        b["as_of"] = floor["from"]
+        for theme in b["themes"][1:]:
+            theme["hype_cycle"]["short_note"] = "Selftest: looked in two places."
+        reference = b["hype_cycle_reference"]
+        chosen = organisations[:floor["organisations"]] + [row for row in people if not employers_of(row) & {o["name"] for o in organisations}][:floor["people"]]
+        for index, voice in enumerate(chosen):
+            person = voice["type"] == "person"
+            scale, step = (WORDS_SCALE, "turning_up") if person else ("adoption_steps", "scaling")
+            place = load_json(HYPE_SCALES_PATH)["scales"][scale]["steps"][step]
+            reference["reports"].append({
+                "report_id": f"v{index}", "title": "Example report", "publisher": voice["name"], **({"role": voice["role"]} if person else {}), "published": "2026-12-01",
+                "url": f"https://example.com/{index}", "access": "public", "kind": PERSON_KIND if person else "maturity_survey", "scale": scale, "scale_note": "Selftest: steps mapped by the table.",
+            })
+            reference["placements"].append({
+                "reading_id": f"r{index}", "technology_id": "selftest-subject", "technology": "Selftest subject", **slot_fields(hype_slot(place)), "time_to_plateau": "not_stated",
+                "report_id": f"v{index}", "evidence": "own_words" if person else "publisher_page", "source_name": "Example", "url": f"https://example.com/{index}", "published": "2026-12-01",
+                "retrieved": floor["from"], "checked": floor["from"], "stage_in_source": "as said", "mapping": "translated", "scale_step": step, **({"quote": "as said in full"} if person else {}),
+            })
+        rows = [(r["publisher"], p) for r in reference["reports"] for p in reference["placements"] if p["report_id"] == r["report_id"] and p["report_id"].startswith("v")]
+        theme0(b)["hype_cycle"] = {
+            **combine_readings(rows, slope), "basis": "combined", "reading_refs": [row["reading_id"] for _, row in rows], "own_reading": dict(slope), "against": ["r0"],
+            "rationale": "Selftest: fifteen sources and our own reading.",
+        }
+
+    good_floor = copy.deepcopy(board)
+    floored(good_floor)
+    if validate_board(good_floor, registry):
+        failures.append(f"a board on the floor must be valid, got {validate_board(good_floor, registry)[:5]}")
+
+    def expect_floor(name: str, mutate, needle: str):
+        expect(name, lambda b: (floored(b), mutate(b["hype_cycle_reference"], theme0(b)["hype_cycle"])), needle)
+
+    def drop(r, h, reading_id):
+        r["placements"] = [row for row in r["placements"] if row.get("reading_id") != reading_id]
+        h["reading_refs"].remove(reading_id)
+    last = f"r{floor['organisations'] + floor['people'] - 1}"
+    expect_floor("floor: an organisation short", lambda r, h: drop(r, h, "r1"), "9 organisations and 5 people")
+    expect_floor("floor: a person short", lambda r, h: drop(r, h, last), "10 organisations and 4 people")
+    expect_floor("floor: short note on a full theme", lambda r, h: h.update({"short_note": "Selftest: looked in two places."}), "not needed")
+    expect_floor("floor: old view", lambda r, h: r["reports"][-1].update({"published": "2026-06-01"}), "days or less count")
+    expect_floor("floor: nobody checked it", lambda r, h: r["placements"][-1].pop("checked"), "not checked at its source")
+    expect_floor("floor: checked before it was read", lambda r, h: r["placements"][-1].update({"checked": "2026-12-02"}), "must fall between")
+    expect_floor("floor: name not on the list", lambda r, h: r["reports"][-1].update({"publisher": "Nobody Known"}), "is not in frameworks/screener/hype_voices.json")
+    expect_floor("floor: an organisation passed off as a person", lambda r, h: r["reports"][-1].update({"publisher": organisations[floor["organisations"]]["name"]}), "is listed as organisation")
+    expect_floor("floor: role changed on the board", lambda r, h: r["reports"][-1].update({"role": "Somebody else entirely"}), "on the list")
+    expect_floor("floor: a person without a role", lambda r, h: r["reports"][-1].pop("role"), "a named person has one")
+    expect_floor("floor: a judgement without the words", lambda r, h: r["placements"][-1].pop("quote"), "must carry the words")
+    expect_floor("floor: own words of a firm", lambda r, h: r["placements"][-floor["people"] - 1].update({"evidence": "own_words"}), "is for a named person")
+    expect_floor("floor: one report, one subject, two rows", lambda r, h: (r["placements"].append({**r["placements"][-1], "reading_id": "again"}), h["reading_refs"].append("again")), "one report")
+    expect_floor("floor: one voice, one subject, two reports", lambda r, h: (
+        r["reports"].append({**r["reports"][-1], "report_id": "later", "url": "https://example.com/later"}),
+        r["placements"].append({**r["placements"][-1], "reading_id": "again", "report_id": "later"}), h["reading_refs"].append("again")), "heard twice on one subject")
+    expect_floor("floor: no word on who disagrees", lambda r, h: h.pop("against"), ".against — name")
+    expect_floor("floor: a critic from nowhere", lambda r, h: h.update({"against": ["r-ghost"]}), "not among this theme")
+    expect_floor("floor: no critic and no word on where we looked", lambda r, h: h.update({"against": []}), ".no_dissent_note")
+    expect_floor("floor: moved to where it was", lambda r, h: h.update({"moved": {"from": dict(slope), "since": "2026-12-01", "by": [{"voice": "Gartner", "change": "new"}]}}), "already was")
+    expect("floor: a theme nobody places", lambda b: (floored(b), b["themes"][1]["hype_cycle"].pop("short_note")), "say where we looked")
+    employed = next((row for row in people if employers_of(row) & {o["name"] for o in organisations}), None)
+    if employed:
+        boss = next(o for o in organisations if o["name"] in employers_of(employed))
+        expect_floor("floor: a person beside their own employer", lambda r, h: (r["reports"][-1].update({"publisher": employed["name"], "role": employed["role"]}), r["reports"][-floor["people"] - 1].update({"publisher": boss["name"]})), "works for")
+
+        def left_out(b, with_boss):
+            """The last person is swapped for one who works for a voice on the list, and left out of the theme."""
+            floored(b)
+            reference, hype = b["hype_cycle_reference"], theme0(b)["hype_cycle"]
+            reference["reports"][-1].update({"publisher": employed["name"], "role": employed["role"]})
+            hype["reading_refs"].remove(last)
+            hype["short_note"] = "Selftest: looked in two places."
+            if with_boss:
+                reference["reports"][-floor["people"] - 1].update({"publisher": boss["name"]})
+        beside, alone = copy.deepcopy(board), copy.deepcopy(board)
+        left_out(beside, True), left_out(alone, False)
+        if any("leaves out" in error for error in validate_board(beside, registry)):
+            failures.append("a person beside their own employer must be left out of the theme without an error")
+        if boss["name"] not in {o["name"] for o in organisations[:floor["organisations"]]} and not any("leaves out" in error for error in validate_board(alone, registry)):
+            failures.append("a person whose employer has no vote on the theme must not be left out")
+
+    def moved_errors(change) -> list[str]:
+        now, then = copy.deepcopy(good_floor), copy.deepcopy(good_floor)
+        then["as_of"] = "2026-12-29"
+        change(now, then)
+        return validate_board(now, registry, previous=then)
+    peak = {"phase": "peak_of_inflated_expectations", "position": "mid"}
+
+    def was_at_the_peak(now, then, mark=True):
+        rows = then["hype_cycle_reference"]["placements"][-(floor["organisations"] + floor["people"]):]
+        for row in rows[:9]:
+            row.update(peak)
+        theme0(then)["hype_cycle"].update(peak)
+        if mark:
+            theme0(now)["hype_cycle"]["moved"] = expected_moves(now, then)[theme0(now)["theme_id"]]
+    assert moved_errors(lambda now, then: None) == []
+    assert moved_errors(was_at_the_peak) == []
+    assert any(".moved — None" in error for error in moved_errors(lambda now, then: was_at_the_peak(now, then, mark=False)))
+    assert any(".moved — " in error for error in moved_errors(lambda now, then: theme0(now)["hype_cycle"].update({"moved": {"from": peak, "since": "2026-12-29", "by": [{"voice": "Gartner", "change": "new"}]}})))
+    assert any("newer" in error for error in moved_errors(lambda now, then: then.update({"as_of": "2999-01-01"})))
+    # The fewest changes that explain a move, strongest first; a vote that pulled the other way is never named.
+    before = {OWN_VOICE: (4, 1), "a": (4, 1), "b": (4, 1), "c": (4, 1)}
+    assert moved_by(before, {**before, "chart": (10, 2), "d": (10, 1), "e": (10, 1), "f": (10, 1), "g": (10, 1), "early": (0, 1)}) == [{"voice": "chart", "change": "new"}, {"voice": "d", "change": "new"}, {"voice": "e", "change": "new"}, {"voice": "f", "change": "new"}]
+    assert moved_by({"a": (4, 1), "b": (4, 1), "c": (10, 1)}, {"b": (10, 1), "c": (10, 1)}) == [{"voice": "b", "change": "changed"}]
+    assert moved_by({"a": (4, 1), "b": (4, 1), "c": (10, 1)}, {"c": (10, 1)}) == [{"voice": "a", "change": "left"}, {"voice": "b", "change": "left"}]
+    assert moved_by(before, {**before, "early": (0, 1)}) == []
+    assert validate_voices(voices) == [], validate_voices(voices)[:5]
+    for broken, needle in (
+        ({"name": "No Role", "type": "person"}, "a person needs one"), ({"name": "Gartner", "type": "organisation"}, "listed twice"),
+        ({"name": "Quiet Firm", "type": "organisation", "why_trusted": ""}, "say in one sentence"), ({"name": "Lost Firm", "type": "organisation", "where_to_look": []}, "at least one https page"),
+    ):
+        row = {"why_trusted": "Selftest: a long enough reason.", "where_to_look": ["https://example.com"], **broken}
+        assert any(needle in error for error in validate_voices({**voices, "voices": voices["voices"] + [row]})), needle
 
     # The other second angle, and leading companies: a trusted list that asks for them (the commodity board).
     asks = {**registry, "board_rules": {"second_angle": "price_outlook", "leading_companies": True}}
@@ -800,6 +1134,10 @@ def selftest() -> int:
     assert hype_slot(guess(2, ("B", 10, other), ("b ", 11, other), ("B", 12, other))) == 2
     assert guess(4, ("G", 4, chart), ("G", 13, other))["range"]["high"] == slot_fields(4)
     assert [guess(4, ("A", 4, other), ("B", slot, other))["agreement"] for slot in (7, 8, 10, 11)] == ["agree", "mixed", "mixed", "split"]
+    # One critic at each end of the curve does not make fifteen sources look far apart; a real split does.
+    crowd = [(f"F{i}", 7, other) for i in range(6)]
+    assert guess(7, *crowd, ("Early", 0, other), ("Late", 14, other))["agreement"] == "agree"
+    assert guess(7, *[(f"E{i}", 1, other) for i in range(5)], *[(f"L{i}", 13, other) for i in range(5)])["agreement"] == "split"
     for scale, body in load_json(HYPE_SCALES_PATH)["scales"].items():
         order = [hype_slot(step) for step in body["steps"].values()]
         assert order == sorted(set(order)), f"{scale}: steps must run in order along the curve"
@@ -825,22 +1163,31 @@ def main(argv: list[str]) -> int:
             return 2
         registry_path = args[index + 1]
         del args[index:index + 2]
+    previous_path = None
+    if "--previous" in args:
+        index = args.index("--previous")
+        if index + 1 >= len(args):
+            print(__doc__)
+            return 2
+        previous_path = args[index + 1]
+        del args[index:index + 2]
     if args == ["--fixture"]:
         return max(check_file(board_path, list_path) for board_path, list_path in FIXTURES)
     if len(args) != 1 or args[0].startswith("--"):
         print(__doc__)
         return 2
-    return check_file(args[0], registry_path)
+    return check_file(args[0], registry_path, previous_path)
 
 
-def check_file(board_path: str, registry_path: str) -> int:
+def check_file(board_path: str, registry_path: str, previous_path: str | None = None) -> int:
     try:
         board = load_json(board_path)
         registry = load_json(registry_path)
+        previous = load_json(previous_path) if previous_path else None
     except (OSError, UnicodeError, json.JSONDecodeError) as error:
         print(f"FAIL {board_path}\n   - cannot read: {error}")
         return 1
-    errors = validate_board(board, registry)
+    errors = validate_board(board, registry, previous=previous)
     rel = os.path.relpath(board_path, REPO)
     if errors:
         print(f"FAIL {rel}")
