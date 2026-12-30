@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-30T13:07:34Z",
+  "generated_at": "2026-12-30T13:21:47Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261230-662",
+      "headline": "MAXICITY (02295): DISCLOSEABLE TRANSACTION IN RELATION TO THE ACQUISITION OF 9% EQUITY INTEREST IN ZHEJIANG YUNSHAN SHUSHANG INTELLIGENT COMPUTING TECHNOLOGY COMPANY LIMITED",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123001555.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-30T13:09:00Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Maxicity is acquiring a 9% equity interest in Zhejiang Yunshan Shushang Intelligent Computing Technology, representing a discloseable transaction.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Maxicity is acquiring a 9% equity interest in Zhejiang Yunshan Shushang Intelligent Computing Technology, representing a discloseable transaction.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Maxicity",
+          "ticker": "02295",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261230-628",
       "headline": "FAMEGLOW (03774): JOINT ANNOUNCEMENT (1) CLOSE OF THE UNCONDITIONAL MANDATORY CASH OFFER BY OCTAL CAPITAL LIMITED AND GET NICE SECURITIES LIMITED FOR AND ON BEHALF OF SHENG ZHAN INTERNATIONAL LIMITED TO ACQUIRE ALL THE ISSUED SHARES OF FAMEGLOW HOLDINGS LIMITED (OTHER THAN THOSE ALREADY OWNED BY THE OFFEROR, MR. MAN AND PARTIES ACTING IN CONCERT WITH ANY OF THEM); (2) RESULTS OF THE OFFER; (3) SETTLEMENT OF THE OFFER; (4) PUBLIC FLOAT OF THE COMPANY; (5) RESIGNATION OF DIRECT",
@@ -1962,55 +2011,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-379",
-      "headline": "Vedanta Sets Sights On $50 Billion Revenue & $20 Billion Profit, Unveils Mega Expansion Across 10 Businesses",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/vedanta-sets-sights-on-50-billion-revenue-20-billion-profit-unveils-mega-expansion-across-10-businesses",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T06:59:35Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Vedanta has announced ambitious revenue and profit targets ($50B revenue, $20B profit) and a mega expansion across 10 businesses, indicating significant future investment and growth.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Vedanta has announced ambitious revenue and profit targets ($50B revenue, $20B profit) and a mega expansion across 10 businesses, indicating significant future investment and growth.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Vedanta",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -373694,9 +373694,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 18955,
-    "news_picked_today": 1151,
-    "news_dropped_today": 10603
+    "news_seen_today": 19077,
+    "news_picked_today": 1171,
+    "news_dropped_today": 10705
   },
   "book_momentum": {
     "live_count": 8,
