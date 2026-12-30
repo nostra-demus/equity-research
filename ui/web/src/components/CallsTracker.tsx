@@ -24,7 +24,7 @@ function money(cur?: string | null, v?: number | null): string {
 type TLNode = { kind: 'call' | CallTimelineEntry['status']; label: string; sub: string; subTone?: 'pos' | 'neg'; reached: boolean; title: string; onClick?: () => void }
 type CallsView = 'chart' | 'history' | 'updates' | 'overdue' | 'paper'
 const VIEWS: Record<CallsView, [title: string, sub: string]> = {
-  chart: ['Calls', 'How far each price has moved since the call'],
+  chart: ['Calls', 'Price move since each call, as of its last review'],
   history: ['Every call', 'Newest first, with each review since'],
   updates: ['What changed', 'New calls and reviews, newest first'],
   overdue: ['Past their date', 'Forecasts and stop conditions nobody has answered yet'],
@@ -182,9 +182,9 @@ export function CallsTracker() {
             )}
             {chart.watching.length > 0 && <ChartGroup title="Only watching, no position" note="Not scored" scale={chart.scale} rows={chart.watching} card={card} />}
             <div className="cchart__foot">
-              <p>Price only, at each call’s last review. Not compared with the market, so it does not prove a call was right or wrong. About flat means within {FLAT_PCT}%.</p>
-              {current.some((c) => c.integrity_status !== 'verified') && <p>○ some figures in that report are not verified yet.</p>}
-              {calls.length > current.length && <p>Latest call per company. {calls.length - current.length} older {calls.length - current.length === 1 ? 'one is' : 'ones are'} under ⋯, Every call.</p>}
+              <p title={PRICE_ONLY_NOTE}>Price only, not against the market</p>
+              {current.some((c) => c.integrity_status !== 'verified') && <p>○ figures not verified yet</p>}
+              {calls.length > current.length && <p>Latest call per company. <button type="button" className="cchart__link" onClick={() => setView('history')}>{calls.length - current.length} older</button></p>}
               {overdue.length > 0 && <p>{overdue.length} {overdue.length === 1 ? 'check is' : 'checks are'} past {overdue.length === 1 ? 'its' : 'their'} date. <button type="button" className="cchart__link" onClick={() => setView('overdue')}>See {overdue.length === 1 ? 'it' : 'them'}</button></p>}
             </div>
           </>
@@ -199,6 +199,9 @@ function MenuItem({ name, sub, onClick }: { name: string; sub: string; onClick: 
 }
 
 const OUTCOME = { ours: 'Our way', against: 'Against us', flat: 'About flat' } as const
+/** The chart's two caveats, kept as tooltips so the chart itself stays a chart (DESIGN.md §12, "No paragraph explains the page"). */
+const PRICE_ONLY_NOTE = 'The move in the share price alone, so it does not prove a call was right or wrong.'
+const FLAT_NOTE = `Within ${FLAT_PCT}% of the price at the call.`
 
 /** Bars on one shared scale either side of the price at the call. A row opens the whole call under it. */
 function ChartGroup({ title, note, rows, scale, card }: { title: string; note: string; rows: CallRow[]; scale: number; card: (c: CallSummary) => React.ReactNode }) {
@@ -226,7 +229,7 @@ function ChartGroup({ title, note, rows, scale, card }: { title: string; note: s
                     : <span className={`cchart__bar cchart__bar--${r.outcome ?? 'none'}`} style={{ width: `${width}%`, [r.move < 0 ? 'right' : 'left']: '50%' }} />}
                 </span>
                 <span className="cchart__move">{r.move === null ? '' : ret(r.move)}</span>
-                <span className="cchart__say">{r.outcome && <em className={`cchart__pill cchart__pill--${r.outcome}`}>{OUTCOME[r.outcome]}</em>}</span>
+                <span className="cchart__say">{r.outcome && <em className={`cchart__pill cchart__pill--${r.outcome}`} title={r.outcome === 'flat' ? FLAT_NOTE : undefined}>{OUTCOME[r.outcome]}</em>}</span>
               </button>
               {open === id && card(r.call)}
             </li>
@@ -241,7 +244,7 @@ function CallsScorecardPanel({ scorecard }: { scorecard: CallsScorecard }) {
   return (
     <section className="callscore" aria-label="Overall Nostra call scorecard">
       <div className="callscore__head">
-        <div><strong>Nostra scorecard</strong><span>One latest outcome per non-provisional call. Returns use Selected and Short calls only.</span></div>
+        <div><strong title="One latest outcome per call that is not provisional. Returns use Selected and Short calls only.">Nostra scorecard</strong></div>
         <span>{scorecard.assessed_calls} scored · {scorecard.mixed} mixed · {scorecard.unscored} unscored / not assessable{scorecard.excluded_provisional ? ` · ${scorecard.excluded_provisional} provisional excluded` : ''}</span>
       </div>
       <div className="callscore__metrics">

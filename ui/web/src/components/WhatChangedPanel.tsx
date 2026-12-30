@@ -102,7 +102,7 @@ function Body({ read }: { read: WhatChangedRead }) {
   return (
     <div className="wc__body">
       <p className="wc__axis">
-        Comparing this run against its own previous recorded version. {versionsFound} versions found.
+        Against its previous recorded version · {versionsFound} versions found
       </p>
       <div className="wc__vers">
         <span className="wc__ver"><b>{prev.shortRev}</b> · {shortDate(prev.date)}{prev.subject && <em> · “{prev.subject}”</em>}</span>

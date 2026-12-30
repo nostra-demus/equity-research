@@ -328,7 +328,7 @@ export function ValuationPlayground() {
                 {typeof pubBase === 'number' && (
                   <> against the engine's <b className="mono">{fmtN(pubBase, 2)}</b>
                     {delta !== null && Math.abs(delta) >= 0.005 && (
-                      <> (a gap of <span className="mono">{delta > 0 ? '+' : ''}{fmtN(delta, 2)}</span>). Weights are rescaled to add to 100% across the methods actually present, so "share used" can differ from what you type.</>
+                      <> (a gap of <span className="mono" title="Weights are rescaled to add to 100% across the methods present, so the share used can differ from what you type.">{delta > 0 ? '+' : ''}{fmtN(delta, 2)}</span>)</>
                     )}
                   </>
                 )}
@@ -337,15 +337,15 @@ export function ValuationPlayground() {
                 <input type="checkbox" checked={draft.driveBaseFromMix} onChange={(e) => setTop({ driveBaseFromMix: e.target.checked })} />
                 <span>Use this blend as the most-likely value</span>
               </label>
-              <div className="vpg__note">
-                {out.blendActive
-                  ? <span className="vpg__note--warn">On — the answer at the top is using this blend, not the engine's frozen value.</span>
-                  : draft.driveBaseFromMix
-                    ? <span className="vpg__note--warn">Nothing to blend — no method has a weight, so the most-likely value stays the engine's. The answer at the top does NOT use the mix.</span>
-                    : delta !== null && Math.abs(delta) >= 0.005
-                      ? <>The answer at the top still uses the engine's value — tick the box to use this blend instead.</>
-                      : <>Tick the box to use this blend as the most-likely value.</>}
-              </div>
+              {(draft.driveBaseFromMix || (delta !== null && Math.abs(delta) >= 0.005)) && (
+                <div className="vpg__note">
+                  {out.blendActive
+                    ? <span className="vpg__note--warn">The answer at the top uses this blend.</span>
+                    : draft.driveBaseFromMix
+                      ? <span className="vpg__note--warn">No method has a weight, so the answer at the top does not use the mix.</span>
+                      : <>The answer at the top uses the engine's value.</>}
+                </div>
+              )}
             </div>
             {openTrace === 'blend' && <TraceStrip t={traceBlend(deriveMethods(draft).methods, out.blend, methodLabel)} />}
       </>
@@ -378,7 +378,6 @@ export function ValuationPlayground() {
       <div className="vpg__head">
         <div style={{ minWidth: 0 }}>
           <div className="vpg__title">Valuation Playground {ticker && <span className="vpg__ticker">{ticker}</span>}</div>
-          <div className="vpg__sub">Change the numbers and watch the answer move. Nothing re-runs — the maths happens here, instantly.</div>
         </div>
         <div className="vpg__headbtns">
           <button className="btn btn--ghost" style={{ height: 30 }} onClick={reset} disabled={!res}>Start over</button>
@@ -535,14 +534,12 @@ export function ValuationPlayground() {
                 />
               )}
             </div>
-            <div className="vpg__note">
-              Change the price and only the returns move — what the company is worth stays put.
-              {draft.basis === 'ev'
-                ? ' Values are built from the whole company (EBITDA × a multiple), then debt is subtracted to get to the shares.'
-                : ' Values are built per share (earnings × a multiple).'}
-              {res?.levers?.currency ? ` Figures in ${res.levers.currency}.` : ''}
-              {allEvBridged ? ' Each case below supplies its own debt and share count, so the fields above are shown for reference only.' : ''}
-            </div>
+            {(res?.levers?.currency || allEvBridged) && (
+              <div className="vpg__note">
+                {res?.levers?.currency ? `Figures in ${res.levers.currency}. ` : ''}
+                {allEvBridged ? 'Each case below supplies its own debt and share count, so the fields above are for reference only.' : ''}
+              </div>
+            )}
           </div>
 
           {/* ---- lever 2: the three cases ---- */}
@@ -739,12 +736,12 @@ export function ValuationPlayground() {
                         />
                         {row?.levelSource === 'asserted_multiple' && (
                           <div className="vpg__note vpg__note--warn">
-                            Your typed <b className="mono">{fmtN(s.multiple, 2)}×</b> is driving this case, so these figures are no longer what sets the value. Press ↺ on the multiple to hand it back to them.
+                            Your typed <b className="mono">{fmtN(s.multiple, 2)}×</b> is driving this case. Press ↺ on the multiple to hand it back to these figures.
                           </div>
                         )}
                         {row?.levelSource === 'multiple' && (
                           <div className="vpg__note vpg__note--warn">
-                            This case's own multiple is driving it — the run built it AS metric × multiple (<code>multiple_kind: "applied"</code>) — so editing these figures changes nothing. Edit the metric or multiple cells above instead.
+                            This case's own multiple is driving it, so editing these figures changes nothing. Edit the metric or multiple above.
                           </div>
                         )}
                         {/* Editing these figures is an explicit action, so it must outrank "use this blend as
@@ -753,7 +750,7 @@ export function ValuationPlayground() {
                             drives every OTHER row/opt-in); only this case's own edit takes it out of the mix. */}
                         {isBase && draft.driveBaseFromMix && s.chainEdited && row?.levelSource !== 'live_blend' && (
                           <div className="vpg__note vpg__note--warn">
-                            Your edits above are driving this case now, not the method blend — even though "Use this blend as the most-likely value" is still on. It still drives every other opt-in; this case just took itself out.
+                            Your edits are driving this case, not the method blend. The blend is still on for everything else.
                           </div>
                         )}
                       </div>
@@ -776,12 +773,12 @@ export function ValuationPlayground() {
             {out.methodSpan && (
               <div className="vpg__dispersion">
                 methods span <b className="mono">{fmtN(out.methodSpan.lo, 2)} – {fmtN(out.methodSpan.hi, 2)}</b>
-                {out.methodSpan.rel !== null && <> · a <b className="mono">{fmtN(out.methodSpan.rel, 0)}%</b> spread</>} · the disagreement is a finding, not noise (§16)
+                {out.methodSpan.rel !== null && <> · a <b className="mono">{fmtN(out.methodSpan.rel, 0)}%</b> spread</>}
               </div>
             )}
             <div className="vpg__note">
-              Type the chances — they should add to 100. A value marked <b className="vpg__inlineicon">ƒ</b> was worked out from other numbers, <b className="vpg__inlineicon vpg__inlineicon--judg">⚑</b> is the analyst's own call; click either to see why, or to unlock it and type your own.
-              {hasEditableMultiples && <> A multiple shown in <b className="vpg__inlineicon">colour</b> is worked out from the case's own value — open <b>▸</b> to move what produced it, or type over it to drive the value yourself.</>}
+              <b className="vpg__inlineicon">ƒ</b> worked out from other numbers · <b className="vpg__inlineicon vpg__inlineicon--judg">⚑</b> the analyst's own call
+              {hasEditableMultiples && <> · a multiple in <b className="vpg__inlineicon">colour</b> is worked out from the case's own value</>}
             </div>
           </div>
 
@@ -831,9 +828,6 @@ export function ValuationPlayground() {
                 ) : (
                   <div className="vpg__note vpg__note--warn">{gsResult.note}{gsResult.span ? ` (this lever can only reach ${fmtN(gsResult.span[0], 2)}–${fmtN(gsResult.span[1], 2)})` : ''}</div>
                 ))}
-                <div className="vpg__note">
-                  It starts at today's price — "what would have to be true for the price to make sense?". It only answers inside the range the research actually tested; past that there is nothing solid to stand on. After you use a number, tick <b>Use this blend as the most-likely value</b> above to flow it into your return.
-                </div>
               </More>
             )
           })()}
@@ -844,9 +838,6 @@ export function ValuationPlayground() {
                one is demoted out of the main flow and says plainly what it is for. ---- */}
           {(draft.wacc !== null || draft.rf !== null || draft.beta !== null) && (
             <More open={openMore === 'wacc'} onToggle={() => toggleMore('wacc')} title="Check the discount rate" hint="a sanity check — moves nothing">
-              <div className="vpg__note">
-                These don't change any value. They only check that the rate the research used is believable. To make the discount rate actually move a value, open <b>How the most-likely value was worked out → Its future cash (DCF) ▸</b>.
-              </div>
               <div className="vpg__grid">
                 <Field label="Safe-bond rate" hint="risk-free, %" value={toPct(draft.rf)} onChange={(n) => setTop({ rf: fromPct(n) })} title="What a government bond pays — the return you get for taking no risk. Type 4.5 for 4.5%." />
                 <Field label="Extra for stock risk" hint="ERP, %" value={toPct(draft.erp)} onChange={(n) => setTop({ erp: fromPct(n) })} title="The extra yearly return investors demand for holding shares instead of bonds." />
@@ -856,8 +847,7 @@ export function ValuationPlayground() {
               </div>
               {out.checks.wacc?.costOfEquity != null && (
                 <div className="vpg__note">
-                  Shareholders should be demanding about <b className="mono">{fmtN(toPct(out.checks.wacc.costOfEquity), 2)}%</b> a year (cost of equity = safe rate + beta × extra for stock risk).
-                  A believable discount rate sits between the cost of borrowing and that. {out.checks.wacc.ok ? '✓ it does' : '⚠ it does not — see the warning above'}
+                  Cost of equity <b className="mono">{fmtN(toPct(out.checks.wacc.costOfEquity), 2)}%</b> · the discount rate {out.checks.wacc.ok ? 'sits between it and the cost of borrowing ✓' : 'does not sit between it and the cost of borrowing ⚠'}
                 </div>
               )}
             </More>
@@ -866,10 +856,9 @@ export function ValuationPlayground() {
           {/* ---- save override + reason ---- */}
           <div className="vpg__section vpg__savesec">
             <div className="vpg__sectitle">Save this as your view</div>
-            <textarea className="vpg__reason" placeholder="Why do you see it differently? e.g. '10.4% is too steep a discount rate for a company this size — 9% is right; and if things go well the multiple should stretch to 28×.'" value={reason} onChange={(e) => setReason(e.target.value)} rows={3} />
+            <textarea className="vpg__reason" placeholder="Why do you see it differently?" value={reason} onChange={(e) => setReason(e.target.value)} rows={3} />
             <div className="vpg__savefoot">
-              <span className="vpg__savenote">Kept in an append-only log so the engine can learn from where you disagreed. It does not change the run.</span>
-              <button className="btn btn--amber" onClick={save} disabled={saving || staticMode}>{saving ? 'Saving…' : 'Save my view'}</button>
+              <button className="btn btn--amber" title="Kept in a log the engine can learn from. It does not change the run." onClick={save} disabled={saving || staticMode}>{saving ? 'Saving…' : 'Save my view'}</button>
             </div>
             {(res?.overrides?.length ?? 0) > 0 && (
               <div className="vpg__history">{res!.overrides.length} view{res!.overrides.length === 1 ? '' : 's'} already saved on this run.</div>
@@ -942,9 +931,8 @@ function ChainStrip({ s, chain, level, fallbackShares, onEdit, onOverride, readO
             <Field label="Tax %" value={toPct(chain.tax)} onChange={(n) => lever({ tax: fromPct(n) })} disabled={readOnly} />
             <Field label="Working capital" value={chain.dnwc ?? null} onChange={(n) => lever({ dnwc: n })} title="Cash tied up in the runoff year (subtracts from free cash flow)" disabled={readOnly} />
           </div>
-          <div className="vpg__gridmeta">
-            fixed by the run: revenue base {fmtN(chain.revenueBase, 0)} · WACC {fmtN(toPct(chain.wacc), 2)}% · PV factor {fmtN(chain.pvFactor, 5)} · near-years PV {fmtN(chain.pvExplicit, 0)}.
-            The WACC is locked here — it also sits inside the PV factor and the near-years value, and the run did not record how those move with it. The honest WACC lever is <b>Its future cash (DCF) ▸</b> in the method mix.
+          <div className="vpg__gridmeta" title="The WACC is locked here: it also sits inside the PV factor and the near-years value, and the run did not record how those move with it. To move the WACC, use the DCF in the method mix.">
+            fixed by the run: revenue base {fmtN(chain.revenueBase, 0)} · WACC {fmtN(toPct(chain.wacc), 2)}% · PV factor {fmtN(chain.pvFactor, 5)} · near-years PV {fmtN(chain.pvExplicit, 0)}
           </div>
         </>
       )}
@@ -973,16 +961,14 @@ function ChainStrip({ s, chain, level, fallbackShares, onEdit, onOverride, readO
         </div>
       </div>
       {chain.netDebtBasis && (
-        <div className="vpg__gridmeta">net-debt basis: {chain.netDebtBasis} (§15 — labelled because it departs from the top-level basis)</div>
+        <div className="vpg__gridmeta">net-debt basis: {chain.netDebtBasis}</div>
       )}
       {chain.statedDrivers.length > 0 && (
         <div className="vpg__gridmeta">
-          what the run said sat behind these (shown for the record, not editable): {chain.statedDrivers.map((sd) => `${sd.label}: ${sd.value ?? '—'}${sd.note ? ` (${sd.note})` : ''}`).join(' · ')}
+          recorded by the run, not editable: {chain.statedDrivers.map((sd) => `${sd.label}: ${sd.value ?? '—'}${sd.note ? ` (${sd.note})` : ''}`).join(' · ')}
         </div>
       )}
-      <div className="vpg__subnote">{readOnly
-        ? 'These are the figures the run actually used. The live method mix is driving this case right now, so they are shown read-only — turn the mix off above to edit them.'
-        : 'These are the figures the run actually used — edit them and the value, its return, and the answer at the top all recompute. The value itself is always worked out, never typed.'}</div>
+      {readOnly && <div className="vpg__subnote">Read-only: these figures are not what drives this case right now.</div>}
       {/* an unlock that changes nothing is the same defect as an editable field that changes nothing */}
       {!readOnly && <button className="btn btn--ghost vpg__overridebtn" onClick={onOverride}>Unlock and type the value directly instead…</button>}
     </div>
@@ -1038,7 +1024,7 @@ function DcfPanel({ d, readout, onWacc, onGrowth }: {
         </tbody>
       </table>
       <div className="vpg__gridmeta">
-        every combination the research tested — click one to jump the fields to it
+        every combination the research tested
         {d.grid.base && <> · it started at {toPct(d.grid.base.wacc)}% × {toPct(d.grid.base.growth)}% (outlined)</>}
         {g.source && <> · {g.source}</>}
       </div>

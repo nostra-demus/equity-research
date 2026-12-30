@@ -167,7 +167,7 @@ export function NewsChatPanel() {
         {messages.length === 0 ? (
           <div className="chatpanel__empty newschat__empty">
             <div className="chatpanel__greet">
-              Ask about <b>{windowInfo.intro}</b>. The answer can use older news to check if something is truly new.
+              Ask about <b>{windowInfo.intro}</b>.
             </div>
             <div className="chatpanel__stylepick">
               <div className="chatpanel__picklabel">Try one</div>
@@ -175,7 +175,6 @@ export function NewsChatPanel() {
                 {STARTERS.map((s) => <button key={s} className="chatpanel__chip" onClick={() => doSend(s)} disabled={staticMode}>{s}</button>)}
               </div>
             </div>
-            <div className="newschat__rule">Chat finds a possible idea. Signal Check tests it. It is fine if no idea passes.</div>
           </div>
         ) : (
           <div className="chatpanel__thread" ref={threadRef} onScroll={onThreadScroll}>

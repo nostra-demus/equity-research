@@ -287,16 +287,15 @@ export function ChatPanel({ visible = true, focused = true }: { visible?: boolea
         {!present ? (
           <div className="chatpanel__runfirst">
             <div className="chatpanel__runfirst-h">This {scope === 'run' ? 'run' : scope} hasn’t been produced yet</div>
-            <p>Chat answers only from output the engine has already written. Run it first, then come back to ask about it.</p>
             {isFlow
-              ? <p className="chatpanel__hintline">This part of the signal hasn’t finished yet — it runs as part of the gauntlet. Come back once it completes.</p>
+              ? <p className="chatpanel__hintline">This part of the check has not finished yet.</p>
               : scope === 'run'
                 ? <p className="chatpanel__hintline">Use <b>Run full ▸</b> in the top bar to run the whole pipeline.</p>
                 : <button className="btn btn--amber" disabled={staticMode || !!chatLaunchPending} onClick={runThisScope}>{chatLaunchPending ? 'Starting…' : scope === 'module' ? `Run ${titleize(chatModule || '')} ▸` : 'Run this orb ▸'}</button>}
           </div>
         ) : messages.length === 0 && !error ? (
           <div className="chatpanel__empty">
-            <div className="chatpanel__greet">Ask anything about <b>{title.replace(/^Ask · /, '')}</b>.<br />Auto chooses the useful shelves: this run, matching past calls and lessons, saved news when freshness matters, and your relevant earlier chats. The line above shows what it used.</div>
+            <div className="chatpanel__greet">Ask anything about <b>{title.replace(/^Ask · /, '')}</b>.</div>
             <div className="chatpanel__stylepick">
               <div className="chatpanel__picklabel">How should I explain it?</div>
               <div className="chatpanel__suggest">

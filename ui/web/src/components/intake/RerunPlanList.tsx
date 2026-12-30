@@ -72,10 +72,9 @@ export function RerunPlanList({
             click at all. This is the same priced, one-confirm plan the Re-run button opens; it never
             launches anything by itself. Secondary styling: the engine's advice is still "no". */}
         {batchSupported && !blocked && <>
-          <button className="iplan__run iplan__run--ghost" onClick={onRun} disabled={running || launchBlocked} title={launchBlocked ? 'Engine update in progress — new runs become available when it finishes' : undefined}>
+          <button className="iplan__run iplan__run--ghost" onClick={onRun} disabled={running || launchBlocked} title={launchBlocked ? 'Engine update in progress — new runs become available when it finishes' : 'Opens the run plan so you can pick what to re-run. Nothing spends until you confirm.'}>
             Re-run anyway…
           </button>
-          <div className="iplan__foot">Opens the run plan so you can pick what to re-run — nothing spends until you confirm.</div>
         </>}
       </div>
     )
@@ -127,17 +126,16 @@ export function RerunPlanList({
             <span className="iplan__verb iplan__verb--once">not re-run</span>
           </div>
         </div>
-        <button className="iplan__run" onClick={onRunScoped} disabled={running || scopedPending || launchBlocked} title={launchBlocked ? 'Engine update in progress — new runs become available when it finishes' : undefined}>
+        {/* The tooltip is honest to BOTH launcher modes (monolithic and per-module chained): only the final
+            master writes the thesis; commit cadence and parallelism vary by engine config, so neither is
+            promised (Codex #358 r3672400217). */}
+        <button className="iplan__run" onClick={onRunScoped} disabled={running || scopedPending || launchBlocked} title={launchBlocked ? 'Engine update in progress — new runs become available when it finishes' : 'One pass and one final thesis. No decision ships in between.'}>
           {scopedPending ? 'Starting…' : `Re-run scoped — ${specialistCmds} orb${specialistCmds === 1 ? '' : 's'} + ${stale.size} synthes${stale.size === 1 ? 'is' : 'es'} + master ▸`}
         </button>
         {/* the old module-granularity path stays one click away, honestly labeled */}
         <button className="iplan__run iplan__run--ghost" onClick={onRun} disabled={running || scopedPending || launchBlocked} title={launchBlocked ? 'Engine update in progress — new runs become available when it finishes' : undefined}>
           Re-run whole modules instead…
         </button>
-        {/* honest to BOTH launcher modes (monolithic and per-module chained): the invariant is that only
-            the final master writes the thesis — commit cadence and parallelism vary by engine config, so
-            neither is promised here (Codex #358 r3672400217) */}
-        <div className="iplan__foot">One pass, one final thesis — no intermediate decision ever ships.</div>
       </div>
     )
   }
@@ -158,20 +156,17 @@ export function RerunPlanList({
               <span className="iplan__cascade">+ {c.cascade_modules.length - 1} downstream</span>
             )}
             {!batchSupported && (
-              <button className="iplan__row-run" onClick={() => onRunOrb(c.module, c.agent)} disabled={running || launchBlocked} title={launchBlocked ? 'Engine update in progress — new runs become available when it finishes' : undefined}>
+              <button className="iplan__row-run" onClick={() => onRunOrb(c.module, c.agent)} disabled={running || launchBlocked} title={launchBlocked ? 'Engine update in progress — new runs become available when it finishes' : 'Opens its price and what runs after it. Nothing spends until you confirm.'}>
                 Review rerun
               </button>
             )}
           </div>
         ))}
       </div>
-      {batchSupported ? <>
-        <button className="iplan__run" onClick={() => void openScopedConfirmation()} disabled={running || scopedPending || launchBlocked} title={launchBlocked ? 'Engine update in progress — new runs become available when it finishes' : undefined}>
+      {batchSupported && (
+        <button className="iplan__run" onClick={() => void openScopedConfirmation()} disabled={running || scopedPending || launchBlocked} title={launchBlocked ? 'Engine update in progress — new runs become available when it finishes' : 'Opens the scoped plan with its price. Nothing spends until you confirm.'}>
           {scopedPending ? 'Verifying exact call…' : <>Re-run {specialistCmds} orb{specialistCmds === 1 ? '' : 's'} + downstream — keep the rest</>}
         </button>
-        <div className="iplan__foot">Opens the scoped plan (priced, one confirm) — reruns never auto-spend.</div>
-      </> : (
-        <div className="iplan__foot">Review an affected orb above. Its normal price and downstream confirmation opens before anything runs.</div>
       )}
     </div>
   )

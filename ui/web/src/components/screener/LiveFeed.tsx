@@ -360,7 +360,6 @@ export function LiveFeed({ personalScopeEnabled: scoped = false }: { personalSco
         <span className="wirewindow__label">View</span>
         <button type="button" className={`wirewindow__chip${viewMode === 'list' ? ' is-active' : ''}`} onClick={() => setViewMode('list')}>List</button>
         <button type="button" className={`wirewindow__chip${viewMode === 'map' ? ' is-active' : ''}`} onClick={() => setViewMode('map')} title="See the same news as a geographic pulse — glow shows where the serious, recent stories are">Pulse map</button>
-        {viewMode === 'map' && <span className="wirewindow__note">glow = how serious &amp; recent · click a bloom to read</span>}
       </div>
 
       {viewMode === 'list' && (
@@ -368,7 +367,6 @@ export function LiveFeed({ personalScopeEnabled: scoped = false }: { personalSco
           <span className="wirewindow__label">Sort</span>
           <button type="button" className={`wirewindow__chip${sortMode === 'newest' ? ' is-active' : ''}`} onClick={() => setSortMode('newest')}>Newest first</button>
           <button type="button" className={`wirewindow__chip${sortMode === 'score' ? ' is-active' : ''}`} onClick={() => setSortMode('score')} title="Float the highest quick-score items to the top">Top score</button>
-          {sortMode === 'score' && <span className="wirewindow__note">highest quick-score first — the most material news up top</span>}
         </div>
       )}
 

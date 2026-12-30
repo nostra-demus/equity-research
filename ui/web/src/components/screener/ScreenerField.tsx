@@ -312,7 +312,7 @@ export function ScreenerField() {
               <div className="scsignal__hint">Stopped partway — your finished checks are saved.</div>
             )}
             {overridable && (
-              <div className="scsignal__hint">Set aside at the first checks. You can override the gate and run the rest — your finished checks are reused, not redone.</div>
+              <div className="scsignal__hint">Set aside at the first checks.</div>
             )}
             {actions}
             {hasResult && (
