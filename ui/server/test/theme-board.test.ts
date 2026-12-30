@@ -351,7 +351,8 @@ check('a combined hype-cycle position: both gates accept it, and the reader keep
   const raw = combinedFixture()
   const file = path.join(tmp('theme-combined-'), 'board.json')
   fs.writeFileSync(file, JSON.stringify(raw))
-  const gate = spawnSync('python3', ['-B', path.join(repoRoot, 'scripts', 'validate_theme_board.py'), file], { encoding: 'utf8' })
+  // This board is a scratch one that follows nothing, so it is its own board before: no published theme is missed.
+  const gate = spawnSync('python3', ['-B', path.join(repoRoot, 'scripts', 'validate_theme_board.py'), file, '--previous', file], { encoding: 'utf8' })
   assert.equal(gate.status, 0, `the publish gate refused it: ${gate.stdout}`)
   const r = shared.parseThemeBoard(raw)
   assert.ok(r.ok, `the reader refused a board the publish gate accepts: ${JSON.stringify(!r.ok && r.errors)}`)
