@@ -12,6 +12,7 @@ import { appendFeedItems, inspectFeedCapacity, inspectHistoricalFeedIdentities, 
 import { assignDedupGroups } from './dedup'
 import { fetchGdelt } from './sources/gdelt'
 import { acknowledgeRssDeliveries, fetchRss } from './sources/rss'
+import { noteIndiaResults } from './events-calendar'
 import { fetchGovData } from './sources/gov-data'
 import { fetchReddit } from './sources/reddit'
 import { eventIdFor, loadLedgerEventIds, normalizeAndFilter } from './normalize'
@@ -1146,6 +1147,7 @@ export async function runIngestCycle(deps: RunCycleDeps = {}): Promise<CycleSumm
       }
     }
   }
+  noteIndiaResults(stateDir, raws, now())
   // A drain fetches nothing, so `sources` stays absent there rather than reporting a misleading all-zero row.
   const sources = phase === 'fetch' ? bySource : undefined
 

@@ -11,7 +11,7 @@ import http from 'node:http'
 import os from 'node:os'
 import path from 'node:path'
 import { enrichEvent, isSafeFetchUrl, findAlternateSources } from '../src/news/enrich'
-import { getCalendar } from '../src/news/events-calendar'
+import { INDIA_FEED, getCalendar } from '../src/news/events-calendar'
 import { safeConnectorSourceUrl } from '../src/connector-url-policy'
 import { fetchFilingDocText, isSafeDocUrl, resolveFilingDocUrl } from '../src/news/filing-doc'
 import { runIngestCycle } from '../src/news/runCycle'
@@ -96,7 +96,7 @@ await check('a whole news cycle and the calendar ask these exchanges only for th
   assert.ok(asked.some((url) => published.has(url)), "India's own feeds are still read")
   const calendar = await getCalendar({ fetchFn, stateDir: tmp() })
   assert.deepEqual([...new Set(asked.filter(exchange))].filter((url) => !published.has(url)), [])
-  assert.deepEqual(calendar!.health.filter((h) => h.not_read).map((h) => h.source), ['nse'])
+  assert.ok(published.has(INDIA_FEED)); assert.deepEqual(calendar!.health.filter((h) => h.source === 'nse').map((h) => [h.ok, h.note]), [[false, 'Not read yet']])
 })
 
 // Every name leads to a server on this machine, so real requests can be sent and counted.

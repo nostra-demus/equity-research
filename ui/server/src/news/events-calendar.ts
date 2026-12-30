@@ -2,8 +2,9 @@
 // (Capital IQ's Events tree, the full version). Where news/schedule.ts flags forward events that HAPPEN
 // to appear on the reactive firehose, this pulls the actual scheduled calendar from free, keyless
 // sources and serves it date-sorted:
-//   • EARNINGS  — Nasdaq (US, api.nasdaq.com JSON), one call per US date. India is not read: NSE's terms
-//                 forbid programs, and the calendar says so (NOT_READ below).
+//   • EARNINGS  — Nasdaq (US, api.nasdaq.com JSON), one call per US date. India: the board meetings companies
+//                 announce, from the feed NSE publishes and the news reader reads anyway (noteIndiaResults). NSE's
+//                 results calendar itself is closed to programs.
 //   • MACRO     — investing.com's economic-calendar endpoint: the only single free source that spans
 //                 US + India (and any country) with future dates + a 1–3 importance rating. Undocumented
 //                 HTML-in-JSON, so it is parsed DEFENSIVELY and treated as the fragile source (see below).
@@ -20,6 +21,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { STATE_DIR, NEWS } from '../config'
+import type { RawArticle } from './types'
 
 // ---- types ----
 
@@ -31,12 +33,12 @@ export interface CalendarEvent {
   kind: CalendarEventKind
   date: string // ISO YYYY-MM-DD — the scheduled date (local to the event's market)
   time: string | null // 'bmo' (before open) | 'amc' (after close) | 'HH:MM' | null (unknown)
-  region: string // 'US' | 'GLOBAL' | 'OTHER'
+  region: string // 'US' | 'IN' | 'GLOBAL' | 'OTHER'
   title: string // company name (earnings) OR indicator name (macro)
   ticker: string | null // earnings only
   detail: string | null // eps estimate / purpose (earnings) or a short note (macro)
   importance: MacroImportance | null // macro only (GDP/PCE = high, other BEA releases = medium)
-  source: 'nasdaq' | 'bea' // Nasdaq US earnings, BEA US macro (both Node-verified)
+  source: 'nasdaq' | 'nse' | 'bea' // Nasdaq US earnings, NSE's feed of board meetings, BEA US macro
 }
 
 export interface CalendarSourceHealth {
@@ -45,7 +47,6 @@ export interface CalendarSourceHealth {
   at: string | null // ISO time of the last GOOD data (null = never)
   count: number // events from this source currently held
   note?: string // why it's unhealthy, when it is
-  not_read?: true // nothing reads this one, on purpose. A gap to show, not a fault to retry
 }
 
 export interface CalendarSnapshot {
@@ -225,10 +226,67 @@ async function refreshMacro(entry: CacheEntry, fetchFn: typeof fetch, now: () =>
   entry.macro = { at: now().getTime(), events, ok: true }
 }
 
-// ---- the public entry point ----
+// ---- India: kept from the feed, one line per company ----
 
-/** What the calendar lacks, said on the screen next to the sources that work. */
-const NOT_READ: CalendarSourceHealth[] = [{ source: 'nse', ok: false, at: null, count: 0, not_read: true, note: 'Not read. NSE does not let programs read its results calendar.' }]
+export const INDIA_FEED = 'https://nsearchives.nseindia.com/content/RSS/Board_Meetings.xml'
+const INDIA_FEED_NAME = 'NSE India — Board Meetings (RSS)'
+const DAY_MS = 86_400_000
+const indiaFile = (stateDir: string) => path.join(stateDir, 'india-results-dates.json')
+/** `filed`: when the company announced it. A later notice replaces an earlier one. */
+interface IndiaResults { since: string; companies: Record<string, { date: string; filed: string }> }
+
+function readIndia(stateDir: string): IndiaResults | null {
+  try {
+    const j = JSON.parse(fs.readFileSync(indiaFile(stateDir), 'utf8'))
+    return typeof j?.since === 'string' && j.companies && typeof j.companies === 'object' ? j : null
+  } catch { return null }
+}
+
+/** The day a board meets, from "Financial Results |Meeting Date: 08-Aug-2026" or "… Board Meeting to be held on 08-Aug-2026 …". */
+export function meetingDay(text: string): string | null {
+  const m = /(?:Meeting Date:|Board Meeting to be held on)\s*(\d{2}-[A-Za-z]{3}-\d{4})/i.exec(text)
+  const at = m ? Date.parse(`${m[1].replaceAll('-', ' ')} UTC`) : NaN
+  return Number.isFinite(at) ? iso(new Date(at)) : null
+}
+
+/** Called with what a news cycle brought, so India's dates cost no request of their own. Never throws. */
+export function noteIndiaResults(stateDir: string, items: RawArticle[], now: Date): void {
+  const notices = items.filter((it) => it.source_name === INDIA_FEED_NAME && it.snippet)
+  if (!notices.length) return
+  try {
+    const held = readIndia(stateDir)
+    const today = iso(now)
+    const companies = new Map(Object.entries(held?.companies ?? {}).filter(([, line]) => line.date >= today))
+    for (const it of notices) {
+      const name = str(it.title.split(': ')[0], 120)
+      const date = meetingDay(it.snippet!)
+      const known = companies.get(name)
+      if (!name || !date || date < today || known && known.filed >= it.seendate) continue
+      // A moved meeting is announced without its purpose, so it counts for a company that is already here.
+      if (/financial results?/i.test(it.snippet!) || known && /re-?scheduled|postponed/i.test(it.snippet!)) companies.set(name, { date, filed: it.seendate })
+    }
+    const next: IndiaResults = { since: held?.since ?? now.toISOString(), companies: Object.fromEntries(companies) }
+    if (held && JSON.stringify(held) === JSON.stringify(next)) return
+    fs.mkdirSync(stateDir, { recursive: true })
+    fs.writeFileSync(`${indiaFile(stateDir)}.tmp`, JSON.stringify(next))
+    fs.renameSync(`${indiaFile(stateDir)}.tmp`, indiaFile(stateDir))
+  } catch { /* the next cycle brings the feed again */ }
+}
+
+function indiaResults(stateDir: string, now: Date, until: string): { events: CalendarEvent[]; health: CalendarSourceHealth } {
+  const held = readIndia(stateDir)
+  let at: string | null = null
+  try { at = JSON.parse(fs.readFileSync(path.join(stateDir, 'news-source-health.json'), 'utf8'))?.[INDIA_FEED]?.lastOkAt ?? null } catch { /* no news cycle yet */ }
+  const events = Object.entries(held?.companies ?? {}).filter(([, line]) => line.date <= until).map(([title, line]): CalendarEvent => {
+    const base = { kind: 'earnings' as const, date: line.date, time: null, region: 'IN', title, ticker: null, detail: 'Board meets on results', importance: null, source: 'nse' as const }
+    return { id: mkId(base), ...base }
+  })
+  const ok = !!held && !!at && now.getTime() - Date.parse(at) < DAY_MS
+  return { events, health: { source: 'nse', ok, at, count: events.length,
+    note: !at ? 'Not read yet' : !ok ? 'NSE’s feed of board meetings was not read for a day' : `Board meetings announced since ${held!.since.slice(0, 10)}. One announced earlier is missing` } }
+}
+
+// ---- the public entry point ----
 
 export interface CalendarDeps { fetchFn?: typeof fetch; now?: () => Date; stateDir?: string }
 
@@ -271,14 +329,16 @@ export async function getCalendar(deps: CalendarDeps = {}): Promise<CalendarSnap
   const health: CalendarSourceHealth[] = halves.map(([source, h]) => ({
     source, ok: h.ok, at: h.at ? new Date(h.at).toISOString() : null, count: h.events.length, ...(h.note && !h.ok ? { note: h.note } : {}),
   }))
-  health.push(...NOT_READ)
-  const stale = halves.some(([, h, ttl]) => nowMs - h.at >= ttl)
+  const until = iso(new Date(nowMs + days * DAY_MS))
+  const india = indiaResults(stateDir, now(), until)
+  health.push(india.health)
+  const stale = !india.health.ok || halves.some(([, h, ttl]) => nowMs - h.at >= ttl)
 
   // merge + de-dupe + forward-filter + sort (soonest first; within a day macro-high, then earnings)
   const today = iso(now())
   const seen = new Set<string>()
   const events: CalendarEvent[] = []
-  for (const [, h] of halves) for (const e of h.events) {
+  for (const e of [...halves.flatMap(([, h]) => h.events), ...india.events]) {
     if (e.date < today) continue
     if (seen.has(e.id)) continue
     seen.add(e.id)
@@ -295,7 +355,7 @@ export async function getCalendar(deps: CalendarDeps = {}): Promise<CalendarSnap
   return {
     as_of: new Date(nowMs).toISOString(),
     stale,
-    window: { from: today, to: iso(new Date(nowMs + days * 86_400_000)) },
+    window: { from: today, to: until },
     events,
     health,
   }
