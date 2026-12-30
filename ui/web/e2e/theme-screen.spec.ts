@@ -491,6 +491,20 @@ test('a source that may not be read any more is said to be so', async ({ page, c
   await expect(panel(page).locator('.screen__scope')).toBeVisible(); await expect(panel(page).locator('.screen__stopped')).toHaveCount(0)
 })
 
+test('a return that starts in the yearly report links to both filings, and another source has its own line', async ({ page, context }) => {
+  await page.clock.setFixedTime('2026-12-30T12:00:00Z')
+  const url = (n: string) => `https://www.sec.gov/Archives/edgar/data/1164727/00011647272600${n}/0001164727-26-00${n}-index.htm`
+  const mine = co('NEWM', { return_pct: 22.7, gross_margin_pct: 55, sources: { return: { from: 'filing', at: '2026-09-30' }, margin: { from: 'annual', at: '2025-12-31' } },
+    filing: { end: '2026-09-30', url: url('0090'), return_of: { income: 9240e6, equity: 35675e6, debt: 5087e6, year: { end: '2025-12-31', url: url('0012') } } } })
+  await open(page, context, () => ({ json: { ...screen, companies: [...screen.companies, mine] } }))
+  await panel(page).getByRole('button', { name: /^NEWM Works/ }).click()
+  const moat = panel(page).locator('.screen__answers > div').first()
+  await expect(moat).toContainText('23% return on capital (to 30 Sept 2026): net income $9.2bn ÷ (equity $35.7bn + long-term debt $5.1bn)')
+  await expect(moat.getByRole('link')).toHaveText(['Filing ↗', 'Year to 31 Dec 2025 ↗'])
+  await expect(moat.getByRole('link').last()).toHaveAttribute('href', '/api/screener/filing/1164727/0001164727-26-000012')
+  await expect(moat.locator('dd > div')).toHaveText('55% gross margin Yearly report to 31 Dec 2025')
+})
+
 test('two sources that disagree give no pass, and the Data view shows both numbers', async ({ page, context }) => {
   await page.clock.setFixedTime('2026-12-30T12:00:00Z') // how old a number is depends on the day
   const apart = co('SPLT', { return_pct: 22, sources: { ...BOTH, return: { from: 'filing', at: '2026-09-30', agrees: false, other: 8, other_at: '2026-12-30' } } })

@@ -5,7 +5,7 @@
 // The panel starts no run and rates nothing. The numbers are the server's; the steps and the counting are
 // lib/themeScreen.ts. A company is never dropped because a number is missing, unless the reader asks for that.
 
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { api } from '../../lib/api'
 import { useOpenResearch } from '../../lib/useOpenResearch'
 import {
@@ -665,7 +665,8 @@ function Detail({ c, data, settings }: { c: ScreenCompany; data: Loaded; setting
           <div key={a.id}>
             <dt><i className={`screen__sign screen__sign--${a.sign}`} aria-label={MARK[a.sign].word}>{MARK[a.sign].glyph}</i>{a.label}</dt>
             <dd>
-              {a.text}{a.link && <> <a className="screen__source" href={a.link.url} target="_blank" rel="noreferrer">{a.link.label} ↗</a></>}{a.source && <> <span className="screen__from">{a.source}</span></>}
+              {a.text}{a.links?.map((l) => <Fragment key={l.label}> <a className="screen__source" href={l.url} target="_blank" rel="noreferrer">{l.label} ↗</a></Fragment>)}{a.source && <> <span className="screen__from">{a.source}</span></>}
+              {a.second && <div>{a.second.text} <span className="screen__from">{a.second.source}</span></div>}
               {a.news && <Headlines news={a.news} />}
               {a.aside && <><small className="screen__apart">{a.aside.label}</small><Headlines news={a.aside.news} /></>}
             </dd>
