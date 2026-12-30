@@ -514,6 +514,7 @@ Beside an open theme: every listed company in it, run through the investor's own
 - The framework's levels are kept for every theme, the sector choices for each theme. "Reset" shows only when something was changed.
 - The scope ("US-listed, over $2bn") and the day of the numbers are in the header, always. A company a source names outside that scope is listed as "outside our numbers", with dashes.
 - Which companies sit in a sector is a reviewed file (`screen_map.json`, `frameworks/screener/THEME_BOARD.md` §11). An unmapped theme or an older engine shows no panel, never an empty one.
+- An open panel asks for the numbers again by itself, and what is open in it stays open. When the first collection failed it says when the next try is, because there is nothing for the reader to press.
 
 ## 11. Price tiles (the pulse strip)
 

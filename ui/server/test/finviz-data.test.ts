@@ -206,5 +206,17 @@ try {
     assert.deepEqual(inside.rows.map((r) => [r.ticker, Object.keys(r.finviz!).length]), [['CO', 8]], 'a reader inside the engine gets the same numbers')
     assert.equal(inside.news_days, null, 'no news archive here, so no claim about how many days were read')
   } finally { await app.close() }
+
+  // Nothing collected yet: loading while the first sweep runs, and a failure with its next try once it has failed.
+  const empty = path.join(dir, 'first-start')
+  await fs.mkdir(empty)
+  const fresh = Fastify()
+  let refuse = () => {}
+  const first = registerUniverseModel(fresh, empty, empty, '', { collector: { wait: async () => {}, fetchPage: () => new Promise((_resolve, reject) => { refuse = () => reject(new Error('HTTP 503')) }) } })
+  try {
+    assert.deepEqual(await first.companies(), { rows: [], news_days: null, failed: null })
+    for (let i = 0; i < 200 && !(await first.companies()).failed; i++) { refuse(); await new Promise((resolve) => setTimeout(resolve, 5)) }
+    assert.match((await first.companies()).failed?.retry_at ?? '', /^\d{4}-/)
+  } finally { await fresh.close() }
 } finally { await fs.rm(dir, { recursive: true, force: true }) }
 console.log('finviz-data: raw units, missingness, free-only scope, incremental refresh, identity, backoff, restart and API passed')

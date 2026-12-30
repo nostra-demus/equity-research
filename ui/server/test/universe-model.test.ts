@@ -95,6 +95,19 @@ const later = await readUniverseEvents('fixture-cache', '', '2026-10-19T15:02:00
 assert.equal(later.companies[key].product?.[0].id, 'EVT-future', 'source-time windows advance without reparsing a stable partition')
 assert.equal(Object.keys(later.companies).some((key) => key.startsWith('ADR|')), true, 'country conflicts retain their source-time window')
 assert.equal(scans, 1)
+// Three newer reports push an older bad one out of the evidence kept per signal. The window's bad reports stay.
+const law = (id: string, day: string, event_direction: string) => ({ ...event, event_id: id, url: `https://example.test/${id}`, dedup_group: undefined, event_types: ['litigation_enforcement'], event_direction, found_at: `2026-10-${day}T10:00:00Z` }) as typeof event
+const legal = await readUniverseEvents('fixture-adverse', '', at, { ...io, scan: (...args: Parameters<typeof scanDayItems>) => {
+  for (const item of [law('fined', '01', 'negative'), law('a', '16', 'neutral'), law('b', '17', 'neutral'), law('c', '18', 'neutral')]) args[4]?.(item)
+  return { status: 'read' as const, lines: 4, complete: true, next: null }
+} })
+assert.deepEqual(legal.companies[key].legal?.map((r) => r.id), ['c', 'b', 'a'])
+assert.deepEqual([legal.adverse![key].bad.map((r) => r.id), legal.adverse![key].unread], [['fined'], false])
+const adverseReader = createUniverseEventsReader('', '', async () => legal)
+assert.equal(adverseReader([subject], Date.parse(at)).adverse({ ...subject, signals: null }), null, 'an archive nobody read has no answer')
+await new Promise(setImmediate)
+const answered = adverseReader([subject, { ...subject, ticker: 'QQQQ', company: 'Quiet Ltd' }], Date.parse(at))
+assert.deepEqual(answered.rows.map((row) => answered.adverse(row)?.bad.length), [1, 0])
 stamp = 'appended'
 await readUniverseEvents('fixture-cache', '', at, io)
 assert.equal(scans, 2, 'only a changing partition is rebuilt')

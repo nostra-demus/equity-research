@@ -4,7 +4,8 @@ import { swarmById } from './swarms'
 import { readRepoJson, readThemeBoard } from './theme-board'
 import type { FilingFacts } from './filing-facts'
 import type { FinvizData } from '../../shared/finviz-data'
-import type { ModelRow, SignalId } from '../../shared/universe-model'
+import type { ModelEvent, ModelRow, SignalId } from '../../shared/universe-model'
+import type { AdverseReports } from './universe-events'
 import type { InvestorTheme } from '../../shared/theme-board'
 import type { ScreenCompany, ScreenGroup, ScreenNews, ScreenSide, ThemeScreenRead } from '../../shared/theme-screen'
 
@@ -47,6 +48,11 @@ const plain = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, '')
 /** A ticker can be reused by another company, so a hand-listed company is taken only when its name fits too. */
 export const sameCompany = (listed: string, provider: string) => !!plain(listed) && plain(provider).startsWith(plain(listed))
 
+/** A covered company as the engine holds it. `adverse`: every bad governance or legal report of the news window. */
+export type ScreenRow = ModelRow & { adverse: AdverseReports | null }
+/** `failed` is set only when nothing was collected yet and the collector is waiting to try again. */
+export interface ScreenUniverse { rows: ScreenRow[]; news_days: number | null; failed: { retry_at: string | null } | null }
+
 type Facts = Omit<ScreenCompany, 'groups' | 'named' | 'ai_undercut'> & { debt_to_equity: number | null; net_margin_pct: number | null; price_to_sales: number | null }
 
 /** One field of a company, from the newest table that carries it. */
@@ -67,18 +73,18 @@ function middle(values: number[]): number | null {
 
 /** The measured facts for every covered company. Industry rank and the peers' middle P/E need the whole list,
  *  so they are worked out here once and not per theme. */
-export function companyFacts(rows: ModelRow[], filings: FilingFacts | null): Map<string, Facts> {
+export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null): Map<string, Facts> {
   // Two share classes of one company (GOOG and GOOGL) are one company. The more traded line stands for both,
   // and either ticker finds it.
-  const issuers = new Map<string, ModelRow[]>()
+  const issuers = new Map<string, ScreenRow[]>()
   for (const row of rows) {
     const issuer = plain(row.company) || row.ticker
     const lines = issuers.get(issuer)
     if (lines) lines.push(row); else issuers.set(issuer, [row])
   }
   const traded = (row: ModelRow) => (field(row.finviz, 'numbers', 'averageVolume') as number | null) ?? 0
-  const lines = [...issuers.values()].map((group) => ({ row: [...group].sort((a, b) => traded(b) - traded(a) || a.ticker.localeCompare(b.ticker))[0], tickers: group.map((r) => r.ticker) }))
-  const base = lines.map(({ row, tickers }) => {
+  const lines = [...issuers.values()].map((group) => ({ row: [...group].sort((a, b) => traded(b) - traded(a) || a.ticker.localeCompare(b.ticker))[0], group }))
+  const base = lines.map(({ row, group }) => {
     const n = (key: string) => field(row.finviz, 'numbers', key) as number | null
     const t = (key: string) => { const v = field(row.finviz, 'text', key); return typeof v === 'string' && v.trim() ? v.trim() : null }
     const industry = t('industry')
@@ -86,17 +92,19 @@ export function companyFacts(rows: ModelRow[], filings: FilingFacts | null): Map
     const cap = n('marketCap'); const ps = n('PS')
     // A property trust writes down buildings that keep their value, so its P/E says little. No P/E is shown.
     const forward = industry?.startsWith('REIT') ? null : n('forwardPE')
-    const news = (id: SignalId, only?: ScreenNews['direction']): ScreenNews[] | null => row.signals === null ? null
-      : (row.signals[id] ?? []).filter((e) => !only || e.direction === only).slice(0, NEWS_PER_POINT)
-        .map((e) => ({ headline: e.headline, url: e.url, source: e.source, reported_at: e.reported_at, direction: e.direction }))
-    const both = (a: ScreenNews[] | null, b: ScreenNews[] | null) => a === null || b === null ? null
-      : [...new Map([...a, ...b].map((e) => [e.url, e])).values()].sort((x, y) => y.reported_at.localeCompare(x.reported_at)).slice(0, NEWS_PER_POINT)
+    // News is filed under one ticker, so a report about the company can sit under any of its share classes. With
+    // nothing found, the answer is "none" only when every class could be looked up.
+    const newest = (events: ModelEvent[]): ScreenNews[] => [...new Map(events.map((e) => [e.url, e])).values()].sort((a, b) => b.reported_at.localeCompare(a.reported_at)).slice(0, NEWS_PER_POINT)
+      .map((e) => ({ headline: e.headline, url: e.url, source: e.source, reported_at: e.reported_at, direction: e.direction }))
+    const news = (...ids: SignalId[]): ScreenNews[] | null => {
+      const found = newest(group.flatMap((r) => ids.flatMap((id) => r.signals?.[id] ?? [])))
+      return found.length || group.every((r) => r.signals !== null) ? found : null
+    }
     // A report nobody could read a direction from is not a clean record: with no red flag beside it, the answer is
     // "not known", never "no red flag".
     const flags = () => {
-      const bad = both(news('governance', 'negative'), news('legal', 'negative'))
-      const unread = [...row.signals?.governance ?? [], ...row.signals?.legal ?? []].some((e) => e.direction === 'unknown')
-      return bad?.length === 0 && unread ? null : bad
+      const bad = newest(group.flatMap((r) => r.adverse?.bad ?? []))
+      return bad.length || group.every((r) => r.adverse !== null && !r.adverse.unread) ? bad : null
     }
     const facts: Facts = {
       ticker: row.ticker, name: row.company, industry, country: t('country'), covered: true, market_cap_musd: cap,
@@ -108,11 +116,11 @@ export function companyFacts(rows: ModelRow[], filings: FilingFacts | null): Map
       sales_growth_pct: n('salesQoQ'), sales_growth_5y_pct: n('sales5Years'),
       order_book: filings?.companies[row.ticker]?.order_book ?? null, plant: filings?.companies[row.ticker]?.plant ?? null,
       insider_own_pct: n('insiderOwn'), insider_change_pct: n('insiderTrans'), institutions_own_pct: n('instOwn'), price_change_1y_pct: n('perf52w'),
-      contracts: news('contracts'), guidance: both(news('guidance'), news('results')),
+      contracts: news('contracts'), guidance: news('guidance', 'results'),
       red_flags: flags(), capacity: news('capacity'),
       debt_to_equity: n('debtEq'), net_margin_pct: n('netMargin'), price_to_sales: ps,
     }
-    return { tickers, industry, sales: cap !== null && ps !== null && ps > 0 ? cap / ps : null, facts }
+    return { tickers: group.map((r) => r.ticker), industry, sales: cap !== null && ps !== null && ps > 0 ? cap / ps : null, facts }
   })
   const industries = new Map<string, typeof base>()
   for (const b of base) if (b.industry) industries.set(b.industry, [...(industries.get(b.industry) ?? []), b])
@@ -168,10 +176,19 @@ export function buildThemeScreen(theme: InvestorTheme, map: ScreenMap, facts: Ma
   for (const c of theme.companies) {
     if (!c.ticker) continue
     const at = groups.findIndex((g) => g.side !== 'supplier' && c.sub_sector && g.sector === c.sector && g.label === c.sub_sector && (c.side === 'mixed' || g.side === c.side))
-    const place = at >= 0 ? at : groups.findIndex((g) => g.sector === c.sector && g.side === (c.side === 'harmed' ? 'harmed' : 'beneficiary'))
-    if (place < 0) continue
-    const f = facts.get(c.ticker)
-    if (f && isUsListing(c.exchange) && firstWord(c.name) === firstWord(f.name)) { add(f.ticker, place); named.add(f.ticker); continue }
+    const side = c.side === 'harmed' ? 'harmed' : 'beneficiary'
+    const sector = c.sector ?? null
+    let place = at >= 0 ? at : groups.findIndex((g) => g.sector === sector && g.side === side)
+    const known = facts.get(c.ticker)
+    const f = known && isUsListing(c.exchange) && firstWord(c.name) === firstWord(known.name) ? known : null
+    if (f) named.add(f.ticker)
+    if (place < 0) {
+      // The sources name a company in a sector the board has no row for. It keeps the place another row gave it;
+      // with none, it gets a row that says where it came from.
+      if (f && [...found.get(f.ticker) ?? []].some((i) => groups[i].side === side)) continue
+      place = groups.push({ side, sector, label: sector ? `${sector}, named by the sources` : 'Named by the sources', industries: [] }) - 1
+    }
+    if (f) { add(f.ticker, place); continue }
     uncovered.push({ ticker: c.ticker, name: c.name, industry: null, country: null, groups: [place], named: true, covered: false, ...NOTHING })
   }
 
@@ -204,19 +221,19 @@ export function undercutTickers(board: { themes: InvestorTheme[] }, map: ScreenM
 }
 
 export function registerThemeScreen(app: FastifyInstance, deps: {
-  universe: () => Promise<{ rows: ModelRow[]; news_days: number | null }>
+  universe: () => Promise<ScreenUniverse>
   filings: () => Promise<FilingFacts | null>
   repoRoot?: string
 }) {
   const repoRoot = deps.repoRoot ?? REPO_ROOT
   // The join is the same for every reader, and the numbers move once an hour: keep it for a minute.
-  let kept: { at: number; facts: Map<string, Facts>; scope: Extract<ThemeScreenRead, { state: 'ok' }>['scope']; filings_end: string | null; news_days: number | null } | null = null
+  let kept: { at: number; facts: Map<string, Facts>; scope: Extract<ThemeScreenRead, { state: 'ok' }>['scope']; filings_end: string | null; news_days: number | null; failed: ScreenUniverse['failed'] } | null = null
   let pending: Promise<void> | null = null
   const refresh = async () => {
     const [universe, filings] = await Promise.all([deps.universe(), deps.filings()])
     const times = universe.rows.flatMap((r) => Object.values(r.finviz ?? {}).flatMap((v) => (v ? [v.retrieved_at] : []))).sort()
     kept = { at: Date.now(), facts: companyFacts(universe.rows, filings), scope: { total: universe.rows.length, oldest: times[0] ?? null, newest: times[times.length - 1] ?? null },
-      filings_end: filings?.newest_end ?? null, news_days: universe.news_days }
+      filings_end: filings?.newest_end ?? null, news_days: universe.news_days, failed: universe.failed }
   }
   app.get<{ Querystring: { swarm?: string; theme?: string } }>('/api/swarm/theme-screen', { config: { rateLimit: { max: 240, timeWindow: '1 minute' } } }, async (req, reply) => {
     const swarm = req.query.swarm ? swarmById(req.query.swarm) : undefined
@@ -230,7 +247,7 @@ export function registerThemeScreen(app: FastifyInstance, deps: {
     const parsed = parseScreenMap(file.value)
     if (!parsed.ok) return { state: 'invalid', errors: parsed.errors } satisfies ThemeScreenRead
     if (!kept?.facts.size || Date.now() - kept.at > 60_000) await (pending ??= refresh().finally(() => { pending = null }))
-    if (!kept?.facts.size) return { state: 'loading' } satisfies ThemeScreenRead
+    if (!kept?.facts.size) return (kept?.failed ? { state: 'unavailable', retry_at: kept.failed.retry_at } : { state: 'loading' }) satisfies ThemeScreenRead
     const built = buildThemeScreen(theme, parsed.map, kept.facts)
     if (!built) return { state: 'unmapped' } satisfies ThemeScreenRead
     const undercut = undercutTickers(board.board, parsed.map, kept.facts)

@@ -21,6 +21,10 @@ type Loaded = Extract<ThemeScreenRead, { state: 'ok' }>
 const PAGE = 60
 /** While the engine is still reading its first numbers. */
 const RETRY_MS = 6_000
+/** An open panel asks again this often. The filings and the news can arrive after the companies: until they do it
+ *  asks sooner, each time after twice the wait, so a source that never answers does not keep the page busy. */
+const REFRESH_MS = 10 * 60_000
+const FIRST_GAP_MS = 15_000
 /** Below this width the panel would cover the theme, so it starts closed there. */
 const ROOMY = '(min-width: 1320px)'
 
@@ -63,14 +67,28 @@ export function ScreenPanel({ swarmId, theme }: { swarmId: string; theme: Invest
   useEffect(() => {
     let alive = true
     let timer: ReturnType<typeof setTimeout> | undefined
+    let gapWait = FIRST_GAP_MS
+    let had = false
+    const again = (ms: number) => { timer = setTimeout(() => void ask(), ms) }
     const ask = async () => {
       try {
         const next = await load()
         if (!alive) return
         setFailed(false); setAbsent(next === null)
         if (next) setRead({ theme: theme.theme_id, value: next })
-        if (next?.state === 'loading') timer = setTimeout(() => void ask(), RETRY_MS)
-      } catch { if (alive) setFailed(true) }
+        had = next?.state === 'ok'
+        if (next?.state === 'loading') again(RETRY_MS)
+        else if (next?.state === 'unavailable') again(60_000)
+        else if (next?.state === 'ok') {
+          const gap = next.filings_end === null || next.news_days === null
+          again(gap ? gapWait : REFRESH_MS)
+          if (gap) gapWait = Math.min(gapWait * 2, REFRESH_MS)
+        }
+      } catch {
+        if (!alive) return
+        // The numbers on screen carry their date, so a missed refresh leaves them there and is tried again.
+        if (had) again(REFRESH_MS); else setFailed(true)
+      }
     }
     setFailed(false)
     void ask()
@@ -80,13 +98,18 @@ export function ScreenPanel({ swarmId, theme }: { swarmId: string; theme: Invest
   // An engine without this theme's companies: no panel, not an empty one.
   if (absent || read?.theme === theme.theme_id && read.value.state === 'unmapped') return null
   const value = read?.theme === theme.theme_id ? read.value : null
-  if (value?.state === 'ok') return <Screen key={theme.theme_id} swarmId={swarmId} theme={theme} data={value} open={open} full={full} setOpen={setOpen} setFull={setFull} />
+  // The choices hold places in the sector list, so a refreshed board with other sectors starts from the kept ones.
+  if (value?.state === 'ok') return <Screen key={`${theme.theme_id} ${value.groups.map((g) => `${g.side}:${g.label}`).join('|')}`} swarmId={swarmId} theme={theme} data={value} open={open} full={full} setOpen={setOpen} setFull={setFull} />
   if (!open) return <Tab label="Screening" onOpen={() => setOpen(true)} />
   const broken = failed || value?.state === 'invalid'
   return (
     <aside className="screen" aria-label="Screening">
       <header className="screen__head"><h2>Screening</h2><span className="screen__tools"><Close onClose={() => setOpen(false)} /></span></header>
-      {broken ? (
+      {value?.state === 'unavailable' ? (
+        <div className="screen__notice" role="status">
+          <p>No company numbers yet.{value.retry_at ? ` Next try at ${new Date(value.retry_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}.` : ''}</p>
+        </div>
+      ) : broken ? (
         <div className="screen__notice" role="alert">
           <p>The companies could not be loaded.</p>
           <button type="button" className="btn" onClick={() => setAttempt((n) => n + 1)}>Try again</button>

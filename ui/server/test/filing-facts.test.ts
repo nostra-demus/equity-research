@@ -20,7 +20,7 @@ assert.match(frameUrl('order_book', { year: 2026, quarter: 3 }), /us-gaap\/Reven
 const TAG = { order_book: 'RevenueRemainingPerformanceObligation', plant: 'PropertyPlantAndEquipmentNet' }
 const frame = (line: keyof typeof TAG, ccp: string, rows: [number, number][]) => ({ taxonomy: 'us-gaap', tag: TAG[line], ccp, uom: 'USD', data: rows.map(([cik, val]) => ({ cik, val, end: `${ccp.slice(2, 6)}-0${Number(ccp[7]) * 3}-30`, accn: '0000000001-26-000001' })) })
 const facts = parseFrame(frame('plant', 'CY2026Q3I', [[1, 50], [2, 0], [3, -4]]), 'plant', { year: 2026, quarter: 3 })
-assert.deepEqual([...facts.keys()], [1], 'only a plain positive figure can be compared')
+assert.deepEqual([...facts.keys()], [1, 2], 'a reported zero is a figure, a negative balance is not')
 assert.throws(() => parseFrame(frame('plant', 'CY2026Q2I', []), 'plant', { year: 2026, quarter: 3 }), /unexpected form/)
 assert.throws(() => parseTickers({}), /empty/)
 
@@ -31,14 +31,14 @@ try {
   let broken = false
   const asked: string[] = []
   const table: Record<string, [number, number][]> = {
-    'order_book CY2026Q3I': [[10, 150]], 'order_book CY2025Q3I': [[10, 100], [20, 80]], // 20 last gave its order book in June
-    'order_book CY2026Q2I': [[10, 999], [20, 120]], 'order_book CY2025Q2I': [[10, 1], [20, 100]],
+    'order_book CY2026Q3I': [[10, 150], [40, 0], [50, 9]], 'order_book CY2025Q3I': [[10, 100], [20, 80], [40, 60], [50, 0]], // 20 last gave its order book in June
+    'order_book CY2026Q2I': [[10, 999], [20, 120], [40, 90]], 'order_book CY2025Q2I': [[10, 1], [20, 100], [40, 30]],
     'plant CY2026Q3I': [[10, 70], [30, 5]], 'plant CY2025Q3I': [[10, 50]], // 30 is new: nothing to compare with
   }
   const deps = { now: () => clock, wait: async () => {}, fetchJson: async (url: string) => {
     asked.push(url)
     if (broken) throw new Error('HTTP 503')
-    if (url === SEC_TICKERS_URL) return { 0: { cik_str: 10, ticker: 'AAA', title: 'A' }, 1: { cik_str: 10, ticker: 'AAA-B', title: 'A' }, 2: { cik_str: 20, ticker: 'BBB', title: 'B' }, 3: { cik_str: 30, ticker: 'CCC', title: 'C' } }
+    if (url === SEC_TICKERS_URL) return { 0: { cik_str: 10, ticker: 'AAA', title: 'A' }, 1: { cik_str: 10, ticker: 'AAA-B', title: 'A' }, 2: { cik_str: 20, ticker: 'BBB', title: 'B' }, 3: { cik_str: 30, ticker: 'CCC', title: 'C' }, 4: { cik_str: 40, ticker: 'DDD', title: 'D' }, 5: { cik_str: 50, ticker: 'EEE', title: 'E' } }
     const [, tag, ccp] = /us-gaap\/(\w+)\/USD\/(CY\d{4}Q\dI)\.json$/.exec(url)!
     const line = tag === TAG.plant ? 'plant' : 'order_book'
     return frame(line, ccp, table[`${line} ${ccp}`] ?? [])
@@ -49,6 +49,8 @@ try {
   const value = (await reader.read())!
   assert.ok(isFilingFacts(value)); assert.equal(value.newest_end, '2026-09-30')
   assert.deepEqual([value.companies.AAA.order_book!.now, value.companies.AAA.order_book!.prior], [150, 100], 'the newest quarter, against the same quarter a year before')
+  assert.deepEqual([value.companies.DDD.order_book!.now, value.companies.DDD.order_book!.prior], [0, 60], 'an order book that fell to nothing is never replaced by an older, better quarter')
+  assert.equal(value.companies.EEE, undefined, 'growth from nothing has no percentage')
   assert.deepEqual(value.companies['AAA-B'], value.companies.AAA, 'both share classes')
   assert.deepEqual([value.companies.BBB.order_book!.now, value.companies.BBB.order_book!.end], [120, '2026-06-30'], 'an older quarter where the newest has none, with its own date')
   assert.equal(value.companies.CCC, undefined)

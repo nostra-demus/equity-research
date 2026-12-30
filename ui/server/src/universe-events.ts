@@ -1,4 +1,4 @@
-import { MODEL_SIGNALS, type EventCoverage, type ModelEvent, type ModelRow, type ModelSignals } from '../../shared/universe-model'
+import { MODEL_SIGNALS, type EventCoverage, type ModelEvent, type ModelRow, type ModelSignals, type SignalId } from '../../shared/universe-model'
 import { firehoseStamp, listFirehoseDates, scanDayItems } from './news/feed'
 import { coreCompanyName, normTicker } from './news/symbology'
 import { deriveSourceTier } from './news/scope'
@@ -7,7 +7,12 @@ import { cleanText } from './news/clean'
 import type { FeedItem } from './news/types'
 import { runDiscoveryInWorker } from './news/ideas/ideas-worker'
 
-export type UniverseEventIndex = { coverage: EventCoverage; companies: Record<string, ModelSignals> }
+/** Bad governance and legal reports of the whole window. `signals` keeps only the newest three of each kind, so an
+ *  older bad report behind three newer ones is not in it, and its absence there proves nothing. */
+export type AdverseReports = { bad: ModelEvent[]; unread: boolean }
+const ADVERSE_SIGNALS: SignalId[] = ['governance', 'legal']
+const ADVERSE_KEPT = 3
+export type UniverseEventIndex = { coverage: EventCoverage; companies: Record<string, ModelSignals>; adverse?: Record<string, AdverseReports> }
 export const universeCompanyKey = (ticker: string, company: string) => `${normTicker(ticker)}|${coreCompanyName(company)}`
 const timeBounds = new WeakMap<EventCoverage, { from: number; to: number }>()
 
@@ -65,7 +70,7 @@ export async function readUniverseEvents(root: string, archiveDir: string, nowIS
   const fromMs = now - 90 * 86_400_000
   const from = new Date(fromMs).toISOString()
   const index: UniverseEventIndex = { coverage: { checked_at: nowISO, from, to: nowISO, archive_days: 0,
-    reports_scanned: 0, latest_report_at: null, refreshing: false, error: null }, companies: {} }
+    reports_scanned: 0, latest_report_at: null, refreshing: false, error: null }, companies: {}, adverse: {} }
   const observed: [string, string][] = []
   for (const date of io.dates(root, archiveDir)) {
     if (date < from.slice(0, 10) || date > nowISO.slice(0, 10)) continue
@@ -105,6 +110,12 @@ export async function readUniverseEvents(root: string, archiveDir: string, nowIS
           const reports = target[signal.id] ??= []
           if (!reports.some((r) => r.id === report.id || r.url === report.url)) reports.push(report)
           reports.sort((a, b) => b.reported_at.localeCompare(a.reported_at)); reports.splice(3)
+          if (!ADVERSE_SIGNALS.includes(signal.id)) continue
+          const adverse = index.adverse![company] ??= { bad: [], unread: false }
+          if (report.direction === 'unknown') adverse.unread = true
+          if (report.direction !== 'negative' || adverse.bad.some((r) => r.id === report.id || r.url === report.url)) continue
+          adverse.bad.push(report)
+          adverse.bad.sort((a, b) => b.reported_at.localeCompare(a.reported_at)); adverse.bad.splice(ADVERSE_KEPT)
         }
       }
     }
@@ -124,7 +135,7 @@ export function createUniverseEventsReader(root: string, archiveDir: string,
   let pending: Promise<void> | null = null
   let checkedAt = 0
   let error: string | null = null
-  return (rows: ModelRow[], now = Date.now()): { rows: ModelRow[]; events: EventCoverage | null } => {
+  return (rows: ModelRow[], now = Date.now()): { rows: ModelRow[]; events: EventCoverage | null; adverse: (row: ModelRow) => AdverseReports | null } => {
     if (!pending && now - checkedAt >= 60_000) {
       checkedAt = now
       pending = readIndex(new Date(now).toISOString()).then((value) => {
@@ -141,7 +152,9 @@ export function createUniverseEventsReader(root: string, archiveDir: string,
     // No archive, stale ingestion (>48h), failed read or expired snapshot cannot prove a negative.
     const available = !!index && !error && now - Date.parse(index.coverage.checked_at) < 5 * 60_000
       && !!index.coverage.latest_report_at && now - Date.parse(index.coverage.latest_report_at) < 48 * 60 * 60_000
-    return { events: coverage, rows: rows.map((row) => ({ ...row,
+    // For a row this call returned: null wherever its signals are, because the same archive answers both.
+    const adverse = (row: ModelRow) => (row.signals === null || !index?.adverse ? null : index.adverse[universeCompanyKey(row.ticker, row.company)] ?? { bad: [], unread: false })
+    return { events: coverage, adverse, rows: rows.map((row) => ({ ...row,
       signals: available && !countryConflicts.has(normTicker(row.ticker)) ? index!.companies[universeCompanyKey(row.ticker, row.company)]
         || (taggedTickers.has(normTicker(row.ticker)) ? null : {}) : null })) }
   }

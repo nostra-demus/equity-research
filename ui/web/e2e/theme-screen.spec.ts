@@ -21,7 +21,7 @@ const co = (ticker: string, extra: Partial<ScreenCompany> = {}): ScreenCompany =
   sales_rank: 3, sales_share_pct: 9, industry_size: 24, forward_pe: 18, loss_making: false, pe_vs_peers_pct: -10, peer_pe: 20, sales_growth_pct: 15, sales_growth_5y_pct: 9, order_book: null, plant: null,
   insider_own_pct: 2, insider_change_pct: 0, institutions_own_pct: 70, price_change_1y_pct: 20, ai_undercut: false, contracts: [], guidance: [], red_flags: [], capacity: [], ...extra })
 const flag = { headline: 'Auditor resigns', url: 'https://example.com/auditor', source: 'Reuters', reported_at: '2026-12-02T00:00:00Z', direction: 'negative' as const }
-const screen: ThemeScreenRead = {
+const screen: Extract<ThemeScreenRead, { state: 'ok' }> = {
   state: 'ok', theme_id: theme.theme_id, scope: { total: 7, oldest: '2026-12-30T05:00:00Z', newest: '2026-12-30T05:00:00Z' }, filings_end: '2026-09-30', news_days: 90,
   groups: [...theme.sectors.map((s: any) => ({ side: s.side, sector: s.sector, label: s.sub_sector, industries: ['Electrical Equipment & Parts'] })), { side: 'supplier', sector: null, label: 'Copper miners', feeds: 'grid makers', industries: ['Copper'] }],
   companies: [
@@ -173,4 +173,29 @@ test('loading, failed, not mapped and an older engine are told apart', async ({ 
     await expect(panel(page)).toHaveCount(0)
     await expect(page.locator('.screentab')).toHaveCount(0)
   }
+})
+
+test('an open panel picks up numbers that arrive later, and says when a failed collection is tried again', async ({ page, context }) => {
+  await page.clock.install()
+  let asked = 0
+  let answer: { json: unknown } = { json: { state: 'unavailable', retry_at: '2026-12-30T10:42:00Z' } }
+  await open(page, context, () => { asked++; return answer })
+  await expect(panel(page).getByRole('status')).toHaveText(/^No company numbers yet\. Next try at .*42.*\.$/)
+  // The companies are in before the filings: asked again after 15 seconds, then after twice that.
+  answer = { json: { ...screen, filings_end: null, companies: screen.companies.map((c) => ({ ...c, order_book: null })) } }
+  await page.clock.fastForward(60_000)
+  await panel(page).getByRole('button', { name: /^BEST Works/ }).click()
+  await expect(panel(page).locator('.screen__answers')).not.toContainText('Signed orders')
+  answer = { json: screen }
+  await page.clock.fastForward(15_000)
+  await expect(panel(page).locator('.screen__answers')).toContainText('Signed orders $3.0bn') // the open company stays open
+  // With everything in, once every ten minutes; and a refresh that fails leaves the dated numbers on screen.
+  const settled = asked
+  await page.clock.fastForward(5 * 60_000)
+  expect(asked).toBe(settled)
+  await context.route('**/api/swarm/theme-screen?*', (route) => { asked++; return route.fulfill({ status: 500, json: { error: 'x' } }) })
+  await page.clock.fastForward(5 * 60_000)
+  await expect.poll(() => asked).toBeGreaterThan(settled)
+  await expect(row(page, 'Moat')).toBeVisible()
+  await expect(panel(page).getByRole('alert')).toHaveCount(0)
 })

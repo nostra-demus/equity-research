@@ -82,6 +82,8 @@ export type ThemeScreenRead =
       filings_end: string | null
       news_days: number | null }
   | { state: 'loading' }
+  /** The first collection of the company numbers failed. The engine tries again by itself at `retry_at`. */
+  | { state: 'unavailable'; retry_at: string | null }
   | { state: 'unmapped' }
   | { state: 'invalid'; errors: string[] }
 
@@ -109,6 +111,7 @@ export function isThemeScreenRead(value: unknown): value is ThemeScreenRead {
   const r = value as any
   if (!r || typeof r !== 'object') return false
   if (r.state === 'loading' || r.state === 'unmapped') return true
+  if (r.state === 'unavailable') return textOrNull(r.retry_at)
   if (r.state === 'invalid') return Array.isArray(r.errors) && r.errors.every(text)
   if (r.state !== 'ok' || !text(r.theme_id) || !Array.isArray(r.groups) || !Array.isArray(r.companies)) return false
   if (!r.scope || !Number.isInteger(r.scope.total) || !textOrNull(r.scope.oldest) || !textOrNull(r.scope.newest) || !textOrNull(r.filings_end) || !num(r.news_days)) return false

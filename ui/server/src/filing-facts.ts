@@ -36,13 +36,14 @@ export const frameUrl = (line: Line, q: Quarter) => `https://data.sec.gov/api/xb
 export const SEC_TICKERS_URL = 'https://www.sec.gov/files/company_tickers.json'
 
 type Fact = { val: number; end: string; accn: string }
-/** One frame, keyed by the filer's number. Anything that is not a plain positive figure is left out. */
+/** One frame, keyed by the filer's number. A reported zero is a figure (the order book is gone); a negative one is
+ *  not a plain balance and is left out. */
 export function parseFrame(raw: unknown, line: Line, q: Quarter): Map<number, Fact> {
   const f = raw as any
   if (!f || f.tag !== TAGS[line] || f.uom !== 'USD' || f.ccp !== frameName(q) || !Array.isArray(f.data)) throw new Error(`The SEC file for ${TAGS[line]} ${frameName(q)} has an unexpected form.`)
   const facts = new Map<number, Fact>()
   for (const d of f.data) {
-    if (!d || !Number.isInteger(d.cik) || typeof d.val !== 'number' || !Number.isFinite(d.val) || d.val <= 0) continue
+    if (!d || !Number.isInteger(d.cik) || typeof d.val !== 'number' || !Number.isFinite(d.val) || d.val < 0) continue
     if (!/^\d{4}-\d{2}-\d{2}$/.test(d.end) || !/^\d{10}-\d{2}-\d{6}$/.test(d.accn)) continue
     facts.set(d.cik, { val: d.val, end: d.end, accn: d.accn })
   }
@@ -120,7 +121,7 @@ export function createFilingFacts(file: string, deps: {
           const prior = await frame(before(latest, back + 4))
           for (const [cik, fact] of current) {
             const old = prior.get(cik)
-            if (!old) continue
+            if (!old || old.val <= 0) continue // growth from nothing has no percentage
             for (const ticker of tickers.get(cik) ?? []) {
               const company = companies[ticker] ??= {}
               if (company[line]) continue

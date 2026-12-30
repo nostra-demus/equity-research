@@ -14,19 +14,24 @@ import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import Fastify from 'fastify'
-import { buildThemeScreen, companyFacts, parseScreenMap, registerThemeScreen, sameCompany, undercutTickers, type ScreenMap } from '../src/theme-screen'
+import { buildThemeScreen, companyFacts, parseScreenMap, registerThemeScreen, sameCompany, undercutTickers, type ScreenMap, type ScreenRow, type ScreenUniverse } from '../src/theme-screen'
 import { isThemeScreenRead } from '../../shared/theme-screen'
-import type { ModelRow } from '../../shared/universe-model'
+import type { ModelEvent, ModelRow } from '../../shared/universe-model'
 import type { InvestorTheme } from '../../shared/theme-board'
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..')
 const AT = '2026-12-30T05:00:00.000Z'
 type Numbers = Record<string, number | null>
-const company = (ticker: string, name: string, industry: string, numbers: Numbers = {}, more: { sector?: string; country?: string; signals?: unknown } = {}): ModelRow => ({
+const company = (ticker: string, name: string, industry: string, numbers: Numbers = {}, more: { sector?: string; country?: string; signals?: unknown; bad?: ModelEvent[] } = {}): ScreenRow => ({
   ticker, company: name, price: 10, currency: 'USD', retrieved_at: AT, signals: (more.signals === undefined ? {} : more.signals) as ModelRow['signals'],
+  adverse: more.signals === null ? null : {
+    bad: more.bad ?? filed(more.signals).filter((e) => e.direction === 'negative').sort((a, b) => b.reported_at.localeCompare(a.reported_at)),
+    unread: filed(more.signals).some((e) => e.direction === 'unknown') },
   finviz: { overview: { source_url: 'https://finviz.com/', retrieved_at: AT, text: { industry, sector: more.sector ?? 'Technology', country: more.country ?? 'USA' }, numbers: { averageVolume: 1, ...numbers } } },
 })
-const news = (headline: string, direction: string, day = '2026-12-20') => ({ id: headline, headline, url: `https://example.com/${encodeURIComponent(headline)}`, source: 'Reuters', reported_at: `${day}T00:00:00.000Z`, direction, source_tier: 'A' })
+/** What the archive reader files as bad governance and legal reports, when the window holds no more than the signals do. */
+const filed = (signals: any): ModelEvent[] => [...signals?.governance ?? [], ...signals?.legal ?? []]
+const news = (headline: string, direction: string, day = '2026-12-20') => ({ id: headline, headline, url: `https://example.com/${encodeURIComponent(headline)}`, source: 'Reuters', reported_at: `${day}T00:00:00.000Z`, direction, source_tier: 'A' }) as unknown as ModelEvent
 const theme = (extra: Partial<InvestorTheme> = {}): InvestorTheme => ({
   theme_id: 'grid', title: 'Grid', sectors: [
     { side: 'beneficiary', sector: 'Industrials', sub_sector: 'Grid makers' },
@@ -81,6 +86,8 @@ const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => b
   assert.equal(get('DIM').red_flags, null, 'a report whose direction nobody read is not a clean record')
   assert.deepEqual(get('DIR').red_flags!.map((n) => n.headline), ['Fined'])
   assert.deepEqual(get('AAA').red_flags, [], 'news that was read and holds nothing is an answer')
+  const old = companyFacts([company('OLD', 'Old Flag Inc', 'Semiconductors', {}, { signals: { legal: ['a', 'b', 'c'].map((h) => news(h, 'neutral')) }, bad: [news('Fined in October', 'negative', '2026-10-05')] })], null)
+  assert.deepEqual(old.get('OLD')!.red_flags!.map((n) => n.headline), ['Fined in October'], 'three newer reports never hide an older red flag')
 }
 
 { // 3. Rank and peers over companies, not share classes. Fewer than five peers is no comparison.
@@ -91,6 +98,12 @@ const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => b
   assert.equal(facts.get('GOOGL')!.sales_rank, 1); assert.equal(facts.get('GOOGL')!.industry_size, 6)
   assert.equal(facts.get('GOOGL')!.peer_pe, 14); assert.equal(facts.get('GOOGL')!.pe_vs_peers_pct, 42.9)
   assert.equal(companyFacts(rows.slice(0, 6), null).get('GOOGL')!.pe_vs_peers_pct, null, 'four peers are too few')
+  // News filed under the less traded class belongs to the company all the same.
+  const split = (goog: unknown, googl: unknown) => companyFacts([company('GOOG', 'Alphabet Inc', 'Internet Content & Information', { averageVolume: 2 }, { signals: goog }), company('GOOGL', 'Alphabet Inc', 'Internet Content & Information', { averageVolume: 9 }, { signals: googl })], null).get('GOOGL')!
+  const other = split({ guidance: [news('Outlook up', 'positive')], legal: [news('Fined', 'negative')] }, {})
+  assert.deepEqual([other.guidance!.map((n) => n.headline), other.red_flags!.map((n) => n.headline), other.contracts], [['Outlook up'], ['Fined'], []])
+  assert.deepEqual([split(null, {}).red_flags, split(null, {}).guidance], [null, null], 'a class nobody could look up leaves the answer open')
+  assert.equal(split(null, { legal: [news('Fined', 'negative')] }).red_flags!.length, 1)
   const built = buildThemeScreen(theme(), map([{ side: 'beneficiary', sub_sector: 'Grid makers', industries: ['Internet Content & Information'], companies: [{ ticker: 'GOOG', name: 'Alphabet' }] }]), facts)
   assert.equal(built!.companies.filter((c) => c.name === 'Alphabet Inc').length, 1)
 }
@@ -106,6 +119,13 @@ const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => b
   ] as InvestorTheme['companies'] }), m, facts)!
   assert.deepEqual(named.companies.map((c) => [c.ticker, c.name, c.named, c.covered, c.groups]), [['ETN', 'Eaton Corp plc', true, true, [0]], ['RIL', 'Reliance Industries', true, false, [0]]])
   assert.equal(named.companies[1].return_pct, null)
+  // A named company in a sector the board has no row for keeps a place of its own, unless a row already holds it.
+  const stray = buildThemeScreen(theme({ companies: [
+    { name: 'Bharti Airtel', ticker: 'BHARTIARTL', exchange: 'NSE', side: 'beneficiary', sector: 'Communication Services' }, { name: 'Vodafone Idea', ticker: 'IDEA', exchange: 'NSE', side: 'beneficiary', sector: 'Communication Services' },
+    { name: 'Eaton', ticker: 'ETN', exchange: 'NYSE', side: 'beneficiary', sector: 'Utilities' }, { name: 'Rill', ticker: 'RIL', exchange: 'NYSE', side: 'harmed', sector: 'Utilities' },
+  ] as InvestorTheme['companies'] }), map([{ side: 'beneficiary', sub_sector: 'Grid makers', companies: [{ ticker: 'ETN', name: 'Eaton' }] }]), facts)!
+  assert.deepEqual(stray.groups.slice(3).map((g) => [g.side, g.sector, g.label]), [['beneficiary', 'Communication Services', 'Communication Services, named by the sources'], ['harmed', 'Utilities', 'Utilities, named by the sources']])
+  assert.deepEqual(stray.companies.map((c) => [c.ticker, c.named, c.groups]).sort(), [['BHARTIARTL', true, [3]], ['ETN', true, [0]], ['IDEA', true, [3]], ['RIL', true, [4]]])
 }
 
 { // The AI mark: set by a row the sources say AI undercuts, and lifted for a company that also gains from the theme.
@@ -131,10 +151,11 @@ try {
   fs.copyFileSync(path.join(repoRoot, 'frameworks/screener/theme_sources.json'), path.join(root, 'frameworks/screener/theme_sources.json'))
   const first = board.themes[0]
   const good = { schema_version: 'theme-screen-map/v1', as_of: '2026-12-30', themes: [{ theme_id: first.theme_id, rows: first.sectors.map((s: any) => ({ side: s.side, sub_sector: s.sub_sector, industries: ['Copper'] })), suppliers: [] }] }
-  let rows: ModelRow[] = []
+  let rows: ScreenRow[] = []
+  let failed: ScreenUniverse['failed'] = null
   let reads = 0
   const app = Fastify()
-  registerThemeScreen(app, { repoRoot: root, universe: async () => { reads++; return { rows, news_days: 90 } }, filings: async () => null })
+  registerThemeScreen(app, { repoRoot: root, universe: async () => { reads++; return { rows, news_days: 90, failed } }, filings: async () => null })
   const ask = async (query: string) => { const r = await app.inject({ url: `/api/swarm/theme-screen?${query}` }); return { status: r.statusCode, body: r.json() } }
   const here = `swarm=screener&theme=${first.theme_id}`
   assert.equal((await ask(`swarm=commodity&theme=${first.theme_id}`)).status, 404, 'a swarm that maps no companies has no screen')
@@ -144,6 +165,9 @@ try {
   assert.equal((await ask(here)).body.state, 'invalid')
   put('screener/themes/screen_map.json', good)
   assert.deepEqual((await ask(here)).body, { state: 'loading' }, 'no company collected yet is not an empty theme')
+  failed = { retry_at: AT }
+  assert.deepEqual((await ask(here)).body, { state: 'unavailable', retry_at: AT }, 'a collection that failed is not still loading'); assert.ok(isThemeScreenRead((await ask(here)).body))
+  failed = null
   rows = [company('FCX', 'Freeport-McMoRan Inc', 'Copper', { marketCap: 60_000, PS: 2 })]
   const before = reads
   const [ok, again] = await Promise.all([ask(here), ask(here)])
