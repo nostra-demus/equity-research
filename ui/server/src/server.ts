@@ -33,7 +33,6 @@ import { ARTICLE_READ_PROVIDERS, CHAT, DATA_DIR, FILING_READ_PROVIDERS, GDRIVE, 
 import { getCreditStatus } from './credit'
 import { listTickers } from './data-status'
 import { dataScans } from './data-scan'
-import { useUsPriceList } from './market-price'
 import { ensureCompanyFolder, ensureCompanyIdentity, uploadToCompany, deleteDriveFile, deleteDriveFileStrict, driveErrorMessage, GDRIVE_ENABLED, readWatchlistFile, uploadToWatchlist } from './drive'
 import { attachmentExists, attachmentPath, deleteAttachment, readAttachment, saveAttachment, watchlistFilesAvailable } from './watchlist-files'
 import {
@@ -6930,7 +6929,6 @@ app.get('/api/calls/decision', async (req, reply) => {
 const screenerLanding = registerIdeasWorkspace(app, REPO_ROOT, NEWS.newsArchiveDir, () => markIdeasPublicationPending(STATE_DIR))
 const universeModel = registerUniverseModel(app, STATE_DIR, REPO_ROOT, NEWS.newsArchiveDir, { canRun: originAllowed,
   list: async (known) => { const [companies, filings, market] = await Promise.all([secCompanies.read(), filingFacts.read(), secMarket.read()]); return companies && filings && market && usList(companies, filings, market, known, Date.now()) } })
-useUsPriceList(universeModel.price) // the second read behind a US live price (market-price.ts)
 // The company screen of a theme, for a swarm whose manifest maps its board to listed companies (theme-screen.ts).
 const filingFacts = createFilingFacts(path.join(STATE_DIR, 'filing-facts.json'))
 const foreignFilings = createForeignFilings(path.join(STATE_DIR, 'foreign-filings.json'))

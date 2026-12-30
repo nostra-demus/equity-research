@@ -37,7 +37,7 @@ try {
     const grid = (await app.inject({ url: '/api/screener/universe-model', headers: { 'x-nostra-model': MODEL_CLIENT_VERSION } })).json()
     assert.equal(grid.error, FINVIZ_CLOSED); assert.doesNotMatch(JSON.stringify(grid), /9876\d/); assert.equal(grid.closed, true)
     const data = (await app.inject('/api/screener/universe-model/data?ticker=CO&company=Company%20Inc')).json(); assert.deepEqual([data.error, data.closed], [FINVIZ_CLOSED, true]); assert.doesNotMatch(JSON.stringify(data), /9876\d/)
-    const companies = await universe.companies(); assert.doesNotMatch(JSON.stringify(companies), /9876\d/); assert.equal(await universe.price('CO'), null, 'so Research has no second price')
+    const companies = await universe.companies(); assert.doesNotMatch(JSON.stringify(companies), /9876\d/)
     // A quote is still held against the saved price, so that one in cents is not shown as dollars. That price is not given out.
     if (root === dir) { const prices = (await app.inject('/api/screener/universe-model/quotes?tickers=CO')).json(); assert.deepEqual([held, prices.rows[0].quote], [[98768], null]); assert.doesNotMatch(JSON.stringify(prices), /9876\d/) }
     if (root === dir) assert.deepEqual([companies.closed, companies.rows.length], [true, 1])
