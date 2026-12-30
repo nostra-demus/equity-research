@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T04:17:54Z",
+  "generated_at": "2026-12-30T04:24:51Z",
   "inbox": [
     {
       "inbox_id": "INB-20261230-048",
@@ -1262,6 +1262,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261230-174",
+      "headline": "South Korea Blocks Naver-Dunamu Merger Over Platform Competition, Stablecoin Risks",
+      "headline_en": null,
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284978",
+      "source_name": "Business Korea — All English Articles",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T07:41:22Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "South Korean regulators blocked the merger between Naver and Dunamu, citing competition and stablecoin risks.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "South Korean regulators blocked the merger between Naver and Dunamu, citing competition and stablecoin risks.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Naver",
+          "ticker": null,
+          "listing_country": "KR"
+        },
+        {
+          "name": "Dunamu",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261230-132",
       "headline": "Watchdog rejects Naver Financial-Dunamu merger over competition concerns",
       "headline_en": null,
@@ -1814,6 +1868,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261230-178",
+      "headline": "Dixon Tech shares crash 10% after JV termination with China's HKC; firm set to go solo",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/dixon-tech-shares-in-focus-after-terminating-jv-with-hkc-firm-set-to-go-solo/articleshow/137157330.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T03:32:54Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Dixon Technologies shares fell 10% following the termination of its joint venture with HKC, forcing the company to pursue operations solo.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "Dixon Technologies shares fell 10% following the termination of its joint venture with HKC, forcing the company to pursue operations solo.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "operations",
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Dixon Technologies",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261230-136",
       "headline": "Sensex Today | Stock Market LIVE Updates: Nifty may open near 25,350; Kotak Eq downgrades Vinati Org",
       "headline_en": null,
@@ -1907,105 +2011,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-078",
-      "headline": "Dutch fund to lead HDFC Bank class action suit",
-      "headline_en": null,
-      "url": "https://timesofindia.indiatimes.com/business/india-business/dutch-fund-to-lead-hdfc-bank-class-action-suit/articleshow/137155288.cms",
-      "source_name": "The Times of India (Business)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T01:00:35Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "A class action lawsuit led by a major institutional investor poses legal and reputational risk to HDFC Bank.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "A class action lawsuit led by a major institutional investor poses legal and reputational risk to HDFC Bank.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "HDFC Bank",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-068",
-      "headline": "Inside Meta’s Billion-Dollar Push to Gobble Up the World’s Books",
-      "headline_en": null,
-      "url": "https://www.wsj.com/tech/ai/meta-book-scanning-piracy-ai-models-5c354cc4?mod=rss_Technology",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T01:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Meta is committing significant capital to acquire data for AI training, impacting its long-term operational strategy.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Meta is committing significant capital to acquire data for AI training, impacting its long-term operational strategy.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex",
-        "strategic_review"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Meta Platforms",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -373824,9 +373829,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1521,
-    "news_picked_today": 248,
-    "news_dropped_today": 1252
+    "news_seen_today": 1571,
+    "news_picked_today": 259,
+    "news_dropped_today": 1291
   },
   "book_momentum": {
     "live_count": 8,
