@@ -142,6 +142,14 @@ The scout only proposes. A checker who did not see the scout's reasons opens eac
 - a source that does not goes under `watch.sources` with the outcome and the reason (gated, paywalled, nothing recent, answers no theme, same house, not an authority on the subject). It is looked at again only when something about it changed or after three months;
 - a claim with three or more independent sources that agree becomes a theme, with its sectors, its companies and its rows in `screen_map.json` (one per sector row, `none_listed` with a reason where nobody is listed) in the same pull request. One with fewer goes under `watch.claims`.
 
+**The companies of the map are looked up like everything else on the board** (`THEME_BOARD.md` §11). For every row that is new or reworded, and for every company added to a row:
+
+- one agent looks for a page that shows the company in the business the row is about, and another opens it, reads it and writes the `link`, with what the page does not show. A company without such a page can stay without a `link`; the screen then says "Not checked";
+- whoever adds an industry decides `covers`, goes through the companies it brings in, and puts the ones that do not belong under `not` with the reason;
+- a link that moved, or a page that now says something else, is looked up again before the row is published. Nobody repairs one from memory.
+
+The lead's report gives the counts of `scripts/validate_screen_map.py --stats` before and after the run.
+
 **This does not find everything, and the report never says that it does.** Search engines miss pages, some of the best research is not free, and nobody reads every language. The report names the themes and the parts of the world where the board is thin.
 
 ## 8. The schedule, and how a missed run shows

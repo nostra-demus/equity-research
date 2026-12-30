@@ -211,6 +211,22 @@ The Screening panel beside an open Screener theme filters every listed company o
 - **It is our own filing, not a source's words.** It adds nothing to the board, and no company is on the board because the map has it.
 - **Every sector row is mapped**, on both sides, by its `side` and its own words, letter for letter. A row that changes on the board changes here in the same commit. A row left out is a group of companies nobody will see.
 - **Take whole industries** (`industries`, in the data provider's names) wherever the row means one. Name single companies (`companies`, ticker and name) only where the row is narrower than any industry. `where` narrows an industry by country, debt, margin or price to sales, when that is what the row is about.
+- **What ties a company to a row is on the map and on the screen, and it never says more than somebody looked at.** The screen gives every company one of five links in each of its rows, the strongest first:
+  - *Named by a source*: a source of the theme names it (`source_refs` on the board). The card gives the board's note.
+  - *Shown on a page*: a company somebody picked by hand, with a `link` whose `verdict` is `shown`.
+  - *Partly shown*: the same with `partly`.
+  - *Whole industry*: the row has `covers: "all"`. Nobody looked at this company alone, and the card says so.
+  - *Not checked*: everybody else. It is a gap, not a finding against the company, and it removes nobody by itself.
+- **`covers`** says what being in the row's `industries` means. `all`: the row is about the whole industry, so being in it is the link (airlines, where the row says airlines). `some`: only part of the industry fits (all of construction, where the row says builders of power grids). Where in doubt it is `some`. Left out, it reads as `some`.
+- **`not`** lists the companies the industries would bring in that do not belong, each with `why`, and a page where there is one. They never come in through the industry. A source that names the company goes before this list. A company that is picked by hand on the other side of the same theme needs no line here: it does not come back through its industry.
+- **`link`** on a company picked by hand is what one page says about it, opened by somebody on the day in `opened`:
+  - `shown` only where the page itself shows the business the row is about, today and for this company: not for its parent, its industry or a plan. `partly` where the page shows some of it, only an old state of it, or a customer or a product without saying that it matters to the row. When in doubt, `partly`. Where no page shows anything there is no `link`.
+  - `says` is what the page says and no more, with its numbers, their period and what they are a share of. `gap` is what it does not show, and is never empty: one page is not proof, and a business in the right place is not yet a gain.
+  - `by` says whose claim it is: `company` (about itself: its site, its press release), `filing` (its report to a regulator), `official` (a government, a regulator, a statistics office) or `press`. `published` is the page's own date, or `null` where it has none.
+  - The number pages of Finviz and Stock Analysis are no evidence, and Finviz is not opened at all. No link says "proven", "guaranteed" or "confirmed winner".
+- **On both sides of one theme** a company needs a `link` in every one of those rows, because the reader has to see what each side rests on.
+- **A company nobody checked may stay, and is called that.** Never write a `link` from memory, and never set `covers: "all"` to make a row look checked. `python3 scripts/validate_screen_map.py <map> --board <board> --stats` counts what is checked and what is not.
+- **A new theme follows the same rules from its first day, and so does every refresh**: whoever adds a company by hand opens a page for it, and whoever adds an industry decides `covers` and looks through the companies it brings in (`THEME_REFRESH.md` §7).
 - **`none_listed`** says in a few words why a row has nobody ("Mostly private companies"). Never fill such a row with a company that is only near it.
 - **`suppliers`** are the second-order names: who sells to the companies that gain. `feeds` says to whom. Leave the list empty rather than stretch it.
 - **`ai_undercuts`** marks a row only where the sources themselves say AI undercuts that kind of business. The mark is on the company in every theme, and the panel names the theme and the rows it comes from.

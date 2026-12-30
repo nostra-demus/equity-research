@@ -65,27 +65,26 @@
                     "$ref": "#/$defs/industry"
                   }
                 },
+                "covers": {
+                  "enum": [
+                    "all",
+                    "some"
+                  ],
+                  "description": "What being in these industries says. all: it is the link to the theme by itself. some: only part of the industry fits, so a company here has not been checked. Left out: nobody has decided yet, which reads the same as some."
+                },
                 "companies": {
                   "type": "array",
                   "minItems": 1,
                   "items": {
-                    "type": "object",
-                    "additionalProperties": false,
-                    "required": [
-                      "ticker",
-                      "name"
-                    ],
-                    "properties": {
-                      "ticker": {
-                        "type": "string",
-                        "pattern": "^[A-Z][A-Z0-9.-]{0,9}$"
-                      },
-                      "name": {
-                        "type": "string",
-                        "minLength": 1,
-                        "maxLength": 120
-                      }
-                    }
+                    "$ref": "#/$defs/company"
+                  }
+                },
+                "not": {
+                  "type": "array",
+                  "minItems": 1,
+                  "description": "Companies the industries above would bring in that do not belong here, with the reason.",
+                  "items": {
+                    "$ref": "#/$defs/left_out"
                   }
                 },
                 "where": {
@@ -168,27 +167,26 @@
                     "$ref": "#/$defs/industry"
                   }
                 },
+                "covers": {
+                  "enum": [
+                    "all",
+                    "some"
+                  ],
+                  "description": "What being in these industries says. all: it is the link to the theme by itself. some: only part of the industry fits, so a company here has not been checked. Left out: nobody has decided yet, which reads the same as some."
+                },
                 "companies": {
                   "type": "array",
                   "minItems": 1,
                   "items": {
-                    "type": "object",
-                    "additionalProperties": false,
-                    "required": [
-                      "ticker",
-                      "name"
-                    ],
-                    "properties": {
-                      "ticker": {
-                        "type": "string",
-                        "pattern": "^[A-Z][A-Z0-9.-]{0,9}$"
-                      },
-                      "name": {
-                        "type": "string",
-                        "minLength": 1,
-                        "maxLength": 120
-                      }
-                    }
+                    "$ref": "#/$defs/company"
+                  }
+                },
+                "not": {
+                  "type": "array",
+                  "minItems": 1,
+                  "description": "Companies the industries above would bring in that do not belong here, with the reason.",
+                  "items": {
+                    "$ref": "#/$defs/left_out"
                   }
                 },
                 "where": {
@@ -235,6 +233,133 @@
     }
   },
   "$defs": {
+    "ticker": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9.-]{0,9}$",
+      "description": "As the engine writes it. A company listed only abroad carries its market: 2408.TW."
+    },
+    "company": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ticker",
+        "name"
+      ],
+      "properties": {
+        "ticker": {
+          "$ref": "#/$defs/ticker"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "link": {
+          "$ref": "#/$defs/link"
+        }
+      }
+    },
+    "left_out": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ticker",
+        "name",
+        "why"
+      ],
+      "properties": {
+        "ticker": {
+          "$ref": "#/$defs/ticker"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "why": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "url": {
+          "$ref": "#/$defs/url"
+        }
+      }
+    },
+    "link": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "What a page somebody opened says about this company in this row. A company without it has not been checked, and the screen says so.",
+      "required": [
+        "verdict",
+        "says",
+        "gap",
+        "url",
+        "publisher",
+        "by",
+        "published",
+        "opened"
+      ],
+      "properties": {
+        "verdict": {
+          "enum": [
+            "shown",
+            "partly"
+          ],
+          "description": "shown: the page shows the business the row is about. partly: it shows some of it, or not how much."
+        },
+        "says": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "description": "What the page says, in plain words, and no more than it says."
+        },
+        "gap": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "What the page does not show. Every page leaves something open."
+        },
+        "url": {
+          "$ref": "#/$defs/url"
+        },
+        "publisher": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "by": {
+          "enum": [
+            "company",
+            "filing",
+            "official",
+            "press"
+          ],
+          "description": "Whose claim it is: the company about itself, its filing with a regulator, an official body, or the press."
+        },
+        "published": {
+          "oneOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "null: the page gives no date."
+        },
+        "opened": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "url": {
+      "type": "string",
+      "pattern": "^https://[^\\s/]+\\S*$",
+      "maxLength": 600
+    },
     "industry": {
       "description": "Industry names as the data provider (Finviz) writes them. A name outside this list would match no company.",
       "enum": [
