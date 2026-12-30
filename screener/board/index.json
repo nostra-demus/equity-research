@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T14:46:17Z",
+  "generated_at": "2026-12-30T14:58:17Z",
   "inbox": [
     {
       "inbox_id": "INB-20261230-706",
@@ -833,6 +833,159 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-743",
+      "headline": "Snap agrees to $500 million child safety settlement",
+      "headline_en": null,
+      "url": "https://www.arnnewscentre.ae/news/business/snap-agrees-to-500-million-child-safety-settlement/",
+      "source_name": "ARN News Centre — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T14:35:56Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Snap agreed to a $500 million settlement regarding child safety, impacting cash flow and legal risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Snap agreed to a $500 million settlement regarding child safety, impacting cash flow and legal risk.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Snap",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-739",
+      "headline": "Snap Agrees to Pay as Much as $500 Million to Settle With States",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-30/snap-agrees-to-pay-as-much-as-500-million-to-settle-with-states",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T14:27:24Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Snap agreed to pay up to $500 million to settle with US states, a quantified legal cost that is a clear hit to earnings and cash.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Snap agreed to pay up to $500 million to settle with US states, a quantified legal cost that is a clear hit to earnings and cash.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Snap Inc.",
+          "ticker": "SNAP",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-737",
+      "headline": "CSN Unlocks $1.2 Billion Ahead of Cement Sale to China’s Huaxin",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-30/csn-unlocks-1-2-billion-ahead-of-cement-sale-to-china-s-huaxin",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T14:21:27Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "CSN is unlocking $1.2 billion ahead of a cement sale to China's Huaxin, a large disposal that would raise cash and cut debt, though the headline gives no deal value for the sale itself.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "CSN is unlocking $1.2 billion ahead of a cement sale to China's Huaxin, a large disposal that would raise cash and cut debt, though the headline gives no deal value for the sale itself.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 78,
+      "rank_factors": {
+        "materiality": 78,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 7,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna",
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Companhia Siderúrgica Nacional (CSN)",
+          "ticker": "CSNA3",
+          "listing_country": "BR"
+        },
+        {
+          "name": "Huaxin Cement",
+          "ticker": null,
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1852,159 +2005,6 @@
           "name": "SMBC",
           "ticker": null,
           "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-505",
-      "headline": "Reckitt Benckiser to Pay Up to $425 Million to Settle Baby-Formula Lawsuits",
-      "headline_en": null,
-      "url": "https://www.wsj.com/business/reckitt-benckiser-to-pay-up-to-425-million-to-settle-baby-formula-lawsuits-5aa06e3f?mod=pls_whats_news_us_business_f",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T10:03:00Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Reckitt Benckiser agreed to pay up to $425 million to settle baby-formula lawsuits.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Reckitt Benckiser agreed to pay up to $425 million to settle baby-formula lawsuits.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Reckitt Benckiser",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-497",
-      "headline": "Yes Bank board approves ₹53,180 crore SMBC capital infusion; Open offer price at ₹22.1 apiece",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/yes-bank-share-price-board-approves-53180-crore-smbc-capital-infusion-open-offer-rate-promoter-stake-target-structure-20062888.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T10:01:28Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "The board approved a ₹53,180 crore (about $6 billion) capital infusion from SMBC, which strengthens the bank's capital but triggers an open offer at ₹22.1 per share that dilutes existing holders.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "The board approved a ₹53,180 crore (about $6 billion) capital infusion from SMBC, which strengthens the bank's capital but triggers an open offer at ₹22.1 per share that dilutes existing holders.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 82,
-      "rank_factors": {
-        "materiality": 82,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 3,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "capital_actions",
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Yes Bank",
-          "ticker": "YESBANK",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-506",
-      "headline": "South Korea's SK Hynix to buy DUV scanners from ASML for $6.9 billion",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/info-tech/south-koreas-sk-hynix-to-buy-duv-scanners-from-asml-for-69-billion/article71872226.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T09:56:52Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "SK Hynix is purchasing DUV scanners from ASML for $6.9 billion, a significant capacity expansion investment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "SK Hynix is purchasing DUV scanners from ASML for $6.9 billion, a significant capacity expansion investment.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SK Hynix",
-          "ticker": null,
-          "listing_country": "KR"
-        },
-        {
-          "name": "ASML",
-          "ticker": null,
-          "listing_country": "NL"
         }
       ],
       "size_bucket": "large",
