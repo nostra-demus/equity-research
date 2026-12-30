@@ -229,7 +229,6 @@ async function refreshMacro(entry: CacheEntry, fetchFn: typeof fetch, now: () =>
 // ---- India: kept from the feed, one line per company ----
 
 export const INDIA_FEED = 'https://nsearchives.nseindia.com/content/RSS/Board_Meetings.xml'
-const INDIA_FEED_NAME = 'NSE India — Board Meetings (RSS)'
 const DAY_MS = 86_400_000
 const indiaFile = (stateDir: string) => path.join(stateDir, 'india-results-dates.json')
 /** `filed`: when the company announced it. A later notice replaces an earlier one. */
@@ -248,16 +247,17 @@ function readIndia(stateDir: string): IndiaResults | null {
 
 /** The day a board meets, from "Financial Results |Meeting Date: 08-Aug-2026" or "… Board Meeting to be held on 08-Aug-2026 …". */
 export function meetingDay(text: string): string | null {
-  const m = /(?:Meeting Date:|Board Meeting to be held on)\s*(\d{1,2}-(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)-\d{4})/i.exec(text)
-  const at = m ? Date.parse(`${m[1].replaceAll('-', ' ')} UTC`) : NaN
-  return Number.isFinite(at) ? iso(new Date(at)) : null
+  const day = /\s*(\d{1,2})-(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)-(\d{4})/.source
+  const m = new RegExp(`Meeting Date:${day}`, 'i').exec(text) ?? new RegExp(`Board Meeting to be held on${day}`, 'i').exec(text)
+  const at = m ? new Date(`${m[1]} ${m[2]} ${m[3]} UTC`) : null
+  return at && at.getUTCDate() === Number(m![1]) ? iso(at) : null
 }
 
-/** Called with what a news cycle brought, so India's dates cost no request of their own. Never throws. False: the
- *  dates could not be read or saved, so the cycle must keep the delivery, because an unchanged feed is not sent again. */
+/** Called with the whole feed each time it has changed, so India's dates cost no request of their own. Never throws.
+ *  False: the dates could not be read or saved, so the feed must be sent again. */
 export function noteIndiaResults(stateDir: string, items: RawArticle[], now: Date): boolean {
   // Oldest first: a notice that moves a meeting only counts after the one that announced it, and the feed keeps no order.
-  const notices = items.filter((it) => it.source_name === INDIA_FEED_NAME && it.snippet).sort((a, b) => a.seendate < b.seendate ? -1 : a.seendate > b.seendate ? 1 : 0)
+  const notices = items.filter((it) => it.snippet).sort((a, b) => a.seendate < b.seendate ? -1 : a.seendate > b.seendate ? 1 : 0)
   if (!notices.length) return true
   try {
     const held = readIndia(stateDir)
@@ -270,8 +270,14 @@ export function noteIndiaResults(stateDir: string, items: RawArticle[], now: Dat
       const date = meetingDay(it.snippet!)
       const known = companies.get(name)
       if (!name || !date || date < oldest || known && known.filed >= it.seendate) continue
-      // A moved meeting is announced without its purpose, so it counts for a company that is already here.
-      if (/financial results?/i.test(it.snippet!) || known && /re-?scheduled|postponed/i.test(it.snippet!)) companies.set(name, { date, filed: it.seendate })
+      const purpose = it.snippet!.split('|')[0].trim()
+      // "Board meeting Rescheduled" names no purpose, so it counts for a company that is already here. One that names
+      // another purpose is about another meeting.
+      if (!/financial results?/i.test(purpose) && !(known && /^board meeting (re-?scheduled|postponed|deferred|adjourned|cancell?ed)$/i.test(purpose))) continue
+      // Called off: such a notice repeats the old day, and only a later one is a new date.
+      const off = /\b(been|is|stands|meeting) (postponed|deferred|adjourned|cancell?ed)\b/i.test(purpose)
+      if (!off || known && date > known.date) companies.set(name, { date, filed: it.seendate })
+      else if (known?.date === date) companies.delete(name)
     }
     const next: IndiaResults = { since: held?.since ?? now.toISOString(), companies: Object.fromEntries(companies) }
     if (held && JSON.stringify(held) === JSON.stringify(next)) return true
@@ -294,7 +300,7 @@ function indiaResults(stateDir: string, now: Date, until: string): { events: Cal
   const ok = !lost && !!at && now.getTime() - Date.parse(at) < DAY_MS
   return { events, health: { source: 'nse', ok, at, count: events.length,
     note: lost ? 'The saved dates could not be read' : !at ? 'Not read yet' : !ok ? 'NSE’s feed of board meetings was not read for a day'
-      : held ? `Board meetings announced since ${held.since.slice(0, 10)}. One announced earlier is missing` : 'No board meeting announced since this list began. One announced earlier is missing' } }
+      : `${held ? `Read since ${held.since.slice(0, 10)}` : 'No notice yet'}. Can be missing: a meeting announced earlier, while the app was off, or without its purpose` } }
 }
 
 // ---- the public entry point ----

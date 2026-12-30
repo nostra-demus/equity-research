@@ -100,12 +100,14 @@ await check('a whole news cycle and the calendar ask these exchanges only for th
   assert.ok(published.has(INDIA_FEED)); assert.deepEqual(calendar!.health.filter((h) => h.source === 'nse').map((h) => [h.ok, h.note]), [[false, 'Not read yet']])
 })
 
-await check("India's dates survive a round that could not save them, though the feed does not send them twice", async () => {
+await check("India's dates come from the whole feed, and a round that could not save them asks for it again", async () => {
   const root = tmp(), state = tmp(), sent: number[] = []
   for (const dir of ['screener/inbox', 'screener/ledger', 'frameworks/screener']) fs.mkdirSync(path.join(root, dir), { recursive: true })
   fs.writeFileSync(path.join(root, 'frameworks/screener/rss_feeds.json'), JSON.stringify({ feeds: feeds.filter((f) => f.url === INDIA_FEED) }))
   const day = new Date(Date.now() + 5 * 86_400_000), meets = `${String(day.getUTCDate()).padStart(2, '0')}-${day.toLocaleString('en', { month: 'short', timeZone: 'UTC' })}-${day.getUTCFullYear()}`
-  const feed = `<rss version="2.0"><channel><title>x</title><item><title>Acme Limited</title><link>https://nsearchives.nseindia.com/corporate/A.pdf</link><description>Financial Results |Meeting Date: ${meets}</description><pubDate>${new Date().toUTCString()}</pubDate></item></channel></rss>`
+  // The second notice came while the app was off for hours: too old for the news, not for the calendar.
+  const item = (name: string, hours: number) => `<item><title>${name}</title><link>https://nsearchives.nseindia.com/corporate/${name[0]}.pdf</link><description>Financial Results |Meeting Date: ${meets}</description><pubDate>${new Date(Date.now() - hours * 3_600_000).toUTCString()}</pubDate></item>`
+  const feed = `<rss version="2.0"><channel><title>x</title>${item('Acme Limited', 0)}${item('Beta Limited', 5)}</channel></rss>`
   const fetchFn = (async (input: any, init: any) => {
     if (String(input) !== INDIA_FEED) return new Response('', { status: 404 })
     sent.push(init?.headers?.['if-none-match'] ? 304 : 200)
@@ -115,10 +117,11 @@ await check("India's dates survive a round that could not save them, though the 
   const dates = async () => { _resetCalendarCache(); return (await getCalendar({ fetchFn, stateDir: state }))!.events.map((e) => e.title) }
   const inTheWay = path.join(state, 'india-results-dates.json.tmp')
   fs.mkdirSync(inTheWay)
-  await round(); assert.deepEqual(await dates(), [])
+  assert.equal((await round()).fetched, 1, 'the old notice is no news'); assert.deepEqual(await dates(), [])
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(state, 'rss-delivery-pending.json'), 'utf8')).rows, [], 'the news of all feeds goes on')
   fs.rmdirSync(inTheWay)
-  await round(); assert.deepEqual([sent, await dates()], [[200, 304], ['Acme Limited']])
-  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(state, 'rss-delivery-pending.json'), 'utf8')).rows, [], 'and then the delivery is done')
+  await round(); await round()
+  assert.deepEqual([sent, await dates()], [[200, 200, 304], ['Acme Limited', 'Beta Limited']])
 })
 
 // Every name leads to a server on this machine, so real requests can be sent and counted.

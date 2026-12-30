@@ -27,7 +27,8 @@ stays the human's one-click "check it ▸" action. There is no auto-promote.
      `CLAUDE.md` §4 is all that stops it. India's headlines still come from the feeds NSE and BSE publish for programs
      (`rss_feeds.json`); the text of the filings does not. Hong Kong and Australian filings are a gap. The
      Sources panel lists all of this as "Not allowed", with the number of requests the app itself really sent
-     (`exchange-requests.ts`, `/api/news/sources`; Claude and Codex runs are not in it), and the calendar shows India's results dates as "not read".
+     (`exchange-requests.ts`, `/api/news/sources`; Claude and Codex runs are not in it), and the calendar takes India's results dates from
+     NSE's feed of board meetings (`noteIndiaResults` in `events-calendar.ts` gets the whole feed each time it changes).
 2. **Normalize + filter + dedup** — `normalize.ts` + `sources/approved-domains.ts`: drop off-list
    publishers (the Gate-0 firewall, ~154 domains, look-alike-safe; a `gdelt:false` flag keeps a domain
    on the firewall without bloating the GDELT query), compute the same `event_id` the gauntlet uses,
