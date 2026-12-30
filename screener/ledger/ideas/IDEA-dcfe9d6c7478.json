@@ -1,0 +1,75 @@
+{
+  "idea_id": "IDEA-dcfe9d6c7478",
+  "idea_version": "IDEAV-1688003631cdf3e8",
+  "idea_version_started_at": "2026-12-30T10:35:21Z",
+  "ticker": "RKT.L",
+  "company": "Reckitt Benckiser Group",
+  "exchange": "London",
+  "ticker_verified": true,
+  "listing_verified": true,
+  "liquidity_verified": false,
+  "listing_verification_source": "yahoo_symbol_directory",
+  "direction": "short",
+  "pair_with": null,
+  "reason": "Reckitt Benckiser is settling most baby formula claims for up to $425 million, which will impact its earnings.",
+  "why_now": "The settlement details were reported today, December 30, 2026.",
+  "conviction": 60,
+  "conviction_basis": "pre_edge_proxy",
+  "trade_score": 76,
+  "trade_score_basis": "event_driven_v3",
+  "trade_score_breakdown": {
+    "evidence": 14,
+    "impact": 20,
+    "specificity": 15,
+    "timing": 10,
+    "expression": 7,
+    "corroboration": 10,
+    "learning_adjustment": 0
+  },
+  "trade_readiness": "needs_data",
+  "missing_checks": [
+    "live liquidity",
+    "dated catalyst",
+    "live price, liquidity, and consensus"
+  ],
+  "learning": {
+    "resolved": 0,
+    "positive": 0,
+    "negative": 0,
+    "neutral": 0,
+    "adjustment": 0,
+    "basis": "not_enough_outcomes",
+    "evidenceIds": []
+  },
+  "priced_in": "room",
+  "thesis_type": "company_specific",
+  "origin_type": "wire",
+  "source_themes": [],
+  "source_event_ids": [
+    "EVT-a7a75757e75f",
+    "EVT-0771581073d2",
+    "EVT-f9c2c0c84420"
+  ],
+  "primary_source_event_id": "EVT-a7a75757e75f",
+  "source_headlines": [
+    "Reckitt Settles Most Baby Formula Claims for Up to $425 Million",
+    "Reckitt agrees to pay $425m to settle 15,000 baby formula cases in the US",
+    "Reckitt Benckiser to Pay Up to $425 Million to Settle Baby-Formula Lawsuits"
+  ],
+  "source_headline": "Reckitt Settles Most Baby Formula Claims for Up to $425 Million",
+  "source_url": "https://www.bloomberg.com/news/articles/2026-12-30/reckitt-settles-most-baby-formula-claims-for-up-to-425-million",
+  "source_name": "Bloomberg",
+  "materiality_max": 100,
+  "newest_source_at": "2026-12-30T10:03:00Z",
+  "prior_coverage": {
+    "has_run": false,
+    "latest_run": null,
+    "latest_decision": null,
+    "data_pool_present": false
+  },
+  "surfaced_at": "2026-12-30T10:35:21Z",
+  "updated_at": "2026-12-30T10:35:21Z",
+  "decay_at": "2026-12-31T22:03:00Z",
+  "status": "live",
+  "promoted_signal_id": null
+}
