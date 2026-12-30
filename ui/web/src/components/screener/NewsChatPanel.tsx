@@ -10,9 +10,9 @@ import { ChatErrorNotice } from '../ChatPanel'
 import { ChatModelMenu } from '../chat/ChatModelMenu'
 
 const WINDOWS: { id: NewsChatWindow; label: string; intro: string; help: string }[] = [
-  { id: '24h', label: '24H', intro: 'the last 24 hours', help: 'News from the last 24 hours. Older news is used only to test what is new.' },
-  { id: '7d', label: '7D', intro: 'the last 7 days', help: 'News from the last 7 days. Older news is used to test if a theme is lasting.' },
-  { id: 'history', label: 'History', intro: 'all saved history', help: 'Search all saved news.' },
+  { id: '24h', label: '24H', intro: 'the last 24 hours', help: 'News from the last 24 hours' },
+  { id: '7d', label: '7D', intro: 'the last 7 days', help: 'News from the last 7 days' },
+  { id: 'history', label: 'History', intro: 'all saved history', help: 'All saved news' },
 ]
 
 const STARTERS = [

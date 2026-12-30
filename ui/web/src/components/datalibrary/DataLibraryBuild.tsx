@@ -99,7 +99,7 @@ function CandidateCard({ feed, existingConnector, canBuild, state, onBuild, onOp
       {feed.why && <div className="datalib__why">{feed.why}</div>}
       <div className="datalib__candactions">
         {!v.buildable ? (
-          <span className="datalib__fine">No durable feed can be built for this one — it needs a login, is paywalled with no API, or has no stable address.</span>
+          <span className="datalib__fine">No durable feed can be built for this one: it needs a login, is paywalled with no API, or has no stable address.</span>
         ) : state !== 'idle' ? (
           <span className="datalib__fine">{state === 'sent' ? 'sent to the build engine ✓' : 'building…'}</span>
         ) : existingId ? (
@@ -179,8 +179,7 @@ function BuildTracker({ build, pipelines, onDismiss }: { build: TrackedBuild; pi
       {build.prUrl && <a className="datalib__prlink" href={build.prUrl} target="_blank" rel="noreferrer">Review the pull request ↗</a>}
       {build.outcome === 'pr_open' && !wiredHealthy && (
         <div className="datalib__fine">
-          The code is written and tested, and the pull request is open. The feed starts filling the pool once that
-          merges and the fetcher runs — this card turns green by itself when it does.
+          The pull request is open. The feed starts filling the pool once it merges.
         </div>
       )}
     </div>
@@ -350,7 +349,7 @@ export function DataLibraryBuild({ pipelines, recommended, canScan, canBuild, fo
       <div className="datalib__discover">
         <div className="datalib__dishead"><span className="datalib__distitle">Find more data feeds</span></div>
         <div className="datalib__fine">
-          Searching for feeds is admin-only on this server. Automatic connector coding is not available from this session. Everything above is still a live read.
+          Searching for feeds is admin-only on this server.
         </div>
       </div>
     )
@@ -375,8 +374,7 @@ export function DataLibraryBuild({ pipelines, recommended, canScan, canBuild, fo
         <div className="datalib__dishead">
           <span className="datalib__distitle">Find more data feeds</span>
           <span className="datalib__fine">
-            pick a company or commodity — a read-only agent searches the open web for the primary sources worth wiring,
-            ranked against what the runs said is missing and what is already here
+            pick a company or commodity
           </span>
         </div>
         {!canBuild && <div className="datalib__fine">{AUTOMATIC_CONNECTOR_CODING_UNAVAILABLE}</div>}
@@ -400,8 +398,8 @@ export function DataLibraryBuild({ pipelines, recommended, canScan, canBuild, fo
         {subject.trim() && !searching && (
           <div className="datalib__fine">
             {openNeedsFor > 0
-              ? `${openNeedsFor} open data need${openNeedsFor === 1 ? '' : 's'} recorded for ${subject.trim().toUpperCase()} — the search is ranked against ${openNeedsFor === 1 ? 'it' : 'them'} first.`
-              : `No open data needs recorded for ${subject.trim().toUpperCase()} yet — the search will judge relevance from the subject itself.`}
+              ? `${openNeedsFor} open data need${openNeedsFor === 1 ? '' : 's'} recorded for ${subject.trim().toUpperCase()}`
+              : `No open data needs recorded for ${subject.trim().toUpperCase()} yet`}
           </div>
         )}
 
@@ -426,8 +424,7 @@ export function DataLibraryBuild({ pipelines, recommended, canScan, canBuild, fo
         )}
         {!searching && !searchError && searchedFor && found.length === 0 && (
           <div className="datalib__fine">
-            Nothing worth wiring came back for {searchedFor}. That is a real answer, not a failure — the sources it
-            checked were behind logins, had no stable address, or duplicated a feed already here.
+            Nothing worth wiring came back for {searchedFor}.
           </div>
         )}
       </div>

@@ -438,7 +438,7 @@ export function ActivityHistory({ onLoaded }: { onLoaded?: (s: { runCount: numbe
           <div className="activity__body">
             {error && <div className="bideas__fetch bideas__fetch--bad" role="status">Could not refresh activity. {data ? 'Showing the last loaded runs.' : 'Run history is unavailable.'}<button type="button" onClick={() => void load()}>Retry</button></div>}
             {rows.length === 0 && !loading && !error ? (
-              <div className="activity__empty">{anyFilter ? 'No runs match these filters.' : 'No runs recorded yet. Launch an orb, a module, or a full run and it will appear here.'}</div>
+              <div className="activity__empty">{anyFilter ? 'No runs match these filters.' : 'No runs recorded yet.'}</div>
             ) : (
               <table className="atable">
                 <thead>

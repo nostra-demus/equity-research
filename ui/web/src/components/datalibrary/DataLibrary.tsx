@@ -232,7 +232,6 @@ function PipelineDetail({ p, poolAvailable }: { p: PipelineEntry; poolAvailable:
                   <td>source type · tier</td>
                   <td>
                     {p.sourceType} · tier {p.tier} {p.tierCorrected && <span className="chip datalib__chip--corr" title="the manifest declared a more-trusted tier than its source_type earns — served clamped">tier corrected</span>}
-                    <div className="datalib__fine">every file this pipeline writes carries a .source.json sidecar; the pool gate clamps any self-declared tier to the ceiling its source_type earns</div>
                   </td>
                 </tr>
                 {p.license && <tr><td>license</td><td>{p.license}</td></tr>}
@@ -441,7 +440,6 @@ export function DataLibrary() {
       <div className="pipeline__head">
         <div className="pipeline__titlewrap">
           <div className="pipeline__title">Data</div>
-          <div className="pipeline__sub">See what is arriving, what needs attention, and what is still missing.</div>
         </div>
         <div className="pipeline__tools">
           <button className={`btn btn--ghost pipeline__refresh${spin ? ' is-spinning' : ''}`} onClick={doRefresh} title="Re-read the connector registry, pool freshness and fetch health">↻</button>
@@ -498,8 +496,7 @@ export function DataLibrary() {
                   <div className="bookempty">
                     <div className="bookempty__title">No feeds wired yet</div>
                     <div className="bookempty__body">
-                      nothing under .claude/connectors/ on this engine — a feed is a connector folder with a connector.json manifest and a fetch.py.
-                      {canBuild ? ' Find a source below and the isolated builder can implement it.' : ' Find a primary source below, then implement it through the manual branch and pull-request workflow.'}
+                      {canBuild ? 'Find a source below and the builder can implement it.' : 'Find a primary source below, then implement it through a pull request.'}
                     </div>
                   </div>
                 )}
@@ -508,7 +505,6 @@ export function DataLibrary() {
                   <>
                     <div className="datalib__sechead">
                       Missing data
-                      <span className="datalib__fine">— the runs said these would sharpen a call, and no current, usable feed closes them yet</span>
                     </div>
                     {recs.length > 0 ? (
                       <div className="datalib__list">
@@ -519,7 +515,7 @@ export function DataLibrary() {
                       </div>
                     ) : recommended.length === 0 ? (
                       <div className="bookempty bookempty--slim">
-                        <div className="bookempty__body">No unmet data needs — every gap a run surfaced is either wired or can only be closed by a filing.</div>
+                        <div className="bookempty__body">No unmet data needs.</div>
                       </div>
                     ) : null}
                   </>

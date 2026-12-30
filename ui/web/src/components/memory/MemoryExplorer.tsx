@@ -292,7 +292,6 @@ export function MemoryExplorer() {
       <div className="pipeline__head memory__head">
         <div className="pipeline__titlewrap">
           <div className="pipeline__title" id={titleId}>Memory</div>
-          <div className="pipeline__sub">What we concluded before, when, and why.</div>
         </div>
         <div className="pipeline__tools">
           <button className={`btn btn--ghost pipeline__refresh${refreshing ? ' is-spinning' : ''}`} disabled={refreshing} onClick={() => void load(true)} title="Refresh memory" aria-label="Refresh memory">↻</button>

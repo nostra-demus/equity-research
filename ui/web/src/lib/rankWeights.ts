@@ -45,11 +45,12 @@ const FRESH_ROWS: { id: string; label: string }[] = [
 ]
 
 // One editable section of the panel. `group` keys into RankWeights; `rows` are the points knobs in
-// display order, each with a plain label + (optional) one-line meaning reused from the existing vocab.
+// display order, each with a plain label + (optional) one-line meaning reused from the existing vocab. A
+// section's `hint` is only a fact that changes what a slider does; its title already says what it is.
 export interface WeightSection {
   group: 'source_tier' | 'scope' | 'event' | 'size' | 'recency'
   title: string
-  hint: string
+  hint?: string
   rows: { id: string; label: string; meaning?: string }[]
 }
 
@@ -57,31 +58,28 @@ export const WEIGHT_SECTIONS: WeightSection[] = [
   {
     group: 'source_tier',
     title: 'Where it came from',
-    hint: 'Points added for how trustworthy the source is (a filing beats a rumour).',
     rows: Object.keys(DEFAULT_RANK_WEIGHTS.source_tier).map((id) => ({ id, label: SOURCE_TIERS[id as keyof typeof SOURCE_TIERS]?.label ?? id, meaning: SOURCE_TIERS[id as keyof typeof SOURCE_TIERS]?.meaning })),
   },
   {
     group: 'scope',
     title: 'How specific it is',
-    hint: 'Points for how investable it is — one named company beats an economy-wide read.',
     rows: Object.keys(DEFAULT_RANK_WEIGHTS.scope).map((id) => ({ id, label: SCOPES[id as keyof typeof SCOPES]?.label ?? id, meaning: SCOPES[id as keyof typeof SCOPES]?.meaning })),
   },
   {
     group: 'event',
     title: 'What kind of event',
-    hint: 'Points for the biggest event in the headline (only the strongest one counts).',
+    hint: 'Only the strongest event in the headline counts',
     rows: Object.keys(DEFAULT_RANK_WEIGHTS.event).map((id) => ({ id, label: plainTheme(id) })),
   },
   {
     group: 'size',
     title: 'Company size',
-    hint: 'Points for how big — and so how liquid / investable — the company is.',
     rows: Object.keys(DEFAULT_RANK_WEIGHTS.size).map((id) => ({ id, label: plainSize(id) })),
   },
   {
     group: 'recency',
     title: 'How fresh it is',
-    hint: 'Points for newness. Tuning these only affects items scored from now on.',
+    hint: 'Affects items scored from now on',
     rows: FRESH_ROWS,
   },
 ]

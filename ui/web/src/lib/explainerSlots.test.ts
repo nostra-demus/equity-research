@@ -24,6 +24,9 @@ const RETIRED: Record<string, string> = {
   newschat__rule: 'the news chat: no rule line under the input',
   newscheck__sub: '"Check a news event": the form starts at its field',
   'dneed__filing-copy': 'the data requests panel: the tooltip of "Add filing"',
+  dpipe__sub: 'the data pipeline panel: the title is enough',
+  diag__sub: 'the news scanner panel: the title is enough',
+  review__sub: 'batch review: each button already shows its own keyboard letter',
 }
 
 assert.ok(files.length > 150, 'the components and stylesheets were found and read')
