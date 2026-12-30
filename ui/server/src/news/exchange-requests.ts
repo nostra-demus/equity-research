@@ -20,10 +20,10 @@ let logging: string | null = null
 
 /** Write down every request to these exchanges from now on. Called once by whichever process runs the scanner. */
 export function logExchangeRequests(stateDir: string): void {
-  const file = path.join(stateDir, FILE)
   const write = (line: Line) => {
     try {
-      fs.mkdirSync(stateDir, { recursive: true })
+      const file = path.join(logging!, FILE)
+      fs.mkdirSync(logging!, { recursive: true })
       if (fs.existsSync(file) && fs.statSync(file).size > MAX_BYTES) {
         const kept = fs.readFileSync(file, 'utf8').slice(-MAX_BYTES / 2)
         fs.writeFileSync(file, kept.slice(kept.indexOf('\n') + 1))

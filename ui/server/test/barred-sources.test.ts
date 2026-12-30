@@ -144,6 +144,12 @@ await check('a feed that leads to a page is not followed there, and every real r
     assert.equal(row.requests, 1)
     assert.deepEqual(report.exchange_requests.requests.filter((r) => !r.published_feed).map((r) => r.host + r.path).sort(), ['www.hkexnews.hk/content/RSS/Good.xml', 'www.nseindia.in/companies-listing/filings'])
     assert.deepEqual(readExchangeRequests(state, feedUrls, new Date(Date.now() + 25 * 3_600_000)), { since: null, requests: [] }, 'an hour without a line is not a zero')
+
+    // A second start with another folder counts there.
+    const other = tmp()
+    logExchangeRequests(other)
+    await (await fetch(`http://www.nseindia.in:${port}/again`)).text()
+    assert.deepEqual([readExchangeRequests(other, []).requests.map((r) => r.path), readExchangeRequests(state, []).requests.some((r) => r.path === '/again')], [['/again'], false])
   } finally { (dns as any).lookup = lookup; server.close() }
   assert.deepEqual(readExchangeRequests(tmp(), []), { since: null, requests: [] }, 'not counting is told apart from zero')
 })

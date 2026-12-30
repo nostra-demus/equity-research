@@ -435,11 +435,11 @@ export async function fetchFeed(url: string, init: RequestInit, fetchFn: typeof 
     const res = await fetchFn(at.href, { ...init, redirect: 'manual' })
     const to = [301, 302, 303, 307, 308].includes(res.status) ? res.headers.get('location') : null
     if (!to) return res
+    await res.body?.cancel().catch(() => {})
     const next = new URL(to, at)
     if (!/^https?:$/.test(next.protocol)) throw new Error('redirect to an address that is not a web page')
     const bars = barsPrograms(next.hostname)
     if (bars && (bars !== barsPrograms(at.hostname) || next.pathname !== at.pathname)) throw new Error(`redirect to a page of ${next.hostname}, which forbids programs`)
-    await res.body?.cancel().catch(() => {})
     at = next
   }
   throw new Error('too many redirects')
