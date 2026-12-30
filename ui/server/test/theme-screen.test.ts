@@ -228,8 +228,8 @@ const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => b
   assert.deepEqual([dear.groups[0].not_known, dear.groups[1].not_known, tickers(dear, 1)], ['US-listed companies not known: no price to sales', undefined, ['AAA', 'BBB']], 'an empty row says why')
   // One that also trades at home has the number from there, which says nothing about the others.
   const abroad: HomeCompany = { ticker: '9999.TW', us_ticker: 'BBB', name: 'Beta', industry: 'Semiconductors', country: 'Taiwan', exchange: 'TWSE', sources: {}, market_cap_musd: 5000, sales_musd: 900, sales_growth_pct: null, return_pct: null, return_basis: 'capital', gross_margin_pct: null, trailing_pe: 20, loss_making: false, net_margin_pct: 5, price_to_sales: 16 }
-  const mixed = buildThemeScreen(theme(), map([{ side: 'beneficiary', sub_sector: 'Grid makers', industries: ['Semiconductors'], where: { min_price_to_sales: 15 } }, { side: 'harmed', sub_sector: 'Power users', industries: ['Copper'] }, { side: 'beneficiary', sub_sector: 'Start-ups', none_listed: 'Private companies' }]), companyFacts([bare('AAA', 'Alpha Inc'), bare('BBB', 'Beta Inc')], filings('AAA'), NOW, null, [abroad]))!
-  assert.deepEqual([tickers(mixed, 0), mixed.groups[0].not_known, 'home' in mixed.companies[0]], [['BBB'], 'US-listed companies not known: no price to sales', false])
+  const mixed = buildThemeScreen(theme(), map([{ side: 'beneficiary', sub_sector: 'Grid makers', industries: ['Semiconductors'], where: { min_price_to_sales: 15 } }, { side: 'harmed', sub_sector: 'Power users', industries: ['Copper'] }, { side: 'beneficiary', sub_sector: 'Start-ups', none_listed: 'Private companies' }]), companyFacts([bare('AAA', 'Alpha Inc'), bare('BBB', 'Beta Inc')], filings('AAA'), NOW, null, [abroad, { ...abroad, ticker: 'CCC.TW', us_ticker: undefined }]))!
+  assert.deepEqual([tickers(mixed, 0), mixed.groups[0].not_known, mixed.companies.some((c) => 'home' in c)], [['CCC.TW'], 'US-listed companies not known: no price to sales', false])
   // The long-term part of the debt can only be too low: over the level it is an answer, under it the row says what it stands on.
   const owing = (min_debt_to_equity: number) => { const built = buildThemeScreen(theme(), map([{ side: 'beneficiary', sub_sector: 'Grid makers', industries: ['Semiconductors'], where: { min_debt_to_equity } }, { side: 'harmed', sub_sector: 'Power users', industries: ['Copper'] }, { side: 'beneficiary', sub_sector: 'Start-ups', none_listed: 'Private companies' }]), closed)!; return [tickers(built, 0), built.groups[0].not_known] }
   const part = 'US-listed companies by long-term debt alone, so some can be missing'
@@ -297,13 +297,17 @@ const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => b
   const hon = facts.get('2317.TW')!
   assert.deepEqual([hon.sales_rank, hon.industry_size, facts.get('APH')!.sales_rank], [1, 2, 2], 'one industry, ranked across markets')
   assert.deepEqual([hon.covered, hon.trailing_pe, hon.forward_pe, hon.pe_vs_peers_pct, hon.red_flags, hon.price_change_1y_pct], [true, 13.5, null, null, null, null], 'what its exchange does not publish is not known')
-  // Its US line without numbers of its own takes the ones from home, each with its source, and keeps what it has.
+  // Its US line without accounts of its own takes the ones from home, each with its source, and keeps what it has. What turns
+  // on the price of the share at home belongs to that share.
   const adr = company('TSM', 'Taiwan Semiconductor Manufacturing ADR', 'Semiconductors', { averageVolume: null as unknown as number }, { country: 'Taiwan' })
   const more = { from: 'twse' as const, at: '2026-12-29', values: { dividend: 1.4, debt: 0.2 } }
   const tsmc = home('2330.TW', 'TSMC', { industry: 'Semiconductors', us_ticker: 'TSM', more, sources: { size: { from: 'twse', at: '2026-12-29' }, return: { from: 'twse', at: '2026-09-30' }, earnings: { from: 'twse', at: '2026-12-29' } } })
   const f = companyFacts([adr, company('NVDA', 'Nvidia Corp', 'Semiconductors', { marketCap: 4e6, PS: 20 })], null, Date.parse(AT), null, [tsmc]).get('TSM')!
-  assert.deepEqual([f.ticker, f.market_cap_musd, f.return_pct, f.trailing_pe, f.price_to_sales, f.debt_to_equity, f.more, f.sales_rank], ['TSM', 97_000, 9.3, 13.5, 0.4, 0.2, more, 1])
-  assert.deepEqual([f.sources.size?.from, f.sources.return?.from, f.sources.earnings?.from], ['twse', 'twse', 'twse'])
+  assert.deepEqual([f.ticker, f.market_cap_musd, f.return_pct, f.debt_to_equity, f.sales_rank, f.trailing_pe, f.price_to_sales, f.more], ['TSM', 97_000, 9.3, 0.2, 1, null, null, null])
+  assert.deepEqual([f.sources.size?.from, f.sources.return?.from, f.sources.earnings], ['twse', 'twse', undefined])
+  // With its own accounts at the SEC, a gap in them stays a gap: the link beside its numbers opens that filing.
+  const own = companyFacts([adr], { version: 2, retrieved_at: AT, newest_end: '2026-09-30', companies: { TSM: { accounts: { end: '2026-09-30', url: 'https://www.sec.gov/a', sales: 4e8 } } } }, Date.parse(AT), null, [tsmc]).get('TSM')!
+  assert.deepEqual([own.gross_margin_pct, own.sources.margin, own.filing!.url], [null, undefined, 'https://www.sec.gov/a'])
   assert.deepEqual([facts.get('TSM')!.market_cap_musd, facts.get('TSM')!.sources.size?.from], [1_600_000, 'finviz'], 'a number it has is not replaced')
   const grid = map([{ side: 'beneficiary', sub_sector: 'Grid makers', industries: ['Electronic Components'], where: { countries: ['Taiwan'] } }, { side: 'harmed', sub_sector: 'Power users', industries: ['Copper'] }, { side: 'beneficiary', sub_sector: 'Start-ups', none_listed: 'Private' }])
   const named = (exchange: string, ticker = '2317') => theme({ companies: [{ name: 'Foxconn', ticker, exchange, side: 'beneficiary', sector: 'Industrials', sub_sector: 'Grid makers' }] as unknown as InvestorTheme['companies'] })

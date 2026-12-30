@@ -252,19 +252,21 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
     // Two banks can file two different lines as their sales, so their own filings give no place in the industry.
     return { tickers: group.map((r) => r.ticker), industry, sales: financial && sources.sales?.from === 'filing' ? null : sales, facts }
   })
-  // A company in both lists is there once, as its US line, and its home ticker finds that one. Many of them file no
-  // accounts the SEC counts together, so what that line has no number for comes from home, with its source.
+  // A company in both lists is there once, as its US line, and its home ticker finds that one. Many of them file no accounts
+  // the SEC counts together. Theirs then come from home, with their source. What turns on a share price does not: the share
+  // at home is another instrument, with a price of its own. The whole company's size is the same either way.
   const inUs = new Map(listed.flatMap((b) => b.tickers.map((ticker) => [ticker, b] as const)))
   for (const c of home) {
     const b = c.us_ticker ? inUs.get(c.us_ticker) : undefined
     if (!b) continue
-    b.tickers.push(c.ticker); b.sales ??= c.sales_musd
+    b.tickers.push(c.ticker)
     const f = b.facts; f.home = true
+    if (f.filing) continue // its own accounts at the SEC stand alone: one company, one report behind its numbers
     if (f.return_pct === null) f.return_basis = c.return_basis
-    if (f.forward_pe === null && f.trailing_pe === null && !f.loss_making) { f.trailing_pe = c.trailing_pe; f.loss_making = c.loss_making; if (c.sources.earnings) f.sources.earnings = c.sources.earnings }
     if (f.debt_to_equity === null && c.more?.values.debt !== undefined) { f.debt_to_equity = c.more.values.debt; delete f.long_debt_only }
     for (const [key, source] of HOME_FILLS) if (f[key] === null && c[key] !== null) { f[key] = c[key]; if (source && c.sources[source]) f.sources[source] = c.sources[source] }
-    f.net_margin_pct ??= c.net_margin_pct; f.price_to_sales ??= c.price_to_sales; f.more ??= c.more ?? null; f.filing ??= c.filing ?? null
+    b.sales ??= f.sales_musd
+    f.net_margin_pct ??= c.net_margin_pct; f.filing = c.filing ?? null
   }
   const base = [...listed, ...home.filter((c) => !c.us_ticker || !inUs.has(c.us_ticker)).map(({ us_ticker: _us, ...c }) =>
     ({ tickers: [c.ticker], industry: c.industry, sales: c.sales_musd, facts: { ...NOTHING, ...c, index: null, covered: true, home: true as const, debt_to_equity: c.more?.values.debt ?? null } satisfies Facts as Facts }))]

@@ -153,16 +153,16 @@ const Close = ({ onClose }: { onClose: () => void }) => (
 function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
   swarmId: string; theme: InvestorTheme; data: Loaded; open: boolean; full: boolean; setOpen: (v: boolean) => void; setFull: (v: boolean) => void
 }) {
-  const settingsKey = `screening.framework.${swarmId}`; const closedKey = `${settingsKey}.closed`
+  const settingsKey = `screening.framework.${swarmId}`; const strictKey = `${settingsKey}.strict`
   const picksKey = `screening.sectors.${swarmId}.${theme.theme_id}`
   const undoKey = `screening.undo.${swarmId}`
   const markets = data.scope.home.flatMap((h) => (h.companies === null ? [] : [h.market]))
   const waiting = data.scope.home.flatMap((h) => (h.companies === null ? [h.market] : []))
   const [settings, setSettingsState] = useState<Settings>(() => {
     const kept = readSettings(store.read(settingsKey))
-    if (!data.scope.stopped || store.read(closedKey)) return kept
+    if (store.read(strictKey)) return kept
     const next = keepUnknown(kept)
-    store.write(settingsKey, next); store.write(closedKey, true)
+    store.write(settingsKey, next); store.write(strictKey, true)
     return next
   })
   const [picks, setPicksState] = useState<Picks>(() => readPicks(store.read(picksKey), data.groups))
@@ -232,7 +232,7 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
 
   /** Without the news its filters say nothing, and a row of "not known" would read as a result. */
   const quiet = data.news.state === 'read' ? '' : NEWS_STATE[data.news.state]
-  const kept = (s: Stage) => (quiet && s.setting !== null && NEWS_STEPS.has(s.id) ? quiet : s.id === 'sector' ? s.unknown && `incl. ${count(s.unknown)} supplier${s.unknown === 1 ? '' : 's'}` : s.unknownOut ? `${count(s.unknownOut)} not known left out` : s.unknown && `incl. ${count(s.unknown)} not known`) || ''
+  const kept = (s: Stage) => (quiet && s.setting !== null && NEWS_STEPS.has(s.id) ? quiet : s.id === 'sector' ? s.unknown && `incl. ${count(s.unknown)} supplier${s.unknown === 1 ? '' : 's'}` : [s.unknown && `incl. ${count(s.unknown)} not known`, s.unknownOut && `${count(s.unknownOut)} not known left out`].filter(Boolean).join(', ')) || ''
   const rowsOf = (picked: (s: Stage) => boolean) => stages.map((s, i) => {
     if (!picked(s)) return null
     const tested = STEPS.find((x) => x.id === s.id)
@@ -266,7 +266,7 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
       {choices.length > 0 && (
         <div className="screen__add">
           <button type="button" className="screen__addbtn" aria-expanded={adding} onClick={() => setAdding(!adding)}><span aria-hidden>{adding ? '−' : '+'}</span>Add a filter</button>
-          {adding && <dl>{choices.map(({ group, steps }) => <div key={group}><dt>{group}</dt><dd>{steps.map((s) => <button key={s.id} type="button" title={`${s.rule.measure}. ${noteOf(s, settings)}`} onClick={() => { setSettings(addStep(settings, s, data.scope.stopped)); setAdding(false); setAt(s.id); setSide('left') }}>{s.label}</button>)}</dd></div>)}</dl>}
+          {adding && <dl>{choices.map(({ group, steps }) => <div key={group}><dt>{group}</dt><dd>{steps.map((s) => <button key={s.id} type="button" title={`${s.rule.measure}. ${noteOf(s, settings)}`} onClick={() => { setSettings(addStep(settings, s)); setAdding(false); setAt(s.id); setSide('left') }}>{s.label}</button>)}</dd></div>)}</dl>}
         </div>
       )}
     </>

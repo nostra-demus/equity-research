@@ -283,11 +283,13 @@ assert.ok(STEPS.every((s) => s.rule.measure && s.rule.source && s.rule.gap && (s
   assert.equal(scorecard(small, only).marks.length, 11); assert.equal(scorecard(small, off()).marks.length, 10)
   // An empty dividend nearly always means that none is paid, so this one starts without them.
   const more = (values: NonNullable<ScreenCompany['more']>['values']) => ({ more: { from: 'finviz' as const, at: '2026-12-30', values } })
-  const paid = addStep(off(), stepOf('dividend')); assert.deepEqual(paid.knownOnly, ['dividend'])
-  // With its source closed an empty one says nothing, so nobody is left out for it.
-  assert.deepEqual(addStep(off(), stepOf('dividend'), true).knownOnly, []); assert.deepEqual(keepUnknown({ ...paid, knownOnly: ['moat', 'dividend'] }).knownOnly, ['moat'])
-  const pay = stage(runFunnel([co('PAYS', more({ dividend: 3.1 })), co('LESS', more({ dividend: 1 })), co('NONE')], groups, freshPicks(groups), paid), 'dividend')
-  assert.deepEqual([names(pay.left), pay.dropped, pay.unknown, pay.unknownOut], ['PAYS', 2, 0, 1])
+  const paid = addStep(off(), stepOf('dividend')); assert.deepEqual(keepUnknown({ ...paid, knownOnly: ['moat', 'dividend'] }).knownOnly, ['moat'])
+  // Without the number it is left out only where its source gives it for others. A company with no open source is not known.
+  const list = [co('PAYS', more({ dividend: 3.1 })), co('LESS', more({ dividend: 1 })), co('NONE', more({ debt: 1 })), co('SHUT'), co('ELSE', { more: { from: 'twse', at: '2026-12-30', values: { debt: 1 } } })]
+  const pay = stage(runFunnel(list, groups, freshPicks(groups), paid), 'dividend')
+  assert.deepEqual([names(pay.left), pay.dropped, pay.unknown, pay.unknownOut], ['PAYS SHUT ELSE', 2, 2, 1])
+  const strict = stage(runFunnel(list, groups, freshPicks(groups), { ...paid, knownOnly: ['dividend'] }), 'dividend')
+  assert.deepEqual([names(strict.left), strict.unknown, strict.unknownOut], ['PAYS', 0, 3])
   assert.deepEqual(answersFor(co('PAYS', more({ dividend: 3.1 })), paid).filter((a) => a.id === 'dividend').map((a) => [a.text, a.source]), [['3.1% · at the price last read', 'Finviz, read 30 Dec']])
   // Settings of a page from before these filters: they are simply not there yet.
   const old = JSON.parse(JSON.stringify(start)); delete old.flipped; old.off = old.off.filter((id: string) => !STEPS.find((s) => s.id === id)?.group)

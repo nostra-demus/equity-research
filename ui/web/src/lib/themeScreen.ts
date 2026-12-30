@@ -58,7 +58,8 @@ export interface Step {
   kinds?: Record<Verdict, string> & { keeps: string }
   /** Where the filter stands in the list of filters to add. A step without it is one of the framework's. */
   group?: string
-  /** An empty number nearly always is an answer here, so companies without one are left out from the start. */
+  /** An empty number nearly always is an answer here, so a company without one is left out where its source gives the
+   *  number for others. Where no source is open for it, it is not known like any other. */
   strict?: true
   /** The starting level. */
   usual: number
@@ -294,10 +295,9 @@ export const freshSettings = (): Settings => ({ levels: Object.fromEntries(STEPS
 /** One step switched on or off, and its level with it where one is given. */
 export const setStep = (settings: Settings, id: StepId, on: boolean, level = settings.levels[id]): Settings =>
   ({ ...settings, levels: { ...settings.levels, [id]: level }, off: STEPS.map((s) => s.id).filter((x) => (x === id ? !on : settings.off.includes(x))) })
-/** A filter put into the funnel. `closed`: the source for the US gives no numbers now, so an empty one is no answer. */
-export const addStep = (settings: Settings, step: Step, closed = false): Settings =>
-  ({ ...setStep(settings, step.id, true), knownOnly: step.strict && !closed ? [...settings.knownOnly.filter((x) => x !== step.id), step.id] : settings.knownOnly })
-/** Kept settings on the first visit after that source closed: these filters had left out who has no number by themselves. */
+/** A filter put into the funnel. */
+export const addStep = (settings: Settings, step: Step): Settings => setStep(settings, step.id, true)
+/** Settings kept from before a strict filter looked at each company's source: it had left out everyone without a number. */
 export const keepUnknown = (settings: Settings): Settings => ({ ...settings, knownOnly: settings.knownOnly.filter((id) => !STEPS.some((s) => s.id === id && s.strict)) })
 /** A filter taken out again: it leaves nothing behind. */
 export function removeStep(settings: Settings, step: Step): Settings {
@@ -425,9 +425,11 @@ export function runFunnel(companies: ScreenCompany[], groups: ScreenGroup[], pic
     if (settings.off.includes(step.id)) { push(step.id, step.label, note, null, left); continue }
     const only = settings.knownOnly.includes(step.id)
     const verdicts = left.map((c) => ({ c, v: verdictOf(step, c, settings) }))
-    const kept = verdicts.filter(({ v }) => v === 'pass' || v === 'unknown' && !only)
-    const unknown = verdicts.filter(({ v }) => v === 'unknown').length
-    push(step.id, step.label, note, levelWords(step, settings.levels[step.id], step.level && signOf(step, settings)) + (step.id === 'moat' && settings.aiProof ? ', after AI' : ''), kept.map(({ c }) => c), only ? 0 : unknown, only ? unknown : 0)
+    const gives = new Set(step.strict ? companies.flatMap((c) => (c.more && step.level!.at(c) !== null ? [c.more.from] : [])) : [])
+    const out = (c: ScreenCompany) => only || !!c.more && gives.has(c.more.from)
+    const kept = verdicts.filter(({ c, v }) => v === 'pass' || v === 'unknown' && !out(c))
+    const unknown = verdicts.filter(({ v }) => v === 'unknown'); const gone = unknown.filter(({ c }) => out(c)).length
+    push(step.id, step.label, note, levelWords(step, settings.levels[step.id], step.level && signOf(step, settings)) + (step.id === 'moat' && settings.aiProof ? ', after AI' : ''), kept.map(({ c }) => c), unknown.length - gone, gone)
   }
   return stages
 }
