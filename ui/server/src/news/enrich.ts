@@ -20,7 +20,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { BARRED_NOTE, barsPrograms, lookupSource } from './sources/approved-domains'
-import { findFeedItemById, readFeed } from './feed'
+import { readFeed } from './feed'
+import { readStory } from './archive-reads'
 import { cleanText } from './clean'
 import { storyFloor, isFilingEvent, type StoryFloorInput } from './story-floor'
 import { SEC_FORM_TOKENS, lookupSecForm, parseEdgarFilingHeadline, tidyFilerName } from './sec-forms'
@@ -609,13 +610,13 @@ function topicTokens(headline?: string, companies?: CompanyGuess[]): Set<string>
  * bucket (a US-Japan nuclear story "related" to Israel air strikes) — pure noise. When nothing clears
  * the bar we return [] and the UI says so honestly, which beats six irrelevant rows.
  */
-export function findRelatedEvents(repoRoot: string, self: { event_id: string; headline?: string; companies?: CompanyGuess[]; event_types?: string[]; scope?: string }, now: () => Date = () => new Date()): RelatedEvent[] {
+export function findRelatedEvents(repoRoot: string, self: { event_id: string; headline?: string; companies?: CompanyGuess[]; event_types?: string[]; scope?: string }, now: () => Date = () => new Date(), recent?: ReturnType<typeof readFeed>['items']): RelatedEvent[] {
   let items: RelatedEvent[] = []
   try {
-    const feed = readFeed(repoRoot, 2, { now, maxItems: 1500 })
+    const wire = recent?.length ? recent.slice(0, 1500) : readFeed(repoRoot, 2, { now, maxItems: 1500 }).items
     const myNames = new Set((self.companies || []).map((c) => normName(c.name)).filter(Boolean))
     const myTok = topicTokens(self.headline, self.companies)
-    items = feed.items
+    items = wire
       .filter((it: any) => it.event_id !== self.event_id)
       .map((it: any) => {
         const names = (it.companies || []).map((c: any) => normName(c?.name)).filter(Boolean)
@@ -1225,8 +1226,7 @@ export async function enrichEvent(input: EnrichInput, deps: EnrichDeps): Promise
   let feedItems: ReturnType<typeof readFeed>['items'] = []
   try {
     // The recent wire — the pool the alternate-outlet and related-events lanes draw their SIBLINGS from.
-    // Archive-aware so a pruned day still contributes.
-    feedItems = readFeed(deps.repoRoot, 2, { now, maxItems: 2000, archiveDir: deps.archiveDir }).items
+    // Archive-aware so a pruned day still contributes. Both are read beside the engine: see archive-reads.ts.
     // The event's OWN record. Looking for it inside that capped recent window was the bug: the wire shows
     // matches from the whole archive, but this window holds only the newest 2,000 items of the last two
     // days — so a busy day's own mid-list events, and anything older, were never found. Everything the
@@ -1236,9 +1236,8 @@ export async function enrichEvent(input: EnrichInput, deps: EnrichDeps): Promise
     // The reader then had nothing but the headline to restate — for an item whose full text was on disk.
     // So: use the window when it has the record (free), and fall back to a targeted, budgeted, archive-
     // aware lookup when it doesn't.
-    const stored =
-      feedItems.find((it) => it.event_id === input.event_id) ||
-      findFeedItemById(deps.repoRoot, input.event_id, { now, archiveDir: deps.archiveDir, tsHint: input.ts })
+    const { recent, stored } = await readStory(input.event_id, { root: deps.repoRoot, tsHint: input.ts, archiveDir: deps.archiveDir, now: now() })
+    feedItems = recent
     if (stored) {
       dedupGroup = (stored as any).dedup_group || ''
       url = (stored.url || '').trim()
@@ -1258,7 +1257,7 @@ export async function enrichEvent(input: EnrichInput, deps: EnrichDeps): Promise
 
   // local, always-available sections first (use the reconciled companies/types)
   const prior_coverage = findPriorCoverage(deps.repoRoot, companies)
-  const related = findRelatedEvents(deps.repoRoot, { event_id: input.event_id, headline, companies, event_types, scope }, now)
+  const related = findRelatedEvents(deps.repoRoot, { event_id: input.event_id, headline, companies, event_types, scope }, now, feedItems)
 
   const result: EventEnrichment = { event_id: input.event_id, ok: true, fetched_at: nowIso, prior_coverage, related }
 

@@ -1391,7 +1391,7 @@ function readActionableThemeRows(
   const feed = unresolvedIds.size ? readFeed(repoRoot, days, {
     now: () => new Date(nowMs),
     maxItems: unresolvedIds.size,
-    predicate: (item) => unresolvedIds.has(item.event_id),
+    eventIds: unresolvedIds,
     applyActiveWeights: false,
     // A sparse evidence lookup cannot recompute the canonical story family from only the target rows.
     // Keep the ingest-time group so theme evidence still joins a wire publisher copy of the same story.

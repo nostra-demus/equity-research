@@ -43,12 +43,12 @@ import {
   type RunProviderSelection,
 } from './launcher'
 import { newsBus } from './news/bus'
-import { readFeed, searchFeed, applyActiveWeightsTo, type SearchCursor } from './news/feed'
+import { applyActiveWeightsTo, type SearchCursor } from './news/feed'
+import { readWindow, searchArchive } from './news/archive-reads'
 import { getPulse } from './news/commodity-pulse'
 import { callVsLive, getQuotes, resolveUnits, symbolCandidates } from './news/equity-quote'
 import { getCalendar } from './news/events-calendar'
-import type { FeedItem } from './news/types'
-import { matchesFeedFilters, parseFeedFilterQuery, explainFeedFilterMatch, hasAnyFilter, type FeedFilterQuery } from './news/feed-filter'
+import { parseFeedFilterQuery, explainFeedFilterMatch, type FeedFilterQuery } from './news/feed-filter'
 import { computeFacetsAsync, warmFacets } from './news/facets-service'
 import { searchSymbolsEnriched } from './news/symbology'
 import { fetchCnbcRows } from './news/cnbc-quote'
@@ -83,6 +83,7 @@ import {
 } from './news/ideas/ideas-store'
 import { auditInboxAction, hideSignal, moveThesis, MOVE_TARGETS, SIGNAL_ACTIONS } from './screener-actions'
 import { markIdeasPublicationPending } from './news/ideas/ideas-publisher'
+import { enginePauses, startEnginePauses } from './engine-pauses'
 import { appendFeedbackRoute, FEEDBACK_TYPES, readAllFeedback, submitFeedback, summarizeFeedback, undoFeedback } from './screener-feedback'
 import { FEEDBACK_MAX_IMAGES, type FeedbackCategory, type FeedbackItemRecord, appendFeedbackEvent, foldFeedback, isFeedbackId, itemDir, newFeedbackId, readAllFeedback as readAllCockpitFeedback, saveFeedbackImage, writeFeedbackItem } from './feedback-store'
 import { dryRunFeedbackDispatch, startFeedbackDispatch } from './feedback-dispatch'
@@ -398,6 +399,7 @@ app.get('/api/health', async (_req, reply) => {
     repoRoot: REPO_ROOT,
     // When this process started, so that a page that failed for a moment can be held against a restart.
     startedAt: new Date(nodePerformance.timeOrigin).toISOString(),
+    pauses: enginePauses(),
     deploymentPending: providerDeployPending(STATE_DIR),
     deployment: await readDeploymentStatus(STATE_DIR),
     // Sealed publications the startup recovery pass could not publish (count only: no run identity).
@@ -7113,9 +7115,7 @@ app.get('/api/news/feed', async (req) => {
   const q = req.query as any
   const days = Math.min(370, Math.max(1, Math.floor(Number(q?.days) || 2))) // 'all' → the client sends 370
   const maxItems = days <= 2 ? 1000 : 6000 // deep windows return the newest 6k items in range (readFeed early-stops)
-  const filters = parseFeedFilterQuery(q || {})
-  const predicate = hasAnyFilter(filters) ? (it: FeedItem) => matchesFeedFilters(it, filters) : undefined
-  return readFeed(REPO_ROOT, days, { maxItems, archiveDir: NEWS.newsArchiveDir, predicate }) // read pruned days from the Drive archive
+  return readWindow(days, parseFeedFilterQuery(q || {}), maxItems) // reads pruned days from the Drive archive
 })
 
 // ARCHIVE SEARCH — filter the WHOLE since-inception archive, not just the loaded window. Unlike /feed
@@ -7149,10 +7149,7 @@ app.get('/api/news/search', { config: { rateLimit: { max: 600, timeWindow: '1 mi
     cursor.scanShard = cursorShard
     cursor.scanLine = cursorLine
   }
-  const snap = searchFeed(REPO_ROOT, {
-    predicate: (it) => matchesFeedFilters(it, filters),
-    archiveDir: NEWS.newsArchiveDir, limit, cursor, fromDate: from, toDate: to,
-  })
+  const snap = await searchArchive(filters, { limit, cursor, fromDate: from, toDate: to })
   return { items: snap.items, nextCursor: snap.nextCursor, scannedThroughDate: snap.scannedThroughDate, exhausted: snap.exhausted }
 })
 
@@ -8448,6 +8445,7 @@ async function start() {
     const graphs = warmSwarmGraphs()
     logExchangeRequests(STATE_DIR) // before the readers start, which is part of listen()
     await app.listen({ host: HOST, port: PORT })
+    startEnginePauses(STATE_DIR)
     return graphs
   })
   .then(async (graphs) => {
