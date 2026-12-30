@@ -18,7 +18,7 @@ const supplier = theme.sectors.length
 
 const FILED = { from: 'filing' as const, at: '2026-09-30', agrees: true }
 const READ = { from: 'finviz' as const, at: '2026-12-30' }
-const BOTH: ScreenCompany['sources'] = { size: { ...READ, agrees: true }, sales: { ...READ, agrees: true }, growth: FILED, return: FILED, margin: FILED, earnings: READ, owners: READ, price: READ }
+const BOTH: ScreenCompany['sources'] = { size: { ...READ, agrees: true }, sales: { ...READ, agrees: true }, growth: FILED, return: FILED, margin: FILED, earnings: READ, owners: { ...READ, agrees: true, other: 66, other_at: '2026-09-30' }, price: { ...READ, agrees: true, other: 21, other_at: '2026-12-30' } }
 const co = (ticker: string, extra: Partial<ScreenCompany> = {}): ScreenCompany => ({
   ticker, name: `${ticker} Works`, industry: 'Electrical Equipment & Parts', country: 'USA', exchange: 'NYSE', index: null, groups: [gains], named: false, covered: true, sources: BOTH, filing: { end: '2026-09-30', url: 'https://www.sec.gov/Archives/edgar/data/3/4/' }, market_cap_musd: 8000, sales_musd: 2000, return_pct: 20, return_basis: 'capital', gross_margin_pct: 40,
   sales_rank: 3, sales_share_pct: 9, industry_size: 24, forward_pe: 18, trailing_pe: null, loss_making: false, pe_vs_peers_pct: -10, peer_pe: 20, sales_growth_pct: 15, sales_growth_5y_pct: 9, order_book: null, plant: null,
@@ -250,7 +250,7 @@ test('a company listed only in Taiwan shows what its exchange publishes, and lea
 
 test('two sources that disagree give no pass, and the Data view shows both numbers', async ({ page, context }) => {
   await page.clock.setFixedTime('2026-12-30T12:00:00Z') // how old a number is depends on the day
-  const apart = co('SPLT', { return_pct: 22, sources: { ...BOTH, return: { from: 'filing', at: '2026-09-30', agrees: false, other: 8 } } })
+  const apart = co('SPLT', { return_pct: 22, sources: { ...BOTH, return: { from: 'filing', at: '2026-09-30', agrees: false, other: 8, other_at: '2026-12-30' } } })
   await open(page, context, () => ({ json: { ...screen, companies: [...screen.companies, apart] } }))
   await expect(row(page, 'Moat')).toHaveAccessibleName('Moat, 15%+: 6 left, 1 dropped, 2 without a number')
   await panel(page).getByRole('button', { name: /^SPLT Works/ }).click()
@@ -264,11 +264,16 @@ test('two sources that disagree give no pass, and the Data view shows both numbe
   await expect(panel(page).locator('.screen__check')).toHaveCount(8)
   await expect(panel(page).getByRole('button', { name: 'Return: Two agree 6, Differ 1, No number 1' })).toHaveAttribute('aria-pressed', 'true')
   const rows = panel(page).locator('.screen__sources li')
-  await expect(rows).toHaveText(['SPLT Works SPLT22% Filing ↗, 30 Sept · 8% Finviz'])
+  await expect(rows).toHaveText(['SPLT Works SPLT22% Filing ↗, 30 Sept · 8% Finviz, 30 Dec'])
   await panel(page).getByRole('button', { name: 'No number 1', exact: true }).click()
   await expect(rows).toHaveText([/^GAPS Works/])
   await panel(page).getByRole('button', { name: /^P\/E:/ }).click()
   await expect(rows).toHaveCount(8)
+  await panel(page).getByRole('button', { name: 'Funds own: Two agree 8' }).click()
+  await expect(rows.first()).toHaveText(/70% Finviz, 30 Dec · 66% Fund reports, 30 Sept$/)
+  await panel(page).getByRole('button', { name: 'Price, 1 year: Two agree 8' }).click()
+  await expect(rows.first()).toHaveText(/\+20% Finviz, 30 Dec · \+21% SEC prices, 30 Dec$/)
+  await panel(page).getByRole('button', { name: /^Return:/ }).click()
   await data.click()
   await expect(row(page, 'Moat')).toBeVisible()
 })

@@ -1,4 +1,4 @@
-import { createDailyRead, type DailyDeps } from './daily-read'
+import { createSourceStore, type SourceDeps } from './source-store'
 import { TAIWAN_COMPANIES } from './taiwan-companies'
 import type { HomeCompany } from './theme-screen'
 import type { ScreenSource } from '../../shared/theme-screen'
@@ -6,7 +6,7 @@ import type { ScreenSource } from '../../shared/theme-screen'
 // The larger companies of the Taiwan Stock Exchange, from the files the exchange publishes itself (free, no key, Open
 // Government Data License 1.0, which asks for the exchange to be named): who is listed, prices, price to earnings and
 // to book, monthly sales, and the newest quarterly accounts. Amounts are in Taiwan dollars, and the Federal Reserve's
-// daily rates turn them into US dollars. Seven files, once a day (daily-read.ts).
+// daily rates turn them into US dollars. Seven files, once a day, asked for and kept the way the SEC's are (source-store.ts).
 
 const MOPS = 'https://mopsfin.twse.com.tw/opendata'
 const TWSE = 'https://www.twse.com.tw/exchangeReport'
@@ -16,6 +16,7 @@ export const TAIWAN_FILES = {
 } as const
 export const DOLLAR_URL = 'https://www.federalreserve.gov/releases/h10/hist/dat00_ta.htm'
 const DAY_MS = 86_400_000
+const RETRY_MS = 60 * 60_000
 const MAX_BYTES = 20 * 1024 * 1024
 /** The same floor as the US list, in millions of dollars. */
 const FLOOR_MUSD = 2000
@@ -66,11 +67,12 @@ const day = (text: string): string => {
 const monthEnd = (year: number, month: number) => new Date(Date.UTC(year, month, 0)).toISOString().slice(0, 10)
 
 const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC']
+const DAY_RATE = new RegExp(`(\\d{1,2})-(${MONTHS.join('|')})-(\\d{2})\\s+(\\d+\\.\\d+)`, 'gi')
 /** Taiwan dollars for one US dollar: the newest day for what is worth something today, the past year's middle for
  *  sales made over a year. */
 export function parseDollars(html: string, now: number): { latest: number; year: number } {
   const text = html.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ')
-  const days = [...text.matchAll(/(\d{1,2})-([A-Z]{3})-(\d{2})\s+(\d+\.\d+)/g)].map(([, d, m, y, rate]) => ({ at: Date.UTC(2000 + Number(y), MONTHS.indexOf(m), Number(d)), rate: Number(rate) })).sort((a, b) => a.at - b.at)
+  const days = [...text.matchAll(DAY_RATE)].map(([, d, m, y, rate]) => ({ at: Date.UTC(2000 + Number(y), MONTHS.indexOf(m.toUpperCase()), Number(d)), rate: Number(rate) })).sort((a, b) => a.at - b.at)
   const last = days.at(-1)
   if (!last || now - last.at > 45 * DAY_MS || !(last.rate > 0)) throw new Error('The Federal Reserve page has no recent exchange rate.')
   const past = days.filter((r) => r.at > last.at - 365 * DAY_MS)
@@ -157,12 +159,12 @@ export function taiwanCompanies(text: Record<Name, string>, dollars: { latest: n
 
 /** The exchange writes some files in UTF-8 and has written others in the older Taiwanese encoding. */
 export function decode(bytes: Uint8Array): string { try { return new TextDecoder('utf-8', { fatal: true }).decode(bytes) } catch { return new TextDecoder('big5').decode(bytes) } }
-async function fetchText(url: string, closing: AbortSignal): Promise<string> {
+export async function fetchText(url: string, closing: AbortSignal): Promise<string> {
   const response = await fetch(url, { signal: AbortSignal.any([closing, AbortSignal.timeout(60_000)]), headers: { 'User-Agent': 'company-data-reader/1.0' } })
   if (!response.ok) { await response.body?.cancel(); throw new Error(`${new URL(url).hostname} answered HTTP ${response.status}.`) }
-  const bytes = new Uint8Array(await response.arrayBuffer())
-  if (bytes.length > MAX_BYTES) throw new Error(`The file from ${new URL(url).hostname} is larger than expected.`)
-  return decode(bytes)
+  const parts: Uint8Array[] = []; let bytes = 0
+  for await (const part of response.body!) { if ((bytes += part.length) > MAX_BYTES) throw new Error(`The file from ${new URL(url).hostname} is larger than expected.`); parts.push(part) }
+  return decode(Buffer.concat(parts))
 }
 
 const valid = (value: unknown): value is TaiwanFacts => {
@@ -172,18 +174,13 @@ const valid = (value: unknown): value is TaiwanFacts => {
     && (v.full_year === null || typeof v.full_year?.year === 'number' && !!v.full_year.sales)
 }
 
-export function createTaiwanFacts(file: string, deps: DailyDeps & { fetchText?: (url: string, closing: AbortSignal) => Promise<string> } = {}) {
-  const now = deps.now ?? Date.now
-  const get = deps.fetchText ?? fetchText
-  return createDailyRead<TaiwanFacts>(file, {
-    valid, count: (f) => f.companies.length,
-    async collect(ask, saved) {
-      const text = {} as Record<Name, string>
-      for (const name of NAMES) text[name] = await ask((closing) => get(TAIWAN_FILES[name], closing))
-      const dollars = parseDollars(await ask((closing) => get(DOLLAR_URL, closing)), now())
-      const read = taiwanCompanies(text, dollars, saved?.full_year ?? null)
-      if (!read.companies.length) throw new Error('The exchange lists no company of this size.')
-      return { version: 1, retrieved_at: new Date(now()).toISOString(), ...read }
-    },
-  }, deps)
-}
+export const createTaiwanFacts = (file: string, deps: Pick<SourceDeps, 'fetchText' | 'wait' | 'now'> = {}) => createSourceStore<TaiwanFacts>(file, {
+  every: DAY_MS, retry: RETRY_MS, valid, size: (f) => f.companies.length,
+  async collect(source, now, last) {
+    const text = {} as Record<Name, string>
+    for (const name of NAMES) text[name] = await source.text(TAIWAN_FILES[name])
+    const read = taiwanCompanies(text, parseDollars(await source.text(DOLLAR_URL), now), last?.full_year ?? null)
+    if (!read.companies.length) throw new Error('The exchange lists no company of this size.')
+    return { version: 1, retrieved_at: new Date(now).toISOString(), ...read }
+  },
+}, { fetchText, ...deps })

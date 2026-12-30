@@ -158,23 +158,23 @@ const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => b
 }
 
 { // 5. Two sources. The filing goes first, Finviz fills in, and a difference is told and never averaged.
-  const NOW = Date.parse(AT); const URL = 'https://www.sec.gov/Archives/edgar/data/1/2/'
+  const NOW = Date.parse(AT); const READ = '2026-12-30'; const URL = 'https://www.sec.gov/Archives/edgar/data/1/2/'
   const year = { end: '2026-09-30', url: URL, quarter_sales: { now: 112e6, prior: 100e6 }, sales: 400e6, gross_profit: 160e6, net_income: 60e6, equity: 200e6, long_term_debt: 100e6, shares: 50e6 }
   const nv = { price: 20, marketCap: 1050, PS: 2.5, roi: 21, roe: 30, grossMargin: 40.4, salesQoQ: 12.4, forwardPE: 18, instOwn: 70, perf52w: 9 }
   const only = (numbers: Numbers, accounts: object | undefined, more: Parameters<typeof company>[4] = {}) =>
     companyFacts([company('AAA', 'Alpha Inc', 'Semiconductors', numbers, more)], accounts ? { version: 2, retrieved_at: AT, newest_end: '2026-09-30', companies: { AAA: { accounts: accounts as typeof year, exchange: 'NASDAQ' } } } : null, NOW).get('AAA')!
   const both = only(nv, year)
   assert.deepEqual([both.return_pct, both.gross_margin_pct, both.sales_growth_pct], [20, 40, 12], 'the number is the filing\u2019s, not a blend')
-  assert.deepEqual(both.sources.return, { from: 'filing', at: '2026-09-30', agrees: true, other: 21 }, 'what agrees is told too: it can still lie on the other side of a level'); assert.deepEqual(both.sources.growth, { from: 'filing', at: '2026-09-30', agrees: true, other: 12.4 })
-  assert.equal(both.market_cap_musd, 1050); assert.deepEqual(both.sources.size, { from: 'finviz', at: '2026-12-30', agrees: true, other: 1000 }, '50m shares at $20 is $1.0bn: within reach')
-  assert.equal(both.sales_musd, 420); assert.deepEqual(both.sources.sales, { from: 'finviz', at: '2026-12-30', agrees: true, other: 400 }, 'an industry is ranked on one measure')
+  assert.deepEqual(both.sources.return, { from: 'filing', at: '2026-09-30', agrees: true, other: 21, other_at: READ }, 'what agrees is told too: it can still lie on the other side of a level'); assert.deepEqual(both.sources.growth, { from: 'filing', at: '2026-09-30', agrees: true, other: 12.4, other_at: READ })
+  assert.equal(both.market_cap_musd, 1050); assert.deepEqual(both.sources.size, { from: 'finviz', at: '2026-12-30', agrees: true, other: 1000, other_at: '2026-09-30' }, '50m shares at $20 is $1.0bn: within reach')
+  assert.equal(both.sales_musd, 420); assert.deepEqual(both.sources.sales, { from: 'finviz', at: '2026-12-30', agrees: true, other: 400, other_at: '2026-09-30' }, 'an industry is ranked on one measure')
   assert.deepEqual(both.sources.earnings, { from: 'finviz', at: '2026-12-30' }, 'one source is not an agreement'); assert.deepEqual(both.filing, { end: '2026-09-30', url: URL })
   assert.deepEqual([both.sources.owners, both.sources.price], [{ from: 'finviz', at: '2026-12-30' }, { from: 'finviz', at: '2026-12-30' }])
 
   const apart = only({ ...nv, roi: 9, salesQoQ: 2, marketCap: 3000 }, year)
-  assert.equal(apart.return_pct, 20); assert.deepEqual(apart.sources.return, { from: 'filing', at: '2026-09-30', agrees: false, other: 9 })
-  assert.deepEqual(apart.sources.growth, { from: 'filing', at: '2026-09-30', agrees: false, other: 2 })
-  assert.deepEqual([apart.market_cap_musd, apart.sources.size], [3000, { from: 'finviz', at: '2026-12-30', agrees: false, other: 1000 }])
+  assert.equal(apart.return_pct, 20); assert.deepEqual(apart.sources.return, { from: 'filing', at: '2026-09-30', agrees: false, other: 9, other_at: READ })
+  assert.deepEqual(apart.sources.growth, { from: 'filing', at: '2026-09-30', agrees: false, other: 2, other_at: READ })
+  assert.deepEqual([apart.market_cap_musd, apart.sources.size], [3000, { from: 'finviz', at: '2026-12-30', agrees: false, other: 1000, other_at: '2026-09-30' }])
   assert.equal(only({ ...nv, marketCap: 3000 }, year, { country: 'Taiwan' }).sources.size!.agrees, undefined, 'a foreign share can stand for several, so its size has one source')
 
   const alone = only({}, year); assert.deepEqual([alone.return_pct, alone.sales_musd, alone.sources.return], [20, 400, { from: 'filing', at: '2026-09-30' }], 'Finviz has nothing: the filing stands')
@@ -196,13 +196,36 @@ const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => b
   const sum = only(unforecast, year); assert.deepEqual([sum.trailing_pe, sum.sources.earnings], [17.5, { from: 'filing', at: '2026-09-30' }], '$1,050m for $60m a year')
   assert.equal(only({ ...nv, PE: 14 }, year).trailing_pe, null, 'a forecast is used when there is one'); assert.equal(only({ ...unforecast }, { ...year, net_income: -5e6 }).loss_making, true); assert.equal(only({ ...unforecast }, { ...year, net_income: -5e6 }).trailing_pe, null)
   assert.equal(only(nv, year).exchange, 'NYSE', 'the SEC writes plain NYSE for its sister markets, so it only fills a gap'); assert.equal(only(nv, year, { exchange: ' ' }).exchange, 'NASDAQ')
+
+  // What the funds report, and what the SEC says the share closed at a year ago. Finviz leads on both.
+  const line = { last: ['2026-12-10', 19.5] as [string, number], year_ago: [['2025-12-24', 17], ['2025-12-31', 18.2], ['2026-01-08', 19]] as [string, number][], split: 1, funds: 35e6 }
+  const seen = (l: Partial<typeof line>, numbers: Numbers = nv, rows?: ScreenRow[], end = '2026-09-30') => companyFacts(rows ?? [company('AAA', 'Alpha Inc', 'Semiconductors', numbers, { country: 'Taiwan' })], null, NOW,
+    { version: 1, retrieved_at: AT, funds: { file: 'f', end, shares: {} }, lines: { AAA: { ...line, ...l } as typeof line } }).get('AAA')!
+  const second = seen({})
+  assert.deepEqual([second.institutions_own_pct, second.sources.owners], [70, { from: 'finviz', at: READ, agrees: true, other: 66.7, other_at: '2026-09-30' }], '35m shares at $20 of a company worth $1,050m, foreign or not')
+  assert.deepEqual([second.price_change_1y_pct, second.sources.price], [9, { from: 'finviz', at: READ, agrees: true, other: 9.9, other_at: READ }], '$18.20 to $20, on the day nearest to 52 weeks ago')
+  assert.deepEqual([seen({ funds: 20e6 }).sources.owners!.agrees, seen({}, { ...nv, perf52w: 40 }).sources.price!.agrees], [false, false], 'and a difference is told')
+  assert.equal(seen({}, { ...nv, perf52w: 200, price: 56.4 }).sources.price!.agrees, true, '+200% and +210% are nearly the same price')
+  assert.equal(seen({ funds: undefined }).sources.owners!.other, undefined); assert.equal(seen({ funds: 90e6 }).sources.owners!.other, undefined, 'more than the company has')
+  assert.equal(seen({}, nv, undefined, '2026-06-30').sources.owners!.other, undefined, 'a newer quarter is out')
+  assert.equal(seen({ year_ago: [['2025-12-20', 17]] }).sources.price!.other, undefined, 'no close near enough to the day')
+  const alone52 = seen({}, { price: 20, marketCap: 1050 }); assert.deepEqual([alone52.price_change_1y_pct, alone52.sources.price, alone52.institutions_own_pct, alone52.sources.owners], [9.9, { from: 'closes', at: READ }, 66.7, { from: 'funds', at: '2026-09-30' }], 'and the SEC fills in where Finviz has nothing')
+  // A share split two for one in October: $36.40 a year ago is $18.20 now. A jump is read the way Finviz can confirm, or not at all.
+  const halved = { year_ago: [['2025-12-31', 36.4]] as [string, number][], split: 2 }
+  assert.deepEqual([seen(halved).sources.price!.other, seen(halved, { ...nv, perf52w: -45 }).sources.price!.other], [9.9, -45.1], 'a split, or a share that lost half its price')
+  assert.deepEqual(seen(halved, { ...nv, perf52w: 60 }).sources.price, { from: 'finviz', at: READ }, 'neither: nothing is held against Finviz')
+  assert.equal(seen(halved, { price: 20, marketCap: 1050 }).price_change_1y_pct, null, 'and nothing stands in for it')
+  const since = seen({ last: ['2026-12-10', 60], year_ago: [['2025-12-31', 54.6]] }); assert.deepEqual([since.sources.price!.other, since.sources.owners!.other], [9.9, undefined], 'a split since the last file: the funds’ shares were counted before it')
+  // Two listed classes are one company here and two lines for the funds.
+  const twins = [company('AAA', 'Alpha Inc', 'Semiconductors', { ...nv, averageVolume: 9 }), company('AAB', 'Alpha Inc', 'Semiconductors', nv)]
+  assert.deepEqual([seen({}, nv, twins).sources.owners!.other, seen({}, nv, twins).sources.price!.other], [undefined, 9.9])
 }
 // 5b. A company listed only at home stands beside the US-listed ones, with what its exchange publishes and no more.
 {
   const home = (ticker: string, name: string, more: Partial<HomeCompany> = {}): HomeCompany => ({ ticker, name, industry: 'Electronic Components', country: 'Taiwan', exchange: 'TWSE', sources: { size: { from: 'twse', at: '2026-12-29' } }, market_cap_musd: 97_000, sales_musd: 230_000,
     sales_growth_pct: 41.4, return_pct: 9.3, return_basis: 'capital', gross_margin_pct: 6.1, trailing_pe: 13.5, loss_making: false, net_margin_pct: 2.4, price_to_sales: 0.4, ...more })
   const rows = [company('APH', 'Amphenol Corp', 'Electronic Components', { marketCap: 160_000, PS: 8, forwardPE: 30 }), company('TSM', 'Taiwan Semiconductor Manufacturing ADR', 'Semiconductors', { marketCap: 1_600_000 }, { country: 'Taiwan' })]
-  const facts = companyFacts(rows, null, Date.parse(AT), [home('2317.TW', 'Hon Hai'), home('2330.TW', 'TSMC', { industry: 'Semiconductors', us_ticker: 'TSM' }), home('2303.TW', 'UMC', { industry: 'Semiconductors', us_ticker: 'UMC' })])
+  const facts = companyFacts(rows, null, Date.parse(AT), null, [home('2317.TW', 'Hon Hai'), home('2330.TW', 'TSMC', { industry: 'Semiconductors', us_ticker: 'TSM' }), home('2303.TW', 'UMC', { industry: 'Semiconductors', us_ticker: 'UMC' })])
   assert.equal(facts.get('2330.TW'), facts.get('TSM'), 'a company in both lists is there once, and either ticker finds it')
   assert.ok(facts.has('2303.TW'), 'its US line is not in the list, so the home one stands')
   const hon = facts.get('2317.TW')!

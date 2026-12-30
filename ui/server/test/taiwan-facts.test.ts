@@ -6,9 +6,10 @@
 process.env.ENGINE_ACTIVITY_LOG_DISABLED = '1'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import http from 'node:http'
 import os from 'node:os'
 import path from 'node:path'
-import { DOLLAR_URL, TAIWAN_FILES, createTaiwanFacts, decode, parseCsv, parseDollars, taiwanCompanies } from '../src/taiwan-facts'
+import { DOLLAR_URL, TAIWAN_FILES, createTaiwanFacts, decode, fetchText, parseCsv, parseDollars, taiwanCompanies } from '../src/taiwan-facts'
 import { TAIWAN_COMPANIES } from '../src/taiwan-companies'
 
 const now = Date.parse('2026-12-30T06:00:00Z')
@@ -34,7 +35,7 @@ const text = {
     ['1151229', '9105', '泰金寶-DR', '1', '1', '1', '1', '1', '9.00', '0', '1'], ['1151229', '1213', '大飲', '1', '1', '1', '1', '1', '20.00', '0', '1']),
 }
 const rate = (day: string, value: string) => `<tr><th scope="row" headers="a1"> ${day}</th>\n<td headers="a2">&nbsp;&nbsp;${value}</td></tr>`
-const page = `<h2>Historical Rates</h2><table>${rate('3-JAN-00', '31.3800')}${rate('5-JAN-26', '32.0000')}${rate('24-DEC-26', '33.0400')}${rate('25-DEC-26', 'ND')}</table>`
+const page = `<h2>Historical Rates</h2><table>${rate('3-JAN-00', '31.3800')}${rate('5-JAN-26', '32.0000')}${rate('24-Dec-26', '33.0400')}${rate('25-DEC-26', 'ND')}</table>`
 
 // ---- the files ----
 assert.deepEqual(parseCsv('\ufeffa,"b（x）"\r\n"1","2, ""3"""\r\n', ['b（x）']).map((row) => row('b（x）')), ['2, "3"'])
@@ -85,6 +86,17 @@ assert.deepEqual([march.sales_growth_pct, march.sources.growth!.at], [10, '2027-
 const lost = by(taiwanCompanies({ ...text, sales: at('11603', '3300000000', '3000000000') }, dollars, { year: 2025, sales: { 2317: [8e9, 7e9] } })).get('2317.TW')!
 assert.equal(lost.sales_musd, null, 'a full year that is not the last one is no help')
 assert.equal(by(taiwanCompanies({ ...text, sales: at('11512', '1500000000', '1000000000') }, dollars, null)).get('2881.TW')!.sales_growth_pct, null, 'not in the file')
+
+// The real fetch, against a page of our own: the older encoding is read, and a file far too large is cut off.
+{
+  const server = http.createServer((req, res) => { if (req.url === '/big') { const chunk = Buffer.alloc(1 << 20); const send = () => { while (!res.destroyed && res.write(chunk)); if (!res.destroyed) res.once('drain', send) }; send() } else if (req.url === '/gone') res.writeHead(503).end(); else res.end(Buffer.from([0xa5, 0x78, 0xbf, 0x6e])) })
+  await new Promise<void>((resolve) => { server.listen(0, '127.0.0.1', resolve) })
+  const at = `http://127.0.0.1:${(server.address() as { port: number }).port}`; const open = new AbortController().signal
+  assert.equal(await fetchText(`${at}/ok`, open), '台積')
+  await assert.rejects(fetchText(`${at}/big`, open), /larger than expected/)
+  await assert.rejects(fetchText(`${at}/gone`, open), /HTTP 503/)
+  server.closeAllConnections(); server.close()
+}
 
 // ---- once a day ----
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'taiwan-'))

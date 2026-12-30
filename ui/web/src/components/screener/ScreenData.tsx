@@ -4,7 +4,7 @@
 import { useMemo, useState } from 'react'
 import { DATA_STATES, countData, worst, type Check, type DataState } from '../../lib/screenData'
 import { SOURCE_NAME } from '../../lib/themeScreen'
-import type { ScreenCompany, ScreenSource, Sourced } from '../../../../shared/theme-screen'
+import { otherSource, type ScreenCompany, type SourceId, type Sourced } from '../../../../shared/theme-screen'
 
 const PAGE = 60
 const day = (iso: string) => new Date(`${iso.slice(0, 10)}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })
@@ -64,7 +64,6 @@ function Says({ c, check }: { c: ScreenCompany; check: Check }) {
   const value = check.value(c)
   if (check.key === 'earnings' && c.loss_making) return <span>Loses money</span>
   if (!source || value === null) return <span>{c.covered ? 'No number' : 'Outside our numbers'}</span>
-  const other = source.from === 'filing' ? 'finviz' : 'filing'
-  const name = (from: ScreenSource['from']) => (from === 'filing' && c.filing ? <a href={c.filing.url} target="_blank" rel="noreferrer">Filing ↗</a> : SOURCE_NAME[from])
-  return <span><b>{check.say(value)}</b> {name(source.from)}, {day(source.at)}{source.other !== undefined && <> <span aria-hidden>·</span> <b>{check.say(source.other)}</b> {name(other)}</>}</span>
+  const name = (from: SourceId) => (from === 'filing' && c.filing ? <a href={c.filing.url} target="_blank" rel="noreferrer">Filing ↗</a> : SOURCE_NAME[from])
+  return <span><b>{check.say(value)}</b> {name(source.from)}, {day(source.at)}{source.other !== undefined && source.other_at !== undefined && <> <span aria-hidden>·</span> <b>{check.say(source.other)}</b> {name(otherSource(check.key, source.from))}, {day(source.other_at)}</>}</span>
 }

@@ -27,15 +27,22 @@ export interface ScreenGroup {
 /** One dated headline the news archive filed under a company. */
 export interface ScreenNews { headline: string; url: string; source: string; reported_at: string; direction: 'positive' | 'negative' | 'mixed' | 'neutral' | 'unknown' }
 
-/** The same line of the balance sheet or notes in two filings, a year apart. */
-export interface ScreenFiling { now: number; prior: number; end: string; url: string }
+/** The same line of the balance sheet or notes in two filings, a year apart. In dollars where no currency is named. */
+export interface ScreenFiling { now: number; prior: number; end: string; url: string; currency?: string }
 
-/** Where one number comes from: the company's filing at the SEC, Finviz, or the Taiwan Stock Exchange. `at`: the end of
- *  the period it covers, the day of the price, or for Finviz the day it was read. `other`
- *  is what a second source says, where there is one, and `agrees` whether that is close enough to be the same. */
-export interface ScreenSource { from: 'filing' | 'finviz' | 'twse'; at: string; agrees?: boolean; other?: number }
+/** Who gives a number: the company's own filing, the reports of the funds that hold it, the SEC's list of closes,
+ *  Finviz, or the Taiwan Stock Exchange for a company listed only there. A US number has at most two: Finviz, and the
+ *  official one for its kind (`officialFor`). A Taiwanese one has the exchange alone. */
+export const SOURCE_IDS = ['filing', 'funds', 'closes', 'finviz', 'twse'] as const
+export type SourceId = typeof SOURCE_IDS[number]
+/** Where one number comes from. `at`: the end of the period it covers, or the day it was read at Finviz. `other` is what
+ *  the second source says, where there is one, for `other_at`, and `agrees` whether that is close enough to be the same. */
+export interface ScreenSource { from: SourceId; at: string; agrees?: boolean; other?: number; other_at?: string }
 export const SOURCED = ['size', 'sales', 'growth', 'return', 'margin', 'earnings', 'owners', 'price'] as const
 export type Sourced = typeof SOURCED[number]
+export const officialFor = (key: Sourced): SourceId => (key === 'owners' ? 'funds' : key === 'price' ? 'closes' : 'filing')
+/** The source behind `other`. */
+export const otherSource = (key: Sourced, from: SourceId): SourceId => (from === 'finviz' ? officialFor(key) : 'finviz')
 
 export interface ScreenCompany {
   ticker: string
@@ -123,12 +130,12 @@ const isNews = (v: unknown): v is ScreenNews => {
 }
 const isFiling = (v: unknown): v is ScreenFiling => {
   const f = v as ScreenFiling | null
-  return !!f && typeof f.now === 'number' && Number.isFinite(f.now) && typeof f.prior === 'number' && f.prior > 0 && text(f.end) && link(f.url)
+  return !!f && typeof f.now === 'number' && Number.isFinite(f.now) && typeof f.prior === 'number' && f.prior > 0 && text(f.end) && link(f.url) && (f.currency === undefined || text(f.currency))
 }
 
 const isSource = (v: unknown): v is ScreenSource => {
   const s = v as ScreenSource | null
-  return !!s && ['filing', 'finviz', 'twse'].includes(s.from) && text(s.at) && (s.agrees === undefined || typeof s.agrees === 'boolean') && (s.other === undefined || typeof s.other === 'number' && Number.isFinite(s.other))
+  return !!s && SOURCE_IDS.includes(s.from) && text(s.at) && (s.agrees === undefined || typeof s.agrees === 'boolean') && (s.other === undefined || typeof s.other === 'number' && Number.isFinite(s.other) && text(s.other_at))
 }
 
 /** The browser checks what the server sent before it draws anything (DESIGN.md §5): a newer or older engine
