@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T12:05:06Z",
+  "generated_at": "2026-12-30T12:14:00Z",
   "inbox": [
     {
       "inbox_id": "INB-20261230-573",
@@ -390,6 +390,61 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-626",
+      "headline": "SK Hynix plans to spend US$7 billion on ASML chipmaking gear",
+      "headline_en": null,
+      "url": "https://www.businesstimes.com.sg/companies-markets/telcos-media-tech/sk-hynix-plans-spend-us7-billion-asml-chipmaking-gear",
+      "source_name": "The Business Times (Singapore)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T12:07:10Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "SK Hynix plans US$7bn of ASML chipmaking equipment spend, a named capex commitment that supports ASML's order outlook and raises SK Hynix's capital spending; the plan is not yet confirmed.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SK Hynix plans US$7bn of ASML chipmaking equipment spend, a named capex commitment that supports ASML's order outlook and raises SK Hynix's capital spending; the plan is not yet confirmed.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex",
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SK Hynix",
+          "ticker": "000660",
+          "listing_country": "KR"
+        },
+        {
+          "name": "ASML",
+          "ticker": "ASML",
+          "listing_country": "NL"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -836,60 +891,6 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-566",
-      "headline": "SK Hynix Plans To Spend $7 Billion On ASML Chipmaking Gear",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/business/sk-hynix-plans-to-spend-7-billion-on-asml-chipmaking-gear-12530329#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T10:19:43Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "SK Hynix plans about $7 billion of spending on ASML chipmaking equipment, a large capacity commitment; it also lifts ASML's order outlook.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "SK Hynix plans about $7 billion of spending on ASML chipmaking equipment, a large capacity commitment; it also lifts ASML's order outlook.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 76,
-      "rank_factors": {
-        "materiality": 76,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 9,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SK Hynix",
-          "ticker": "000660",
-          "listing_country": "KR"
-        },
-        {
-          "name": "ASML",
-          "ticker": "ASML",
-          "listing_country": "NL"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -373683,9 +373684,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 18251,
-    "news_picked_today": 1002,
-    "news_dropped_today": 10089
+    "news_seen_today": 18381,
+    "news_picked_today": 1036,
+    "news_dropped_today": 10185
   },
   "book_momentum": {
     "live_count": 8,
