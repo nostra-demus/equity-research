@@ -691,6 +691,7 @@ def eval_bt_review_settlement(record, review, basename, earlier_reviews):
 # leg excludes them too. `calibrate.resolve_return_measurement` stays the single judge of consistency.
 BV_DATE = "2026-12-31"
 _BV_WRONG_BASIS = re.compile(r"total[\s-]*return|exclud\w*\s+(?:the\s+)?dividend", re.IGNORECASE)
+_BV_INDEX = re.compile(r"\bs\s*&\s*p\b|\bindex\b|\bbenchmark", re.IGNORECASE)
 
 def eval_bv_review_comparison(record, review, basename, other_reviews):
     """Check BV. Returns None when the review predates the contract, else a list of violations. No clock,
@@ -721,7 +722,10 @@ def eval_bv_review_comparison(record, review, basename, other_reviews):
     gap = block.get("comparison_gap")
     if not isinstance(gap, str) or not any(c.isalnum() for c in gap):
         return [f"no market comparison is recorded and return_measurement.comparison_gap does not say why. Missing: {reasons}"]
-    if comparator_series(record.get("benchmark")) and _BV_WRONG_BASIS.search(gap):
+    # Only a sentence that turns down the INDEX on basis, and only when its leg is absent. The same words about
+    # the stock ("only a total-return adjusted stock series was available") name a real missing fact.
+    if (not isinstance(block.get("benchmark"), dict) and comparator_series(record.get("benchmark"))
+            and any(_BV_WRONG_BASIS.search(s) and _BV_INDEX.search(s) for s in re.split(r"[.;]\s", gap))):
         return ["comparison_gap turns down the S&P 500 over dividends or total return, but this contract compares "
                 "price change with price change; run scripts/fetch_market_feed.py --benchmark-leg and use its leg, or "
                 "name the fact that is really missing"]
