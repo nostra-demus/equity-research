@@ -13,6 +13,8 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
+import { EUROPE, europeCompanies } from '../src/europe-facts'
+import type { InDollars } from '../src/fed-rates'
 import { fileURLToPath } from 'node:url'
 import Fastify from 'fastify'
 import { buildThemeScreen, companyFacts, parseScreenMap, registerThemeScreen, sameCompany, undercutBy, undercutTickers, type HomeCompany, type ScreenMap, type ScreenRow, type ScreenUniverse } from '../src/theme-screen'
@@ -276,7 +278,8 @@ try {
   const archive = { state: 'read' as const, days: 90, reports: 50_000, newest: AT }
   const app = Fastify()
   const alone = { ticker: '2317.TW', name: 'Hon Hai', industry: 'Copper', country: 'Taiwan', exchange: 'TWSE', sources: {}, market_cap_musd: 97_000 } as unknown as HomeCompany
-  registerThemeScreen(app, { repoRoot: root, universe: async () => { reads++; return { rows, news: archive, failed } }, filings: async () => null, home: { Taiwan: async () => ({ companies: [alone] }), Japan: async () => null } })
+  let trouble: 'slow' | 'fails' | null = null
+  registerThemeScreen(app, { repoRoot: root, patience: 50, universe: async () => { reads++; if (trouble === 'fails') throw new Error('disk'); if (trouble === 'slow') await new Promise((resolve) => { setTimeout(resolve, 400) }); return { rows, news: archive, failed } }, filings: async () => null, home: { Taiwan: async () => ({ companies: [alone] }), Japan: async () => null } })
   const ask = async (query: string) => { const r = await app.inject({ url: `/api/swarm/theme-screen?${query}` }); return { status: r.statusCode, body: r.json() } }
   const here = `swarm=screener&theme=${first.theme_id}`
   assert.equal((await ask(`swarm=commodity&theme=${first.theme_id}`)).status, 404, 'a swarm that maps no companies has no screen')
@@ -294,8 +297,43 @@ try {
   const [ok, again] = await Promise.all([ask(here), ask(here)])
   assert.equal(ok.body.state, 'ok'); assert.ok(isThemeScreenRead(ok.body)); assert.deepEqual(again.body, ok.body)
   assert.equal(reads, before + 1, 'readers at the same moment share one join')
-  assert.deepEqual(ok.body.scope.home, ['Taiwan'], 'a market not read yet is not claimed')
+  assert.deepEqual(ok.body.scope.home, [{ market: 'Taiwan', companies: 1 }, { market: 'Japan', companies: null }], 'a market not read yet is said to be missing')
   assert.equal(ok.body.scope.newest, AT); assert.deepEqual(ok.body.news, archive); assert.deepEqual(ok.body.undercut_by, []); assert.equal(ok.body.companies.find((c: any) => c.ticker === 'FCX').groups.length, first.sectors.length)
+  // A new list that is slow or fails leaves the last one on screen, and the reader waits a moment at most.
+  const clock = Date.now; const warn = console.warn; const said: string[] = []; console.warn = (text: string) => { said.push(text) }
+  try {
+    for (const [what, minutes] of [['fails', 2], ['slow', 4]] as const) {
+      trouble = what; Date.now = () => clock() + minutes * 60_000
+      const began = clock(); const seen = reads; const kept = await ask(here)
+      assert.deepEqual([kept.status, kept.body.state, reads - seen, clock() - began < 300], [200, 'ok', 1, true], what); assert.deepEqual(kept.body.companies, ok.body.companies)
+    }
+    assert.deepEqual(said, ['[theme-screen] the companies could not be put together: disk'], 'a failure leaves a trace')
+    await new Promise((resolve) => { setTimeout(resolve, 450) })
+    // With no list at all yet a failure is told, not shown as loading for ever, and the next reader tries again.
+    const cold = Fastify(); let ill = true
+    registerThemeScreen(cold, { repoRoot: root, universe: async () => { if (ill) throw new Error('disk'); return { rows, news: archive, failed: null } }, filings: async () => null })
+    const first = await cold.inject({ url: `/api/swarm/theme-screen?${here}` }); assert.deepEqual([first.statusCode, first.json()], [200, { state: 'unavailable', retry_at: null }])
+    ill = false; assert.equal((await cold.inject({ url: `/api/swarm/theme-screen?${here}` })).json().state, 'ok'); await cold.close()
+  } finally { Date.now = clock; console.warn = warn; trouble = null }
+  // A company listed only in Europe, from its fund reports and its yearly report to the answer the page reads.
+  {
+    const listed = EUROPE.filter((c) => c.ticker === 'SU.PA'); assert.equal(listed.length, 1)
+    const year = (now: number, prior = now) => ({ now, prior })
+    const { companies } = europeCompanies({ held: { sets: [], shares: { [listed[0].isin]: { lei: 'L', prices: [['2026-09-30', 260]] } } }, certificates: { files: [], closes: {} },
+      accounts: { L: { json: 'https://filings.xbrl.org/su.json', page: 'https://filings.xbrl.org/su', added: '2026-03-01', book: { start: '2025-01-01', end: '2025-12-31', currency: 'EUR', shares: 5.6e8, sales: year(4e10, 3.8e10), gross: year(1.7e10), operating: year(6.5e9), profit: year(4.4e9), equity: year(3e10), later: year(1.5e10) } } } },
+    { EUR: { on: () => 1.1, over: () => 1.1 } as unknown as InDollars }, Date.parse(AT), listed)
+    put('screener/themes/screen_map.json', { ...good, themes: [{ ...good.themes[0], rows: good.themes[0].rows.map((r: any) => ({ ...r, industries: [listed[0].industry] })) }] })
+    const whole = Fastify(); let read: { companies: HomeCompany[] } | null = null
+    registerThemeScreen(whole, { repoRoot: root, universe: async () => ({ rows, news: archive, failed: null }), filings: async () => null, home: { Europe: async () => read } })
+    const see = async () => (await whole.inject({ url: `/api/swarm/theme-screen?${here}` })).json()
+    const without = await see(); assert.deepEqual([without.scope.home, without.companies.filter((c: any) => c.ticker === 'SU.PA')], [[{ market: 'Europe', companies: null }], []], 'nobody from a market that is not read yet')
+    read = { companies }; const real = Date.now; Date.now = () => real() + 120_000
+    try {
+      const body = await see(); const su = body.companies.find((c: any) => c.ticker === 'SU.PA')
+      assert.ok(isThemeScreenRead(body)); assert.deepEqual(body.scope.home, [{ market: 'Europe', companies: 1 }])
+      assert.deepEqual([su.country, su.exchange, su.gross_margin_pct, su.sources.margin, su.more.values.operating_margin, su.more.from, su.more.at, su.filing.url], ['France', 'Euronext Paris', 42.5, { from: 'annual', at: '2025-12-31' }, 16.3, 'annual', '2025-12-31', 'https://filings.xbrl.org/su'])
+    } finally { Date.now = real; await whole.close(); put('screener/themes/screen_map.json', good) }
+  }
   // The browser refuses a shape it does not know.
   const bent = structuredClone(ok.body); bent.companies[0].groups = [99]; assert.equal(isThemeScreenRead(bent), false)
   const mute = structuredClone(ok.body); delete mute.news.state; assert.equal(isThemeScreenRead(mute), false)

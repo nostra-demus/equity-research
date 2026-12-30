@@ -35,9 +35,9 @@ export interface ScreenNewsRead { state: 'read' | 'reading' | 'old' | 'failed'; 
 export interface ScreenFiling { now: number; prior: number; end: string; url: string; currency?: string }
 
 /** Who gives a number: the company's own filing, the reports of the funds that hold it, the SEC's list of closes,
- *  Finviz, or the Taiwan Stock Exchange for a company listed only there. A US number has at most two: Finviz, and the
- *  official one for its kind (`officialFor`). A Taiwanese one has the exchange alone. */
-export const SOURCE_IDS = ['filing', 'funds', 'closes', 'finviz', 'twse'] as const
+ *  Finviz, the Taiwan Stock Exchange for a company listed only there, or a European company's yearly report. A US number
+ *  has at most two: Finviz, and the official one for its kind (`officialFor`). One from another market has one. */
+export const SOURCE_IDS = ['filing', 'funds', 'closes', 'finviz', 'twse', 'annual'] as const
 export type SourceId = typeof SOURCE_IDS[number]
 /** Where one number comes from. `at`: the end of the period it covers, or the day it was read at Finviz. `other` is what
  *  the second source says, where there is one, for `other_at`, and `agrees` whether that is close enough to be the same. */
@@ -48,7 +48,7 @@ export const officialFor = (key: Sourced): SourceId => (key === 'owners' ? 'fund
 /** Numbers for the filters a reader can add to the framework's own. */
 export const MORE_IDS = ['operating_margin', 'profit_forecast', 'debt', 'cash_yield', 'dividend', 'short', 'target', 'below_high'] as const
 export type MoreId = typeof MORE_IDS[number]
-/** They have one source: Finviz, or the exchange of a home market. `at`: the oldest read. `read`: the day of each number,
+/** They have one source: Finviz, the exchange of a home market, or a yearly report. `at`: the oldest read. `read`: the day of each number,
  *  where they were not all read together. `old`: the day of a number that was read too long ago to be used, and is left out. */
 export interface ScreenMore { from: SourceId; at: string; values: Partial<Record<MoreId, number>>; read?: Partial<Record<MoreId, string>>; old?: Partial<Record<MoreId, string>> }
 /** The source behind `other`. */
@@ -71,7 +71,7 @@ export interface ScreenCompany {
   covered: boolean
   /** The source behind each number that has one. A number that is null has none. */
   sources: Partial<Record<Sourced, ScreenSource>>
-  /** The company's newest accounts at the SEC. */
+  /** The company's newest accounts at the SEC, or its yearly report where Europe asks for one. */
   filing: { end: string; url: string } | null
   market_cap_musd: number | null
   /** A year's sales, the measure the industry is ranked on. */
@@ -93,7 +93,7 @@ export interface ScreenCompany {
   pe_vs_peers_pct: number | null
   peer_pe: number | null
   /** The latest quarter against the same quarter a year before; from the Taiwan exchange, the months of the year so far
-   *  against the same months. Not a full year's growth, and never called one. */
+   *  against the same months; from a yearly report, the year against the one before. The page says which. */
   sales_growth_pct: number | null
   sales_growth_5y_pct: number | null
   /** Contracted sales not yet delivered (remaining performance obligation), over all the years ahead. */
@@ -123,8 +123,9 @@ export interface ScreenCompany {
 
 export type ThemeScreenRead =
   | { state: 'ok'; theme_id: string; groups: ScreenGroup[]; companies: ScreenCompany[]
-      /** What the numbers cover, and how old they are. `home`: the markets whose own exchange is read too. */
-      scope: { total: number; home: string[]; oldest: string | null; newest: string | null }
+      /** What the numbers cover, and how old they are. `total`: the US-listed companies. `home`: the other markets that are
+       *  read, with how many companies each gave. null: not read yet, so nobody from there is here. */
+      scope: { total: number; home: { market: string; companies: number | null }[]; oldest: string | null; newest: string | null }
       filings_end: string | null
       news: ScreenNewsRead
       /** The themes that say AI undercuts a kind of business, with the rows that say it. Behind every `ai_undercut`. */
@@ -177,7 +178,7 @@ export function isThemeScreenRead(value: unknown): value is ThemeScreenRead {
   if (r.state === 'unavailable') return textOrNull(r.retry_at)
   if (r.state === 'invalid') return Array.isArray(r.errors) && r.errors.every(text)
   if (r.state !== 'ok' || !text(r.theme_id) || !Array.isArray(r.groups) || !Array.isArray(r.companies)) return false
-  if (!r.scope || !Number.isInteger(r.scope.total) || !Array.isArray(r.scope.home) || !r.scope.home.every(text) || !textOrNull(r.scope.oldest) || !textOrNull(r.scope.newest) || !textOrNull(r.filings_end) || !isNewsRead(r.news)
+  if (!r.scope || !Number.isInteger(r.scope.total) || !Array.isArray(r.scope.home) || !r.scope.home.every((h: any) => h && text(h.market) && (h.companies === null || Number.isInteger(h.companies))) || !textOrNull(r.scope.oldest) || !textOrNull(r.scope.newest) || !textOrNull(r.filings_end) || !isNewsRead(r.news)
     || !Array.isArray(r.undercut_by) || !r.undercut_by.every((u: any) => u && text(u.theme) && Array.isArray(u.rows) && u.rows.every(text))) return false
   const groups = r.groups.every((g: any) => g && ['beneficiary', 'harmed', 'supplier'].includes(g.side) && textOrNull(g.sector) && text(g.label)
     && (g.feeds === undefined || text(g.feeds)) && (g.none_listed === undefined || text(g.none_listed)) && Array.isArray(g.industries) && g.industries.every(text))

@@ -8,10 +8,10 @@ import { pipeline } from 'node:stream/promises'
 import { providerDeployPending } from './deploy-barrier'
 
 // One way to read the free files an official source publishes for a whole market: the SEC's (filing-facts.ts,
-// sec-market.ts), and the Taiwan exchange's, which brings its own way to fetch (taiwan-facts.ts). One request at a time
-// with a pause between them, and each one asked a second time after a bad moment. What was read is one file on disk, and
-// the next read waits its turn. A read that fails, or that suddenly holds far less, never replaces the last good file. A
-// shutdown or a waiting deployment cuts a read off at once: the next start asks again.
+// sec-market.ts), and those of other markets, which bring their own way to fetch (taiwan-facts.ts, europe-facts.ts). One
+// request at a time with a pause between them, and each one asked a second time after a bad moment. What was read is one
+// file on disk, and the next read waits its turn. A read that fails, or that suddenly holds far less, never replaces the
+// last good file. A shutdown or a waiting deployment cuts a read off at once: the next start asks again.
 
 export interface SourceDeps {
   /** null: the SEC has no such file, which is how it answers for a period nobody has filed yet. */
@@ -33,7 +33,7 @@ export interface Source {
 
 const GAP_MS = 500 // The SEC allows ten requests a second. Two is plenty for a job nobody waits for.
 const MAX_BYTES = 40_000_000
-const MAX_FILE_BYTES = 400_000_000
+const MAX_FILE_BYTES = 700_000_000
 /** A read with far fewer companies than the last one is a fault at the source, not news about the companies. */
 const THIN = 0.7
 const headers = { 'User-Agent': 'Nostra-Research/1.0 (company filings reader)' }
@@ -51,7 +51,7 @@ async function body(url: string, closing: AbortSignal, accept: string): Promise<
   return text ?? null
 }
 const fetchSecJson = async (url: string, closing: AbortSignal): Promise<unknown> => { const text = await body(url, closing, 'application/json'); return text === null ? null : JSON.parse(text) }
-async function fetchSecText(url: string, closing: AbortSignal): Promise<string> {
+export async function fetchSecText(url: string, closing: AbortSignal): Promise<string> {
   const text = await body(url, closing, 'text/html')
   if (text === null) throw new Error('The SEC page is not there.')
   return text
@@ -72,7 +72,8 @@ export function createSourceStore<T extends { retrieved_at: string }>(file: stri
   valid: (value: unknown) => value is T
   /** How much a read holds, to tell a full one from a thin one. */
   size: (value: T) => number
-  collect: (sec: Source, now: number, last: T | null) => Promise<T>
+  /** `keep` saves what a long read has so far, dated 1970: it is in use at once, and a start after a cut goes on from it. */
+  collect: (sec: Source, now: number, last: T | null, keep: (part: T) => Promise<void>) => Promise<T>
 }, deps: SourceDeps = {}) {
   const now = deps.now ?? Date.now
   const wait = deps.wait ?? ((ms) => new Promise<void>((resolve) => { setTimeout(resolve, ms).unref() }))
@@ -110,14 +111,17 @@ export function createSourceStore<T extends { retrieved_at: string }>(file: stri
     },
     check,
   }
+  const save = async (value: T) => {
+    const tmp = `${file}.${randomUUID()}.tmp`
+    try { await fs.mkdir(path.dirname(file), { recursive: true }); await fs.writeFile(tmp, JSON.stringify(value)); await fs.rename(tmp, file) }
+    finally { await fs.rm(tmp, { force: true }).catch(() => {}) }
+    saved = value
+  }
   const refresh = async () => {
     try {
-      const value = await spec.collect(sec, now(), saved)
+      const value = await spec.collect(sec, now(), saved, (part) => save({ ...part, retrieved_at: new Date(0).toISOString() }))
       if (saved && now() - Date.parse(saved.retrieved_at) < 7 * spec.every && spec.size(value) < spec.size(saved) * THIN) throw new Error('far fewer companies than the last time.')
-      const tmp = `${file}.${randomUUID()}.tmp`
-      try { await fs.mkdir(path.dirname(file), { recursive: true }); await fs.writeFile(tmp, JSON.stringify(value)); await fs.rename(tmp, file) }
-      finally { await fs.rm(tmp, { force: true }).catch(() => {}) }
-      saved = value
+      await save(value)
       nextAt = now() + spec.every
     } catch (error) {
       nextAt = now() + spec.retry // the last good file stays in use, with its own dates on every figure

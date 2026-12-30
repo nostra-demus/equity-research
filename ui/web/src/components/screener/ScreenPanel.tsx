@@ -9,8 +9,8 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties }
 import { api } from '../../lib/api'
 import { useOpenResearch } from '../../lib/useOpenResearch'
 import {
-  NEWS_STATE, SOURCE_NAME, STEPS, addStep, answersFor, barWords, barsOf, clean, flipStep, freshPicks, freshSettings, googleFinance, inMarket, levelWords, marketsIn, money, newsGap, noteOf, pickGroups, pickOnly, pickSubsector, placeOn, readDays, readLevel, readSettings, removeStep, runFunnel, scorecard, setStep, signOf,
-  sortCompanies, sourcesOf, spread, stepsOf, subsectorName, subsectorsIn, toAdd, toCsv, tooOld, undercutHere, verdictOf,
+  NEWS_STATE, SOURCE_NAME, STEPS, addStep, answersFor, barWords, barsOf, clean, flipStep, freshPicks, freshSettings, googleFinance, inMarket, levelWords, marketsIn, money, newsGap, noteOf, pickGroups, pickOnly, pickSubsector, placeOn, readLevel, readSettings, removeStep, runFunnel, scorecard, setStep, signOf,
+  sortCompanies, sourcesOf, spanWords, spread, stepsOf, subsectorName, subsectorsIn, toAdd, toCsv, tooOld, tradesIn, undercutHere, verdictOf, wordsFor,
   type Picks, type Settings, type SortKey, type Stage, type Step, type StepId, type Verdict,
 } from '../../lib/themeScreen'
 import type { ScreenCompany, ScreenGroup, ScreenNews, ScreenNewsRead, ThemeScreenRead } from '../../../../shared/theme-screen'
@@ -28,6 +28,12 @@ const RETRY_MS = 6_000
  *  asks sooner, each time after twice the wait, so a source that never answers does not keep the page busy. */
 const REFRESH_MS = 10 * 60_000
 const FIRST_GAP_MS = 15_000
+const FIRST_FAIL_MS = 3_000
+/** Why a request brought nothing, in the reader's words. */
+const whyNot = (error: unknown) => {
+  const { status, name } = (error ?? {}) as { status?: number; name?: string }
+  return status === 429 ? 'Too many requests in a minute' : status ? `The server answered with an error (${status})` : name === 'TimeoutError' ? 'The server did not answer in 20 seconds' : 'The server could not be reached'
+}
 /** Below this width the panel would cover the theme, so it starts closed there. */
 const ROOMY = '(min-width: 1320px)'
 
@@ -63,7 +69,7 @@ export function ScreenPanel({ swarmId, theme }: { swarmId: string; theme: Invest
   const [open, setOpenState] = useState(() => { const v = store.read('screening.open'); return typeof v === 'boolean' ? v && matchMedia(ROOMY).matches : matchMedia(ROOMY).matches })
   const [full, setFull] = useState(false)
   const [read, setRead] = useState<{ theme: string; value: ThemeScreenRead } | null>(null)
-  const [failed, setFailed] = useState(false)
+  const [failed, setFailed] = useState<string | null>(null)
   const [absent, setAbsent] = useState(false)
   const setOpen = (next: boolean) => { setOpenState(next); store.write('screening.open', next); if (!next) setFull(false) }
 
@@ -73,51 +79,56 @@ export function ScreenPanel({ swarmId, theme }: { swarmId: string; theme: Invest
     let alive = true
     let timer: ReturnType<typeof setTimeout> | undefined
     let gapWait = FIRST_GAP_MS
+    let failWait = FIRST_FAIL_MS
     let had = false
     const again = (ms: number) => { timer = setTimeout(() => void ask(), ms) }
     const ask = async () => {
       try {
         const next = await load()
         if (!alive) return
-        setFailed(false); setAbsent(next === null)
+        setFailed(null); setAbsent(next === null); failWait = FIRST_FAIL_MS
         if (next) setRead({ theme: theme.theme_id, value: next })
         had = next?.state === 'ok'
         if (next?.state === 'loading') again(RETRY_MS)
-        else if (next?.state === 'unavailable') again(60_000)
+        else if (next?.state === 'unavailable' || next?.state === 'invalid') again(60_000)
         else if (next?.state === 'ok') {
           const gap = next.filings_end === null || next.news.state === 'reading' || next.news.state === 'failed'
           again(gap ? gapWait : REFRESH_MS)
           if (gap) gapWait = Math.min(gapWait * 2, REFRESH_MS)
         }
-      } catch {
+      } catch (error) {
         if (!alive) return
-        // The numbers on screen carry their date, so a missed refresh leaves them there and is tried again.
-        if (had) again(REFRESH_MS); else setFailed(true)
+        // The numbers on screen carry their date, so a missed refresh leaves them there. With none, a restart of the
+        // engine is over in seconds: ask again soon, then ever less often.
+        if (had) { again(REFRESH_MS); return }
+        setFailed(whyNot(error)); again(failWait); failWait = Math.min(failWait * 2, 60_000)
       }
     }
-    setFailed(false)
+    setFailed(null)
     void ask()
     return () => { alive = false; clearTimeout(timer) }
   }, [load, theme.theme_id, attempt])
 
-  // An engine without this theme's companies: no panel, not an empty one.
-  if (absent || read?.theme === theme.theme_id && read.value.state === 'unmapped') return null
+  // An older engine has no screen at all, and then there is no panel.
+  if (absent) return null
   const value = read?.theme === theme.theme_id ? read.value : null
   // The choices hold places in the sector list, so a refreshed board with other sectors starts from the kept ones.
   if (value?.state === 'ok') return <Screen key={`${theme.theme_id} ${value.groups.map((g) => `${g.side}:${g.label}`).join('|')}`} swarmId={swarmId} theme={theme} data={value} open={open} full={full} setOpen={setOpen} setFull={setFull} />
   if (!open) return <Tab label="Screening" onOpen={() => setOpen(true)} />
-  const broken = failed || value?.state === 'invalid'
+  const broken = failed ?? (value?.state === 'invalid' ? 'The list of companies has a mistake in it' : null)
   return (
     <aside className="screen" aria-label="Screening">
       <header className="screen__head"><h2>Screening</h2><span className="screen__tools"><Close onClose={() => setOpen(false)} /></span></header>
-      {value?.state === 'unavailable' ? (
+      {value?.state === 'unmapped' ? (
+        <div className="screen__notice" role="status"><p>No companies are linked to this theme yet.</p></div>
+      ) : value?.state === 'unavailable' ? (
         <div className="screen__notice" role="status">
           <p>No company numbers yet.{value.retry_at ? ` Next try at ${new Date(value.retry_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}.` : ''}</p>
         </div>
       ) : broken ? (
         <div className="screen__notice" role="alert">
-          <p>The companies could not be loaded.</p>
-          <button type="button" className="btn" onClick={() => setAttempt((n) => n + 1)}>Try again</button>
+          <p>The companies could not be loaded. {broken}. Trying again by itself.</p>
+          <button type="button" className="btn" onClick={() => setAttempt((n) => n + 1)}>Try now</button>
         </div>
       ) : (
         <div className="screen__wait" role="status" aria-label="Loading the companies">{[100, 82, 70, 58, 46, 38, 30].map((w) => <span key={w} style={{ width: `${w}%` }} />)}</div>
@@ -144,6 +155,9 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
 }) {
   const settingsKey = `screening.framework.${swarmId}`
   const picksKey = `screening.sectors.${swarmId}.${theme.theme_id}`
+  const undoKey = `screening.undo.${swarmId}.${theme.theme_id}`
+  const markets = data.scope.home.flatMap((h) => (h.companies === null ? [] : [h.market]))
+  const waiting = data.scope.home.flatMap((h) => (h.companies === null ? [h.market] : []))
   const [settings, setSettingsState] = useState<Settings>(() => readSettings(store.read(settingsKey)))
   const [picks, setPicksState] = useState<Picks>(() => savedPicks(picksKey, data.groups))
   const [at, setAt] = useState<StepId | null>(null)
@@ -160,7 +174,11 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
 
   const setSettings = (next: Settings) => { setSettingsState(next); store.write(settingsKey, next) }
   const setPicks = (next: Picks) => { setPicksState(next); keepPicks(picksKey, data.groups, next) }
-  const reset = () => { setSettings(freshSettings()); setPicks(freshPicks(data.groups)); setAt(null); setAdding(false); setSide('left') }
+  // A reset can be taken back, exactly, until something else is changed. What it cleared is kept over a reload.
+  const [undo, setUndo] = useState(() => store.read(`${undoKey}.settings`) !== null)
+  const back = () => { setAt(null); setAdding(false); setSide('left') }
+  const reset = () => { store.write(`${undoKey}.settings`, settings); keepPicks(`${undoKey}.sectors`, data.groups, picks); setUndo(true); setSettings(freshSettings()); setPicks(freshPicks(data.groups)); back() }
+  const takeBack = () => { setSettings(readSettings(store.read(`${undoKey}.settings`))); setPicks(savedPicks(`${undoKey}.sectors`, data.groups)); store.write(`${undoKey}.settings`, null); setUndo(false); back() }
 
   const stages = useMemo(() => runFunnel(data.companies, data.groups, picks, settings, 'by home country'), [data, picks, settings])
   const last = stages[stages.length - 1]
@@ -210,7 +228,10 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
     const choose = { data: here, all: data, market, picks, setPicks }
     return (
       <FunnelStep key={s.id} stage={s} kept={kept(s)} total={data.companies.length} open={at === s.id} onOpen={() => step(s.id)} step={tested} settings={settings} setSettings={setSettings} onRemove={tested?.group ? () => { setSettings(removeStep(settings, tested)); setAt(null) } : undefined}>
-        {s.id === 'market' ? <><Markets reached={reached} market={market} pick={(next) => setSettings({ ...settings, market: next })} /><Facts rows={[['Home', 'The country a company is run from, not where its shares trade'], ['Read', `Companies over $2bn: ${['US-listed', ...data.scope.home].join(', ')}`]]} /></>
+        {s.id === 'market' ? <><Markets reached={reached} market={market} pick={(next) => setSettings({ ...settings, market: next })} /><Facts rows={[['Home', 'The country a company is run from, not where its shares trade'],
+            ['Shares trade', tradesIn(reached).map((t) => `${t.home ? `only in ${t.home}` : 'in the US'} ${count(t.n)}`).join(' · ')],
+            ['Read', `Companies over $2bn: ${[`US-listed ${count(data.scope.total)}`, ...data.scope.home.flatMap((h) => (h.companies === null ? [] : [`${h.market} ${count(h.companies)}`]))].join(' · ')}`],
+            ...(waiting.length ? [['Not read yet', `${waiting.join(', ')}. Nobody listed only there is in the funnel`] as [string, string]] : [])]} /></>
           : s.id === 'sector' ? <><Groups side="beneficiary" {...choose} /><Groups side="harmed" {...choose} /><Facts rows={[['Counts', `Every company of the row${market === null ? '' : ` ${inMarket(market)}`}, before the filters below. One company can be in two rows`]]} /></>
           : s.id === 'suppliers' ? (s.setting === null ? <p className="screen__measure">No supplier group for this theme</p> : <><Chain {...choose} /><Facts rows={[['Counts', 'Companies of the chosen sectors, before the filters below. One company can be on both sides']]} /></>)
           : tested && <StepPicture step={tested} reached={reached} settings={settings} setSettings={setSettings} data={data} />}
@@ -257,7 +278,7 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
     </div>
   )
   // The narrow panel has room for what holds in every market. The open Market step names the markets.
-  const scope = `Over $2bn${full ? `, ${['US-listed', ...data.scope.home].join(', ').replace(/, ([^,]*)$/, ' and $1')}` : ''}`
+  const scope = `Over $2bn${full ? `, ${['US-listed', ...markets].join(', ').replace(/, ([^,]*)$/, ' and $1')}` : ''}`
   const visible = rows.slice(0, shown)
   const none = <p className="screen__none">{needle ? 'No company matches the search.' : market !== null && !stages[0].left.length ? `No company ${inMarket(market)} for this theme.` : 'No company passes. Loosen a step.'}</p>
   const more = rows.length > shown && <button type="button" className="treader__more screen__more" onClick={() => setShown((n) => n + PAGE)}>Show {Math.min(PAGE, rows.length - shown)} more of {count(rows.length)}</button>
@@ -270,6 +291,7 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
         <span className="screen__scope">{scope}</span>
         <span className="screen__tools">
           {touched && !checking && <button type="button" className="screen__reset" onClick={reset}>Reset</button>}
+          {!touched && undo && !checking && <button type="button" className="screen__reset" onClick={takeBack}>Undo reset</button>}
           <button type="button" className="screen__datebtn" aria-pressed={checking} title={data.scope.newest ? `Read ${dayMonth(data.scope.newest)}${data.filings_end ? `, filings to ${dayMonth(data.filings_end)}` : ''}` : undefined} onClick={() => setChecking(!checking)}>Data{data.scope.newest && <span> {dayMonth(data.scope.newest)}</span>}</button>
           <button type="button" className="screen__icon" aria-label={full ? 'Leave full screen' : 'Full screen'} title={full ? 'Leave full screen (Esc)' : 'Full screen'} onClick={() => setFull(!full)}>
             <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden><path d={full ? 'M6.5 2.5v4h-4M9.5 13.5v-4h4' : 'M9.5 2.5h4v4M6.5 13.5h-4v-4'} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -362,15 +384,16 @@ function newsGaps(step: Step, reached: ScreenCompany[], news: ScreenNewsRead): s
   for (const c of reached) { const why = newsGap(step.id === 'legal' ? c.legal : c.red_flags, c, news); if (why) n.set(why, (n.get(why) ?? 0) + 1) }
   return [...n].sort((a, b) => b[1] - a[1]).map(([why, n]) => `${why}: ${count(n)}`).join(' · ')
 }
-function RuleFacts({ step, reached, settings, news }: { step: Step; reached: ScreenCompany[]; settings: Settings; news: ScreenNewsRead }) {
-  const { measure, against, source, gap } = step.rule
+function RuleFacts({ step, reached, settings, news, home }: { step: Step; reached: ScreenCompany[]; settings: Settings; news: ScreenNewsRead; home: string[] }) {
+  const { against, gap } = step.rule
   const from = sourcesOf(step, reached)
-  const days = readDays(step, reached)
+  const measure = wordsFor(step.rule.measure, step.rule.measuredAt, home)
+  const source = wordsFor(step.rule.source, step.rule.home, home)
   const old = tooOld(step, reached)
   const gaps = old ? `Too old to use: ${count(old.n)}, read ${dayMonth(old.day)}` : newsGaps(step, reached, news)
   return <Facts rows={[
     ['Measures', measure], ...(against ? [['Against', against] as [string, string]] : []), ['Keeps', step.level ? levelWords(step, settings.levels[step.id], signOf(step, settings)) : step.kinds!.pass],
-    ['Source', <>{source}{from.length > 0 && <small>{from.map((f) => `${SOURCE_NAME[f.from]} ${count(f.n)}`).join(' · ')}</small>}{days && <small>Read {days[0] === days[1] ? dayMonth(days[0]) : `${dayMonth(days[0])} to ${dayMonth(days[1])}`}</small>}{NEWS_STEPS.has(step.id) && <small>{newsRead(news)}</small>}</>],
+    ['Source', <>{source}{from.map((f) => <small key={f.from}>{SOURCE_NAME[f.from]} {count(f.n)} · {spanWords(f, step)}</small>)}{NEWS_STEPS.has(step.id) && <small>{newsRead(news)}</small>}</>],
     ['Not known', <>{gap}{gaps && <small>{gaps}</small>}</>],
   ]} />
 }
@@ -402,7 +425,7 @@ function StepPicture({ data, ...props }: StepProps & { data: Loaded }) {
           ['Effect', strict ? `Not ticked: all ${count(undercut.n)} are removed, also the ${count(undercut.removes)} that ${levelWords(step, settings.levels.moat)} would keep` : `Ticked: the mark removes nobody. Untick it and ${count(undercut.removes)} more go, which ${levelWords(step, settings.levels.moat)} keeps now`],
         ]} />
       </>}
-      <RuleFacts step={step} reached={reached} settings={settings} news={data.news} />
+      <RuleFacts step={step} reached={reached} settings={settings} news={data.news} home={data.scope.home.flatMap((h) => (h.companies === null ? [] : [h.market]))} />
     </>
   )
 }

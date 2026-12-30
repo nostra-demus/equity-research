@@ -63,10 +63,10 @@ export type ScreenRow = ModelRow & { window: WindowNews | null }
 /** `failed` is set only when nothing was collected yet and the collector is waiting to try again. */
 export interface ScreenUniverse { rows: ScreenRow[]; news: ScreenNewsRead; failed: { retry_at: string | null } | null }
 
-/** A company listed only outside the US, in the numbers its home exchange publishes (taiwan-facts.ts). The rest of what
- *  the screen measures has no free source there, and is shown as not known. */
+/** A company listed only outside the US, in the numbers that are free there: its home exchange's (taiwan-facts.ts), or its
+ *  own yearly report's (europe-facts.ts). The rest of what the screen measures is shown as not known. */
 export type HomeCompany = Pick<ScreenCompany, 'ticker' | 'name' | 'industry' | 'country' | 'exchange' | 'sources' | 'sales_musd' | 'sales_growth_pct' | 'return_pct' | 'return_basis' | 'gross_margin_pct' | 'trailing_pe' | 'loss_making'>
-  & { market_cap_musd: number; net_margin_pct: number | null; price_to_sales: number | null
+  & { market_cap_musd: number; net_margin_pct: number | null; price_to_sales: number | null; filing?: ScreenCompany['filing']
     /** Its ticker in the US, where it trades there too. That line is the company then, with more numbers behind it. */
     us_ticker?: string
     /** What it has for the filters a reader can add. */
@@ -242,7 +242,7 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
   const inUs = new Map(listed.flatMap((b) => b.tickers.map((ticker) => [ticker, b] as const)))
   for (const c of home) if (c.us_ticker) inUs.get(c.us_ticker)?.tickers.push(c.ticker)
   const base = [...listed, ...home.filter((c) => !c.us_ticker || !inUs.has(c.us_ticker)).map(({ us_ticker: _us, ...c }) =>
-    ({ tickers: [c.ticker], industry: c.industry, sales: c.sales_musd, facts: { ...NOTHING, ...c, index: null, covered: true, debt_to_equity: null } satisfies Facts as Facts }))]
+    ({ tickers: [c.ticker], industry: c.industry, sales: c.sales_musd, facts: { ...NOTHING, ...c, index: null, covered: true, debt_to_equity: c.more?.values.debt ?? null } satisfies Facts as Facts }))]
   const industries = new Map<string, typeof base>()
   for (const b of base) if (b.industry) industries.set(b.industry, [...(industries.get(b.industry) ?? []), b])
   for (const members of industries.values()) {
@@ -356,6 +356,11 @@ export function undercutTickers(board: { themes: InvestorTheme[] }, map: ScreenM
   return out
 }
 
+/** A reader waits this long for a new list of companies while there is an older one. Taking longer than `SLOW_MS` is a
+ *  fault, and is written to the log. */
+const PATIENCE_MS = 4_000
+const SLOW_MS = 10_000
+
 export function registerThemeScreen(app: FastifyInstance, deps: {
   universe: () => Promise<ScreenUniverse>
   filings: () => Promise<FilingFacts | null>
@@ -363,19 +368,34 @@ export function registerThemeScreen(app: FastifyInstance, deps: {
   /** The markets read at home, by name, each with its companies. null: not read yet. */
   home?: Record<string, () => Promise<{ companies: HomeCompany[] } | null>>
   repoRoot?: string
+  /** How long a reader waits for a new list while there is an older one, in milliseconds. */
+  patience?: number
 }) {
   const repoRoot = deps.repoRoot ?? REPO_ROOT
   // The join is the same for every reader, and the numbers move once an hour: keep it for a minute. One without the news
   // is kept only for a moment, so the next reader gets the news as soon as it is there.
   let kept: { at: number; facts: Map<string, Facts>; scope: Extract<ThemeScreenRead, { state: 'ok' }>['scope']; filings_end: string | null; news: ScreenNewsRead; failed: ScreenUniverse['failed'] } | null = null
   let pending: Promise<void> | null = null
+  let broken = false
   const refresh = async () => {
+    const began = Date.now()
     const [universe, filings, market, home] = await Promise.all([deps.universe(), deps.filings(), deps.market?.() ?? null,
       Promise.all(Object.entries(deps.home ?? {}).map(async ([name, read]) => ({ name, companies: (await read())?.companies ?? null })))])
     const times = universe.rows.flatMap((r) => Object.values(r.finviz ?? {}).flatMap((v) => (v ? [v.retrieved_at] : []))).sort()
     kept = { at: Date.now(), facts: companyFacts(universe.rows, filings, Date.now(), market, home.flatMap((m) => m.companies ?? [])),
-      scope: { total: universe.rows.length, home: home.flatMap((m) => (m.companies ? [m.name] : [])), oldest: times[0] ?? null, newest: times[times.length - 1] ?? null },
+      scope: { total: universe.rows.length, home: home.map((m) => ({ market: m.name, companies: m.companies?.length ?? null })), oldest: times[0] ?? null, newest: times[times.length - 1] ?? null },
       filings_end: filings?.newest_end ?? null, news: universe.news, failed: universe.failed }
+    broken = false
+    if (kept.at - began > SLOW_MS) console.warn(`[theme-screen] the companies took ${Math.round((kept.at - began) / 100) / 10} seconds to put together`)
+  }
+  /** The last list carries its own dates, so a new one that is slow or fails never takes the screen away. */
+  const renew = async () => {
+    pending ??= refresh().catch((error) => { broken = true; console.warn(`[theme-screen] the companies could not be put together: ${error instanceof Error ? error.message : String(error)}`) })
+      .finally(() => { pending = null })
+    if (!kept?.scope.total) return pending
+    let timer: ReturnType<typeof setTimeout> | undefined
+    await Promise.race([pending, new Promise<void>((resolve) => { timer = setTimeout(resolve, deps.patience ?? PATIENCE_MS) })])
+    clearTimeout(timer)
   }
   app.get<{ Querystring: { swarm?: string; theme?: string } }>('/api/swarm/theme-screen', { config: { rateLimit: { max: 240, timeWindow: '1 minute' } } }, async (req, reply) => {
     const swarm = req.query.swarm ? swarmById(req.query.swarm) : undefined
@@ -389,8 +409,8 @@ export function registerThemeScreen(app: FastifyInstance, deps: {
     const parsed = parseScreenMap(file.value)
     if (!parsed.ok) return { state: 'invalid', errors: parsed.errors } satisfies ThemeScreenRead
     // Without the US list there is no screen: a home market alone would look like all there is.
-    if (!kept?.scope.total || Date.now() - kept.at > (kept.news.state === 'reading' ? 5_000 : 60_000)) await (pending ??= refresh().finally(() => { pending = null }))
-    if (!kept?.scope.total) return (kept?.failed ? { state: 'unavailable', retry_at: kept.failed.retry_at } : { state: 'loading' }) satisfies ThemeScreenRead
+    if (!kept?.scope.total || Date.now() - kept.at > (kept.news.state === 'reading' ? 5_000 : 60_000)) await renew()
+    if (!kept?.scope.total) return (kept?.failed || broken ? { state: 'unavailable', retry_at: kept?.failed?.retry_at ?? null } : { state: 'loading' }) satisfies ThemeScreenRead
     const built = buildThemeScreen(theme, parsed.map, kept.facts)
     if (!built) return { state: 'unmapped' } satisfies ThemeScreenRead
     const undercut = undercutTickers(board.board, parsed.map, kept.facts)

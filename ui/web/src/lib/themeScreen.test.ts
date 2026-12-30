@@ -16,7 +16,7 @@
 //   - the spreadsheet cannot carry a formula.
 import assert from 'node:assert/strict'
 import type { ScreenCompany, ScreenGroup, ScreenNewsRead } from '../../../shared/theme-screen'
-import { STEPS, addStep, answersFor, barWords, clean, flipStep, noteOf, pickGroups, pickOnly, pickSubsector, removeStep, sourcesOf, stepsOf, subsectorsIn, toAdd, googleFinance, freshPicks, freshSettings, growth, inMarket, levelWords, marketOf, marketsIn, money, readDays, readLevel, readSettings, reportLink, runFunnel, scorecard, setStep, signed, sortCompanies, spread, toCsv, tooOld, undercutHere, verdictOf, type Settings, type StepId } from './themeScreen'
+import { STEPS, addStep, answersFor, barWords, clean, flipStep, noteOf, pickGroups, pickOnly, pickSubsector, removeStep, sourcesOf, spanWords, stepsOf, tradesIn, wordsFor, subsectorsIn, toAdd, googleFinance, freshPicks, freshSettings, growth, inMarket, levelWords, marketOf, marketsIn, money, readLevel, readSettings, reportLink, runFunnel, scorecard, setStep, signed, sortCompanies, spread, toCsv, tooOld, undercutHere, verdictOf, type Settings, type StepId } from './themeScreen'
 import { CHECKS, countData, dataState, worst } from './screenData'
 
 const co = (ticker: string, extra: Partial<ScreenCompany> = {}): ScreenCompany => ({
@@ -166,18 +166,18 @@ assert.ok(STEPS.every((s) => s.rule.measure && s.rule.source && s.rule.gap && (s
   assert.equal(answersFor(two(30, 20), settings)[0].mixed, undefined, 'apart, but the answer is the same')
   // Each number in one answer keeps its own source.
   const margin = (from: 'filing' | 'finviz', more = {}) => answersFor(two(30, 28, { gross_margin_pct: 40, sources: { return: { from: 'filing', at: '2026-09-30' }, margin: { from, at: from === 'filing' ? '2026-09-30' : '2026-12-30', ...more } } }), settings)[0].text
-  assert.equal(margin('filing'), '30% return on capital (to 30 Sept 2026), 40% gross margin'); assert.equal(margin('finviz'), '30% return on capital (to 30 Sept 2026), 40% gross margin (Finviz, 30 Dec)')
+  assert.equal(margin('filing'), '30% return on capital (to 30 Sept 2026), 40% gross margin'); assert.equal(margin('finviz'), '30% return on capital (to 30 Sept 2026), 40% gross margin (Finviz, read 30 Dec)')
   assert.equal(margin('filing', { agrees: false, other: 52 }), '30% return on capital (to 30 Sept 2026), 40% gross margin (Finviz says 52%)')
   assert.equal(answersFor(two(30, 28, { gross_margin_pct: 40, filing: null, sources: { return: { from: 'finviz', at: '2026-12-30' }, margin: { from: 'filing', at: '2026-09-30' } } }), settings)[0].text, '30% return on capital, 40% gross margin (filing to 30 Sept 2026)')
   assert.equal(answersFor(co('G', { sales_growth_pct: 14, sales_growth_5y_pct: 6, sources: { growth: { from: 'filing', at: '2026-09-30' } } }), settings)[4].text, 'Latest quarter’s sales +14% on a year ago (to 30 Sept 2026), +6% a year over five (Finviz)')
   // Finviz in front: its day under the number, and what the filing says beside it.
   const sales = co('S', { sales_rank: 3, industry_size: 9, sales_share_pct: 12, sales_musd: 4000, sources: { sales: { from: 'finviz', at: '2026-12-30', agrees: false, other: 5200 } } })
-  assert.deepEqual(answersFor(sales, off())[1], { id: 'monopoly', label: 'Sales rank in industry', verdict: 'pass', text: '#3 of 9 by sales (its filing says $5.2bn a year, not $4.0bn), 12% of the group', source: 'Finviz, 30 Dec' })
+  assert.deepEqual(answersFor(sales, off())[1], { id: 'monopoly', label: 'Sales rank in industry', verdict: 'pass', text: '#3 of 9 by sales (its filing says $5.2bn a year, not $4.0bn), 12% of the group', source: 'Finviz, read 30 Dec, period not given' })
   // The price of a year ago and what the funds hold have an official second source too, each under its own name.
   const read = { from: 'finviz' as const, at: '2026-12-30' }
   const year = (price: object = {}, owners: object = {}, more: Partial<ScreenCompany> = {}) => co('Y', { price_change_1y_pct: 60, institutions_own_pct: 70, sources: { price: { ...read, ...price }, owners: { ...read, ...owners } }, ...more })
   const found = (c: ScreenCompany, level = 50) => answersFor(c, setStep(off(), 'discovered', true, level)).find((a) => a.id === 'discovered')!
-  assert.deepEqual([found(year()).text, found(year()).source], ['Shares +60% in a year, institutions own 70%', 'Finviz, 30 Dec'])
+  assert.deepEqual([found(year()).text, found(year()).source], ['Shares +60% in a year, institutions own 70%', 'Finviz, read 30 Dec'])
   assert.equal(found(year({ agrees: true, other: 57, other_at: '2026-12-30' }, { agrees: false, other: 41, other_at: '2026-09-30' })).text, 'Shares +60% in a year, institutions own 70% (the funds’ own reports say 41%)')
   const split = year({ agrees: false, other: -20, other_at: '2026-12-30' })
   assert.deepEqual([found(split).text, found(split).mixed, found(split).verdict, found(split, 100).verdict], ['Shares +60% in a year (the SEC’s prices say −20%), institutions own 70%', true, 'unknown', 'pass'])
@@ -193,6 +193,30 @@ assert.ok(STEPS.every((s) => s.rule.measure && s.rule.source && s.rule.gap && (s
   assert.deepEqual([said[2].text, said[2].source], ['13.5× last year’s earnings', 'Taiwan Stock Exchange, 28 Dec'])
   assert.deepEqual([said[4].text, said[4].source], ['Sales January to November 2026 +41% on a year ago', 'Taiwan Stock Exchange, 30 Nov'])
   assert.equal(marketOf(hon), 'Taiwan'); assert.equal(marketOf({ ...hon, country: null }), 'Taiwan', 'the exchange says it where no country does')
+  // A European company's yearly report is named, opened from the number, and called a year.
+  const annual = { from: 'annual' as const, at: '2025-12-31' }
+  const su = co('SU.PA', { exchange: 'Euronext Paris', country: 'France', return_pct: 10, trailing_pe: 28.65, sales_growth_pct: 5.3, filing: { end: '2025-12-31', url: 'https://filings.xbrl.org/su' }, sources: { return: annual, earnings: annual, growth: annual } })
+  const told = answersFor(su, off())
+  assert.deepEqual([told[4].text, told[4].link], ['Yearly sales +5.3% on a year ago (year to 31 Dec 2025)', { url: 'https://filings.xbrl.org/su', label: 'Yearly report' }]); assert.equal(told[2].text, '28.7× last year’s earnings (year to 31 Dec 2025)'); assert.equal(marketOf(su), 'Europe')
+  const measured = { ...su, more: { from: 'annual' as const, at: '2025-12-31', values: { operating_margin: 16.3, debt: 0.4, dividend: 2, cash_yield: 3 } }, gross_margin_pct: 42, sources: { ...su.sources, margin: annual } }
+  const added = answersFor(measured, setStep(off(), 'operating_margin', true, 10)).find((a) => a.id === 'operating_margin')!
+  assert.deepEqual([added.verdict, added.text, added.link?.url, added.source], ['pass', '16% · year to 31 Dec 2025', 'https://filings.xbrl.org/su', undefined]); assert.deepEqual(sourcesOf(stepOf('operating_margin'), [measured, su]), [{ from: 'annual', n: 1, first: '2025-12-31', last: '2025-12-31' }])
+  // No yearly figure is ever called the past twelve months, whichever filter shows it.
+  const extra = (c: ScreenCompany, ...ids: StepId[]) => answersFor(c, ids.reduce((s, id) => addStep(s, stepOf(id)), off())).filter((a) => ids.includes(a.id)).map((a) => [a.text, a.source ?? a.link?.label])
+  assert.deepEqual(extra(measured, 'gross', 'cash_yield', 'debt', 'dividend').map(([text]) => text), ['42% (year to 31 Dec 2025)', '3% · year to 31 Dec 2025, at the newest price', '0.4× · balance sheet of 31 Dec 2025', '2% · paid in the year to 31 Dec 2025, at the newest price'])
+  assert.deepEqual(extra({ ...hon, gross_margin_pct: 6, sources: { ...hon.sources, margin: { from: 'twse', at: '2026-09-30' } } }, 'gross'), [['6% · newest report', 'Taiwan Stock Exchange, 30 Sept']])
+  assert.deepEqual(extra(co('M', { gross_margin_pct: 69, sources: { margin: { from: 'filing', at: '2026-10-31', other: 64, other_at: '2026-12-11', agrees: false } }, filing: { end: '2026-10-31', url: 'https://www.sec.gov/x' } }), 'gross'), [['69% · past 12 months (to 31 Oct 2026, Finviz says 64%)', 'Filing']])
+  // The closed row says so once such a company is there, and only then.
+  const note = (list: ScreenCompany[]) => stage(runFunnel(list, groups, freshPicks(groups), addStep(off(), stepOf('gross'))), 'gross').note
+  assert.deepEqual([note([co('M', { gross_margin_pct: 69 })]), note([co('M', { gross_margin_pct: 69 }), measured])], ['past 12 months', 'past 12 months or last full year'])
+  // What the days of a source are, and that Finviz does not say which months it means.
+  assert.deepEqual([spanWords({ from: 'annual', first: '2025-06-30', last: '2025-12-31' }, stepOf('gross')), spanWords({ from: 'finviz', first: '2026-12-11', last: '2026-12-11' }, stepOf('gross')), spanWords({ from: 'finviz', first: '2026-12-11', last: '2026-12-11' }, stepOf('short'))],
+    ['years ending 30 Jun 2025 to 31 Dec 2025', 'read 11 Dec 2026, period not given', 'read 11 Dec 2026'])
+  // A rule names another market once it has been read, and where the shares trade is told apart from the home country.
+  assert.deepEqual([wordsFor(stepOf('gross').rule.source, stepOf('gross').rule.home, ['Taiwan']), wordsFor(stepOf('gross').rule.source, stepOf('gross').rule.home, ['Taiwan', 'Europe']), wordsFor('Finviz only', undefined, ['Europe'])],
+    ['The company’s SEC filing, else Finviz. Taiwan: its exchange', 'The company’s SEC filing, else Finviz. Taiwan: its exchange. Europe: its yearly report', 'Finviz only'])
+  const listed = (ticker: string, from: 'finviz' | 'closes' | 'twse', country: string) => co(ticker, { country, market_cap_musd: 9000, sources: { size: { from, at: '2026-11-30' } } })
+  assert.deepEqual(tradesIn([listed('ASML', 'finviz', 'Netherlands'), listed('SU.PA', 'closes', 'France'), listed('2317.TW', 'twse', 'Taiwan'), listed('CAT', 'finviz', 'USA')]), [{ home: null, n: 2 }, { home: 'Europe', n: 1 }, { home: 'Taiwan', n: 1 }])
   const past = co('P', { trailing_pe: 14, sources: { earnings: { from: 'finviz', at: '2026-12-30' } } })
   assert.equal(verdictOf(stepOf('valuation'), past, setStep(off(), 'valuation', true, 30)), 'pass'); assert.equal(answersFor(past, off())[2].text, '14× last year’s earnings'); assert.equal(answersFor({ ...past, forward_pe: 12 }, off())[2].text, '12× next year’s earnings')
 }
@@ -215,6 +239,9 @@ assert.ok(STEPS.every((s) => s.rule.measure && s.rule.source && s.rule.gap && (s
   const home = (at: string) => dataState(co('2317.TW', { market_cap_musd: 97_000, sources: { size: { from: 'twse', at } } }), CHECKS[0], now)
   assert.deepEqual([home('2026-12-20'), home('2026-12-10')], ['one', 'old'])
   assert.equal(dataState(co('2317.TW', { return_pct: 9, sources: { return: { from: 'twse', at: '2026-09-30' } } }), CHECKS.find((c) => c.key === 'return')!, now), 'one')
+  // A yearly report stands until the next one is due, and its company's size goes by a close printed weeks later.
+  const yearly = (at: string) => dataState(co('SU.PA', { return_pct: 9, sources: { return: { from: 'annual', at } } }), CHECKS.find((c) => c.key === 'return')!, now); const closed = (at: string) => dataState(co('SU.PA', { market_cap_musd: 9_000, sources: { size: { from: 'closes', at } } }), CHECKS[0], now)
+  assert.deepEqual([yearly('2025-12-31'), yearly('2025-06-30'), closed('2026-11-30'), closed('2026-10-30')], ['one', 'old', 'one', 'old'])
   assert.deepEqual(worst(counted), { key: 'return', state: 'differ' }); assert.equal(worst(countData([list[1]], now)).state, 'missing')
 }
 
@@ -253,7 +280,7 @@ assert.ok(STEPS.every((s) => s.rule.measure && s.rule.source && s.rule.gap && (s
   const paid = addStep(off(), stepOf('dividend')); assert.deepEqual(paid.knownOnly, ['dividend'])
   const pay = stage(runFunnel([co('PAYS', more({ dividend: 3.1 })), co('LESS', more({ dividend: 1 })), co('NONE')], groups, freshPicks(groups), paid), 'dividend')
   assert.deepEqual([names(pay.left), pay.dropped, pay.unknown, pay.unknownOut], ['PAYS', 2, 0, 1])
-  assert.deepEqual(answersFor(co('PAYS', more({ dividend: 3.1 })), paid).filter((a) => a.id === 'dividend').map((a) => [a.text, a.source]), [['3.1% · at today’s price', 'Finviz, 30 Dec']])
+  assert.deepEqual(answersFor(co('PAYS', more({ dividend: 3.1 })), paid).filter((a) => a.id === 'dividend').map((a) => [a.text, a.source]), [['3.1% · at today’s price', 'Finviz, read 30 Dec']])
   // Settings of a page from before these filters: they are simply not there yet.
   const old = JSON.parse(JSON.stringify(start)); delete old.flipped; old.off = old.off.filter((id: string) => !STEPS.find((s) => s.id === id)?.group)
   for (const s of STEPS.filter((x) => x.group)) delete old.levels[s.id]
@@ -262,7 +289,7 @@ assert.ok(STEPS.every((s) => s.rule.measure && s.rule.source && s.rule.gap && (s
 
 // At the end: who passes everything, and who is only there because something is not known.
 assert.equal(clean([co('ALL', { return_pct: 30 }), co('GAP')], setStep(off(), 'moat', true, 15)), 1)
-assert.deepEqual(sourcesOf(stepOf('moat'), [co('A', { return_pct: 1, sources: { return: { from: 'finviz', at: '2026-12-30' } } }), ...['B', 'C'].map((t) => co(t, { return_pct: 1, sources: { return: { from: 'filing', at: '2026-09-30' } } }))]), [{ from: 'filing', n: 2 }, { from: 'finviz', n: 1 }])
+assert.deepEqual(sourcesOf(stepOf('moat'), [co('A', { return_pct: 1, sources: { return: { from: 'finviz', at: '2026-12-30' } } }), ...['B', 'C'].map((t) => co(t, { return_pct: 1, sources: { return: { from: 'filing', at: '2026-09-30' } } }))]), [{ from: 'filing', n: 2, first: '2026-09-30', last: '2026-09-30' }, { from: 'finviz', n: 1, first: '2026-12-30', last: '2026-12-30' }])
 
 // A typed level.
 {
@@ -361,9 +388,9 @@ assert.equal(levelWords(stepOf('valuation'), 22), '22× or less')
   const settings = (['debt', 'cash_yield', 'below_high'] as const).reduce((s, id) => addStep(s, stepOf(id)), off())
   const vrt = co('VRT', { more: { from: 'finviz', at: '2026-12-30', values: { debt: 0.61, cash_yield: 4.4 }, old: { below_high: '2026-12-11' } } })
   const said = answersFor(vrt, settings).slice(-3).map((a) => [a.id, a.verdict, a.text, a.source])
-  assert.deepEqual(said, [['cash_yield', 'pass', '4.4% · past 12 months', 'Finviz, 30 Dec'], ['debt', 'pass', '0.61× · newest balance sheet', 'Finviz, 30 Dec'], ['below_high', 'unknown', 'Too old to use', 'Finviz, 11 Dec']])
+  assert.deepEqual(said, [['cash_yield', 'pass', '4.4%', 'Finviz, read 30 Dec, period not given'], ['debt', 'pass', '0.61× · newest balance sheet', 'Finviz, read 30 Dec'], ['below_high', 'unknown', 'Too old to use', 'Finviz, read 11 Dec']])
   const mixed = co('MIX', { more: { from: 'finviz', at: '2026-12-28', values: { debt: 0.5, cash_yield: 5 }, read: { debt: '2026-12-30', cash_yield: '2026-12-28' } } })
-  assert.deepEqual(answersFor(mixed, settings).slice(-3).map((a) => a.source), ['Finviz, 28 Dec', 'Finviz, 30 Dec', undefined]); assert.deepEqual([readDays(stepOf('debt'), [vrt, mixed]), readDays(stepOf('cash_yield'), [vrt, mixed]), readDays(stepOf('moat'), [vrt])], [['2026-12-30', '2026-12-30'], ['2026-12-28', '2026-12-30'], null])
+  assert.deepEqual(answersFor(mixed, settings).slice(-3).map((a) => a.source), ['Finviz, read 28 Dec, period not given', 'Finviz, read 30 Dec', undefined]); assert.deepEqual([sourcesOf(stepOf('debt'), [vrt, mixed]), sourcesOf(stepOf('cash_yield'), [vrt, mixed]), sourcesOf(stepOf('moat'), [vrt])], [[{ from: 'finviz', n: 2, first: '2026-12-30', last: '2026-12-30' }], [{ from: 'finviz', n: 2, first: '2026-12-28', last: '2026-12-30' }], []])
   assert.deepEqual([tooOld(stepOf('below_high'), [vrt, mixed]), tooOld(stepOf('debt'), [vrt])], [{ n: 1, day: '2026-12-11' }, null])
   const high = (list: ScreenCompany[]) => stage(runFunnel(list, groups, freshPicks(groups), settings), 'below_high')
   assert.deepEqual([high([vrt]).note, high([vrt, mixed]).note, high([mixed]).note], ['past 52 weeks · all too old to use', 'past 52 weeks · 1 too old to use', 'past 52 weeks'], 'the closed row says it too'); assert.equal(high([vrt]).unknown, 1)
@@ -377,9 +404,9 @@ assert.deepEqual(['https://www.sec.gov/Archives/edgar/data/789019/00011931252643
 assert.equal(names(sortCompanies([co('SMALL', { return_pct: 30, market_cap_musd: 3000 }), co('LARGE', { return_pct: 30, market_cap_musd: 90_000 })], off(), 'fits', true)), 'LARGE SMALL')
 
 // The link to Google Finance, in the codes Google itself lists, and none on a guess.
-assert.deepEqual([['CAT', 'NYSE'], ['BRK-B', 'NYSE'], ['NVDA', 'NASD'], ['META', 'NASDAQ'], ['IMO', 'AMEX'], ['BAJAJ-AUTO', 'NSE'], ['6501', 'TSE'], ['2317.TW', 'TWSE']].map(([ticker, exchange]) => googleFinance({ ticker, exchange })!.split('/quote/')[1]),
-  ['CAT:NYSE', 'BRK.B:NYSE', 'NVDA:NASDAQ', 'META:NASDAQ', 'IMO:NYSEAMERICAN', 'BAJAJ-AUTO:NSE', '6501:TYO', '2317:TPE'])
-assert.deepEqual([['LFTO', 'US'], ['RY', 'TSE'], ['X', null]].map(([ticker, exchange]) => googleFinance({ ticker: ticker!, exchange })), [null, null, null])
+assert.deepEqual([['CAT', 'NYSE'], ['BRK-B', 'NYSE'], ['NVDA', 'NASD'], ['META', 'NASDAQ'], ['IMO', 'AMEX'], ['BAJAJ-AUTO', 'NSE'], ['6501', 'TSE'], ['2317.TW', 'TWSE'], ['SU.PA', 'Euronext Paris'], ['BT-A.L', 'LSE'], ['ATCO-A.ST', 'Nasdaq Stockholm']].map(([ticker, exchange]) => googleFinance({ ticker, exchange })!.split('/quote/')[1]),
+  ['CAT:NYSE', 'BRK.B:NYSE', 'NVDA:NASDAQ', 'META:NASDAQ', 'IMO:NYSEAMERICAN', 'BAJAJ-AUTO:NSE', '6501:TYO', '2317:TPE', 'SU:EPA', 'BT.A:LON', 'ATCO-A:STO'])
+assert.deepEqual([['LFTO', 'US'], ['RY', 'TSE'], ['DNB.OL', 'Oslo Bors'], ['X', null]].map(([ticker, exchange]) => googleFinance({ ticker: ticker!, exchange })), [null, null, null, null])
 
 // The spreadsheet.
 {
