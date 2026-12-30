@@ -7,10 +7,11 @@
 //     the reader asks for known numbers only;
 //   - a step that is off tests nothing, but its number is still shown and still counts in "fits", at the level in its row.
 
+import { countryFromExchange } from '../../../shared/listing-market'
 import type { ScreenCompany, ScreenFiling, ScreenGroup, ScreenNews } from '../../../shared/theme-screen'
 
 export type Verdict = 'pass' | 'fail' | 'unknown'
-export type StepId = 'sector' | 'suppliers' | 'moat' | 'monopoly' | 'valuation' | 'peers' | 'scale' | 'orders' | 'governance' | 'guidance' | 'discovered' | 'capacity'
+export type StepId = 'market' | 'sector' | 'suppliers' | 'moat' | 'monopoly' | 'valuation' | 'peers' | 'scale' | 'orders' | 'governance' | 'guidance' | 'discovered' | 'capacity'
 
 /** A step on a number: how its level reads, and the axis it is set on. `sign` and `unit` stand around the number
  *  ("≥ 15%"), `words` says it in full, `min` is the lowest level that means anything. The axis runs from `from` to
@@ -60,8 +61,8 @@ const SAYS = { positive: 'good', negative: 'bad', mixed: 'mixed' } as const
 const mark = (unit: string) => (v: number): [number, string] => [v, `${v < 0 ? '−' : ''}${Math.abs(v)}${unit}`]
 const least = (at: Level['at'], from: number, to: number, bar: number, marks: number[]): Level => ({ sign: '≥', unit: '%', words: (n) => `${n}%+`, axis: { from, to, bar, by: 1, marks: marks.map(mark('%')) }, at })
 
-/** The steps that test a number, in the list's own order. Point 13 (sector, then names) comes first and point 7
- *  (suppliers) sits between 6 and 8; both pick groups of companies, so runFunnel does them itself. Point 2
+/** The steps that test a number, in the list's own order. The market comes first of all, then point 13 (sector, then names), and point 7
+ *  (suppliers) sits between 6 and 8; these pick groups of companies, so runFunnel does them itself. Point 2
  *  (adoption) is one answer for the whole theme and drops nobody: the panel shows it as a line of its own. */
 export const STEPS: Step[] = [
   { id: 'moat', point: 1, label: 'Moat', measure: 'Return on capital', level: least((c) => c.return_pct, 0, 50, 2.5, [0, 10, 20, 30, 40, 50]), usual: 15, on: true,
@@ -94,6 +95,34 @@ export const STEPS: Step[] = [
     test: (c, level) => atLeast(growth(c.plant), level), show: (c) => { const g = growth(c.plant); return g === null ? null : signed(g) } },
 ]
 
+/** The markets a reader can pick one of, with the countries in each: the provider's name for a country, and the code
+ *  an exchange gives. A company from anywhere else is in "Other", so every company is in exactly one. */
+const MARKETS: [string, string[]][] = [
+  ['US', ['USA', 'US']], ['Canada', ['Canada', 'CA']], ['Brazil', ['Brazil', 'BR']], ['Japan', ['Japan', 'JP']], ['Taiwan', ['Taiwan', 'TW']], ['South Korea', ['South Korea', 'KR']], ['India', ['India', 'IN']],
+  ['China', ['China', 'Hong Kong', 'Macau', 'CN', 'HK']], ['Australia', ['Australia', 'AU']], ['Israel', ['Israel', 'IL']],
+  ['Europe', ['Austria', 'Belgium', 'Cyprus', 'Czech Republic', 'Denmark', 'Finland', 'France', 'Germany', 'Greece', 'Guernsey', 'Hungary', 'Iceland', 'Ireland', 'Italy', 'Jersey', 'Luxembourg', 'Malta', 'Monaco', 'Netherlands', 'Norway',
+    'Poland', 'Portugal', 'Spain', 'Sweden', 'Switzerland', 'United Kingdom', 'AT', 'BE', 'CZ', 'DK', 'FI', 'FR', 'DE', 'GR', 'HU', 'IS', 'IT', 'NL', 'NO', 'PL', 'PT', 'ES', 'SE', 'CH', 'GB']],
+]
+const MARKET_OF = new Map(MARKETS.flatMap(([market, countries]) => countries.map((c) => [c, market] as const)))
+/** A company's home market, wherever its shares trade: TSMC is Taiwan with a New York listing. The provider's country
+ *  is the legal seat, which for Eaton or Accenture is Ireland, so the S&P 500 comes first: it takes only companies run
+ *  from the US. The Russell 2000 does not settle it, because it also holds shippers and insurers run from Monaco or
+ *  Bermuda. With no country, the exchange it is listed on decides. */
+export function marketOf(c: Pick<ScreenCompany, 'ticker' | 'country' | 'exchange' | 'index'>): string {
+  if (/S&(amp;)?P\s*500/i.test(c.index ?? '')) return 'US'
+  const on = (c.exchange ?? '').trim()
+  const seat = c.country ?? (isTokyo(c) ? 'JP' : /^(US|NASD)$/i.test(on) ? 'US' : countryFromExchange(on))
+  return MARKET_OF.get(seat ?? '') ?? 'Other'
+}
+/** The markets of a theme's companies with how many are in each: the US first, then by size, "Other" last. */
+export function marketsIn(companies: ScreenCompany[]): { market: string; n: number }[] {
+  const n = new Map<string, number>()
+  for (const c of companies) { const m = marketOf(c); n.set(m, (n.get(m) ?? 0) + 1) }
+  const place = (m: string) => (m === 'US' ? 0 : m === 'Other' ? 2 : 1)
+  return [...n].map(([market, n]) => ({ market, n })).sort((a, b) => place(a.market) - place(b.market) || b.n - a.n || a.market.localeCompare(b.market))
+}
+export const inMarket = (market: string) => `in ${market === 'US' ? 'the US' : market === 'Other' ? 'other markets' : market}`
+
 /** What the reader chose. A step that is switched off keeps its level, and takes it up again when it comes back. */
 export interface Settings {
   levels: Record<string, number>
@@ -102,6 +131,8 @@ export interface Settings {
   knownOnly: string[]
   /** Point 1, second half: leave out companies the sources say AI undercuts. */
   aiProof: boolean
+  /** The one market the reader looks at, in every theme. null = all of them. */
+  market: string | null
 }
 export interface Picks {
   /** Places in `groups` that are switched on. */
@@ -114,7 +145,7 @@ export interface Picks {
 export const verdictOf = (step: Step, c: ScreenCompany, settings: Settings): Verdict =>
   (step.id === 'moat' && settings.aiProof && c.ai_undercut ? 'fail' : step.test(c, settings.levels[step.id]))
 
-export const freshSettings = (): Settings => ({ levels: Object.fromEntries(STEPS.map((s) => [s.id, s.usual])), off: STEPS.filter((s) => !s.on).map((s) => s.id), knownOnly: [], aiProof: false })
+export const freshSettings = (): Settings => ({ levels: Object.fromEntries(STEPS.map((s) => [s.id, s.usual])), off: STEPS.filter((s) => !s.on).map((s) => s.id), knownOnly: [], aiProof: false, market: null })
 /** One step switched on or off, and its level with it where one is given. */
 export const setStep = (settings: Settings, id: StepId, on: boolean, level = settings.levels[id]): Settings =>
   ({ ...settings, levels: { ...settings.levels, [id]: level }, off: STEPS.map((s) => s.id).filter((x) => (x === id ? !on : settings.off.includes(x))) })
@@ -139,11 +170,11 @@ export function readSettings(value: unknown): Settings {
   for (const s of STEPS) { const level = kept[s.id]; if (typeof level === 'number' && Number.isFinite(level)) levels[s.id] = level }
   const off = STEPS.map((s) => s.id).filter((id) => (id in kept ? kept[id] === null || Array.isArray(v.off) && v.off.includes(id) : fresh.off.includes(id)))
   const known = Array.isArray(v.knownOnly) ? v.knownOnly.filter((id) => STEPS.some((s) => s.id === id)) : []
-  return { levels, off, knownOnly: known, aiProof: v.aiProof === true }
+  return { levels, off, knownOnly: known, aiProof: v.aiProof === true, market: typeof v.market === 'string' && (v.market === 'Other' || MARKETS.some(([m]) => m === v.market)) ? v.market : null }
 }
 
 export interface Stage {
-  id: 'all' | StepId
+  id: StepId
   point: number | null
   label: string
   /** The choice in force, in words. null while the step is off. */
@@ -187,15 +218,17 @@ export function spread(step: Step, reached: ScreenCompany[], settings: Settings)
 }
 
 export function runFunnel(companies: ScreenCompany[], groups: ScreenGroup[], picks: Picks, settings: Settings): Stage[] {
-  const stages: Stage[] = [{ id: 'all', point: null, label: 'All companies', setting: null, left: companies, dropped: 0, unknown: 0 }]
+  const stages: Stage[] = []
   let left = companies
-  const push = (id: StepId, point: number, label: string, setting: string | null, keep: ScreenCompany[], unknown = 0) => {
+  const push = (id: StepId, point: number | null, label: string, setting: string | null, keep: ScreenCompany[], unknown = 0) => {
     stages.push({ id, point, label, setting, left: keep, dropped: left.length - keep.length, unknown })
     left = keep
   }
+  const { market } = settings
+  push('market', null, 'Market', market ?? 'All', market === null ? left : left.filter((c) => marketOf(c) === market))
   const chosen = new Set(picks.groups)
   // A row with no listed company is nothing to switch, so it is not counted either.
-  const filled = new Set(companies.flatMap((c) => c.groups))
+  const filled = new Set(left.flatMap((c) => c.groups))
   const rows = groups.flatMap((g, i) => (g.side === 'supplier' || !filled.has(i) ? [] : [i]))
   const on = rows.filter((i) => chosen.has(i)).length
   const supplier = (c: ScreenCompany) => c.groups.some((i) => groups[i].side === 'supplier' && chosen.has(i))
@@ -242,11 +275,13 @@ export function sortCompanies(list: ScreenCompany[], settings: Settings, key: So
 export const money = (musd: number) => (musd >= 1_000_000 ? `$${(musd / 1_000_000).toFixed(1)}tn` : musd >= 10_000 ? `$${Math.round(musd / 1000)}bn` : `$${(musd / 1000).toFixed(1)}bn`)
 const dollars = (v: number) => (v < 1_000_000_000 ? `$${Math.round(v / 1_000_000)}m` : money(v / 1_000_000))
 
+/** "TSE" is Tokyo only with a Tokyo number: Toronto writes it too. */
+const isTokyo = ({ ticker, exchange }: Pick<ScreenCompany, 'ticker' | 'exchange'>) => (exchange ?? '').trim().toUpperCase() === 'TSE' && /^\d{4}$/.test(ticker)
 /** The company's page on Google Finance, under the exchange codes Google lists. No link where the exchange is not
- *  known for certain: "TSE" is Tokyo only with a Tokyo number. */
+ *  known for certain. */
 export function googleFinance({ ticker, exchange }: Pick<ScreenCompany, 'ticker' | 'exchange'>): string | null {
   const on = (exchange ?? '').trim().toUpperCase()
-  const code = /^NAS/.test(on) ? 'NASDAQ' : /AMEX|AMERICAN/.test(on) ? 'NYSEAMERICAN' : on === 'NYSE' || on === 'NSE' ? on : on === 'TSE' && /^\d{4}$/.test(ticker) ? 'TYO' : null
+  const code = /^NAS/.test(on) ? 'NASDAQ' : /AMEX|AMERICAN/.test(on) ? 'NYSEAMERICAN' : on === 'NYSE' || on === 'NSE' ? on : isTokyo({ ticker, exchange }) ? 'TYO' : null
   return code && `https://www.google.com/finance/quote/${encodeURIComponent(ticker.replace('-', code === 'NSE' ? '-' : '.'))}:${code}`
 }
 

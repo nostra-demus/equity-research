@@ -9,7 +9,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties }
 import { api } from '../../lib/api'
 import { useOpenResearch } from '../../lib/useOpenResearch'
 import {
-  STEPS, answersFor, barWords, freshPicks, freshSettings, googleFinance, levelWords, money, readLevel, readSettings, runFunnel, scorecard, setStep, sortCompanies, spread, toCsv, verdictOf,
+  STEPS, answersFor, barWords, freshPicks, freshSettings, googleFinance, inMarket, levelWords, marketsIn, money, readLevel, readSettings, runFunnel, scorecard, setStep, sortCompanies, spread, toCsv, verdictOf,
   type Picks, type Settings, type SortKey, type Stage, type Step, type Verdict,
 } from '../../lib/themeScreen'
 import type { ScreenCompany, ScreenGroup, ThemeScreenRead } from '../../../../shared/theme-screen'
@@ -163,12 +163,14 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
   const last = stages[stages.length - 1]
   const index = at ? stages.findIndex((s) => s.id === at) : stages.length - 1
   const stage = stages[index] ?? last
-  const before = stages[index - 1]
+  const before = stages[index - 1]?.left ?? data.companies
   const dropped = useMemo(() => {
-    if (!before) return []
     const kept = new Set(stage.left)
-    return before.left.filter((c) => !kept.has(c))
+    return before.filter((c) => !kept.has(c))
   }, [before, stage])
+  // The sector and supplier pictures count the chosen market's companies, like every step below the market.
+  const { market } = settings
+  const here = useMemo(() => (market === null ? data : { ...data, companies: stages[0].left }), [data, market, stages])
   const looking = side === 'dropped' && at && dropped.length ? 'dropped' : 'left'
   const wanted = looking === 'dropped' ? dropped : stage.left
   const sorted = useMemo(() => sortCompanies(wanted, settings, sort.key, sort.down), [wanted, settings, sort])
@@ -199,12 +201,13 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
     <ol className="screen__funnel" aria-label="Screening steps">
       {stages.map((s, i) => {
         const tested = STEPS.find((x) => x.id === s.id)
-        const reached = i ? stages[i - 1].left : s.left
+        const reached = i ? stages[i - 1].left : data.companies
         return (
           <FunnelStep key={s.id} stage={s} total={data.companies.length} open={at === s.id} onOpen={() => step(s.id)} step={tested} settings={settings} setSettings={setSettings}
-            value={s.id === 'sector' || s.id === 'suppliers' ? s.setting ?? 'None' : undefined}>
-            {s.id === 'sector' ? <><Groups side="beneficiary" data={data} picks={picks} setPicks={setPicks} /><Groups side="harmed" data={data} picks={picks} setPicks={setPicks} /></>
-              : s.id === 'suppliers' ? (s.setting === null ? <p className="screen__measure">No supplier group for this theme</p> : <Chain data={data} reached={reached} picks={picks} setPicks={setPicks} />)
+            value={s.id === 'market' || s.id === 'sector' || s.id === 'suppliers' ? s.setting ?? 'None' : undefined}>
+            {s.id === 'market' ? <Markets reached={reached} market={market} pick={(next) => setSettings({ ...settings, market: next })} />
+              : s.id === 'sector' ? <><Groups side="beneficiary" data={here} market={market} picks={picks} setPicks={setPicks} /><Groups side="harmed" data={here} market={market} picks={picks} setPicks={setPicks} /></>
+              : s.id === 'suppliers' ? (s.setting === null ? <p className="screen__measure">No supplier group for this theme</p> : <Chain data={here} market={market} reached={reached} picks={picks} setPicks={setPicks} />)
               : tested && <StepPicture step={tested} reached={reached} settings={settings} setSettings={setSettings} />}
           </FunnelStep>
         )
@@ -222,7 +225,7 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
   )
   const listHead = (
     <div className="screen__listhead">
-      <h3 aria-live="polite">{count(rows.length)} {rows.length === 1 ? 'company' : 'companies'}{at && <span> {looking === 'dropped' ? `dropped at ${stage.label}` : stage.id === 'all' ? 'in this theme' : `left after ${stage.label}`}</span>}</h3>
+      <h3 aria-live="polite">{count(rows.length)} {rows.length === 1 ? 'company' : 'companies'}{at && <span> {looking === 'dropped' ? (stage.id === 'market' ? 'in the other markets' : `dropped at ${stage.label}`) : stage.id === 'market' ? (market === null ? 'in this theme' : inMarket(market)) : `left after ${stage.label}`}</span>}</h3>
       {at && dropped.length > 0 && (
         <span className="screen__seg">
           <button type="button" aria-pressed={looking === 'left'} onClick={() => setSide('left')}>Left</button>
@@ -236,7 +239,7 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
     </div>
   )
   const visible = rows.slice(0, shown)
-  const none = <p className="screen__none">{needle ? 'No company matches the search.' : 'No company passes. Loosen a step.'}</p>
+  const none = <p className="screen__none">{needle ? 'No company matches the search.' : market !== null && !stages[0].left.length ? `No company ${inMarket(market)} for this theme.` : 'No company passes. Loosen a step.'}</p>
   const more = rows.length > shown && <button type="button" className="treader__more screen__more" onClick={() => setShown((n) => n + PAGE)}>Show {Math.min(PAGE, rows.length - shown)} more of {count(rows.length)}</button>
   const toggle = (row: string) => setOpenRow((now) => (now === row ? null : row))
 
@@ -274,8 +277,8 @@ function FunnelStep({ stage, total, open, onOpen, step, settings, setSettings, v
   stage: Stage; total: number; open: boolean; onOpen: () => void; step?: Step; settings: Settings; setSettings: (s: Settings) => void; value?: React.ReactNode; children: React.ReactNode
 }) {
   const n = stage.left.length
-  const off = stage.id !== 'all' && stage.setting === null
-  const spoken = `${stage.label}, ${off ? 'off' : stage.setting ?? 'everyone'}: ${n} left${stage.dropped ? `, ${stage.dropped} dropped` : ''}${stage.unknown ? `, ${stage.unknown} without a number` : ''}`
+  const off = stage.setting === null
+  const spoken = `${stage.label}, ${off ? 'off' : stage.setting}: ${n} left${stage.dropped ? `, ${stage.dropped} dropped` : ''}${stage.unknown ? `, ${stage.unknown} without a number` : ''}`
   return (
     <li className={`screen__step${open ? ' screen__step--open' : ''}${off ? ' screen__step--off' : ''}`}>
       <div className="screen__row">
@@ -407,10 +410,30 @@ function Kinds(props: StepProps) {
   )
 }
 
-type PickProps = { data: Loaded; picks: Picks; setPicks: (p: Picks) => void }
+/** Which market the companies come from: one of them, or all. A bar for each, as long as it has companies. */
+function Markets({ reached, market, pick }: { reached: ScreenCompany[]; market: string | null; pick: (market: string | null) => void }) {
+  const listed = marketsIn(reached)
+  // A market kept from another theme stays on show, also where this theme has nobody in it.
+  const rows = [{ market: null, n: reached.length }, ...listed, ...(market === null || listed.some((m) => m.market === market) ? [] : [{ market, n: 0 }])]
+  return (
+    <ul className="screen__groups">
+      {rows.map((r) => (
+        <li key={r.market ?? ''}>
+          <button type="button" className="screen__group" aria-pressed={r.market === market} onClick={() => pick(r.market)}>
+            <i className="screen__tick screen__tick--one" aria-hidden /><span>{r.market ?? 'All markets'}</span>
+            <span className="screen__size" aria-hidden><i style={{ width: `${r.n / Math.max(1, reached.length) * 100}%` }} /></span>
+            <b>{count(r.n)}</b>
+          </button>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+type PickProps = { data: Loaded; market: string | null; picks: Picks; setPicks: (p: Picks) => void }
 const SIDE_WORDS = { beneficiary: 'Likely to gain', harmed: 'Likely to lose', supplier: 'Supplier groups' } as const
 /** The groups of one side, each a bar as long as it has companies, ticked in or out one by one or all at once. */
-function Groups({ side, data, picks, setPicks }: PickProps & { side: ScreenGroup['side'] }) {
+function Groups({ side, data, market, picks, setPicks }: PickProps & { side: ScreenGroup['side'] }) {
   const sizes = useMemo(() => data.groups.map((_, i) => data.companies.filter((c) => c.groups.includes(i)).length), [data])
   const rows = data.groups.map((g, i) => ({ g, i })).filter(({ g }) => g.side === side)
   const listed = rows.filter(({ i }) => sizes[i]).map(({ i }) => i)
@@ -430,7 +453,7 @@ function Groups({ side, data, picks, setPicks }: PickProps & { side: ScreenGroup
             <li key={i}>
               <button type="button" className="screen__group" aria-pressed={on} disabled={!sizes[i]} onClick={() => turn([i], !on)}>
                 <i className="screen__tick" aria-hidden>{on ? '✓' : ''}</i>
-                <span>{g.label}{g.feeds && <small>Sells to {g.feeds}</small>}{!sizes[i] && <small>{g.none_listed ?? 'No US-listed company over $2bn'}</small>}</span>
+                <span>{g.label}{g.feeds && <small>Sells to {g.feeds}</small>}{!sizes[i] && <small>{g.none_listed ?? (market === null ? 'No US-listed company over $2bn' : `None ${inMarket(market)}`)}</small>}</span>
                 <span className="screen__size" aria-hidden><i style={{ width: `${sizes[i] / most * 100}%` }} /></span>
                 <b>{count(sizes[i])}</b>
               </button>
