@@ -21,8 +21,9 @@ The commodity board has no hype cycle. It uses steps 1 to 4, 7 and 8 for its vie
 
 ## 1. The lead
 
-1. Make a private scratch folder (`mktemp -d`). Save the current board there as `previous.json`.
+1. Make a private scratch folder (`mktemp -d`). Save the current board there as `previous.json`. On a branch that already carries a new board, that is main's board, and the candidate is checked with `--previous`.
 2. Refresh the views first (sections 1 to 6 of `THEME_BOARD.md`): split the trusted list between gatherers, about 12 sources each, then hand what they bring to other agents with the view checker's brief (section 4b). `scripts/build_theme_views.py` puts the checked files on a copy of the current board, `theme_board.views.json`. Themes keep their ids; a new theme needs no `hype_cycle` yet, only an `own_reading` and a `rationale` in `lead.json`.
+   - **A lopsided theme is read twice.** Where a full run finds ten times more agreement than disagreement, one more agent reads all of the theme's votes without being told how they were counted, and one more search starts from neutral words and then looks for the other side by name.
    - **Look up every fact again** whose `next_event` has passed, before any view is judged: a vote on the policy rate means nothing against last month's rate.
 3. Then the readings. Split the themes so that themes with the same sources go to one agent.
 4. Start the gatherers and the disagreement agent **in the same message**, so they run together. Give each one the brief below, its themes, the scratch folder and the date. Use `general-purpose` agents.
@@ -70,7 +71,7 @@ The commodity board has no hype cycle. It uses steps 1 to 4, 7 and 8 for its vie
 
 > You did not gather any of this. Open the pages and decide what may stay on the board, in its final form. Be strict: what cannot be found on the page is removed, never softened from memory.
 > 1. Open each document. Is it there, is the date right, does it open without accepting anything, and did you see all of it or a part? For a PDF, how many pages does it have, and is each cited page the right one? If the page asks for terms, an investor type or a place of residence, set `gate`, even when your tool shows you the text behind the question, and look for the same source's open copy. A page you could not open goes under `not_reached`, its link written exactly as on the board. Its old view then stays as it was for 14 days after it was last checked, and becomes context after that.
-> 2. Judge every view against the theme's **proposition** with the six tests of `THEME_BOARD.md` §2. Rewrite the claim so that it says what the page says and no more. Expect many votes to become `related`. Do not keep a vote to be kind to the count, and do not remove a fair one to look strict. For a claim about a price, write down the benchmark, the period of each figure, the starting price and the conditions before you judge. Where a theme has ten times more agreement than disagreement, all its votes are read once more by an agent who is not told how they were counted, and one more search starts from neutral words and then looks for the other side by name.
+> 2. Judge every view against the theme's **proposition** with the six tests of `THEME_BOARD.md` §2. Rewrite the claim so that it says what the page says and no more. Expect many votes to become `related`. Do not keep a vote to be kind to the count, and do not remove a fair one to look strict. For a claim about a price, write down the benchmark, the period of each figure, the starting price and the conditions before you judge.
 > 3. Confirm a quote word for word with a second look. No clear yes, no quote.
 > 4. One view per theme per source, two only when they say really different things. At most three `related` views per source.
 > 5. Prefer the newest. If the source has published something newer that changes its answer, use that.

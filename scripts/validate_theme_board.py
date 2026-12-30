@@ -89,6 +89,7 @@ import re
 import subprocess
 import sys
 import tempfile
+from unittest import mock
 from urllib.parse import urlparse
 
 from validate_screener_json import Checker, nonfinite_errors
@@ -272,9 +273,6 @@ def exact_claim_errors(board: dict, registry: dict | None, docs: dict) -> list[s
             voice = voice_of.get(view["source_id"], view["source_id"])
             if heard.setdefault(voice, view["source_id"]) != view["source_id"]:
                 errors.append(f"{at} — {view['source_id']!r} and {heard[voice]!r} are one voice (same_voice_as) and both vote; keep one")
-    for row in board.get("watch", {}).get("retired", []):
-        if row["theme_id"] in {theme["theme_id"] for theme in board["themes"]}:
-            errors.append(f"watch.retired — {row['theme_id']!r} is still a theme on this board")
     refresh = board.get("refresh")
     if not refresh:
         errors.append("refresh — say when this board was refreshed and when the next run is due")
@@ -468,16 +466,16 @@ def expected_moves(board: dict, previous: dict) -> dict[str, dict | None]:
     before, or whose place was not worked out from votes on both, did not move: there is nothing to compare."""
     before = {theme["theme_id"]: theme for theme in previous["themes"]}
     # A run that did not read the hype cycle again leaves its marks standing: they date from the last one that did.
-    untouched = board.get("hype_cycle_reference") == previous.get("hype_cycle_reference")
+    # Readings may have left since, too old or with their theme; none is new.
+    old_rows = previous.get("hype_cycle_reference", {}).get("placements", [])
+    untouched = all(row in old_rows for row in board.get("hype_cycle_reference", {}).get("placements", []))
     moves: dict[str, dict | None] = {}
     for theme in board["themes"]:
         old = before.get(theme["theme_id"])
         votes, old_votes = theme_votes(board, theme), theme_votes(previous, old) if old else None
-        if untouched and old and votes == old_votes:
-            moves[theme["theme_id"]] = old.get("hype_cycle", {}).get("moved")
-            continue
         by = moved_by(old_votes, votes) if votes and old_votes else []
-        moves[theme["theme_id"]] = {"from": slot_fields(hype_slot(old["hype_cycle"])), "since": previous["as_of"], "by": by} if by else None
+        stands = old.get("hype_cycle", {}).get("moved") if untouched and old else None
+        moves[theme["theme_id"]] = {"from": slot_fields(hype_slot(old["hype_cycle"])), "since": previous["as_of"], "by": by} if by else stands
     return moves
 
 
@@ -905,6 +903,9 @@ def cross_check(board: dict, registry: dict | None) -> list[str]:
                     errors.append(f"hype_cycle_reference.placements — {first!r} and {reading_id!r} are one report on one subject; keep the one read on the author's own page")
 
     errors += fact_errors(board)
+    for row in board.get("watch", {}).get("retired", []):
+        if row["theme_id"] in {theme["theme_id"] for theme in board["themes"]}:
+            errors.append(f"watch.retired — {row['theme_id']!r} is still a theme on this board")
     if asks_exact_claim(board, registry):
         errors += exact_claim_errors(board, registry, docs)
     theme_ids: set[str] = set()
@@ -1245,6 +1246,13 @@ def selftest() -> int:
     mark = {"from": slot_fields(3), "since": "2026-12-22", "by": [{"voice": "Selftest", "change": "new"}]}
     assert moved_errors(lambda now, then: [theme0(b)["hype_cycle"].update({"moved": mark}) for b in (now, then)]) == []  # a run without a hype reading keeps the marks
     assert any(".moved — None" in error for error in moved_errors(lambda now, then: theme0(then)["hype_cycle"].update({"moved": mark})))
+
+    def one_reading_left(now, then):
+        """An old reading of another theme has aged out of this board; the mark is as old as before."""
+        for b in (now, then):
+            theme0(b)["hype_cycle"]["moved"] = mark
+        then["hype_cycle_reference"]["placements"].append({**then["hype_cycle_reference"]["placements"][0], "reading_id": "aged-out"})
+    assert moved_errors(one_reading_left) == [], moved_errors(one_reading_left)
     assert any(".moved — " in error for error in moved_errors(lambda now, then: theme0(now)["hype_cycle"].update({"moved": {"from": peak, "since": "2026-12-29", "by": [{"voice": "Gartner", "change": "new"}]}})))
     assert any("newer" in error for error in moved_errors(lambda now, then: then.update({"as_of": "2999-01-01"})))
     # The fewest changes that explain a move, strongest first; a vote that pulled the other way is never named.
@@ -1489,61 +1497,73 @@ def board_before_failures(good: dict) -> list[str]:
     """The board before is found by itself: in a scratch repository, a theme taken off without a word must fail
     as a candidate, on the branch, and as GitHub checks it, with no option given."""
     global REPO
-    real, ci = REPO, os.environ.pop("GITHUB_ACTIONS", None)
+    real = REPO
     short = copy.deepcopy(good)
     gone = short["themes"].pop()["theme_id"]
     failures = []
-    with tempfile.TemporaryDirectory() as root:
+    with tempfile.TemporaryDirectory() as root, mock.patch.dict(os.environ):
+        for name in ("GITHUB_ACTIONS", "GITHUB_EVENT_NAME", "GITHUB_EVENT_PATH"):
+            os.environ.pop(name, None)
         published, listed = os.path.join(root, "screener", "themes", "board.json"), os.path.join(root, "frameworks", "screener", "theme_sources.json")
-        candidate = os.path.join(root, "candidate.json")
+        candidate, event = os.path.join(root, "candidate.json"), os.path.join(root, "event.json")
         os.makedirs(os.path.dirname(published))
 
         def put(path, value):
             with open(path, "w", encoding="utf-8") as out:
                 json.dump(value, out)
 
-        def commit(name):
+        def commit(name) -> str:
             for step in (["add", "-A"], ["-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false", "commit", "-qm", name]):
                 if git(*step) is None:
                     raise AssertionError(f"scratch repository: git {step[0]} failed")
+            return git("rev-parse", "HEAD").strip()
 
         def says(name, path, want):
-            before = board_before(path, listed)
-            got = gone_theme_errors(load_json(path), before) if before else before
-            if not (any(gone in error for error in got) if want and got else got is None and not want):
-                failures.append(f"the board before, {name}: expected {'the missing theme' if want else 'nothing to compare'}, got {got}")
+            """want: True the missing theme is named, False there is nothing to compare, None it cannot be told."""
+            try:
+                before = board_before(path, listed)
+                got = None if before is None else any(gone in error for error in gone_theme_errors(load_json(path), before))
+            except OSError:
+                got = "cannot tell"
+            if got != {True: True, False: None, None: "cannot tell"}[want]:
+                failures.append(f"the board before, {name}: got {got}")
         try:
             REPO = root
             git("init", "-q")
-            put(published, good)
-            commit("one")
-            git("update-ref", "refs/remotes/origin/main", "HEAD")
             put(candidate, short)
+            commit("nothing published yet")
+            says("the first board of a list", candidate, False)
+            put(published, good)
+            first = commit("one")
+            git("update-ref", "refs/remotes/origin/main", "HEAD")
             says("a candidate", candidate, True)
             says("an unchanged board", published, False)
+            os.rename(published, candidate + ".moved")
+            says("a candidate while the published board is off the disk", candidate, True)
             put(published, short)
             says("an edit not committed yet", published, True)
             commit("two")
             says("a branch", published, True)
             os.environ["GITHUB_ACTIONS"] = "true"
             says("a pull request on GitHub", published, True)
-            commit_file = os.path.join(root, "other.txt")
-            put(commit_file, 1)
+            put(event, {"before": first})
             commit("three")
             says("a change that leaves the board alone", published, False)
-            del os.environ["GITHUB_ACTIONS"]
+            os.environ.update({"GITHUB_EVENT_NAME": "push", "GITHUB_EVENT_PATH": event})
+            says("a push of several commits", published, True)
+            put(published, None)
+            put(event, {"before": commit("a broken board")})
+            put(published, {**short, "themes": short["themes"][:-1]})
+            gone = short["themes"][-1]["theme_id"]
+            commit("its repair")
+            says("the repair of a broken board", published, True)
+            os.environ.pop("GITHUB_ACTIONS")
             git("update-ref", "-d", "refs/remotes/origin/main")
-            for name, trusted in (("no main to compare with", listed), ("a list from elsewhere", os.path.join(root, "theme_sources.json"))):
-                try:
-                    board_before(published, trusted)
-                    failures.append(f"the board before: {name} must be an error, never a pass")
-                except OSError:
-                    pass
+            says("no main to compare with", published, None)
+            listed = os.path.join(root, "theme_sources.json")
+            says("a list from elsewhere", published, None)
         finally:
             REPO = real
-            os.environ.pop("GITHUB_ACTIONS", None)
-            if ci is not None:
-                os.environ["GITHUB_ACTIONS"] = ci
     return failures
 
 
@@ -1576,9 +1596,19 @@ def main(argv: list[str]) -> int:
 
 
 def git(*args: str) -> str | None:
-    """What git prints, or None when it cannot say."""
-    done = subprocess.run(["git", "-C", REPO, *args], capture_output=True, text=True, encoding="utf-8")
+    """What git prints about REPO, or None when it cannot say. A caller that is itself inside a git command
+    names another repository in the environment, and that one is left alone."""
+    env = {key: value for key, value in os.environ.items() if key not in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR", "GIT_OBJECT_DIRECTORY")}
+    done = subprocess.run(["git", "-C", REPO, *args], capture_output=True, text=True, encoding="utf-8", env=env)
     return done.stdout if done.returncode == 0 else None
+
+
+def commit_before() -> str:
+    """The commit this change starts from. GitHub checks a pull request as its merge into main, whose first
+    parent is main, and names the commit before a push, which may bring several. A branch starts where it left main."""
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return (git("merge-base", "HEAD", "origin/main") or "").strip()
+    return load_json(os.environ["GITHUB_EVENT_PATH"])["before"] if os.environ.get("GITHUB_EVENT_NAME") == "push" else "HEAD^1"
 
 
 def board_before(board_path: str, registry_path: str) -> dict | None:
@@ -1588,20 +1618,24 @@ def board_before(board_path: str, registry_path: str) -> dict | None:
     if lists != os.path.realpath(os.path.join(REPO, "frameworks")):
         raise OSError("this trusted list is not one of the repository's own, so its published board is unknown; pass the board before with --previous")
     published = os.path.join(swarm, "themes", "board.json")
-    if os.path.realpath(board_path) != os.path.realpath(os.path.join(REPO, published)):
-        return load_json(os.path.join(REPO, published)) if os.path.exists(os.path.join(REPO, published)) else None
-    # GitHub checks a pull request as its merge into main, and main as its newest commit: either way the board
-    # before this change is on the first parent. On a branch it is where the branch left main.
-    base = "HEAD^1" if os.environ.get("GITHUB_ACTIONS") else (git("merge-base", "HEAD", "origin/main") or "").strip()
-    if not base or git("rev-parse", "--verify", f"{base}^{{commit}}") is None:
+    here = os.path.join(REPO, published)
+    if os.path.realpath(board_path) != os.path.realpath(here) and os.path.exists(here):
+        return load_json(here)
+    base = commit_before() if os.path.exists(here) else "HEAD"
+    versions = git("rev-list", "--max-count=20", base, "--", published) if base else None
+    if versions is None:
         raise OSError("git cannot tell which board was published before this one; pass it with --previous")
-    if git("ls-tree", "--name-only", base, "--", published) == "":
-        return None
-    text = git("show", f"{base}:{published}")
-    if text is None:
-        raise OSError(f"git cannot read the board before this one at {base}; pass it with --previous")
-    before = json.loads(text)
-    return None if before == load_json(board_path) else before
+    # The newest version that is a board: one that was deleted or broken since is not what the reader last saw.
+    for commit in versions.split():
+        try:
+            before = json.loads(git("show", f"{commit}:{published}") or "")
+        except json.JSONDecodeError:
+            continue
+        if isinstance(before, dict) and before.get("as_of") and before.get("themes"):
+            return None if before == load_json(board_path) else before
+    if versions:
+        raise OSError("git cannot read any board published before this one; pass it with --previous")
+    return None
 
 
 def check_file(board_path: str, registry_path: str, before=None, previous_path: str | None = None) -> int:
@@ -1624,7 +1658,7 @@ def check_file(board_path: str, registry_path: str, before=None, previous_path: 
         return 1
     themes = len(board["themes"])
     read = sum(1 for source in board["sources"] if source["status"] == "read")
-    after = f", compared with the board of {previous['as_of']}" if previous else ""
+    after = f", compared with the board of {previous['as_of']}" if previous else ", the same as before or the first of its list" if before else ""
     print(f"OK   {rel} — {themes} themes from {read} sources read (as of {board['as_of']}{after})")
     return 0
 

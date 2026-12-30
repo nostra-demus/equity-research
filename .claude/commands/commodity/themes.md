@@ -23,7 +23,7 @@ The rules are `frameworks/screener/THEME_BOARD.md`, the same file the Screener's
 1. `frameworks/screener/THEME_BOARD.md` — the rules.
 2. `frameworks/commodity/theme_sources.json` — the trusted list, and the only sources this command may cite. Its `board_rules` say what this board carries: a price outlook in place of the hype cycle, and the leading listed companies.
 3. `frameworks/screener/theme_board.schema.json` — the exact shape of the file you will write.
-4. The current board: `commodity/themes/board.json`. Keep its `theme_id`s stable and each surviving theme's `first_seen`. Drop a theme that no source supports any more.
+4. The current board: `commodity/themes/board.json`. Keep its `theme_id`s stable and each surviving theme's `first_seen`. Drop a theme that no source supports any more, and name it under `watch.retired` with the reason: the checker refuses a theme that just disappears.
 
 ## 3. Read the sources
 

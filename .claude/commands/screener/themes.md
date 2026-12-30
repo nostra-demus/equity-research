@@ -109,7 +109,7 @@ Only when both validators print `OK`:
 
 ```
 mkdir -p screener/themes && mv "<SCRATCH>/theme_board.candidate.json" screener/themes/board.json && mv "<SCRATCH>/screen_map.candidate.json" screener/themes/screen_map.json
-python3 scripts/validate_theme_board.py screener/themes/board.json
+python3 scripts/validate_theme_board.py screener/themes/board.json --previous "<SCRATCH>/previous.json"
 python3 scripts/validate_screen_map.py screener/themes/screen_map.json --board screener/themes/board.json
 ```
 
