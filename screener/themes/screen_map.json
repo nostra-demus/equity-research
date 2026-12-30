@@ -48,10 +48,8 @@
         },
         {
           "side": "beneficiary",
-          "sub_sector": "Air freight and logistics",
-          "industries": [
-            "Integrated Freight & Logistics"
-          ]
+          "sub_sector": "Start-ups and software firms that sell finished work",
+          "none_listed": "Mostly private companies"
         },
         {
           "side": "harmed",
@@ -63,22 +61,6 @@
             "Communication Equipment",
             "Electronic Components"
           ]
-        },
-        {
-          "side": "harmed",
-          "sub_sector": "Companies whose product AI can copy cheaply",
-          "industries": [
-            "Information Technology Services",
-            "Consulting Services",
-            "Staffing & Employment Services",
-            "Publishing",
-            "Education & Training Services"
-          ]
-        },
-        {
-          "side": "beneficiary",
-          "sub_sector": "Start-ups and software firms that sell finished work",
-          "none_listed": "Mostly private companies"
         },
         {
           "side": "harmed",
@@ -105,6 +87,17 @@
               "name": "Oracle"
             }
           ]
+        },
+        {
+          "side": "harmed",
+          "sub_sector": "Companies whose product AI can copy cheaply",
+          "industries": [
+            "Information Technology Services",
+            "Consulting Services",
+            "Staffing & Employment Services",
+            "Publishing",
+            "Education & Training Services"
+          ]
         }
       ],
       "suppliers": [
@@ -127,6 +120,28 @@
     {
       "theme_id": "ai-buildout-continues",
       "rows": [
+        {
+          "side": "beneficiary",
+          "sub_sector": "Technology hardware: AI servers",
+          "companies": [
+            {
+              "ticker": "DELL",
+              "name": "Dell"
+            },
+            {
+              "ticker": "HPE",
+              "name": "Hewlett Packard"
+            },
+            {
+              "ticker": "SMCI",
+              "name": "Super Micro"
+            },
+            {
+              "ticker": "CLS",
+              "name": "Celestica"
+            }
+          ]
+        },
         {
           "side": "beneficiary",
           "sub_sector": "Semiconductors: memory chips",
@@ -302,6 +317,48 @@
         },
         {
           "side": "beneficiary",
+          "sub_sector": "Construction and engineering: specialised firms",
+          "companies": [
+            {
+              "ticker": "PWR",
+              "name": "Quanta"
+            },
+            {
+              "ticker": "EME",
+              "name": "EMCOR"
+            },
+            {
+              "ticker": "FIX",
+              "name": "Comfort Systems"
+            },
+            {
+              "ticker": "IESC",
+              "name": "IES"
+            },
+            {
+              "ticker": "MTZ",
+              "name": "MasTec"
+            },
+            {
+              "ticker": "STRL",
+              "name": "Sterling"
+            },
+            {
+              "ticker": "PRIM",
+              "name": "Primoris"
+            },
+            {
+              "ticker": "DY",
+              "name": "Dycom"
+            },
+            {
+              "ticker": "LGN",
+              "name": "Legence"
+            }
+          ]
+        },
+        {
+          "side": "beneficiary",
           "sub_sector": "Data-centre property trusts",
           "companies": [
             {
@@ -315,6 +372,84 @@
             {
               "ticker": "IRM",
               "name": "Iron Mountain"
+            }
+          ]
+        },
+        {
+          "side": "beneficiary",
+          "sub_sector": "Custom AI chips designed for cloud companies",
+          "companies": [
+            {
+              "ticker": "AVGO",
+              "name": "Broadcom"
+            },
+            {
+              "ticker": "MRVL",
+              "name": "Marvell"
+            },
+            {
+              "ticker": "ALAB",
+              "name": "Astera"
+            },
+            {
+              "ticker": "ARM",
+              "name": "Arm"
+            },
+            {
+              "ticker": "SNPS",
+              "name": "Synopsys"
+            },
+            {
+              "ticker": "CDNS",
+              "name": "Cadence"
+            }
+          ]
+        },
+        {
+          "side": "beneficiary",
+          "sub_sector": "Largest cloud companies with strong finances",
+          "companies": [
+            {
+              "ticker": "MSFT",
+              "name": "Microsoft"
+            },
+            {
+              "ticker": "GOOGL",
+              "name": "Alphabet"
+            },
+            {
+              "ticker": "AMZN",
+              "name": "Amazon"
+            },
+            {
+              "ticker": "META",
+              "name": "Meta"
+            }
+          ]
+        },
+        {
+          "side": "harmed",
+          "sub_sector": "Smaller AI cloud companies",
+          "companies": [
+            {
+              "ticker": "CRWV",
+              "name": "CoreWeave"
+            },
+            {
+              "ticker": "NBIS",
+              "name": "Nebius"
+            },
+            {
+              "ticker": "DOCN",
+              "name": "DigitalOcean"
+            },
+            {
+              "ticker": "IREN",
+              "name": "IREN"
+            },
+            {
+              "ticker": "APLD",
+              "name": "Applied Digital"
             }
           ]
         },
@@ -405,62 +540,6 @@
             {
               "ticker": "GLXY",
               "name": "Galaxy"
-            }
-          ]
-        },
-        {
-          "side": "beneficiary",
-          "sub_sector": "Custom AI chips designed for cloud companies",
-          "companies": [
-            {
-              "ticker": "AVGO",
-              "name": "Broadcom"
-            },
-            {
-              "ticker": "MRVL",
-              "name": "Marvell"
-            },
-            {
-              "ticker": "ALAB",
-              "name": "Astera"
-            },
-            {
-              "ticker": "ARM",
-              "name": "Arm"
-            },
-            {
-              "ticker": "SNPS",
-              "name": "Synopsys"
-            },
-            {
-              "ticker": "CDNS",
-              "name": "Cadence"
-            }
-          ]
-        },
-        {
-          "side": "harmed",
-          "sub_sector": "Smaller AI cloud companies",
-          "companies": [
-            {
-              "ticker": "CRWV",
-              "name": "CoreWeave"
-            },
-            {
-              "ticker": "NBIS",
-              "name": "Nebius"
-            },
-            {
-              "ticker": "DOCN",
-              "name": "DigitalOcean"
-            },
-            {
-              "ticker": "IREN",
-              "name": "IREN"
-            },
-            {
-              "ticker": "APLD",
-              "name": "Applied Digital"
             }
           ]
         }
@@ -695,23 +774,29 @@
         },
         {
           "side": "harmed",
-          "sub_sector": "Regulated utilities and other heavy regular bond issuers",
-          "industries": [
-            "Utilities - Regulated Electric",
-            "Utilities - Regulated Gas",
-            "Utilities - Regulated Water",
-            "Utilities - Diversified"
+          "sub_sector": "Smaller AI cloud companies",
+          "companies": [
+            {
+              "ticker": "CRWV",
+              "name": "CoreWeave"
+            },
+            {
+              "ticker": "NBIS",
+              "name": "Nebius"
+            },
+            {
+              "ticker": "DOCN",
+              "name": "DigitalOcean"
+            },
+            {
+              "ticker": "IREN",
+              "name": "IREN"
+            },
+            {
+              "ticker": "APLD",
+              "name": "Applied Digital"
+            }
           ]
-        },
-        {
-          "side": "harmed",
-          "sub_sector": "Highly indebted cable and telecom companies",
-          "industries": [
-            "Telecom Services"
-          ],
-          "where": {
-            "min_debt_to_equity": 1.5
-          }
         },
         {
           "side": "harmed",
@@ -758,6 +843,26 @@
               "name": "Blue Owl Technology"
             }
           ]
+        },
+        {
+          "side": "harmed",
+          "sub_sector": "Regulated utilities and other heavy regular bond issuers",
+          "industries": [
+            "Utilities - Regulated Electric",
+            "Utilities - Regulated Gas",
+            "Utilities - Regulated Water",
+            "Utilities - Diversified"
+          ]
+        },
+        {
+          "side": "harmed",
+          "sub_sector": "Highly indebted cable and telecom companies",
+          "industries": [
+            "Telecom Services"
+          ],
+          "where": {
+            "min_debt_to_equity": 1.5
+          }
         }
       ],
       "suppliers": [
@@ -819,6 +924,38 @@
         },
         {
           "side": "beneficiary",
+          "sub_sector": "Heavy electrical equipment: large gas turbines",
+          "companies": [
+            {
+              "ticker": "GEV",
+              "name": "GE Vernova"
+            }
+          ]
+        },
+        {
+          "side": "beneficiary",
+          "sub_sector": "Solar and battery-storage developers",
+          "industries": [
+            "Solar",
+            "Utilities - Renewable"
+          ],
+          "companies": [
+            {
+              "ticker": "FLNC",
+              "name": "Fluence"
+            }
+          ]
+        },
+        {
+          "side": "beneficiary",
+          "sub_sector": "Gas pipelines and oilfield services that supply on-site power",
+          "industries": [
+            "Oil & Gas Midstream",
+            "Oil & Gas Equipment & Services"
+          ]
+        },
+        {
+          "side": "beneficiary",
           "sub_sector": "Copper miners",
           "industries": [
             "Copper"
@@ -850,14 +987,6 @@
         },
         {
           "side": "beneficiary",
-          "sub_sector": "Gas pipelines and oilfield services that supply on-site power",
-          "industries": [
-            "Oil & Gas Midstream",
-            "Oil & Gas Equipment & Services"
-          ]
-        },
-        {
-          "side": "beneficiary",
           "sub_sector": "Builders of grids and power plants in Asia",
           "industries": [
             "Engineering & Construction",
@@ -877,65 +1006,28 @@
         },
         {
           "side": "harmed",
-          "sub_sector": "Independent power producers",
-          "industries": [
-            "Utilities - Independent Power Producers"
-          ]
-        },
-        {
-          "side": "harmed",
-          "sub_sector": "Heavy electricity users: aluminium, steel, basic chemicals",
-          "industries": [
-            "Aluminum",
-            "Steel",
-            "Chemicals"
-          ]
-        },
-        {
-          "side": "beneficiary",
-          "sub_sector": "Solar and battery-storage developers",
-          "industries": [
-            "Solar",
-            "Utilities - Renewable"
-          ],
+          "sub_sector": "Smaller AI cloud companies",
           "companies": [
             {
-              "ticker": "FLNC",
-              "name": "Fluence"
+              "ticker": "CRWV",
+              "name": "CoreWeave"
+            },
+            {
+              "ticker": "NBIS",
+              "name": "Nebius"
+            },
+            {
+              "ticker": "DOCN",
+              "name": "DigitalOcean"
+            },
+            {
+              "ticker": "IREN",
+              "name": "IREN"
+            },
+            {
+              "ticker": "APLD",
+              "name": "Applied Digital"
             }
-          ]
-        },
-        {
-          "side": "beneficiary",
-          "sub_sector": "Liquefied natural gas exporters",
-          "companies": [
-            {
-              "ticker": "LNG",
-              "name": "Cheniere"
-            },
-            {
-              "ticker": "VG",
-              "name": "Venture Global"
-            },
-            {
-              "ticker": "NEXT",
-              "name": "NextDecade"
-            },
-            {
-              "ticker": "SRE",
-              "name": "Sempra"
-            },
-            {
-              "ticker": "WDS",
-              "name": "Woodside"
-            }
-          ]
-        },
-        {
-          "side": "harmed",
-          "sub_sector": "Regulated utilities facing complaints about bills",
-          "industries": [
-            "Utilities - Regulated Electric"
           ]
         },
         {
@@ -970,6 +1062,29 @@
               "ticker": "GLXY",
               "name": "Galaxy"
             }
+          ]
+        },
+        {
+          "side": "harmed",
+          "sub_sector": "Independent power producers",
+          "industries": [
+            "Utilities - Independent Power Producers"
+          ]
+        },
+        {
+          "side": "harmed",
+          "sub_sector": "Regulated utilities facing complaints about bills",
+          "industries": [
+            "Utilities - Regulated Electric"
+          ]
+        },
+        {
+          "side": "harmed",
+          "sub_sector": "Heavy electricity users: aluminium, steel, basic chemicals",
+          "industries": [
+            "Aluminum",
+            "Steel",
+            "Chemicals"
           ]
         }
       ],
@@ -1439,32 +1554,6 @@
               "Greece"
             ]
           }
-        },
-        {
-          "side": "harmed",
-          "sub_sector": "Older US defence contractors",
-          "companies": [
-            {
-              "ticker": "LMT",
-              "name": "Lockheed"
-            },
-            {
-              "ticker": "RTX",
-              "name": "RTX"
-            },
-            {
-              "ticker": "NOC",
-              "name": "Northrop"
-            },
-            {
-              "ticker": "GD",
-              "name": "General Dynamics"
-            },
-            {
-              "ticker": "BA",
-              "name": "Boeing"
-            }
-          ]
         }
       ],
       "suppliers": [
@@ -1691,7 +1780,7 @@
       "rows": [
         {
           "side": "beneficiary",
-          "sub_sector": "Japanese industrial and trading companies under reform",
+          "sub_sector": "Japanese companies under corporate reform",
           "industries": [
             "Specialty Industrial Machinery",
             "Conglomerates",
@@ -1709,13 +1798,12 @@
         },
         {
           "side": "beneficiary",
-          "sub_sector": "German and European infrastructure builders",
+          "sub_sector": "European industrial and defence companies",
           "industries": [
-            "Engineering & Construction",
+            "Aerospace & Defense",
             "Electrical Equipment & Parts",
-            "Building Materials",
             "Specialty Industrial Machinery",
-            "Building Products & Equipment"
+            "Engineering & Construction"
           ],
           "where": {
             "countries": [
@@ -1725,6 +1813,7 @@
               "Finland",
               "France",
               "Germany",
+              "Greece",
               "Ireland",
               "Italy",
               "Luxembourg",
@@ -1734,8 +1823,7 @@
               "Spain",
               "Sweden",
               "Switzerland",
-              "United Kingdom",
-              "Greece"
+              "United Kingdom"
             ]
           }
         },
@@ -1767,13 +1855,118 @@
         },
         {
           "side": "beneficiary",
-          "sub_sector": "Banks outside the US",
+          "sub_sector": "European banks",
           "industries": [
             "Banks - Diversified",
             "Banks - Regional"
           ],
           "where": {
-            "not_countries": [
+            "countries": [
+              "Austria",
+              "Belgium",
+              "Denmark",
+              "Finland",
+              "France",
+              "Germany",
+              "Greece",
+              "Ireland",
+              "Italy",
+              "Luxembourg",
+              "Netherlands",
+              "Norway",
+              "Portugal",
+              "Spain",
+              "Sweden",
+              "Switzerland",
+              "United Kingdom"
+            ]
+          }
+        },
+        {
+          "side": "beneficiary",
+          "sub_sector": "Companies tied to home demand in Europe and Japan",
+          "industries": [
+            "Airlines",
+            "Engineering & Construction",
+            "Building Materials",
+            "Railroads",
+            "Specialty Business Services",
+            "Staffing & Employment Services"
+          ],
+          "where": {
+            "countries": [
+              "Austria",
+              "Belgium",
+              "Denmark",
+              "Finland",
+              "France",
+              "Germany",
+              "Ireland",
+              "Italy",
+              "Luxembourg",
+              "Netherlands",
+              "Norway",
+              "Portugal",
+              "Spain",
+              "Sweden",
+              "Switzerland",
+              "United Kingdom",
+              "Greece",
+              "Japan"
+            ]
+          }
+        },
+        {
+          "side": "beneficiary",
+          "sub_sector": "Industrial companies",
+          "industries": [
+            "Specialty Industrial Machinery",
+            "Electrical Equipment & Parts",
+            "Aerospace & Defense",
+            "Conglomerates",
+            "Industrial Distribution"
+          ]
+        },
+        {
+          "side": "beneficiary",
+          "sub_sector": "US financials",
+          "industries": [
+            "Banks - Diversified",
+            "Banks - Regional",
+            "Insurance - Diversified",
+            "Insurance - Life",
+            "Insurance - Property & Casualty",
+            "Insurance - Reinsurance",
+            "Insurance - Specialty",
+            "Capital Markets",
+            "Credit Services",
+            "Asset Management",
+            "Insurance Brokers",
+            "Financial Data & Stock Exchanges"
+          ],
+          "where": {
+            "countries": [
+              "USA"
+            ]
+          }
+        },
+        {
+          "side": "beneficiary",
+          "sub_sector": "US health care",
+          "industries": [
+            "Biotechnology",
+            "Diagnostics & Research",
+            "Drug Manufacturers - General",
+            "Drug Manufacturers - Specialty & Generic",
+            "Health Information Services",
+            "Healthcare Plans",
+            "Medical Care Facilities",
+            "Medical Devices",
+            "Medical Distribution",
+            "Medical Instruments & Supplies"
+          ],
+          "where": {
+            "countries": [
               "USA"
             ]
           }
@@ -1836,84 +2029,6 @@
               "Hong Kong"
             ]
           }
-        },
-        {
-          "side": "beneficiary",
-          "sub_sector": "US financials",
-          "industries": [
-            "Banks - Diversified",
-            "Banks - Regional",
-            "Insurance - Diversified",
-            "Insurance - Life",
-            "Insurance - Property & Casualty",
-            "Insurance - Reinsurance",
-            "Insurance - Specialty",
-            "Capital Markets",
-            "Credit Services",
-            "Asset Management",
-            "Insurance Brokers",
-            "Financial Data & Stock Exchanges"
-          ],
-          "where": {
-            "countries": [
-              "USA"
-            ]
-          }
-        },
-        {
-          "side": "beneficiary",
-          "sub_sector": "US health care",
-          "industries": [
-            "Biotechnology",
-            "Diagnostics & Research",
-            "Drug Manufacturers - General",
-            "Drug Manufacturers - Specialty & Generic",
-            "Health Information Services",
-            "Healthcare Plans",
-            "Medical Care Facilities",
-            "Medical Devices",
-            "Medical Distribution",
-            "Medical Instruments & Supplies"
-          ],
-          "where": {
-            "countries": [
-              "USA"
-            ]
-          }
-        },
-        {
-          "side": "beneficiary",
-          "sub_sector": "Companies tied to home demand in Europe and Japan",
-          "industries": [
-            "Airlines",
-            "Engineering & Construction",
-            "Building Materials",
-            "Railroads",
-            "Specialty Business Services",
-            "Staffing & Employment Services"
-          ],
-          "where": {
-            "countries": [
-              "Austria",
-              "Belgium",
-              "Denmark",
-              "Finland",
-              "France",
-              "Germany",
-              "Ireland",
-              "Italy",
-              "Luxembourg",
-              "Netherlands",
-              "Norway",
-              "Portugal",
-              "Spain",
-              "Sweden",
-              "Switzerland",
-              "United Kingdom",
-              "Greece",
-              "Japan"
-            ]
-          }
         }
       ],
       "suppliers": []
@@ -1968,9 +2083,9 @@
         },
         {
           "side": "beneficiary",
-          "sub_sector": "Indian IT services",
+          "sub_sector": "Indian car and motorcycle makers",
           "industries": [
-            "Information Technology Services"
+            "Auto Manufacturers"
           ],
           "where": {
             "countries": [
@@ -1979,58 +2094,10 @@
           }
         },
         {
-          "side": "harmed",
-          "sub_sector": "Indian energy companies",
+          "side": "beneficiary",
+          "sub_sector": "Indian telecom companies",
           "industries": [
-            "Oil & Gas Integrated",
-            "Oil & Gas E&P",
-            "Oil & Gas Refining & Marketing"
-          ],
-          "where": {
-            "countries": [
-              "India"
-            ]
-          }
-        },
-        {
-          "side": "harmed",
-          "sub_sector": "Indian metals and materials",
-          "industries": [
-            "Steel",
-            "Aluminum",
-            "Other Industrial Metals & Mining",
-            "Copper"
-          ],
-          "where": {
-            "countries": [
-              "India"
-            ]
-          }
-        },
-        {
-          "side": "harmed",
-          "sub_sector": "Indian utilities",
-          "industries": [
-            "Utilities - Regulated Electric",
-            "Utilities - Regulated Gas",
-            "Utilities - Regulated Water",
-            "Utilities - Diversified",
-            "Utilities - Renewable",
-            "Utilities - Independent Power Producers"
-          ],
-          "where": {
-            "countries": [
-              "India"
-            ]
-          }
-        },
-        {
-          "side": "harmed",
-          "sub_sector": "Indian health care and pharmaceuticals",
-          "industries": [
-            "Drug Manufacturers - General",
-            "Drug Manufacturers - Specialty & Generic",
-            "Biotechnology"
+            "Telecom Services"
           ],
           "where": {
             "countries": [
@@ -2065,11 +2132,10 @@
           }
         },
         {
-          "side": "beneficiary",
-          "sub_sector": "Indian electronics manufacturing",
+          "side": "harmed",
+          "sub_sector": "Indian IT services (contested)",
           "industries": [
-            "Electronic Components",
-            "Consumer Electronics"
+            "Information Technology Services"
           ],
           "where": {
             "countries": [
@@ -2079,9 +2145,26 @@
         },
         {
           "side": "harmed",
-          "sub_sector": "Indian IT services (contested)",
+          "sub_sector": "Indian energy companies",
           "industries": [
-            "Information Technology Services"
+            "Oil & Gas Integrated",
+            "Oil & Gas E&P",
+            "Oil & Gas Refining & Marketing"
+          ],
+          "where": {
+            "countries": [
+              "India"
+            ]
+          }
+        },
+        {
+          "side": "harmed",
+          "sub_sector": "Indian metals and materials",
+          "industries": [
+            "Steel",
+            "Aluminum",
+            "Other Industrial Metals & Mining",
+            "Copper"
           ],
           "where": {
             "countries": [
@@ -2185,10 +2268,12 @@
         },
         {
           "side": "harmed",
-          "sub_sector": "Oil and gas producers",
+          "sub_sector": "Energy companies overall",
           "industries": [
             "Oil & Gas E&P",
-            "Oil & Gas Integrated"
+            "Oil & Gas Integrated",
+            "Oil & Gas Equipment & Services",
+            "Oil & Gas Drilling"
           ]
         },
         {
@@ -2325,18 +2410,16 @@
         },
         {
           "side": "beneficiary",
-          "sub_sector": "Large drug makers with new products",
+          "sub_sector": "Health insurers",
           "industries": [
-            "Drug Manufacturers - General"
+            "Healthcare Plans"
           ]
         },
         {
           "side": "beneficiary",
-          "sub_sector": "Health insurers and services that use AI",
+          "sub_sector": "Large drug makers with new products",
           "industries": [
-            "Healthcare Plans",
-            "Medical Care Facilities",
-            "Health Information Services"
+            "Drug Manufacturers - General"
           ]
         },
         {
@@ -2361,73 +2444,6 @@
             {
               "ticker": "BMY",
               "name": "Bristol"
-            }
-          ]
-        },
-        {
-          "side": "beneficiary",
-          "sub_sector": "Medical technology and genomics",
-          "industries": [
-            "Medical Instruments & Supplies"
-          ],
-          "companies": [
-            {
-              "ticker": "ILMN",
-              "name": "Illumina"
-            },
-            {
-              "ticker": "NTRA",
-              "name": "Natera"
-            },
-            {
-              "ticker": "GH",
-              "name": "Guardant"
-            },
-            {
-              "ticker": "TEM",
-              "name": "Tempus"
-            }
-          ]
-        },
-        {
-          "side": "beneficiary",
-          "sub_sector": "Brain and nerve disease medicines",
-          "companies": [
-            {
-              "ticker": "NBIX",
-              "name": "Neurocrine"
-            },
-            {
-              "ticker": "AXSM",
-              "name": "Axsome"
-            },
-            {
-              "ticker": "BIIB",
-              "name": "Biogen"
-            },
-            {
-              "ticker": "PRAX",
-              "name": "Praxis"
-            },
-            {
-              "ticker": "XENE",
-              "name": "Xenon"
-            },
-            {
-              "ticker": "ACAD",
-              "name": "Acadia"
-            },
-            {
-              "ticker": "SUPN",
-              "name": "Supernus"
-            },
-            {
-              "ticker": "ALKS",
-              "name": "Alkermes"
-            },
-            {
-              "ticker": "LLY",
-              "name": "Lilly"
             }
           ]
         }
@@ -2509,6 +2525,52 @@
             {
               "ticker": "ISRG",
               "name": "Intuitive Surgical"
+            }
+          ]
+        },
+        {
+          "side": "beneficiary",
+          "sub_sector": "Drones, self-driving vehicles and defence robots",
+          "companies": [
+            {
+              "ticker": "AVAV",
+              "name": "AeroVironment"
+            },
+            {
+              "ticker": "KTOS",
+              "name": "Kratos"
+            },
+            {
+              "ticker": "TSLA",
+              "name": "Tesla"
+            },
+            {
+              "ticker": "AUR",
+              "name": "Aurora"
+            },
+            {
+              "ticker": "PONY",
+              "name": "Pony"
+            },
+            {
+              "ticker": "WRD",
+              "name": "WeRide"
+            },
+            {
+              "ticker": "ONDS",
+              "name": "Ondas"
+            },
+            {
+              "ticker": "MBLY",
+              "name": "Mobileye"
+            },
+            {
+              "ticker": "JOBY",
+              "name": "Joby"
+            },
+            {
+              "ticker": "ACHR",
+              "name": "Archer"
             }
           ]
         },
@@ -2601,52 +2663,6 @@
           "none_listed": "Listed outside the US"
         },
         {
-          "side": "beneficiary",
-          "sub_sector": "Drones, self-driving vehicles and defence robots",
-          "companies": [
-            {
-              "ticker": "AVAV",
-              "name": "AeroVironment"
-            },
-            {
-              "ticker": "KTOS",
-              "name": "Kratos"
-            },
-            {
-              "ticker": "TSLA",
-              "name": "Tesla"
-            },
-            {
-              "ticker": "AUR",
-              "name": "Aurora"
-            },
-            {
-              "ticker": "PONY",
-              "name": "Pony"
-            },
-            {
-              "ticker": "WRD",
-              "name": "WeRide"
-            },
-            {
-              "ticker": "ONDS",
-              "name": "Ondas"
-            },
-            {
-              "ticker": "MBLY",
-              "name": "Mobileye"
-            },
-            {
-              "ticker": "JOBY",
-              "name": "Joby"
-            },
-            {
-              "ticker": "ACHR",
-              "name": "Archer"
-            }
-          ]
-        },
-        {
           "side": "harmed",
           "sub_sector": "Home robots",
           "none_listed": "No listed company above $2bn is mainly this"
@@ -2720,6 +2736,64 @@
         },
         {
           "side": "harmed",
+          "sub_sector": "Private-equity owners of, and lenders to, software companies",
+          "companies": [
+            {
+              "ticker": "APO",
+              "name": "Apollo"
+            },
+            {
+              "ticker": "ARES",
+              "name": "Ares"
+            },
+            {
+              "ticker": "BX",
+              "name": "Blackstone"
+            },
+            {
+              "ticker": "KKR",
+              "name": "KKR"
+            },
+            {
+              "ticker": "CG",
+              "name": "Carlyle"
+            },
+            {
+              "ticker": "OWL",
+              "name": "Blue Owl"
+            },
+            {
+              "ticker": "TPG",
+              "name": "TPG"
+            },
+            {
+              "ticker": "BAM",
+              "name": "Brookfield"
+            },
+            {
+              "ticker": "STEP",
+              "name": "StepStone"
+            },
+            {
+              "ticker": "HLNE",
+              "name": "Hamilton Lane"
+            },
+            {
+              "ticker": "OTF",
+              "name": "Blue Owl Technology"
+            },
+            {
+              "ticker": "HTGC",
+              "name": "Hercules"
+            },
+            {
+              "ticker": "ARCC",
+              "name": "Ares Capital"
+            }
+          ]
+        },
+        {
+          "side": "harmed",
           "sub_sector": "Professional services: consulting, legal and staffing support",
           "industries": [
             "Consulting Services",
@@ -2735,26 +2809,6 @@
             "Information Technology Services"
           ],
           "ai_undercuts": true
-        },
-        {
-          "side": "harmed",
-          "sub_sector": "Search advertising",
-          "industries": [
-            "Advertising Agencies"
-          ],
-          "companies": [
-            {
-              "ticker": "GOOGL",
-              "name": "Alphabet"
-            }
-          ]
-        },
-        {
-          "side": "harmed",
-          "sub_sector": "Cable, satellite and integrated telecoms",
-          "industries": [
-            "Telecom Services"
-          ]
         },
         {
           "side": "harmed",
@@ -2827,32 +2881,6 @@
         },
         {
           "side": "beneficiary",
-          "sub_sector": "The largest cloud and platform companies",
-          "companies": [
-            {
-              "ticker": "MSFT",
-              "name": "Microsoft"
-            },
-            {
-              "ticker": "GOOGL",
-              "name": "Alphabet"
-            },
-            {
-              "ticker": "AMZN",
-              "name": "Amazon"
-            },
-            {
-              "ticker": "META",
-              "name": "Meta"
-            },
-            {
-              "ticker": "ORCL",
-              "name": "Oracle"
-            }
-          ]
-        },
-        {
-          "side": "beneficiary",
           "sub_sector": "Software makers that change their own pricing",
           "companies": [
             {
@@ -2886,60 +2914,33 @@
           ]
         },
         {
-          "side": "harmed",
-          "sub_sector": "Private-equity owners of, and lenders to, software companies",
+          "side": "beneficiary",
+          "sub_sector": "New software built around AI",
+          "none_listed": "Mostly private companies"
+        },
+        {
+          "side": "beneficiary",
+          "sub_sector": "The largest cloud and platform companies",
           "companies": [
             {
-              "ticker": "APO",
-              "name": "Apollo"
+              "ticker": "MSFT",
+              "name": "Microsoft"
             },
             {
-              "ticker": "ARES",
-              "name": "Ares"
+              "ticker": "GOOGL",
+              "name": "Alphabet"
             },
             {
-              "ticker": "BX",
-              "name": "Blackstone"
+              "ticker": "AMZN",
+              "name": "Amazon"
             },
             {
-              "ticker": "KKR",
-              "name": "KKR"
+              "ticker": "META",
+              "name": "Meta"
             },
             {
-              "ticker": "CG",
-              "name": "Carlyle"
-            },
-            {
-              "ticker": "OWL",
-              "name": "Blue Owl"
-            },
-            {
-              "ticker": "TPG",
-              "name": "TPG"
-            },
-            {
-              "ticker": "BAM",
-              "name": "Brookfield"
-            },
-            {
-              "ticker": "STEP",
-              "name": "StepStone"
-            },
-            {
-              "ticker": "HLNE",
-              "name": "Hamilton Lane"
-            },
-            {
-              "ticker": "OTF",
-              "name": "Blue Owl Technology"
-            },
-            {
-              "ticker": "HTGC",
-              "name": "Hercules"
-            },
-            {
-              "ticker": "ARCC",
-              "name": "Ares Capital"
+              "ticker": "ORCL",
+              "name": "Oracle"
             }
           ]
         }
@@ -3054,6 +3055,46 @@
           }
         },
         {
+          "side": "harmed",
+          "sub_sector": "Highly indebted consumer companies",
+          "industries": [
+            "Restaurants",
+            "Specialty Retail",
+            "Resorts & Casinos",
+            "Travel Services",
+            "Leisure",
+            "Apparel Manufacturing",
+            "Auto Parts",
+            "Lodging"
+          ],
+          "where": {
+            "min_debt_to_equity": 2
+          }
+        },
+        {
+          "side": "harmed",
+          "sub_sector": "Highly indebted software companies",
+          "industries": [
+            "Software - Application",
+            "Software - Infrastructure"
+          ],
+          "where": {
+            "min_debt_to_equity": 1.5
+          }
+        },
+        {
+          "side": "harmed",
+          "sub_sector": "Highly indebted communications companies",
+          "industries": [
+            "Telecom Services",
+            "Broadcasting",
+            "Entertainment"
+          ],
+          "where": {
+            "min_debt_to_equity": 2
+          }
+        },
+        {
           "side": "beneficiary",
           "sub_sector": "Asset managers that provide rescue financing and buy second-hand fund stakes",
           "companies": [
@@ -3105,34 +3146,6 @@
           "industries": [
             "Banks - Diversified"
           ]
-        },
-        {
-          "side": "harmed",
-          "sub_sector": "Highly indebted consumer companies",
-          "industries": [
-            "Restaurants",
-            "Specialty Retail",
-            "Resorts & Casinos",
-            "Travel Services",
-            "Leisure",
-            "Apparel Manufacturing",
-            "Auto Parts",
-            "Lodging"
-          ],
-          "where": {
-            "min_debt_to_equity": 2
-          }
-        },
-        {
-          "side": "harmed",
-          "sub_sector": "Highly indebted software companies",
-          "industries": [
-            "Software - Application",
-            "Software - Infrastructure"
-          ],
-          "where": {
-            "min_debt_to_equity": 1.5
-          }
         }
       ],
       "suppliers": [
@@ -3181,6 +3194,17 @@
       "rows": [
         {
           "side": "harmed",
+          "sub_sector": "Sellers of non-essentials to the wider public",
+          "industries": [
+            "Specialty Retail",
+            "Department Stores",
+            "Apparel Retail",
+            "Furnishings, Fixtures & Appliances",
+            "Leisure"
+          ]
+        },
+        {
+          "side": "harmed",
           "sub_sector": "Retailers and restaurants serving lower-income households",
           "industries": [
             "Discount Stores",
@@ -3190,25 +3214,18 @@
         },
         {
           "side": "harmed",
-          "sub_sector": "Homebuilding",
-          "industries": [
-            "Residential Construction"
-          ]
-        },
-        {
-          "side": "harmed",
-          "sub_sector": "Building products and construction",
-          "industries": [
-            "Building Products & Equipment",
-            "Building Materials"
-          ]
-        },
-        {
-          "side": "harmed",
           "sub_sector": "Packaged food and household products",
           "industries": [
             "Packaged Foods",
             "Household & Personal Products"
+          ]
+        },
+        {
+          "side": "harmed",
+          "sub_sector": "Mid-priced brands with nothing to set them apart",
+          "industries": [
+            "Packaged Foods",
+            "Apparel Manufacturing"
           ]
         },
         {
@@ -3236,6 +3253,27 @@
             {
               "ticker": "BIRK",
               "name": "Birkenstock"
+            }
+          ]
+        },
+        {
+          "side": "beneficiary",
+          "sub_sector": "Discount shops and shop-brand goods",
+          "industries": [
+            "Discount Stores"
+          ],
+          "companies": [
+            {
+              "ticker": "TJX",
+              "name": "TJX"
+            },
+            {
+              "ticker": "ROST",
+              "name": "Ross"
+            },
+            {
+              "ticker": "BURL",
+              "name": "Burlington"
             }
           ]
         },
@@ -3270,44 +3308,6 @@
               "ticker": "GPC",
               "name": "Genuine Parts"
             }
-          ]
-        },
-        {
-          "side": "beneficiary",
-          "sub_sector": "Discount shops and shop-brand goods",
-          "industries": [
-            "Discount Stores"
-          ],
-          "companies": [
-            {
-              "ticker": "TJX",
-              "name": "TJX"
-            },
-            {
-              "ticker": "ROST",
-              "name": "Ross"
-            },
-            {
-              "ticker": "BURL",
-              "name": "Burlington"
-            }
-          ]
-        },
-        {
-          "side": "harmed",
-          "sub_sector": "Alcohol and large packs of snacks",
-          "industries": [
-            "Beverages - Brewers",
-            "Beverages - Wineries & Distilleries",
-            "Confectioners"
-          ]
-        },
-        {
-          "side": "harmed",
-          "sub_sector": "Mid-priced brands with nothing to set them apart",
-          "industries": [
-            "Packaged Foods",
-            "Apparel Manufacturing"
           ]
         }
       ],
@@ -3344,10 +3344,55 @@
         },
         {
           "side": "beneficiary",
-          "sub_sector": "Industrial, apartment and data-centre property",
+          "sub_sector": "Asset-backed lenders",
+          "companies": [
+            {
+              "ticker": "ALLY",
+              "name": "Ally"
+            },
+            {
+              "ticker": "COF",
+              "name": "Capital One"
+            },
+            {
+              "ticker": "SYF",
+              "name": "Synchrony"
+            },
+            {
+              "ticker": "OMF",
+              "name": "OneMain"
+            },
+            {
+              "ticker": "SLM",
+              "name": "SLM"
+            },
+            {
+              "ticker": "NNI",
+              "name": "Nelnet"
+            },
+            {
+              "ticker": "AFRM",
+              "name": "Affirm"
+            },
+            {
+              "ticker": "UPST",
+              "name": "Upstart"
+            },
+            {
+              "ticker": "AER",
+              "name": "AerCap"
+            },
+            {
+              "ticker": "GATX",
+              "name": "GATX"
+            }
+          ]
+        },
+        {
+          "side": "beneficiary",
+          "sub_sector": "Industrial and data-centre property",
           "industries": [
-            "REIT - Industrial",
-            "REIT - Residential"
+            "REIT - Industrial"
           ],
           "companies": [
             {
@@ -3359,6 +3404,11 @@
               "name": "Digital Realty"
             }
           ]
+        },
+        {
+          "side": "beneficiary",
+          "sub_sector": "Hedge fund managers",
+          "none_listed": "The large ones are private, or are listed only in London"
         },
         {
           "side": "beneficiary",
@@ -3446,7 +3496,7 @@
         },
         {
           "side": "harmed",
-          "sub_sector": "Timber trusts and listed property overall",
+          "sub_sector": "Property owners facing higher borrowing costs",
           "industries": [
             "REIT - Diversified",
             "REIT - Healthcare Facilities",
@@ -3456,53 +3506,10 @@
             "REIT - Residential",
             "REIT - Retail",
             "REIT - Specialty"
-          ]
-        },
-        {
-          "side": "beneficiary",
-          "sub_sector": "Asset-backed lenders",
-          "companies": [
-            {
-              "ticker": "ALLY",
-              "name": "Ally"
-            },
-            {
-              "ticker": "COF",
-              "name": "Capital One"
-            },
-            {
-              "ticker": "SYF",
-              "name": "Synchrony"
-            },
-            {
-              "ticker": "OMF",
-              "name": "OneMain"
-            },
-            {
-              "ticker": "SLM",
-              "name": "SLM"
-            },
-            {
-              "ticker": "NNI",
-              "name": "Nelnet"
-            },
-            {
-              "ticker": "AFRM",
-              "name": "Affirm"
-            },
-            {
-              "ticker": "UPST",
-              "name": "Upstart"
-            },
-            {
-              "ticker": "AER",
-              "name": "AerCap"
-            },
-            {
-              "ticker": "GATX",
-              "name": "GATX"
-            }
-          ]
+          ],
+          "where": {
+            "min_debt_to_equity": 1
+          }
         }
       ],
       "suppliers": [
@@ -3518,6 +3525,28 @@
     {
       "theme_id": "ai-content-and-ad-shift",
       "rows": [
+        {
+          "side": "beneficiary",
+          "sub_sector": "Large platforms that add AI search and assistants",
+          "companies": [
+            {
+              "ticker": "MSFT",
+              "name": "Microsoft"
+            },
+            {
+              "ticker": "GOOGL",
+              "name": "Alphabet"
+            },
+            {
+              "ticker": "AMZN",
+              "name": "Amazon"
+            },
+            {
+              "ticker": "META",
+              "name": "Meta"
+            }
+          ]
+        },
         {
           "side": "beneficiary",
           "sub_sector": "Advertising technology with its own data",
@@ -3562,6 +3591,64 @@
         },
         {
           "side": "beneficiary",
+          "sub_sector": "Streaming television",
+          "companies": [
+            {
+              "ticker": "NFLX",
+              "name": "Netflix"
+            },
+            {
+              "ticker": "ROKU",
+              "name": "Roku"
+            },
+            {
+              "ticker": "DIS",
+              "name": "Walt Disney"
+            },
+            {
+              "ticker": "SKYD",
+              "name": "Skydance"
+            }
+          ]
+        },
+        {
+          "side": "beneficiary",
+          "sub_sector": "Mobile in-app advertising",
+          "companies": [
+            {
+              "ticker": "APP",
+              "name": "AppLovin"
+            },
+            {
+              "ticker": "U",
+              "name": "Unity"
+            }
+          ]
+        },
+        {
+          "side": "beneficiary",
+          "sub_sector": "Social media platforms",
+          "companies": [
+            {
+              "ticker": "META",
+              "name": "Meta"
+            },
+            {
+              "ticker": "PINS",
+              "name": "Pinterest"
+            },
+            {
+              "ticker": "RDDT",
+              "name": "Reddit"
+            },
+            {
+              "ticker": "SNAP",
+              "name": "Snap"
+            }
+          ]
+        },
+        {
+          "side": "beneficiary",
           "sub_sector": "Game engines and gaming platforms with large audiences",
           "industries": [
             "Electronic Gaming & Multimedia"
@@ -3570,59 +3657,6 @@
             {
               "ticker": "U",
               "name": "Unity"
-            }
-          ]
-        },
-        {
-          "side": "harmed",
-          "sub_sector": "Traditional search advertising",
-          "industries": [
-            "Advertising Agencies"
-          ],
-          "companies": [
-            {
-              "ticker": "GOOGL",
-              "name": "Alphabet"
-            }
-          ]
-        },
-        {
-          "side": "harmed",
-          "sub_sector": "Content studios without their own audience",
-          "companies": [
-            {
-              "ticker": "WBD",
-              "name": "Warner"
-            },
-            {
-              "ticker": "PSKY",
-              "name": "Paramount"
-            },
-            {
-              "ticker": "LION",
-              "name": "Lionsgate"
-            }
-          ]
-        },
-        {
-          "side": "beneficiary",
-          "sub_sector": "Large platforms that add AI search and assistants",
-          "companies": [
-            {
-              "ticker": "MSFT",
-              "name": "Microsoft"
-            },
-            {
-              "ticker": "GOOGL",
-              "name": "Alphabet"
-            },
-            {
-              "ticker": "AMZN",
-              "name": "Amazon"
-            },
-            {
-              "ticker": "META",
-              "name": "Meta"
             }
           ]
         },
@@ -3667,6 +3701,26 @@
         },
         {
           "side": "harmed",
+          "sub_sector": "Traditional search advertising",
+          "industries": [
+            "Advertising Agencies"
+          ],
+          "companies": [
+            {
+              "ticker": "GOOGL",
+              "name": "Alphabet"
+            }
+          ]
+        },
+        {
+          "side": "harmed",
+          "sub_sector": "Traditional television",
+          "industries": [
+            "Broadcasting"
+          ]
+        },
+        {
+          "side": "harmed",
           "sub_sector": "Desktop web publishers",
           "industries": [
             "Publishing"
@@ -3675,6 +3729,24 @@
             {
               "ticker": "ZD",
               "name": "Ziff Davis"
+            }
+          ]
+        },
+        {
+          "side": "harmed",
+          "sub_sector": "Content studios without their own audience",
+          "companies": [
+            {
+              "ticker": "WBD",
+              "name": "Warner"
+            },
+            {
+              "ticker": "PSKY",
+              "name": "Paramount"
+            },
+            {
+              "ticker": "LION",
+              "name": "Lionsgate"
             }
           ]
         }
@@ -3734,9 +3806,31 @@
         },
         {
           "side": "beneficiary",
-          "sub_sector": "Fertilisers and crop chemicals",
-          "industries": [
-            "Agricultural Inputs"
+          "sub_sector": "Palm oil growers",
+          "none_listed": "The large growers are listed in Malaysia, Indonesia and Singapore"
+        },
+        {
+          "side": "beneficiary",
+          "sub_sector": "Sugar growers",
+          "companies": [
+            {
+              "ticker": "AGRO",
+              "name": "Adecoagro"
+            }
+          ]
+        },
+        {
+          "side": "beneficiary",
+          "sub_sector": "Crop chemicals and seeds",
+          "companies": [
+            {
+              "ticker": "CTVA",
+              "name": "Corteva"
+            },
+            {
+              "ticker": "FMC",
+              "name": "FMC"
+            }
           ]
         },
         {
@@ -3803,13 +3897,8 @@
         },
         {
           "side": "harmed",
-          "sub_sector": "Coffee and sugar growers",
-          "companies": [
-            {
-              "ticker": "AGRO",
-              "name": "Adecoagro"
-            }
-          ]
+          "sub_sector": "Coffee growers",
+          "none_listed": "No large listed company mainly grows coffee"
         }
       ],
       "suppliers": [
@@ -3931,130 +4020,256 @@
       "suppliers": []
     },
     {
-      "theme_id": "live-experiences-over-digital",
+      "theme_id": "japan-raises-rates",
       "rows": [
         {
           "side": "beneficiary",
-          "sub_sector": "Live entertainment and sports teams",
-          "companies": [
-            {
-              "ticker": "LYV",
-              "name": "Live Nation"
-            },
-            {
-              "ticker": "TKO",
-              "name": "TKO"
-            },
-            {
-              "ticker": "MSGS",
-              "name": "Madison Square"
-            },
-            {
-              "ticker": "MSGE",
-              "name": "Madison Square"
-            },
-            {
-              "ticker": "SPHR",
-              "name": "Sphere"
-            },
-            {
-              "ticker": "MANU",
-              "name": "Manchester"
-            },
-            {
-              "ticker": "BATRK",
-              "name": "Atlanta Braves"
-            },
-            {
-              "ticker": "FWONK",
-              "name": "Liberty Media"
-            }
-          ]
+          "sub_sector": "Japanese banks",
+          "industries": [
+            "Banks - Diversified",
+            "Banks - Regional"
+          ],
+          "where": {
+            "countries": [
+              "Japan"
+            ]
+          }
         },
         {
           "side": "beneficiary",
-          "sub_sector": "Theme parks, cruises and full-service hotels",
+          "sub_sector": "Japanese insurers",
           "industries": [
-            "Lodging"
+            "Insurance - Diversified",
+            "Insurance - Life",
+            "Insurance - Property & Casualty"
           ],
-          "companies": [
-            {
-              "ticker": "DIS",
-              "name": "Walt Disney"
-            },
-            {
-              "ticker": "FUN",
-              "name": "Six Flags"
-            },
-            {
-              "ticker": "PRKS",
-              "name": "United Parks"
-            },
-            {
-              "ticker": "RCL",
-              "name": "Royal Caribbean"
-            },
-            {
-              "ticker": "CCL",
-              "name": "Carnival"
-            },
-            {
-              "ticker": "NCLH",
-              "name": "Norwegian"
-            },
-            {
-              "ticker": "VIK",
-              "name": "Viking"
-            }
-          ]
+          "where": {
+            "countries": [
+              "Japan"
+            ]
+          }
         },
         {
           "side": "harmed",
-          "sub_sector": "Digital entertainment without a loyal audience",
+          "sub_sector": "Japanese property companies",
+          "industries": [
+            "Real Estate - Development",
+            "Real Estate - Diversified",
+            "Real Estate Services",
+            "REIT - Diversified",
+            "REIT - Healthcare Facilities",
+            "REIT - Hotel & Motel",
+            "REIT - Industrial",
+            "REIT - Office",
+            "REIT - Residential",
+            "REIT - Retail",
+            "REIT - Specialty"
+          ],
+          "where": {
+            "countries": [
+              "Japan"
+            ]
+          }
+        },
+        {
+          "side": "harmed",
+          "sub_sector": "Japanese exporters, if the yen rises",
+          "industries": [
+            "Auto Manufacturers",
+            "Auto Parts",
+            "Consumer Electronics",
+            "Specialty Industrial Machinery",
+            "Electronic Components"
+          ],
+          "where": {
+            "countries": [
+              "Japan"
+            ]
+          }
+        }
+      ],
+      "suppliers": []
+    },
+    {
+      "theme_id": "china-exports-not-households",
+      "rows": [
+        {
+          "side": "beneficiary",
+          "sub_sector": "Chinese technology exporters and AI companies",
+          "industries": [
+            "Semiconductors",
+            "Semiconductor Equipment & Materials",
+            "Computer Hardware",
+            "Communication Equipment",
+            "Electronic Components",
+            "Consumer Electronics",
+            "Internet Content & Information"
+          ],
+          "where": {
+            "countries": [
+              "China",
+              "Hong Kong"
+            ]
+          }
+        },
+        {
+          "side": "beneficiary",
+          "sub_sector": "Chinese makers of batteries, electric cars and robots",
+          "industries": [
+            "Auto Manufacturers",
+            "Auto Parts",
+            "Electrical Equipment & Parts",
+            "Specialty Industrial Machinery"
+          ],
+          "where": {
+            "countries": [
+              "China",
+              "Hong Kong"
+            ]
+          }
+        },
+        {
+          "side": "harmed",
+          "sub_sector": "Chinese property developers",
+          "industries": [
+            "Real Estate - Development",
+            "Real Estate - Diversified",
+            "Real Estate Services"
+          ],
+          "where": {
+            "countries": [
+              "China",
+              "Hong Kong"
+            ]
+          }
+        },
+        {
+          "side": "harmed",
+          "sub_sector": "Chinese consumer companies",
+          "industries": [
+            "Internet Retail",
+            "Restaurants",
+            "Specialty Retail",
+            "Department Stores",
+            "Beverages - Brewers",
+            "Beverages - Wineries & Distilleries",
+            "Packaged Foods",
+            "Household & Personal Products",
+            "Furnishings, Fixtures & Appliances"
+          ],
+          "where": {
+            "countries": [
+              "China",
+              "Hong Kong"
+            ]
+          }
+        },
+        {
+          "side": "harmed",
+          "sub_sector": "Miners and metal makers that depend on Chinese demand",
+          "industries": [
+            "Steel",
+            "Other Industrial Metals & Mining"
+          ],
           "companies": [
             {
-              "ticker": "WBD",
-              "name": "Warner"
+              "ticker": "RIO",
+              "name": "Rio Tinto"
             },
             {
-              "ticker": "PSKY",
-              "name": "Paramount"
+              "ticker": "BHP",
+              "name": "BHP"
             },
             {
-              "ticker": "LION",
-              "name": "Lionsgate"
-            },
-            {
-              "ticker": "FUBO",
-              "name": "fuboTV"
+              "ticker": "VALE",
+              "name": "Vale"
             }
           ]
         }
       ],
-      "suppliers": [
+      "suppliers": []
+    },
+    {
+      "theme_id": "dollar-ends-2027-weaker",
+      "rows": [
         {
-          "label": "Booking sites and venue caterers",
-          "feeds": "venues, hotels and cruises",
-          "companies": [
-            {
-              "ticker": "BKNG",
-              "name": "Booking"
-            },
-            {
-              "ticker": "EXPE",
-              "name": "Expedia"
-            },
-            {
-              "ticker": "ABNB",
-              "name": "Airbnb"
-            },
-            {
-              "ticker": "ARMK",
-              "name": "Aramark"
-            }
-          ]
+          "side": "beneficiary",
+          "sub_sector": "US companies that earn much of their money abroad",
+          "industries": [
+            "Semiconductors",
+            "Semiconductor Equipment & Materials",
+            "Software - Infrastructure",
+            "Computer Hardware",
+            "Consumer Electronics"
+          ],
+          "where": {
+            "countries": [
+              "USA"
+            ]
+          }
+        },
+        {
+          "side": "beneficiary",
+          "sub_sector": "Gold miners outside the US",
+          "industries": [
+            "Gold"
+          ],
+          "where": {
+            "not_countries": [
+              "USA"
+            ]
+          }
+        },
+        {
+          "side": "harmed",
+          "sub_sector": "European and Japanese exporters",
+          "industries": [
+            "Auto Manufacturers",
+            "Auto Parts",
+            "Luxury Goods",
+            "Specialty Industrial Machinery",
+            "Aerospace & Defense"
+          ],
+          "where": {
+            "countries": [
+              "Austria",
+              "Belgium",
+              "Denmark",
+              "Finland",
+              "France",
+              "Germany",
+              "Greece",
+              "Ireland",
+              "Italy",
+              "Luxembourg",
+              "Netherlands",
+              "Norway",
+              "Portugal",
+              "Spain",
+              "Sweden",
+              "Switzerland",
+              "Japan"
+            ]
+          }
+        },
+        {
+          "side": "harmed",
+          "sub_sector": "US shops that buy most of their goods abroad",
+          "industries": [
+            "Discount Stores",
+            "Apparel Retail",
+            "Department Stores",
+            "Specialty Retail",
+            "Footwear & Accessories"
+          ],
+          "where": {
+            "countries": [
+              "USA"
+            ]
+          }
         }
-      ]
+      ],
+      "suppliers": []
     }
   ]
 }
