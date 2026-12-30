@@ -1,7 +1,9 @@
 // What the documents list says: which source documents a company has, which are missing and which are old.
 // Pure, so the wording and the counts are tested without a browser.
 
-import type { CoverageGroup } from './types'
+import { priceText } from './answer'
+import { shortDay, stampInstant } from './format'
+import type { CoverageGroup, ListedPrice } from './types'
 
 export type DocumentNeed = 'must' | 'should' | 'nice'
 export interface DocumentBand { need: DocumentNeed; label: string; gaps: CoverageGroup[] }
@@ -51,4 +53,18 @@ export function documentBar(coverage: CoverageGroup[]): ('ok' | 'old' | 'missing
   const ok = coverage.filter((g) => g.present && !g.stale).length
   const old = coverage.filter(isOld).length
   return coverage.map((_, i) => (i < ok ? 'ok' : i < ok + old ? 'old' : 'missing'))
+}
+
+/** The live price in a row: what it is, where and from when, and where it came from as the tooltip. A second
+ *  source that disagrees is said out loud: then neither number is proven. */
+export function livePriceRow(p: ListedPrice): { price: string; when: string; doubt: string | null; source: string } {
+  // A close belongs to its own trading day; a moment is told in the reader's time.
+  const when = !p.as_of ? `read ${stampInstant(p.retrieved_at)}` : p.as_of_is_close ? `${shortDay(p.as_of.slice(0, 10))} close` : stampInstant(p.as_of)
+  return {
+    price: priceText(p.currency, p.price, true),
+    when: [p.exchange, `${when}${p.delayed ? ', delayed' : ''}`].filter(Boolean).join(' · '),
+    doubt: p.check && !p.check.agrees ? `${p.check.source} shows ${priceText(p.currency, p.check.price, true)}`
+      : p.stale ? `${p.source} did not answer; this is its last price` : null,
+    source: `${p.source}, read ${stampInstant(p.retrieved_at)}.${p.check?.agrees ? ` ${p.check.source} shows ${priceText(p.currency, p.check.price, true)}.` : ''}`,
+  }
 }

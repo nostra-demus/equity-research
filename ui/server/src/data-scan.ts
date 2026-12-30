@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { analyzeTicker } from './data-status'
+import { poolMarketPrice } from './market-price'
 import type { DataScanProgress, DataScanStage, DataStatus } from './types'
 
 export interface DataScanUpdate {
@@ -100,4 +101,4 @@ export function createDataScanCoordinator(analyzer: DataAnalyzer = analyzeTicker
   }
 }
 
-export const dataScans = createDataScanCoordinator()
+export const dataScans = createDataScanCoordinator((ticker, progress) => analyzeTicker(ticker, progress, { livePrice: poolMarketPrice }))

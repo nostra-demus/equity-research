@@ -2070,12 +2070,26 @@ export interface CoverageGroup {
   tier: 'critical' | 'core' | 'recommended' | 'optional'
   helps: string
   present: boolean
-  via: 'file' | 'tab' | null
+  via: 'file' | 'tab' | 'live' | null
   filename: string | null
   sheet: string | null
   ageMonths: number | null
   stale: boolean
   covers?: CoverageSub[]
+  price?: ListedPrice // the live price itself, when via is 'live'
+}
+/** A live price for one listing (server market-price.ts), with the source's own time beside the time it was read. */
+export interface ListedPrice {
+  exchange: string | null
+  currency: string
+  price: number
+  as_of: string | null
+  as_of_is_close: boolean
+  delayed: boolean
+  source: string
+  retrieved_at: string
+  stale: boolean
+  check: { source: string; price: number; agrees: boolean } | null
 }
 export interface DataStatus {
   ticker: string
