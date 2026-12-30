@@ -76,7 +76,8 @@ output (a routed copy of `final_thesis.md`/memo/dossier saved back into the data
 sibling **file** named `.nostradamus_output` — never a directory by that name — so skip any file
 whose OWN DIRECTORY contains that sentinel. Also skip a document's provenance sidecar
 (`<file>.source.json`, `EXTERNAL_DATA.md` §3) — it is metadata about a document, not new evidence
-itself:
+itself — and the engine's own live price note (`nostra_live_price.txt`), which every run rewrites when
+it starts:
 
 The "arrived since the run" baseline must be DURABLE. `$WATERMARK` (`final_thesis.md`) lives under
 `analyses/` (git-tracked), so a checkout/clone/worktree/rebase rewrites its mtime FORWARD to the
@@ -94,7 +95,7 @@ if [ -n "$RUN_DATE" ] && find "$WATERMARK" -newermt "$RUN_DATE 23:59:59" 2>/dev/
 else
   SINCE=(-newer "$WATERMARK")             # trustworthy watermark → precise run-completion boundary
 fi
-find "data/${TICKER}/" -type f "${SINCE[@]}" -not -name '*.source.json' 2>/dev/null | while read -r f; do
+find "data/${TICKER}/" -type f "${SINCE[@]}" -not -name '*.source.json' -not -name 'nostra_live_price.txt' 2>/dev/null | while read -r f; do
   [ -e "$(dirname "$f")/.nostradamus_output" ] && continue
   echo "$f"
 done | sort

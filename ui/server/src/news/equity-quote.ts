@@ -189,6 +189,15 @@ const CURRENCY_COUNTRY: Record<string, string> = {
   PLN: 'PL', TRY: 'TR', CZK: 'CZ', HUF: 'HU',
 }
 
+const EURO_COUNTRIES = new Set(['AT', 'BE', 'DE', 'ES', 'FI', 'FR', 'GR', 'IE', 'IT', 'NL', 'PT'])
+
+/** The currency a country's exchange quotes in, for a listing known only by its exchange. A line that trades in
+ *  another currency there then fails the currency gate, which is the safe way to be wrong. */
+export function countryCurrency(country: string | null | undefined): string | null {
+  if (country && EURO_COUNTRIES.has(country)) return 'EUR'
+  return Object.entries(CURRENCY_COUNTRY).find(([, cc]) => cc === country)?.[0] ?? null
+}
+
 /** Longest-substring match of the record's exchange against EXCHANGE_COUNTRY. Null when unrecognised. */
 
 

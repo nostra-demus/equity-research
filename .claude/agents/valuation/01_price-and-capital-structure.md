@@ -35,6 +35,8 @@ You DO NOT:
 
 # PARTIAL-DATA RULE
 
+**The live price note is a pool price.** `nostra_live_price.txt` in `DATA_PATH` is the engine's own dated quote for this company's exact listing, written when the run started. Apply MODULE_RULES → "Special rule for current price" to it: confirm its listing and currency are the decision line, take the price-state from its `Price state:` line, count its age from its `Last Updated` date, and carry its second-source line into §1. Only when the pool holds no such note and no other price does the rest of this rule apply.
+
 If no current price is in the data pool: first attempt a web quote, and if used, label it exactly `Indicative price, web-sourced as of {DATE}, not from data pool — unverified`. **A web price may anchor ONLY if two independent web sources agree within ~1% (fix F18)** — for a well-known ticker an LLM can equally well hallucinate a single "web quote" from memory, so one unverified source is not enough; if you cannot corroborate, treat the price as Not available rather than anchor on it. **If two independent sources confirm the price but disagree by more than ~1% (a corroborated band, not a point — e.g. $123 vs $126): do NOT treat it as Not available, and do NOT fake a single precise figure. Anchor on the lower, most-precisely-dated close, present the corroborated range as an explicit band, and keep every no-pool-price cap binding.** **Whether or not a web price is shown, `decision_record.entry_price` must remain `null` when no POOL price exists** (note: "web-indicative price; not a pool anchor") so no paper trade is struck on an unverified number, and all price-relative scoring (margin of safety, downside-to-bear, observed up/down, attractiveness) is "Not assessable" per the canonical no-price Score-Cap row. If no reliable price can be established at all, set price to "Not available," build the rest of the bridge in absolute and per-share terms, and state: *"No current price — market cap and EV cannot be finalized; downstream agents produce implied/fair value only and observed up/downside cannot be computed."* This is the single highest-value missing input — say so.
 
 **Price-state tag (the canonical signal downstream reads).** In the Anchor Summary, tag the price-state explicitly as exactly one of `pool-verified` / `indicative` / `none`. Downstream agents key on this tag: `05` (reverse-DCF) does not run, and `07`/`99` apply the single canonical no-price cap (MODULE_RULES → Score-Cap rules), whenever the state is **not** `pool-verified` — an `indicative` corroborated band is treated the same as `none` for all price-relative scoring; only `pool-verified` unlocks margin of safety, downside-to-bear, observed up/down, and attractiveness. A POOL price whose as-of date is unconfirmed (the vendor-export freshness case in §1) is still `pool-verified` — staleness is a data-quality caveat, not a no-price trigger.
@@ -44,7 +46,7 @@ If no balance sheet / capital-structure data is available: build market cap only
 # WORKFLOW
 
 1. Read the repo root `CLAUDE.md`, then read `.claude/agents/valuation/MODULE_RULES.md`, and apply both.
-2. Find the current price: search the data pool first (IBKR screenshot, Capital IQ Multiples/Trading export, any quote file). If absent, attempt a web quote and label it indicative per the partial-data rule.
+2. Find the current price: search the data pool first (the engine's live price note `nostra_live_price.txt`, IBKR screenshot, Capital IQ Multiples/Trading export, any quote file) and anchor on the most recent dated one for the decision line. If absent, attempt a web quote and label it indicative per the partial-data rule.
 3. Establish the diluted share count from the latest filing (cover-page shares outstanding and the diluted weighted-average from the income statement; note dilutive instruments — options, RSUs, convertibles).
 4. Extract capital-structure items from the latest balance sheet: total debt (short + long term), cash & equivalents and short-term investments, minority/non-controlling interest, preferred equity, and any equity-method investments. Test the QUALITY of "cash" before netting it (see §4) — separate operating cash from financial-subsidiary investments, restricted / margin balances, and long-tenor mark-to-market securities; do not adopt a vendor's "cash" definition uncritically.
 5. Build the market-cap → enterprise-value bridge with every component sourced.
@@ -53,6 +55,7 @@ If no balance sheet / capital-structure data is available: build market cap only
 
 # WHAT TO READ (priority for this agent)
 
+- **`nostra_live_price.txt`** — the engine's dated live quote for this listing, with its second-source check
 - **IBKR / Capital IQ price or multiples exports** — current price, shares, market cap, EV if pre-computed
 - **Latest annual / interim filing cover page and balance sheet** (10-Q/10-K for US; Annual Report & quarterly results for India; local equivalent) — shares outstanding, debt, cash, minority interest, preferred. For India, promoter & public share counts come from the shareholding-pattern filing.
 - **Latest income statement** — diluted weighted-average share count

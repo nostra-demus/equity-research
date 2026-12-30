@@ -1278,6 +1278,12 @@ export const FILING_READ_PROVIDERS: ArticleReadProvider[] = buildFilingReadProvi
 // thing watchlist.ts's own doctrine comment says "cannot land in the pool" is guaranteed by the code.
 export const RESERVED_DATA_FOLDERS = new Set(['news-archive', 'NEWS-ARCHIVE', 'EXTERNAL-INBOX', 'WATCHLIST'])
 
+// The one file the engine itself puts in a company's folder when a run starts: that run's live price
+// (market-price.ts). It is evidence for the run, not a document that arrived, so everything that watches for new
+// documents skips it; otherwise each run would make the last one look out of date.
+export const PRICE_NOTE = 'nostra_live_price.txt'
+export const isPriceNote = (file: string): boolean => path.basename(file) === PRICE_NOTE
+
 export function isReservedDataFolder(name: string, dataDir: string = DATA_DIR, archiveDir: string = NEWS.newsArchiveDir): boolean {
   const lower = name.toLowerCase()
   for (const r of RESERVED_DATA_FOLDERS) if (r.toLowerCase() === lower) return true

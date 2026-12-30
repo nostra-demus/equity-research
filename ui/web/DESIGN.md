@@ -557,7 +557,9 @@ Agreed on 2026-12-29 after a sweep of every screen. Each rule names the screen t
   `lib/eventRow.ts`; memory cards, `memoryCardFacts`.) Two rows that read the same must say what makes them two.
 - **Say what is missing, not what is there.** A checklist shows a short bar for the whole, then only the
   missing and the old items, grouped by how much they matter. What is in place is one folded line.
-  (`DataCoverage`, `lib/documents.ts`: "Must have", "Should have", "Nice to have".)
+  (`DataCoverage`, `lib/documents.ts`: "Must have", "Should have", "Nice to have".) What the engine fetches
+  itself is never asked for: the live price is shown as a number, and is on the list only when it could not
+  be had, with what to do about it.
 - **Filters wait behind one button.** A list opens on search, order and "Filter · N". The panel holds every
   filter, and while it is closed one line says what the list is narrowed to, with Clear. A hidden filter
   must never look like an empty or complete list.
