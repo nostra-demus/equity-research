@@ -12,6 +12,7 @@ import type { SourceStatusRow } from '../../shared/source-status'
 import type { InvestorTheme } from '../../shared/theme-board'
 import { newsSays, officialFor, type MoreId, type ScreenCompany, type ScreenGroup, type ScreenMore, type ScreenNews, type ScreenNewsRead, type ScreenSide, type ScreenSource, type Sourced, type ThemeScreenRead } from '../../shared/theme-screen'
 import { PRICE_YEAR_MS, heldPart, marketSymbol, recentClose, splitIn, type MarketLine, type SecMarket } from './sec-market'
+import { insiderTrades, type InsiderTrades, type SecInsiders } from './sec-insiders'
 
 // The company screen of a theme. The board says which sectors gain and lose; the map (screen_map.json, checked
 // by scripts/validate_screen_map.py) says which listed companies sit in each of those rows and who supplies
@@ -143,7 +144,7 @@ function middle(values: number[]): number | null {
 
 /** The measured facts for every covered company. Industry rank and the peers' middle P/E need the whole list,
  *  so they are worked out here once and not per theme. */
-export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now = Date.now(), market: SecMarket | null = null, home: HomeCompany[] = []): Map<string, Facts> {
+export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now = Date.now(), market: SecMarket | null = null, home: HomeCompany[] = [], insiders: Map<string, InsiderTrades> | null = null): Map<string, Facts> {
   // Two share classes of one company (GOOG and GOOGL) are one company. The more traded line stands for both, or the one
   // the funds hold more of where no trading is known, and either ticker finds it.
   const issuers = new Map<string, ScreenRow[]>()
@@ -263,6 +264,9 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
       if (!days.length && !old.below_high) return filedMore()
       return days.length || old.below_high ? { from: 'finviz', at: days[0] ?? old.below_high!, values, ...(days[0] === days[days.length - 1] ? {} : { read }), ...(old.below_high ? { old } : {}) } : null
     }
+    // The insiders of a foreign company can report at home instead, so nobody can say from the SEC's files that none bought.
+    const trades = who.files_10k ? group.map((g) => insiders?.get(g.ticker)).find(Boolean) : undefined
+    if (trades) sources.trades = { from: 'insiders', at: trades.end }
     const facts: Facts = {
       ticker: row.ticker, name: row.company, industry, country: who.country, ...(who.american ? { american: true as const } : {}),
       // The SEC writes plain "NYSE" for its smaller sister markets too, so it only stands in.
@@ -277,7 +281,7 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
       pe_vs_peers_pct: null, peer_pe: null,
       sales_growth_pct: take('growth', own(book?.quarter_sales && (book.quarter_sales.now / book.quarter_sales.prior - 1) * 100), r('salesQoQ')), sales_growth_5y_pct: five === null ? null : round(five.value),
       order_book: filed?.order_book ?? null, plant: filed?.plant ?? null,
-      insider_own_pct: n('insiderOwn'), insider_change_pct: n('insiderTrans'), institutions_own_pct: funds, price_change_1y_pct: change, more: more(),
+      insider_own_pct: n('insiderOwn'), insider_trades: trades ? { bought: trades.bought, sold: trades.sold } : null, institutions_own_pct: funds, price_change_1y_pct: change, more: more(),
       in_news: group.some((r) => Object.values(r.signals ?? {}).some((reports) => reports?.length)),
       contracts: news('contracts'), guidance: outlook(),
       red_flags: adverse('governance'), legal: adverse('legal'), capacity: news('capacity'),
@@ -410,7 +414,7 @@ const firstWord = (name: string) => plain(name.split(/[\s(]/)[0])
 const isTaiwan = (exchange: string | null | undefined) => /^(twse|taiwan)/i.test(exchange ?? '')
 const isUsListing = (exchange: string | null | undefined) => /^(nasdaq|nyse|amex|cboe)/i.test(exchange ?? '')
 const NOTHING = { sources: {}, filing: null, market_cap_musd: null, sales_musd: null, return_pct: null, return_basis: 'capital' as const, gross_margin_pct: null, sales_rank: null, sales_share_pct: null, industry_size: null, forward_pe: null, trailing_pe: null,
-  loss_making: false, pe_vs_peers_pct: null, peer_pe: null, sales_growth_pct: null, sales_growth_5y_pct: null, order_book: null, plant: null, insider_own_pct: null, insider_change_pct: null,
+  loss_making: false, pe_vs_peers_pct: null, peer_pe: null, sales_growth_pct: null, sales_growth_5y_pct: null, order_book: null, plant: null, insider_own_pct: null, insider_trades: null,
   institutions_own_pct: null, price_change_1y_pct: null, more: null, in_news: false, ai_undercut: false, contracts: null, guidance: null, red_flags: null, legal: null, capacity: null }
 
 /** The rows that say AI undercuts a kind of business, by the theme they stand in. */
@@ -457,6 +461,7 @@ export function registerThemeScreen(app: FastifyInstance, deps: {
   universe: () => Promise<ScreenUniverse>
   filings: () => Promise<FilingFacts | null>
   market?: () => Promise<SecMarket | null>
+  insiders?: () => Promise<SecInsiders | null>
   /** The markets read at home, by name: the companies of each (none: not read yet) and how its reading goes. */
   home?: Record<string, { read: () => Promise<{ companies: HomeCompany[] } | null>; status?: () => SourceStatus }>
   /** One row for every source behind the numbers, as the readers tell it. `listed`: the US list, once there is one. */
@@ -473,10 +478,10 @@ export function registerThemeScreen(app: FastifyInstance, deps: {
   let broken = false
   const refresh = async () => {
     const began = Date.now()
-    const [universe, filings, market, home] = await Promise.all([deps.universe(), deps.filings(), deps.market?.() ?? null,
+    const [universe, filings, market, insiders, home] = await Promise.all([deps.universe(), deps.filings(), deps.market?.() ?? null, deps.insiders?.() ?? null,
       Promise.all(Object.entries(deps.home ?? {}).map(async ([name, source]) => { const companies = (await source.read())?.companies; return { name, companies: companies?.length ? companies : null, status: source.status?.() } }))])
     const times = universe.rows.flatMap((r) => Object.values(r.finviz ?? {}).flatMap((v) => (v ? [v.retrieved_at] : []))).sort()
-    kept = { at: Date.now(), facts: companyFacts(universe.rows, filings, Date.now(), market, home.flatMap((m) => m.companies ?? [])),
+    kept = { at: Date.now(), facts: companyFacts(universe.rows, filings, Date.now(), market, home.flatMap((m) => m.companies ?? []), insiders && insiderTrades(insiders, Date.now())),
       scope: { total: universe.rows.length, home: home.map((m) => ({ market: m.name, companies: m.companies?.length ?? null, ...(m.status && m.status.state !== 'read' && !(m.status.state === 'reading' && m.status.whole) ? { reading: { step: m.status.step, failed: !!m.status.error && m.status.state !== 'reading', retry_at: m.status.retry_at } } : {}) })), oldest: times[0] ?? null, newest: times[times.length - 1] ?? null, ...(universe.closed ? { stopped: true as const } : {}), ...(universe.listed ? { listed: universe.listed } : {}) },
       filings_end: filings?.newest_end ?? null, news: universe.news, failed: universe.failed }
     broken = false
