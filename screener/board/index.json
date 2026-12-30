@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T00:29:23Z",
+  "generated_at": "2026-12-30T00:31:28Z",
   "inbox": [
     {
       "inbox_id": "INB-20261230-002",
@@ -328167,6 +328167,77 @@
   "handoffs": [],
   "ideas": [
     {
+      "idea_id": "IDEA-079cd08180e4",
+      "idea_version": "IDEAV-acd3ffb816e7eba1",
+      "idea_version_started_at": "2026-12-30T00:29:55Z",
+      "ticker": "LU",
+      "company": "Lufax Holding Ltd",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company issued a critical profit warning and announced a business adjustment, signaling a significant deterioration in earnings and operational outlook.",
+      "why_now": "The profit warning was filed on December 29, 2026, creating an immediate negative catalyst for the stock price.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 85,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 7,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-10046e3a849c",
+        "EVT-9110d2eb2bfd"
+      ],
+      "primary_source_event_id": "EVT-10046e3a849c",
+      "source_headlines": [
+        "LUFAX (06623): INSIDE INFORMATION PROFIT WARNING AND BUSINESS ADJUSTMENT",
+        "Lufax Holding Ltd Announces Profit Warning and Business Adjustment"
+      ],
+      "source_headline": "LUFAX (06623): INSIDE INFORMATION PROFIT WARNING AND BUSINESS ADJUSTMENT",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123000013.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-29T23:58:25Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-30T00:29:55Z",
+      "updated_at": "2026-12-30T00:29:55Z",
+      "decay_at": "2026-12-31T11:58:25Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-97deee094218",
       "idea_version": "IDEAV-ebb616183b90873a",
       "idea_version_started_at": "2026-12-29T13:57:53Z",
@@ -330512,6 +330583,149 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-8a985b6b86ea",
+      "idea_version": "IDEAV-2968aceeb66f7144",
+      "idea_version_started_at": "2026-12-30T00:29:55Z",
+      "ticker": "6186",
+      "company": "China Feihe",
+      "exchange": "HKEX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The sudden resignation of the President is a high-materiality executive exit that often signals internal disagreement or impending operational weakness in the infant formula sector.",
+      "why_now": "The resignation was officially filed on December 29, 2026.",
+      "conviction": 50,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 13,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-36710a253244"
+      ],
+      "primary_source_event_id": "EVT-36710a253244",
+      "source_headlines": [
+        "CHINA FEIHE (06186): RESIGNATION OF PRESIDENT"
+      ],
+      "source_headline": "CHINA FEIHE (06186): RESIGNATION OF PRESIDENT",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123000071.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 96,
+      "newest_source_at": "2026-12-29T23:54:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-30T00:29:55Z",
+      "updated_at": "2026-12-30T00:29:55Z",
+      "decay_at": "2026-12-31T11:54:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-a2d919a5299d",
+      "idea_version": "IDEAV-8fce159c25e906ac",
+      "idea_version_started_at": "2026-12-30T00:29:55Z",
+      "ticker": "0910",
+      "company": "China Sandi Holdings Ltd",
+      "exchange": "HKEX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A massive 3-for-1 rights issue on a fully underwritten basis combined with convertible bond restructuring will cause severe equity dilution for existing shareholders.",
+      "why_now": "Trading is set to resume following the announcement of the restructuring and rights issue on December 29, 2026.",
+      "conviction": 80,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-af20fd215979"
+      ],
+      "primary_source_event_id": "EVT-af20fd215979",
+      "source_headlines": [
+        "CHINA SANDI (00910): CONNECTED TRANSACTION PROPOSED RESTRUCTURING INVOLVING, INTER ALIA, (1) AMENDMENTS TO THE TERMS AND CONDITIONS OF THE EXISTING CONVERTIBLE BONDS; AND (2) ISSUE OF NEW CONVERTIBLE BONDS UNDER SPECIFIC MANDATE; AND (3) PROPOSED RIGHTS ISSUE ON THE BASIS OF THREE (3) RIGHTS SHARES FOR EVERY ONE (1) EXISTING SHARE HELD ON THE RECORD DATE ON A FULLY UNDERWRITTEN BASIS; AND RESUMPTION OF TRADING"
+      ],
+      "source_headline": "CHINA SANDI (00910): CONNECTED TRANSACTION PROPOSED RESTRUCTURING INVOLVING, INTER ALIA, (1) AMENDMENTS TO THE TERMS AND CONDITIONS OF THE EXISTING CONVERTIBLE BONDS; AND (2) ISSUE OF NEW CONVERTIBLE BONDS UNDER SPECIFIC MANDATE; AND (3) PROPOSED RIGHTS ISSUE ON THE BASIS OF THREE (3) RIGHTS SHARES FOR EVERY ONE (1) EXISTING SHARE HELD ON THE RECORD DATE ON A FULLY UNDERWRITTEN BASIS; AND RESUMPTION OF TRADING",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123000009.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 96,
+      "newest_source_at": "2026-12-29T22:12:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-30T00:29:55Z",
+      "updated_at": "2026-12-30T00:29:55Z",
+      "decay_at": "2026-12-31T10:12:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-0215ea4eddcd",
       "idea_version": "IDEAV-1f50d240b97b7072",
       "idea_version_started_at": "2026-12-29T08:40:03Z",
@@ -330794,6 +331008,77 @@
       "surfaced_at": "2026-12-29T02:31:14Z",
       "updated_at": "2026-12-29T02:31:14Z",
       "decay_at": "2026-12-30T13:22:12Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-dc291eb2513a",
+      "idea_version": "IDEAV-15b827ef278076a3",
+      "idea_version_started_at": "2026-12-30T00:29:55Z",
+      "ticker": "NTI",
+      "company": "Neurotech International",
+      "exchange": "ASX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Securing US patent protection for NTI164 provides a critical legal moat for the company's lead asset in the world's largest pharmaceutical market.",
+      "why_now": "The price-sensitive patent grant was announced to the ASX on December 30, 2026.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 15,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-15ec4a784383"
+      ],
+      "primary_source_event_id": "EVT-15ec4a784383",
+      "source_headlines": [
+        "NTI: Neurotech secures US patent protection for NTI164 [price-sensitive]"
+      ],
+      "source_headline": "NTI: Neurotech secures US patent protection for NTI164 [price-sensitive]",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.NTI?key=2924-03179318-6A1362408",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 88,
+      "newest_source_at": "2026-12-30T00:08:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-30T00:29:55Z",
+      "updated_at": "2026-12-30T00:29:55Z",
+      "decay_at": "2026-12-31T12:08:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -331718,76 +332003,6 @@
       "surfaced_at": "2026-12-27T23:09:16Z",
       "updated_at": "2026-12-27T23:09:16Z",
       "decay_at": "2026-12-29T11:00:02Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-905257f7a80a",
-      "idea_version": "IDEAV-fe99db4cb6a1af4b",
-      "idea_version_started_at": "2026-12-27T00:31:37Z",
-      "ticker": "SFTBY",
-      "company": "SoftBank Group",
-      "exchange": "OTC Markets",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company faces significant capital constraints and funding gaps for its massive $500B Ohio infrastructure project, threatening its balance sheet and future growth prospects.",
-      "why_now": "The report published on 2026-12-27 highlights an immediate and critical funding shortfall for a core strategic project.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-b31b18c17420"
-      ],
-      "primary_source_event_id": "EVT-b31b18c17420",
-      "source_headlines": [
-        "SoftBank's $500B Ohio plan has a money problem"
-      ],
-      "source_headline": "SoftBank's $500B Ohio plan has a money problem",
-      "source_url": "https://www.thestreet.com/latest-news/softbank-paused-ipo-ohio-funding-gap",
-      "source_name": "TheStreet",
-      "materiality_max": 94,
-      "newest_source_at": "2026-12-27T00:17:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-27T00:31:37Z",
-      "updated_at": "2026-12-27T00:31:37Z",
-      "decay_at": "2026-12-28T12:17:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -333939,79 +334154,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-661a368ec8c5",
-      "idea_version": "IDEAV-3b41069ef37b795c",
-      "idea_version_started_at": "2026-12-27T01:07:49Z",
-      "ticker": "9984",
-      "company": "SoftBank Group",
-      "exchange": "TSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Reports of funding difficulties for a massive $500 billion project in Ohio suggest significant capital structure strain and potential execution failure for a flagship investment.",
-      "why_now": "The emergence of 'money problems' for this specific project on December 27, 2026, acts as a negative catalyst for the stock's net asset value (NAV) discount.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "liquidity_positioning",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-b31b18c17420"
-      ],
-      "primary_source_event_id": "EVT-b31b18c17420",
-      "source_headlines": [
-        "SoftBank's $500B Ohio plan has a money problem"
-      ],
-      "source_headline": "SoftBank's $500B Ohio plan has a money problem",
-      "source_url": "https://www.thestreet.com/latest-news/softbank-paused-ipo-ohio-funding-gap",
-      "source_name": "TheStreet",
-      "materiality_max": 94,
-      "newest_source_at": "2026-12-27T00:17:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-27T01:07:49Z",
-      "updated_at": "2026-12-27T01:07:49Z",
-      "decay_at": "2026-12-28T12:17:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-f8710fa2cf67",
       "idea_version": "IDEAV-9ed2aa46e7e7ced3",
       "idea_version_started_at": "2026-12-27T14:44:35Z",
@@ -335594,79 +335736,6 @@
       "promoted_signal_id": null,
       "feedback": null,
       "stale": true
-    },
-    {
-      "idea_id": "IDEA-7ed9ccd5aeb9",
-      "idea_version": "IDEAV-99b0ed7c71705a26",
-      "idea_version_started_at": "2026-12-27T00:05:59Z",
-      "ticker": "PAX",
-      "company": "Pax Silica",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company's survival is questioned following the departure of its key architect, Jacob Helberg.",
-      "why_now": "The news directly questions the company's future viability following the executive exit.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 44,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 13,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-b47eca91b344"
-      ],
-      "primary_source_event_id": "EVT-b47eca91b344",
-      "source_headlines": [
-        "Can Pax Silica survive the loss of its architect Jacob Helberg?"
-      ],
-      "source_headline": "Can Pax Silica survive the loss of its architect Jacob Helberg?",
-      "source_url": "https://www.businesstimes.com.sg/international/can-pax-silica-survive-loss-its-architect-jacob-helberg",
-      "source_name": "The Business Times (Singapore)",
-      "materiality_max": 86,
-      "newest_source_at": "2026-12-27T00:00:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-27T00:05:59Z",
-      "updated_at": "2026-12-27T00:05:59Z",
-      "decay_at": "2026-12-28T12:00:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
     }
   ],
   "ideas_archive": {
@@ -335679,9 +335748,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 561,
+    "total_count": 558,
     "shown_count": 497,
-    "hidden_count": 64,
+    "hidden_count": 61,
     "side_counts": {
       "long": {
         "total_count": 283,
@@ -335689,23 +335758,23 @@
         "hidden_count": 33
       },
       "short": {
-        "total_count": 281,
+        "total_count": 278,
         "shown_count": 250,
-        "hidden_count": 31
+        "hidden_count": 28
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 3153,
-      "oldest_retained_at": "2026-12-09T13:53:06Z",
+      "evicted_count": 3156,
+      "oldest_retained_at": "2026-12-09T21:17:32Z",
       "side_counts": {
         "long": {
           "evicted_count": 1969,
           "oldest_retained_at": "2026-12-16T01:18:01Z"
         },
         "short": {
-          "evicted_count": 1188,
-          "oldest_retained_at": "2026-12-09T13:53:06Z"
+          "evicted_count": 1191,
+          "oldest_retained_at": "2026-12-09T21:17:32Z"
         }
       }
     },
@@ -340252,8 +340321,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-28T12:17:00Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-30T00:30:37Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -340328,8 +340397,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-28T12:17:00Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-30T00:30:37Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -340404,8 +340473,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-28T12:00:00Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-30T00:30:37Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -372647,8 +372716,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3757,
-    "live_count": 42,
+    "surfaced_total": 3761,
+    "live_count": 46,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
