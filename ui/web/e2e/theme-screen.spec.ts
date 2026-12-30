@@ -403,7 +403,7 @@ test('a company listed only in Taiwan shows what its exchange publishes, and lea
   await expect(panel(page).locator('.screen__scope')).toHaveText('Over $2bn')
   await row(page, 'Market').click()
   const facts = step(page, 'Market').locator('.screen__facts')
-  await expect(facts).toContainText('Companies over $2bn: US-listed 7 · Taiwan 167'); await expect(facts).toContainText('Not read yetEurope. Nobody listed only there is in the funnel')
+  await expect(facts).toContainText('Companies over $2bn: US-listed 7 · Taiwan 167'); await expect(facts).toContainText('MissingEurope, not read yet. Nobody listed only there is in the funnel')
   await expect(facts).toContainText('in the US 7 · only in Taiwan 1')
   await step(page, 'Market').getByRole('button', { name: /^Taiwan/ }).click()
   await panel(page).getByRole('button', { name: /^Hon Hai/ }).click()

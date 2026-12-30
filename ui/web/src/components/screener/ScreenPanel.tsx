@@ -229,9 +229,9 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
     return (
       <FunnelStep key={s.id} stage={s} kept={kept(s)} total={data.companies.length} open={at === s.id} onOpen={() => step(s.id)} step={tested} settings={settings} setSettings={setSettings} onRemove={tested?.group ? () => { setSettings(removeStep(settings, tested)); setAt(null) } : undefined}>
         {s.id === 'market' ? <><Markets reached={reached} market={market} pick={(next) => setSettings({ ...settings, market: next })} /><Facts rows={[['Home', 'The country a company is run from, not where its shares trade'],
-            ['Shares trade', tradesIn(reached).map((t) => `${t.home ? `only in ${t.home}` : 'in the US'} ${count(t.n)}`).join(' · ')],
+            ['Listed', tradesIn(reached).map((t) => `${t.home ? `only in ${t.home}` : 'in the US'} ${count(t.n)}`).join(' · ')],
             ['Read', `Companies over $2bn: ${[`US-listed ${count(data.scope.total)}`, ...data.scope.home.flatMap((h) => (h.companies === null ? [] : [`${h.market} ${count(h.companies)}`]))].join(' · ')}`],
-            ...(waiting.length ? [['Not read yet', `${waiting.join(', ')}. Nobody listed only there is in the funnel`] as [string, string]] : [])]} /></>
+            ...(waiting.length ? [['Missing', `${waiting.join(', ')}, not read yet. Nobody listed only there is in the funnel`] as [string, string]] : [])]} /></>
           : s.id === 'sector' ? <><Groups side="beneficiary" {...choose} /><Groups side="harmed" {...choose} /><Facts rows={[['Counts', `Every company of the row${market === null ? '' : ` ${inMarket(market)}`}, before the filters below. One company can be in two rows`]]} /></>
           : s.id === 'suppliers' ? (s.setting === null ? <p className="screen__measure">No supplier group for this theme</p> : <><Chain {...choose} /><Facts rows={[['Counts', 'Companies of the chosen sectors, before the filters below. One company can be on both sides']]} /></>)
           : tested && <StepPicture step={tested} reached={reached} settings={settings} setSettings={setSettings} data={data} />}
