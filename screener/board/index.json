@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T04:34:42Z",
+  "generated_at": "2026-12-30T04:39:06Z",
   "inbox": [
     {
       "inbox_id": "INB-20261230-048",
@@ -1061,6 +1061,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261230-179",
+      "headline": "IRFC GST notice tax demand cut to ₹50,000 from ₹397 crore; stock rises 3%: Buy, sell or hold before Budget 2027?",
+      "headline_en": null,
+      "url": "https://www.livemint.com/market/stock-market-news/irfc-gst-notice-tax-demand-cut-to-rs-50-000-from-rs-397-crore-stock-rises-3-buy-sell-or-hold-before-budget-2027-11798604684174.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T04:32:43Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "IRFC received a significant reduction in a tax demand from 397 crore to 50,000 rupees.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "IRFC received a significant reduction in a tax demand from 397 crore to 50,000 rupees.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Indian Railway Finance Corporation",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261230-041",
       "headline": "AdaniConneX bags $65 million more in record investment year from two owners",
       "headline_en": null,
@@ -1957,55 +2006,6 @@
       "companies": [
         {
           "name": "Vinati Organics",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-098",
-      "headline": "Paytm's Rs 165 Target Cut Comes With A Twist, BofA Sees Strong Q3 Momentum Despite UPI MDR Delay",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/markets/paytm-shares-paytms-rs-165-target-cut-comes-with-a-twist-bofa-sees-strong-q3-momentum-despite-upi-mdr-delay-payments-app-bse-nse-sensex-today-12528462#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T01:38:28Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Paytm faces a target price cut to Rs 165, though analysts note potential Q3 momentum.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Paytm faces a target price cut to Rs 165, though analysts note potential Q3 momentum.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Paytm",
           "ticker": null,
           "listing_country": "IN"
         }
@@ -373973,9 +373973,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1600,
-    "news_picked_today": 271,
-    "news_dropped_today": 1308
+    "news_seen_today": 1619,
+    "news_picked_today": 275,
+    "news_dropped_today": 1323
   },
   "book_momentum": {
     "live_count": 8,
