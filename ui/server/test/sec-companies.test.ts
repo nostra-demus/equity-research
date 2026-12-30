@@ -28,7 +28,7 @@ try {
     assert.deepEqual([...used].filter((industry) => !have.has(industry)), [], 'an industry of the themes that no US company could be in')
     assert.deepEqual([industryOf('AAPL', '3571'), industryOf('GOOG', '7370')].map((x) => x.industry), ['Consumer Electronics', 'Internet Content & Information'], 'our own answer first')
     assert.deepEqual([industryOf('ZZZZ', '1311').industry, industryOf('ZZZZ', '7372').industry, industryOf('ZZZZ', null).industry], ['Oil & Gas E&P', null, null], 'a code that can mean several says nothing')
-    assert.deepEqual(['Banks - Regional', 'Insurance - Life', 'Mortgage Finance', 'Software - Application', null].map(isFinancial), [true, true, true, false, false])
+    assert.deepEqual([['Banks - Regional', null], ['Mortgage Finance', '6162'], ['Software - Application', '6199'], [null, '6351'], [null, '6500'], [null, null]].map(([a, b]) => isFinancial(a, b)), [true, true, false, true, false, false], 'by the code where the industry is not clear')
   }
   { // 2. Names and links.
     assert.deepEqual(['CATERPILLAR INC', 'BANK OF AMERICA CORP /DE/', 'JPMORGAN CHASE & CO', 'KKR & CO. INC.', 'NVIDIA CORP', 'Apple Inc.', 'EATON CORP PLC', '3M CO', 'PROCTER & GAMBLE CO'].map(tidyName),
@@ -44,8 +44,11 @@ try {
     '2025q4': [['1', 'OLD NAME INC', '7372', 'US', '10-K', '20251115'], ['3', 'TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD', '3674', 'TW', '6-K', '20251110']],
     '2026q1': [['3', 'TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD', '3674', 'TW', '20-F', '20260320'], ['4', 'SPIN OIL CORP', '1311', 'US', '10-K', '20260220']],
     '2026q2': [['1', 'ALPHABET INC.', '7370', 'US', '10-Q', '20260505'], ['2', 'EATON CORP PLC', '3590', 'IE', '10-Q', '20260505']],
-    '2026q3': [['5', 'BLANK CHECK CORP', '6770', 'US', '10-Q', '20260810'], ['6', 'GOLD TRUST', '6221', 'US', '10-Q', '20260810'], ['7', 'VAGUE SYSTEMS INC', '7372', 'US', '10-Q', '20260810'], ['8', 'SMALL OIL CORP', '1311', 'US', '10-Q', '20260810'], ['11', 'UPPER CLASS CORP', '1311', 'US', '10-Q', '20260810'], ['12', 'TINY FOREIGN LTD', '1311', 'IL', '20-F', '20260810'], ['x', 'NO NUMBER', '1311', 'US', '10-Q', '20260810'], ['13', 'UNSURE CORP', '7372', 'US', '10-Q', '20260810']] }
+    '2026q3': [['5', 'BLANK CHECK CORP', '6770', 'US', '10-Q', '20260810'], ['6', 'GOLD TRUST', '6221', 'US', '10-Q', '20260810'], ['7', 'VAGUE SYSTEMS INC', '7372', 'US', '10-Q', '20260810'], ['8', 'SMALL OIL CORP', '1311', 'US', '10-Q', '20260810'], ['11', 'UPPER CLASS CORP', '1311', 'US', '10-Q', '20260810'], ['12', 'TINY FOREIGN LTD', '1311', 'IL', '20-F', '20260810'], ['x', 'NO NUMBER', '1311', 'US', '10-Q', '20260810'], ['13', 'UNSURE CORP', '7372', 'US', '10-Q', '20260810'],
+      ['20', 'BEONE MEDICINES LTD.', '2834', 'CH', '10-Q', '20260810'], ['21', 'STORE TRUST INC', '6798', 'US', '10-Q', '20260810'], ['22', 'LATE LISTER CORP', '1311', 'US', '10-Q', '20260810'], ['23', 'BERKSHIRE HATHAWAY INC', '6331', 'US', '10-Q', '20260810'], ['24', 'SOFI TECHNOLOGIES, INC.', '6770', 'US', '10-Q', '20260810'],
+      ['25', 'NEW SOFTWARE CORP', '7372', 'US', '10-Q', '20260810'], ['26', 'ODD INSURANCE CORP', '6399', 'US', '10-Q', '20260810'], ['27', 'TWO CLASS CORP', '1311', 'US', '10-Q', '20260810'], ['28', 'OLD HOLDING INC', '1311', 'US', '10-Q', '20260505'], ['29', 'NEW HOLDING INC', '1311', 'US', '10-Q', '20260810']] }
   const tickers = [[1, 'GOOGL', 'Nasdaq'], [1, 'GOOG', 'Nasdaq'], [1, 'GOOGN', 'Nasdaq'], [2, 'ETN', 'NYSE'], [2, 'ETN-PA', 'NYSE'], [3, 'TSM', 'NYSE'], [3, 'TSMOF', 'OTC'], [4, 'SPIN', 'NYSE'], [5, 'BLNK', 'Nasdaq'], [6, 'GLDX', 'NYSE'], [7, 'VAGU', 'NYSE'], [8, 'SMOL', 'NYSE'], [9, 'GONE', 'NYSE'], [10, 'FUND', 'NYSE'], [11, 'UPC', 'NYSE'], [12, 'TINY', 'NYSE'], [13, 'UNSR', 'NYSE'], [14, 'NEWCO', 'NYSE']]
+  const more = [[20, 'ONC', 'Nasdaq'], [21, 'STOR', 'NYSE'], [22, 'LATE', 'NYSE'], [23, 'BRK-A', 'NYSE'], [23, 'BRK-B', 'NYSE'], [24, 'SOFI', 'Nasdaq'], [25, 'REUS', 'Nasdaq'], [26, 'ODDI', 'NYSE'], [27, 'TWOA', 'Nasdaq'], [27, 'TWOK', 'Nasdaq'], [28, 'HOLD', 'NYSE'], [29, 'HOLD', 'NYSE']] as [number, string, string][]
   const asked: string[] = []; let missing = ''; let listed = Object.keys(sets); let clock = NOW
   const file = path.join(dir, 'sec-companies.json')
   const deps = { now: () => clock, wait: async () => {},
@@ -68,7 +71,7 @@ try {
 
   // 4. Who is on the list.
   const line = (price: number, funds?: number, more: Partial<MarketLine> = {}): MarketLine => ({ last: ['2026-12-11', price], year_ago: [], split: 1, ...(funds === undefined ? {} : { funds }), ...more })
-  const market = { version: 2, retrieved_at: '2026-12-29T00:00:00Z', funds: { file: 'f', end: '2026-09-30', shares: {} }, lines: { GOOGL: line(300, 4e9), GOOG: line(302, 3.9e9), GOOGN: line(25, 1e6), ETN: line(350, 3.3e8), TSM: line(280, 8e8), SPIN: line(50, 1e8), BLNK: line(10, 3e8), GLDX: line(200, 3e8), VAGU: line(40, 9e7),
+  const market = { version: 3, retrieved_at: '2026-12-29T00:00:00Z', funds: { file: 'f', end: '2026-09-30', shares: {}, ads: [] }, lines: { GOOGL: line(300, 4e9), GOOG: line(302, 3.9e9), GOOGN: line(25, 1e6), ETN: line(350, 3.3e8), TSM: line(280, 8e8), SPIN: line(50, 1e8), BLNK: line(10, 3e8), GLDX: line(200, 3e8), VAGU: line(40, 9e7),
     SMOL: line(4, 1e8), GONE: line(40, 1e9), FUND: line(400, 1e9), UPC: line(60, 1e8), TINY: line(20, 1e7), UNSR: line(30, 1e7), NEWCO: line(30, 9e7) } } as unknown as SecMarket
   const book = (shares: number) => ({ accounts: { end: '2026-09-30', url: 'https://www.sec.gov/x', shares } })
   const filings = { version: 3, retrieved_at: '2026-12-29T00:00:00Z', newest_end: '2026-09-30', companies: { GOOGL: book(12e9), ETN: book(3.9e8), SPIN: book(1.2e8), VAGU: book(1e8), SMOL: book(1.2e8), UPC: book(1e6) } } as unknown as FilingFacts
@@ -76,7 +79,7 @@ try {
   const list = usList(sec, filings, market, none, NOW, 1)!
   const row = (l: typeof list, ticker: string) => l.rows.find((r) => r.ticker === ticker)
   assert.deepEqual(list.rows.map((r) => r.ticker), ['ETN', 'GOOG', 'GOOGL', 'SPIN', 'TSM', 'UPC', 'VAGU'], 'no notes or preferred shares, no fund, no shell, no trust, nobody below $2bn, nobody silent for a year')
-  assert.deepEqual(row(list, 'ETN'), { ticker: 'ETN', company: 'Eaton Corp plc', price: null, currency: 'USD', retrieved_at: sec.at, signals: null, listing: { industry: 'Specialty Industrial Machinery', country: 'Ireland', exchange: 'NYSE', files_10k: true, american: true } })
+  assert.deepEqual(row(list, 'ETN'), { ticker: 'ETN', company: 'Eaton Corp plc', price: null, currency: 'USD', retrieved_at: sec.at, signals: null, listing: { industry: 'Specialty Industrial Machinery', country: 'Ireland', exchange: 'NYSE', files_10k: true, financial: false, american: true } })
   assert.deepEqual([row(list, 'GOOG')!.company, row(list, 'GOOGL')!.company], ['Alphabet Inc.', 'Alphabet Inc.'], 'two classes, one company')
   assert.deepEqual([row(list, 'TSM')!.listing!.country, row(list, 'TSM')!.listing!.american, row(list, 'TSM')!.listing!.files_10k], ['Taiwan', false, false])
   assert.equal(row(list, 'SPIN')!.listing!.industry, 'Oil & Gas E&P', 'by the SEC’s code'); assert.equal(row(list, 'VAGU')!.listing!.industry, null)
@@ -92,7 +95,20 @@ try {
   assert.equal(usList(sec, filings, market, none, NOW), null, 'a handful of companies is a fault, not a list'); assert.equal(usList({ ...sec, sets: sec.sets.slice(2) } as SecCompanies, filings, market, none, NOW, 1), null, 'nor is a year with a hole in it')
   assert.equal(usList(sec, filings, market, none, NOW + 60 * DAY, 1), null, 'closes that are too old say nobody trades')
 
-  // 6. The app: the last list until this one is there, and then this one at every address.
+  // 6. What a first look gets wrong.
+  const wide = { ...sec, tickers: [...sec.tickers, ...more.map(([cik, ticker, exchange]) => [ticker, cik, exchange] as [string, number, string])] }
+  const traded = { ...market, lines: { ...market.lines, ONC: line(300, 4e7, { ads: true }), STOR: line(50, 9e7), LATE: line(50, 9e7), BRKB: line(500, 9e8), BRKA: line(750_000, 3e5), SOFI: line(25, 6e8), REUS: line(50, 9e7), ODDI: line(50, 9e7), TWOA: line(80, 9e7), TWOK: line(40, 8e7), HOLD: line(50, 9e7) } } as SecMarket
+  const books = { ...filings, companies: { ...filings.companies, ONC: book(1.4e9), SOFI: book(1.2e9), 'BRK-B': book(1.4e6), STOR: book(1e8), LATE: book(1e8), REUS: book(1e8), ODDI: book(1e8), TWOA: book(3e8), HOLD: book(1e8) } } as FilingFacts
+  const odd = usList(wide, books, traded, new Map([['STOR', { ...said('Store Trust Inc', 'REIT - Retail'), exchange: 'AMEX' }], ['REUS', said('Old Drug Inc', 'Biotechnology')], ['TWOK', said('Two Class Corp', 'Oil & Gas E&P')]]), NOW, 1)!
+  const of = (ticker: string) => { const r = row(odd, ticker); return r && [r.company, r.listing!.industry, r.listing!.financial] }
+  assert.deepEqual(of('ONC'), ['Beone Medicines Ltd.', 'Biotechnology', false], 'a certificate for thirteen shares: on our own list, and with no size to judge it by')
+  assert.deepEqual(of('STOR'), ['Store Trust Inc', 'REIT - Retail', false], 'the code only knows that it is a property trust'); assert.equal(row(odd, 'STOR')!.listing!.exchange, 'AMEX', 'the SEC calls it NYSE')
+  assert.ok(of('LATE'), 'its accounts were read before it was listed'); assert.ok(of('BRK-A') && of('BRK-B'), 'two classes at very different prices'); assert.equal(of('SOFI')![1], 'Credit Services', 'it came through a shell and still has its code')
+  assert.deepEqual(of('REUS'), ['New Software Corp', null, false], 'nothing of the company that had the ticker before'); assert.deepEqual(of('ODDI')!.slice(1), [null, true]); assert.ok(of('TWOA') && of('TWOK'), 'a class without a letter, known from the last list')
+  assert.deepEqual([odd.rows.filter((r) => r.ticker === 'HOLD').length, of('HOLD')![0]], [1, 'New Holding Inc'], 'a ticker under an old and a new holding company'); assert.equal(new Set(odd.rows.map((r) => r.ticker)).size, odd.rows.length)
+  assert.equal(usList(sec, filings, { ...market, funds: { ...market.funds!, ads: undefined } }, none, NOW, 1), null, 'not before it is known which shares are certificates')
+
+  // 7. The app: the last list until this one is there, and then this one at every address.
   const old = '2026-12-11T09:00:00.000Z'; let ready = false; const heard: Map<string, KnownCompany>[] = []; const scales: unknown[] = []
   const last = { ticker: 'ETN', company: 'Eaton Corporation plc', currency: 'USD', price: 98768, signals: null, retrieved_at: old, finviz: { overview: { source_url: 'https://finviz.com/screener/stocks?v=111&t=ETN', retrieved_at: old, text: { ticker: 'ETN', company: 'Eaton Corporation plc', country: 'Ireland', industry: 'Farm Products', exchange: 'NYSE' }, numbers: { marketCap: 98765 } } } }
   fs.writeFileSync(path.join(dir, 'universe-model.json'), JSON.stringify({ schema_version: MODEL_SCHEMA, source_url: UNIVERSE_URL, rows: [last], total: 1, complete: true, refreshing: false, fetched: 1, started_at: old, completed_at: old, next_refresh_at: old, stale: false, error: null, events: null }))

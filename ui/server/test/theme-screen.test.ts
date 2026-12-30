@@ -252,11 +252,11 @@ const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => b
     }
     assert.deepEqual([{ ...full, shares: 70e6 }, { ...full, average: 25e6 }, { ...full, average: undefined }, { ...full, end: '2026-06-01' }].map((b) => at(b).institutions_own_pct), [70, null, null, null], 'against the shares of the funds’ own quarter, and not far over all of them')
     { // The company from the SEC's own list: its industry, its country, and whether its share is one of its own.
-      const from = (listing: object) => companyFacts([{ ticker: 'AAA', company: 'Alpha Inc', price: null, currency: 'USD', retrieved_at: AT, signals: null, window: null, listing: { industry: 'Semiconductors', country: 'USA', exchange: 'NYSE', files_10k: true, american: true, ...listing } }],
+      const from = (listing: object) => companyFacts([{ ticker: 'AAA', company: 'Alpha Inc', price: null, currency: 'USD', retrieved_at: AT, signals: null, window: null, listing: { industry: 'Semiconductors', country: 'USA', exchange: 'NYSE', files_10k: true, financial: false, american: true, ...listing } }],
         { version: 3, retrieved_at: AT, newest_end: '2026-09-30', companies: { AAA: { accounts: full } } }, NOW, { ...market, version: 2, lines: { AAA: { ...market.lines.AAA, before: ['2025-12-11', 15] } } }).get('AAA')!
       const seat = from({ country: 'Ireland' }); assert.deepEqual([seat.country, seat.american, seat.industry, seat.exchange, seat.market_cap_musd], ['Ireland', true, 'Semiconductors', 'NYSE', 975], 'a seat abroad and American reports')
       const abroad = from({ country: 'Taiwan', files_10k: false, american: false }); assert.deepEqual([abroad.american, abroad.market_cap_musd, abroad.trailing_pe], [undefined, null, null])
-      assert.deepEqual([from({ industry: 'Banks - Regional' }).more?.values, from({ industry: null }).industry], [{ dividend: 2 }, null], 'a bank is one by its industry')
+      assert.deepEqual([from({ industry: null, financial: true }).more?.values, from({ industry: null }).industry], [{ dividend: 2 }, null], 'a bank is not measured like the others, also with no clear industry')
     }
     assert.equal(at(full, { jump: '2026-08-02' }).market_cap_musd, 975, 'the shares were counted after it'); assert.equal(at(full, {}, 'Technology', 'Ireland', 'S&P 500').market_cap_musd, 975)
   }

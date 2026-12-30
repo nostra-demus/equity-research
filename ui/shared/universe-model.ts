@@ -85,8 +85,10 @@ export interface ModelListing {
   industry: string | null
   country: string | null
   exchange: string | null
-  /** It files the American forms, so its US share is one share of its own. */
+  /** It files the American forms. */
   files_10k: boolean
+  /** It turns on money it holds for others: a bank, an insurer, a broker. */
+  financial: boolean
   /** Run from the US, wherever its seat is. */
   american: boolean
 }

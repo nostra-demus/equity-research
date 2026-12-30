@@ -2,7 +2,7 @@ import { parseTickers, SEC_TICKERS_URL, type FilingFacts } from './filing-facts'
 import { namesMatch } from './news/equity-quote'
 import { heldPart, marketSymbol, recentClose, zipLinks, type MarketLine, type SecMarket } from './sec-market'
 import { createSourceStore, type SourceDeps } from './source-store'
-import { industryOf, SHELL_CODE, US_NAMED } from './us-companies'
+import { ANY_TRUST, industryOf, isFinancial, US_NAMED } from './us-companies'
 import { zipTable } from './zip-lines'
 import type { ModelListing, ModelRow } from '../../shared/universe-model'
 
@@ -52,8 +52,8 @@ const SEATS = new Set(['IE', 'GB', 'CH', 'NL', 'LU', 'BM', 'KY', 'JE', 'GG', 'IM
 
 /** Notes, preferred shares, warrants, units and rights trade under a ticker of their own. */
 const NOT_A_SHARE = /-(P[A-Z]?|WS|WT|UN|U|R|RT)$/
-/** Bundles of loans, and trusts that hold a metal, a coin or other shares. */
-const NO_COMPANY = new Set(['6189', '6221', '6726'])
+/** Bundles of loans, trusts that hold a metal, a coin or other shares, and shells that look for a company to buy. */
+const NO_COMPANY = new Set(['6189', '6221', '6726', '6770'])
 const OURS = new Set(US_NAMED.map(([ticker]) => ticker))
 
 const SMALL = new Set(['of', 'and', 'the', 'for', 'de', 'in', 'on', '&'])
@@ -85,39 +85,50 @@ export interface UsList { at: string; rows: ModelRow[]
 /** `known`: the last list read at Finviz. A company keeps its name from there, because what was read about it is filed under
  *  it. One the SEC's files leave open stays on the list, and keeps its industry, so nobody is lost for want of an answer. */
 export function usList(sec: SecCompanies, filings: FilingFacts, market: SecMarket, known: Map<string, KnownCompany>, now: number, fewest = FEWEST): UsList | null {
-  if (sec.sets.length < SETS - 1) return null // the first read is not through: the companies that file once a year are missing
+  // The first read is not through: the companies that file once a year are missing, or which shares are certificates.
+  if (sec.sets.length < SETS - 1 || !market.funds?.ads) return null
+  // After a new holding company a ticker can stand under both. It is the one's that filed last.
+  const owner = new Map<string, number>()
+  for (const [ticker, cik] of sec.tickers) if (!owner.has(ticker) || (sec.filers[cik]?.filed ?? '') > (sec.filers[owner.get(ticker)!]?.filed ?? '')) owner.set(ticker, cik)
   const lines = new Map<number, { ticker: string; exchange: string; line: MarketLine; held: number }[]>()
   for (const [ticker, cik, exchange] of sec.tickers) {
     const line = market.lines[marketSymbol(ticker)]
-    if (NOT_A_SHARE.test(ticker) || !line || !recentClose(line, now)) continue
+    if (owner.get(ticker) !== cik || NOT_A_SHARE.test(ticker) || !line || !recentClose(line, now)) continue
     const all = lines.get(cik) ?? []; all.push({ ticker, exchange, line, held: (line.funds ?? 0) * line.last[1] / 1e6 }); lines.set(cik, all)
   }
   const rows: ModelRow[] = []; const unlike: string[] = []; const close = new Map<string, number>(); let no_industry = 0; let carried = 0
   for (const [cik, shares] of lines) {
-    // The share is the line the funds hold most of. A second class of it (GOOG, BF-A) is one on our own list or with a
-    // class letter, at about the same price: the same company's notes can trade there too, under tickers like any other.
+    const filer = sec.filers[cik]
+    // What the last list said, unless the ticker is another company's now.
+    const lastOf = (ticker: string) => { const said = known.get(ticker); return said && (!filer || namesMatch(said.company, filer.name)) ? said : undefined }
+    // The share is the line the funds hold most of. A second class of it (GOOG, BF-A) is one on either list, or one with a
+    // class letter at about the same price: the same company's notes can trade there too, under tickers like any other.
     const [main, ...others] = shares.sort((a, b) => b.held - a.held || a.ticker.length - b.ticker.length || a.ticker.localeCompare(b.ticker))
-    const filer = sec.filers[cik]; const last = known.get(main.ticker)
+    const last = lastOf(main.ticker)
     if (!filer && !last) continue // a fund, or a company that files no accounts
-    const { industry: ours, unlike: other } = industryOf(main.ticker, filer?.sic ?? null)
-    if (filer?.sic === SHELL_CODE || !ours && NO_COMPANY.has(filer?.sic ?? '')) continue
-    const group = [main, ...others.filter((s) => (OURS.has(s.ticker) || /-[A-Z]$/.test(s.ticker)) && Math.max(s.line.last[1], main.line.last[1]) / Math.min(s.line.last[1], main.line.last[1]) < 1.6)]
+    const sic = filer?.sic ?? null; const ours = OURS.has(main.ticker)
+    const { industry, unlike: other } = industryOf(main.ticker, sic, last?.industry)
+    // A shell that has found its company keeps the code until its next yearly report, so a name on either list comes first.
+    if (!ours && (!last || last.industry === 'Shell Companies') && NO_COMPANY.has(sic ?? '')) continue
+    const near = (s: typeof main) => Math.max(s.line.last[1], main.line.last[1]) / Math.min(s.line.last[1], main.line.last[1]) < 1.6
+    const group = [main, ...others.filter((s) => OURS.has(s.ticker) || lastOf(s.ticker) || /-[A-Z]$/.test(s.ticker) && near(s))]
     const files_10k = filer ? filer.domestic : last!.country === 'USA'
     const book = group.map((s) => filings.companies[s.ticker]?.accounts).find(Boolean)
     const size = files_10k && heldPart(book, group.map((s) => s.line), main.line, now) !== null ? main.line.last[1] * book!.shares! / 1e6 : null
     // Without a size: what the funds hold is enough, or it is a foreign company on our own list, which is one of large ones.
-    const large = size !== null ? size >= LEAST_MUSD : group.reduce((sum, s) => sum + s.held, 0) >= HELD_MUSD || OURS.has(main.ticker) && !files_10k
+    const foreign = !files_10k || !!main.line.ads
+    const large = size !== null ? size >= LEAST_MUSD : group.reduce((sum, s) => sum + s.held, 0) >= HELD_MUSD || ours && foreign
     if (!large && (size !== null || !last)) continue
-    const industry = ours ?? last?.industry ?? null
-    if (!industry) no_industry += 1
-    if (!large || !filer || !ours && industry) carried += 1
+    if (!industry || industry === ANY_TRUST) no_industry += 1
+    if (!large || !filer || industry !== industryOf(main.ticker, sic).industry) carried += 1
     if (other) unlike.push(main.ticker)
     const seat = filer?.country ?? null
-    const listing: ModelListing = { industry, country: seat ? COUNTRY[seat] ?? seat : last?.country ?? null, exchange: main.exchange, files_10k, american: files_10k && SEATS.has(seat ?? 'US') }
-    const name = group.map((s) => known.get(s.ticker)?.company).find((n) => n && (!filer || namesMatch(n, filer.name))) ?? tidyName(filer!.name)
+    const listing: ModelListing = { industry, country: seat ? COUNTRY[seat] ?? seat : last?.country ?? null, exchange: null, files_10k, financial: isFinancial(industry, sic), american: files_10k && SEATS.has(seat ?? 'US') }
+    const name = group.map((s) => lastOf(s.ticker)?.company).find(Boolean) ?? tidyName(filer!.name)
     for (const s of group) {
       close.set(s.ticker, s.line.last[1])
-      rows.push({ ticker: s.ticker, company: name, price: null, currency: 'USD', retrieved_at: sec.at, signals: null, listing: { ...listing, exchange: s.exchange } })
+      // The SEC writes "NYSE" for its sister markets too, where the last list was finer.
+      rows.push({ ticker: s.ticker, company: name, price: null, currency: 'USD', retrieved_at: sec.at, signals: null, listing: { ...listing, exchange: s.exchange === 'NYSE' && lastOf(s.ticker)?.exchange || s.exchange } })
     }
   }
   return rows.length < fewest ? null : { at: sec.at, rows: rows.sort((a, b) => a.ticker.localeCompare(b.ticker)), no_industry, carried, unlike: unlike.sort(), close }
@@ -140,8 +151,9 @@ export const createSecCompanies = (file: string, deps: SourceDeps = {}) => creat
     const old = last && wanted.some((url) => last.sets.includes(url)) ? last : null
     const filers = new Map(Object.entries(old?.filers ?? {}).map(([cik, f]) => [Number(cik), f]))
     const sets = old?.sets.filter((url) => wanted.includes(url)) ?? []
-    const on = new Set(listed.map(([, cik]) => cik)); const from = new Date(now - 500 * DAY_MS).toISOString().slice(0, 10).replace(/-/g, '')
-    const all = (): SecCompanies => ({ version: 1, retrieved_at: new Date(now).toISOString(), at: new Date(now).toISOString(), sets, tickers: listed, filers: Object.fromEntries([...filers].filter(([cik, f]) => on.has(cik) && f.filed >= from)) })
+    // Every filer is kept, not only those listed today: a set is read once, and a company can list after it filed.
+    const from = new Date(now - 500 * DAY_MS).toISOString().slice(0, 10).replace(/-/g, '')
+    const all = (): SecCompanies => ({ version: 1, retrieved_at: new Date(now).toISOString(), at: new Date(now).toISOString(), sets, tickers: listed, filers: Object.fromEntries([...filers].filter(([, f]) => f.filed >= from)) })
     const due = wanted.filter((u) => !sets.includes(u)).reverse()
     for (const [i, url] of due.entries()) {
       sec.step(`filers, file ${i + 1} of ${due.length}`)

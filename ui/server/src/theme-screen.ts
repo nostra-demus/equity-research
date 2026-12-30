@@ -10,7 +10,6 @@ import type { WindowNews } from './universe-events'
 import type { InvestorTheme } from '../../shared/theme-board'
 import { newsSays, officialFor, type MoreId, type ScreenCompany, type ScreenGroup, type ScreenMore, type ScreenNews, type ScreenNewsRead, type ScreenSide, type ScreenSource, type Sourced, type ThemeScreenRead } from '../../shared/theme-screen'
 import { PRICE_YEAR_MS, heldPart, marketSymbol, recentClose, splitIn, type MarketLine, type SecMarket } from './sec-market'
-import { isFinancial } from './us-companies'
 
 // The company screen of a theme. The board says which sectors gain and lose; the map (screen_map.json, checked
 // by scripts/validate_screen_map.py) says which listed companies sit in each of those rows and who supplies
@@ -159,7 +158,7 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
     // Who the company is: by the SEC's files, or by the last list read at Finviz until those are there.
     const who = row.listing ?? { industry: t('industry'), country: t('country'), exchange: t('exchange'), american: /S&(amp;)?P\s*500/i.test(t('index') ?? ''), files_10k: t('country') === 'USA' || /S&(amp;)?P\s*500/i.test(t('index') ?? '') }
     const { industry } = who
-    const financial = row.listing ? isFinancial(industry) : t('sector') === 'Financial'
+    const financial = row.listing ? row.listing.financial : t('sector') === 'Financial'
     const r = (key: string): Read | null => { const v = found(row.finviz, 'numbers', key); return typeof v?.value === 'number' ? { value: v.value, at: v.at } : null }
     const cap = n('marketCap'); const ps = n('PS')
     // The company's own accounts, filed under whichever of its tickers the SEC lists.
@@ -179,8 +178,8 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
     const price = n('price')
     const line = market?.lines[marketSymbol(row.ticker)]
     const reports = market?.funds
-    // The newest close in the SEC's files, on all shares of the company. The US share of a foreign company can stand for
-    // several of its own, so only one that files like an American company gets a size this way.
+    // The newest close in the SEC's files, on all shares of the company. Only for one that files like an American company:
+    // the US share of the others can stand for several of their own.
     const part = who.files_10k ? heldPart(book, group.map((g) => market?.lines[marketSymbol(g.ticker)]), line, now) : null
     const whole = part !== null
     const size = take('size', whole ? { value: line!.last[1] * book!.shares! / 1e6, at: line!.last[0] } : null, r('marketCap'), 'finviz', ANY_DAY)

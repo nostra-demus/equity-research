@@ -49,7 +49,7 @@ Electrical Equipment & Parts: VRT HUBB AYI NVT BE ENS PLUG ATKR POWL AEIS ENR FL
 Electronic Components: APH TEL GLW JBL FLEX CLS LFUS FN SANM TTMI PLXS ROG BELFA BELFB KN BHE CTS BDC
 Electronic Gaming & Multimedia: NTES EA TTWO RBLX PLTK BILI
 Engineering & Construction: PWR ACM J FIX EME KBR FLR MTZ STN APG TTEK DY STRL PRIM ROAD GVA TPC IESC MYRG AGX LMB BLD ACA
-Entertainment: DIS NFLX WBD PSKY LYV TKO FOXA FOX NWSA NWS SIRI ROKU WMG LLYVA LLYVK FWONA FWONK MSGS MSGE IMAX CNK IQ NXST LION SPHR MANU BATRK FUBO
+Entertainment: DIS NFLX WBD PSKY LYV TKO FOXA FOX NWSA NWS SIRI ROKU WMG LLYVA LLYVK FWONA FWONK MSGS MSGE IMAX CNK IQ NXST LION SPHR MANU BATRA BATRK FUBO
 Farm & Heavy Construction Machinery: CAT DE PCAR CNH AGCO OSK TEX ALSN LNN ASTE HY MTW BLBD REVG
 Farm Products: ADM BG TSN CALM DOLE FDP VITL AGRO
 Financial Data & Stock Exchanges: SPGI MCO ICE CME NDAQ COIN MSCI CBOE FDS MORN MIAX
@@ -236,14 +236,16 @@ const table = (text: string) => text.trim().split('\n').flatMap((line) => { cons
 export const US_NAMED = table(NAMED)
 export const US_CODES = table(CODE)
 const NAMED_AS = new Map(US_NAMED); const CODE_AS = new Map(US_CODES)
-/** A shell that looks for a company to buy has nothing to measure. */
-export const SHELL_CODE = '6770'
 
-/** Businesses that turn on money they hold for others, so debt, margins and return on capital mean little for them. */
-export const isFinancial = (industry: string | null) => /^(Banks|Insurance|Capital Markets|Credit Services|Asset Management|Financial|Mortgage Finance)/.test(industry ?? '')
+/** Businesses that turn on money they hold for others, so debt, margins and return on capital mean little for them. The
+ *  code is enough to tell one whose industry is not clear. */
+export const isFinancial = (industry: string | null, sic: string | null) => (industry ? /^(Banks|Insurance|Capital Markets|Credit Services|Asset Management|Financial|Mortgage Finance)/.test(industry) : /^6[0-4]/.test(sic ?? ''))
 
-/** `unlike`: the SEC's code means another industry than our list says. */
-export function industryOf(ticker: string, sic: string | null): { industry: string | null; unlike?: true } {
+/** All the code says of a property trust. No theme asks for that alone. */
+export const ANY_TRUST = 'REIT'
+
+/** Our own answer, then the code's, then `last`, what Finviz's last list said. `unlike`: the SEC's code means another industry than our list says. */
+export function industryOf(ticker: string, sic: string | null, last: string | null = null): { industry: string | null; unlike?: true } {
   const ours = NAMED_AS.get(ticker); const code = (sic && CODE_AS.get(sic)) || null
-  return { industry: ours ?? code, ...(ours && code && ours.split(' - ')[0] !== code.split(' - ')[0] ? { unlike: true as const } : {}) }
+  return { industry: ours ?? (code === ANY_TRUST ? last ?? code : code ?? last), ...(ours && code && ours.split(' - ')[0] !== code.split(' - ')[0] ? { unlike: true as const } : {}) }
 }
