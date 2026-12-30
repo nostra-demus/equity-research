@@ -46,9 +46,16 @@ const none: Flow = { quarters: [], years: [] }
 const empty = { sales: [none], gross_profit: none, net_income: none, shares: none, equity: [], debt: [] }
 const part = (flow: Flow, share: number): Flow => ({ quarters: flow.quarters.map((f) => ({ ...f, val: f.val * share })), years: flow.years.map((f) => ({ ...f, val: f.val * share })) })
 const book = accountsOf(18230, { ...empty, sales: [part(caterpillar, 0.95), caterpillar], net_income: part(caterpillar, 0.1), equity: facts([['', '2026-06-30', 1], ['', '2026-09-30', 21000]]), debt: [[], facts([['', '2026-09-30', 30000]])] })!
-assert.equal(book.end, '2026-09-30'); assert.equal(book.url, 'https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/')
+assert.equal(book.end, '2026-09-30'); assert.equal(book.url, 'https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/0000018230-26-000057-index.htm')
 assert.deepEqual(book.quarter_sales, { now: 20682e6, prior: 17638e6 }, 'the widest line is the total'); assert.equal(book.sales, 77773e6)
 assert.deepEqual([Math.round(book.net_income! / 1e6), book.equity, book.long_term_debt, book.gross_profit], [7777, 21000e6, 30000e6, undefined], 'all at one day, under the name the company uses')
+// Newmont as it reported (its release of 22 Oct 2026, in millions): income for its own shareholders, whole year 2025 and
+// each quarter. The year to 30 Sep 2026 is nine months of 2026 and the last quarter of 2025: 7,939 + 1,301.
+const newmont = accountsOf(1164727, { ...empty, net_income: { years: facts([['2025-01-01', '2025-12-31', 7085]]),
+  quarters: facts([['2025-01-01', '2025-03-31', 1891], ['2025-04-01', '2025-06-30', 2061], ['2025-07-01', '2025-09-30', 1832], ['2026-01-01', '2026-03-31', 3262], ['2026-04-01', '2026-06-30', 2202], ['2026-07-01', '2026-09-30', 2475]]) },
+  equity: facts([['', '2025-12-31', 1], ['', '2026-09-30', 35675]]), debt: [facts([['', '2026-09-30', 5087]])] })!
+assert.deepEqual([newmont.end, newmont.net_income, newmont.equity, newmont.long_term_debt], ['2026-09-30', 9240e6, 35675e6, 5087e6])
+assert.equal(Math.round(9240 / (35675 + 5087) * 1000) / 10, 22.7)
 const later = accountsOf(1, { ...empty, sales: [{ ...caterpillar, quarters: caterpillar.quarters.slice(0, -1) }], net_income: part(caterpillar, 0.1) })!
 assert.deepEqual([later.end, later.sales, later.quarter_sales], ['2026-09-30', undefined, undefined], 'sales of an older quarter never stand beside the profit of a newer one')
 assert.equal(accountsOf(1, empty), null)
@@ -100,8 +107,8 @@ try {
   assert.equal(value.companies.EEE, undefined, 'growth from nothing has no percentage'); assert.equal(value.companies.FFF, undefined, 'a negative balance is no order book')
   assert.deepEqual(value.companies['AAA-B'], value.companies.AAA, 'both share classes')
   assert.deepEqual([value.companies.BBB.order_book!.now, value.companies.BBB.order_book!.end, value.companies.BBB.exchange], [120, '2026-06-30', 'Nasdaq'], 'an older quarter where the newest has none, with its own date')
-  assert.equal(value.companies.AAA.plant!.url, 'https://www.sec.gov/Archives/edgar/data/10/000000000126000001/')
-  assert.deepEqual(value.companies.AAA.accounts, { end: '2026-09-30', url: 'https://www.sec.gov/Archives/edgar/data/10/000000000126000001/', quarter_sales: { now: 30, prior: 20 }, equity: 40, shares: 5 }, 'no full year filed, so no yearly figure')
+  assert.equal(value.companies.AAA.plant!.url, 'https://www.sec.gov/Archives/edgar/data/10/000000000126000001/0000000001-26-000001-index.htm')
+  assert.deepEqual(value.companies.AAA.accounts, { end: '2026-09-30', url: 'https://www.sec.gov/Archives/edgar/data/10/000000000126000001/0000000001-26-000001-index.htm', quarter_sales: { now: 30, prior: 20 }, equity: 40, shares: 5 }, 'no full year filed, so no yearly figure')
   assert.equal(value.companies.CCC, undefined, 'a quarter with nothing before it says nothing')
   const first = asked.length
   assert.ok(first <= 110, `a whole market for ${first} requests`)
@@ -147,7 +154,7 @@ try {
   } })
   await foreign.read(); await foreign.settled()
   const yearly = (await foreign.read())!; assert.ok(isFilingFacts(yearly))
-  assert.deepEqual(yearly.companies.TSM.plant, { now: 360, prior: 300, end: '2025-12-31', url: 'https://www.sec.gov/Archives/edgar/data/80/000000000126000001/', currency: 'TWD' })
+  assert.deepEqual(yearly.companies.TSM.plant, { now: 360, prior: 300, end: '2025-12-31', url: 'https://www.sec.gov/Archives/edgar/data/80/000000000126000001/0000000001-26-000001-index.htm', currency: 'TWD' })
   assert.deepEqual([yearly.companies.ASML.order_book!.currency, yearly.companies.ASML.order_book!.now, yearly.companies.BABA.plant!.currency, yearly.companies.BABA.plant!.end], ['EUR', 39, 'CNY', '2026-03-31'])
   assert.equal(yearly.companies.AAA.plant!.currency, undefined, 'dollars need no name'); assert.ok(wanted.length < 400, `${wanted.length} requests a week`)
   const asked7 = wanted.length; clock += 6 * DAY; await foreign.read(); await foreign.settled(); assert.equal(wanted.length, asked7, 'once a week')

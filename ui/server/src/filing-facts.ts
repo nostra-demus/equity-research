@@ -90,7 +90,8 @@ export function parseTickers(raw: unknown): Map<number, { ticker: string; exchan
   if (!tickers.size) throw new Error('The SEC ticker list is empty.')
   return tickers
 }
-const filingUrl = (cik: number, accn: string) => `https://www.sec.gov/Archives/edgar/data/${cik}/${accn.replace(/-/g, '')}/`
+/** The filing's own index page. The files this reads do not name the report itself; `reportPage` (company-filings.ts) finds it. */
+const filingUrl = (cik: number, accn: string) => `https://www.sec.gov/Archives/edgar/data/${cik}/${accn.replace(/-/g, '')}/${accn}-index.htm`
 
 const near = (a: string, b: number) => Math.abs(Date.parse(a) - b) <= SAME_END
 /** One line of one company: every quarter and every year of it that was filed on its own. */
