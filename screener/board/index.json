@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T02:39:11Z",
+  "generated_at": "2026-12-30T02:49:30Z",
   "inbox": [
     {
       "inbox_id": "INB-20261230-048",
@@ -149,6 +149,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-130",
+      "headline": "Bukit Sembawang buys Lee Rubber Kallang site at S$1 billion total land cost",
+      "headline_en": null,
+      "url": "https://www.businesstimes.com.sg/property/bukit-sembawang-buys-lee-rubber-kallang-site-s1-billion-total-land-cost",
+      "source_name": "The Business Times (Singapore)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T02:32:58Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Bukit Sembawang Estates acquired a land site for S$1 billion, a significant capital commitment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Bukit Sembawang Estates acquired a land site for S$1 billion, a significant capital commitment.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Bukit Sembawang Estates",
+          "ticker": null,
+          "listing_country": "SG"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -853,6 +902,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-126",
+      "headline": "ROG: Yarrow Stimulation Program Commences",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.ROG?key=2924-03179353-3A709941",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-30T02:38:00Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "ROG commenced a stimulation program at the Yarrow site, a key operational milestone.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "ROG commenced a stimulation program at the Yarrow site, a key operational milestone.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 2,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "operations",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ROG",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1878,106 +1976,6 @@
         "size_bucket": "large"
       },
       "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Hanwha Aerospace",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-062",
-      "headline": "U.S. FDA Accepts for Review BLA for SB27, Samsung Bioepis’ Proposed Biosimilar to Keytruda (Pembrolizumab)",
-      "headline_en": null,
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284930",
-      "source_name": "Business Korea — All English Articles",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T04:14:33Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "The FDA's acceptance of the BLA for Samsung Bioepis' biosimilar to Keytruda is a significant regulatory milestone for the company's product pipeline.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "The FDA's acceptance of the BLA for Samsung Bioepis' biosimilar to Keytruda is a significant regulatory milestone for the company's product pipeline.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory",
-        "product"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Samsung Bioepis",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-064",
-      "headline": "한화에어로스페이스, 대전차 미사일 '천검' 본격 양산 돌입",
-      "headline_en": "Hanwha Aerospace begins full-scale mass production of anti-tank missile 'Cheongeom'",
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284928",
-      "source_name": "Business Korea — All Articles (CDN)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T00:30:30Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Hanwha Aerospace has begun mass production of the 'Cheongeom' anti-tank missile, indicating a ramp-up in defense manufacturing capacity.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "Hanwha Aerospace has begun mass production of the 'Cheongeom' anti-tank missile, indicating a ramp-up in defense manufacturing capacity.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "product",
         "operations"
       ],
       "issuer_linkage": "primary",
@@ -373737,9 +373735,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 854,
-    "news_picked_today": 156,
-    "news_dropped_today": 677
+    "news_seen_today": 892,
+    "news_picked_today": 164,
+    "news_dropped_today": 707
   },
   "book_momentum": {
     "live_count": 8,
