@@ -110,6 +110,8 @@ const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => b
 
 { // 4. Names. A ticker alone never proves the company; a named company without numbers is kept and says so.
   assert.ok(sameCompany('Eaton', 'Eaton Corp plc')); assert.ok(!sameCompany('Ford', 'Eaton Corp plc')); assert.ok(!sameCompany('', 'Eaton'))
+  for (const [listed, provider] of [['Eli Lilly', 'Lilly(Eli) & Co'], ['Lilly', 'Lilly(Eli) & Co'], ['Disney', 'Walt Disney Co'], ['C.H. Robinson', 'C.H. Robinson Worldwide, Inc.'], ["O'Reilly", "O'Reilly Automotive, Inc."], ['JPMorgan Chase', 'JPMorgan Chase & Co.'], ['Alphabet (Google)', 'Alphabet Inc']]) assert.ok(sameCompany(listed, provider), listed)
+  for (const [listed, provider] of [['Archer', 'Archrock Inc'], ['The Group', 'Man Group plc'], ['General Dynamics', 'General Motors Company'], ['Apollo', 'Ares Management Corp']]) assert.ok(!sameCompany(listed, provider), listed)
   const facts = companyFacts([company('ETN', 'Eaton Corp plc', 'Copper'), company('RIL', 'Rill Holdings', 'Copper')], null)
   const m = map([{ side: 'beneficiary', sub_sector: 'Grid makers', companies: [{ ticker: 'ETN', name: 'Ethan Allen' }] }])
   assert.deepEqual(buildThemeScreen(theme(), m, facts)!.companies, [], 'the ticker now belongs to someone else')
@@ -119,6 +121,13 @@ const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => b
   ] as InvestorTheme['companies'] }), m, facts)!
   assert.deepEqual(named.companies.map((c) => [c.ticker, c.name, c.named, c.covered, c.groups]), [['ETN', 'Eaton Corp plc', true, true, [0]], ['RIL', 'Reliance Industries', true, false, [0]]])
   assert.equal(named.companies[1].return_pct, null)
+  const twice = buildThemeScreen(theme({ companies: (['Industrials', 'Materials'] as const).map((sector) => ({ name: 'Reliance Industries', ticker: 'RELIANCE', exchange: 'NSE', side: sector === 'Materials' ? 'harmed' : 'beneficiary', sector })) as InvestorTheme['companies'] }), m, facts)!
+  assert.deepEqual(twice.companies.map((c) => [c.ticker, c.groups]), [['RELIANCE', [0, 1]]], 'a company named in two rows is one company in two places')
+  // The provider's own spelling, or an old name, never makes a second copy without numbers.
+  const drug = companyFacts([company('LLY', 'Lilly(Eli) & Co', 'Drug Manufacturers - General', { roi: 5 }), company('XYZ', 'Block Inc', 'Drug Manufacturers - General')], null)
+  const one = buildThemeScreen(theme({ companies: [{ name: 'Eli Lilly', ticker: 'LLY', exchange: 'NYSE', side: 'beneficiary', sector: 'Industrials' }, { name: 'Square', ticker: 'XYZ', exchange: 'NYSE', side: 'beneficiary', sector: 'Industrials' }] as InvestorTheme['companies'] }),
+    map([{ side: 'beneficiary', sub_sector: 'Grid makers', industries: ['Drug Manufacturers - General'] }]), drug)!
+  assert.deepEqual(one.companies.map((c) => [c.ticker, c.named, c.covered]).sort(), [['LLY', true, true], ['XYZ', true, true]])
   // A named company in a sector the board has no row for keeps a place of its own, unless a row already holds it.
   const stray = buildThemeScreen(theme({ companies: [
     { name: 'Bharti Airtel', ticker: 'BHARTIARTL', exchange: 'NSE', side: 'beneficiary', sector: 'Communication Services' }, { name: 'Vodafone Idea', ticker: 'IDEA', exchange: 'NSE', side: 'beneficiary', sector: 'Communication Services' },

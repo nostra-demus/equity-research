@@ -71,6 +71,10 @@ assert.deepEqual(all.map((s) => s.point), [null, 13, 1, 3, 4, 5, 6, 7, 8, 9, 10,
 // The AI half of point 1 works with the return test on or off.
 {
   const list = [co('SAFE', { return_pct: 20 }), co('COPY', { return_pct: 40, ai_undercut: true })]
+  // Whoever that choice drops fails Moat on the card and in the marks too, and passes there again without it.
+  const strict = { levels: { ...off().levels, moat: 15 }, knownOnly: [], aiProof: true }
+  assert.equal(scorecard(list[1], strict).marks[0].verdict, 'fail'); assert.equal(answersFor(list[1], strict)[0].verdict, 'fail'); assert.equal(scorecard(list[0], strict).marks[0].verdict, 'pass')
+  assert.equal(scorecard(list[1], { ...strict, aiProof: false }).marks[0].verdict, 'pass')
   for (const moat of [15, null]) {
     const m = stage(runFunnel(list, groups, freshPicks(groups), { levels: { ...off().levels, moat }, knownOnly: [], aiProof: true }), 'moat')
     assert.equal(names(m.left), 'SAFE'); assert.ok(m.setting!.includes('AI-proof'))

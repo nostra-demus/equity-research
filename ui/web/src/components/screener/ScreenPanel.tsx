@@ -52,6 +52,8 @@ const keepPicks = (key: string, groups: ScreenGroup[], picks: Picks) => {
 const MARK: Record<Verdict, { glyph: string; word: string }> = { pass: { glyph: '✓', word: 'passes' }, fail: { glyph: '✕', word: 'fails' }, unknown: { glyph: '–', word: 'not known' } }
 const SIDE_GLYPH = { beneficiary: '▲', harmed: '▼', supplier: '◆' } as const
 const dayMonth = (iso: string) => new Date(`${iso.slice(0, 10)}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })
+/** Two exchanges can use one ticker for two companies (RIL in Mumbai and in New York), so a row is both. */
+const rowOf = (c: ScreenCompany) => `${c.ticker} ${c.name}`
 const count = (n: number) => n.toLocaleString('en-US')
 
 export function ScreenPanel({ swarmId, theme }: { swarmId: string; theme: InvestorTheme }) {
@@ -144,7 +146,7 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
   const [at, setAt] = useState<Stage['id'] | null>(null)
   const [side, setSide] = useState<'left' | 'dropped'>('left')
   const [shown, setShown] = useState(PAGE)
-  const [openTicker, setOpenTicker] = useState<string | null>(null)
+  const [openRow, setOpenRow] = useState<string | null>(null)
   const [sort, setSort] = useState<{ key: SortKey; down: boolean }>({ key: 'fits', down: true })
   const [query, setQuery] = useState('')
   const panel = useRef<HTMLElement>(null)
@@ -180,7 +182,7 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
 
   if (!open) return <Tab label="Screening" left={last.left.length} onOpen={() => setOpen(true)} />
 
-  const step = (id: Stage['id']) => { setAt((now) => (now === id ? null : id)); setSide('left'); setOpenTicker(null) }
+  const step = (id: Stage['id']) => { setAt((now) => (now === id ? null : id)); setSide('left'); setOpenRow(null) }
   const touched = JSON.stringify(settings) !== JSON.stringify(freshSettings()) || JSON.stringify(picks) !== JSON.stringify(freshPicks(data.groups))
   const save = () => {
     const url = URL.createObjectURL(new Blob(['\ufeff', toCsv(rows, data.groups, settings)], { type: 'text/csv;charset=utf-8' }))
@@ -229,10 +231,10 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
   const visible = rows.slice(0, shown)
   const none = <p className="screen__none">{needle ? 'No company matches the search.' : 'No company passes. Loosen a step.'}</p>
   const more = rows.length > shown && <button type="button" className="treader__more screen__more" onClick={() => setShown((n) => n + PAGE)}>Show {Math.min(PAGE, rows.length - shown)} more of {count(rows.length)}</button>
-  const toggle = (ticker: string) => setOpenTicker((now) => (now === ticker ? null : ticker))
+  const toggle = (row: string) => setOpenRow((now) => (now === row ? null : row))
 
   return (
-    <aside className={`screen${full ? ' screen--full' : ''}`} aria-label="Screening" ref={panel} tabIndex={-1} data-holds-reload={at !== null || openTicker !== null || full || undefined}>
+    <aside className={`screen${full ? ' screen--full' : ''}`} aria-label="Screening" ref={panel} tabIndex={-1} data-holds-reload={at !== null || openRow !== null || full || undefined}>
       <header className="screen__head">
         <h2>Screening{full && <span> {theme.title}</span>}</h2>
         <span className="screen__scope" title={data.scope.newest ? `Prices and accounts of ${dayMonth(data.scope.newest)}${data.filings_end ? `, order book and plant from filings to ${dayMonth(data.filings_end)}` : ''}` : undefined}>US-listed, over $2bn{data.scope.newest ? ` · ${dayMonth(data.scope.newest)}` : ''}</span>
@@ -249,8 +251,8 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
         <div className="screen__right">
           {listHead}
           {!rows.length ? none : full
-            ? <Table rows={visible} data={data} settings={settings} sort={sort} setSort={setSort} openTicker={openTicker} toggle={toggle} />
-            : <ul className="screen__list">{visible.map((c) => <Row key={`${c.ticker}-${c.name}`} c={c} data={data} settings={settings} open={openTicker === c.ticker} toggle={toggle} />)}</ul>}
+            ? <Table rows={visible} data={data} settings={settings} sort={sort} setSort={setSort} openRow={openRow} toggle={toggle} />
+            : <ul className="screen__list">{visible.map((c) => <Row key={rowOf(c)} c={c} data={data} settings={settings} open={openRow === rowOf(c)} toggle={toggle} />)}</ul>}
           {more}
         </div>
       </div>
@@ -358,10 +360,10 @@ const Score = ({ c, settings }: { c: ScreenCompany; settings: Settings }) => {
   return <span className="screen__score" title={`Passes ${card.passed} of the ${card.known} points we have a number for`}><b>{card.passed}</b>/{card.known}</span>
 }
 
-function Row({ c, data, settings, open, toggle }: { c: ScreenCompany; data: Loaded; settings: Settings; open: boolean; toggle: (ticker: string) => void }) {
+function Row({ c, data, settings, open, toggle }: { c: ScreenCompany; data: Loaded; settings: Settings; open: boolean; toggle: (row: string) => void }) {
   return (
     <li className={`screen__co${open ? ' screen__co--open' : ''}`}>
-      <button type="button" className="screen__cobtn" aria-expanded={open} onClick={() => toggle(c.ticker)}>
+      <button type="button" className="screen__cobtn" aria-expanded={open} onClick={() => toggle(rowOf(c))}>
         <span className="screen__coname">{c.name}</span>
         <Score c={c} settings={settings} />
         <span className="screen__cometa">{c.ticker}{c.market_cap_musd !== null && ` · ${money(c.market_cap_musd)}`}{c.industry && ` · ${c.industry}`}{!c.covered && ' · outside our numbers'}</span>
@@ -396,8 +398,8 @@ function Detail({ c, data, settings }: { c: ScreenCompany; data: Loaded; setting
 /** The way a column is usually read: best first. */
 const LOW_FIRST = new Set<SortKey>(['monopoly', 'valuation', 'peers', 'governance', 'discovered'])
 
-function Table({ rows, data, settings, sort, setSort, openTicker, toggle }: {
-  rows: ScreenCompany[]; data: Loaded; settings: Settings; sort: { key: SortKey; down: boolean }; setSort: (s: { key: SortKey; down: boolean }) => void; openTicker: string | null; toggle: (ticker: string) => void
+function Table({ rows, data, settings, sort, setSort, openRow, toggle }: {
+  rows: ScreenCompany[]; data: Loaded; settings: Settings; sort: { key: SortKey; down: boolean }; setSort: (s: { key: SortKey; down: boolean }) => void; openRow: string | null; toggle: (row: string) => void
 }) {
   const head = (key: SortKey, label: string, note?: string) => (
     <th key={key} scope="col" aria-sort={sort.key === key ? (sort.down ? 'descending' : 'ascending') : undefined} title={note}>
@@ -413,15 +415,15 @@ function Table({ rows, data, settings, sort, setSort, openTicker, toggle }: {
         </tr></thead>
         <tbody>
           {rows.map((c) => {
-            const open = openTicker === c.ticker
+            const open = openRow === rowOf(c)
             return [
-              <tr key={c.ticker} className={open ? 'screen__tr--open' : undefined} onClick={() => toggle(c.ticker)}>
-                <th scope="row"><button type="button" aria-expanded={open} onClick={(e) => { e.stopPropagation(); toggle(c.ticker) }}>{c.name}</button><small>{c.ticker}{c.industry && ` · ${c.industry}`}</small></th>
+              <tr key={rowOf(c)} className={open ? 'screen__tr--open' : undefined} onClick={() => toggle(rowOf(c))}>
+                <th scope="row"><button type="button" aria-expanded={open} onClick={(e) => { e.stopPropagation(); toggle(rowOf(c)) }}>{c.name}</button><small>{c.ticker}{c.industry && ` · ${c.industry}`}</small></th>
                 <td><Score c={c} settings={settings} /></td>
                 <td>{c.market_cap_musd === null ? '–' : money(c.market_cap_musd)}</td>
                 {scorecard(c, settings).marks.map(({ step, verdict }) => <td key={step.id}><span className={`screen__cell screen__cell--${verdict}`}>{step.show(c) ?? '–'}<span className="smap__sr"> {MARK[verdict].word}</span></span></td>)}
               </tr>,
-              open && <tr key={`${c.ticker}-more`} className="screen__trmore"><td colSpan={STEPS.length + 3}><Detail c={c} data={data} settings={settings} /></td></tr>,
+              open && <tr key={`${rowOf(c)} more`} className="screen__trmore"><td colSpan={STEPS.length + 3}><Detail c={c} data={data} settings={settings} /></td></tr>,
             ]
           })}
         </tbody>

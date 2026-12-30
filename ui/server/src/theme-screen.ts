@@ -45,8 +45,17 @@ export function parseScreenMap(value: unknown): { ok: true; map: ScreenMap } | {
 }
 
 const plain = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, '')
-/** A ticker can be reused by another company, so a hand-listed company is taken only when its name fits too. */
-export const sameCompany = (listed: string, provider: string) => !!plain(listed) && plain(provider).startsWith(plain(listed))
+const LEGAL_WORDS = new Set(['the', 'inc', 'incorporated', 'corp', 'corporation', 'co', 'company', 'ltd', 'limited', 'plc', 'llc', 'lp', 'sa', 'se', 'nv', 'ag', 'adr', 'ads', 'group', 'holding', 'holdings'])
+const nameWords = (name: string) => name.toLowerCase().replace(/[.'’]/g, '').split(/[^a-z0-9]+/).filter((w) => w && !LEGAL_WORDS.has(w))
+/** A ticker can be reused by another company, so a listed name is taken only when it fits the provider's name too:
+ *  the same beginning, or every word of the one in the other, whatever the order. The provider files Eli Lilly as
+ *  "Lilly(Eli) & Co" and Disney as "Walt Disney Co". Only for names that already share a ticker. */
+export function sameCompany(listed: string, provider: string): boolean {
+  if (plain(listed) && plain(provider).startsWith(plain(listed))) return true
+  const a = nameWords(listed.replace(/\([^)]*\)/g, ' ')); const b = nameWords(provider)
+  const within = (x: string[], y: string[]) => x.length > 0 && x.every((w) => y.includes(w))
+  return within(a, b) || within(b, a)
+}
 
 /** A covered company as the engine holds it. `adverse`: every bad governance or legal report of the news window. */
 export type ScreenRow = ModelRow & { adverse: AdverseReports | null }
@@ -180,7 +189,9 @@ export function buildThemeScreen(theme: InvestorTheme, map: ScreenMap, facts: Ma
     const sector = c.sector ?? null
     let place = at >= 0 ? at : groups.findIndex((g) => g.sector === sector && g.side === side)
     const known = facts.get(c.ticker)
-    const f = known && isUsListing(c.exchange) && firstWord(c.name) === firstWord(known.name) ? known : null
+    // One ticker on a US exchange is one company at a time. Where even the names do not meet (a company that was
+    // renamed), its place in this same theme settles it: a second copy without numbers would pass every step.
+    const f = known && isUsListing(c.exchange) && (sameCompany(c.name, known.name) || firstWord(c.name) === firstWord(known.name) || found.has(known.ticker)) ? known : null
     if (f) named.add(f.ticker)
     if (place < 0) {
       // The sources name a company in a sector the board has no row for. It keeps the place another row gave it;
@@ -189,6 +200,8 @@ export function buildThemeScreen(theme: InvestorTheme, map: ScreenMap, facts: Ma
       place = groups.push({ side, sector, label: sector ? `${sector}, named by the sources` : 'Named by the sources', industries: [] }) - 1
     }
     if (f) { add(f.ticker, place); continue }
+    const listed = uncovered.find((u) => u.ticker === c.ticker && u.name === c.name)
+    if (listed) { if (!listed.groups.includes(place)) listed.groups.push(place); continue }
     uncovered.push({ ticker: c.ticker, name: c.name, industry: null, country: null, groups: [place], named: true, covered: false, ...NOTHING })
   }
 

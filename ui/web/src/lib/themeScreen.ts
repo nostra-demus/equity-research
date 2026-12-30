@@ -81,6 +81,11 @@ export interface Picks {
   chain: 'all' | 'direct' | 'suppliers'
 }
 
+/** One verdict for a company at a step, for the funnel, the marks, the card and the file alike. The second half of
+ *  point 1 belongs to it: when the reader leaves out what AI undercuts, that company fails Moat whatever it earns. */
+export const verdictOf = (step: Step, c: ScreenCompany, settings: Settings): Verdict =>
+  (step.id === 'moat' && settings.aiProof && c.ai_undercut ? 'fail' : step.test(c, settings.levels[step.id] ?? step.usual))
+
 export const freshSettings = (): Settings => ({ levels: Object.fromEntries(STEPS.map((s) => [s.id, s.on ? s.usual : null])), knownOnly: [], aiProof: false })
 export const freshPicks = (groups: ScreenGroup[]): Picks => ({ groups: groups.flatMap((g, i) => (g.side === 'harmed' ? [] : [i])), chain: 'all' })
 
@@ -138,7 +143,7 @@ export function runFunnel(companies: ScreenCompany[], groups: ScreenGroup[], pic
     const aiToo = step.id === 'moat' && settings.aiProof
     if (level === null || level === undefined) { push(step.id, step.point, step.label, aiToo ? 'AI-proof' : null, aiToo ? left.filter((c) => !c.ai_undercut) : left); continue }
     const only = settings.knownOnly.includes(step.id)
-    const verdicts = left.map((c) => ({ c, v: step.test(c, level) })).filter(({ c, v }) => (v === 'pass' || v === 'unknown' && !only) && !(aiToo && c.ai_undercut))
+    const verdicts = left.map((c) => ({ c, v: verdictOf(step, c, settings) })).filter(({ v }) => v === 'pass' || v === 'unknown' && !only)
     push(step.id, step.point, step.label, (step.short ?? levelWords(step, level)) + (aiToo ? ' · AI-proof' : ''), verdicts.map(({ c }) => c), verdicts.filter(({ v }) => v === 'unknown').length)
   }
   return stages
@@ -146,7 +151,7 @@ export function runFunnel(companies: ScreenCompany[], groups: ScreenGroup[], pic
 
 /** One mark per point, in the list's own order, and how many of the known ones pass. */
 export function scorecard(c: ScreenCompany, settings: Settings): { marks: { step: Step; verdict: Verdict }[]; passed: number; known: number } {
-  const marks = STEPS.map((step) => ({ step, verdict: step.test(c, settings.levels[step.id] ?? step.usual) }))
+  const marks = STEPS.map((step) => ({ step, verdict: verdictOf(step, c, settings) }))
   return { marks, passed: marks.filter((m) => m.verdict === 'pass').length, known: marks.filter((m) => m.verdict !== 'unknown').length }
 }
 
@@ -176,7 +181,7 @@ export function answersFor(c: ScreenCompany, settings: Settings, newsDays: numbe
   const day = (iso: string) => new Date(`${iso.slice(0, 10)}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
   const filing = (f: ScreenFiling) => `${dollars(f.now)}, ${signed(growth(f)!)} in a year (${day(f.end)})`
   return STEPS.map((step): Answer => {
-    const base = { point: step.point, label: step.label, verdict: step.test(c, settings.levels[step.id] ?? step.usual) }
+    const base = { point: step.point, label: step.label, verdict: verdictOf(step, c, settings) }
     const none = { ...base, text: 'No number yet' }
     switch (step.id) {
       case 'moat': return c.return_pct === null ? none : { ...base, text: `${percent(c.return_pct)} return on ${c.return_basis}${c.gross_margin_pct === null ? '' : `, ${percent(c.gross_margin_pct)} gross margin`}${c.ai_undercut ? '. Sources say AI undercuts this kind of business' : ''}` }
