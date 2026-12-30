@@ -53,7 +53,7 @@ const COUNTRY: Record<string, string> = { US: 'USA', PR: 'USA', CA: 'Canada', BR
 const SEATS = new Set(['IE', 'GB', 'CH', 'NL', 'LU', 'BM', 'KY', 'JE', 'GG', 'IM', 'SG', 'PA', 'BS', 'VG', 'MH', 'US', 'PR'])
 
 /** Notes, preferred shares, warrants, units and rights trade under a ticker of their own. */
-const NOT_A_SHARE = /-(P[A-Z]?|WS|WT|UN|U|R|RT)$/
+export const NOT_A_SHARE = /-(P[A-Z]?|WS|WT|UN|U|R|RT)$/
 /** Bundles of loans, trusts that hold a metal, a coin or other shares, and shells that look for a company to buy. */
 const NO_COMPANY = new Set(['6189', '6221', '6726', '6770'])
 const OURS = new Set(US_NAMED.map(([ticker]) => ticker))

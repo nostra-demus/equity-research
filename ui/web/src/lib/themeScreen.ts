@@ -13,7 +13,7 @@ import { MORE_IDS, SOURCED, newsSays, otherSource, type MoreId, type ScreenCompa
 
 export type Verdict = 'pass' | 'fail' | 'unknown'
 export type FrameworkId = 'moat' | 'monopoly' | 'valuation' | 'peers' | 'scale' | 'orders' | 'governance' | 'guidance' | 'discovered' | 'capacity'
-export type StepId = 'market' | 'sector' | 'suppliers' | FrameworkId | 'legal' | 'size' | 'gross' | 'growth5' | 'insiders' | 'trades' | 'funds' | MoreId
+export type StepId = 'market' | 'sector' | 'suppliers' | FrameworkId | 'legal' | 'size' | 'gross' | 'growth5' | 'insiders' | 'buying' | 'funds' | MoreId
 
 export type Sign = '≥' | '≤'
 /** A step on a number: how its level reads, and the axis it is set on. The sign and `unit` stand around the number
@@ -141,7 +141,7 @@ const FRAMEWORK: Step[] = [
 const NO_NUMBER = 'No number for it'
 /** One more filter on a number, off until the reader adds it. */
 function added(group: string, id: StepId, label: string, basis: string, usual: number, on: Level, say: (v: number) => string, rule: Partial<Rule> & { measure: string }, extra: Partial<Step> = {}): Step {
-  return { id, group, label, basis, usual, on: false, rule: { source: NONE_NOW, gap: NO_NUMBER, ...rule }, level: { ...on, either: true }, show: shown(on.at, say), ...extra }
+  return { id, group, label, basis, usual, on: false, rule: { source: NONE_NOW, gap: NO_NUMBER, ...rule }, level: { either: true, ...on }, show: shown(on.at, say), ...extra }
 }
 const more = (id: MoreId) => (c: ScreenCompany) => c.more?.values[id] ?? null
 const MORE = new Set<string>(MORE_IDS)
@@ -161,7 +161,10 @@ const ADDED: Step[] = [
   added('Debt, payouts', 'debt', 'Debt to equity', 'newest balance sheet', 1, level('≤', '×', more('debt'), axis('×', 0, 4, 0.2, [0, 1, 2, 3, 4], 0.1), { min: 0 }), (v) => `${Math.round(v * 100) / 100}×`, { measure: 'All debt ÷ equity, without leases', source: FILED, home: BY_REPORT, gap: 'Its filing does not show all the debt due within a year, or equity is below zero. Not used for banks and insurers' }),
   added('Debt, payouts', 'dividend', 'Dividend yield', 'last full year, at the newest price', 2, level('≥', '%', more('dividend'), axis('%', 0, 10, 0.5, [0, 2, 4, 6, 8, 10], 0.5), { min: 0 }), percent, { measure: 'Dividends on common shares in the last full year ÷ market value', source: PRICED, home: BY_REPORT, gap: 'Its filing shows none, or no market value. Most of these pay none' }, { year: true }),
   added('Owners', 'insiders', 'Insiders own', 'of the company', 5, level('≥', '%', (c) => c.insider_own_pct, axis('%', 0, 50, 2.5, [0, 10, 20, 30, 40, 50]), { min: 0 }), percent, { measure: 'The part of its shares that its own management holds' }),
-  added('Owners', 'trades', 'Change in insider holdings', 'period not given', 0, level('≥', '%', (c) => c.insider_change_pct, axis('%', -20, 20, 2, [-20, -10, 0, 10, 20])), (v) => signed(v), { measure: 'How much the shares its own management holds changed, in percent', how: 'Not proof of buying on the market, and 0% is no change' }),
+  added('Owners', 'buying', 'Insiders who bought', 'in a year', 1, level('≥', '', (c) => c.insider_trades?.bought ?? null, axis('', 0, 10, 1, [0, 2, 4, 6, 8, 10]), { min: 0, either: undefined }), String,
+    { measure: 'Officers and directors who bought its shares for $10,000 or more', source: 'Their own reports to the SEC, which puts them out once a quarter', how: 'Shares they were granted or got for an option do not count. Who sold is shown beside it, and tells less: many sales are planned long before',
+      gap: 'No report by an insider, a purchase without a price or taken back later, or a foreign company, whose insiders can report at home instead' },
+    { from: 'trades', show: (c) => (c.insider_trades ? `${c.insider_trades.bought || 'None'} bought${c.insider_trades.sold ? `, ${c.insider_trades.sold} sold` : ''}` : null) }),
   added('Owners', 'funds', 'Funds own', 'of the company', 80, level('≤', '%', (c) => c.institutions_own_pct, axis('%', 0, 100, 5, [0, 25, 50, 75, 100]), { min: 0 }), percent,
     { measure: 'What the funds that report to the SEC hold, those with $100m or more', source: 'The funds’ quarterly reports to the SEC, on the shares in the company’s filing', gap: 'The two counts of its shares do not fit together' }, { sourced: { key: 'owners', field: 'institutions_own_pct' } }),
   added('Market view', 'short', 'Short interest', 'of the free float', 5, level('≤', '%', more('short'), axis('%', 0, 30, 1.5, [0, 10, 20, 30]), { min: 0 }), percent, { measure: 'Shares sold short ÷ shares that trade freely' }),
@@ -368,7 +371,9 @@ export const barsOf = ({ from, to, bar, stops }: Level['axis']) => (stops ? stop
 const edge = ({ from, bar, stops }: Level['axis'], i: number) => (stops ? stops[i] : Math.round((from + i * bar) * 1e6) / 1e6)
 /** A bar's place in words, for the line that names the bar under the pointer. */
 export function barWords(step: Step, { from, to }: Bar): string {
-  const { unit, lead } = step.level!
+  const { unit, lead, sign } = step.level!
+  // People are counted whole, so each number of them has a bar of its own, like a rank.
+  if (!unit && sign === '≥') return from === null ? `Under ${to}` : to === null ? `${from} or more` : String(from)
   const say = (n: number) => (unit ? mark(unit, lead)(n)[1] : `#${n}`)
   return from === null ? `Under ${say(to!)}` : to === null ? `Over ${say(from)}` : unit ? `${say(from)} to ${say(to)}` : say(to)
 }
@@ -485,7 +490,7 @@ export function sourcesOf(step: Step, companies: ScreenCompany[]): { from: Sourc
 }
 /** What the days of a source are. Finviz shows a number of the accounts without the period it is about. */
 export function spanWords({ from, first, last }: { from: SourceId; first: string; last: string }, step: Step): string {
-  const what: Record<SourceId, string> = { filing: 'periods ending', annual: 'years ending', funds: 'quarters ending', twse: 'to', closes: 'prices of', finviz: 'read' }
+  const what: Record<SourceId, string> = { filing: 'periods ending', annual: 'years ending', funds: 'quarters ending', twse: 'to', closes: 'prices of', finviz: 'read', insiders: 'the year to' }
   return `${what[from]} ${first === last ? fullDay(first) : `${fullDay(first)} to ${fullDay(last)}`}${from === 'finviz' && step.year ? ', period not given' : ''}`
 }
 const fullDay = (iso: string) => new Date(`${iso.slice(0, 10)}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
@@ -520,10 +525,10 @@ export const money = (musd: number) => (musd >= 1_000_000 ? `$${(musd / 1_000_00
 const amount = (v: number, currency?: string) => { const text = v < 1_000_000_000 ? `$${Math.round(v / 1_000_000)}m` : money(v / 1_000_000); return currency ? `${currency} ${text.slice(1)}` : text }
 
 /** What each source is called: as the name under a number, and in front of a second one. */
-export const SOURCE_NAME: Record<SourceId, string> = { filing: 'Filing', funds: 'Fund reports', closes: 'SEC prices', finviz: 'Finviz', twse: 'Taiwan Stock Exchange', annual: 'Yearly report' }
-const SOURCE_SAYS: Record<SourceId, string> = { filing: 'its filing says', funds: 'the funds’ own reports say', closes: 'the SEC’s prices say', finviz: 'Finviz says', twse: 'its exchange says', annual: 'its yearly report says' }
+export const SOURCE_NAME: Record<SourceId, string> = { filing: 'Filing', funds: 'Fund reports', closes: 'SEC prices', insiders: 'Insider reports', finviz: 'Finviz', twse: 'Taiwan Stock Exchange', annual: 'Yearly report' }
+const SOURCE_SAYS: Record<SourceId, string> = { filing: 'its filing says', funds: 'the funds’ own reports say', closes: 'the SEC’s prices say', insiders: 'its insiders’ own reports say', finviz: 'Finviz says', twse: 'its exchange says', annual: 'its yearly report says' }
 /** These say what they say to the end of a period, the others on a day. */
-const reported = (from: SourceId) => from === 'filing' || from === 'funds' || from === 'annual'
+const reported = (from: SourceId) => from === 'filing' || from === 'funds' || from === 'insiders' || from === 'annual'
 
 /** "TSE" is Tokyo only with a Tokyo number: Toronto writes it too. */
 const isTokyo = ({ ticker, exchange }: Pick<ScreenCompany, 'ticker' | 'exchange'>) => (exchange ?? '').trim().toUpperCase() === 'TSE' && /^\d{4}$/.test(ticker)

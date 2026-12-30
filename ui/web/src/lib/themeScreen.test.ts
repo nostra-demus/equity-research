@@ -22,7 +22,7 @@ import { CHECKS, countData, dataState, worst } from './screenData'
 const co = (ticker: string, extra: Partial<ScreenCompany> = {}): ScreenCompany => ({
   ticker, name: `${ticker} Inc`, industry: 'Copper', country: 'USA', exchange: 'NYSE', groups: [0], named: false, covered: true, sources: {}, filing: null, market_cap_musd: 5000, sales_musd: null, return_pct: null, return_basis: 'capital', gross_margin_pct: null,
   sales_rank: null, sales_share_pct: null, industry_size: null, forward_pe: null, trailing_pe: null, loss_making: false, pe_vs_peers_pct: null, peer_pe: null, sales_growth_pct: null, sales_growth_5y_pct: null, order_book: null, plant: null,
-  insider_own_pct: null, insider_change_pct: null, institutions_own_pct: null, price_change_1y_pct: null, more: null, in_news: false, ai_undercut: false, contracts: null, guidance: null, red_flags: null, legal: null, capacity: null, ...extra })
+  insider_own_pct: null, insider_trades: null, institutions_own_pct: null, price_change_1y_pct: null, more: null, in_news: false, ai_undercut: false, contracts: null, guidance: null, red_flags: null, legal: null, capacity: null, ...extra })
 const groups: ScreenGroup[] = [
   { side: 'beneficiary', sector: 'Industrials', label: 'Grid makers', industries: ['A'] }, { side: 'harmed', sector: 'Materials', label: 'Power users', industries: ['B'] },
   { side: 'supplier', sector: null, label: 'Copper', feeds: 'grid makers', industries: ['C'] }, { side: 'beneficiary', sector: 'Industrials', label: 'Start-ups', industries: [], none_listed: 'Private' }]
@@ -163,7 +163,14 @@ assert.ok(STEPS.every((s) => s.rule.measure && s.rule.source && s.rule.gap && (s
   newmont.filing.return_of!.year = { end: '2025-12-31', url: 'https://www.sec.gov/Archives/edgar/data/1164727/000116472726000012/0001164727-26-000012-index.htm' }
   assert.deepEqual(answersFor(newmont, off())[0].links!.map((l) => [l.label, l.url]).slice(1), [['Year to 31 Dec 2025', '/api/screener/filing/1164727/0001164727-26-000012']])
   newmont.return_basis = 'equity'; newmont.filing.return_of = { income: -400e6, equity: 35675e6 }; assert.match(sum(), /: net income −\$400m ÷ equity \$35\.7bn$/)
-  for (const [id, label, not] of [['profit_forecast', 'EPS growth forecast', /Not total profit/], ['trades', 'Change in insider holdings', /Not proof of buying/]] as const) { assert.equal(stepOf(id).label, label); assert.match(stepOf(id).rule.how!, not); assert.doesNotMatch(noteOf(stepOf(id), freshSettings()), /months|this year/) }
+  for (const [id, label, not] of [['profit_forecast', 'EPS growth forecast', /Not total profit/]] as const) { assert.equal(stepOf(id).label, label); assert.match(stepOf(id).rule.how!, not); assert.doesNotMatch(noteOf(stepOf(id), freshSettings()), /months|this year/) }
+  { // Insiders who bought: people, over the year the reports end with. Nobody is an answer, no report is not.
+    const at = (insider_trades: ScreenCompany['insider_trades']) => co('A', { insider_trades, ...(insider_trades ? { sources: { trades: { from: 'insiders', at: '2026-09-30' } } } : {}) })
+    const told = (c: ScreenCompany) => { const a = answersFor(c, setStep(off(), 'buying', true)).find((x) => x.id === 'buying')!; return [a.verdict, a.text, a.source] }
+    assert.deepEqual([at({ bought: 3, sold: 5 }), at({ bought: 1, sold: 0 }), at({ bought: 0, sold: 2 }), at(null)].map(told), [['pass', '3 bought, 5 sold · in a year', 'insider reports to 30 Sept 2026'], ['pass', '1 bought · in a year', 'insider reports to 30 Sept 2026'],
+      ['fail', 'None bought, 2 sold · in a year', 'insider reports to 30 Sept 2026'], ['unknown', 'No number yet', undefined]])
+    const [source] = sourcesOf(stepOf('buying'), [at({ bought: 3, sold: 5 }), at(null)]); assert.deepEqual([source.n, spanWords(source, stepOf('buying'))], [1, 'the year to 30 Sept 2026']); assert.match(stepOf('buying').rule.how!, /granted/)
+  }
   assert.deepEqual([close(16, 14).a.text, close(16, 14, 10).a.text], ['16% return on capital (to 30 Sept 2026, Finviz says 14%)', '16% return on capital (to 30 Sept 2026)'])
   const settings = setStep(off(), 'moat', true, 15)
   const moat = stage(runFunnel([two(20, 9), two(30, 20), two(9, 2)], groups, freshPicks(groups), settings), 'moat')
@@ -344,7 +351,7 @@ assert.deepEqual(sourcesOf(stepOf('moat'), [co('A', { return_pct: 1, sources: { 
   assert.deepEqual(ranks.bars.filter((b) => b.stay + b.go).map((b) => [barWords(stepOf('monopoly'), b), b.stay, b.go]), [['#1', 1, 0], ['#5', 1, 0], ['Over #20', 0, 1]])
   // Every step's picture holds everyone who reaches it, and agrees with the funnel on who goes, at any level.
   const mixed = Array.from({ length: 60 }, (_, i) => co(`M${i}`, { return_pct: i % 7 ? i * 1.3 - 10 : null, sales_rank: i % 5 ? i : null, forward_pe: i % 9 ? i * 1.7 + 1 : null, loss_making: i % 9 === 0 && i % 2 === 0, pe_vs_peers_pct: i % 9 ? i * 4 - 90 : null, sales_growth_pct: i * 2.1 - 40, price_change_1y_pct: i * 5 - 90,
-    market_cap_musd: i % 11 ? 1500 + i * i * 400 : null, gross_margin_pct: i * 2 - 8, institutions_own_pct: i * 1.9, insider_own_pct: i % 4 ? i : 0, sales_growth_5y_pct: i - 20, insider_change_pct: i - 30, more: i % 6 ? { from: 'finviz' as const, at: '2026-12-30', values: { operating_margin: i - 12, profit_forecast: i * 2 - 25, debt: i % 5 ? i / 12 : 0, cash_yield: i / 3, dividend: i / 5, short: i % 5 ? i / 1.5 : 0, target: i * 2 - 30, below_high: i * 1.5 } } : null,
+    market_cap_musd: i % 11 ? 1500 + i * i * 400 : null, gross_margin_pct: i * 2 - 8, institutions_own_pct: i * 1.9, insider_own_pct: i % 4 ? i : 0, sales_growth_5y_pct: i - 20, insider_trades: i % 5 ? { bought: i % 13, sold: i % 3 } : null, more: i % 6 ? { from: 'finviz' as const, at: '2026-12-30', values: { operating_margin: i - 12, profit_forecast: i * 2 - 25, debt: i % 5 ? i / 12 : 0, cash_yield: i / 3, dividend: i / 5, short: i % 5 ? i / 1.5 : 0, target: i * 2 - 30, below_high: i * 1.5 } } : null,
     order_book: i % 3 ? null : { now: 90 + i, prior: 100, end: '2026-09-30', url: 'https://www.sec.gov/' }, plant: { now: 70 + 2 * i, prior: 100, end: '2026-09-30', url: 'https://www.sec.gov/' } }))
   for (const step of STEPS.filter((x) => x.level)) for (const level of [step.level!.axis.from, step.usual, 17, step.level!.axis.to]) for (const turned of step.level!.either ? [false, true] : [false]) {
     const set = setStep(off(), step.id, true, readLevel(step, String(level))!); const settings = turned ? flipStep(set, step) : set

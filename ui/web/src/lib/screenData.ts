@@ -20,13 +20,14 @@ export const CHECKS: Check[] = [
   { key: 'earnings', label: 'P/E', value: (c) => c.forward_pe ?? c.trailing_pe, say: times },
   { key: 'owners', label: 'Funds own', value: (c) => c.institutions_own_pct, say: percent },
   { key: 'price', label: 'Price, 1 year', value: (c) => c.price_change_1y_pct, say: (v) => signed(v) },
+  { key: 'trades', label: 'Insider buying', value: (c) => c.insider_trades?.bought ?? null, say: (v) => `${v || 'None'} bought` },
 ]
 
 const DAY = 86_400_000
-/** Finviz was read every day. The SEC prints a share's close two to six weeks late. Companies and funds report every three months, and have about forty days to do it. The
+/** Finviz was read every day. The SEC prints a share's close two to six weeks late. Companies and funds report every three months, and the SEC collects the insiders' reports by quarter, and have about forty days to do it. The
  *  Taiwan exchange gives prices and reports both, and closes for up to ten days at Lunar New Year. A European company
  *  reports once a year, up to four months after it. */
-const OLD_AFTER = { finviz: 7 * DAY, closes: 50 * DAY, filing: 200 * DAY, funds: 200 * DAY, twse: 200 * DAY, annual: 490 * DAY }
+const OLD_AFTER = { finviz: 7 * DAY, closes: 50 * DAY, filing: 200 * DAY, funds: 200 * DAY, insiders: 200 * DAY, twse: 200 * DAY, annual: 490 * DAY }
 const oldAfter = (from: SourceId, key: Sourced) => (from === 'twse' && (key === 'size' || key === 'earnings') ? 14 * DAY : OLD_AFTER[from])
 export function dataState(c: ScreenCompany, check: Check, now = Date.now()): DataState {
   // A company that loses money has no price to earnings, and that is an answer.
