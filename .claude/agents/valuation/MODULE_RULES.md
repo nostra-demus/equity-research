@@ -58,6 +58,8 @@ The separate rerating-event assessment below does not change that investment-sce
 8. Your own inference — must be labeled *"Inference, not from filings."*
 
 **Special rule for current price:** prefer a user-provided IBKR or Capital IQ price in the data pool. If none exists, a web quote may be used ONLY when explicitly labeled `Indicative price, web-sourced as of {DATE}, not from data pool — unverified`, and the limitation must propagate to the synthesis.
+- **The engine's own live price note counts as a pool price.** When a run starts, the engine reads the live quote for the company's exact listing and writes it into the pool as `nostra_live_price.txt`, before the evidence is frozen. The note names the listing, the currency, the price, the session the price belongs to, the source and read time, and what a second source showed. Take the price-state from its own `Price state:` line: `pool-verified` when it says so, `indicative` when it says so. It is a data-vendor quote (tier 3 above), not a web quote you found, so the `Indicative price, web-sourced` label and the two-web-sources rule do not apply to it. Three conditions still bind: (a) the listing and currency on the note must be the decision line you are valuing — a note for another line is not that line's price; (b) its age is counted from its `Last Updated` date under the staleness cap, exactly like any other price; (c) when it says only one source answered, or that the two sources disagree, say so beside the price. Never change the note's number, and never read a price state into a note that carries none.
+- **When the pool holds more than one dated price for the decision line** (the note, an IBKR screenshot, a Capital IQ export), anchor on the most recent session. If two prices for the SAME session differ by more than ~1%, show both and say which one you used and why.
 - Acceptable web price sources (only if needed): the primary exchange quote page, or a reputable market-data provider page. Must include a timestamp/date and the currency. Never use blogs or forums. Always label as indicative/unverified.
 
 When the deck is bullish and the filing is cautious, trust the filing.
@@ -95,6 +97,7 @@ Examples:
 - `Q2 FY26 transcript, prepared remarks`
 - `Capital IQ Multiples export, data as of 2026-05-09`
 - `IBKR screenshot, 2026-05-30`
+- `Live price note (CNBC quote, NYSE: ABC, USD), close of 2026-05-29`
 - `Web: exchange quote, 2026-05-31 (indicative, unverified)`
 
 Do NOT write "company filings" or "annual report" alone — those are not citations.

@@ -2,12 +2,13 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
-import { DATA_DIR, ANALYSES_DIR, REPO_ROOT, isReservedDataFolder } from './config'
+import { DATA_DIR, ANALYSES_DIR, REPO_ROOT, PRICE_NOTE, isPriceNote, isReservedDataFolder } from './config'
 import { syncingState } from './data-activity'
 import { listModuleNames, moduleReadinessDecls } from './roster'
 import { isValidTicker, safeSubjectSegment, suggestTicker, tickerInvalidReason } from './sandbox'
 import type { ClassifiedFile, CoverageGroup, DataReadinessDecl, DataStatus, FileType, ModuleReadiness, ReadinessToken, Sufficiency, TickerSummary, WorkbookSheet } from './types'
 import type { DataScanUpdate } from './data-scan'
+import { priceState, type MarketPriceAnswer, type PoolDocument, type PriceGap } from './market-price'
 
 // ---- persistent extract cache ----
 // Reading workbook tabs / pdf-rtf content spawns python over the Google Drive mount,
@@ -775,7 +776,7 @@ export function readinessHas(files: ClassifiedFile[], t: ReadinessToken): boolea
   return false
 }
 
-export function evaluateModules(files: ClassifiedFile[], moduleNames: string[]): Record<string, ModuleReadiness> {
+export function evaluateModules(files: ClassifiedFile[], moduleNames: string[], livePrice = false): Record<string, ModuleReadiness> {
   const has = (t: FileType) => files.some((f) => f.type === t)
   const minAge = (types: FileType[]) => {
     const ages = files.filter((f) => types.includes(f.type)).map((f) => f.ageMonths).filter((a): a is number => a != null)
@@ -799,7 +800,8 @@ export function evaluateModules(files: ClassifiedFile[], moduleNames: string[]):
   // hasMultiples`, which overstated valuation readiness on every pool with a vendor export.)
   // external files are excluded: this gate is filename-regex-based (not type-keyed), and a routed
   // alt-data file named like a price tracker must not fake valuation's pool-verified-price gate.
-  const hasCurrentPrice = files.some(
+  // A live quote for this exact listing counts too: a run is handed it as a dated note (market-price.ts).
+  const hasCurrentPrice = livePrice || files.some(
     (f) => !f.external && (PRICE_RE.test(f.filename) || (f.sheets ?? []).some((s) => PRICE_RE.test(s.name))) && (f.ageMonths == null || f.ageMonths <= 1),
   )
   const hasDebtNote = hasAnnual || hasQuarterly
@@ -1082,25 +1084,64 @@ function matchCoverage(allFiles: ClassifiedFile[], spec: CoverageSpec): { via: '
   return { via: null, file: null, sheet: null }
 }
 
-// Build the upload-aligned coverage view from the classified pool (empty pool => the upload guide).
-export function deriveCoverage(files: ClassifiedFile[]): CoverageGroup[] {
+// Why there is no live price, and what the reader can do about it. Every other reason a quote was refused (another
+// company, another currency, too old, out of scale) comes to the same thing for them: no free source has it.
+const PRICE_GAP: Partial<Record<PriceGap, string>> = {
+  not_identified: 'Could not tell which stock exchange this company is on. Add it to the Watchlist and the price comes in by itself.',
+  feed_unavailable: 'The price source did not answer. It is asked again on the next scan.',
+}
+const PRICE_NOT_COVERED = 'No free source has a recent price for this listing. Add a quote from the last few days.'
+const PRICE_COST = 'Without one, confidence in the valuation cannot go above 55.'
+
+// Build the upload-aligned coverage view from the classified pool (empty pool => the upload guide). `live` is the
+// answer of the price lane; a price it found fills the price group, and no document is asked for.
+export function deriveCoverage(files: ClassifiedFile[], live?: MarketPriceAnswer): CoverageGroup[] {
   return COVERAGE_GROUPS.map((g) => {
+    if (g.key === 'price' && live?.price) {
+      return { key: g.key, label: g.label, tier: g.tier, helps: g.helps, present: true, via: 'live' as const,
+        filename: null, sheet: null, ageMonths: null, stale: false, price: live.price }
+    }
     const m = matchCoverage(files, g)
     const ageMonths = m.file?.ageMonths ?? null
     const stale = m.via != null && g.staleAfterMonths != null && ageMonths != null && ageMonths > g.staleAfterMonths
     const covers = g.covers?.map((c) => ({ key: c.key, label: c.label, present: matchCoverage(files, c).via != null }))
     return {
-      key: g.key, label: g.label, tier: g.tier, helps: g.helps,
+      key: g.key, label: g.label, tier: g.tier,
+      helps: g.key === 'price' && live?.reason ? `${PRICE_GAP[live.reason] ?? PRICE_NOT_COVERED} ${PRICE_COST}` : g.helps,
       present: m.via != null, via: m.via,
       filename: m.file?.filename ?? null, sheet: m.sheet, ageMonths, stale, covers,
     }
   })
 }
 
+/** What to add for a company with no documents. Its price is fetched, so it is not something to add. */
+const uploadGuide = (): CoverageGroup[] => deriveCoverage([]).filter((g) => g.key !== 'price')
+
+/** A folder's own documents with a way to read how each one opens, for working out which listing they are about.
+ *  Empty files are not documents: a folder of nothing else must stay empty, so a run still stops and asks. */
+function openingTexts(dir: string, rels: string[]): PoolDocument[] {
+  const holdsText = (rel: string) => { try { return fs.lstatSync(path.join(dir, rel)).size > 0 } catch { return false } }
+  return rels.filter((rel) => !isPriceNote(rel) && holdsText(rel)).map((rel) => ({
+    name: path.basename(rel),
+    text: async () => {
+      const full = path.join(dir, rel)
+      const st = fs.lstatSync(full)
+      return /^\.xls[xm]?$/i.test(path.extname(rel)) ? extractSniffText(full, st.size, st.mtimeMs) : sniffText(full, st.size, st.mtimeMs)
+    },
+  }))
+}
+export const poolDocuments = (ticker: string): PoolDocument[] => {
+  const dir = path.resolve(DATA_DIR, safeSubjectSegment(ticker))
+  return openingTexts(dir, listPoolFiles(dir))
+}
+
 export interface AnalyzeTickerOptions {
   /** Exact immutable subject directory already verified by the readiness coordinator. The normal cockpit
    * path omits this and continues to classify DATA_DIR/<ticker> exactly as before. */
   exactDataDir?: string
+  /** Asks for the company's live price. Only the cockpit's own scan passes it: a frozen snapshot is judged on the
+   * files it holds, and never makes a network call. */
+  livePrice?: (ticker: string, documents: PoolDocument[]) => Promise<MarketPriceAnswer>
 }
 
 export async function analyzeTicker(
@@ -1119,7 +1160,7 @@ export async function analyzeTicker(
   try { subject = safeSubjectSegment(ticker) } catch {
     const modules = Object.fromEntries(listModuleNames().map((m) => [m, { status: 'Insufficient' as Sufficiency, reasons: ['no data uploaded'], caps: [] }]))
     progress({ stage: 'checking', completed: 0, total: 0, currentFile: null })
-    return { ticker, hasAnyData: false, fileCount: 0, files: [], recentByType: {}, modules, coverage: deriveCoverage([]), overallReady: false, dataDir: DATA_DIR, ts: Date.now() }
+    return { ticker, hasAnyData: false, fileCount: 0, files: [], recentByType: {}, modules, coverage: uploadGuide(), overallReady: false, dataDir: DATA_DIR, ts: Date.now() }
   }
   const dir = options.exactDataDir ? path.resolve(options.exactDataDir) : path.resolve(DATA_DIR, subject)
   // Reserved system folders (e.g. the news-archive mirror) are never companies — refuse to classify them
@@ -1128,7 +1169,7 @@ export async function analyzeTicker(
       || (!options.exactDataDir && dir !== DATA_DIR && !dir.startsWith(DATA_DIR + path.sep))) {
     const modules = Object.fromEntries(listModuleNames().map((m) => [m, { status: 'Insufficient' as Sufficiency, reasons: ['no data uploaded'], caps: [] }]))
     progress({ stage: 'checking', completed: 0, total: 0, currentFile: null })
-    return { ticker, hasAnyData: false, fileCount: 0, files: [], recentByType: {}, modules, coverage: deriveCoverage([]), overallReady: false, dataDir: DATA_DIR, ts: Date.now() }
+    return { ticker, hasAnyData: false, fileCount: 0, files: [], recentByType: {}, modules, coverage: uploadGuide(), overallReady: false, dataDir: DATA_DIR, ts: Date.now() }
   }
   if (options.exactDataDir) {
     let exactRoot: fs.Stats
@@ -1191,7 +1232,14 @@ export async function analyzeTicker(
     }
   }
 
-  const modules = files.length ? evaluateModules(files, listModuleNames()) : Object.fromEntries(listModuleNames().map((m) => [m, { status: 'Insufficient' as Sufficiency, reasons: ['no data uploaded'], caps: [] }]))
+  // External research names many companies, so it neither says who this one is nor makes the folder about anyone.
+  const documents = options.livePrice ? openingTexts(dir, rels) : []
+  const live = options.livePrice && documents.length ? await options.livePrice(ticker, documents) : undefined
+  // The note an earlier run left behind is not a price for today; the next run replaces it or takes it out. A frozen
+  // folder is judged on its own note, and only on one that says the price is verified (the valuation cap binds else).
+  const noteCounts = !live && files.some((f) => isPriceNote(f.filename)) && /^Price state: pool-verified$/m.test(readNoteText(path.join(dir, PRICE_NOTE)))
+  const counted = files.filter((f) => !isPriceNote(f.filename) || noteCounts)
+  const modules = files.length ? evaluateModules(counted, listModuleNames(), !!live?.price && priceState(live.price) === 'pool-verified') : Object.fromEntries(listModuleNames().map((m) => [m, { status: 'Insufficient' as Sufficiency, reasons: ['no data uploaded'], caps: [] }]))
   const overallReady = Object.values(modules).some((m) => m.status === 'Sufficient')
 
   return {
@@ -1201,7 +1249,7 @@ export async function analyzeTicker(
     files,
     recentByType,
     modules,
-    coverage: deriveCoverage(files),
+    coverage: files.length ? deriveCoverage(counted, live) : uploadGuide(),
     overallReady,
     dataDir: dir,
     ts: Date.now(),
@@ -1263,7 +1311,7 @@ export function listTickers(): { tickers: TickerSummary[]; emptyState: boolean; 
   // coverage = the default upload guide (all unmet), so the cockpit can show "upload these first"
   // even with ZERO ticker folders — the most important onboarding moment, where there is no ticker
   // (and so no per-ticker dataStatus) to derive it from.
-  return { tickers, emptyState: tickers.length === 0, dataDir, coverage: deriveCoverage([]) }
+  return { tickers, emptyState: tickers.length === 0, dataDir, coverage: uploadGuide() }
 }
 
 // Summarize a ticker's analyses/ runs for the picker in ONE directory scan:

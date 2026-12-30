@@ -15,7 +15,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
-import { DATA_DIR, REPO_ROOT } from './config'
+import { DATA_DIR, REPO_ROOT, isPriceNote } from './config'
 import { dataPoolNewest, todayDate } from './completion'
 import { readDataNeeds } from './data-needs'
 import { normalizeDataSubject } from './data-subject'
@@ -241,7 +241,7 @@ export function intakePoolNewest(subject: string, swarmId: string): { files: num
       if (entry.name.startsWith('.')) continue
       const candidate = path.join(dir, entry.name)
       if (entry.isDirectory()) { walk(candidate, depth + 1); continue }
-      if (!entry.isFile()) continue
+      if (!entry.isFile() || isPriceNote(entry.name)) continue
       files++
       try {
         const stat = fs.statSync(candidate)
