@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T05:27:14Z",
+  "generated_at": "2026-12-30T05:34:33Z",
   "inbox": [
     {
       "inbox_id": "INB-20261230-048",
@@ -149,6 +149,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-211",
+      "headline": "Indian airline SpiceJet extends flight suspension until Jan 21 amid financial crisis",
+      "headline_en": null,
+      "url": "https://www.khaleejtimes.com/business/aviation/spicejet-extends-flight-suspension-january-21",
+      "source_name": "Khaleej Times — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T05:23:50Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "SpiceJet has extended flight suspensions until January 21 due to an ongoing financial crisis, indicating severe liquidity distress.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SpiceJet has extended flight suspensions until January 21 due to an ongoing financial crisis, indicating severe liquidity distress.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1208,6 +1257,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261230-200",
+      "headline": "SKY BLUE 11 (01010): EXCHANGE NOTICE - TRADING HALT",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123000299.htm",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-30T05:24:00Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Sky Blue 11 has been placed under a trading halt, signaling a significant operational or regulatory event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 93,
+      "triage_reason": "Sky Blue 11 has been placed under a trading halt, signaling a significant operational or regulatory event.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Sky Blue 11",
+          "ticker": "01010",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261230-152",
       "headline": "CHINA HUAJUN GP (00377): PROPOSED RIGHTS ISSUE ON THE BASIS OF ONE (1) RIGHTS SHARE FOR EVERY TWO (2) EXISTING SHARES HELD ON THE RECORD DATE ON A NON-UNDERWRITTEN BASIS",
       "headline_en": null,
@@ -1911,104 +2009,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-135",
-      "headline": "SP3: Entitlement Offer Document [price-sensitive]",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.SP3?key=2924-03179355-6A1362424",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-30T02:52:55Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "The company is launching an entitlement offer, which is dilutive to existing shareholders.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "The company is launching an entitlement offer, which is dilutive to existing shareholders.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SP3",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-089",
-      "headline": "ICE: Millennium sale December 2026 [price-sensitive]",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.ICE?key=2924-03179339-6A1362420",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-30T01:50:10Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "ICE announced the sale of the Millennium asset scheduled for December 2026.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "ICE announced the sale of the Millennium asset scheduled for December 2026.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "ICE",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -331170,78 +331170,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-720ec90d34ac",
-      "idea_version": "IDEAV-a9cf3ec3ae6fe79d",
-      "idea_version_started_at": "2026-12-28T17:47:35Z",
-      "ticker": "4009",
-      "company": "Saudi German Health",
-      "exchange": "TADAWUL",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company explicitly guided for a 5.6% reduction in 9M 2026 revenue due to a regulatory pricing update, directly impacting top-line growth.",
-      "why_now": "The guidance was issued on December 28, 2026, and the impact is expected to manifest in the 2026 fiscal results.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 18,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-33b1b5c919ee"
-      ],
-      "primary_source_event_id": "EVT-33b1b5c919ee",
-      "source_headlines": [
-        "‎Saudi German Health expects 5.6% hit to 9M 2026 revenue on pricing update"
-      ],
-      "source_headline": "‎Saudi German Health expects 5.6% hit to 9M 2026 revenue on pricing update",
-      "source_url": "https://www.argaam.com/en/article/articledetail/id/1964130",
-      "source_name": "Argaam — Main News (English)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-28T17:34:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-28T17:47:35Z",
-      "updated_at": "2026-12-28T17:47:35Z",
-      "decay_at": "2026-12-30T05:34:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-d40739d42c90",
       "idea_version": "IDEAV-bbede852602fd8dd",
       "idea_version_started_at": "2026-12-29T08:40:03Z",
@@ -333877,6 +333805,78 @@
       "surfaced_at": "2026-12-28T01:32:22Z",
       "updated_at": "2026-12-28T01:32:22Z",
       "decay_at": "2026-12-29T11:37:14Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-720ec90d34ac",
+      "idea_version": "IDEAV-a9cf3ec3ae6fe79d",
+      "idea_version_started_at": "2026-12-28T17:47:35Z",
+      "ticker": "4009",
+      "company": "Saudi German Health",
+      "exchange": "TADAWUL",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company explicitly guided for a 5.6% reduction in 9M 2026 revenue due to a regulatory pricing update, directly impacting top-line growth.",
+      "why_now": "The guidance was issued on December 28, 2026, and the impact is expected to manifest in the 2026 fiscal results.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 18,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-33b1b5c919ee"
+      ],
+      "primary_source_event_id": "EVT-33b1b5c919ee",
+      "source_headlines": [
+        "‎Saudi German Health expects 5.6% hit to 9M 2026 revenue on pricing update"
+      ],
+      "source_headline": "‎Saudi German Health expects 5.6% hit to 9M 2026 revenue on pricing update",
+      "source_url": "https://www.argaam.com/en/article/articledetail/id/1964130",
+      "source_name": "Argaam — Main News (English)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-28T17:34:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-28T17:47:35Z",
+      "updated_at": "2026-12-28T17:47:35Z",
+      "decay_at": "2026-12-30T05:34:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -337061,9 +337061,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 555,
+    "total_count": 556,
     "shown_count": 497,
-    "hidden_count": 58,
+    "hidden_count": 59,
     "side_counts": {
       "long": {
         "total_count": 282,
@@ -337071,9 +337071,9 @@
         "hidden_count": 32
       },
       "short": {
-        "total_count": 276,
+        "total_count": 277,
         "shown_count": 250,
-        "hidden_count": 26
+        "hidden_count": 27
       }
     },
     "retention": {
@@ -337092,6 +337092,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-720ec90d34ac",
+        "idea_version": "IDEAV-a9cf3ec3ae6fe79d",
+        "idea_version_started_at": "2026-12-28T17:47:35Z",
+        "ticker": "4009",
+        "company": "Saudi German Health",
+        "exchange": "TADAWUL",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company explicitly guided for a 5.6% reduction in 9M 2026 revenue due to a regulatory pricing update, directly impacting top-line growth.",
+        "why_now": "The guidance was issued on December 28, 2026, and the impact is expected to manifest in the 2026 fiscal results.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 18,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-33b1b5c919ee"
+        ],
+        "primary_source_event_id": "EVT-33b1b5c919ee",
+        "source_headlines": [
+          "‎Saudi German Health expects 5.6% hit to 9M 2026 revenue on pricing update"
+        ],
+        "source_headline": "‎Saudi German Health expects 5.6% hit to 9M 2026 revenue on pricing update",
+        "source_url": "https://www.argaam.com/en/article/articledetail/id/1964130",
+        "source_name": "Argaam — Main News (English)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-28T17:34:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-28T17:47:35Z",
+        "updated_at": "2026-12-28T17:47:35Z",
+        "decay_at": "2026-12-30T05:34:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-30T05:34:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-09673c3aaa2a",
         "idea_version": "IDEAV-559cbc6f6ed307d2",
@@ -373948,86 +374023,12 @@
         "archived_at": "2026-12-13T06:06:19Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-97f956c61b2d",
-        "idea_version": "IDEAV-c2d555502ee2a782",
-        "idea_version_started_at": "2026-12-10T06:18:17Z",
-        "ticker": "IVA",
-        "company": "Inventiva SA",
-        "exchange": "NASDAQ",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The failure of the MASH drug trial removes the primary value driver for the company, likely necessitating significant equity dilution or a pivot to preserve cash.",
-        "why_now": "The stock crashed on 2026-12-10 following the trial results, and the market is currently repricing the company's long-term viability.",
-        "conviction": 85,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 60,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "priced-in risk",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "priced",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-a997833be1f3"
-        ],
-        "primary_source_event_id": "EVT-a997833be1f3",
-        "source_headlines": [
-          "Inventiva stock crashes 84%: What went wrong with its MASH drug trial?"
-        ],
-        "source_headline": "Inventiva stock crashes 84%: What went wrong with its MASH drug trial?",
-        "source_url": "https://economictimes.indiatimes.com/markets/us-stocks/news/inventiva-stock-crashes-84-what-went-wrong-with-its-mash-drug-trial/slideshow/136612062.cms",
-        "source_name": "The Economic Times",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-10T05:24:55Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-10T06:18:17Z",
-        "updated_at": "2026-12-10T06:18:17Z",
-        "decay_at": "2026-12-11T17:24:55Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-13T05:27:13Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3779,
-    "live_count": 61,
+    "live_count": 60,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -374046,9 +374047,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2472,
-    "news_picked_today": 311,
-    "news_dropped_today": 2140
+    "news_seen_today": 2525,
+    "news_picked_today": 326,
+    "news_dropped_today": 2178
   },
   "book_momentum": {
     "live_count": 8,
