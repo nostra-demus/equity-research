@@ -19,9 +19,12 @@ stays the human's one-click "check it ▸" action. There is no auto-promote.
      CDATA-wrapped and `<guid>`-only links), conditional-GET (304) caching, a browser User-Agent by
      default (with per-feed overrides — SEC carries its required contact UA), and host-aware politeness
      (per-host serialization + a concurrency cap) so a big list never burst-trips a publisher.
-   - `sources/nse.ts` — the **NSE India primary-disclosure JSON API** (corporate announcements +
-     board-meeting intimations): the exchange itself, the highest-signal India source, with no RSS
-     equivalent. One-time cookie-prime + retry on a 401/403.
+   - **Exchanges whose terms forbid programs are not read:** NSE and BSE (India), HKEXnews (Hong Kong) and
+     ASX (Australia). `bars_programs` in `sources/approved-domains.ts` holds the page with each one's terms, and
+     every page or document fetch asks it first. India's headlines still come from the feeds NSE and BSE
+     publish for programs (`rss_feeds.json`); the text of the filings does not. Hong Kong and Australian
+     filings are a gap. The Sources panel lists all of this as "Not allowed", and the calendar shows
+     India's results dates as "not read".
 2. **Normalize + filter + dedup** — `normalize.ts` + `sources/approved-domains.ts`: drop off-list
    publishers (the Gate-0 firewall, ~154 domains, look-alike-safe; a `gdelt:false` flag keeps a domain
    on the firewall without bloating the GDELT query), compute the same `event_id` the gauntlet uses,
@@ -68,7 +71,7 @@ cached. It also learns the account's live ceilings and reset time from Groq's re
 limit puts Groq on a retry hold until its reset; it does not disable the provider, zero-score an item, or
 discard the deferred work.
 
-With the expanded source set (≈350 RSS feeds + NSE + GDELT), the daily item volume is large, so
+With the expanded source set (≈350 RSS feeds + GDELT), the daily item volume is large, so
 **Groq throughput is the binding constraint on "score everything"**. At roughly 2,000 tokens per triage
 batch, the 200,000-token daily allowance normally binds after about 100 calls, well before the 1,000-request
 ceiling. A higher Groq tier can use the extra headroom reported by its live headers. The firehose record
@@ -112,7 +115,7 @@ never widen the shelf-life limit) ·
 `NEWS_GROQ_DAILY_REQ_CAP` · `NEWS_GROQ_DAILY_TOKEN_CAP` · `NEWS_GROQ_RPM` · `NEWS_TRIAGE_BATCH` ·
 `NEWS_GDELT_LOOKBACK_MIN` · `NEWS_INBOX_MAX_ROWS` · `NEWS_PICK_THRESHOLD` · `NEWS_WATCH_THRESHOLD` ·
 `NEWS_RSS_ENABLED` · `NEWS_RSS_FEEDS_PATH` · `NEWS_RSS_USER_AGENT` · `NEWS_RSS_CONCURRENCY` ·
-`NEWS_RSS_PER_HOST_GAP_MS` · `NEWS_NSE_ENABLED` · `NEWS_NSE_BASE_URL` · `NEWS_NSE_LOOKBACK_HOURS` ·
+`NEWS_RSS_PER_HOST_GAP_MS` ·
 `NEWS_FEED_SHARD_MAX_ITEMS` (40,000) · `NEWS_FEED_SHARD_MAX_BYTES` (80,000,000; values above 90,000,000
 are clamped; the legacy `NEWS_FEED_ITEMS_DAILY_*` names remain aliases) · `NEWS_DEFERRED_CAP` (100,000 by default) · `NEWS_DEFERRED_MAX_AGE_HOURS` (48 — the wire's own live
 window; an older backlog item is retired unscored and reported) · `NEWS_FRESH_RESERVE_FRAC` (0.5 — the share of
@@ -277,5 +280,5 @@ daily limit; two ledgers would authorise double against one ceiling).
 The Groq score is a cheap **pre-read** that decides inbox membership and ranking only — it is not the
 authoritative materiality score. The Claude gauntlet still does the real Phase 0.1 / Phase 1 work on
 any row a human promotes. Tests: `test/news.test.ts` (mocked GDELT + Groq), `test/rss.test.ts` (RSS/Atom
-parsing incl. CDATA/`<guid>` links + the feed-list integrity check), `test/nse.test.ts` (the NSE
-adapter incl. the cookie-prime path) — all mocked, no network, no key needed.
+parsing incl. CDATA/`<guid>` links + the feed-list integrity check), `test/barred-sources.test.ts` (no
+request ever goes to an exchange that forbids programs) — all mocked, no network, no key needed.

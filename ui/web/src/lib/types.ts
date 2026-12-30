@@ -136,7 +136,7 @@ export interface MemoryRuntimeRead {
 }
 
 // Per-source health for the Sources panel (GET /api/news/sources).
-export type SourceHealth = 'healthy' | 'quiet' | 'failing' | 'idle'
+export type SourceHealth = 'healthy' | 'quiet' | 'failing' | 'idle' | 'barred'
 export interface SourceRow {
   id?: string
   name: string
@@ -144,6 +144,7 @@ export interface SourceRow {
   region: string
   feed_type: string
   via: string
+  terms_url?: string // barred only: the page with the terms that forbid programs
   health: SourceHealth
   last_data_at: string | null
   items_24h: number
@@ -155,7 +156,7 @@ export interface SourceRow {
 }
 export interface SourcesReport {
   updated_at: string
-  counts: { total: number; healthy: number; quiet: number; failing: number; idle: number }
+  counts: { total: number; healthy: number; quiet: number; failing: number; idle: number; barred: number }
   coverage?: { connection_coverage_pct: number; groups: { id: string; label: string; total: number; working: number; failing: number; unverified: number; covered: boolean }[]; critical_gaps: string[]; repair_active: number }
   sources: SourceRow[]
 }

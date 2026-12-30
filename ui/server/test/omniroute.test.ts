@@ -88,8 +88,6 @@ function configFor(overflowProviders: OverflowProvider[], triageBatch = 1) {
     geminiEnabled: false,
     anthropicFallbackEnabled: false,
     rssEnabled: false,
-    nseEnabled: false,
-    exchangeIntlEnabled: false,
     govDataEnabled: false,
     redditEnabled: false,
     themesEnabled: false,

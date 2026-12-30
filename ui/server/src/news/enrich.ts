@@ -19,7 +19,7 @@
 
 import fs from 'node:fs'
 import path from 'node:path'
-import { lookupSource } from './sources/approved-domains'
+import { BARRED_NOTE, barsPrograms, lookupSource } from './sources/approved-domains'
 import { findFeedItemById, readFeed } from './feed'
 import { cleanText } from './clean'
 import { storyFloor, isFilingEvent, type StoryFloorInput } from './story-floor'
@@ -907,7 +907,7 @@ export function isSafeFetchUrl(u: string): boolean {
   if (url.username || url.password) return false
   if (url.port && url.port !== '80' && url.port !== '443') return false
   const host = url.hostname.toLowerCase()
-  if (!host || !lookupSource(host)) return false // must stay inside the approved-source set
+  if (!host || !lookupSource(host) || barsPrograms(host)) return false // inside the approved-source set, and only where a program may read
   if (host.includes(':') || /^\d{1,3}(\.\d{1,3}){3}$/.test(host)) return false // IPv6 / IPv4 literal
   if (host === 'localhost' || host.endsWith('.local') || host.endsWith('.internal')) return false
   return true
@@ -1286,10 +1286,9 @@ export async function enrichEvent(input: EnrichInput, deps: EnrichDeps): Promise
   const isEdgarSource = /(^|\.)sec\.gov$/.test(host) || /edgar/i.test(sourceName)
   const headlineSec = isEdgarSource ? secFromHeadline(headline) : undefined
 
-  // FILING DOCUMENT first: when the URL resolves to the real disclosure — the ASX viewer's documentKey
-  // (its HTML page is a terms interstitial, never an article) or a direct PDF (HKEX/NSE/BSE attach the
-  // disclosure as one) — read THAT. The document is the primary source (§4); the page around it is a
-  // viewer shell at best, and the old path either leaked the interstitial text or fell to the floor.
+  // FILING DOCUMENT first: when the event links to the disclosure itself (a direct PDF), read THAT. The
+  // document is the primary source (§4). An exchange that forbids programs is never asked: its filings keep
+  // the headline and the lede the wire already holds.
   const docRef = resolveFilingDocUrl(url)
   let docText = ''
   let docNote = ''
@@ -1301,12 +1300,12 @@ export async function enrichEvent(input: EnrichInput, deps: EnrichDeps): Promise
 
   // Fetch the source page (best effort). A block (403 / paywall / JS-rendered shell) is NOT fatal:
   // most of the wire is RSS, and the feed's own lede (`snippet`) gives the body read a fetch-free input.
-  // When the URL resolved to a document there is no article PAGE to fetch at all — the ASX page is a
-  // consent interstitial and a .pdf link isn't HTML — so we skip the page fetch instead of "reading" it.
+  // When the URL is a document there is no article PAGE to fetch at all, so we skip the page fetch.
   let pageHtml = ''
   let fetchNote = ''
   if (!url) fetchNote = 'no source link to fetch'
   else if (docRef) fetchNote = docText ? '' : docNote
+  else if (barsPrograms(host)) fetchNote = BARRED_NOTE
   else if (!isSafeFetchUrl(url)) fetchNote = 'source is off the approved list — not fetched'
   else {
     const r = await fetchText(url, fetchFn)

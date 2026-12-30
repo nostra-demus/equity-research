@@ -284,7 +284,7 @@ sources:
       - "Decrypt"
       - "DataCenterDynamics"
       - "USGS Earthquakes"
-      # International exchange primary filings (exchange-intl.ts JSON adapters):
+      # International exchange primary filings (no program reads them, a person brings one in):
       - "HKEXnews (HK Exchange Filing)"
       - "ASX (Australia Exchange Filing)"
       # GDELT-queried global financial press:

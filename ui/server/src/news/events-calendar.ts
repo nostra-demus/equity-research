@@ -2,9 +2,8 @@
 // (Capital IQ's Events tree, the full version). Where news/schedule.ts flags forward events that HAPPEN
 // to appear on the reactive firehose, this pulls the actual scheduled calendar from free, keyless
 // sources and serves it date-sorted:
-//   • EARNINGS  — Nasdaq (US, api.nasdaq.com JSON) + NSE (India, nseindia.com/api/event-calendar JSON).
-//                 Both are OFFICIAL exchange APIs (more robust than scraping moneycontrol, which is
-//                 JS-only). One call per US date; one call for the whole NSE forward window.
+//   • EARNINGS  — Nasdaq (US, api.nasdaq.com JSON), one call per US date. India is not read: NSE's terms
+//                 forbid programs, and the calendar says so (NOT_READ below).
 //   • MACRO     — investing.com's economic-calendar endpoint: the only single free source that spans
 //                 US + India (and any country) with future dates + a 1–3 importance rating. Undocumented
 //                 HTML-in-JSON, so it is parsed DEFENSIVELY and treated as the fragile source (see below).
@@ -32,12 +31,12 @@ export interface CalendarEvent {
   kind: CalendarEventKind
   date: string // ISO YYYY-MM-DD — the scheduled date (local to the event's market)
   time: string | null // 'bmo' (before open) | 'amc' (after close) | 'HH:MM' | null (unknown)
-  region: string // 'US' | 'IN' | 'GLOBAL' | 'OTHER'
+  region: string // 'US' | 'GLOBAL' | 'OTHER'
   title: string // company name (earnings) OR indicator name (macro)
   ticker: string | null // earnings only
   detail: string | null // eps estimate / purpose (earnings) or a short note (macro)
   importance: MacroImportance | null // macro only (GDP/PCE = high, other BEA releases = medium)
-  source: 'nasdaq' | 'nse' | 'bea' // Nasdaq US earnings, NSE India earnings, BEA US macro (all Node-verified)
+  source: 'nasdaq' | 'bea' // Nasdaq US earnings, BEA US macro (both Node-verified)
 }
 
 export interface CalendarSourceHealth {
@@ -46,6 +45,7 @@ export interface CalendarSourceHealth {
   at: string | null // ISO time of the last GOOD data (null = never)
   count: number // events from this source currently held
   note?: string // why it's unhealthy, when it is
+  not_read?: true // nothing reads this one, on purpose. A gap to show, not a fault to retry
 }
 
 export interface CalendarSnapshot {
@@ -59,19 +59,6 @@ export interface CalendarSnapshot {
 // ---- date helpers (pure) ----
 
 const iso = (d: Date): string => d.toISOString().slice(0, 10)
-const MONTHS: Record<string, string> = {
-  jan: '01', feb: '02', mar: '03', apr: '04', may: '05', jun: '06',
-  jul: '07', aug: '08', sep: '09', oct: '10', nov: '11', dec: '12',
-}
-/** "14-Jul-2026" (NSE) → "2026-07-14"; returns null on anything unparseable (never guesses). */
-export function parseNseDate(s: unknown): string | null {
-  const m = /^(\d{1,2})-([A-Za-z]{3})-(\d{4})$/.exec(String(s || '').trim())
-  if (!m) return null
-  const mm = MONTHS[m[2].toLowerCase()]
-  if (!mm) return null
-  return `${m[3]}-${mm}-${m[1].padStart(2, '0')}`
-}
-
 // ---- parsers (pure, exported for tests) ----
 
 const str = (v: unknown, max = 200): string => (typeof v === 'string' ? v.trim().slice(0, max) : typeof v === 'number' ? String(v) : '')
@@ -94,24 +81,6 @@ export function parseNasdaqEarnings(json: unknown, date: string): CalendarEvent[
     const nEst = str(r?.noOfEsts, 8)
     const detail = eps ? `EPS est ${eps}${nEst ? ` (${nEst} est${nEst === '1' ? '' : 's'})` : ''}` : null
     const base = { kind: 'earnings' as const, date, time, region: 'US', title: name || ticker || '', ticker, detail, importance: null, source: 'nasdaq' as const }
-    out.push({ id: mkId(base), ...base })
-  }
-  return out
-}
-
-/** NSE event-calendar JSON (array of { symbol, company, purpose, bm_desc, date:"DD-Mon-YYYY" }) → events.
- *  Only rows whose date parses AND is on/after `todayIso` are kept (it is a forward calendar). Never throws. */
-export function parseNseEarnings(json: unknown, todayIso: string): CalendarEvent[] {
-  if (!Array.isArray(json)) return []
-  const out: CalendarEvent[] = []
-  for (const r of json as any[]) {
-    const date = parseNseDate(r?.date)
-    if (!date || date < todayIso) continue
-    const title = str(r?.company, 120) || str(r?.symbol, 12)
-    if (!title) continue
-    const ticker = str(r?.symbol, 12).toUpperCase() || null
-    const purpose = str(r?.purpose, 80) || str(r?.bm_desc, 80) || null
-    const base = { kind: 'earnings' as const, date, time: null, region: 'IN', title, ticker, detail: purpose, importance: null, source: 'nse' as const }
     out.push({ id: mkId(base), ...base })
   }
   return out
@@ -149,7 +118,6 @@ export function parseBeaIcs(text: unknown, todayIso: string): CalendarEvent[] {
 // ---- URL builders (pure, exported for tests) ----
 
 export const buildNasdaqEarningsUrl = (date: string): string => `https://api.nasdaq.com/api/calendar/earnings?date=${date}`
-export const NSE_EVENT_CALENDAR_URL = 'https://www.nseindia.com/api/event-calendar'
 // BEA's official iCalendar release schedule (US GDP / PCE / personal income / trade). Chosen over the
 // investing.com economic-calendar because investing.com hard-blocks a Node/undici TLS fingerprint (403,
 // verified) while curl/browser get 200 — the same Node-block Yahoo does; BEA's .ics returns 200 from Node.
@@ -200,7 +168,6 @@ async function fetchText(fetchFn: typeof fetch, url: string, timeoutMs: number, 
 interface Half { at: number; events: CalendarEvent[]; ok: boolean; note?: string }
 interface CacheEntry {
   earningsUs: Half
-  earningsIn: Half
   macro: Half
   inflight: Promise<void> | null
 }
@@ -209,10 +176,10 @@ const memCache = new Map<string, CacheEntry>()
 const persistFile = (stateDir: string) => path.join(stateDir, 'events-calendar.json')
 
 function loadPersisted(stateDir: string): CacheEntry {
-  const e: CacheEntry = { earningsUs: emptyHalf(), earningsIn: emptyHalf(), macro: emptyHalf(), inflight: null }
+  const e: CacheEntry = { earningsUs: emptyHalf(), macro: emptyHalf(), inflight: null }
   try {
     const j = JSON.parse(fs.readFileSync(persistFile(stateDir), 'utf8'))
-    for (const k of ['earningsUs', 'earningsIn', 'macro'] as const) {
+    for (const k of ['earningsUs', 'macro'] as const) {
       const h = j?.[k]
       if (h && Array.isArray(h.events)) e[k] = { at: Number(h.at) || 0, events: h.events, ok: !!h.ok, note: h.note }
     }
@@ -222,7 +189,7 @@ function loadPersisted(stateDir: string): CacheEntry {
 function persist(stateDir: string, entry: CacheEntry): void {
   try {
     fs.mkdirSync(stateDir, { recursive: true })
-    const j = { earningsUs: entry.earningsUs, earningsIn: entry.earningsIn, macro: entry.macro }
+    const j = { earningsUs: entry.earningsUs, macro: entry.macro }
     fs.writeFileSync(persistFile(stateDir), JSON.stringify(j, null, 2) + '\n')
   } catch { /* best-effort */ }
 }
@@ -249,15 +216,6 @@ async function refreshEarningsUs(entry: CacheEntry, fetchFn: typeof fetch, now: 
   entry.earningsUs = { at: now().getTime(), events: all, ok: true }
 }
 
-async function refreshEarningsIn(entry: CacheEntry, fetchFn: typeof fetch, now: () => Date, timeoutMs: number): Promise<void> {
-  const today = iso(now())
-  const json = await fetchJson(fetchFn, NSE_EVENT_CALENDAR_URL, timeoutMs, { accept: 'application/json', referer: 'https://www.nseindia.com/companies-listing/corporate-filings-event-calendar' })
-  if (json === null) { entry.earningsIn = { ...entry.earningsIn, ok: false, note: 'nse unreachable (cookie gate?) — showing last-good' }; return }
-  const events = parseNseEarnings(json, today)
-  if (!events.length && !Array.isArray(json)) { entry.earningsIn = { ...entry.earningsIn, ok: false, note: 'nse shape changed — showing last-good' }; return }
-  entry.earningsIn = { at: now().getTime(), events, ok: true }
-}
-
 async function refreshMacro(entry: CacheEntry, fetchFn: typeof fetch, now: () => Date, timeoutMs: number): Promise<void> {
   const today = iso(now())
   const text = await fetchText(fetchFn, BEA_ICS_URL, timeoutMs)
@@ -268,6 +226,9 @@ async function refreshMacro(entry: CacheEntry, fetchFn: typeof fetch, now: () =>
 }
 
 // ---- the public entry point ----
+
+/** What the calendar lacks, said on the screen next to the sources that work. */
+const NOT_READ: CalendarSourceHealth[] = [{ source: 'nse', ok: false, at: null, count: 0, not_read: true, note: 'Not read. NSE does not let programs read its results calendar.' }]
 
 export interface CalendarDeps { fetchFn?: typeof fetch; now?: () => Date; stateDir?: string }
 
@@ -294,7 +255,6 @@ export async function getCalendar(deps: CalendarDeps = {}): Promise<CalendarSnap
     const nowMs = now().getTime()
     const jobs: Promise<void>[] = []
     if (nowMs - entry.earningsUs.at >= earningsTtl) jobs.push(refreshEarningsUs(entry, fetchFn, now, timeoutMs, days))
-    if (nowMs - entry.earningsIn.at >= earningsTtl) jobs.push(refreshEarningsIn(entry, fetchFn, now, timeoutMs))
     if (nowMs - entry.macro.at >= macroTtl) jobs.push(refreshMacro(entry, fetchFn, now, timeoutMs))
     if (jobs.length) {
       const p = Promise.all(jobs).then(() => { persist(stateDir, entry!) }).finally(() => { entry!.inflight = null })
@@ -306,12 +266,12 @@ export async function getCalendar(deps: CalendarDeps = {}): Promise<CalendarSnap
   const nowMs = now().getTime()
   const halves: [string, Half, number][] = [
     ['nasdaq', entry.earningsUs, earningsTtl],
-    ['nse', entry.earningsIn, earningsTtl],
     ['bea', entry.macro, macroTtl],
   ]
   const health: CalendarSourceHealth[] = halves.map(([source, h]) => ({
     source, ok: h.ok, at: h.at ? new Date(h.at).toISOString() : null, count: h.events.length, ...(h.note && !h.ok ? { note: h.note } : {}),
   }))
+  health.push(...NOT_READ)
   const stale = halves.some(([, h, ttl]) => nowMs - h.at >= ttl)
 
   // merge + de-dupe + forward-filter + sort (soonest first; within a day macro-high, then earnings)

@@ -1,6 +1,6 @@
 // Layer 3 (US regulatory JSON) of the ingestion stack: keyless openFDA APIs — drug recalls, device
 // recalls, and 510(k) device clearances. These are primary regulatory actions (biotech/pharma/medtech
-// catalysts) that have NO usable RSS, only JSON, so like nse.ts / exchange-intl.ts they need a small
+// catalysts) that have NO usable RSS, only JSON, so they need a small
 // adapter. Items carry a stable, unique, firewall-passing fda.gov URL so they pass Gate 0 and dedup
 // cleanly. Resilient: a failing endpoint degrades to fewer items + a log line, never an error.
 

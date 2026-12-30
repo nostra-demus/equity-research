@@ -975,17 +975,6 @@ export const NEWS = {
   // feeds that share a host (rate-sensitive publishers answer 200-but-empty when bursted).
   rssConcurrency: capNum(process.env.NEWS_RSS_CONCURRENCY, 8),
   rssPerHostGapMs: capNum(process.env.NEWS_RSS_PER_HOST_GAP_MS, 700),
-  // NSE layer (Layer 3): the NSE India primary-disclosure JSON API (corporate announcements +
-  // board-meeting intimations) — the exchange itself, the highest-signal India source. Items pass the
-  // same approved-domains firewall on their nseindia.com link domain. Default ON; NEWS_NSE_ENABLED=0 off.
-  nseEnabled: process.env.NEWS_NSE_ENABLED === '0' ? false : true,
-  nseBaseUrl: process.env.NEWS_NSE_BASE_URL || 'https://www.nseindia.com',
-  nseLookbackHours: capNum(process.env.NEWS_NSE_LOOKBACK_HOURS, 24),
-  // Intl-exchange layer (Layer 3, non-India): HKEXnews (Hong Kong) + ASX (Australia) primary-disclosure
-  // JSON APIs — the exchanges themselves, the highest-signal source for those regions. Items pass the
-  // firewall on their hkexnews.hk / asx.com.au link domain. Default ON; NEWS_EXCHANGE_INTL_ENABLED=0 off.
-  exchangeIntlEnabled: process.env.NEWS_EXCHANGE_INTL_ENABLED === '0' ? false : true,
-  exchangeIntlLookbackHours: capNum(process.env.NEWS_EXCHANGE_INTL_LOOKBACK_HOURS, 24),
   // Gov-data layer (Layer 3, US regulatory JSON): keyless openFDA — drug/device recalls + 510(k) device
   // clearances (biotech/pharma/medtech catalysts; no usable RSS). Items pass the firewall on their
   // fda.gov link domain. Default ON; NEWS_GOV_DATA_ENABLED=0 off. lookbackDays bounds the first-run backlog.
@@ -1029,8 +1018,7 @@ export const NEWS = {
   // carrying a price from years earlier. Nothing on the row admits it; only the timestamp does.
   quoteMaxAgeDays: capNum(process.env.NEWS_QUOTE_MAX_AGE_DAYS, 7),
   // EVENTS CALENDAR (news/events-calendar.ts) — the date-sorted forward calendar behind /api/calendar:
-  // earnings (Nasdaq US + NSE India, official JSON APIs) + macro (investing.com econ-calendar). Keyless,
-  // lazy on request, cached under STATE_DIR; each source fails independently (keeps last-good + flags
+  // earnings (Nasdaq US) + macro (BEA). Keyless, lazy on request, cached under STATE_DIR; each source fails independently (keeps last-good + flags
   // health) so one broken scraper never takes the calendar down. Off with NEWS_CALENDAR_ENABLED=0.
   calendarEnabled: process.env.NEWS_CALENDAR_ENABLED !== '0',
   calendarWindowDays: capNum(process.env.NEWS_CALENDAR_WINDOW_DAYS, 14),

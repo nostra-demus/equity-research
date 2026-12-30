@@ -27,7 +27,7 @@ try {
     const summary = await runIngestCycle({
       repoRoot: root, stateDir: state, now: () => now, sleep: async () => {}, signal: AbortSignal.abort(),
       config: { groqApiKey: 'fixture', gdeltBaseUrl: 'https://gdelt.test/doc',
-        rssEnabled: false, nseEnabled: false, anthropicFallbackEnabled: false, geminiEnabled: false,
+        rssEnabled: false, anthropicFallbackEnabled: false, geminiEnabled: false,
         overflowProviders: [], localProvider: null, themesEnabled: false } as any,
       fetchFn: (async (input: string | URL | Request) => {
         assert.ok(String(input).startsWith('https://gdelt.test/'), 'no provider calls or live network')
@@ -48,7 +48,7 @@ try {
   const failure = await runIngestCycle({
     repoRoot: root, stateDir: state, now: () => now, sleep: async () => {},
     config: { groqApiKey: 'fixture', gdeltBaseUrl: 'https://gdelt.test/doc',
-      rssEnabled: false, nseEnabled: false, anthropicFallbackEnabled: false, geminiEnabled: false,
+      rssEnabled: false, anthropicFallbackEnabled: false, geminiEnabled: false,
       overflowProviders: [], localProvider: null, themesEnabled: false } as any,
     fetchFn: (async (input: string | URL | Request) => {
       assert.ok(String(input).startsWith('https://gdelt.test/'), 'unreadable completion history stops provider calls')

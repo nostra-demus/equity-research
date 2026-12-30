@@ -12,8 +12,6 @@ import { appendFeedItems, inspectFeedCapacity, inspectHistoricalFeedIdentities, 
 import { assignDedupGroups } from './dedup'
 import { fetchGdelt } from './sources/gdelt'
 import { acknowledgeRssDeliveries, fetchRss } from './sources/rss'
-import { fetchNse } from './sources/nse'
-import { fetchExchangeIntl } from './sources/exchange-intl'
 import { fetchGovData } from './sources/gov-data'
 import { fetchReddit } from './sources/reddit'
 import { eventIdFor, loadLedgerEventIds, normalizeAndFilter } from './normalize'
@@ -1087,7 +1085,7 @@ export async function runIngestCycle(deps: RunCycleDeps = {}): Promise<CycleSumm
   // emits a matching news-cycle, so a start is never left dangling.
   newsBus.emit({ type: 'news-cycle-start', ts, phase })
 
-  // 1. FETCH — GDELT, RSS and the NSE primary-disclosure API in parallel; one layer failing never
+  // 1. FETCH — GDELT, RSS, the government data and Reddit in parallel; one layer failing never
   // blocks the others. Merge by URL (first wins; order is only a tiebreak — each carries its own
   // `via` provenance for the live feed). In drain-only mode we skip the network entirely and just
   // work the deferred backlog (no re-fetch → never hammers the upstream feeds between fetch cycles).
@@ -1106,12 +1104,6 @@ export async function runIngestCycle(deps: RunCycleDeps = {}): Promise<CycleSumm
           },
           { fetchFn, sleep, now, log },
         )
-      : Promise.resolve([] as RawArticle[]),
-    cfg.nseEnabled
-      ? fetchNse({ baseUrl: cfg.nseBaseUrl, lookbackHours: cfg.nseLookbackHours, timeoutMs: cfg.rssTimeoutMs, userAgent: cfg.rssUserAgent || undefined }, { fetchFn, sleep, now, log })
-      : Promise.resolve([] as RawArticle[]),
-    cfg.exchangeIntlEnabled
-      ? fetchExchangeIntl({ lookbackHours: cfg.exchangeIntlLookbackHours, timeoutMs: cfg.rssTimeoutMs, userAgent: cfg.rssUserAgent || undefined }, { fetchFn, sleep, now, log })
       : Promise.resolve([] as RawArticle[]),
     cfg.govDataEnabled
       ? fetchGovData({ lookbackDays: cfg.govDataLookbackDays, timeoutMs: cfg.rssTimeoutMs }, { fetchFn, sleep, now, log })
