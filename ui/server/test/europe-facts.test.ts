@@ -13,6 +13,7 @@ import { EUROPE, FUND_HOLDINGS_PAGE, RATE_PAGES, createEuropeFacts, europeCompan
 import { DOLLAR, inDollars } from '../src/fed-rates'
 import { CLOSES_PAGE, type Close } from '../src/sec-market'
 import { companyFacts } from '../src/theme-screen'
+import type { SourceStatus } from '../src/source-store'
 import { zip } from './zip-file'
 
 const now = Date.parse('2026-12-30T08:00:00Z')
@@ -138,7 +139,7 @@ const parts = (over: { prices?: Close[]; closes?: Close[]; account?: Partial<Acc
 // ---- once a day ----
 try {
   const file = path.join(dir, 'state', 'europe-facts.json')
-  let clock = now; const asked: string[] = []; let down: RegExp | null = null
+  let clock = now; const asked: string[] = []; let down: RegExp | null = null; let gone = ''
   const link = (at: string) => `<a href="${at}">x</a>`
   const set = (q: string) => `https://www.sec.gov/files/dera/data/form-n-port-data-sets/${q}_nport.zip`; const fails = (h: string) => `https://www.sec.gov/files/data/fails-deliver-data/cnsfails${h}.zip`
   let sets = ['2025q4', '2026q1', '2026q2', '2026q3']; let halves = ['202605b', '202606b', '202612a']
@@ -152,18 +153,20 @@ try {
     [`https://filings.xbrl.org/${SU_LEI}/2025-12-31/ESEF/XX/0/report.json`]: report(SU_LEI, 'EUR', schneider),
     [`https://filings.xbrl.org/${RR_LEI}/2025-12-31/ESEF/XX/0/report.json`]: report(RR_LEI, 'GBP', [['Revenue', Y25, '20000000000', -6], ['ProfitLoss', Y25, '3400000000', -6], [EACH, Y25, '0.4000', 4, PER('GBP')]]),
   }
-  const ask = <R>(url: string, answer: R | undefined): R => { asked.push(url); if (down?.test(url)) throw new Error('HTTP 503'); if (answer === undefined) throw new Error(`not expected: ${url}`); return answer }
+  const ask = <R>(url: string, answer: R | undefined): R => { asked.push(url); if (down?.test(url)) throw new Error('HTTP 503'); if (url === gone) throw new Error('filings.xbrl.org answered HTTP 404.'); if (answer === undefined) throw new Error(`not expected: ${url}`); return answer }
   const deps = { now: () => clock, wait: async () => {},
-    fetchText: async (url: string) => ask(url, url === FUND_HOLDINGS_PAGE ? sets.map((q) => link(set(q))).join('') : url === CLOSES_PAGE ? halves.map((h) => link(fails(h))).join('') : url === RATE_PAGES.GBP ? ratePage('U.S. dollars per Great British Pound', () => 1.3) : url === RATE_PAGES.EUR ? ratePage('U.S. dollars per EU euro', () => 1.2) : ratePage('kronor per U.S. dollar', () => 10)),
+    fetchText: async (url: string) => ask(url, json[url] ? JSON.stringify(json[url]) : url === FUND_HOLDINGS_PAGE ? sets.map((q) => link(set(q))).join('') : url === CLOSES_PAGE ? halves.map((h) => link(fails(h))).join('') : url === RATE_PAGES.GBP ? ratePage('U.S. dollars per Great British Pound', () => 1.3) : url === RATE_PAGES.EUR ? ratePage('U.S. dollars per EU euro', () => 1.2) : ratePage('kronor per U.S. dollar', () => 10)),
     fetchJson: async (url: string) => ask(url, json[url]),
     download: async (url: string, to: string) => { fs.writeFileSync(to, ask(url, files[url]?.())); return true } }
   const warned: string[] = []; const warn = console.warn; console.warn = (text: string) => { warned.push(text) }
-  const run = async () => { const reader = createEuropeFacts(file, deps); await reader.read(); await reader.settled(); const value = await reader.read(); await reader.close(); return value }
+  let status!: SourceStatus
+  const run = async () => { const reader = createEuropeFacts(file, deps); await reader.read(); await reader.settled(); const value = await reader.read(); status = reader.status(); await reader.close(); return value }
 
   down = /cnsfails202612a|2026q3|filings-/ // a bad first day: two of the fund reports, no certificate of December, no accounts
   const first = (await run())!
   assert.deepEqual([first.companies.length, first.retrieved_at.slice(0, 4), first.held.sets.map((s) => s.slice(-16, -10)), first.left_out['SU.PA'], first.left_out['ABF.L']], [0, '1970', ['2026q1', '2026q2'], 'no yearly report', 'no price'], 'kept, and the next start goes on from it')
   assert.equal(warned.length, 4, 'three parts and the whole')
+  assert.deepEqual([status.state, status.read_at, status.retry_at, status.step], ['failed', null, new Date(clock + 10 * 60_000).toISOString(), null], 'a first read that failed is tried again in minutes'); assert.match(status.error!, /^fund reports not read: HTTP 503 certificate prices.* yearly reports.* no company has both/)
   down = null; asked.length = 0; warned.length = 0
   const second = (await run())!
   assert.deepEqual(second.companies.map((c) => [c.ticker, Math.round(c.market_cap_musd), c.sources.size]), [['RR.L', 144_500, { from: 'funds', at: '2026-06-30' }], ['SU.PA', 151_250, { from: 'closes', at: '2026-12-14' }]])
@@ -172,6 +175,15 @@ try {
   const third = (await run())!
   assert.deepEqual([asked.filter((u) => /\.zip$/.test(u)), third.companies.map((c) => c.ticker), third.left_out['RR.L'], third.held.shares[SU].prices.length], [[set('2026q4')], ['RR.L', 'SU.PA'], undefined, 4], 'one new file, and the accounts of before')
   assert.ok(warned.some((w) => /yearly reports not read/.test(w)))
+  assert.deepEqual([status.state, status.read_at, status.error, status.retry_at, third.retrieved_at.slice(0, 4)], ['partly', second.retrieved_at, 'yearly reports not read: HTTP 503', new Date(clock + 10 * 60_000).toISOString(), '1970'], 'a part that is missing is said and tried again soon, and the read does not count as a full one')
+  assert.deepEqual([status.holds!.companies, status.holds!.of, status.holds!.left_out['no price'], status.holds!.days], [2, EUROPE.length, EUROPE.length - 2, { prices: ['2026-06-30', '2026-09-30'], reports: ['2025-12-31', '2025-12-31'] }])
+  // One report that cannot be read costs its own company only, and is named.
+  const newer = (lei: string) => `https://filings.xbrl.org/${lei}/2026-06-30/ESEF/XX/0/report.json`
+  json[filingsIndex(2026)] = { data: [filing(SU_LEI, '2026-06-30', '2026-09-20'), filing(RR_LEI, '2026-06-30', '2026-09-20')] }; json[newer(RR_LEI)] = json[newer(SU_LEI)] = { facts: {} }; down = new RegExp(`${SU_LEI}/2026`); asked.length = 0
+  const fourth = (await run())!
+  assert.deepEqual([asked.filter((u) => /report\.json$/.test(u)).length, fourth.companies.map((c) => c.ticker), status.state, status.error, fourth.full_at], [3, ['RR.L', 'SU.PA'], 'partly', '1 of 2 yearly reports not read: SU.PA.', second.retrieved_at])
+  down = null; gone = newer(SU_LEI) // the index names a report that is not there: nothing to try again
+  const fifth = (await run())!; assert.deepEqual([status.state, status.error, status.read_at, fifth.full_at, fifth.retrieved_at], ['read', null, new Date(clock).toISOString(), undefined, new Date(clock).toISOString()])
   console.warn = warn
   fs.writeFileSync(file, '{"version":1}'); down = /h10/; console.warn = () => {}
   assert.equal(await run(), null, 'a damaged file is not used'); console.warn = warn

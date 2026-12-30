@@ -1,7 +1,8 @@
 import { EUROPE_COMPANIES } from './europe-companies'
 import { DOLLAR, inDollars, type InDollars } from './fed-rates'
+import { moduleWorker } from './module-worker'
 import { CLOSES_PAGE, closeFiles, marketSymbol, readCloses, secDate, splitIn, zipLinks, type Close, type Share } from './sec-market'
-import { createSourceStore, fetchSecText, type Source, type SourceDeps } from './source-store'
+import { createSourceStore, fetchSecText, type Source, type SourceDeps, type SourceHolds } from './source-store'
 import { fetchText } from './taiwan-facts'
 import type { HomeCompany } from './theme-screen'
 import type { MoreId, ScreenMore, ScreenSource } from '../../shared/theme-screen'
@@ -27,7 +28,9 @@ export const RATE_PAGES = { EUR: `${RATES}eu.htm`, GBP: `${RATES}uk.htm`, SEK: `
 
 const DAY_MS = 86_400_000
 const RETRY_MS = 6 * 60 * 60_000
-const MAX_BYTES = 60_000_000
+/** A yearly report comes with its notes and pictures, so one can be this large. The server that has them is not fast. */
+const MAX_BYTES = 150_000_000
+const SECONDS = 240
 /** The same floor as the US list, in millions of dollars. */
 const FLOOR_MUSD = 2000
 /** So many funds must have the share on one day before their middle counts as its price. */
@@ -36,6 +39,8 @@ const MIN_FUNDS = 3
 const FIRST_SETS = 3
 /** A yearly report is out four months after the year. One this old means the next is missing here, not late. */
 const OLD_MS = 580 * DAY_MS
+/** So many reports in a row that cannot be read: the server is away, not the reports. */
+const AWAY = 5
 const OUT_MS = 120 * DAY_MS
 
 const MARKET: Record<string, [country: string, exchange: string]> = {
@@ -141,6 +146,10 @@ function totals(report: unknown): Map<string, Fact[]> {
 const isYear = (f: Fact) => f.from !== null && Math.abs((f.to - f.from) / DAY_MS - 365) < 20
 const PROFIT = ['ProfitLossAttributableToOwnersOfParent', 'ProfitLoss']
 
+/** Beside the engine: the largest reports take seconds to parse, and nobody would get an answer meanwhile. */
+const beside = moduleWorker(new URL(import.meta.url))
+export const bookIn = (text: string): Book | null => readBook(JSON.parse(text))
+
 export function readBook(report: unknown): Book | null {
   const facts = totals(report)
   const years = PROFIT.flatMap((name) => facts.get(name) ?? []).filter(isYear).sort((a, b) => b.to - a.to)
@@ -213,6 +222,7 @@ export interface Account { json: string; page: string; added: string; book: Book
 export interface EuropeFacts {
   version: 1
   retrieved_at: string
+  full_at?: string
   /** By ISIN. `sets`: the files that are in it. */
   held: { sets: string[]; shares: Record<string, HeldShare> }
   /** The closes of the US certificates, by their ticker. */
@@ -295,13 +305,14 @@ const valid = (value: unknown): value is EuropeFacts => {
 
 async function collect(source: Source, now: number, last: EuropeFacts | null, keep: (part: EuropeFacts) => Promise<void>): Promise<EuropeFacts> {
   const rates: Record<string, InDollars> = { USD: DOLLAR }
+  source.step('exchange rates')
   for (const [currency, page] of Object.entries(RATE_PAGES)) rates[currency] = inDollars(await source.text(page), now)
   const { held, certificates, accounts } = structuredClone<Parts>(last ? { held: last.held, certificates: last.certificates, accounts: last.accounts } : { held: { sets: [], shares: {} }, certificates: { files: [], closes: {} }, accounts: {} })
   const facts = (): EuropeFacts => ({ version: 1, retrieved_at: new Date(now).toISOString(), held, certificates, accounts, ...europeCompanies({ held, certificates, accounts }, rates, now) })
   /** One source's bad moment does not cost the others: what was read of it before stays, with its own dates. */
   const part = async (name: string, read: () => Promise<void>) => {
     try { await read() }
-    catch (error) { source.check(); console.warn(`[europe-facts] ${name} not read: ${error instanceof Error ? error.message : String(error)}`) }
+    catch (error) { source.check(); source.missed(`${name} not read: ${error instanceof Error ? error.message : String(error)}`) }
   }
 
   // The fund reports: half a gigabyte a quarter, each read once.
@@ -310,6 +321,7 @@ async function collect(source: Source, now: number, last: EuropeFacts | null, ke
     if (!sets.length) throw new Error('the SEC page lists no file.')
     const wanted = new Set(EUROPE.map((c) => c.isin))
     for (const url of sets.filter((s) => !held.sets.includes(s))) {
+      source.step(`fund reports, ${sets.indexOf(url) + 1} of ${sets.length}`)
       const read = await source.file(url, (file) => readHoldings(file, wanted, source.check))
       if (!read || !Object.keys(read).length) throw new Error('the SEC file holds none of the shares.')
       for (const [isin, share] of Object.entries(read)) {
@@ -328,6 +340,7 @@ async function collect(source: Source, now: number, last: EuropeFacts | null, ke
     const oldest = Object.values(held.shares).map((s) => s.prices.at(-1)![0]).sort()[0]
     if (!oldest) return
     const from = iso(Date.parse(oldest) - 25 * DAY_MS)
+    source.step('US certificate prices')
     for (const url of closeFiles(await source.text(CLOSES_PAGE), now)) {
       const [, y, m] = /(\d{4})(\d{2})[ab]\.zip$/i.exec(url) ?? []
       if (certificates.files.includes(url) || `${y}-${m}` < from.slice(0, 7)) continue
@@ -347,34 +360,45 @@ async function collect(source: Source, now: number, last: EuropeFacts | null, ke
   await part('yearly reports', async () => {
     const year = new Date(now).getUTCFullYear()
     const indexes: unknown[] = []
+    source.step('list of yearly reports')
     // The report on a year comes out in the spring after it, so until then the one before is the newest.
     for (const y of new Date(now).getUTCMonth() < 6 ? [year, year - 1, year - 2] : [year, year - 1]) indexes.push(await source.json(filingsIndex(y)))
     const newest = newestFilings(indexes, now)
     if (!newest.size) throw new Error('the index lists no report.')
-    let read = 0; let failed = 0
-    for (const lei of new Set(EUROPE.flatMap((c) => held.shares[c.isin]?.lei ?? []))) {
-      const filing = newest.get(lei)
-      if (!filing || accounts[lei]?.json === filing.json) continue
+    const due = [...new Set(EUROPE.flatMap((c) => held.shares[c.isin]?.lei ?? []))].flatMap((lei) => { const filing = newest.get(lei); return filing && accounts[lei]?.json !== filing.json ? [{ lei, filing }] : [] })
+    let read = 0; let away = 0; const failed: string[] = []
+    for (const [i, { lei, filing }] of due.entries()) {
+      source.step(`yearly reports, ${i + 1} of ${due.length}`)
       try {
-        const report = await source.json(filing.json)
-        failed = 0
-        const book = report === null ? null : readBook(report)
+        const text = await source.text(filing.json).catch((error) => { if (/HTTP 404/.test(String(error))) return null; throw error })
+        away = 0
+        const book = text === null ? null : await beside<Book | null>('bookIn', [text])
         // A correction of an older year is no news about the company.
         if (!book && accounts[lei]?.book || book && book.end < (accounts[lei]?.book?.end ?? '')) accounts[lei].json = filing.json
         else accounts[lei] = { json: filing.json, page: filing.page, added: filing.added, book }
         if (++read % 25 === 0) await keep(facts())
-      } catch (error) { source.check(); if (++failed >= 5) throw error }
+      } catch (error) {
+        source.check(); failed.push(EUROPE.find((c) => held.shares[c.isin]?.lei === lei)!.ticker)
+        if (++away >= AWAY) throw new Error(`${error instanceof Error ? error.message : String(error)} ${read} of ${due.length} read.`)
+      }
     }
+    if (failed.length) source.missed(`${failed.length} of ${due.length} yearly reports not read: ${failed.join(', ')}.`)
   })
   const value = facts()
   if (!value.companies.length) throw new Error('no company has both a price and a yearly report.')
   return value
 }
 
+function holds({ companies, left_out }: EuropeFacts): SourceHolds {
+  const why: Record<string, number> = {}
+  for (const reason of Object.values(left_out)) why[reason] = (why[reason] ?? 0) + 1
+  const span = (days: (string | undefined)[]): [string, string] => { const s = days.flatMap((d) => d ?? []).sort(); return [s[0], s.at(-1)!] }
+  return { companies: companies.length, of: EUROPE.length, left_out: why, days: companies.length ? { prices: span(companies.map((c) => c.sources.size?.at)), reports: span(companies.map((c) => c.filing?.end)) } : {} }
+}
 const hosted = (url: string) => /(^|\.)sec\.gov$/.test(new URL(url).hostname)
-export const createEuropeFacts = (file: string, deps: SourceDeps = {}) => createSourceStore<EuropeFacts>(file, { every: DAY_MS, retry: RETRY_MS, valid, size: (f) => f.companies.length, collect }, {
-  fetchText: (url, closing) => (hosted(url) ? fetchSecText(url, closing) : fetchText(url, closing, MAX_BYTES)),
+export const createEuropeFacts = (file: string, deps: SourceDeps = {}) => createSourceStore<EuropeFacts>(file, { every: DAY_MS, retry: RETRY_MS, valid, size: (f) => f.companies.length, holds, collect }, {
+  fetchText: (url, closing) => (hosted(url) ? fetchSecText(url, closing) : fetchText(url, closing, MAX_BYTES, SECONDS)),
   // The index of a new year is not there on its first days.
-  fetchJson: (url, closing) => fetchText(url, closing, MAX_BYTES).then((text) => JSON.parse(text), (error) => { if (/HTTP 404/.test(String(error))) return null; throw error }),
+  fetchJson: (url, closing) => fetchText(url, closing, MAX_BYTES, SECONDS).then((text) => JSON.parse(text), (error) => { if (/HTTP 404/.test(String(error))) return null; throw error }),
   ...deps,
 })

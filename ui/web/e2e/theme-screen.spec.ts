@@ -25,7 +25,7 @@ const co = (ticker: string, extra: Partial<ScreenCompany> = {}): ScreenCompany =
   insider_own_pct: 2, insider_change_pct: 0, institutions_own_pct: 70, price_change_1y_pct: 20, more: { from: 'finviz', at: '2026-12-30', values: { operating_margin: 18, dividend: 1 } }, in_news: true, ai_undercut: false, contracts: [], guidance: [], red_flags: [], legal: [], capacity: [], ...extra })
 const flag = { headline: 'Auditor resigns', url: 'https://example.com/auditor', source: 'Reuters', reported_at: '2026-12-02T00:00:00Z', direction: 'negative' as const }
 const screen: Extract<ThemeScreenRead, { state: 'ok' }> = {
-  state: 'ok', theme_id: theme.theme_id, scope: { total: 7, home: [{ market: 'Taiwan', companies: 167 }, { market: 'Europe', companies: null }], oldest: '2026-12-30T05:00:00Z', newest: '2026-12-30T05:00:00Z' }, filings_end: '2026-09-30', news: { state: 'read', days: 90, reports: 51_200, newest: '2026-12-30T04:40:00Z' }, undercut_by: [{ theme: 'AI disrupts software', rows: ['Application software', 'IT outsourcing'] }],
+  state: 'ok', theme_id: theme.theme_id, scope: { total: 7, home: [{ market: 'Taiwan', companies: 167 }, { market: 'Europe', companies: null, reading: { step: 'fund reports, 2 of 3', failed: false, retry_at: null } }], oldest: '2026-12-30T05:00:00Z', newest: '2026-12-30T05:00:00Z' }, filings_end: '2026-09-30', news: { state: 'read', days: 90, reports: 51_200, newest: '2026-12-30T04:40:00Z' }, undercut_by: [{ theme: 'AI disrupts software', rows: ['Application software', 'IT outsourcing'] }],
   groups: [...theme.sectors.map((s: any) => ({ side: s.side, sector: s.sector, label: s.sub_sector, industries: ['Electrical Equipment & Parts'] })), { side: 'supplier', sector: null, label: 'Copper miners', feeds: 'grid makers', industries: ['Copper'] }],
   companies: [
     co('BEST', { order_book: { now: 3e9, prior: 2e9, end: '2026-09-30', url: 'https://www.sec.gov/Archives/edgar/data/1/000000000126000002/0000000001-26-000002-index.htm' } }), co('LOWR', { return_pct: 6 }), co('GAPS', { return_pct: null, return_basis: 'capital', sources: { ...BOTH, return: undefined } }),
@@ -425,7 +425,7 @@ test('a company listed only in Taiwan shows what its exchange publishes, and lea
   await expect(panel(page).locator('.screen__scope')).toHaveText('Over $2bn')
   await row(page, 'Market').click()
   const facts = step(page, 'Market').locator('.screen__facts')
-  await expect(facts).toContainText('Companies over $2bn: US-listed 7 · Taiwan 167'); await expect(facts).toContainText('MissingEurope, not read yet. Nobody listed only there is in the funnel')
+  await expect(facts).toContainText('Companies over $2bn: US-listed 7 · Taiwan 167'); await expect(facts).toContainText('MissingEurope is being read now: fund reports, 2 of 3. Nobody listed only there is in the funnel')
   await expect(facts).toContainText('in the US 7 · only in Taiwan 1')
   await step(page, 'Market').getByRole('button', { name: /^Taiwan/ }).click()
   await panel(page).getByRole('button', { name: /^Hon Hai/ }).click()
