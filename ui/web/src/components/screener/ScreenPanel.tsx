@@ -259,7 +259,7 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
           {!full && <Close onClose={() => setOpen(false)} />}
         </span>
       </header>
-      {checking ? <ScreenData companies={here.companies} /> : <div className="screen__body">
+      {checking ? here.companies.length ? <ScreenData key={market ?? ''} companies={here.companies} /> : none : <div className="screen__body">
         <div className="screen__left">{funnel}</div>
         <div className="screen__right">
           {listHead}

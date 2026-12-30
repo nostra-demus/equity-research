@@ -9,6 +9,7 @@ const PAGE = 60
 const SOURCE = { filing: 'Filing', finviz: 'Finviz' } as const
 const day = (iso: string) => new Date(`${iso.slice(0, 10)}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })
 
+/** Never opened on an empty list: the panel says that nobody is there. */
 export function ScreenData({ companies }: { companies: ScreenCompany[] }) {
   const counted = useMemo(() => countData(companies), [companies])
   const [picked, pick] = useState<{ key: Sourced; state: DataState } | null>(null)
@@ -29,7 +30,7 @@ export function ScreenData({ companies }: { companies: ScreenCompany[] }) {
             return (
               <li key={check.key}>
                 <button type="button" className="screen__check" aria-pressed={check.key === key} aria-label={`${check.label}: ${parts.map((s) => `${s.label} ${of[s.id].length}`).join(', ')}`}
-                  onClick={() => choose(check.key, (['differ', 'missing', 'old', 'one', 'agree'] as const).find((s) => of[s].length)!)}>
+                  onClick={() => choose(check.key, (['differ', 'missing', 'old', 'one', 'agree'] as const).find((s) => of[s].length) ?? 'missing')}>
                   <span>{check.label}</span>
                   <span className="screen__parts">{parts.map((s) => <i key={s.id} className={`screen__part screen__part--${s.id}`} style={{ flexGrow: of[s.id].length }} title={`${s.label}: ${of[s.id].length}`} />)}</span>
                 </button>
