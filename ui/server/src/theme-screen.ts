@@ -120,7 +120,8 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null): Ma
       return_pct: financial ? n('roe') : n('roi'), return_basis: financial ? 'equity' as const : 'capital' as const, gross_margin_pct: n('grossMargin'),
       sales_rank: null, sales_share_pct: null, industry_size: null,
       forward_pe: forward !== null && forward > 0 ? forward : null,
-      loss_making: !industry?.startsWith('REIT') && (forward === null || forward <= 0) && ((n('eps') ?? 0) < 0),
+      // A negative forward P/E is a forecast loss, whatever last year earned. Without one, last year's loss decides.
+      loss_making: !industry?.startsWith('REIT') && (forward ? forward < 0 : (n('eps') ?? 0) < 0),
       pe_vs_peers_pct: null, peer_pe: null,
       sales_growth_pct: n('salesQoQ'), sales_growth_5y_pct: n('sales5Years'),
       order_book: filings?.companies[row.ticker]?.order_book ?? null, plant: filings?.companies[row.ticker]?.plant ?? null,
