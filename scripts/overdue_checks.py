@@ -683,3 +683,50 @@ def eval_bt_review_settlement(record, review, basename, earlier_reviews):
         issues.append(f"kill criterion {', '.join(map(str, fired))} is 'triggered' but thesis_status is "
                       f"'{thesis or 'unset'}' — a fired kill criterion means broken or at-risk")
     return issues
+
+# ---- check BV: a new outcome review is comparable with the market, or says why not (creation-time) ---------
+# The scorer reads only `return_measurement`, and withholds a review whose block is missing or contradicts
+# itself, without telling the author. Over half of the filed reviews that priced a stock carry no benchmark
+# return; several had looked at the right index and refused it for "excluding dividends", though the stock
+# leg excludes them too. `calibrate.resolve_return_measurement` stays the single judge of consistency.
+BV_DATE = "2026-12-31"
+_BV_WRONG_BASIS = re.compile(r"total[\s-]*return|exclud\w*\s+(?:the\s+)?dividend", re.IGNORECASE)
+_BV_INDEX = re.compile(r"\bs\s*&\s*p\b|\bindex\b|\bbenchmark", re.IGNORECASE)
+
+def eval_bv_review_comparison(record, review, basename, other_reviews):
+    """Check BV. Returns None when the review predates the contract, else a list of violations. No clock,
+    no network. `other_reviews` is the run's filed reviews (`load_run_reviews`); this file is ignored there."""
+    m = _BT_BASENAME.fullmatch(basename)
+    if m and _bt_strict_date(m.group(1)) and m.group(1) < BV_DATE:
+        return None
+    if not isinstance(record, dict) or not isinstance(review, dict):
+        return []  # check BT already refuses it
+    # Imported here: calibrate imports this module.
+    from calibrate import resolve_return_measurement
+    from market_prices import comparator_series
+    history = [dict(r, _version=_review_version(r.get("_basename"))) for r in other_reviews or []
+               if isinstance(r, dict) and r.get("_basename") != basename]
+    review = dict(review, _version=_review_version(basename))
+    block = review.get("return_measurement")
+    if not isinstance(block, dict):
+        return ["return_measurement is missing — the scorer reads nothing else, so this review could never be "
+                "compared with the market; add the block (DECISION_LEDGER.md §8), with comparison_gap if a fact is missing"]
+    measurement = resolve_return_measurement(record, review, history + [review])
+    state = measurement["state"]
+    if state == "reported_consistent":
+        return []
+    reasons = " ".join(str(r) for r in measurement["reasons"])
+    if state == "reported_inconsistent":
+        return [f"return_measurement contradicts itself or the frozen record, so the scorer would drop it: {reasons} "
+                f"Correct the fact, or set that leg to null and say why in comparison_gap"]
+    gap = block.get("comparison_gap")
+    if not isinstance(gap, str) or not any(c.isalnum() for c in gap):
+        return [f"no market comparison is recorded and return_measurement.comparison_gap does not say why. Missing: {reasons}"]
+    # Only a sentence that turns down the INDEX on basis, and only when its leg is absent. The same words about
+    # the stock ("only a total-return adjusted stock series was available") name a real missing fact.
+    if (not isinstance(block.get("benchmark"), dict) and comparator_series(record.get("benchmark"))
+            and any(_BV_WRONG_BASIS.search(s) and _BV_INDEX.search(s) for s in re.split(r"[.;]\s", gap))):
+        return ["comparison_gap turns down the S&P 500 over dividends or total return, but this contract compares "
+                "price change with price change; run scripts/fetch_market_feed.py --benchmark-leg and use its leg, or "
+                "name the fact that is really missing"]
+    return []

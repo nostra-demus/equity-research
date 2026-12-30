@@ -50,6 +50,7 @@ import hashlib
 import json
 import math
 import os
+import re
 import statistics
 import sys
 import tempfile
@@ -156,6 +157,17 @@ def _canonical_json_bytes(value):
     return canonical_json_bytes(value)
 
 
+# Frozen benchmark names the automated feed covers. Only names that say "S&P 500" itself: the parenthetical
+# is the ticker people attach to it. A total-return variant, another index, or a bare ETF ticker is NOT it.
+_SP500_NAME = re.compile(r"(?:the\s+)?s\s*&\s*p\s*500(?:\s+(?:price\s+)?index)?(?:\s*\(\s*(?:\^?gspc|\^?spx|spy)\s*\))?",
+                         re.IGNORECASE)
+
+
+def comparator_series(benchmark):
+    """The feed symbol that IS this frozen benchmark, or None when the automated feed does not carry it."""
+    return "SP500" if isinstance(benchmark, str) and _SP500_NAME.fullmatch(benchmark.strip()) else None
+
+
 class MarketFeed:
     """The parsed feed: per-symbol sorted (date, close) series + optional symbol metadata + per-close
     provenance (which provider supplied each close), so a review's `tracking_price` can cite its source."""
@@ -185,6 +197,10 @@ class MarketFeed:
 
     def symbols(self):
         return sorted(self._closes)
+
+    def series_of(self, symbol, provider):
+        """{date: close} exactly as ONE provider supplied it — no carry-forward, no cross-provider merge."""
+        return dict((self._provider_series.get(provider) or {}).get(symbol) or [])
 
     def as_of(self):
         """The latest date anywhere in the feed (its freshness), or None."""

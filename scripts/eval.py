@@ -22,6 +22,7 @@ from overdue_checks import (
     eval_aw_kill_criteria_overdue as _overdue_aw_kill_criteria_overdue,
     eval_br_forecast_resolution_reversal,
     eval_bt_review_settlement,
+    eval_bv_review_comparison,
     forecast_reversals_open,
 )
 scope = (sys.argv[1] if len(sys.argv)>1 else "").strip() or "all"
@@ -3713,6 +3714,43 @@ if scope=="selftest":
         print(("  [ok] " if ok else "  [BAD] ")+f"BT {_nm} -> {got!r} (want {_want!r})")
         if not ok: bad+=1
 
+    # ---- check BV: a new outcome review is comparable with the market, or says why not ----
+    _bvR={"ticker":"ORCL","exchange":"NYSE","currency":"USD","benchmark":"S&P 500","entry_price":100.0,
+          "entry_price_timestamp":"2026-10-01","entry_price_source":"CIQ close"}
+    _bvN="2027-01-10_90d_decision_review.json"
+    def _bvP(day,value,src="feed close"): return {"date":day,"value":value,"source":src}
+    def _bvV(gap=None,stock=True,bench=True,bend="2027-01-08",**k):
+        m={"schema_version":"reported-return-points/v1","anchor_kind":"entry_price","return_basis":"price_return_ex_distributions_and_costs",
+           "stock":{"id":"ORCL","venue":"NYSE","currency":"USD","level_basis":"unadjusted_price","start":_bvP("2026-10-01",100.0,"CIQ close"),"end":_bvP("2027-01-08",110.0)} if stock else None,
+           "benchmark":{"id":"S&P 500","currency":"USD","level_basis":"price_index","start":_bvP("2026-10-01",7000.0),"end":_bvP(bend,7210.0)} if bench else None,"sector":None}
+        if gap is not None: m["comparison_gap"]=gap
+        return dict({"review_date":"2027-01-10","review_window":"90d","return_measurement":m},**k)
+    bvcases=[  # (name, record, review, basename, None=N/A, []=clean, [substr]=flagged)
+        ("matched price-to-price comparison",_bvR,_bvV(),_bvN,[]),
+        ("predates the contract",_bvR,{},"2026-12-30_90d_decision_review.json",None),
+        ("block absent (ORCL, UBER, TSLA 90d)",_bvR,{"review_date":"2027-01-10","review_price":110.0},_bvN,["return_measurement is missing"]),
+        ("all-null block, no reason (NU 90d)",_bvR,_bvV(stock=False,bench=False),_bvN,["comparison_gap does not say why"]),
+        ("blank reason",_bvR,_bvV(gap=" - ",bench=False),_bvN,["comparison_gap does not say why"]),
+        ("a named missing fact",_bvR,_bvV(gap="2026-10-03 was not a US trading session.",bench=False),_bvN,[]),
+        ("index refused for dividends (ORCL, SMPL, UBER 30d)",_bvR,_bvV(gap="The S&P 500 series excludes dividends and is not substituted for total return.",bench=False),_bvN,["price change with price change"]),
+        ("a dividend-adjusted stock price is a real gap",_bvR,_bvV(gap="Only a dividend-adjusted stock close was found.",stock=False,bench=False),_bvN,[]),
+        ("a total-return stock series is a real gap (benchmark present)",_bvR,_bvV(gap="Only a total-return adjusted stock series was available; the unadjusted stock close could not be sourced.",stock=False),_bvN,[]),
+        ("a total-return stock series is a real gap (both legs absent)",_bvR,_bvV(gap="Only a total-return adjusted stock series was available. The S&P 500 leg needs the stock's end date.",stock=False,bench=False),_bvN,[]),
+        ("index basis mentioned, but the benchmark leg is there",_bvR,_bvV(gap="No stock close was found; the index leg is a price index, not total return.",stock=False),_bvN,[]),
+        ("index refused as not total return (AMZN, TSLA 90d)",_bvR,_bvV(gap="No matched index total-return series was acquired.",stock=False,bench=False),_bvN,["price change with price change"]),
+        ("a total-return index the feed does not carry is a real gap",dict(_bvR,benchmark="OSEBX"),_bvV(gap="OSEBX is a total-return index; no price index is published.",bench=False),_bvN,[]),
+        ("end dates differ",_bvR,_bvV(bend="2027-01-07"),_bvN,["observation dates do not match"]),
+        ("a stated reason does not excuse a contradiction",_bvR,_bvV(gap="Index is a day late.",bend="2027-01-07"),_bvN,["contradicts itself"]),
+        ("scalar disagrees with the points",_bvR,_bvV(benchmark_return_pct=9.0),_bvN,["benchmark_return_pct disagrees"]),
+        ("block is not an object",_bvR,{"return_measurement":[]},_bvN,["return_measurement is missing"]),
+        ("not an object",_bvR,[],_bvN,[]),
+    ]
+    for _nm,_rec,_rv,_bn,_want in bvcases:
+        got=eval_bv_review_comparison(_rec,_rv,_bn,[]); j="\n".join(got or [])
+        ok=(got is None) if _want is None else got is not None and bool(got)==bool(_want) and all(w in j for w in _want)
+        print(("  [ok] " if ok else "  [BAD] ")+f"BV {_nm} -> {got!r} (want {_want!r})")
+        if not ok: bad+=1
+
     # ---- check AW: a kill criterion whose own monitor event ELAPSED and was never checked (advisory) ----
     _aw_open      = {"criterion":"c1","monitor":"FY2026 results release (~March 2027)"}
     _aw_iso       = {"criterion":"c2","monitor":"resolves 2026-07-22"}
@@ -5968,6 +6006,12 @@ for drp in runs:
         retro.append({"check":"BT_review_settlement","status":"ADVISORY","detail":"; ".join(_btr),
                       "note":"file a corrected _vN review (DECISION_LEDGER.md §8; filed reviews are append-only); "
                              "informational only, does not affect pass/gate_eligible/suite_pass"})
+    # BV: a filed review that is neither comparable with the market nor says why. ADVISORY here, like BT.
+    _bvr=[f"{_r['_basename']}: {_i}" for _r in _btv for _i in eval_bv_review_comparison(d,_r,_r["_basename"],_btv) or []]
+    if _bvr:
+        retro.append({"check":"BV_review_comparison","status":"ADVISORY","detail":"; ".join(_bvr),
+                      "note":"file a corrected _vN review (DECISION_LEDGER.md §8; filed reviews are append-only); "
+                             "informational only, does not affect pass/gate_eligible/suite_pass"})
     # AW: kill criteria whose own named monitor event has ELAPSED and that no outcome review dated on/after
     # that event has settled in kill_criteria_results[]. Advisory by construction — same reason as AS:
     # overdue-ness is the calendar, not a defect in the run.
@@ -6131,6 +6175,11 @@ FRAMEWORK_CONTRACTS.setdefault("scripts/research_audit_outcome.py", []).extend([
 FRAMEWORK_CONTRACTS[".claude/commands/research/review-decisions.md"] += ["check **BT**", 'decision_publication_gate.py --repo . --check "<review_file>" --publication-path']
 FRAMEWORK_CONTRACTS["frameworks/DECISION_LEDGER.md"] += ["check BT"]
 FRAMEWORK_CONTRACTS.setdefault("scripts/decision_publication_gate.py", []).extend(["eval_bt_review_settlement", "RESEARCH_REVIEW_PATH"])
+# Check BV: the helper, the authoring rule and the gate call are one loop; losing any re-opens unscoreable reviews.
+FRAMEWORK_CONTRACTS[".claude/commands/research/review-decisions.md"] += ["check **BV**", "comparison_gap", "fetch_market_feed.py --benchmark-leg"]
+FRAMEWORK_CONTRACTS["frameworks/DECISION_LEDGER.md"] += ["check BV", "comparison_gap"]
+FRAMEWORK_CONTRACTS["scripts/decision_publication_gate.py"] += ["eval_bv_review_comparison"]
+FRAMEWORK_CONTRACTS.setdefault("scripts/fetch_market_feed.py", []).extend(["def benchmark_leg", "--benchmark-leg"])
 # Check AW × reviews: a kill criterion is settled only by a review's kill_criteria_results[] row — the
 # authoring rule, the schema field, and the live tracker's review read-back must not silently disappear.
 FRAMEWORK_CONTRACTS[".claude/commands/research/review-decisions.md"] += ["kill_criteria_results", "criterion_index", "A `triggered` row binds `thesis_status`"]

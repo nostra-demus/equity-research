@@ -119,7 +119,9 @@ def install_prewrite_fixture(agent):
     """Give an isolated test clone the real creation-time validator and a discovered orb roster."""
     scripts = os.path.join(agent, "scripts")
     os.makedirs(scripts, exist_ok=True)
-    for name in ("eval.py", "data_need_contract.py", "overdue_checks.py"):
+    # The second line is what check BV asks: calibrate (the return scorer) and its own imports.
+    for name in ("eval.py", "data_need_contract.py", "overdue_checks.py",
+                 "calibrate.py", "ledger_records.py", "market_prices.py", "provider_calibration.py", "canonical_json.py"):
         shutil.copy2(os.path.join(REPO_ROOT, "scripts", name), os.path.join(scripts, name))
     agents = os.path.join(agent, ".claude", "agents", "fixture-module")
     os.makedirs(agents, exist_ok=True)
@@ -1358,8 +1360,9 @@ EXIT_5_SITES = {
 
 
 def test_outcome_review_gate_agrees_before_sealing_and_at_commit():
-    """Check BT (DECISION_LEDGER.md §8): a filed review can never be edited, so one that settles nothing must
-    be refused before it is sealed, and by commit-run.sh on the same bytes."""
+    """Checks BT and BV (DECISION_LEDGER.md §8): a filed review can never be edited, so one that settles nothing,
+    or cannot be compared with the market and does not say why, must be refused before it is sealed, and by
+    commit-run.sh on the same bytes."""
     run_root = "analyses/TICK_2026-06-01"
     record = {"forecast_ledger": [{"prediction": "Revenue beats"}], "kill_criteria": [{"condition": "Covenant breached"}]}
     filed = {"review_date": "2026-10-01", "review_window": "90d", "thesis_status": "on-track",
@@ -1368,7 +1371,8 @@ def test_outcome_review_gate_agrees_before_sealing_and_at_commit():
     def review(**changes):
         value = {"review_date": "2099-01-01", "review_window": "180d", "thesis_status": "on-track",
                  "forecast_results": [{"forecast_index": 1, "status": "falsified", "evidence": "[10-Q, p.4]", "as_of": "2098-12-31"}],
-                 "kill_criteria_results": [{"criterion_index": 1, "status": "not triggered", "evidence": "[10-Q, p.9]"}]}
+                 "kill_criteria_results": [{"criterion_index": 1, "status": "not triggered", "evidence": "[10-Q, p.9]"}],
+                 "return_measurement": {"comparison_gap": "The record names no benchmark."}}
         value.update(changes)
         return json.dumps(value).encode() + b"\n"
 
@@ -1378,6 +1382,8 @@ def test_outcome_review_gate_agrees_before_sealing_and_at_commit():
     scenarios = [  # (name, files, refusal text or None, reviews the pre-seal gate must report)
         ("a complete review publishes", {name: review()}, None, 1),
         ("a review that drops the kill criteria is refused", {name: review(kill_criteria_results=[])}, "criterion_index 1", None),
+        ("a review with no market comparison and no reason is refused", {name: review(return_measurement={})},
+         "comparison_gap does not say why", None),
         ("a review that silently flips a filed verdict is refused", {name: review(forecast_results=flipped)}, "settled 'falsified'", None),
         ("a review that is not JSON is refused", {name: b"{ nope\n"}, "not readable JSON", None),
         ("a review whose run has no decision record is refused",

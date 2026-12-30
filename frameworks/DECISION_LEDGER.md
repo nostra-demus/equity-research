@@ -697,6 +697,8 @@ Each `kill_criteria_results[]` row (**additive, introduced 2026-12-21**) settles
 
 **Creation-time contract — check BT (reviews dated on/after 2026-12-26).** AS, AW, BR and the scoreboard's `disputed_verdicts` find a bad review only after it is filed, when it can no longer be edited. Check BT (`eval_bt_review_settlement` in `scripts/overdue_checks.py`) applies the two row contracts above before a new `analyses/<RUN>/reviews/*_decision_review*.json` reaches `main`: every ledger forecast and every kill criterion has exactly one row, joined by its 1-based index, with an allowed `status` and evidence; a forecast an earlier standing review settled keeps that verdict unless the row carries `supersedes_prior_resolution` with the matching `prior_status` (this covers `confirmed` / `falsified` / `expired`, and a walk-back to `not assessable` / `still open`, not only BR's `confirmed`↔`falsified`); `triggered` requires `thesis_status` ∈ {broken, at-risk}; and the file name matches `review_date` / `review_window`. It runs through `scripts/decision_publication_gate.py` in three places: the review command's own Step 12, the cockpit before it seals a publication, and `commit-run.sh`. BT tests what a review asserts about itself, not whether the verdict is right. `eval.py` reports a violation that arrived by another route as an advisory. Commodity reviews keep their own schema (`frameworks/commodity/decision_review.schema.json`).
 
+**Creation-time contract — check BV (reviews dated on/after 2026-12-31).** The scorer silently withholds a review whose `return_measurement` is missing, incomplete or contradictory. Check BV (`eval_bv_review_comparison` in `scripts/overdue_checks.py`, run beside BT at the same gate) asks that same scorer (`calibrate.resolve_return_measurement`) before the review is filed. It refuses a missing block, a contradictory one, and an incomplete one with no `comparison_gap`. An honest gap always passes: BV never requires a return, and it never judges whether a price is true. For a frozen S&P 500 benchmark, `scripts/fetch_market_feed.py --benchmark-leg` supplies the leg.
+
 ### Reported return points (`return_measurement`, additive)
 
 The existing Phase 3 review and Phase 4 return resolver share one narrow factual contract:
@@ -724,6 +726,7 @@ The supported factual shape is:
 | `stock` | `{id, venue, currency, level_basis, start, end}`. Identity/venue/currency must match the original listing and frozen anchor through the existing source evidence; `level_basis` is `unadjusted_price`. |
 | `benchmark` | `{id, currency, level_basis, start, end}`. The id is the frozen comparator or an explicitly evidence-backed variant mapping, never a replacement chosen after its result is known. Currency matches the stock; `level_basis` is `price_index` or `unadjusted_price`. |
 | `sector` | `null`, with the specific missing evidence described in `sector_gap`, or the same supported comparator shape. A missing sector does not invalidate an otherwise supported stock/benchmark pair. A sector is never substituted for a missing benchmark. |
+| `comparison_gap` | Required whenever the stock/benchmark comparison is not supported: one sentence naming the missing fact (the session, the series, the stock close). "The index excludes dividends" is not a gap: the stock leg excludes them too. |
 | Each `start` / `end` point | `{date, value, source}`: a strict reported `YYYY-MM-DD`, a finite positive JSON number excluding booleans, and a specific dated source/provider/locator. A point must identify its own source; another source's number/date cannot be borrowed. |
 
 When a leg's reported `id` differs from the frozen stock/comparator id, the only supported explicit
@@ -743,7 +746,8 @@ supported return comparison:
   "stock": null,
   "benchmark": null,
   "sector": null,
-  "sector_gap": "No matched sector observations were supplied."
+  "sector_gap": "No matched sector observations were supplied.",
+  "comparison_gap": "No NSE close dated on or before the review date was found."
 }
 ```
 
