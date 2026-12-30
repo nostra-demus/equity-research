@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T16:31:21Z",
+  "generated_at": "2026-12-30T16:40:35Z",
   "inbox": [
     {
       "inbox_id": "INB-20261230-706",
@@ -784,6 +784,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-795",
+      "headline": "Snap agrees to pay up to $500 million in settlement with state AGs over child social media use",
+      "headline_en": null,
+      "url": "https://www.cnbc.com/2026/12/30/snap-to-pay-up-to-500-million-in-settlement-child-social-media-use.html",
+      "source_name": "CNBC",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T16:26:04Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Snap agreed to a $500 million settlement regarding child safety practices.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Snap agreed to a $500 million settlement regarding child safety practices.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Snap Inc",
+          "ticker": "SNAP",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1955,55 +2004,6 @@
       "companies": [
         {
           "name": "ADNOC",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-660",
-      "headline": "Leaked video shows Gucci chief Luca de Meo saying his top customers are ‘cows’ who should be milked ‘until exhaustion,’ tanking company stock",
-      "headline_en": null,
-      "url": "https://fortune.com/2026/12/30/leaked-video-gucci-kering-luca-de-meo-cows-milked-until-exhaustion/",
-      "source_name": "Fortune",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T11:41:57Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "A leaked video showing the CEO making derogatory comments about customers creates a severe management credibility and brand risk event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "A leaked video showing the CEO making derogatory comments about customers creates a severe management credibility and brand risk event.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Gucci",
           "ticker": null,
           "listing_country": null
         }
@@ -373548,9 +373548,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 21461,
-    "news_picked_today": 1500,
-    "news_dropped_today": 12599
+    "news_seen_today": 21563,
+    "news_picked_today": 1511,
+    "news_dropped_today": 12690
   },
   "book_momentum": {
     "live_count": 8,
