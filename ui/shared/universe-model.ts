@@ -4,7 +4,6 @@ export const UNIVERSE_URL = 'https://finviz.com/screener/stocks?f=cap_midover%2C
 export const MODEL_SCHEMA = 'universe-event-model/v1' as const
 export const MODEL_CLIENT_VERSION = 'favorable-engine/v3'
 export const MODEL_PRICE_REFRESH_MS = 15_000
-export const MODEL_REFRESH_MS = 5 * 60_000
 export const MODEL_SIGNALS = [
   { id: 'results', label: 'Results', rule: 'Material earnings, revenue or margin results', types: ['earnings_revenue_margin'] },
   { id: 'guidance', label: 'Guidance', rule: 'Material guidance or business outlook change', types: ['guidance_change'] },
