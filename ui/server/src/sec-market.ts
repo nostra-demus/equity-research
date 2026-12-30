@@ -1,4 +1,4 @@
-import { createSecStore, type Sec, type SecDeps } from './sec-store'
+import { createSourceStore, type Source, type SourceDeps } from './source-store'
 import { zipTable } from './zip-lines'
 
 // Two things the SEC knows about every US-listed share and no company files itself: how many of its shares the large
@@ -173,7 +173,7 @@ export async function marketLines(shares: Map<string, Share>, funds: SecMarket['
   return lines
 }
 
-async function collect(sec: Sec, now: number, last: SecMarket | null): Promise<SecMarket> {
+async function collect(sec: Source, now: number, last: SecMarket | null): Promise<SecMarket> {
   const files = closeFiles(await sec.text(CLOSES_PAGE), now)
   // A year is 23 files, or a few less while the newest are late.
   if (files.length < 20) throw new Error('The SEC page lists less than a year of files.')
@@ -204,6 +204,6 @@ export function isSecMarket(value: unknown): value is SecMarket {
     && record(m!.lines) && Object.values(m!.lines).every((l) => record(l) && close(l.last) && Array.isArray(l.year_ago) && l.year_ago.every(close) && amount(l.split) && (l.funds === undefined || amount(l.funds)))
 }
 
-export const createSecMarket = (file: string, deps: SecDeps = {}) => createSecStore<SecMarket>(file, {
+export const createSecMarket = (file: string, deps: SourceDeps = {}) => createSourceStore<SecMarket>(file, {
   every: EVERY, retry: RETRY, valid: isSecMarket, size: (m) => Object.values(m.lines).filter((l) => l.year_ago.length).length, collect,
 }, deps)

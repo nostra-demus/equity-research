@@ -1,5 +1,5 @@
 import type { ScreenFiling } from '../../shared/theme-screen'
-import { createSecStore, type Sec, type SecDeps } from './sec-store'
+import { createSourceStore, type Source, type SourceDeps } from './source-store'
 
 // What listed companies report about themselves, read from the SEC for the whole market at once. The SEC publishes one
 // free file per line of the accounts and per period ("frames"), so a day costs about a hundred requests and never one
@@ -164,7 +164,7 @@ export function isFilingFacts(value: unknown): value is FilingFacts {
 
 /** One line of one kind of accounts, in one currency. */
 type Named = { tag: string; unit?: string; taxonomy?: Taxonomy }
-async function readFrame(sec: Sec, { tag, unit, taxonomy }: Named, period: string): Promise<Map<number, Fact>> {
+async function readFrame(sec: Source, { tag, unit, taxonomy }: Named, period: string): Promise<Map<number, Fact>> {
   const raw = await sec.json(frameUrl(tag, period, unit, taxonomy))
   return raw === null ? new Map() : parseFrame(raw, tag, period, unit)
 }
@@ -173,7 +173,7 @@ type Put = (cik: number, end: string, write: (company: FilingCompany) => void) =
 /** One balance now and a year before, for every listed company that reports it. Newest quarter first, and only where the
  *  same company also reported the line a year before. Some give it once a year, so older quarters fill in the ones
  *  still missing. */
-async function yearOnYear(sec: Sec, line: Line, named: Named, latest: Quarter, quarters: number, tickers: Tickers, put: Put): Promise<void> {
+async function yearOnYear(sec: Source, line: Line, named: Named, latest: Quarter, quarters: number, tickers: Tickers, put: Put): Promise<void> {
   const frames = new Map<string, Map<number, Fact>>()
   const balance = async (q: Quarter) => {
     const period = onDay(q)
@@ -205,7 +205,7 @@ function gather(tickers: Tickers) {
   return { found, put }
 }
 
-async function collect(sec: Sec, now: number): Promise<FilingFacts> {
+async function collect(sec: Source, now: number): Promise<FilingFacts> {
   const tickers = parseTickers(await sec.json(SEC_TICKERS_URL))
   const latest = latestFiledQuarter(now)
   const { found, put } = gather(tickers)
@@ -233,7 +233,7 @@ async function collect(sec: Sec, now: number): Promise<FilingFacts> {
   }
   return { version: 2, retrieved_at: new Date(now).toISOString(), ...found }
 }
-export const createFilingFacts = (file: string, deps: SecDeps = {}) => createSecStore<FilingFacts>(file, {
+export const createFilingFacts = (file: string, deps: SourceDeps = {}) => createSourceStore<FilingFacts>(file, {
   every: DAY_MS, retry: RETRY_MS, valid: isFilingFacts, size: (f) => Object.values(f.companies).filter((c) => c.accounts).length, collect,
 }, deps)
 
@@ -247,7 +247,7 @@ const FOREIGN: Omit<Named, 'tag'>[] = [
 const IFRS_TAGS = { order_book: 'TransactionPriceAllocatedToRemainingPerformanceObligations', plant: 'PropertyPlantAndEquipment' } as const
 /** A year's report is out four months after the year. Until then the one before it stands. */
 const YEARLY_QUARTERS = 5
-async function collectForeign(sec: Sec, now: number): Promise<FilingFacts> {
+async function collectForeign(sec: Source, now: number): Promise<FilingFacts> {
   const tickers = parseTickers(await sec.json(SEC_TICKERS_URL))
   const { found, put } = gather(tickers)
   for (const named of FOREIGN) for (const line of Object.keys(TAGS) as Line[]) {
@@ -255,7 +255,7 @@ async function collectForeign(sec: Sec, now: number): Promise<FilingFacts> {
   }
   return { version: 2, retrieved_at: new Date(now).toISOString(), ...found }
 }
-export const createForeignFilings = (file: string, deps: SecDeps = {}) => createSecStore<FilingFacts>(file, {
+export const createForeignFilings = (file: string, deps: SourceDeps = {}) => createSourceStore<FilingFacts>(file, {
   every: 7 * DAY_MS, retry: 6 * RETRY_MS, valid: isFilingFacts, size: (f) => Object.keys(f.companies).length, collect: collectForeign,
 }, deps)
 /** One set of facts from both. What a company files in dollars every quarter goes before what it files once a year. */

@@ -2,7 +2,7 @@
 // that agree, from one, from two that differ, from a read that is old, or not at all. It is counted from the sources
 // that travel with every number, so it is as current as the numbers themselves.
 
-import type { ScreenCompany, Sourced } from '../../../shared/theme-screen'
+import type { ScreenCompany, SourceId, Sourced } from '../../../shared/theme-screen'
 import { money, percent, signed, times } from './themeScreen'
 
 export type DataState = 'agree' | 'one' | 'differ' | 'old' | 'missing'
@@ -23,15 +23,17 @@ export const CHECKS: Check[] = [
 ]
 
 const DAY = 86_400_000
-/** Prices are read every day. Companies and funds report every three months, and have about forty days to do it. */
-const OLD_AFTER = { finviz: 7 * DAY, closes: 7 * DAY, filing: 200 * DAY, funds: 200 * DAY }
+/** Prices are read every day. Companies and funds report every three months, and have about forty days to do it. The
+ *  Taiwan exchange gives prices and reports both, and closes for up to ten days at Lunar New Year. */
+const OLD_AFTER = { finviz: 7 * DAY, closes: 7 * DAY, filing: 200 * DAY, funds: 200 * DAY, twse: 200 * DAY }
+const oldAfter = (from: SourceId, key: Sourced) => (from === 'twse' && (key === 'size' || key === 'earnings') ? 14 * DAY : OLD_AFTER[from])
 export function dataState(c: ScreenCompany, check: Check, now = Date.now()): DataState {
   // A company that loses money has no price to earnings, and that is an answer.
   if (check.key === 'earnings' && c.loss_making) return 'one'
   const source = c.sources[check.key]
   if (check.value(c) === null || !source) return 'missing'
   if (source.agrees === false) return 'differ'
-  if (now - Date.parse(source.at) > OLD_AFTER[source.from]) return 'old'
+  if (now - Date.parse(source.at) > oldAfter(source.from, check.key)) return 'old'
   return source.agrees ? 'agree' : 'one'
 }
 export type Counted = { check: Check; of: Record<DataState, ScreenCompany[]> }

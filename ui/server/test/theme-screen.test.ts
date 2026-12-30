@@ -15,7 +15,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import Fastify from 'fastify'
-import { buildThemeScreen, companyFacts, parseScreenMap, registerThemeScreen, sameCompany, undercutTickers, type ScreenMap, type ScreenRow, type ScreenUniverse } from '../src/theme-screen'
+import { buildThemeScreen, companyFacts, parseScreenMap, registerThemeScreen, sameCompany, undercutTickers, type HomeCompany, type ScreenMap, type ScreenRow, type ScreenUniverse } from '../src/theme-screen'
 import { isThemeScreenRead } from '../../shared/theme-screen'
 import type { ModelEvent, ModelRow } from '../../shared/universe-model'
 import type { InvestorTheme } from '../../shared/theme-board'
@@ -220,6 +220,25 @@ const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => b
   const twins = [company('AAA', 'Alpha Inc', 'Semiconductors', { ...nv, averageVolume: 9 }), company('AAB', 'Alpha Inc', 'Semiconductors', nv)]
   assert.deepEqual([seen({}, nv, twins).sources.owners!.other, seen({}, nv, twins).sources.price!.other], [undefined, 9.9])
 }
+// 5b. A company listed only at home stands beside the US-listed ones, with what its exchange publishes and no more.
+{
+  const home = (ticker: string, name: string, more: Partial<HomeCompany> = {}): HomeCompany => ({ ticker, name, industry: 'Electronic Components', country: 'Taiwan', exchange: 'TWSE', sources: { size: { from: 'twse', at: '2026-12-29' } }, market_cap_musd: 97_000, sales_musd: 230_000,
+    sales_growth_pct: 41.4, return_pct: 9.3, return_basis: 'capital', gross_margin_pct: 6.1, trailing_pe: 13.5, loss_making: false, net_margin_pct: 2.4, price_to_sales: 0.4, ...more })
+  const rows = [company('APH', 'Amphenol Corp', 'Electronic Components', { marketCap: 160_000, PS: 8, forwardPE: 30 }), company('TSM', 'Taiwan Semiconductor Manufacturing ADR', 'Semiconductors', { marketCap: 1_600_000 }, { country: 'Taiwan' })]
+  const facts = companyFacts(rows, null, Date.parse(AT), null, [home('2317.TW', 'Hon Hai'), home('2330.TW', 'TSMC', { industry: 'Semiconductors', us_ticker: 'TSM' }), home('2303.TW', 'UMC', { industry: 'Semiconductors', us_ticker: 'UMC' })])
+  assert.equal(facts.get('2330.TW'), facts.get('TSM'), 'a company in both lists is there once, and either ticker finds it')
+  assert.ok(facts.has('2303.TW'), 'its US line is not in the list, so the home one stands')
+  const hon = facts.get('2317.TW')!
+  assert.deepEqual([hon.sales_rank, hon.industry_size, facts.get('APH')!.sales_rank], [1, 2, 2], 'one industry, ranked across markets')
+  assert.deepEqual([hon.covered, hon.trailing_pe, hon.forward_pe, hon.pe_vs_peers_pct, hon.red_flags, hon.price_change_1y_pct], [true, 13.5, null, null, null, null], 'what its exchange does not publish is not known')
+  const grid = map([{ side: 'beneficiary', sub_sector: 'Grid makers', industries: ['Electronic Components'], where: { countries: ['Taiwan'] } }, { side: 'harmed', sub_sector: 'Power users', industries: ['Copper'] }, { side: 'beneficiary', sub_sector: 'Start-ups', none_listed: 'Private' }])
+  const named = (exchange: string, ticker = '2317') => theme({ companies: [{ name: 'Foxconn', ticker, exchange, side: 'beneficiary', sector: 'Industrials', sub_sector: 'Grid makers' }] as unknown as InvestorTheme['companies'] })
+  for (const [exchange, ticker] of [['TWSE', '2317'], ['Taiwan', '2317.TW']]) {
+    const built = buildThemeScreen(named(exchange, ticker), grid, facts)!
+    assert.deepEqual(built.companies.map((c) => [c.ticker, c.named, c.covered]), [['2317.TW', true, true]], 'a company the sources name by its home code is the one with numbers')
+  }
+  assert.deepEqual(buildThemeScreen(named('TSE'), grid, facts)!.companies.map((c) => [c.ticker, c.covered]), [['2317.TW', true], ['2317', false]], 'the same number in Tokyo is another company')
+}
 
 // 6. The route, on a repository of its own so a refreshed board never changes this test.
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'theme-screen-'))
@@ -235,7 +254,8 @@ try {
   let failed: ScreenUniverse['failed'] = null
   let reads = 0
   const app = Fastify()
-  registerThemeScreen(app, { repoRoot: root, universe: async () => { reads++; return { rows, news_days: 90, failed } }, filings: async () => null })
+  const alone = { ticker: '2317.TW', name: 'Hon Hai', industry: 'Copper', country: 'Taiwan', exchange: 'TWSE', sources: {}, market_cap_musd: 97_000 } as unknown as HomeCompany
+  registerThemeScreen(app, { repoRoot: root, universe: async () => { reads++; return { rows, news_days: 90, failed } }, filings: async () => null, home: { Taiwan: async () => ({ companies: [alone] }), Japan: async () => null } })
   const ask = async (query: string) => { const r = await app.inject({ url: `/api/swarm/theme-screen?${query}` }); return { status: r.statusCode, body: r.json() } }
   const here = `swarm=screener&theme=${first.theme_id}`
   assert.equal((await ask(`swarm=commodity&theme=${first.theme_id}`)).status, 404, 'a swarm that maps no companies has no screen')
@@ -244,7 +264,7 @@ try {
   put('screener/themes/screen_map.json', '{ not json')
   assert.equal((await ask(here)).body.state, 'invalid')
   put('screener/themes/screen_map.json', good)
-  assert.deepEqual((await ask(here)).body, { state: 'loading' }, 'no company collected yet is not an empty theme')
+  assert.deepEqual((await ask(here)).body, { state: 'loading' }, 'no company collected yet is not an empty theme, and Taiwan alone is not the list')
   failed = { retry_at: AT }
   assert.deepEqual((await ask(here)).body, { state: 'unavailable', retry_at: AT }, 'a collection that failed is not still loading'); assert.ok(isThemeScreenRead((await ask(here)).body))
   failed = null
@@ -253,6 +273,7 @@ try {
   const [ok, again] = await Promise.all([ask(here), ask(here)])
   assert.equal(ok.body.state, 'ok'); assert.ok(isThemeScreenRead(ok.body)); assert.deepEqual(again.body, ok.body)
   assert.equal(reads, before + 1, 'readers at the same moment share one join')
+  assert.deepEqual(ok.body.scope.home, ['Taiwan'], 'a market not read yet is not claimed')
   assert.equal(ok.body.scope.newest, AT); assert.equal(ok.body.news_days, 90); assert.equal(ok.body.companies.find((c: any) => c.ticker === 'FCX').groups.length, first.sectors.length)
   // The browser refuses a shape it does not know.
   const bent = structuredClone(ok.body); bent.companies[0].groups = [99]; assert.equal(isThemeScreenRead(bent), false)

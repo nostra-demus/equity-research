@@ -63,6 +63,13 @@ export type ScreenRow = ModelRow & { window: WindowNews | null }
 /** `failed` is set only when nothing was collected yet and the collector is waiting to try again. */
 export interface ScreenUniverse { rows: ScreenRow[]; news_days: number | null; failed: { retry_at: string | null } | null }
 
+/** A company listed only outside the US, in the numbers its home exchange publishes (taiwan-facts.ts). The rest of what
+ *  the screen measures has no free source there, and is shown as not known. */
+export type HomeCompany = Pick<ScreenCompany, 'ticker' | 'name' | 'industry' | 'country' | 'exchange' | 'sources' | 'sales_musd' | 'sales_growth_pct' | 'return_pct' | 'return_basis' | 'gross_margin_pct' | 'trailing_pe' | 'loss_making'>
+  & { market_cap_musd: number; net_margin_pct: number | null; price_to_sales: number | null
+    /** Its ticker in the US, where it trades there too. That line is the company then, with more numbers behind it. */
+    us_ticker?: string }
+
 type Facts = Omit<ScreenCompany, 'groups' | 'named' | 'ai_undercut'> & { debt_to_equity: number | null; net_margin_pct: number | null; price_to_sales: number | null }
 
 /** One field of a company, from the newest table that carries it. */
@@ -117,7 +124,7 @@ function middle(values: number[]): number | null {
 
 /** The measured facts for every covered company. Industry rank and the peers' middle P/E need the whole list,
  *  so they are worked out here once and not per theme. */
-export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now = Date.now(), market: SecMarket | null = null): Map<string, Facts> {
+export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now = Date.now(), market: SecMarket | null = null, home: HomeCompany[] = []): Map<string, Facts> {
   // Two share classes of one company (GOOG and GOOGL) are one company. The more traded line stands for both,
   // and either ticker finds it.
   const issuers = new Map<string, ScreenRow[]>()
@@ -128,7 +135,7 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
   }
   const traded = (row: ModelRow) => (field(row.finviz, 'numbers', 'averageVolume') as number | null) ?? 0
   const lines = [...issuers.values()].map((group) => ({ row: [...group].sort((a, b) => traded(b) - traded(a) || a.ticker.localeCompare(b.ticker))[0], group }))
-  const base = lines.map(({ row, group }) => {
+  const listed = lines.map(({ row, group }) => {
     const n = (key: string) => field(row.finviz, 'numbers', key) as number | null
     const t = (key: string) => { const v = field(row.finviz, 'text', key); return typeof v === 'string' && v.trim() ? v.trim() : null }
     const industry = t('industry')
@@ -211,6 +218,11 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
     }
     return { tickers: group.map((r) => r.ticker), industry, sales, facts }
   })
+  // A company in both lists is there once, as its US line, and its home ticker finds that one.
+  const inUs = new Map(listed.flatMap((b) => b.tickers.map((ticker) => [ticker, b] as const)))
+  for (const c of home) if (c.us_ticker) inUs.get(c.us_ticker)?.tickers.push(c.ticker)
+  const base = [...listed, ...home.filter((c) => !c.us_ticker || !inUs.has(c.us_ticker)).map(({ us_ticker: _us, ...c }) =>
+    ({ tickers: [c.ticker], industry: c.industry, sales: c.sales_musd, facts: { ...NOTHING, ...c, index: null, covered: true, debt_to_equity: null } satisfies Facts as Facts }))]
   const industries = new Map<string, typeof base>()
   for (const b of base) if (b.industry) industries.set(b.industry, [...(industries.get(b.industry) ?? []), b])
   for (const members of industries.values()) {
@@ -268,10 +280,12 @@ export function buildThemeScreen(theme: InvestorTheme, map: ScreenMap, facts: Ma
     const side = c.side === 'harmed' ? 'harmed' : 'beneficiary'
     const sector = c.sector ?? null
     let place = at >= 0 ? at : groups.findIndex((g) => g.sector === sector && g.side === side)
+    // A Taiwanese code is one company's for good, and ours carry the market in the ticker, so nothing else can share it.
+    const taiwan = facts.get(`${c.ticker.replace(/\.TW$/i, '')}.TW`)
     const known = facts.get(c.ticker)
     // One ticker on a US exchange is one company at a time. Where even the names do not meet (a company that was
     // renamed), its place in this same theme settles it: a second copy without numbers would pass every step.
-    const f = known && isUsListing(c.exchange) && (sameCompany(c.name, known.name) || firstWord(c.name) === firstWord(known.name) || found.has(known.ticker)) ? known : null
+    const f = isTaiwan(c.exchange) ? taiwan ?? null : known && isUsListing(c.exchange) && (sameCompany(c.name, known.name) || firstWord(c.name) === firstWord(known.name) || found.has(known.ticker)) ? known : null
     if (f) named.add(f.ticker)
     if (place < 0) {
       // The sources name a company in a sector the board has no row for. It keeps the place another row gave it;
@@ -297,6 +311,7 @@ export function buildThemeScreen(theme: InvestorTheme, map: ScreenMap, facts: Ma
   return { groups: groups.map(({ members: _m, ai: _a, ...g }) => g), companies }
 }
 const firstWord = (name: string) => plain(name.split(/[\s(]/)[0])
+const isTaiwan = (exchange: string | null | undefined) => /^(twse|taiwan)/i.test(exchange ?? '')
 const isUsListing = (exchange: string | null | undefined) => /^(nasdaq|nyse|amex|cboe)/i.test(exchange ?? '')
 const NOTHING = { sources: {}, filing: null, market_cap_musd: null, sales_musd: null, return_pct: null, return_basis: 'capital' as const, gross_margin_pct: null, sales_rank: null, sales_share_pct: null, industry_size: null, forward_pe: null, trailing_pe: null,
   loss_making: false, pe_vs_peers_pct: null, peer_pe: null, sales_growth_pct: null, sales_growth_5y_pct: null, order_book: null, plant: null, insider_own_pct: null, insider_change_pct: null,
@@ -317,6 +332,8 @@ export function registerThemeScreen(app: FastifyInstance, deps: {
   universe: () => Promise<ScreenUniverse>
   filings: () => Promise<FilingFacts | null>
   market?: () => Promise<SecMarket | null>
+  /** The markets read at home, by name, each with its companies. null: not read yet. */
+  home?: Record<string, () => Promise<{ companies: HomeCompany[] } | null>>
   repoRoot?: string
 }) {
   const repoRoot = deps.repoRoot ?? REPO_ROOT
@@ -324,9 +341,11 @@ export function registerThemeScreen(app: FastifyInstance, deps: {
   let kept: { at: number; facts: Map<string, Facts>; scope: Extract<ThemeScreenRead, { state: 'ok' }>['scope']; filings_end: string | null; news_days: number | null; failed: ScreenUniverse['failed'] } | null = null
   let pending: Promise<void> | null = null
   const refresh = async () => {
-    const [universe, filings, market] = await Promise.all([deps.universe(), deps.filings(), deps.market?.() ?? null])
+    const [universe, filings, market, home] = await Promise.all([deps.universe(), deps.filings(), deps.market?.() ?? null,
+      Promise.all(Object.entries(deps.home ?? {}).map(async ([name, read]) => ({ name, companies: (await read())?.companies ?? null })))])
     const times = universe.rows.flatMap((r) => Object.values(r.finviz ?? {}).flatMap((v) => (v ? [v.retrieved_at] : []))).sort()
-    kept = { at: Date.now(), facts: companyFacts(universe.rows, filings, Date.now(), market), scope: { total: universe.rows.length, oldest: times[0] ?? null, newest: times[times.length - 1] ?? null },
+    kept = { at: Date.now(), facts: companyFacts(universe.rows, filings, Date.now(), market, home.flatMap((m) => m.companies ?? [])),
+      scope: { total: universe.rows.length, home: home.flatMap((m) => (m.companies ? [m.name] : [])), oldest: times[0] ?? null, newest: times[times.length - 1] ?? null },
       filings_end: filings?.newest_end ?? null, news_days: universe.news_days, failed: universe.failed }
   }
   app.get<{ Querystring: { swarm?: string; theme?: string } }>('/api/swarm/theme-screen', { config: { rateLimit: { max: 240, timeWindow: '1 minute' } } }, async (req, reply) => {
@@ -340,8 +359,9 @@ export function registerThemeScreen(app: FastifyInstance, deps: {
     if (file.kind === 'error') return { state: 'invalid', errors: [file.message] } satisfies ThemeScreenRead
     const parsed = parseScreenMap(file.value)
     if (!parsed.ok) return { state: 'invalid', errors: parsed.errors } satisfies ThemeScreenRead
-    if (!kept?.facts.size || Date.now() - kept.at > 60_000) await (pending ??= refresh().finally(() => { pending = null }))
-    if (!kept?.facts.size) return (kept?.failed ? { state: 'unavailable', retry_at: kept.failed.retry_at } : { state: 'loading' }) satisfies ThemeScreenRead
+    // Without the US list there is no screen: a home market alone would look like all there is.
+    if (!kept?.scope.total || Date.now() - kept.at > 60_000) await (pending ??= refresh().finally(() => { pending = null }))
+    if (!kept?.scope.total) return (kept?.failed ? { state: 'unavailable', retry_at: kept.failed.retry_at } : { state: 'loading' }) satisfies ThemeScreenRead
     const built = buildThemeScreen(theme, parsed.map, kept.facts)
     if (!built) return { state: 'unmapped' } satisfies ThemeScreenRead
     const undercut = undercutTickers(board.board, parsed.map, kept.facts)
