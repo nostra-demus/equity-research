@@ -429,6 +429,8 @@ assert.equal(levelWords(stepOf('valuation'), 22), '22× or less')
   const mixed = co('MIX', { more: { from: 'finviz', at: '2026-12-28', values: { debt: 0.5, cash_yield: 5 }, read: { debt: '2026-12-30', cash_yield: '2026-12-28' } } })
   assert.deepEqual(answersFor(mixed, settings).slice(-3).map((a) => a.source), ['Finviz, read 28 Dec, period not given', 'Finviz, read 30 Dec', undefined]); assert.deepEqual([sourcesOf(stepOf('debt'), [vrt, mixed]), sourcesOf(stepOf('cash_yield'), [vrt, mixed]), sourcesOf(stepOf('moat'), [vrt])], [[{ from: 'finviz', n: 2, first: '2026-12-30', last: '2026-12-30' }], [{ from: 'finviz', n: 2, first: '2026-12-28', last: '2026-12-30' }], []])
   assert.deepEqual([tooOld(stepOf('below_high'), [vrt, mixed]), tooOld(stepOf('debt'), [vrt])], [{ n: 1, day: '2026-12-11' }, null])
+  const closes = co('NEW', { more: { from: 'filing', by: { below_high: 'closes' }, at: '2026-09-30', values: { debt: 0.5, below_high: 31.4 }, read: { below_high: '2026-12-14' } } })
+  const card = answersFor(closes, settings).find((a) => a.id === 'below_high')!; assert.deepEqual([card.verdict, card.text, card.source], ['pass', '31% · past 52 weeks', 'SEC prices, 14 Dec'], 'its own source beside the filing’s')
   const high = (list: ScreenCompany[]) => stage(runFunnel(list, groups, freshPicks(groups), settings), 'below_high')
   assert.deepEqual([high([vrt]).note, high([vrt, mixed]).note, high([mixed]).note], ['past 52 weeks · all too old to use', 'past 52 weeks · 1 too old to use', 'past 52 weeks'], 'the closed row says it too'); assert.equal(high([vrt]).unknown, 1)
 }

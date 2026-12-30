@@ -9,7 +9,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { CLOSES_PAGE, FUNDS_PAGE, closeFiles, createSecMarket, fundsFile, isSecMarket, secDate, splitIn, recentClose } from '../src/sec-market'
+import { CLOSES_PAGE, FUNDS_PAGE, closeFiles, createSecMarket, fundsFile, isSecMarket, marketLines, secDate, splitIn, recentClose, type Share } from '../src/sec-market'
 import { zipLines, zipTable } from '../src/zip-lines'
 import { zip } from './zip-file'
 
@@ -99,6 +99,15 @@ try {
   assert.deepEqual([HALF.split, HALF.funds], [2, undefined], 'shares counted before a split are not today’s shares')
   assert.equal(value.lines.NOPX, undefined)
   assert.deepEqual([value.lines.ONCO.ads, value.lines.CERT.ads, AAPL.ads], [true, true, undefined], 'a certificate, by the title the funds give it or by its name in the list of closes')
+  { // The highest close of the year to the newest one: not where two weeks of it are missing, or a jump can be a split.
+    const day = (iso: string) => Date.parse(iso) / DAY; const at = Date.parse('2026-12-30T00:00:00Z')
+    const share = (price: (d: number) => number | null): Share => { const days = Array.from({ length: 380 }, (_, i) => day('2025-11-28') + i).filter((d) => price(d) !== null); return { symbol: 'X', name: 'X INC', seen: days[days.length - 1], days, prices: days.map((d) => price(d)!) } }
+    const high = async (price: (d: number) => number | null) => (await marketLines(new Map([['1', share(price)]]), null, at)).X.high
+    const peak = day('2026-05-05'); const flat = (d: number) => (d === peak ? 120 : d < day('2025-12-10') ? 130 : 100)
+    assert.deepEqual(await high(flat), ['2026-05-05', 120], 'what was higher before the year does not count')
+    assert.deepEqual(await high((d) => (d >= peak && d < peak + 10 ? null : flat(d))), ['2026-12-12', 100], 'a few days without a close'); assert.equal(await high((d) => (d >= peak && d < peak + 20 ? null : flat(d))), undefined, 'a higher one can be among them')
+    assert.equal(await high((d) => (d > peak ? 60 : 120)), undefined, 'half the price can be a split')
+  }
   // The change over a year from these files alone: only where nothing in between looks like a split.
   assert.deepEqual([XOM.before, XOM.jump, NVDA.before, HALF.before, HALF.jump, DUP.before], [['2025-11-28', 100], undefined, undefined, undefined, '2026-11-06', undefined])
   assert.deepEqual(fs.readdirSync(os.tmpdir()).filter((d) => /^sec-[A-Za-z0-9]{6}$/.test(d)), [], 'the downloads are gone')

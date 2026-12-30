@@ -169,7 +169,7 @@ const ADDED: Step[] = [
     { measure: 'What the funds that report to the SEC hold, those with $100m or more', source: 'The funds’ quarterly reports to the SEC, on the shares in the company’s filing', gap: 'The two counts of its shares do not fit together' }, { sourced: { key: 'owners', field: 'institutions_own_pct' } }),
   added('Market view', 'short', 'Short interest', 'of the free float', 5, level('≤', '%', more('short'), axis('%', 0, 30, 1.5, [0, 10, 20, 30]), { min: 0 }), percent, { measure: 'Shares sold short ÷ shares that trade freely' }),
   added('Market view', 'target', 'Analysts’ price target', 'against the price last read', 15, level('≥', '%', more('target'), axis('%', -20, 80, 5, [-20, 0, 20, 40, 60, 80])), (v) => signed(v), { measure: 'The average target of the analysts who follow it', against: 'The share price on the day it was read' }),
-  added('Market view', 'below_high', 'Below its high', 'past 52 weeks', 20, level('≥', '%', more('below_high'), axis('%', 0, 80, 4, [0, 20, 40, 60, 80]), { min: 0 }), percent, { measure: 'How far the share price is under its highest price', gap: 'No number, or one read more than two days ago, which is too old for a price' }),
+  added('Market view', 'below_high', 'Below its high', 'past 52 weeks', 20, level('≥', '%', more('below_high'), axis('%', 0, 80, 4, [0, 20, 40, 60, 80]), { min: 0 }), percent, { measure: 'How far the newest close is under the highest one of the 52 weeks to it', source: 'The closing prices in the SEC’s files. The newest is two to six weeks old', gap: 'A jump in its price that can be a split, or too few closes in those files' }),
   { id: 'legal', group: 'News', label: 'Lawsuits and regulators', basis: 'past 90 days', usual: 0, on: false, kinds: NEWS_KINDS,
     rule: { measure: 'Important bad reports on lawsuits, investigations and regulators. A new rule for its industry counts too, so a report here is a risk, not proof of wrongdoing', source: 'Our news archive', gap: 'No important news on the company, or a report that does not say if it is good or bad for it' },
     test: (c) => badNews(c.legal, c), show: (c) => badCount(c.legal, c) },
@@ -477,7 +477,7 @@ function sourceOf(step: Step, c: ScreenCompany): Pick<ScreenSource, 'from' | 'at
   if (!step.level || step.level.at(c) === null) return null
   const filed = step.id === 'orders' ? c.order_book : step.id === 'capacity' ? c.plant : null
   if (filed) return { from: 'filing', at: filed.end }
-  if (MORE.has(step.id)) return c.more && { from: c.more.from, at: c.more.read?.[step.id as MoreId] ?? c.more.at }
+  if (MORE.has(step.id)) return c.more && { from: c.more.by?.[step.id as MoreId] ?? c.more.from, at: c.more.read?.[step.id as MoreId] ?? c.more.at }
   const key = step.sourced?.key ?? step.from
   return key ? c.sources[key] ?? null : null
 }

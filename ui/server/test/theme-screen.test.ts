@@ -245,6 +245,8 @@ const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => b
     const f = at(full)
     assert.deepEqual(f.more, { from: 'filing', at: '2025-12-31', values: { operating_margin: 20, debt: 0.75, cash_yield: 4, dividend: 2 }, read: { operating_margin: '2026-09-30', debt: '2026-09-30', cash_yield: '2025-12-31', dividend: '2025-12-31' } })
     assert.deepEqual([f.debt_to_equity, f.sales_growth_5y_pct, f.sources.growth5, f.price_change_1y_pct, f.sources.price], [0.75, 13.7, { from: 'filing', at: '2025-12-31' }, 30, { from: 'closes', at: '2026-12-10' }])
+    const low = at(full, { high: ['2026-03-02', 26] }).more!; assert.deepEqual([low.from, low.by, low.values.below_high, low.read!.below_high], ['filing', { below_high: 'closes' }, 25, '2026-12-10'], 'under its highest close, by the SEC’s prices')
+    assert.equal(at(full, { last: ['2026-11-09', 19.5], high: ['2026-03-02', 26] }).more!.values.below_high, undefined, 'the newest close is too old')
     assert.deepEqual(at(full, {}, 'Financial').more?.values, { dividend: 2 }, 'a bank’s debt and cash say nothing')
     const each = { ...full, year: { end: '2025-12-31', per_share: 0.39 } }
     assert.deepEqual([at(each), at(each, { jump: '2025-12-20' }), at(each, { jump: '2026-08-02' })].map((x) => x.more?.values.dividend), [2, 2, undefined], 'the dividend of one share against the price of one, and none after a split')
