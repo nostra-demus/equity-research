@@ -73,8 +73,8 @@ export interface ScreenCompany {
   country: string | null
   /** As its source names it ("NYSE", "NASD"). null = the source gives none. */
   exchange: string | null
-  /** The stock indexes it is in, in the provider's words. null: not read yet, or in none. */
-  index: string | null
+  /** Run from the US, wherever its seat is (Eaton has its in Ireland). */
+  american?: true
   /** Places in `groups` this company belongs to. Never empty. */
   groups: number[]
   /** A source on the board names this company. */
@@ -140,8 +140,10 @@ export type ThemeScreenRead =
       /** What the numbers cover, and how old they are. `total`: the US-listed companies. `home`: the other markets that are
        *  read, with how many companies each gave. null: not read yet, so nobody from there is here. `reading`: only while
        *  a market was never read in full or its last read fell short, with what is being read now or when the next try is. */
-      /** `stopped`: Finviz bars programs, so its numbers are the last ones read and stay as they are. */
-      scope: { total: number; home: { market: string; companies: number | null; reading?: { step: string | null; failed: boolean; retry_at: string | null } }[]; oldest: string | null; newest: string | null; stopped?: true }
+      /** `stopped`: Finviz bars programs, so nothing new comes from there. `listed`: the US companies come from the SEC's files,
+       *  read on that day. `no_industry` of them have a code there that can mean several industries, and `carried` are here, or
+       *  in their industry, only by the last list read at Finviz. */
+      scope: { total: number; home: { market: string; companies: number | null; reading?: { step: string | null; failed: boolean; retry_at: string | null } }[]; oldest: string | null; newest: string | null; stopped?: true; listed?: { at: string; no_industry: number; carried: number } }
       filings_end: string | null
       news: ScreenNewsRead
       /** The themes that say AI undercuts a kind of business, with the rows that say it. Behind every `ai_undercut`. */
@@ -194,11 +196,11 @@ export function isThemeScreenRead(value: unknown): value is ThemeScreenRead {
   if (r.state === 'unavailable') return textOrNull(r.retry_at)
   if (r.state === 'invalid') return Array.isArray(r.errors) && r.errors.every(text)
   if (r.state !== 'ok' || !text(r.theme_id) || !Array.isArray(r.groups) || !Array.isArray(r.companies)) return false
-  if (!r.scope || !Number.isInteger(r.scope.total) || !Array.isArray(r.scope.home) || !r.scope.home.every((h: any) => h && text(h.market) && (h.companies === null || Number.isInteger(h.companies)) && (h.reading === undefined || h.reading && textOrNull(h.reading.step) && typeof h.reading.failed === 'boolean' && textOrNull(h.reading.retry_at))) || r.scope.stopped !== undefined && r.scope.stopped !== true || !textOrNull(r.scope.oldest) || !textOrNull(r.scope.newest) || !textOrNull(r.filings_end) || !isNewsRead(r.news)
+  if (!r.scope || !Number.isInteger(r.scope.total) || !Array.isArray(r.scope.home) || !r.scope.home.every((h: any) => h && text(h.market) && (h.companies === null || Number.isInteger(h.companies)) && (h.reading === undefined || h.reading && textOrNull(h.reading.step) && typeof h.reading.failed === 'boolean' && textOrNull(h.reading.retry_at))) || r.scope.stopped !== undefined && r.scope.stopped !== true || r.scope.listed !== undefined && !(r.scope.listed && text(r.scope.listed.at) && Number.isInteger(r.scope.listed.no_industry) && Number.isInteger(r.scope.listed.carried)) || !textOrNull(r.scope.oldest) || !textOrNull(r.scope.newest) || !textOrNull(r.filings_end) || !isNewsRead(r.news)
     || !Array.isArray(r.undercut_by) || !r.undercut_by.every((u: any) => u && text(u.theme) && Array.isArray(u.rows) && u.rows.every(text))) return false
   const groups = r.groups.every((g: any) => g && ['beneficiary', 'harmed', 'supplier'].includes(g.side) && textOrNull(g.sector) && text(g.label)
     && (g.feeds === undefined || text(g.feeds)) && (g.none_listed === undefined || text(g.none_listed)) && (g.not_known === undefined || text(g.not_known)) && Array.isArray(g.industries) && g.industries.every(text))
-  return groups && r.companies.every((c: any) => c && text(c.ticker) && text(c.name) && textOrNull(c.industry) && textOrNull(c.country) && textOrNull(c.exchange) && textOrNull(c.index)
+  return groups && r.companies.every((c: any) => c && text(c.ticker) && text(c.name) && textOrNull(c.industry) && textOrNull(c.country) && textOrNull(c.exchange) && (c.american === undefined || c.american === true)
     && Array.isArray(c.groups) && c.groups.length > 0 && c.groups.every((i: unknown) => Number.isInteger(i) && (i as number) >= 0 && (i as number) < r.groups.length)
     && FLAGS.every((k) => typeof c[k] === 'boolean') && NUMBERS.every((k) => num(c[k])) && ['capital', 'equity'].includes(c.return_basis)
     && !!c.sources && SOURCED.every((k) => c.sources[k] === undefined || isSource(c.sources[k])) && (c.filing === null || !!c.filing && text(c.filing.end) && link(c.filing.url) && (c.filing.return_of === undefined || !!c.filing.return_of && [c.filing.return_of.income, c.filing.return_of.equity, c.filing.return_of.debt ?? 0].every(Number.isFinite)))

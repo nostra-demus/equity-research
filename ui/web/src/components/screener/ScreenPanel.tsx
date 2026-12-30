@@ -158,6 +158,7 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
   const undoKey = `screening.undo.${swarmId}`
   const markets = data.scope.home.flatMap((h) => (h.companies === null ? [] : [h.market]))
   const missing = data.scope.home.flatMap((h) => missingMarket(h) ?? [])
+  if (data.scope.listed?.no_industry) missing.push(`${count(data.scope.listed.no_industry)} US companies whose industry the SEC’s files leave open. They are in no sector`)
   const [settings, setSettingsState] = useState<Settings>(() => {
     const kept = readSettings(store.read(settingsKey))
     if (store.read(strictKey)) return kept
@@ -313,7 +314,7 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
           {!full && <Close onClose={() => setOpen(false)} />}
         </span>
       </header>
-      {data.scope.stopped && data.scope.newest && <p className="screen__stopped">US share prices come from the SEC’s files and are two to six weeks old. The list of US companies and their industries is the last one read from Finviz, on {dayMonth(data.scope.newest)}.</p>}
+      {data.scope.stopped && (data.scope.listed || data.scope.newest) && <p className="screen__stopped">US share prices come from the SEC’s files and are two to six weeks old.{data.scope.listed ? !!data.scope.listed.carried && ` ${count(data.scope.listed.carried)} US companies are listed, or put in their industry, by Finviz’s last list, because the SEC’s files leave that open.` : ` The list of US companies and their industries is the last one read from Finviz, on ${dayMonth(data.scope.newest!)}.`}</p>}
       {checking ? here.companies.length ? <ScreenData key={market ?? ''} companies={here.companies} /> : none : <div className="screen__body">
         <div className="screen__left">{funnel}</div>
         <div className="screen__right">
@@ -387,7 +388,7 @@ function LevelBox({ step, settings, setSettings, onOpen }: { step: Step; setting
 }
 
 /** What stands behind a step, in as few words as it takes: one fact a line. */
-const Facts = ({ rows }: { rows: [string, React.ReactNode][] }) => <dl className="screen__facts">{rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+const Facts = ({ rows }: { rows: [string, React.ReactNode][] }) => <dl className="screen__facts">{rows.map(([k, v], i) => <div key={i}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
 /** What the archive held: how far back, how much, and its newest report. */
 const newsRead = ({ state, days, reports, newest }: ScreenNewsRead) => (state === 'reading' || !newest ? NEWS_STATE[state === 'read' ? 'reading' : state]
   : `${state === 'read' ? '' : `${NEWS_STATE[state]}. `}${days} ${days === 1 ? 'day' : 'days'}, ${count(reports)} reports, the newest from ${new Date(newest).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}`)

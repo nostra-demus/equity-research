@@ -26,7 +26,7 @@ export function ModelGrid({ rows, allRows = rows, prices, priceError = false, pr
   const selectedRow = selection && allRows.find((row) => row.ticker === selection.ticker && row.company === selection.company)
   return <><div className="model__scroll" ref={gridScroll} tabIndex={0} aria-label="Company signals; scroll for more columns">
     <table className="model__grid">
-      <caption className="sr-only">Finviz universe ranked by favorable company signals, highest first. Each green signal counts once. A dash means company impact is unassessed or coverage is unavailable.</caption>
+      <caption className="sr-only">Universe ranked by favorable company signals, highest first. Each green signal counts once. A dash means company impact is unassessed or coverage is unavailable.</caption>
       <thead><tr><th scope="col">Company</th><th scope="col">Market price <small>USD</small></th>
         {MODEL_SIGNALS.map((signal) => <th scope="col" key={signal.id} title={signal.rule}>{signal.label}</th>)}
         <th scope="col" aria-sort="descending">Total ↓</th></tr></thead>
@@ -115,12 +115,12 @@ export function ModelView() {
     finally { setStartingEngine(false) }
   }
   return <section className="model" aria-label="Universe Model" data-holds-reload={page > 0 || undefined}>
-    <div className="model__heading"><div><h2>Model</h2><p>Market cap &gt; $2bn · average volume &gt; 50k</p></div>
-      <a href={UNIVERSE_URL} target="_blank" rel="noreferrer">Open Finviz universe ↗</a></div>
+    <div className="model__heading"><div><h2>Model</h2><p>Market cap &gt; $2bn{!read?.listed && ' · average volume > 50k'}</p></div>
+      {!read?.listed && <a href={UNIVERSE_URL} target="_blank" rel="noreferrer">Open Finviz universe ↗</a>}</div>
     <div className="model__status" role="status">
       <strong>{read?.rows.length ? `${read.rows.length.toLocaleString()} companies` : 'Loading companies…'}</strong>
       {read?.refreshing && <span>{read.refresh_phase === 'membership' ? 'Universe' : 'Finviz'} refreshing · {read.fetched.toLocaleString()}{read.refresh_total ? ` / ${read.refresh_total.toLocaleString()}` : ''} checked</span>}
-      {read?.complete && <span>{read.closed ? 'Universe last read' : read.stale ? 'Universe refresh due' : 'Universe updated'} · {date(read.completed_at)}</span>}
+      {read?.complete && <span>{read.listed ? 'Universe from SEC files' : read.closed ? 'Universe last read' : read.stale ? 'Universe refresh due' : 'Universe updated'} · {date(read.completed_at)}</span>}
       {!read?.complete && !!read?.rows.length && <span>Partial coverage</span>}
       <span>Prices · every {MODEL_PRICE_REFRESH_MS / 1000}s</span>
     </div>
@@ -132,13 +132,13 @@ export function ModelView() {
     </div>
     {read?.engine?.error && <p role="alert">{read.engine.error}</p>}
     {!!read?.rows.length && read.rows.every((row) => row.signals === null) && <p role="status">Event coverage unavailable · signals unscored.</p>}
-    {read?.closed && <p role="status">{read.error}</p>}
+    {read?.closed && read.error && <p role="status">{read.error}</p>}
     {failure && <div className="model__error" role="alert"><span>{failure}{(read?.error || read?.data?.error) && read?.next_refresh_at && ` Retry after ${date(read.next_refresh_at)}.`}</span>
       {read?.error?.startsWith('Model updated.') ? <button type="button" onClick={() => window.location.reload()}>Reload</button>
         : <button type="button" disabled={loading} onClick={() => void refresh()}>Retry</button>}</div>}
     {priceError && !!shown.length && <p role="status">Price feed unavailable{prices?.rows.some((row) => row.quote) ? ' · saved prices shown' : ''}.</p>}
     <details className="model__rules"><summary>Data & coverage</summary>
-      <p>{read?.closed ? 'The company list is the last one read from Finviz. Its prices and company data are hidden.' : 'Finviz universe and company data refresh in the background. Free Finviz prices are delayed.'} Visible prices use the existing CNBC feed every {MODEL_PRICE_REFRESH_MS / 1000}s, with its market timestamp and delivery status.</p>
+      <p>{read?.listed ? `The company list comes from the SEC’s files.${read.listed.carried ? ` ${read.listed.carried.toLocaleString()} companies are on it only by Finviz’s last list, or in their industry.` : ''}` : read?.closed ? 'The company list is the last one read from Finviz. Its prices and company data are hidden.' : 'Finviz universe and company data refresh in the background. Free Finviz prices are delayed.'} Visible prices use the existing CNBC feed every {MODEL_PRICE_REFRESH_MS / 1000}s, with its market timestamp and delivery status.</p>
       <p>Company data · {read?.closed ? 'not available' : read?.data ? `${read.data.captured.toLocaleString()} / ${read.data.expected.toLocaleString()} views collected${read.data.refreshing ? ' · collecting' : ''}` : 'awaiting collection'}{read?.closed ? '' : ' · hourly refresh target between price checks'}. Open a company for details.</p>
       {read?.data?.error && <p role="alert">{read.data.error}</p>}
       {!read?.complete && <p>Partial coverage · only retrieved companies are ranked.</p>}

@@ -8,6 +8,7 @@ import type { ListedPrice } from './market-price'
 import { isModelRead, MODEL_CLIENT_VERSION, MODEL_PRICE_REFRESH_MS, MODEL_REFRESH_MS, MODEL_SCHEMA, UNIVERSE_URL, type ModelPricesRead, type ModelRead, type ModelRow } from '../../shared/universe-model'
 import { createUniverseEventsReader } from './universe-events'
 import type { ScreenUniverse } from './theme-screen'
+import type { KnownCompany, UsList } from './sec-companies'
 import { readUniverseAssessments, registerUniverseEvidence } from './universe-evidence'
 import { getQuotes } from './news/equity-quote'
 import { providerDeployPending } from './deploy-barrier'
@@ -17,7 +18,8 @@ import { FINVIZ_VIEWS, FINVIZ_DETAIL_VIEWS, FINVIZ_PRICE_VIEWS, FINVIZ_DATA_REFR
 // collector ever asked, so the code that sent the requests is gone (the owner, 2026-12-30). What was read before stays
 // in the saved file and is not shown, because nothing found says that it may be (the owner, the same day): only who is on
 // the list leaves this file, with the day it was read. A test hands in `fetchPage`; the app never does.
-export const FINVIZ_CLOSED = 'Finviz does not let programs read its screener pages, so this app no longer does. Its saved numbers are not shown. The list of companies is the last one read there.'
+const CLOSED = 'Finviz does not let programs read its screener pages, so this app no longer does. Its saved numbers are not shown.'
+export const FINVIZ_CLOSED = `${CLOSED} The list of companies is the last one read there.`
 const PAGE_GAP_MS = 2_000
 const MAX_ROWS = 10_000
 const ERROR_BACKOFF_MS = 30 * 60_000
@@ -28,6 +30,12 @@ const ASIDE_MS = 6 * 60 * 60_000
 const PAGE_ASIDE_MS = 60 * 60_000
 /** A reader waits this long for the news. A re-read takes about a second; the first one after a start can take longer. */
 const NEWS_WAIT_MS = 5_000
+const knownAs = ({ company, finviz }: ModelRow): KnownCompany => {
+  const said = (key: string) => { for (const view of Object.values(finviz ?? {})) if (typeof view?.text[key] === 'string' && view.text[key]!.trim()) return view.text[key]!.trim(); return null }
+  return { company, industry: said('industry'), country: said('country'), exchange: said('exchange') }
+}
+/** The SEC's files change once a day at most. Putting the list together again takes a moment, so not on every request. */
+const LIST_KEPT_MS = 5 * 60_000
 
 async function writeJson(file: string, value: unknown) {
   const tmp = `${file}.${randomUUID()}.tmp`
@@ -434,14 +442,32 @@ export function createUniverseModel(file: string, deps: {
 export function registerUniverseModel(app: FastifyInstance, stateDir: string, root: string, archiveDir: string, deps: {
   quotes?: typeof getQuotes
   collector?: Parameters<typeof createUniverseModel>[1]
+  /** The companies from another source, which take the place of the collector's once they are there. */
+  list?: (known: Map<string, KnownCompany>) => Promise<UsList | null>
   engine?: Omit<Parameters<typeof createUniverseEngine>[1], 'universe'>
   canRun?: (req: FastifyRequest) => boolean
 } = {}) {
   registerUniverseEvidence(app, stateDir)
   const model = createUniverseModel(path.join(stateDir, 'universe-model.json'), deps.collector)
   const events = createUniverseEventsReader(root, archiveDir)
-  const current = async () => {
+  let list: UsList | null = null; let listedAt = 0
+  const listing = async (): Promise<ModelRead> => {
     const read = await model.read()
+    if (deps.list && Date.now() - listedAt > LIST_KEPT_MS) {
+      try {
+        const next = await deps.list(new Map(read.rows.map((row) => [row.ticker, knownAs(row)]))) ?? list
+        if (next && next.at !== list?.at) console.log(`[universe] ${next.rows.length} companies from the SEC's files, ${next.no_industry} without an industry, ${next.carried} by the last list. The SEC's code means another industry for: ${next.unlike.join(' ') || 'none'}`)
+        list = next
+      }
+      catch (error) { console.warn(`[universe] the SEC's list could not be put together: ${error instanceof Error ? error.message : String(error)}`) }
+      listedAt = Date.now()
+    }
+    if (!list) return read
+    return { schema_version: MODEL_SCHEMA, source_url: UNIVERSE_URL, rows: list.rows, total: list.rows.length, complete: true, refreshing: false, fetched: list.rows.length, listed: { no_industry: list.no_industry, carried: list.carried },
+      started_at: list.at, completed_at: list.at, next_refresh_at: null, closed: true, stale: false, error: null, events: null, data: { captured: 0, expected: 0, refreshing: false, error: CLOSED } }
+  }
+  const current = async () => {
+    const read = await listing()
     const observed = events(read.rows.map(({ finviz: _data, ...row }) => row))
     return { ...read, ...observed, rows: readUniverseAssessments(stateDir, observed.rows) }
   }
@@ -480,10 +506,10 @@ export function registerUniverseModel(app: FastifyInstance, stateDir: string, ro
     if (!tickers.length || tickers.length > 100 || tickerSet.size !== tickers.length || tickers.some((ticker) => !/^[A-Z0-9.^-]{1,20}$/.test(ticker))) {
       return reply.code(400).send({ error: 'Choose up to 100 companies from the current universe.' })
     }
-    const read = await model.read()
+    const read = await listing()
     const selected = read.rows.filter((row) => tickerSet.has(row.ticker))
     const quotes = await (deps.quotes ?? getQuotes)(await Promise.all(selected.map(async (row) => ({ ticker: row.ticker, currency: row.currency,
-      companyName: row.company, entryPrice: await model.scaleOf(row.ticker) }))), { stateDir, repoRoot: root, ttlMs: MODEL_PRICE_REFRESH_MS })
+      companyName: row.company, entryPrice: list?.close.get(row.ticker) ?? await model.scaleOf(row.ticker) }))), { stateDir, repoRoot: root, ttlMs: MODEL_PRICE_REFRESH_MS })
     const rows: ModelPricesRead['rows'] = selected.map((row) => {
       const q = quotes.get(row.ticker)?.quote
       return { ticker: row.ticker, company: row.company, quote: q && q.currency === 'USD' && q.retrieved_at ? {
@@ -497,7 +523,7 @@ export function registerUniverseModel(app: FastifyInstance, stateDir: string, ro
   app.get<{ Querystring: { ticker?: string; company?: string } }>('/api/screener/universe-model/data', { config: { rateLimit: { max: 60, timeWindow: '1 minute' } } }, async (req, reply): Promise<FinvizDataRead> => {
     reply.header('Cache-Control', 'no-store')
     const { ticker, company } = req.query
-    const read = await model.read()
+    const read = await listing()
     const rows = read.rows.filter((row) => (!ticker || row.ticker === ticker) && (!company || row.company === company))
       .map((row) => ({ ticker: row.ticker, company: row.company, views: read.closed ? {} : row.finviz ?? {} }))
     const keys = new Set(rows.flatMap((row) => Object.values(row.views).flatMap((view) => view
@@ -514,13 +540,13 @@ export function registerUniverseModel(app: FastifyInstance, stateDir: string, ro
     },
     /** Every covered company with its collected data and its dated news signals, for a reader inside the engine. */
     async companies(): Promise<ScreenUniverse> {
-      const read = await model.read()
+      const read = await listing()
       // Before the first full sweep the rows are a part of the list, and a rank or a count over a part is wrong.
       if (!read.complete) return { rows: [], news: { state: 'reading', days: 0, reports: 0, newest: null }, failed: read.error && !read.refreshing ? { retry_at: read.next_refresh_at } : null }
       await events.ready(NEWS_WAIT_MS)
       // With their data: the news under a foreign name is read by the company's own country.
       const observed = events(read.rows)
-      return { rows: observed.rows.map((row) => ({ ...row, window: observed.window(row) })), news: observed.news, failed: null, ...(read.closed ? { closed: true as const } : {}) }
+      return { rows: observed.rows.map((row) => ({ ...row, window: observed.window(row) })), news: observed.news, failed: null, ...(read.closed ? { closed: true as const } : {}), ...(read.listed ? { listed: { at: read.completed_at!, ...read.listed } } : {}) }
     },
   }
 }

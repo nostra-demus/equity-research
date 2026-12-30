@@ -81,6 +81,17 @@ export interface EventCoverage {
   refreshing: boolean
   error: string | null
 }
+export interface ModelListing {
+  industry: string | null
+  country: string | null
+  exchange: string | null
+  /** It files the American forms. */
+  files_10k: boolean
+  /** It turns on money it holds for others: a bank, an insurer, a broker. */
+  financial: boolean
+  /** Run from the US, wherever its seat is. */
+  american: boolean
+}
 export interface ModelRow {
   ticker: string
   company: string
@@ -88,6 +99,8 @@ export interface ModelRow {
   currency: 'USD'
   retrieved_at: string
   signals: ModelSignals | null
+  /** Who the company is by the SEC's files, once they were read. It then stands in for all of Finviz's. */
+  listing?: ModelListing
   finviz?: FinvizData // Durable collector data. The grid API omits it; the data API serves it on demand.
 }
 export interface ModelRead {
@@ -106,6 +119,9 @@ export interface ModelRead {
   next_refresh_at: string | null
   /** The site bars programs: nothing is asked of it any more, and what is here stays as it was last read. */
   closed?: true
+  /** The companies come from the SEC's files, read at `completed_at`. This many have no clear industry there, and this many
+   *  are here, or in their industry, only by the last list read at Finviz. */
+  listed?: { no_industry: number; carried: number }
   stale: boolean
   error: string | null
   events: EventCoverage | null
@@ -201,7 +217,7 @@ export function isModelRead(value: unknown): value is ModelRead {
   const r = value as ModelRead | null
   return !!r && r.schema_version === MODEL_SCHEMA && r.source_url === UNIVERSE_URL
     && (r.engine === undefined || isUniverseEngineRead(r.engine))
-    && typeof r.complete === 'boolean' && typeof r.refreshing === 'boolean' && typeof r.stale === 'boolean' && (r.closed === undefined || r.closed === true)
+    && typeof r.complete === 'boolean' && typeof r.refreshing === 'boolean' && typeof r.stale === 'boolean' && (r.closed === undefined || r.closed === true) && (r.listed === undefined || Number.isInteger(r.listed?.no_industry) && Number.isInteger(r.listed?.carried))
     && Number.isInteger(r.fetched) && r.fetched >= 0
     && (r.total === null || (Number.isInteger(r.total) && r.total >= 0))
     && (r.refresh_total === undefined || r.refresh_total === null || Number.isInteger(r.refresh_total) && r.refresh_total >= 0)
@@ -212,6 +228,7 @@ export function isModelRead(value: unknown): value is ModelRead {
       && typeof row.company === 'string' && !!row.company && row.currency === 'USD'
       && (row.price === null || (typeof row.price === 'number' && Number.isFinite(row.price) && row.price > 0))
       && typeof row.retrieved_at === 'string' && Number.isFinite(Date.parse(row.retrieved_at))
+      && (row.listing === undefined || !!row.listing && [row.listing.industry, row.listing.country, row.listing.exchange].every((v) => v === null || typeof v === 'string') && typeof row.listing.american === 'boolean')
       && (row.finviz === undefined || isFinvizData(row.finviz, row.ticker, row.company))
       && (row.signals === null || (typeof row.signals === 'object' && !Array.isArray(row.signals)
         && Object.entries(row.signals).every(([key, events]) => MODEL_SIGNALS.some((s) => s.id === key) && Array.isArray(events) && events.length <= 3

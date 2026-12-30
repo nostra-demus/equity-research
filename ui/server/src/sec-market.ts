@@ -31,13 +31,16 @@ export interface MarketLine {
   before?: Close
   /** The day of the newest such jump. Shares counted before it are not today's. */
   jump?: string
+  /** An American certificate, which can stand for several shares of the company, or for a part of one. */
+  ads?: true
 }
 export interface SecMarket {
-  /** Version 1 has no `before` and `jump`. It stays in use while the new one is read. */
-  version: 1 | 2
+  /** Version 1 has no `before` and `jump`, version 2 no `ads`. They stay in use while the new one is read. */
+  version: 1 | 2 | 3
   retrieved_at: string
-  /** The newest quarter of fund reports: its file, its last day, and the shares behind each CUSIP. */
-  funds: { file: string; end: string; shares: Record<string, number> } | null
+  /** The newest quarter of fund reports: its file, its last day, the shares behind each CUSIP, and which of those the
+   *  funds call American certificates. */
+  funds: { file: string; end: string; shares: Record<string, number>; ads?: string[] } | null
   /** By ticker, without the dot or dash of a share class. */
   lines: Record<string, MarketLine>
 }
@@ -86,6 +89,20 @@ export function splitIn(before: number, after: number): number {
   return ratio < 1.35 || Math.abs(ratio / whole - 1) > 0.12 ? 1 : before > after ? whole : 1 / whole
 }
 
+/** The SEC's newest close is two to six weeks old. A share that has not been in its list for longer has no price. */
+const CLOSE_OLD_MS = 50 * DAY_MS
+export const recentClose = (line: MarketLine, now: number) => now - Date.parse(line.last[0]) <= CLOSE_OLD_MS
+/** How much of a company the funds hold, in percent, and with it whether its price can be put on the shares in its filing:
+ *  null says no. The funds' own count of all its listed shares says whether the filing's count is in the same unit (Berkshire
+ *  files in A shares, some in thousands). A jump in the price since the filing leaves no answer, and so does one in the
+ *  count that no price shows. A certificate can stand for several shares, so it says nothing about the price of one. */
+export function heldPart(book: { shares?: number; end: string; recount?: true } | undefined, listed: (MarketLine | undefined)[], line: MarketLine | undefined, now: number): number | null {
+  if (!book?.shares || !line || line.ads || !recentClose(line, now) || listed.some((l) => l?.funds === undefined)) return null
+  const part = listed.reduce((sum, l) => sum + l!.funds!, 0) / book.shares * 100
+  return part >= 1 && part <= 130 && (line.jump ? line.jump <= book.end : !book.recount) ? part : null
+}
+
+const CERTIFICATE = /\bAD[RS]S?\b|\bSPON|AMERICAN DEP/i
 export interface Share { symbol: string; name: string; seen: number; days: number[]; prices: number[] }
 /** One half-month file, added to the shares found so far. */
 export async function readCloses(file: string, shares: Map<string, Share>, check: () => void): Promise<void> {
@@ -113,7 +130,7 @@ function closeOn(share: Share | undefined, day: number): number | null {
 }
 
 /** The shares each number has in the reports of the newest quarter, over all managers. */
-export async function readFunds(file: string, priced: (cusip: string, end: string) => number | null, check: () => void = () => {}): Promise<{ end: string; shares: Record<string, number> }> {
+export async function readFunds(file: string, priced: (cusip: string, end: string) => number | null, check: () => void = () => {}): Promise<{ end: string; shares: Record<string, number>; ads: string[] }> {
   const reports: { id: string; at: string; amends: boolean; manager: string; end: string }[] = []
   await zipTable(file, /^SUBMISSION\.tsv$/i, '\t', ['ACCESSION_NUMBER', 'FILING_DATE', 'SUBMISSIONTYPE', 'CIK', 'PERIODOFREPORT'], (id, filed, type, manager, period) => {
     const at = secDate(filed); const end = secDate(period)
@@ -134,11 +151,13 @@ export async function readFunds(file: string, priced: (cusip: string, end: strin
   const use = new Set([...counted.values()].flat())
   const prices = new Map<string, number | null>()
   const shares: Record<string, number> = {}
-  await zipTable(file, /^INFOTABLE\.tsv$/i, '\t', ['ACCESSION_NUMBER', 'CUSIP', 'VALUE', 'SSHPRNAMT', 'SSHPRNAMTTYPE', 'PUTCALL'], (id, number, value, amount, kind, option) => {
+  const titles = new Map<string, [rows: number, ads: number]>()
+  await zipTable(file, /^INFOTABLE\.tsv$/i, '\t', ['ACCESSION_NUMBER', 'CUSIP', 'VALUE', 'SSHPRNAMT', 'SSHPRNAMTTYPE', 'PUTCALL', 'TITLEOFCLASS'], (id, number, value, amount, kind, option, title) => {
     // Options and bonds are not shares.
     if (!use.has(id) || option.trim() || kind.trim().toUpperCase() !== 'SH') return
     const cusip = number.trim().toUpperCase().padStart(9, '0'); const held = Number(amount)
     if (!(held > 0)) return
+    const said = titles.get(cusip) ?? [0, 0]; said[0] += 1; if (CERTIFICATE.test(title)) said[1] += 1; titles.set(cusip, said)
     if (!prices.has(cusip)) prices.set(cusip, priced(cusip, end))
     const price = prices.get(cusip)
     if (price) {
@@ -148,7 +167,8 @@ export async function readFunds(file: string, priced: (cusip: string, end: strin
     }
     shares[cusip] = (shares[cusip] ?? 0) + held
   }, check)
-  return { end, shares }
+  // Each manager writes the title by hand, and many write "COM" for everything. Nobody calls a plain share a certificate.
+  return { end, shares, ads: [...titles].filter(([, [rows, ads]]) => ads * 4 >= rows).map(([cusip]) => cusip) }
 }
 
 /** What the files say about each ticker. A year of closes of every share is a second of work, so it lets others in. */
@@ -158,6 +178,7 @@ export async function marketLines(shares: Map<string, Share>, funds: SecMarket['
   const target = Math.floor((now - PRICE_YEAR_MS) / DAY_MS)
   const word = (s: Share) => s.name.toUpperCase().match(/[A-Z0-9]+/)?.[0]
   const lines: SecMarket['lines'] = {}
+  const certificates = new Set(funds?.ads)
   let done = 0
   for (const [symbol, found] of byTicker) {
     if (++done % 100 === 0) await new Promise((resolve) => { setImmediate(resolve) })
@@ -179,7 +200,7 @@ export async function marketLines(shares: Map<string, Share>, funds: SecMarket['
     const then = d - PRICE_YEAR_MS / DAY_MS
     const [near] = closes.filter(([x]) => Math.abs(x - then) <= 6).sort((a, b) => Math.abs(a[0] - then) - Math.abs(b[0] - then))
     const newest = jumps[jumps.length - 1]?.d
-    lines[symbol] = { last: [iso(d), p], year_ago, split, ...(usable ? { funds: held } : {}), ...(near && !jumps.some((j) => j.d > near[0]) ? { before: [iso(near[0]), near[1]] as Close } : {}), ...(newest === undefined ? {} : { jump: iso(newest) }) }
+    lines[symbol] = { last: [iso(d), p], year_ago, split, ...(usable ? { funds: held } : {}), ...(near && !jumps.some((j) => j.d > near[0]) ? { before: [iso(near[0]), near[1]] as Close } : {}), ...(newest === undefined ? {} : { jump: iso(newest) }), ...(certificates.has(found[0][0]) || CERTIFICATE.test(found[0][1].name) ? { ads: true as const } : {}) }
   }
   return lines
 }
@@ -191,18 +212,20 @@ async function collect(sec: Source, now: number, last: SecMarket | null): Promis
   const shares = new Map<string, Share>()
   for (const url of files) await sec.file(url, (file) => readCloses(file, shares, sec.check))
   // The fund reports are a hundred megabytes and change once a quarter, so a set that was read is kept. A bad moment
-  // there does not cost the prices: the last quarter stays, with its own date.
+  // there does not cost the prices: the last quarter stays, with its own date, and the read is tried again soon.
   let funds = last?.funds ?? null
   try {
     const url = fundsFile(await sec.text(FUNDS_PAGE))
-    if (url && url !== funds?.file) {
+    if (!url) sec.missed('The SEC page lists no fund reports.')
+    else if (url !== funds?.file || !funds.ads) {
       const read = await sec.file(url, (file) => readFunds(file, (cusip, end) => closeOn(shares.get(cusip), dayOf(end)), sec.check))
       if (read && read.end >= (funds?.end ?? '') && Object.keys(read.shares).length >= 0.7 * Object.keys(funds?.shares ?? {}).length) funds = { file: url, ...read }
+      else sec.missed('The newest fund reports are not all there.')
     }
-  } catch { sec.check() }
+  } catch (error) { sec.check(); sec.missed(`Fund reports not read: ${error instanceof Error ? error.message : String(error)}.`) }
   const lines = await marketLines(shares, funds, now)
   if (!Object.values(lines).some((l) => l.year_ago.length)) throw new Error('The SEC files hold no price of a year ago.')
-  return { version: 2, retrieved_at: new Date(now).toISOString(), funds, lines }
+  return { version: 3, retrieved_at: new Date(now).toISOString(), funds, lines }
 }
 
 export function isSecMarket(value: unknown): value is SecMarket {
@@ -210,11 +233,11 @@ export function isSecMarket(value: unknown): value is SecMarket {
   const record = (v: unknown) => !!v && typeof v === 'object' && !Array.isArray(v)
   const amount = (v: unknown) => typeof v === 'number' && Number.isFinite(v) && v > 0
   const close = (v: unknown) => Array.isArray(v) && typeof v[0] === 'string' && Number.isFinite(Date.parse(v[0])) && amount(v[1])
-  return record(m) && (m!.version === 1 || m!.version === 2) && typeof m!.retrieved_at === 'string' && Number.isFinite(Date.parse(m!.retrieved_at))
-    && (m!.funds === null || record(m!.funds) && typeof m!.funds!.file === 'string' && secDate(m!.funds!.end) !== null && record(m!.funds!.shares) && Object.values(m!.funds!.shares).every(amount))
+  return record(m) && [1, 2, 3].includes(m!.version) && typeof m!.retrieved_at === 'string' && Number.isFinite(Date.parse(m!.retrieved_at))
+    && (m!.funds === null || record(m!.funds) && typeof m!.funds!.file === 'string' && secDate(m!.funds!.end) !== null && record(m!.funds!.shares) && Object.values(m!.funds!.shares).every(amount) && (m!.funds!.ads === undefined || Array.isArray(m!.funds!.ads)))
     && record(m!.lines) && Object.values(m!.lines).every((l) => record(l) && close(l.last) && Array.isArray(l.year_ago) && l.year_ago.every(close) && amount(l.split) && (l.funds === undefined || amount(l.funds)) && (l.before === undefined || close(l.before)) && (l.jump === undefined || secDate(l.jump) !== null))
 }
 
 export const createSecMarket = (file: string, deps: SourceDeps = {}) => createSourceStore<SecMarket>(file, {
-  every: EVERY, retry: RETRY, valid: isSecMarket, outdated: (m) => m.version < 2, size: (m) => Object.values(m.lines).filter((l) => l.year_ago.length).length, collect,
+  every: EVERY, retry: RETRY, valid: isSecMarket, outdated: (m) => m.version < 3, size: (m) => Object.values(m.lines).filter((l) => l.year_ago.length).length, collect,
 }, deps)

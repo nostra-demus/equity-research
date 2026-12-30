@@ -189,12 +189,11 @@ const MARKETS: [string, string[]][] = [
     'Poland', 'Portugal', 'Spain', 'Sweden', 'Switzerland', 'United Kingdom', 'AT', 'BE', 'CZ', 'DK', 'FI', 'FR', 'DE', 'GR', 'HU', 'IS', 'IT', 'NL', 'NO', 'PL', 'PT', 'ES', 'SE', 'CH', 'GB']],
 ]
 const MARKET_OF = new Map(MARKETS.flatMap(([market, countries]) => countries.map((c) => [c, market] as const)))
-/** A company's home market, wherever its shares trade: TSMC is Taiwan with a New York listing. The provider's country
- *  is the legal seat, which for Eaton or Accenture is Ireland, so the S&P 500 comes first: it takes only companies run
- *  from the US. The Russell 2000 does not settle it, because it also holds shippers and insurers run from Monaco or
- *  Bermuda. With no country, the exchange it is listed on decides. */
-export function marketOf(c: Pick<ScreenCompany, 'ticker' | 'country' | 'exchange' | 'index'>): string {
-  if (/S&(amp;)?P\s*500/i.test(c.index ?? '')) return 'US'
+/** A company's home market, wherever its shares trade: TSMC is Taiwan with a New York listing. Eaton or Accenture have
+ *  their seat in Ireland and are run from the US, which the server knows. With no country, the exchange it is listed on
+ *  decides. */
+export function marketOf(c: Pick<ScreenCompany, 'ticker' | 'country' | 'exchange' | 'american'>): string {
+  if (c.american) return 'US'
   const on = (c.exchange ?? '').trim()
   const seat = c.country ?? (isTokyo(c) ? 'JP' : /^(US|NASD)$/i.test(on) ? 'US' : countryFromExchange(on))
   return MARKET_OF.get(seat ?? '') ?? 'Other'

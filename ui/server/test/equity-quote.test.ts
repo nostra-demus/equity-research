@@ -114,6 +114,7 @@ await check('namesMatch: a short record name matches the feed\'s fuller spelling
   assert.equal(namesMatch('Amazon', 'Amazon.com Inc'), true)
   assert.equal(namesMatch('Amazon.com, Inc.', 'Amazon.com Inc'), true)
   assert.equal(namesMatch('Tata Motors Limited', 'Tata Motors Ltd'), true)
+  assert.ok(namesMatch('McDonald\'s Corp', 'MCDONALDS CORP') && namesMatch('Domino\u2019s Pizza Inc', 'DOMINOS PIZZA INC') && namesMatch('O\'Reilly Automotive', 'O REILLY AUTOMOTIVE INC'), 'the SEC leaves the apostrophe out')
   assert.equal(namesMatch('Healthcare Global Enterprises Limited', 'Healthcare Global Enterprises Ltd'), true)
 })
 

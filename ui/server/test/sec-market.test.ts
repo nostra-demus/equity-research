@@ -59,6 +59,7 @@ try {
       late ? `${month}${day}|111111111|DUP|5|NEWCO INC|30` : `${month}${day}|222222222|DUP|5|OLDCO LTD|7`, // another company took the ticker over
       `${month}${day}|333333333|HALF|5|HALF INC|${n > 20 ? 20 : 40}`,
       `${month}${day}|444444444|NOPX|5|NO PRICE INC|.`,
+      `${month}${day}|555555555|ONCO|5|ONCO AG|100`, `${month}${day}|666666666|CERT|5|CERT PLC SPONSORED ADR|8`,
       'Trailer record count 7', 'Trailer total quantity of shares 91'].join('\r\n')
   }
   const table = (names: string[], values: (string | number)[][]) => [names, ...values].map((r) => r.join('\t')).join('\n')
@@ -70,10 +71,11 @@ try {
     ['a1', apple, 217 * 900, 900, 'SH', ''], ['a4', apple, 217 * 100, 100, 'SH', ''], ['a2', apple, 217 * 40, 40, 'SH', ''], ['a5', apple, 217 * 5, 5, 'SH', ''], ['a3', apple, 217 * 7000, 7000, 'SH', ''],
     ['a2', apple, 217 * 60, 60, 'SH', 'Call'], ['a2', apple, 5000, 5000, 'PRN', ''], // an option and a bond
     ['a2', apple, 217 * 10, 1000, 'SH', ''], ['a2', apple, 2, 10, 'SH', ''], // a hundred times too many shares; and dollars in thousands
-    ['a2', '30233q108', 1100, 10, 'SH', ''], ['a4', '30231G102', 300, 3, 'SH', ''], ['a4', '67066G104', 600, 10, 'SH', ''], ['a4', '333333333', 400, 10, 'SH', ''], ['a4', '84670702', 480, 1, 'SH', '']]
+    ['a2', '30233q108', 1100, 10, 'SH', ''], ['a4', '30231G102', 300, 3, 'SH', ''], ['a4', '67066G104', 600, 10, 'SH', ''], ['a4', '333333333', 400, 10, 'SH', ''], ['a4', '84670702', 480, 1, 'SH', ''],
+    ['a1', '555555555', 900, 9, 'SH', '', 'COM'], ['a4', '555555555', 900, 9, 'SH', '', 'COM'], ['a2', '555555555', 100, 1, 'SH', '', 'SPONSORED ADS']]
   const funds = zip({ 'x/SUBMISSION.tsv': table(['ACCESSION_NUMBER', 'FILING_DATE', 'SUBMISSIONTYPE', 'CIK', 'PERIODOFREPORT'], reports),
     'x/COVERPAGE.tsv': table(['ACCESSION_NUMBER', 'AMENDMENTTYPE'], [['a4', 'RESTATEMENT'], ['a5', 'NEW HOLDINGS']]),
-    'x/INFOTABLE.tsv': table(['ACCESSION_NUMBER', 'CUSIP', 'VALUE', 'SSHPRNAMT', 'SSHPRNAMTTYPE', 'PUTCALL'], held) })
+    'x/INFOTABLE.tsv': table(['ACCESSION_NUMBER', 'CUSIP', 'VALUE', 'SSHPRNAMT', 'SSHPRNAMTTYPE', 'PUTCALL', 'TITLEOFCLASS'], held.map((h) => (h.length === 7 ? h : [...h, 'COM']))) })
   const asked: string[] = []
   let broken = ''; let fundsLink = '01sep2026-30nov2026'
   const deps = { now: () => clock, wait: async () => {},
@@ -96,6 +98,7 @@ try {
   assert.deepEqual([DUP.year_ago, DUP.last[1]], [[], 30], 'the past of another company is not its own')
   assert.deepEqual([HALF.split, HALF.funds], [2, undefined], 'shares counted before a split are not today’s shares')
   assert.equal(value.lines.NOPX, undefined)
+  assert.deepEqual([value.lines.ONCO.ads, value.lines.CERT.ads, AAPL.ads], [true, true, undefined], 'a certificate, by the title the funds give it or by its name in the list of closes')
   // The change over a year from these files alone: only where nothing in between looks like a split.
   assert.deepEqual([XOM.before, XOM.jump, NVDA.before, HALF.before, HALF.jump, DUP.before], [['2025-11-28', 100], undefined, undefined, undefined, '2026-11-06', undefined])
   assert.deepEqual(fs.readdirSync(os.tmpdir()).filter((d) => /^sec-[A-Za-z0-9]{6}$/.test(d)), [], 'the downloads are gone')
@@ -106,7 +109,9 @@ try {
   clock += 7 * DAY - 1000; await reader.read(); await reader.settled(); assert.equal(asked.length, first, 'once a week')
   clock += 2000; await reader.read(); await reader.settled(); assert.ok(asked.length > first); assert.equal(count(), 1); assert.equal((await reader.read())!.lines.AAPL.funds, 155)
   fundsLink = '01dec2026-28feb2027'; broken = 'form13f'; clock += 7 * DAY; await reader.read(); await reader.settled()
-  assert.deepEqual([(await reader.read())!.funds!.file, (await reader.read())!.retrieved_at], [value.funds!.file, new Date(clock).toISOString()], 'a fund file that fails costs the prices nothing')
+  assert.deepEqual([(await reader.read())!.funds!.file, (await reader.read())!.lines.AAPL.last], [value.funds!.file, AAPL.last], 'a fund file that fails costs the prices nothing')
+  // It is no full read either: which shares are certificates is in there, and without that there is no company list.
+  const partly = reader.status(); assert.deepEqual([partly.state, partly.error], ['partly', 'Fund reports not read: HTTP 503.']); assert.ok(Date.parse(partly.retry_at!) - clock <= 6 * 3_600_000, 'not a week later')
   // Without the closes there is nothing to read, and the last good file stays.
   const kept = await reader.read(); broken = CLOSES_PAGE; clock += 7 * DAY; await reader.read(); await reader.settled(); assert.deepEqual(await reader.read(), kept)
   halves.splice(0, 6); broken = ''; clock += 6 * 3_600_000; await reader.read(); await reader.settled(); assert.deepEqual(await reader.read(), kept, 'nor when the page lists only part of the year')
