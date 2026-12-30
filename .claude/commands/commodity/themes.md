@@ -8,7 +8,7 @@ You are the commodity swarm's themes-board editor. Optional focus hint: `$ARGUME
 
 The board is what the Themes tab of the Commodities screen shows: a consolidated reading of what official agencies, banks, independent research houses and large producers expect for commodities over the next 6 to 12 months. It reports **their** published views. It is not the engine's forecast, it carries no rating, and it never starts a commodity run.
 
-The rules are `frameworks/screener/THEME_BOARD.md`, the same file the Screener's board follows. Read it first and follow it exactly. Section 10 of it says what is different on this board. Where this file and that one differ, the stricter rule wins (CLAUDE.md §23).
+The rules are `frameworks/screener/THEME_BOARD.md`, the same file the Screener's board follows. Read it first and follow it exactly. Section 10 of it says what is different on this board (its votes are not yet tied to an exact claim). Where this file and that one differ, the stricter rule wins (CLAUDE.md §23).
 
 **A refresh is never one agent's work.** `frameworks/screener/THEME_REFRESH.md` says who gathers, who looks for disagreement and who checks. You are its lead. This board has no hype cycle, so skip the readings, the builder and the floor of 10 and 5: the agents gather and check views, quotes and prices.
 
@@ -23,7 +23,7 @@ The rules are `frameworks/screener/THEME_BOARD.md`, the same file the Screener's
 1. `frameworks/screener/THEME_BOARD.md` — the rules.
 2. `frameworks/commodity/theme_sources.json` — the trusted list, and the only sources this command may cite. Its `board_rules` say what this board carries: a price outlook in place of the hype cycle, and the leading listed companies.
 3. `frameworks/screener/theme_board.schema.json` — the exact shape of the file you will write.
-4. The current board: `commodity/themes/board.json`. Keep its `theme_id`s stable and each surviving theme's `first_seen`. Drop a theme that no source supports any more.
+4. The current board: `commodity/themes/board.json`. Keep its `theme_id`s stable and each surviving theme's `first_seen`. Drop a theme that no source supports any more, and name it under `watch.retired` with the reason: the checker refuses a theme that just disappears.
 
 ## 3. Read the sources
 

@@ -121,6 +121,8 @@
 .treader__facts dd { margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--text-muted); }
 .treader__facts dd.treader__held { display: grid; gap: 8px; }
 .treader__heldtop { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.treader__apart { color: var(--text-faint); }
+.treader__claimed { color: var(--text); }
 
 .treader__jump { position: sticky; top: 0; z-index: 3; display: flex; flex-wrap: wrap; gap: 6px; margin: 22px -8px 0; padding: 10px 8px; background: var(--bg); border-bottom: 1px solid var(--hairline); }
 .treader__jump button, .treader__filters button {
@@ -241,6 +243,11 @@
 .treader__stance--challenges span { color: var(--bad); }
 .treader__stance--mixed { border-color: transparent; background: var(--warn-wash); color: var(--warn-ink); }
 .treader__view + .treader__view { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--hairline); }
+/* What to know about one view, one fact or one source before leaning on it: a few words, never a sentence. */
+.treader__tag { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: var(--r-sm); border: 1px solid var(--hairline-strong); font-size: var(--type-sm); font-weight: var(--type-weight-semibold); color: var(--text-muted); white-space: nowrap; }
+.treader__tag--due { border-color: transparent; background: var(--warn-wash); color: var(--warn-ink); }
+.treader__latest { grid-column: 1 / -1; display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: 13px; line-height: 1.6; color: var(--text-muted); }
+.treader__latest b { color: var(--text); }
 .treader__section p.treader__claim { margin: 0 0 4px; font-size: 13.5px; line-height: 1.6; color: var(--text); max-width: none; }
 .treader__section p.treader__doc { margin: 6px 0 0; font-size: 12px; line-height: 1.5; color: var(--text-faint); max-width: none; }
 .treader a, .hype a, .tsources a { color: var(--accent-bright); text-decoration: none; }
@@ -499,8 +506,10 @@
 .tsources__rowhead { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
 .tsources__status { padding: 0 7px; border-radius: var(--r-pill); border: 1px solid var(--hairline-strong); font-size: var(--type-sm); font-weight: var(--type-weight-semibold); color: var(--text-muted); white-space: nowrap; }
 .tsources__status--read span { color: var(--good); }
-.tsources__status--paywalled { border-color: transparent; background: var(--warn-wash); color: var(--warn-ink); }
+.tsources__status--paywalled, .tsources__status--gated, .tsources__status--part { border-color: transparent; background: var(--warn-wash); color: var(--warn-ink); }
 .tsources__status--unreachable { border-color: color-mix(in srgb, var(--bad) 50%, transparent); background: var(--bad-wash); color: var(--text); }
+.tsources > .hype__fold + .hype__fold { margin-top: 8px; }
+.tsources__retired { padding: 0 14px 12px 32px; }
 .tsources__themes { font-size: 12px; color: var(--text-faint); }
 .tsources__why { margin: 5px 0 0; max-width: 96ch; font-size: 12.5px; line-height: 1.55; color: var(--text-muted); }
 .tsources__why--note { color: var(--text-faint); }
