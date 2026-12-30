@@ -1,71 +1,44 @@
 import { useEffect, useState } from 'react'
-import { Color, SRGBColorSpace } from 'three'
 import { useStore } from '../../../lib/store'
 
-// Bridge the app's CSS design tokens into THREE.Color so the globe obeys the same theme/swarm palette
-// (amber research, light/dark) with zero hardcoded hex. Re-reads when <html data-theme> flips (via a
-// MutationObserver) or the active swarm changes (via the store). Only solid hex tokens are read — never
-// the rgba glow tokens, which THREE.Color can't parse.
-export interface GlobeColors {
-  accent: Color
-  accentBright: Color
-  accentDeep: Color
-  bad: Color
-  live: Color
-  bg: Color
-  faint: Color
-  hairline: Color
-}
+// The app's color tokens as numbers for the globe's shaders, so it follows the theme and the swarm's accent
+// with no color of its own. Re-read when the theme flips or the swarm changes.
 
-// THREE.Color parses hex / rgb() / hsl(), but NOT the CSS Color 4 `color(srgb r g b)` form the
-// browser uses to serialize a registered (@property) token computed through color-mix() — which is
-// exactly what a manifest-derived swarm palette (tokens.css) resolves to. Parse that form by hand
-// (components are 0–1 sRGB floats); every other format still goes through THREE.
-function parseCssColor(raw: string, fallback: string): Color {
-  const m = raw.match(/^color\(srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)/)
-  if (m) return new Color().setRGB(Number(m[1]), Number(m[2]), Number(m[3]), SRGBColorSpace)
-  return new Color(raw || fallback)
-}
+export type Rgb = readonly [number, number, number] // 0 to 1
+export interface GlobeColors { accent: Rgb; bright: Rgb; deep: Rgb; bad: Rgb; faint: Rgb; sea: Rgb; scoped: Rgb; dark: boolean }
 
-function readColor(name: string, fallback: string): Color {
-  try {
-    // read from the token-scope carrier: the [data-swarm] app root (App.tsx), where the per-swarm
-    // accent remaps land — <html> only carries data-theme, so reading it would miss every swarm
-    // palette (e.g. the commodity swarm's manifest-derived accents). Fallback: the doc root.
-    const el = document.querySelector('.app[data-swarm]') ?? document.documentElement
-    const raw = getComputedStyle(el).getPropertyValue(name).trim()
-    return parseCssColor(raw, fallback)
-  } catch {
-    return new Color(fallback)
-  }
+/** A solid token as the browser hands it over: hex, rgb(), or the `color(srgb r g b)` that a registered token
+ *  built with color-mix() turns into (tokens.css). Anything else falls back to mid grey. */
+export function parseCssColor(raw: string): Rgb {
+  const srgb = raw.match(/^color\(srgb\s+([\d.e-]+)\s+([\d.e-]+)\s+([\d.e-]+)/)
+  if (srgb) return [Number(srgb[1]), Number(srgb[2]), Number(srgb[3])]
+  const rgb = raw.match(/^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/)
+  if (rgb) return [Number(rgb[1]) / 255, Number(rgb[2]) / 255, Number(rgb[3]) / 255]
+  const hex = raw.match(/^#([\da-f]{3}|[\da-f]{6})$/i)?.[1]
+  if (!hex) return [0.5, 0.5, 0.5]
+  const full = hex.length === 3 ? [...hex].map((c) => c + c).join('') : hex
+  return [0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16) / 255) as unknown as Rgb
 }
 
 function readAll(): GlobeColors {
+  // Read from the app root, not <html>: that is where each swarm's accent is set.
+  const style = getComputedStyle(document.querySelector('.app[data-swarm]') ?? document.documentElement)
+  const read = (name: string) => parseCssColor(style.getPropertyValue(name).trim())
+  const bg = read('--bg')
   return {
-    accent: readColor('--accent', '#e0a33e'),
-    accentBright: readColor('--accent-bright', '#f4c66b'),
-    accentDeep: readColor('--accent-deep', '#b9842c'),
-    bad: readColor('--bad', '#c9514e'),
-    live: readColor('--live', '#43b581'),
-    bg: readColor('--bg', '#0e0e10'),
-    faint: readColor('--text-faint', '#56565f'),
-    hairline: readColor('--hairline-strong', '#34343b'),
+    accent: read('--accent'), bright: read('--accent-bright'), deep: read('--accent-deep'), bad: read('--bad'),
+    faint: read('--text-faint'), sea: read('--bg-2'), scoped: read('--rerun'), dark: bg[0] + bg[1] + bg[2] < 1.5,
   }
 }
 
 export function useGlobeColors(): GlobeColors {
   const activeSwarm = useStore((s) => s.activeSwarm)
-  const [colors, setColors] = useState<GlobeColors>(() => readAll())
-
-  // swarm switch remaps the accent token ([data-swarm]) — re-read
-  useEffect(() => { setColors(readAll()) }, [activeSwarm])
-
-  // theme toggle flips <html data-theme> (not in the store) — observe the attribute directly
+  const [colors, setColors] = useState(readAll)
   useEffect(() => {
-    const mo = new MutationObserver(() => setColors(readAll()))
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-swarm'] })
-    return () => mo.disconnect()
-  }, [])
-
+    setColors(readAll())
+    const seen = new MutationObserver(() => setColors(readAll()))
+    seen.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+    return () => seen.disconnect()
+  }, [activeSwarm])
   return colors
 }

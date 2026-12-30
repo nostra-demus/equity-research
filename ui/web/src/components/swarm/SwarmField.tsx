@@ -1,10 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { computeLayout, type PlacedNode } from '../../lib/layout'
-import { sufficiencyColor } from '../../lib/format'
-import { collectSamples, expectedDurations, expectedFor, fmtClock, fmtEtaLeft, orbClass, scopeTiming, type ScopeOrb } from '../../lib/eta'
-import { moduleRunAffordance } from '../../lib/moduleRun'
-import { moduleCompletionOutcome } from '../../lib/moduleOutcome'
-import { PAUSED_RUN_HELP, PAUSED_RUN_LABEL, projectRunActivity } from '../../lib/runActivityProjection'
+import { expectedFor, orbClass } from '../../lib/eta'
 import { useStore } from '../../lib/store'
 import { AgentNode } from './AgentNode'
 import { CoreOrb } from './CoreOrb'
@@ -12,23 +8,19 @@ import { ModuleReportPopup } from './ModuleReportPopup'
 import { EdgeLayer } from './EdgeLayer'
 import { AgentTooltip } from '../AgentTooltip'
 import { useNodeInteractions } from './useNodeInteractions'
+import { useRunState } from './useRunState'
 import { IntakeProjection } from '../intake/IntakeProjection'
+
+const NO_NODES: PlacedNode[] = []
 
 export function SwarmField() {
   const graph = useStore((s) => s.graph)
-  const activeSwarm = useStore((s) => s.activeSwarm)
-  const dataStatus = useStore((s) => s.dataStatus)
   const nodeRuntime = useStore((s) => s.nodeRuntime)
-  const activeRuns = useStore((s) => s.activeRuns)
-  const resumableRuns = useStore((s) => s.resumableRuns)
-  const launchPending = useStore((s) => s.launchPending)
   const selectedTicker = useStore((s) => s.selectedTicker)
   const decision = useStore((s) => s.decision)
   const coreBloom = useStore((s) => s.coreBloom)
   const nodeStatus = useStore((s) => s.nodeStatus)
   const selectedNodeKey = useStore((s) => s.selectedNodeKey)
-  const now = useStore((s) => s.now)
-  const setNow = useStore((s) => s.setNow)
   // intake surface: focus = orbs to LIGHT (hover a doc/plan row); plan = the persistent scoped-plan orbs.
   const intakeFocusKeys = useStore((s) => s.intakeFocusKeys)
   const intakePlanKeys = useStore((s) => s.intakePlanKeys)
@@ -58,42 +50,7 @@ export function SwarmField() {
   const dockH = useStore((s) => s.stageDockH)
   const layout = useMemo(() => (graph ? computeLayout(graph, size.w, size.h, dockH) : null), [graph, size.w, size.h, dockH])
   const moduleOrder = useMemo(() => new Map((graph?.modules || []).map((m, i) => [m.name, i])), [graph])
-  const moduleByName = useMemo(() => new Map((graph?.modules || []).map((m) => [m.name, m])), [graph])
-  const nodesByModule = useMemo(() => {
-    const grouped = new Map<string, PlacedNode[]>()
-    for (const node of layout?.nodes ?? []) {
-      const group = grouped.get(node.module)
-      if (group) group.push(node)
-      else grouped.set(node.module, [node])
-    }
-    return grouped
-  }, [layout])
-
-  // each orb's runtime class (gate / specialist / synthesis), and the run-adaptive expected duration per
-  // class learned from orbs that have already finished this session (seeded until the first one lands)
-  const classOf = useMemo(() => new Map((layout?.nodes ?? []).map((n) => [n.key, orbClass(n)])), [layout])
-  const exp = useMemo(() => expectedDurations(collectSamples(nodeRuntime, (k) => classOf.get(k) ?? 'specialist')), [nodeRuntime, classOf])
-
-  // modules with a live (queued or running) orb — they light their edges and pulse their label,
-  // so a running module reads as "alive" from the moment of launch (incl. the engine-startup phase)
-  const runActivity = useMemo(() => projectRunActivity({
-    subject: selectedTicker,
-    swarm: activeSwarm,
-    nodeRuntime,
-    activeRuns,
-    resumableRuns,
-  }), [selectedTicker, activeSwarm, nodeRuntime, activeRuns, resumableRuns])
-  const { activeModules, pausedModules, pausedKeys } = runActivity
-
-  // the single shared 1s clock that drives every live timer (orb fill, ring sweep, module triad, panel,
-  // tooltip). Runs ONLY while a module has a queued/running orb, so an idle constellation never re-renders.
-  const anyLive = activeModules.size > 0
-  useEffect(() => {
-    if (!anyLive) return
-    setNow(Date.now())
-    const id = setInterval(() => setNow(Date.now()), 1000)
-    return () => clearInterval(id)
-  }, [anyLive, setNow])
+  const { activeModules, pausedKeys, exp, now, heading } = useRunState(layout?.nodes ?? NO_NODES)
 
   // which edges light up: hovered node's flows, hovered module's flows, the Memo's inbound arrows, or (idle) running modules
   const highlighted = useMemo(() => {
@@ -140,86 +97,26 @@ export function SwarmField() {
 
       {/* cluster labels */}
       {layout.clusters.map((c) => {
-        const moduleNodes = nodesByModule.get(c.module) ?? []
-        const completion = moduleCompletionOutcome(moduleNodes, nodeRuntime)
-        // Saved module outcome beats pool readiness. They answer different questions, and showing
-        // "Sufficient" above a canonical insufficient fail-fast result contradicts backend disk truth.
-        const ms = completion.kind === 'fail-fast' ? completion.verdict : dataStatus?.modules[c.module]?.status
-        const live = activeModules.has(c.module)
-        const paused = pausedModules.has(c.module)
-        const mod = moduleByName.get(c.module)
-        const smartResume = activeSwarm === 'research' && mod?.exactResume === true
-        const depLocked = !smartResume && mod?.depsComplete === false
-        const miss = mod?.missingDeps?.join(', ')
-        const runAffordance = smartResume
-          ? moduleRunAffordance(moduleNodes, nodeStatus)
-          : { complete: false, unfinishedSpecialists: 0, label: '▸ run module', title: 'Runs this module only' }
-        const displayAffordance = smartResume && runAffordance.complete && completion.kind !== 'synthesis'
-          ? { ...runAffordance, complete: false, label: '▸ refresh summary', title: 'The saved summary is incomplete or invalid; click to refresh it' }
-          : runAffordance
-        // A newly added specialist can be run one-by-one before the old synthesis is refreshed. In that
-        // state every visible orb looks done, but disk truth still has summary work to do. Keep research
-        // headings actionable so the fresh plan can detect and finish that last step.
-        const headingAction = smartResume || !runAffordance.complete
-        // live module timer: elapsed since the first orb here started + honest progress-projection ETA
-        const mt = live
-          ? scopeTiming(
-              layout.nodes
-                .filter((n) => n.module === c.module)
-                .map<ScopeOrb>((n) => ({ startedAt: nodeRuntime[n.key]?.startedAt, endedAt: nodeRuntime[n.key]?.endedAt, status: nodeStatus(n.key), cls: orbClass(n) })),
-              exp,
-              now,
-            )
-          : null
+        const h = heading(c.module)
         return (
           <div
             key={c.module}
-            className={`cluster__label${live ? ' cluster__label--live' : ''}${paused ? ' cluster__label--paused' : ''}`}
+            className={`cluster__label${h.live ? ' cluster__label--live' : ''}${h.paused ? ' cluster__label--paused' : ''}`}
             style={{ left: c.labelX, top: c.labelY }}
             onMouseEnter={() => setHoverModule(c.module)}
             onMouseLeave={() => setHoverModule(null)}
-            onClick={(e) => { e.stopPropagation(); if (headingAction) onClusterClick(c.module) }}
+            onClick={(e) => { e.stopPropagation(); if (h.actionable) onClusterClick(c.module) }}
             onKeyDown={(e) => {
-              if (!headingAction || (e.key !== 'Enter' && e.key !== ' ')) return
+              if (!h.actionable || (e.key !== 'Enter' && e.key !== ' ')) return
               e.preventDefault(); e.stopPropagation(); onClusterClick(c.module)
             }}
-            role={headingAction ? 'button' : undefined}
-            tabIndex={headingAction ? 0 : undefined}
-            aria-label={paused
-              ? `${c.module.replace(/-/g, ' ')}: ${PAUSED_RUN_HELP}`
-              : headingAction ? `${c.module.replace(/-/g, ' ')}: ${displayAffordance.label.replace(/^▸\s*/, '')}. ${displayAffordance.title}` : undefined}
+            role={h.actionable ? 'button' : undefined}
+            tabIndex={h.actionable ? 0 : undefined}
+            aria-label={h.label}
           >
             <div className="cluster__name">{c.module.replace(/-/g, ' ')}</div>
-            {ms && <div className="cluster__status" style={{ color: sufficiencyColor(ms) }}>{ms}</div>}
-            {paused ? (
-              <div className="cluster__run cluster__run--paused" title={PAUSED_RUN_HELP}>{PAUSED_RUN_LABEL}</div>
-            ) : live && mt ? (
-              <div className="cluster__timer">
-                <div className="cluster__timer-line">
-                  <span className="cluster__timer-dot">●</span> {mt.done}/{mt.total}
-                  {mt.started ? (
-                    <>
-                      {' · '}{fmtClock(mt.elapsedMs)}
-                      {mt.etaRemainingMs != null && <span className="cluster__timer-eta">{' · '}{fmtEtaLeft(mt.etaRemainingMs)}</span>}
-                    </>
-                  ) : (
-                    <span className="cluster__timer-eta">{' · '}starting…</span>
-                  )}
-                </div>
-                <div className="cluster__flow"><div className="cluster__flow-fill" style={{ ['--frac' as any]: mt.total ? mt.done / mt.total : 0 }} /></div>
-              </div>
-            ) : depLocked ? (
-              <div className="cluster__run" style={{ color: 'var(--text-faint)' }} title={`Needs ${miss} complete first`}>🔒 needs {miss}</div>
-            ) : launchPending?.key === `module:${c.module}` ? (
-              // the click was heard — the label flips in the same frame, before the server acks
-              <div className="cluster__run" style={{ color: 'var(--accent-bright)' }}>● starting…</div>
-            ) : completion.kind === 'fail-fast' ? (
-              <div className="cluster__run cluster__run--done" style={{ color: 'var(--text-secondary)' }} title="The module stopped at its valid data gate; no downstream paid work was required">✓ stopped correctly</div>
-            ) : completion.kind === 'synthesis' && (!smartResume || runAffordance.complete) ? (
-              <div className="cluster__run cluster__run--done" style={{ color: 'var(--text-secondary)' }} title="The saved module summary is complete and valid">✓ done</div>
-            ) : (
-              <div className={`cluster__run${smartResume ? ' cluster__run--action' : ''}`} title={displayAffordance.title}>{displayAffordance.label}</div>
-            )}
+            {h.status}
+            {h.line}
           </div>
         )
       })}
