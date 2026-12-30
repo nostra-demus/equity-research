@@ -141,7 +141,6 @@ export function TriggerEditor({
             />
             <span className="wlc__unit">{currency}</span>
           </label>
-          <div className="wlc__hint">Met when the price touches the level — inclusive.</div>
         </div>
       )}
 
@@ -211,14 +210,12 @@ export function TriggerEditor({
               <button className="btn btn--mini" onClick={() => onChange({ ...t, acknowledged_at: null })}>Un-acknowledge</button>
             </div>
           ) : t.due_date <= todayISO() ? (
-            // The row's own text ("only you clear it") promises this, and until now the only way to clear
-            // a due reminder was to delete the trigger outright, losing its whole history with it.
+            // A reminder never says "met": it comes due, sorts to the top, and only the person clears it.
+            // Until this button the only way to clear one was to delete the trigger and lose its history.
             <div className="wlc__hint">
               <button className="btn btn--mini" onClick={() => onChange({ ...t, acknowledged_at: new Date().toISOString() })}>Acknowledge — clear the due flag</button>
             </div>
-          ) : (
-            <div className="wlc__hint">Never says “met” — it comes due, sorts to the top, and only you clear it.</div>
-          )}
+          ) : null}
         </div>
       )}
     </div>

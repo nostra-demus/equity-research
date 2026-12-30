@@ -713,8 +713,6 @@ export function EventRail() {
           )}
           </div>
         )}
-        {!subjectMode && scopeFilter.size === 1 && <div className="evscope__meaning">{SCOPES[[...scopeFilter][0]].meaning}</div>}
-        {!subjectMode && scopeFilter.size > 1 && <div className="evscope__meaning">Showing {scopeFilter.size} categories together — tap All to reset.</div>}
 
         {/* GEOGRAPHY — country-level, Continent → Country, fed by the ARCHIVE facets (every country with any
             archived match, with counts), NOT the loaded window. Picking either flips the rail to a

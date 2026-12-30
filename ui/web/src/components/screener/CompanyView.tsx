@@ -114,7 +114,7 @@ export function CompanyView() {
         })}
         {!groups.length && (
           <div className="coview__empty">
-            Nothing on the live wire mentions {focus.name} yet. As the scanner reads more, its news collects here — or open the source to read the original story.
+            Nothing on the live wire mentions {focus.name} yet.
           </div>
         )}
       </div>

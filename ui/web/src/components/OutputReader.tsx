@@ -18,8 +18,8 @@ import { PrivateMemoMarkdown, usePrivateMemoContent } from './PrivateMemoContent
 const IMPROVE_EMAIL = 'ceekay@muns.io'
 const titleize = (s: string) => s.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
 
-interface PromptRow { path: string; label: string; sub: string; blurb: string }
-interface PromptSource { path: string; label: string; blurb: string }
+interface PromptRow { path: string; label: string; sub: string }
+interface PromptSource { path: string; label: string }
 
 // the SIG id a screener report's own path belongs to (run_root_template is `screener/runs/{SIG_ID}` — see
 // .claude/agents/screener/SWARM.md). A report opened via openCallFile (pipeline board / activity menu)
@@ -146,12 +146,12 @@ export function OutputReader({ output, escapeEnabled = true }: { escapeEnabled?:
   const promptRows = useMemo<PromptRow[]>(() => {
     if (!promptPath) return []
     const rows: PromptRow[] = [
-      { path: promptPath, label: "This orb's prompt", sub: 'the exact instructions it runs on', blurb: `This is the exact prompt the “${output.title}” orb runs on, word for word.` },
+      { path: promptPath, label: "This orb's prompt", sub: 'the exact instructions it runs on' },
     ]
-    if (ownModule) rows.push({ path: moduleRulesPath(ownModule, activeSwarm), label: `${titleize(ownModule)} rules`, sub: 'shared rules for this module', blurb: `These are the shared rules every orb in the ${titleize(ownModule)} module follows.` })
-    rows.push({ path: CONSTITUTION_PATH, label: 'Engine constitution', sub: 'the cross-cutting doctrine', blurb: 'This is the engine-wide doctrine every module and orb is held to.' })
+    if (ownModule) rows.push({ path: moduleRulesPath(ownModule, activeSwarm), label: `${titleize(ownModule)} rules`, sub: 'shared rules for this module' })
+    rows.push({ path: CONSTITUTION_PATH, label: 'Engine constitution', sub: 'the cross-cutting doctrine' })
     return rows
-  }, [promptPath, ownModule, output.title, activeSwarm])
+  }, [promptPath, ownModule, activeSwarm])
 
   const mailtoFor = (src: { path: string; label: string }) =>
     `mailto:${IMPROVE_EMAIL}?subject=${encodeURIComponent(`Prompt improvement — ${src.path}`)}&body=${encodeURIComponent(
@@ -222,7 +222,7 @@ export function OutputReader({ output, escapeEnabled = true }: { escapeEnabled?:
     setPromptMenu(false)
     setMenu(false)
     setPromptView(true)
-    setPromptSource({ path: row.path, label: row.label, blurb: row.blurb })
+    setPromptSource({ path: row.path, label: row.label })
     setPromptLoading(true)
     setPromptMd(null)
     api
@@ -333,8 +333,8 @@ export function OutputReader({ output, escapeEnabled = true }: { escapeEnabled?:
     // never say "hasn't been run yet" about an orb that is running RIGHT NOW (the old contradictory copy)
     const lead = live
       ? status === 'running'
-        ? `This orb is running now${runElapsed ? ` — ${runElapsed} in` : ''}. Its output opens here the moment it finishes; the run panel on the left tracks it live.`
-        : 'This orb is queued — the engine will start it as soon as its turn comes. Its output opens here when it finishes.'
+        ? `This orb is running now${runElapsed ? ` — ${runElapsed} in` : ''}.`
+        : 'This orb is queued.'
       : `This orb hasn't been run yet. ${
           status === 'ready' || status === 'failed' ? 'Run it to produce its output.'
           : status === 'notready' ? 'It needs upstream outputs — running its module produces them first.'
@@ -345,7 +345,6 @@ export function OutputReader({ output, escapeEnabled = true }: { escapeEnabled?:
       <div className="md">
         <p style={{ color: 'var(--text-muted)' }}>{lead}</p>
         {agentNode?.description && <p style={{ color: 'var(--text-faint)' }}>{agentNode.description}</p>}
-        {promptPath && <p style={{ color: 'var(--text-faint)' }}>You can {live ? 'read its prompt while it runs' : 'still read its prompt'} — use <b>⋯</b> above to see exactly what it {live ? 'is doing' : 'will do'}.</p>}
       </div>
     )
   }
@@ -360,7 +359,6 @@ export function OutputReader({ output, escapeEnabled = true }: { escapeEnabled?:
             <span className="promptbanner__tag">Prompt</span>
             <button className="promptbanner__back" onClick={() => setPromptView(false)}>‹ {output.pending ? 'Overview' : 'Output'}</button>
           </div>
-          <div className="promptbanner__blurb">{promptSource?.blurb} Spot a sharper version? Download it, edit, and send it back.</div>
           <div className="promptbanner__foot">
             <code>{promptSource?.path}</code>
             {promptSource && <a className="promptbanner__mail" href={mailtoFor(promptSource)}>Email an improvement ↗</a>}

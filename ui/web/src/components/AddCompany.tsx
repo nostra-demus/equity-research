@@ -66,7 +66,7 @@ export function AddCompany() {
       <motion.div className="modal" onClick={(e) => e.stopPropagation()} initial={{ opacity: 0, scale: 0.96, y: 8 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}>
         <div className="modal__head">
           <div className="modal__title">{uploadMode ? `Add documents to ${uploadTarget}` : 'Add a company'}</div>
-          <div className="modal__sub">{uploadMode ? 'Files upload straight into the company’s shared Google Drive folder; they appear in the cockpit once Drive syncs (a few seconds).' : 'Add the exact legal listing once. This prevents memory from mixing companies that share a ticker.'}</div>
+          {!uploadMode && <div className="modal__sub">Use the exact legal listing.</div>}
         </div>
         <div className="modal__body">
           {!uploadMode ? (

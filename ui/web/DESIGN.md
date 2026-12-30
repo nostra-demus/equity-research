@@ -589,6 +589,12 @@ Agreed on 2026-12-29 after a sweep of every screen. Each rule names the screen t
   complete they are, and anything the person can act on. (The themes desk had a paragraph under every
   heading and a box telling an investor what a venture capital firm is. The owner: "remove fluff and
   make pages cleaner so we set the best format". `ThemeReader`, `HypeCycleView`, `ThemeSourcesView`.)
+  The same holds in a panel, a form and a dialog. A line under a control that says what the control does
+  is that control's tooltip. A line that says what happens behind the scenes (what is saved, what is
+  reused, what never runs by itself) is a tooltip on the button that does it. What stays in words is a
+  warning that changes the outcome (no currency so no price, read-only, outside the range that was
+  tested), the price before a paid step, and an empty state of one short sentence. (`CallsTracker`,
+  `ValuationPlayground`, `ThesisPlanPanel`, `DataNeedsDockView`, `WatchComposer`, `SignalIntake`.)
 - **A summary card is a picture and a few words.** Added 2026-12-30. A card at the top of a page shows
   one fact as its best small picture, with a label and at most a line of words: a bar of the counts, the
   curve with one dot. Sentences belong in the section the card points to. (`AgreementBar`,

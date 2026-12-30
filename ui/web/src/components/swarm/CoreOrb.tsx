@@ -116,7 +116,6 @@ function RunCore({ x, y, r, decision, bloom, armed, onClick, onHover, ticker }: 
                 <span>{t.sub}</span>
               </button>
             ))}
-            {hasReports && !eligible.length && <div className="reportpop__hint">each opens with read + Download (PDF · Word · HTML · Markdown)</div>}
             {eligible.map(date => <button className="reportpop__item" key={date} onClick={() => openPrivate(date)}>
               <b>Memo</b><span>{date} · Private</span>
             </button>)}

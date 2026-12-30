@@ -38,7 +38,6 @@ export function ModuleReportPopup({ module, cx, top, onClose }: Props) {
             <span>{t.sub}</span>
           </button>
         ))}
-        <div className="reportpop__hint">each opens with read + Download (PDF · Word · HTML · Markdown)</div>
       </div>
     </>,
     document.body,

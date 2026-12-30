@@ -738,10 +738,6 @@ a { color: inherit; }
 }
 .newschat__coverage b { color: var(--bad); }
 .newschat__empty { gap: 20px; }
-.newschat__rule {
-  padding: 10px 12px; border-left: 2px solid var(--accent-deep); background: var(--accent-wash-soft);
-  color: var(--text-muted); font-size: 12px; line-height: 1.55;
-}
 .newschat__actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding-top: 4px; }
 .newschat__sources { border-top: 1px solid var(--hairline); padding-top: 10px; }
 .newschat__sources-toggle { color: var(--accent-bright); font-size: 11.5px; font-weight: 600; padding: 4px 0; }
@@ -853,7 +849,6 @@ a { color: inherit; }
 .promptbanner__back { font-size: 11.5px; font-weight: 600; color: var(--accent-bright); padding: 3px 8px; border-radius: var(--r-sm); transition: background var(--dur-fast), transform var(--dur-fast); }
 .promptbanner__back:hover { background: var(--accent-wash); }
 .promptbanner__back:active { transform: scale(0.97); }
-.promptbanner__blurb { font-size: 12px; color: var(--text-muted); line-height: 1.55; margin-top: 9px; }
 .promptbanner__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
 .promptbanner__foot code { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-faint); word-break: break-all; }
 .promptbanner__mail { font-size: 11.5px; font-weight: 600; color: var(--accent-bright); white-space: nowrap; transition: color var(--dur-fast), transform var(--dur-fast); }
@@ -1808,7 +1803,6 @@ a { color: inherit; }
    (IntakeDock.css), and each one stretched the other. */
 .newscheck { display: block; width: min(560px, 94vw); max-height: calc(100dvh - 24px); padding: 20px 22px 18px; overflow-y: auto; border-color: var(--hairline-strong); border-radius: var(--r-lg); background: var(--surface-1); }
 .newscheck__title { font-size: 16px; font-weight: 600; }
-.newscheck__sub { font-size: 12px; color: var(--text-muted); margin: 4px 0 14px; line-height: 1.5; }
 .newscheck__label { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.4px; text-transform: uppercase; color: var(--text-muted); margin: 12px 0 6px; }
 .newscheck__hint { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--text-faint); margin-left: 6px; }
 .newscheck__natures { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -2188,7 +2182,6 @@ a { color: inherit; }
 .stopctl__stop { height: 24px; padding: 0 9px; font-size: 11px; color: var(--bad); flex-shrink: 0; }
 .stopctl__all { width: 100%; margin-top: 10px; height: 30px; font-size: 12px; }
 .stopctl__all.btn--ghost { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 42%, transparent); }
-.stopctl__note { margin-top: 8px; font-size: 10.5px; color: var(--text-faint); line-height: 1.5; }
 
 /* ---- shared scanner filters (full on the wire, compact on the Inbox lane) ---- */
 .ffilters { display: flex; flex-direction: column; gap: 8px; padding: 10px 20px; border-bottom: 1px solid var(--hairline); }
@@ -3094,7 +3087,6 @@ a { color: inherit; }
 .scorewhy__row:first-child { border-top: none; padding-top: 0; }
 .scorewhy__rk { font-size: 11.5px; font-weight: 600; color: var(--text); }
 .scorewhy__rv { font-size: 12px; color: var(--text-muted); line-height: 1.45; }
-.scorewhy__rwhy { display: block; font-size: 10.5px; color: var(--text-faint); line-height: 1.4; margin-top: 2px; }
 .scorewhy__pts { font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
 .scorewhy__pts--pos { color: var(--live); }
 .scorewhy__pts--neg { color: var(--bad); }
