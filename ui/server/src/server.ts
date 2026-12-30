@@ -1,6 +1,7 @@
 import { registerIdeasWorkspace } from './news/ideas/ideas-workspace'
 import { registerUniverseModel } from './universe-model'
 import { createFilingFacts } from './filing-facts'
+import { createTaiwanFacts } from './taiwan-facts'
 import { registerThemeScreen } from './theme-screen'
 import { registerPrivateMemoRoutes } from './private-memos'
 import { createHash, randomUUID, timingSafeEqual } from 'node:crypto'
@@ -6922,9 +6923,10 @@ const universeModel = registerUniverseModel(app, STATE_DIR, REPO_ROOT, NEWS.news
 useUsPriceList(universeModel.price) // the second read behind a US live price (market-price.ts)
 // The company screen of a theme, for a swarm whose manifest maps its board to listed companies (theme-screen.ts).
 const filingFacts = createFilingFacts(path.join(STATE_DIR, 'filing-facts.json'))
-registerThemeScreen(app, { universe: universeModel.companies, filings: filingFacts.read })
-app.addHook('onReady', async () => { filingFacts.start() })
-app.addHook('onClose', async () => { await filingFacts.close() })
+const taiwanFacts = createTaiwanFacts(path.join(STATE_DIR, 'taiwan-facts.json'))
+registerThemeScreen(app, { universe: universeModel.companies, filings: filingFacts.read, home: { Taiwan: taiwanFacts.read } })
+app.addHook('onReady', async () => { filingFacts.start(); taiwanFacts.start() })
+app.addHook('onClose', async () => { await Promise.all([filingFacts.close(), taiwanFacts.close()]) })
 
 app.get('/api/screener/board', async (_req, reply) => {
   try {

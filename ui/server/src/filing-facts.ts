@@ -1,8 +1,5 @@
-import fs from 'node:fs/promises'
-import path from 'node:path'
-import { randomUUID } from 'node:crypto'
 import type { ScreenFiling } from '../../shared/theme-screen'
-import { providerDeployPending } from './deploy-barrier'
+import { createDailyRead, type Ask, type DailyDeps } from './daily-read'
 
 // What US companies report about themselves, read from the SEC for the whole market at once. The SEC publishes one
 // free file per line of the accounts and per period ("frames"), so a day costs about a hundred requests and never one
@@ -39,9 +36,6 @@ export type FilingCompany = Partial<Record<Line, ScreenFiling>> & { accounts?: F
 export type FilingFacts = { version: 2; retrieved_at: string; newest_end: string | null; companies: Record<string, FilingCompany> }
 
 const DAY_MS = 86_400_000
-const REFRESH_MS = DAY_MS
-const RETRY_MS = 60 * 60_000
-const GAP_MS = 500 // The SEC allows ten requests a second. Two is plenty for a daily job.
 const MAX_BYTES = 40_000_000
 /** Most filers have reported a quarter within 45 days of its end. */
 const FILED_AFTER_MS = 45 * DAY_MS
@@ -51,8 +45,6 @@ const FLOW_QUARTERS = 9
 const FLOW_YEARS = 3
 /** Two dates that mean the same period end: companies close on a weekday near it, and a year can have 53 weeks. */
 const SAME_END = 12 * DAY_MS
-/** A read with far fewer companies than the last one is a fault at the source, not news about the companies. */
-const THIN = 0.7
 
 type Quarter = { year: number; quarter: number }
 const before = (q: Quarter, n: number): Quarter => {
@@ -180,41 +172,15 @@ export function isFilingFacts(value: unknown): value is FilingFacts {
       && (c.accounts === undefined || accounts(c.accounts)) && (c.exchange === undefined || typeof c.exchange === 'string'))
 }
 
-export function createFilingFacts(file: string, deps: {
-  fetchJson?: (url: string, closing: AbortSignal) => Promise<unknown>
-  wait?: (ms: number) => Promise<void>
-  now?: () => number
-} = {}) {
+export function createFilingFacts(file: string, deps: DailyDeps & { fetchJson?: (url: string, closing: AbortSignal) => Promise<unknown> } = {}) {
   const now = deps.now ?? Date.now
   const fetchJson = deps.fetchJson ?? fetchSecJson
-  const wait = deps.wait ?? ((ms) => new Promise<void>((resolve) => { setTimeout(resolve, ms).unref() }))
-  let saved: FilingFacts | null = null
-  let loaded: Promise<void> | null = null
-  let pending: Promise<void> | null = null
-  let nextAt = 0
-  // A restart must not wait for a download: closing cuts it off, and the next start asks again.
-  const closing = new AbortController()
-  let closed = false
-  let timer: ReturnType<typeof setInterval> | null = null
-  const load = () => loaded ??= (async () => {
-    try {
-      const value: unknown = JSON.parse(await fs.readFile(file, 'utf8'))
-      if (isFilingFacts(value)) { saved = value; nextAt = Date.parse(value.retrieved_at) + REFRESH_MS }
-    } catch { /* First use, or a damaged file: read the filings again. */ }
-  })()
-  const stopped = () => closed || providerDeployPending(path.dirname(file))
-  /** One request, asked a second time after a short wait: a hundred in a row must not be lost to one bad moment. */
-  const get = async (url: string): Promise<unknown> => {
-    await wait(GAP_MS)
-    if (stopped()) throw new Error('stopped')
-    try { return await fetchJson(url, closing.signal) }
-    catch (error) { await wait(10 * GAP_MS); if (stopped()) throw error; return fetchJson(url, closing.signal) }
-  }
-  const frame = async (tag: string, period: string, unit?: string): Promise<Map<number, Fact>> => {
-    const raw = await get(frameUrl(tag, period, unit))
-    return raw === null ? new Map() : parseFrame(raw, tag, period, unit)
-  }
-  const collect = async (): Promise<FilingFacts> => {
+  const collect = async (ask: Ask): Promise<FilingFacts> => {
+    const get = (url: string) => ask((closing) => fetchJson(url, closing))
+    const frame = async (tag: string, period: string, unit?: string): Promise<Map<number, Fact>> => {
+      const raw = await get(frameUrl(tag, period, unit))
+      return raw === null ? new Map() : parseFrame(raw, tag, period, unit)
+    }
     const tickers = parseTickers(await get(SEC_TICKERS_URL))
     const latest = latestFiledQuarter(now())
     const companies: FilingFacts['companies'] = {}
@@ -269,28 +235,5 @@ export function createFilingFacts(file: string, deps: {
     }
     return { version: 2, retrieved_at: new Date(now()).toISOString(), newest_end: newest, companies }
   }
-  const refresh = async () => {
-    try {
-      const value = await collect()
-      const count = (f: FilingFacts) => Object.values(f.companies).filter((c) => c.accounts).length
-      if (saved && now() - Date.parse(saved.retrieved_at) < 7 * DAY_MS && count(value) < count(saved) * THIN) throw new Error('The SEC files hold far fewer companies than yesterday.')
-      const tmp = `${file}.${randomUUID()}.tmp`
-      try { await fs.mkdir(path.dirname(file), { recursive: true }); await fs.writeFile(tmp, JSON.stringify(value)); await fs.rename(tmp, file) }
-      finally { await fs.rm(tmp, { force: true }).catch(() => {}) }
-      saved = value
-      nextAt = now() + REFRESH_MS
-    } catch { nextAt = now() + RETRY_MS /* the last good file stays in use, with its own dates on every figure */ }
-  }
-  const read = async (): Promise<FilingFacts | null> => {
-    await load()
-    if (!stopped() && !pending && now() >= nextAt) pending = refresh().finally(() => { pending = null })
-    return saved
-  }
-  return {
-    read,
-    /** Read once a minute whether the daily refresh is due, so the first person to open the screen has numbers. */
-    start() { if (!timer && !closed) { void read(); timer = setInterval(() => void read(), 60_000); timer.unref() } },
-    async settled() { await pending },
-    async close() { closed = true; closing.abort(); if (timer) clearInterval(timer); timer = null; await pending },
-  }
+  return createDailyRead(file, { valid: isFilingFacts, collect, count: (f) => Object.values(f.companies).filter((c) => c.accounts).length }, deps)
 }

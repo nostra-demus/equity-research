@@ -25,7 +25,7 @@ const co = (ticker: string, extra: Partial<ScreenCompany> = {}): ScreenCompany =
   insider_own_pct: 2, insider_change_pct: 0, institutions_own_pct: 70, price_change_1y_pct: 20, ai_undercut: false, contracts: [], guidance: [], red_flags: [], capacity: [], ...extra })
 const flag = { headline: 'Auditor resigns', url: 'https://example.com/auditor', source: 'Reuters', reported_at: '2026-12-02T00:00:00Z', direction: 'negative' as const }
 const screen: Extract<ThemeScreenRead, { state: 'ok' }> = {
-  state: 'ok', theme_id: theme.theme_id, scope: { total: 7, oldest: '2026-12-30T05:00:00Z', newest: '2026-12-30T05:00:00Z' }, filings_end: '2026-09-30', news_days: 90,
+  state: 'ok', theme_id: theme.theme_id, scope: { total: 7, home: ['Taiwan'], oldest: '2026-12-30T05:00:00Z', newest: '2026-12-30T05:00:00Z' }, filings_end: '2026-09-30', news_days: 90,
   groups: [...theme.sectors.map((s: any) => ({ side: s.side, sector: s.sector, label: s.sub_sector, industries: ['Electrical Equipment & Parts'] })), { side: 'supplier', sector: null, label: 'Copper miners', feeds: 'grid makers', industries: ['Copper'] }],
   companies: [
     co('BEST', { order_book: { now: 3e9, prior: 2e9, end: '2026-09-30', url: 'https://www.sec.gov/Archives/edgar/data/1/2/' } }), co('LOWR', { return_pct: 6 }), co('GAPS', { return_pct: null, return_basis: 'capital', sources: { ...BOTH, return: undefined } }),
@@ -188,7 +188,7 @@ test('sectors and second-order suppliers are switched by group', async ({ page, 
   const empty = theme.sectors.findIndex((_: unknown, i: number) => i !== gains && i !== loses)
   if (empty >= 0) {
     await expect(step(page, 'Sector').getByRole('button', { name: theme.sectors[empty].sub_sector })).toBeDisabled()
-    await expect(step(page, 'Sector').getByText('No US-listed company over $2bn').first()).toBeVisible()
+    await expect(step(page, 'Sector').getByText('No company in our numbers').first()).toBeVisible()
   }
   // One click for the whole side.
   const side = step(page, 'Sector').getByRole('checkbox', { name: 'Likely to lose' })
@@ -224,6 +224,28 @@ test('a company opens on every point, with its number and its source', async ({ 
   await panel(page).getByRole('button', { name: 'Dropped', exact: true }).click()
   await panel(page).getByRole('button', { name: /^FLAG Works/ }).click()
   await expect(answers.getByRole('link', { name: /Auditor resigns/ })).toHaveAttribute('href', flag.url)
+})
+
+test('a company listed only in Taiwan shows what its exchange publishes, and leaves the rest open', async ({ page, context }) => {
+  await page.clock.setFixedTime('2026-12-30T12:00:00Z')
+  const twse = (at: string) => ({ from: 'twse' as const, at })
+  const hon = co('2317.TW', { name: 'Hon Hai (Foxconn)', country: 'Taiwan', exchange: 'TWSE', industry: 'Electronic Components', filing: null, market_cap_musd: 97_560, sales_musd: null, return_pct: 19.3, gross_margin_pct: 6.1, sales_rank: null, sales_share_pct: null, industry_size: null,
+    forward_pe: null, trailing_pe: 13.49, pe_vs_peers_pct: null, peer_pe: null, sales_growth_pct: 41.4, sales_growth_5y_pct: null, insider_own_pct: null, insider_change_pct: null, institutions_own_pct: null, price_change_1y_pct: null, contracts: null, guidance: null, red_flags: null, capacity: null,
+    sources: { size: twse('2026-12-29'), return: twse('2026-09-30'), margin: twse('2026-09-30'), earnings: twse('2026-12-28'), growth: twse('2026-11-30') } })
+  await open(page, context, () => ({ json: { ...screen, companies: [...screen.companies, hon] } }))
+  await expect(panel(page).locator('.screen__scope')).toHaveText('Over $2bn, US-listed and Taiwan')
+  await row(page, 'Market').click()
+  await step(page, 'Market').getByRole('button', { name: /^Taiwan/ }).click()
+  await panel(page).getByRole('button', { name: /^Hon Hai/ }).click()
+  const answers = panel(page).locator('.screen__answers > div')
+  await expect(answers.first()).toContainText('19% return on capital, 6.1% gross margin Taiwan Stock Exchange, 30 Sept')
+  await expect(answers.nth(2)).toContainText('13.5× last year’s earnings Taiwan Stock Exchange, 28 Dec')
+  await expect(answers.nth(4)).toContainText('Sales January to November 2026 +41% on a year ago Taiwan Stock Exchange, 30 Nov')
+  await expect(answers.nth(6)).toContainText('No number yet')
+  await expect(panel(page).getByRole('link', { name: /Google Finance/ })).toHaveAttribute('href', 'https://www.google.com/finance/quote/2317:TPE')
+  await panel(page).getByRole('button', { name: /^Data/ }).click()
+  await panel(page).getByRole('button', { name: /^Size:/ }).click()
+  await expect(panel(page).locator('.screen__sources li')).toHaveText(['Hon Hai (Foxconn) 2317.TW$98bn Taiwan Stock Exchange, 29 Dec'])
 })
 
 test('two sources that disagree give no pass, and the Data view shows both numbers', async ({ page, context }) => {

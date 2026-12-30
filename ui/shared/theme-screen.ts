@@ -30,9 +30,10 @@ export interface ScreenNews { headline: string; url: string; source: string; rep
 /** The same line of the balance sheet or notes in two filings, a year apart. */
 export interface ScreenFiling { now: number; prior: number; end: string; url: string }
 
-/** Where one number comes from. `at`: the end of the period in a filing, or the day it was read at Finviz. `other`
+/** Where one number comes from: the company's filing at the SEC, Finviz, or the Taiwan Stock Exchange. `at`: the end of
+ *  the period it covers, the day of the price, or for Finviz the day it was read. `other`
  *  is what a second source says, where there is one, and `agrees` whether that is close enough to be the same. */
-export interface ScreenSource { from: 'filing' | 'finviz'; at: string; agrees?: boolean; other?: number }
+export interface ScreenSource { from: 'filing' | 'finviz' | 'twse'; at: string; agrees?: boolean; other?: number }
 export const SOURCED = ['size', 'sales', 'growth', 'return', 'margin', 'earnings', 'owners', 'price'] as const
 export type Sourced = typeof SOURCED[number]
 
@@ -74,7 +75,8 @@ export interface ScreenCompany {
   /** Forward P/E against the middle one of its industry, in percent. */
   pe_vs_peers_pct: number | null
   peer_pe: number | null
-  /** The latest quarter against the same quarter a year before. Not a full year's growth, and never called one. */
+  /** The latest quarter against the same quarter a year before; from the Taiwan exchange, the months of the year so far
+   *  against the same months. Not a full year's growth, and never called one. */
   sales_growth_pct: number | null
   sales_growth_5y_pct: number | null
   /** Contracted sales not yet delivered (remaining performance obligation). */
@@ -96,8 +98,8 @@ export interface ScreenCompany {
 
 export type ThemeScreenRead =
   | { state: 'ok'; theme_id: string; groups: ScreenGroup[]; companies: ScreenCompany[]
-      /** What the numbers cover, and how old they are. */
-      scope: { total: number; oldest: string | null; newest: string | null }
+      /** What the numbers cover, and how old they are. `home`: the markets whose own exchange is read too. */
+      scope: { total: number; home: string[]; oldest: string | null; newest: string | null }
       filings_end: string | null
       news_days: number | null }
   | { state: 'loading' }
@@ -126,7 +128,7 @@ const isFiling = (v: unknown): v is ScreenFiling => {
 
 const isSource = (v: unknown): v is ScreenSource => {
   const s = v as ScreenSource | null
-  return !!s && (s.from === 'filing' || s.from === 'finviz') && text(s.at) && (s.agrees === undefined || typeof s.agrees === 'boolean') && (s.other === undefined || typeof s.other === 'number' && Number.isFinite(s.other))
+  return !!s && ['filing', 'finviz', 'twse'].includes(s.from) && text(s.at) && (s.agrees === undefined || typeof s.agrees === 'boolean') && (s.other === undefined || typeof s.other === 'number' && Number.isFinite(s.other))
 }
 
 /** The browser checks what the server sent before it draws anything (DESIGN.md §5): a newer or older engine
@@ -138,7 +140,7 @@ export function isThemeScreenRead(value: unknown): value is ThemeScreenRead {
   if (r.state === 'unavailable') return textOrNull(r.retry_at)
   if (r.state === 'invalid') return Array.isArray(r.errors) && r.errors.every(text)
   if (r.state !== 'ok' || !text(r.theme_id) || !Array.isArray(r.groups) || !Array.isArray(r.companies)) return false
-  if (!r.scope || !Number.isInteger(r.scope.total) || !textOrNull(r.scope.oldest) || !textOrNull(r.scope.newest) || !textOrNull(r.filings_end) || !num(r.news_days)) return false
+  if (!r.scope || !Number.isInteger(r.scope.total) || !Array.isArray(r.scope.home) || !r.scope.home.every(text) || !textOrNull(r.scope.oldest) || !textOrNull(r.scope.newest) || !textOrNull(r.filings_end) || !num(r.news_days)) return false
   const groups = r.groups.every((g: any) => g && ['beneficiary', 'harmed', 'supplier'].includes(g.side) && textOrNull(g.sector) && text(g.label)
     && (g.feeds === undefined || text(g.feeds)) && (g.none_listed === undefined || text(g.none_listed)) && Array.isArray(g.industries) && g.industries.every(text))
   return groups && r.companies.every((c: any) => c && text(c.ticker) && text(c.name) && textOrNull(c.industry) && textOrNull(c.country) && textOrNull(c.exchange) && textOrNull(c.index)
