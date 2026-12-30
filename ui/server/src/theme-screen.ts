@@ -194,7 +194,7 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
     // What they held on the quarter's last day, against the average of the filing's quarter, not of a later count.
     const own_part = reports && whole && book!.average && Math.abs(Date.parse(book!.end) - Date.parse(reports.end)) <= 100 * 86_400_000 ? part! * book!.shares! / book!.average : null
     // Lent-out shares are reported twice, so a little over 100 is real. Far over it, the two do not belong together.
-    const funds = take('owners', reports && held && held <= 130 ? { value: held, at: reports.end } : own_part !== null ? { value: own_part, at: reports!.end } : null, r('instOwn'), 'finviz', FUNDS)
+    const funds = take('owners', reports && held && held <= 130 ? { value: held, at: reports.end } : own_part !== null && own_part <= 130 ? { value: own_part, at: reports!.end } : null, r('instOwn'), 'finviz', FUNDS)
     // A rank needs one measure for the whole industry. Banks file their sales after interest, Finviz counts it all.
     const sales = take('sales', own(book?.sales && book.sales / 1e6), cap !== null && ps !== null && ps > 0 ? { value: cap / ps, at: r('PS')!.at } : null, 'finviz')
     // A property trust writes down buildings that keep their value, so its P/E says little. No P/E is shown.

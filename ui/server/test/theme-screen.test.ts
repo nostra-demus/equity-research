@@ -247,7 +247,7 @@ const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => b
       const g = at({ ...full, ...accounts }, l, 'Technology', country, index)
       assert.deepEqual([g.market_cap_musd, g.trailing_pe, g.price_to_sales, g.institutions_own_pct, g.more?.values.dividend, g.loss_making], [null, null, null, null, undefined, false], what)
     }
-    assert.deepEqual([{ ...full, shares: 70e6 }, { ...full, average: undefined }, { ...full, end: '2026-06-01' }].map((b) => at(b).institutions_own_pct), [70, null, null], 'against the shares of the funds’ own quarter')
+    assert.deepEqual([{ ...full, shares: 70e6 }, { ...full, average: 25e6 }, { ...full, average: undefined }, { ...full, end: '2026-06-01' }].map((b) => at(b).institutions_own_pct), [70, null, null, null], 'against the shares of the funds’ own quarter, and not far over all of them')
     assert.equal(at(full, { jump: '2026-08-02' }).market_cap_musd, 975, 'the shares were counted after it'); assert.equal(at(full, {}, 'Technology', 'Ireland', 'S&P 500').market_cap_musd, 975)
   }
   { // P/E against the industry: on last year's earnings where nobody has a forecast.
