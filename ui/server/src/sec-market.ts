@@ -29,14 +29,17 @@ export interface MarketLine {
   /** The close a year before `last`. Left out where a jump in between looks like a split: these files alone cannot tell it
    *  from a crash. */
   before?: Close
+  /** The highest close from `before` to `last`. Left out where the list has no close for more than two weeks in between, and
+   *  a higher one can be missing, and where any step from one close to the next is large enough for a split of five for four. */
+  high?: Close
   /** The day of the newest such jump. Shares counted before it are not today's. */
   jump?: string
   /** An American certificate, which can stand for several shares of the company, or for a part of one. */
   ads?: true
 }
 export interface SecMarket {
-  /** Version 1 has no `before` and `jump`, version 2 no `ads`. They stay in use while the new one is read. */
-  version: 1 | 2 | 3
+  /** Version 1 has no `before` and `jump`, version 2 no `ads`, version 3 no `high`. They stay in use while the new one is read. */
+  version: 1 | 2 | 3 | 4
   retrieved_at: string
   /** The newest quarter of fund reports: its file, its last day, the shares behind each CUSIP, and which of those the
    *  funds call American certificates. */
@@ -54,6 +57,11 @@ export const PRICE_YEAR_MS = 364 * DAY_MS
 const YEAR_AGO_FROM = 7; const YEAR_AGO_TO = 15
 /** The newest close can be this old when its file comes out, and the one a year before it as much older. */
 const LATE = 46
+/** A share can miss from the list for a few days. For longer, its highest close can be one nobody saw. */
+const MOST_DAYS_OUT = 14
+/** `splitIn` finds the splits that would spoil a change over a year. A high is spoiled by a smaller one too: after five new
+ *  shares for four, a share that lost nothing stands a fifth under its old price. */
+const LARGEST_STEP = 1.2
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']
 
 export const marketSymbol = (ticker: string) => ticker.toUpperCase().replace(/[^A-Z0-9]/g, '')
@@ -200,7 +208,9 @@ export async function marketLines(shares: Map<string, Share>, funds: SecMarket['
     const then = d - PRICE_YEAR_MS / DAY_MS
     const [near] = closes.filter(([x]) => Math.abs(x - then) <= 6).sort((a, b) => Math.abs(a[0] - then) - Math.abs(b[0] - then))
     const newest = jumps[jumps.length - 1]?.d
-    lines[symbol] = { last: [iso(d), p], year_ago, split, ...(usable ? { funds: held } : {}), ...(near && !jumps.some((j) => j.d > near[0]) ? { before: [iso(near[0]), near[1]] as Close } : {}), ...(newest === undefined ? {} : { jump: iso(newest) }), ...(certificates.has(found[0][0]) || CERTIFICATE.test(found[0][1].name) ? { ads: true as const } : {}) }
+    const year = near && !jumps.some((j) => j.d > near[0]) ? closes.filter(([x]) => x >= near[0]) : null
+    const high = year?.every(([x, p], i) => { const [y, q] = year[i - 1] ?? [x, p]; return x - y <= MOST_DAYS_OUT && Math.max(p, q) / Math.min(p, q) < LARGEST_STEP }) ? year.reduce((top, c) => (c[1] >= top[1] ? c : top)) : null
+    lines[symbol] = { last: [iso(d), p], year_ago, split, ...(usable ? { funds: held } : {}), ...(year ? { before: [iso(near[0]), near[1]] as Close } : {}), ...(high ? { high: [iso(high[0]), high[1]] as Close } : {}), ...(newest === undefined ? {} : { jump: iso(newest) }), ...(certificates.has(found[0][0]) || CERTIFICATE.test(found[0][1].name) ? { ads: true as const } : {}) }
   }
   return lines
 }
@@ -225,7 +235,7 @@ async function collect(sec: Source, now: number, last: SecMarket | null): Promis
   } catch (error) { sec.check(); sec.missed(`Fund reports not read: ${error instanceof Error ? error.message : String(error)}.`, 'funds') }
   const lines = await marketLines(shares, funds, now)
   if (!Object.values(lines).some((l) => l.year_ago.length)) throw new Error('The SEC files hold no price of a year ago.')
-  return { version: 3, retrieved_at: new Date(now).toISOString(), funds, lines }
+  return { version: 4, retrieved_at: new Date(now).toISOString(), funds, lines }
 }
 
 export function isSecMarket(value: unknown): value is SecMarket {
@@ -233,13 +243,13 @@ export function isSecMarket(value: unknown): value is SecMarket {
   const record = (v: unknown) => !!v && typeof v === 'object' && !Array.isArray(v)
   const amount = (v: unknown) => typeof v === 'number' && Number.isFinite(v) && v > 0
   const close = (v: unknown) => Array.isArray(v) && typeof v[0] === 'string' && Number.isFinite(Date.parse(v[0])) && amount(v[1])
-  return record(m) && [1, 2, 3].includes(m!.version) && typeof m!.retrieved_at === 'string' && Number.isFinite(Date.parse(m!.retrieved_at))
+  return record(m) && [1, 2, 3, 4].includes(m!.version) && typeof m!.retrieved_at === 'string' && Number.isFinite(Date.parse(m!.retrieved_at))
     && (m!.funds === null || record(m!.funds) && typeof m!.funds!.file === 'string' && secDate(m!.funds!.end) !== null && record(m!.funds!.shares) && Object.values(m!.funds!.shares).every(amount) && (m!.funds!.ads === undefined || Array.isArray(m!.funds!.ads)))
-    && record(m!.lines) && Object.values(m!.lines).every((l) => record(l) && close(l.last) && Array.isArray(l.year_ago) && l.year_ago.every(close) && amount(l.split) && (l.funds === undefined || amount(l.funds)) && (l.before === undefined || close(l.before)) && (l.jump === undefined || secDate(l.jump) !== null))
+    && record(m!.lines) && Object.values(m!.lines).every((l) => record(l) && close(l.last) && Array.isArray(l.year_ago) && l.year_ago.every(close) && amount(l.split) && (l.funds === undefined || amount(l.funds)) && (l.before === undefined || close(l.before)) && (l.high === undefined || close(l.high)) && (l.jump === undefined || secDate(l.jump) !== null))
 }
 
 export const createSecMarket = (file: string, deps: SourceDeps = {}) => createSourceStore<SecMarket>(file, {
-  every: EVERY, retry: RETRY, valid: isSecMarket, outdated: (m) => m.version < 3, size: (m) => Object.values(m.lines).filter((l) => l.year_ago.length).length, collect,
+  every: EVERY, retry: RETRY, valid: isSecMarket, outdated: (m) => m.version < 4, size: (m) => Object.values(m.lines).filter((l) => l.year_ago.length).length, collect,
   parts: {
     prices: { name: 'US share prices (SEC)', url: CLOSES_PAGE, screened: 'all', days: (m, now) => Object.entries(m.lines).map(([ticker, l]) => [ticker, recentClose(l, now) ? l.last[0] : undefined]) },
     funds: { name: 'US shares held by funds (SEC)', url: FUNDS_PAGE, screened: 'all', days: (m) => Object.entries(m.lines).map(([ticker, l]) => [ticker, l.funds === undefined ? undefined : m.funds?.end]) },
