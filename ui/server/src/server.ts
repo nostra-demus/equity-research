@@ -24,7 +24,7 @@ import { providerDeployIntentPath, providerDeployPending, readDeploymentStatus }
 import { readActivity, ACTIVITY_FILTER_KINDS, ACTIVITY_FILTER_STATUSES } from './activity-log'
 import { recordDataChange, syncingState, SYNC_WINDOW_MS } from './data-activity'
 import { buildReportHtml, parseMeta, safeName } from './export'
-import { ARTICLE_READ_PROVIDERS, CHAT, DATA_DIR, FILING_READ_PROVIDERS, GDRIVE, HOST, NEWS, PORT, PUBLICATION_SOCKET_ROOT, REPO_ROOT, STATE_DIR, TOOLS, WATCH, WEB_DIST, connectorDispatchReady, feedbackDispatchReady, feedbackEmailReady, isDispatchAdmin, isPriceNote, isReservedDataFolder, pipelineScanReady } from './config'
+import { ARTICLE_READ_PROVIDERS, CHAT, DATA_DIR, FILING_READ_PROVIDERS, GDRIVE, HOST, NEWS, PORT, PUBLICATION_SOCKET_ROOT, REPO_ROOT, STATE_DIR, TOOLS, WATCH, WEB_DIST, connectorDispatchReady, feedbackDispatchReady, feedbackEmailReady, isDispatchAdmin, fetchedFiling, isPriceNote, isReservedDataFolder, pipelineScanReady } from './config'
 import { getCreditStatus } from './credit'
 import { listTickers } from './data-status'
 import { dataScans } from './data-scan'
@@ -8182,7 +8182,9 @@ function broadcastData(fp: string, change: 'added' | 'removed') {
   if (!ticker || ticker.startsWith('..')) return
   if (isPriceNote(fp)) return // the engine's own price for a run: not a document that arrived, so nothing to analyse
   recordDataChange(ticker, change) // stamp Drive-sync activity so the UI can show a live "syncing…" state
-  scheduleAutoIntake(ticker) // debounced, deduped, finished-run-gated auto-analysis of the scoped rerun plan
+  // debounced, deduped, finished-run-gated auto-analysis of the scoped rerun plan. It costs money, so a report the
+  // engine fetched by itself does not start one: the person sees the new document and decides.
+  if (!fetchedFiling(fp)) scheduleAutoIntake(ticker)
   const evt = { type: 'data-changed', ticker, change, ts: Date.now() }
   for (const c of dataClients) {
     try {

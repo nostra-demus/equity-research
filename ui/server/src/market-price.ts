@@ -18,7 +18,9 @@ import { ANALYSES_DIR, DATA_DIR, NEWS, PRICE_NOTE } from './config'
 import { countryCurrency, getQuotes, listingCountry, namesMatch, nameTokens, normCurrency, plausibleScale, type AbsentReason, type QuoteDeps } from './news/equity-quote'
 import { baseTicker, companyNameMatches, directoryTickerIdentityKey, normTicker, searchSymbolsEnriched, type SymbolGroup } from './news/symbology'
 import { standingRunDir } from './outputs'
+import { swarmSubjects } from './roster'
 import { safeSubjectSegment } from './sandbox'
+import { listSwarms } from './swarms'
 import { readEntries, type WatchListing } from './watchlist'
 
 export interface Listing {
@@ -187,6 +189,8 @@ export function knownListing(folder: string): Listing | null {
 export async function identifyListing(folder: string, documents: PoolDocument[], deps: MarketPriceDeps = {}): Promise<Listing | null> {
   const known = (deps.known ?? knownListing)(folder)
   if (known) return known
+  // Company folders share one root with the subjects of other swarms, and some of those are also ticker letters.
+  if (listSwarms().some((s) => s.subjectsSource && swarmSubjects(s.id).includes(normTicker(folder)))) return null
   const wanted = normTicker(baseTicker(folder))
   const listing = (tags: Tag[]): Listing | null => {
     // One company on two exchanges in the same country is one price for our purpose; two countries is a real choice.
