@@ -143,9 +143,12 @@ try {
   clock += DAY - 1000; await reader.read(); await reader.settled(); assert.equal(asked.length, first, 'not asked again within the day')
   broken = true; clock += 2000; await reader.read(); await reader.settled()
   assert.equal(asked.length, first + 2); assert.deepEqual(await reader.read(), value, 'a failed read keeps the last good numbers')
-  clock += 30 * 60_000; await reader.read(); await reader.settled(); assert.equal(asked.length, first + 2, 'and waits an hour before trying again')
-  broken = false; thin = true; clock += 31 * 60_000; await reader.read(); await reader.settled(); assert.ok(asked.length > first + 50); assert.deepEqual(await reader.read(), value, 'a read that lost most companies does not replace a full one')
-  thin = false; clock += 61 * 60_000; await reader.read(); await reader.settled(); assert.notEqual((await reader.read())!.retrieved_at, value.retrieved_at)
+  assert.deepEqual([reader.status().state, reader.status().error, reader.status().read_at, reader.status().retry_at], ['failed', 'HTTP 503', value.retrieved_at, new Date(clock + 10 * 60_000).toISOString()], 'and says so')
+  clock += 9 * 60_000; await reader.read(); await reader.settled(); assert.equal(asked.length, first + 2, 'waits ten minutes before trying again')
+  clock += 2 * 60_000; await reader.read(); await reader.settled(); assert.equal(asked.length, first + 4)
+  clock += 19 * 60_000; await reader.read(); await reader.settled(); assert.equal(asked.length, first + 4, 'then twice as long')
+  broken = false; thin = true; clock += 2 * 60_000; await reader.read(); await reader.settled(); assert.ok(asked.length > first + 50); assert.deepEqual(await reader.read(), value, 'a read that lost most companies does not replace a full one')
+  thin = false; clock += 61 * 60_000; await reader.read(); await reader.settled(); assert.notEqual((await reader.read())!.retrieved_at, value.retrieved_at); assert.deepEqual([reader.status().state, reader.status().error, reader.status().every_hours], ['read', null, 24])
   await reader.close()
 
   const count = asked.length

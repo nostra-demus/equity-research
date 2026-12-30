@@ -9,7 +9,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties }
 import { api } from '../../lib/api'
 import { useOpenResearch } from '../../lib/useOpenResearch'
 import {
-  NEWS_STATE, NONE_NOW, SOURCE_NAME, STEPS, addStep, answersFor, barWords, barsOf, clean, flipStep, freshPicks, freshSettings, googleFinance, inMarket, keepUnknown, levelWords, marketsIn, money, newsGap, noteOf, pickGroups, pickOnly, pickSubsector, placeOn, readLevel, readSettings, removeStep, runFunnel, scorecard, setStep, signOf,
+  NEWS_STATE, NONE_NOW, SOURCE_NAME, STEPS, addStep, answersFor, barWords, barsOf, clean, clock, flipStep, freshPicks, freshSettings, googleFinance, inMarket, keepUnknown, levelWords, marketsIn, missingMarket, money, newsGap, noteOf, pickGroups, pickOnly, pickSubsector, placeOn, readLevel, readSettings, removeStep, runFunnel, scorecard, setStep, signOf,
   sortCompanies, sourcesOf, spanWords, spread, stepsOf, subsectorName, subsectorsIn, toAdd, toCsv, tooOld, tradesIn, undercutHere, verdictOf, wordsFor,
   type Picks, type Settings, type SortKey, type Stage, type Step, type StepId, type Verdict,
 } from '../../lib/themeScreen'
@@ -123,7 +123,7 @@ export function ScreenPanel({ swarmId, theme }: { swarmId: string; theme: Invest
         <div className="screen__notice" role="status"><p>No companies are linked to this theme yet.</p></div>
       ) : value?.state === 'unavailable' ? (
         <div className="screen__notice" role="status">
-          <p>No company numbers yet.{value.retry_at ? ` Next try at ${new Date(value.retry_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}.` : ''}</p>
+          <p>No company numbers yet.{value.retry_at ? ` Next try at ${clock(value.retry_at)}.` : ''}</p>
         </div>
       ) : broken ? (
         <div className="screen__notice" role="alert">
@@ -157,7 +157,7 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
   const picksKey = `screening.sectors.${swarmId}.${theme.theme_id}`
   const undoKey = `screening.undo.${swarmId}`
   const markets = data.scope.home.flatMap((h) => (h.companies === null ? [] : [h.market]))
-  const waiting = data.scope.home.flatMap((h) => (h.companies === null ? [h.market] : []))
+  const missing = data.scope.home.flatMap((h) => missingMarket(h) ?? [])
   const [settings, setSettingsState] = useState<Settings>(() => {
     const kept = readSettings(store.read(settingsKey))
     if (store.read(strictKey)) return kept
@@ -242,8 +242,8 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
       <FunnelStep key={s.id} stage={s} kept={kept(s)} total={data.companies.length} open={at === s.id} onOpen={() => step(s.id)} step={tested} settings={settings} setSettings={setSettings} onRemove={tested?.group ? () => { setSettings(removeStep(settings, tested)); setAt(null) } : undefined}>
         {s.id === 'market' ? <><Markets reached={reached} market={market} pick={(next) => setSettings({ ...settings, market: next })} /><Facts rows={[['Home', 'The country a company is run from, not where its shares trade'],
             ['Listed', tradesIn(reached).map((t) => `${t.home ? `only in ${t.home}` : 'in the US'} ${count(t.n)}`).join(' · ')],
-            ['Read', `Companies over $2bn: ${[`US-listed ${count(data.scope.total)}`, ...data.scope.home.flatMap((h) => (h.companies === null ? [] : [`${h.market} ${count(h.companies)}`]))].join(' · ')}`],
-            ...(waiting.length ? [['Missing', `${waiting.join(', ')}, not read yet. Nobody listed only there is in the funnel`] as [string, string]] : [])]} /></>
+            ['Read', `Companies over $2bn: ${[`US-listed ${count(data.scope.total)}`, ...data.scope.home.flatMap((h) => (h.companies === null ? [] : [`${h.market} ${count(h.companies)}${h.reading ? ' so far' : ''}`]))].join(' · ')}`],
+            ...missing.map((text): [string, string] => ['Missing', text])]} /></>
           : s.id === 'sector' ? <><Groups side="beneficiary" {...choose} /><Groups side="harmed" {...choose} /><Facts rows={[['Counts', `Every company of the row${market === null ? '' : ` ${inMarket(market)}`}, before the filters below. One company can be in two rows`]]} /></>
           : s.id === 'suppliers' ? (s.setting === null ? <p className="screen__measure">No supplier group for this theme</p> : <><Chain {...choose} /><Facts rows={[['Counts', 'Companies of the chosen sectors, before the filters below. One company can be on both sides']]} /></>)
           : tested && <StepPicture step={tested} reached={reached} settings={settings} setSettings={setSettings} data={data} />}

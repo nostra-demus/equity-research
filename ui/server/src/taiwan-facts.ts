@@ -156,8 +156,8 @@ export function taiwanCompanies(text: Record<Name, string>, dollars: { latest: n
 
 /** The exchange writes some files in UTF-8 and has written others in the older Taiwanese encoding. */
 export function decode(bytes: Uint8Array): string { try { return new TextDecoder('utf-8', { fatal: true }).decode(bytes) } catch { return new TextDecoder('big5').decode(bytes) } }
-export async function fetchText(url: string, closing: AbortSignal, max = MAX_BYTES): Promise<string> {
-  const response = await fetch(url, { signal: AbortSignal.any([closing, AbortSignal.timeout(60_000)]), headers: { 'User-Agent': 'company-data-reader/1.0' } })
+export async function fetchText(url: string, closing: AbortSignal, max = MAX_BYTES, seconds = 60): Promise<string> {
+  const response = await fetch(url, { signal: AbortSignal.any([closing, AbortSignal.timeout(seconds * 1000)]), headers: { 'User-Agent': 'company-data-reader/1.0' } })
   if (!response.ok) { await response.body?.cancel(); throw new Error(`${new URL(url).hostname} answered HTTP ${response.status}.`) }
   const parts: Uint8Array[] = []; let bytes = 0
   for await (const part of response.body!) { if ((bytes += part.length) > max) throw new Error(`The file from ${new URL(url).hostname} is larger than expected.`); parts.push(part) }
@@ -173,6 +173,7 @@ const valid = (value: unknown): value is TaiwanFacts => {
 
 export const createTaiwanFacts = (file: string, deps: Pick<SourceDeps, 'fetchText' | 'wait' | 'now'> = {}) => createSourceStore<TaiwanFacts>(file, {
   every: DAY_MS, retry: RETRY_MS, valid, size: (f) => f.companies.length,
+  holds: ({ companies }) => { const days = companies.flatMap((c) => c.sources.size?.at ?? []).sort(); return { companies: companies.length, of: null, left_out: {}, days: { prices: [days[0], days.at(-1)!] } } },
   async collect(source, now, last) {
     const text = {} as Record<Name, string>
     for (const name of NAMES) text[name] = await source.text(TAIWAN_FILES[name])

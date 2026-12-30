@@ -1,7 +1,6 @@
-import { randomUUID } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import { createWriteStream } from 'node:fs'
 import fs from 'node:fs/promises'
-import os from 'node:os'
 import path from 'node:path'
 import { Readable } from 'node:stream'
 import { pipeline } from 'node:stream/promises'
@@ -12,7 +11,8 @@ import { providerDeployPending } from './deploy-barrier'
 // sec-market.ts), and those of other markets, which bring their own way to fetch (taiwan-facts.ts, europe-facts.ts). One
 // request at a time with a pause between them, and each one asked a second time after a bad moment. What was read is one
 // file on disk, and the next read waits its turn. A read that fails, or that suddenly holds far less, never replaces the
-// last good file. A shutdown or a waiting deployment cuts a read off at once: the next start asks again.
+// last good file. A shutdown or a waiting deployment cuts a read off at once: the next start asks again, and goes on
+// with a large file where it was cut. status() says what is being read, what is missing and when it is tried again.
 
 export interface SourceDeps {
   /** null: the SEC has no such file, which is how it answers for a period nobody has filed yet. */
@@ -30,17 +30,47 @@ export interface Source {
   file<R>(url: string, use: (path: string) => Promise<R>): Promise<R | null>
   /** Throws once a read must end, for the long stretches between two requests. */
   check(): void
+  /** What is being read now, in a few words, for the status. */
+  step(what: string): void
+  /** A part that could not be read while the rest goes on. The read then does not count as a full one: what it brought
+   *  is used, the status says what is missing, and it is tried again soon. */
+  missed(what: string): void
+}
+/** What a store holds, counted: companies it has, of how many it looks for, why the others are missing, and the oldest
+ *  and newest day of each kind of number. */
+export interface SourceHolds { companies: number; of: number | null; left_out: Record<string, number>; days: Record<string, [oldest: string, newest: string]> }
+export interface SourceStatus {
+  /** waiting: not read yet, or cut off before the end. partly: in use, but a part is missing. failed: the last read brought nothing, and an earlier
+   *  one stays in use where there is one. read: all there. */
+  state: 'waiting' | 'reading' | 'partly' | 'failed' | 'read'
+  step: string | null
+  /** When the read that runs now, or else the last one, began. */
+  since: string | null
+  /** The last full read. */
+  read_at: string | null
+  /** Nothing is missing from what is in use now. A later read can bring less than the last full one. */
+  whole: boolean
+  error: string | null
+  /** When it is read next, and how many hours lie between two full reads. */
+  retry_at: string | null
+  every_hours: number
+  holds: SourceHolds | null
 }
 
 const GAP_MS = 500 // The SEC allows ten requests a second. Two is plenty for a job nobody waits for.
 const MAX_BYTES = 40_000_000
 const MAX_FILE_BYTES = 700_000_000
+const FILE_SECONDS = 40 * 60
+/** The first wait after a failed read. It doubles with each further one, up to the reader's own `retry`. */
+const SOON_MS = 10 * 60_000
+/** The day on a read that is not a full one. */
+const UNFINISHED = new Date(0).toISOString()
 /** A read with far fewer companies than the last one is a fault at the source, not news about the companies. */
 const THIN = 0.7
 const headers = { 'User-Agent': 'Nostra-Research/1.0 (company filings reader)' }
 
-async function ask(url: string, closing: AbortSignal, seconds: number, accept: string, max: number): Promise<Response | null> {
-  const response = await fetch(url, { signal: AbortSignal.any([closing, AbortSignal.timeout(seconds * 1000)]), headers: { ...headers, Accept: accept } })
+async function ask(url: string, closing: AbortSignal, seconds: number, accept: string, max: number, more: Record<string, string> = {}): Promise<Response | null> {
+  const response = await fetch(url, { signal: AbortSignal.any([closing, AbortSignal.timeout(seconds * 1000)]), headers: { ...headers, Accept: accept, ...more } })
   if (response.ok && response.body && !(Number(response.headers.get('content-length')) > max)) return response
   await response.body?.cancel()
   if (response.status === 404) return null
@@ -57,32 +87,60 @@ export async function fetchSecText(url: string, closing: AbortSignal): Promise<s
   if (text === null) throw new Error('The SEC page is not there.')
   return text
 }
+/** Goes on where an earlier try was cut off, as long as the file is still the same one: the app restarts several times on
+ *  some days, and half a gigabyte from the start each time would never arrive. */
 async function downloadSec(url: string, to: string, closing: AbortSignal): Promise<boolean> {
-  const response = await ask(url, closing, 900, '*/*', MAX_FILE_BYTES)
+  const mark = `${to}.mark`
+  const have = await fs.stat(to).then((s) => s.size, () => 0)
+  const [same, total] = have ? await fs.readFile(mark, 'utf8').then((text) => text.split('\n'), () => []) : []
+  if (have && have === Number(total)) return true // all there: the last start was cut off while it was being read
+  const response = await ask(url, closing, FILE_SECONDS, '*/*', MAX_FILE_BYTES, { 'Accept-Encoding': 'identity', ...(same ? { Range: `bytes=${have}-`, 'If-Range': same } : {}) })
+    .catch(async (error) => { if (/HTTP 416/.test(String(error))) await fs.rm(to, { force: true }); throw error })
   if (!response) return false
-  let bytes = 0
+  const goesOn = response.status === 206
+  if (goesOn && !response.headers.get('content-range')?.startsWith(`bytes ${have}-`)) { await response.body?.cancel(); await fs.rm(to, { force: true }); throw new Error('The SEC sent another part of the file than asked for.') }
+  if (!goesOn) {
+    const etag = response.headers.get('etag')
+    await fs.rm(to, { force: true })
+    await fs.writeFile(mark, `${(etag?.startsWith('"') ? etag : response.headers.get('last-modified')) ?? ''}\n${response.headers.get('content-length') ?? ''}`)
+  }
+  let bytes = goesOn ? have : 0
   await pipeline(Readable.fromWeb(response.body as any), async function* (chunks: AsyncIterable<Buffer>) {
     for await (const chunk of chunks) { if ((bytes += chunk.length) > MAX_FILE_BYTES) throw new Error('The SEC file is larger than expected.'); yield chunk }
-  }, createWriteStream(to))
+  }, createWriteStream(to, { flags: goesOn ? 'a' : 'w' }))
   return true
 }
 
-export function createSourceStore<T extends { retrieved_at: string }>(file: string, spec: {
+export function createSourceStore<T extends { retrieved_at: string; full_at?: string }>(file: string, spec: {
   every: number
+  /** The longest wait after a failed read, and the wait at once where the source refuses us. */
   retry: number
   valid: (value: unknown) => value is T
   /** A file from before a change of what is read: it stays in use, and the next read is due at once. */
   outdated?: (value: T) => boolean
   /** How much a read holds, to tell a full one from a thin one. */
   size: (value: T) => number
+  holds?: (value: T) => SourceHolds
   /** `keep` saves what a long read has so far, dated 1970: it is in use at once, and a start after a cut goes on from it. */
   collect: (sec: Source, now: number, last: T | null, keep: (part: T) => Promise<void>) => Promise<T>
 }, deps: SourceDeps = {}) {
+  const name = path.basename(file, '.json')
   const now = deps.now ?? Date.now
   let saved: T | null = null
   let loaded: Promise<void> | null = null
   let pending: Promise<void> | null = null
   let nextAt = 0
+  let fullAt: string | null = null
+  let since: string | null = null
+  let step: string | null = null
+  let asked = 0
+  let error: string | null = null
+  let missing: string[] = []
+  /** The source said no to a request of this read (HTTP 403 or 429), whatever the reader made of it. */
+  let refused = false
+  /** Large files this read asked for and has not finished. */
+  const open = new Set<string>()
+  let failures = 0
   const closing = new AbortController()
   // Cut off by a shutdown like a request: close() waits for the read, and nothing else may be left to keep the process up.
   const wait = deps.wait ?? ((ms: number) => pause(ms, undefined, { ref: false, signal: closing.signal }).catch(() => {}))
@@ -91,29 +149,39 @@ export function createSourceStore<T extends { retrieved_at: string }>(file: stri
   const load = () => loaded ??= (async () => {
     try {
       const value: unknown = JSON.parse(await fs.readFile(file, 'utf8'))
-      if (spec.valid(value)) { saved = value; nextAt = spec.outdated?.(value) ? 0 : Date.parse(value.retrieved_at) + spec.every }
+      if (spec.valid(value)) { saved = value; fullAt = value.full_at ?? (value.retrieved_at === UNFINISHED ? null : value.retrieved_at); nextAt = spec.outdated?.(value) ? 0 : Date.parse(value.retrieved_at) + spec.every }
     } catch { /* First use, or a damaged file: read it again from the SEC. */ }
   })()
+  const time = (ms: number) => new Date(ms).toISOString()
   const stopped = () => closed || providerDeployPending(path.dirname(file))
   const check = () => { if (stopped()) throw new Error('stopped') }
   /** One request, asked a second time after a short wait: a hundred in a row must not be lost to one bad moment. */
   const twice = async <R>(request: () => Promise<R>): Promise<R> => {
     await wait(GAP_MS)
     check()
+    asked++
     try { return await request() }
-    catch (error) { await wait(10 * GAP_MS); if (stopped()) throw error; return request() }
+    catch (first) {
+      await wait(10 * GAP_MS); if (stopped()) throw first
+      try { return await request() } catch (error) { if (/HTTP (403|429)/.test(`${first} ${error}`)) refused = true; throw error }
+    }
   }
+  const drop = async (part: string) => { open.delete(path.basename(part)); for (const p of [part, `${part}.mark`]) await fs.rm(p, { force: true }).catch(() => {}) }
   const sec: Source = {
     json: (url) => twice(() => (deps.fetchJson ?? fetchSecJson)(url, closing.signal)),
     text: (url) => twice(() => (deps.fetchText ?? fetchSecText)(url, closing.signal)),
     async file(url, use) {
-      const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'sec-'))
-      try {
-        const to = path.join(dir, 'file')
-        return await twice(() => (deps.download ?? downloadSec)(url, to, closing.signal)) ? await use(to) : null
-      } finally { await fs.rm(dir, { recursive: true, force: true }).catch(() => {}) }
+      await fs.mkdir(path.dirname(file), { recursive: true })
+      const to = `${file}.${createHash('sha256').update(url).digest('hex').slice(0, 12)}.part`
+      open.add(path.basename(to))
+      if (!await twice(() => (deps.download ?? downloadSec)(url, to, closing.signal))) { await drop(to); return null }
+      // Read to its end or not usable: either way it is not kept. A stop in the middle keeps it for the next start.
+      try { const value = await use(to); await drop(to); return value }
+      catch (error) { if (!stopped()) await drop(to); throw error }
     },
     check,
+    step: (what) => { step = what },
+    missed: (what) => { missing.push(what); console.warn(`[${name}] ${what}`) },
   }
   const save = async (value: T) => {
     const tmp = `${file}.${randomUUID()}.tmp`
@@ -121,16 +189,26 @@ export function createSourceStore<T extends { retrieved_at: string }>(file: stri
     finally { await fs.rm(tmp, { force: true }).catch(() => {}) }
     saved = value
   }
+  /** What was read so far, or without a part of it: in use, and due again at the next start. */
+  const unfinished = (value: T) => save({ ...value, retrieved_at: UNFINISHED, ...(fullAt ? { full_at: fullAt } : {}) })
+  const again = (why: string) => { error = why; nextAt = now() + (refused ? spec.retry : Math.min(spec.retry, SOON_MS * 2 ** failures++)) }
   const refresh = async () => {
+    since = time(now()); step = null; asked = 0; missing = []; refused = false; open.clear()
+    // The most companies known, so that a read that breaks off early cannot pass for the whole market.
+    const before = saved && fullAt && now() - Date.parse(fullAt) < 7 * spec.every ? { value: saved, size: spec.size(saved) } : null
     try {
-      const value = await spec.collect(sec, now(), saved, (part) => save({ ...part, retrieved_at: new Date(0).toISOString() }))
-      if (saved && now() - Date.parse(saved.retrieved_at) < 7 * spec.every && spec.size(value) < spec.size(saved) * THIN) throw new Error('far fewer companies than the last time.')
+      const value = await spec.collect(sec, now(), saved, unfinished)
+      if (before && spec.size(value) < before.size * THIN) { if (saved !== before.value) await unfinished(before.value); throw new Error('far fewer companies than the last time.') }
+      if (missing.length) { await unfinished(value); again(missing.join(' ')); return }
       await save(value)
+      fullAt = value.retrieved_at; error = null; failures = 0
       nextAt = now() + spec.every
-    } catch (error) {
-      nextAt = now() + spec.retry // the last good file stays in use, with its own dates on every figure
-      if (!stopped()) console.warn(`[${path.basename(file, '.json')}] not read: ${error instanceof Error ? error.message : String(error)}`)
-    }
+      for (const left of await fs.readdir(path.dirname(file)).catch(() => [])) if (left.startsWith(`${path.basename(file)}.`) && left.endsWith('.part') && !open.has(left)) await drop(path.join(path.dirname(file), left))
+    } catch (e) {
+      if (stopped()) return // a shutdown or a deployment, no fault of the source
+      const why = [...missing, e instanceof Error ? e.message : String(e)].join(' '); missing = []; again(why) // the last good file stays in use, with its own dates on every figure
+      console.warn(`[${name}] not read: ${error}`)
+    } finally { step = null }
   }
   const read = async (): Promise<T | null> => {
     await load()
@@ -139,6 +217,13 @@ export function createSourceStore<T extends { retrieved_at: string }>(file: stri
   }
   return {
     read,
+    /** Where the reading stands, for a screen that says so. */
+    status(): SourceStatus {
+      const whole = !!saved && saved.retrieved_at !== UNFINISHED
+      return { state: pending ? 'reading' : error ? (missing.length ? 'partly' : 'failed') : whole ? 'read' : 'waiting',
+        step: pending ? step ?? (asked ? `file ${asked}` : null) : null, since, read_at: fullAt, whole, error, retry_at: pending || !nextAt ? null : time(Math.max(nextAt, now())), every_hours: spec.every / 3_600_000,
+        holds: saved && (spec.holds?.(saved) ?? { companies: spec.size(saved), of: null, left_out: {}, days: {} }) }
+    },
     /** Look once a minute whether the next read is due, so the first person to open the screen has numbers. */
     start() { if (!timer && !closed) { void read(); timer = setInterval(() => void read(), 60_000); timer.unref() } },
     async settled() { await pending },
