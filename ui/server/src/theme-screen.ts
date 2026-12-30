@@ -71,7 +71,11 @@ export function companyFacts(rows: ModelRow[], filings: FilingFacts | null): Map
   // Two share classes of one company (GOOG and GOOGL) are one company. The more traded line stands for both,
   // and either ticker finds it.
   const issuers = new Map<string, ModelRow[]>()
-  for (const row of rows) issuers.set(plain(row.company) || row.ticker, [...(issuers.get(plain(row.company) || row.ticker) ?? []), row])
+  for (const row of rows) {
+    const issuer = plain(row.company) || row.ticker
+    const lines = issuers.get(issuer)
+    if (lines) lines.push(row); else issuers.set(issuer, [row])
+  }
   const traded = (row: ModelRow) => (field(row.finviz, 'numbers', 'averageVolume') as number | null) ?? 0
   const lines = [...issuers.values()].map((group) => ({ row: [...group].sort((a, b) => traded(b) - traded(a) || a.ticker.localeCompare(b.ticker))[0], tickers: group.map((r) => r.ticker) }))
   const base = lines.map(({ row, tickers }) => {
@@ -210,7 +214,7 @@ export function registerThemeScreen(app: FastifyInstance, deps: {
   let pending: Promise<void> | null = null
   const refresh = async () => {
     const [universe, filings] = await Promise.all([deps.universe(), deps.filings()])
-    const times = universe.rows.flatMap((r) => Object.values(r.finviz ?? {}).map((v) => v!.retrieved_at)).sort()
+    const times = universe.rows.flatMap((r) => Object.values(r.finviz ?? {}).flatMap((v) => (v ? [v.retrieved_at] : []))).sort()
     kept = { at: Date.now(), facts: companyFacts(universe.rows, filings), scope: { total: universe.rows.length, oldest: times[0] ?? null, newest: times[times.length - 1] ?? null },
       filings_end: filings?.newest_end ?? null, news_days: universe.news_days }
   }

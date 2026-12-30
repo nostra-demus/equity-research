@@ -63,6 +63,7 @@ const filingUrl = (cik: number, accn: string) => `https://www.sec.gov/Archives/e
 async function fetchSecJson(url: string, closing: AbortSignal): Promise<unknown> {
   const response = await fetch(url, { signal: AbortSignal.any([closing, AbortSignal.timeout(60_000)]), headers: { 'User-Agent': 'Nostra-Research/1.0 (company filings reader)', Accept: 'application/json' } })
   if (!response.ok) { await response.body?.cancel(); throw new Error(`The SEC answered HTTP ${response.status}.`) }
+  if (Number(response.headers.get('content-length')) > MAX_BYTES) { await response.body?.cancel(); throw new Error('The SEC file is larger than expected.') }
   const body = await response.text()
   if (body.length > MAX_BYTES) throw new Error('The SEC file is larger than expected.')
   return JSON.parse(body)
