@@ -13,9 +13,9 @@ How every refresh runs, weekly or by hand, for `/screener:themes` and `/commodit
 | 5. Build | `scripts/build_theme_hype.py` | the candidate board |
 | 6. Fill the gaps | One more round of 2 and 4, for the themes still short | more files of both kinds |
 | 7. Check the whole | `scripts/validate_theme_board.py --previous`, then one format checker | a pass, or a list to fix |
-| 8. Publish | The lead | the board, and nothing else |
+| 8. Publish | The lead | the board and, for the Screener, its company map |
 
-A refresh may change **only the board file**. It never edits the trusted lists, `hype_voices.json`, `hype_scales.json`, the schema, the checker or the rules: those are reviewed code (CLAUDE.md §28). A voice worth adding is named in the lead's report.
+A refresh may change **only the board file and, for the Screener, the company map** (`screener/themes/screen_map.json`, `THEME_BOARD.md` §11), which are published together. It never edits the trusted lists, `hype_voices.json`, `hype_scales.json`, the schema, the checker or the rules: those are reviewed code (CLAUDE.md §28). A voice worth adding is named in the lead's report.
 
 The commodity board has no hype cycle. It uses steps 1 to 4, 7 and 8 for its views and prices, and skips the readings.
 
