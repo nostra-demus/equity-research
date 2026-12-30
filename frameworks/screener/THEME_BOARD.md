@@ -182,6 +182,6 @@ The Screening panel beside an open Screener theme filters every listed company o
 - **`none_listed`** says in a few words why a row has nobody ("Mostly private companies"). Never fill such a row with a company that is only near it.
 - **`suppliers`** are the second-order names: who sells to the companies that gain. `feeds` says to whom. Leave the list empty rather than stretch it.
 - **`ai_undercuts`** marks a row only where the sources themselves say AI undercuts that kind of business.
-- The numbers are not in the map. The engine joins them from data it already collects: US-listed companies above $2bn, 90 days of news, and the order book and plant figures companies file with the SEC. A missing number is shown as missing and drops nobody.
+- The numbers are not in the map. The engine joins them from data it already collects: US-listed companies above $2bn, 90 days of news, and the order book and plant figures companies file with the SEC. A missing number is shown as missing and drops nobody. News that disagrees with itself inside one week is mixed, and mixed is not a pass.
 - **A company the sources name is always in the screen.** When the board has no row for its sector, the engine gives it one, "<sector>, named by the sources".
 - A company passing every step is a name to look at, not a recommendation.
