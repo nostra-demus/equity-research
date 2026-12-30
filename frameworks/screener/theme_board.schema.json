@@ -256,7 +256,7 @@
         },
         "what_is_changing": { "type": "string", "minLength": 30, "maxLength": 700 },
         "why_now": { "type": "string", "minLength": 30, "maxLength": 700 },
-        "views": { "type": "array", "minItems": 1, "maxItems": 60, "items": { "$ref": "#/definitions/view" } },
+        "views": { "type": "array", "minItems": 1, "maxItems": 120, "items": { "$ref": "#/definitions/view" } },
         "sectors": { "type": "array", "minItems": 2, "maxItems": 40, "items": { "$ref": "#/definitions/sector_row" } },
         "companies": { "type": "array", "maxItems": 60, "items": { "$ref": "#/definitions/company" } },
         "what_would_change_it": { "type": "array", "minItems": 1, "maxItems": 8, "items": { "$ref": "#/definitions/change_trigger" } },

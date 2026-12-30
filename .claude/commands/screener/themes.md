@@ -90,7 +90,7 @@ Write the candidate to a scratch file first, never straight over the live file. 
 cp screener/themes/board.json "<SCRATCH>/previous.json"
 python3 scripts/build_theme_views.py --board "<SCRATCH>/base.json" --checked "<SCRATCH>" --as-of <DATE> --next-run <NEXT> --searched --propose "<SCRATCH>/new_rows.json" --out "<SCRATCH>/theme_board.views.json"
 python3 scripts/build_theme_hype.py --board "<SCRATCH>/theme_board.views.json" --previous "<SCRATCH>/previous.json" --gathered "<SCRATCH>" --as-of <DATE> --out "<SCRATCH>/theme_board.candidate.json"
-python3 scripts/validate_theme_board.py "<SCRATCH>/theme_board.candidate.json" --previous "<SCRATCH>/previous.json"
+python3 scripts/validate_theme_board.py "<SCRATCH>/theme_board.candidate.json"
 ```
 
 The first builder replaces each checked source and its views as a whole, turns a view nobody found again into context, works out every label and prints what changed; add the proposed rows you accept to the trusted list and run it again. The second drops every reading no checker confirmed and every view older than six months, and prints the count for each theme. To build again, after a second round or a fix, change the scratch files and run the same command: every build starts from `base.json` and the agents' files, so never edit the views file or the candidate by hand.

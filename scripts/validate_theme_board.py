@@ -54,7 +54,7 @@ Rules it enforces (frameworks/screener/THEME_BOARD.md states them for the author
      did not gather it, one row per voice and subject (hype-cycle charts aside). A person is an `expert_view` with a role, and does not
      count beside their own employer: that theme leaves the row out, and other themes may still use it. A judgement in words carries the words. A theme names the readings that
      argue against it, or says where a critic was looked for.
- 17. With --previous <board>: a theme whose place changed since that board carries `moved`, worked out by
+ 17. Against the board before it: a theme whose place changed since that board carries `moved`, worked out by
      moved_by below, and no other theme does.
 
  18. The exact claim (boards that carry a `proposition`, and every board from EXACT_CLAIM_FROM on, unless the
@@ -65,8 +65,12 @@ Rules it enforces (frameworks/screener/THEME_BOARD.md states them for the author
  19. A person and the firm they work for, or two arms of one house, are one voice: the trusted list says so in
      `same_voice_as`, and only one of them may vote on a theme.
  20. A fact that an event can change (`facts`) is looked up again once `next_event` has passed.
- 21. With --previous <board>: a theme that is new needs NEW_THEME_MIN_AGREE sources that agree, venture
-     capital aside, and a theme that is gone is named under `watch.retired` with the reason.
+ 21. Against the board before it: a theme that is gone is named under `watch.retired` with the reason, and,
+     where the exact claim is asked for, a theme that is new needs NEW_THEME_MIN_AGREE sources that agree,
+     venture capital aside.
+
+The board before it is found without being asked for: for a candidate it is the published board of the same
+trusted list, for the published board it is the one on main before this change. --previous names another one.
 
 Usage:
     python3 scripts/validate_theme_board.py <board.json> [--registry <theme_sources.json>] [--previous <board.json>]
@@ -82,7 +86,9 @@ import datetime
 import json
 import os
 import re
+import subprocess
 import sys
+import tempfile
 from urllib.parse import urlparse
 
 from validate_screener_json import Checker, nonfinite_errors
@@ -318,11 +324,19 @@ def fact_errors(board: dict) -> list[str]:
     return errors
 
 
+def gone_theme_errors(board: dict, previous: dict) -> list[str]:
+    """Rule 21, every board: no theme leaves without a word."""
+    kept = {theme["theme_id"] for theme in board["themes"]} | {row["theme_id"] for row in board.get("watch", {}).get("retired", [])}
+    return [
+        f"watch.retired — {theme['theme_id']!r} was on the board of {previous['as_of']} and is gone; name it and say why"
+        for theme in previous["themes"] if theme["theme_id"] not in kept
+    ]
+
+
 def theme_change_errors(board: dict, previous: dict) -> list[str]:
-    """Rule 21: how a theme arrives and how it leaves."""
-    before, now = {t["theme_id"]: t for t in previous["themes"]}, {t["theme_id"] for t in board["themes"]}
+    """Rules 20 and 21, where the exact claim is asked for: how a theme arrives, and a fact its event has overtaken."""
+    before = {theme["theme_id"] for theme in previous["themes"]}
     kinds = {source["source_id"]: source["kind"] for source in board["sources"]}
-    retired = {row["theme_id"] for row in board.get("watch", {}).get("retired", [])}
     errors = []
     for ti, theme in enumerate(board["themes"]):
         if theme["theme_id"] in before:
@@ -335,9 +349,6 @@ def theme_change_errors(board: dict, previous: dict) -> list[str]:
         event = known.get(fact["fact_id"])
         if event and event != fact["next_event"] and event < board["as_of"] and fact["checked"] < event:
             errors.append(f"facts[{fi}]({fact['fact_id']}).checked — the event of {event} has come since {fact['checked']}: look the fact up again")
-    for theme_id in before:
-        if theme_id not in now and theme_id not in retired:
-            errors.append(f"watch.retired — {theme_id!r} was on the board of {previous['as_of']} and is gone; name it and say why")
     return errors
 
 
@@ -456,10 +467,15 @@ def expected_moves(board: dict, previous: dict) -> dict[str, dict | None]:
     """theme_id -> the `moved` entry the board must carry for it, or None. A theme that was not on the board
     before, or whose place was not worked out from votes on both, did not move: there is nothing to compare."""
     before = {theme["theme_id"]: theme for theme in previous["themes"]}
+    # A run that did not read the hype cycle again leaves its marks standing: they date from the last one that did.
+    untouched = board.get("hype_cycle_reference") == previous.get("hype_cycle_reference")
     moves: dict[str, dict | None] = {}
     for theme in board["themes"]:
         old = before.get(theme["theme_id"])
         votes, old_votes = theme_votes(board, theme), theme_votes(previous, old) if old else None
+        if untouched and old and votes == old_votes:
+            moves[theme["theme_id"]] = old.get("hype_cycle", {}).get("moved")
+            continue
         by = moved_by(old_votes, votes) if votes and old_votes else []
         moves[theme["theme_id"]] = {"from": slot_fields(hype_slot(old["hype_cycle"])), "since": previous["as_of"], "by": by} if by else None
     return moves
@@ -467,7 +483,7 @@ def expected_moves(board: dict, previous: dict) -> dict[str, dict | None]:
 
 def move_errors(board: dict, previous: dict) -> list[str]:
     if previous["as_of"] > board["as_of"]:
-        return [f"--previous — that board is newer ({previous['as_of']}) than this one ({board['as_of']})"]
+        return [f"as_of — the board before this one is newer ({previous['as_of']}) than this one ({board['as_of']})"]
     moves = expected_moves(board, previous)
     return [
         f"themes[{ti}]({theme['theme_id']}).hype_cycle.moved — {theme['hype_cycle'].get('moved')!r} but the board of {previous['as_of']} works out to {moves[theme['theme_id']]!r}"
@@ -1013,7 +1029,7 @@ def validate_board(board, registry=None, schema=None, previous=None) -> list[str
     errors = cross_check(board, registry)
     if previous is None or errors:
         return errors
-    return move_errors(board, previous) + (theme_change_errors(board, previous) if asks_exact_claim(board, registry) else [])
+    return move_errors(board, previous) + gone_theme_errors(board, previous) + (theme_change_errors(board, previous) if asks_exact_claim(board, registry) else [])
 
 
 def selftest() -> int:
@@ -1226,6 +1242,9 @@ def selftest() -> int:
     assert moved_errors(lambda now, then: None) == []
     assert moved_errors(was_at_the_peak) == []
     assert any(".moved — None" in error for error in moved_errors(lambda now, then: was_at_the_peak(now, then, mark=False)))
+    mark = {"from": slot_fields(3), "since": "2026-12-22", "by": [{"voice": "Selftest", "change": "new"}]}
+    assert moved_errors(lambda now, then: [theme0(b)["hype_cycle"].update({"moved": mark}) for b in (now, then)]) == []  # a run without a hype reading keeps the marks
+    assert any(".moved — None" in error for error in moved_errors(lambda now, then: theme0(then)["hype_cycle"].update({"moved": mark})))
     assert any(".moved — " in error for error in moved_errors(lambda now, then: theme0(now)["hype_cycle"].update({"moved": {"from": peak, "since": "2026-12-29", "by": [{"voice": "Gartner", "change": "new"}]}})))
     assert any("newer" in error for error in moved_errors(lambda now, then: then.update({"as_of": "2999-01-01"})))
     # The fewest changes that explain a move, strongest first; a vote that pulled the other way is never named.
@@ -1455,6 +1474,8 @@ def selftest() -> int:
         order = [hype_slot(step) for step in body["steps"].values()]
         assert order == sorted(set(order)), f"{scale}: steps must run in order along the curve"
 
+    failures += board_before_failures(good_exact)
+
     if failures:
         print("THEME-BOARD SELFTEST: FAIL")
         for failure in failures:
@@ -1462,6 +1483,68 @@ def selftest() -> int:
         return 1
     print("THEME-BOARD SELFTEST: PASS")
     return 0
+
+
+def board_before_failures(good: dict) -> list[str]:
+    """The board before is found by itself: in a scratch repository, a theme taken off without a word must fail
+    as a candidate, on the branch, and as GitHub checks it, with no option given."""
+    global REPO
+    real, ci = REPO, os.environ.pop("GITHUB_ACTIONS", None)
+    short = copy.deepcopy(good)
+    gone = short["themes"].pop()["theme_id"]
+    failures = []
+    with tempfile.TemporaryDirectory() as root:
+        published, listed = os.path.join(root, "screener", "themes", "board.json"), os.path.join(root, "frameworks", "screener", "theme_sources.json")
+        candidate = os.path.join(root, "candidate.json")
+        os.makedirs(os.path.dirname(published))
+
+        def put(path, value):
+            with open(path, "w", encoding="utf-8") as out:
+                json.dump(value, out)
+
+        def commit(name):
+            for step in (["add", "-A"], ["-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false", "commit", "-qm", name]):
+                if git(*step) is None:
+                    raise AssertionError(f"scratch repository: git {step[0]} failed")
+
+        def says(name, path, want):
+            before = board_before(path, listed)
+            got = gone_theme_errors(load_json(path), before) if before else before
+            if not (any(gone in error for error in got) if want and got else got is None and not want):
+                failures.append(f"the board before, {name}: expected {'the missing theme' if want else 'nothing to compare'}, got {got}")
+        try:
+            REPO = root
+            git("init", "-q")
+            put(published, good)
+            commit("one")
+            git("update-ref", "refs/remotes/origin/main", "HEAD")
+            put(candidate, short)
+            says("a candidate", candidate, True)
+            says("an unchanged board", published, False)
+            put(published, short)
+            says("an edit not committed yet", published, True)
+            commit("two")
+            says("a branch", published, True)
+            os.environ["GITHUB_ACTIONS"] = "true"
+            says("a pull request on GitHub", published, True)
+            commit_file = os.path.join(root, "other.txt")
+            put(commit_file, 1)
+            commit("three")
+            says("a change that leaves the board alone", published, False)
+            del os.environ["GITHUB_ACTIONS"]
+            git("update-ref", "-d", "refs/remotes/origin/main")
+            for name, trusted in (("no main to compare with", listed), ("a list from elsewhere", os.path.join(root, "theme_sources.json"))):
+                try:
+                    board_before(published, trusted)
+                    failures.append(f"the board before: {name} must be an error, never a pass")
+                except OSError:
+                    pass
+        finally:
+            REPO = real
+            os.environ.pop("GITHUB_ACTIONS", None)
+            if ci is not None:
+                os.environ["GITHUB_ACTIONS"] = ci
+    return failures
 
 
 def main(argv: list[str]) -> int:
@@ -1489,14 +1572,44 @@ def main(argv: list[str]) -> int:
     if len(args) != 1 or args[0].startswith("--"):
         print(__doc__)
         return 2
-    return check_file(args[0], registry_path, previous_path)
+    return check_file(args[0], registry_path, board_before, previous_path)
 
 
-def check_file(board_path: str, registry_path: str, previous_path: str | None = None) -> int:
+def git(*args: str) -> str | None:
+    """What git prints, or None when it cannot say."""
+    done = subprocess.run(["git", "-C", REPO, *args], capture_output=True, text=True, encoding="utf-8")
+    return done.stdout if done.returncode == 0 else None
+
+
+def board_before(board_path: str, registry_path: str) -> dict | None:
+    """The board this one follows, so that a theme that vanished is caught without anybody asking. None when
+    nothing changed or when this is the first board of its list; an error when it cannot be told."""
+    lists, swarm = os.path.split(os.path.dirname(os.path.realpath(registry_path)))
+    if lists != os.path.realpath(os.path.join(REPO, "frameworks")):
+        raise OSError("this trusted list is not one of the repository's own, so its published board is unknown; pass the board before with --previous")
+    published = os.path.join(swarm, "themes", "board.json")
+    if os.path.realpath(board_path) != os.path.realpath(os.path.join(REPO, published)):
+        return load_json(os.path.join(REPO, published)) if os.path.exists(os.path.join(REPO, published)) else None
+    # GitHub checks a pull request as its merge into main, and main as its newest commit: either way the board
+    # before this change is on the first parent. On a branch it is where the branch left main.
+    base = "HEAD^1" if os.environ.get("GITHUB_ACTIONS") else (git("merge-base", "HEAD", "origin/main") or "").strip()
+    if not base or git("rev-parse", "--verify", f"{base}^{{commit}}") is None:
+        raise OSError("git cannot tell which board was published before this one; pass it with --previous")
+    if git("ls-tree", "--name-only", base, "--", published) == "":
+        return None
+    text = git("show", f"{base}:{published}")
+    if text is None:
+        raise OSError(f"git cannot read the board before this one at {base}; pass it with --previous")
+    before = json.loads(text)
+    return None if before == load_json(board_path) else before
+
+
+def check_file(board_path: str, registry_path: str, before=None, previous_path: str | None = None) -> int:
+    """`before` finds the board this one follows; a fixture follows none."""
     try:
         board = load_json(board_path)
         registry = load_json(registry_path)
-        previous = load_json(previous_path) if previous_path else None
+        previous = load_json(previous_path) if previous_path else before(board_path, registry_path) if before else None
     except (OSError, UnicodeError, json.JSONDecodeError) as error:
         print(f"FAIL {board_path}\n   - cannot read: {error}")
         return 1
@@ -1511,7 +1624,8 @@ def check_file(board_path: str, registry_path: str, previous_path: str | None = 
         return 1
     themes = len(board["themes"])
     read = sum(1 for source in board["sources"] if source["status"] == "read")
-    print(f"OK   {rel} — {themes} themes from {read} sources read (as of {board['as_of']})")
+    after = f", compared with the board of {previous['as_of']}" if previous else ""
+    print(f"OK   {rel} — {themes} themes from {read} sources read (as of {board['as_of']}{after})")
     return 0
 
 

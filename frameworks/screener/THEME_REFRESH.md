@@ -12,7 +12,7 @@ How every refresh runs, on its schedule or by hand, for `/screener:themes` and `
 | 4. Check at the source | Checkers who gathered nothing | one `check-<n>.json` each for the readings, one `views-<n>.json` each for the views |
 | 5. Build | `scripts/build_theme_views.py`, then `scripts/build_theme_hype.py` | the candidate board |
 | 6. Fill the gaps | One more round of 2 and 4, for the themes still short | more files of both kinds |
-| 7. Check the whole | `scripts/validate_theme_board.py --previous`, then one format checker | a pass, or a list to fix |
+| 7. Check the whole | `scripts/validate_theme_board.py`, then one format checker | a pass, or a list to fix |
 | 8. Publish | The lead | the board and, for the Screener, its company map |
 
 A refresh changes **the board file and, for the Screener, the company map** (`screener/themes/screen_map.json`, `THEME_BOARD.md` §11), which are published together. It may also **add a row to the trusted list** when a source passes the admission test (`THEME_BOARD.md` §1), and then everything goes in one pull request that passes the full set of checks, because the list is code (CLAUDE.md §28). It never edits `hype_voices.json`, `hype_scales.json`, the schema, the checker or the rules, and it never removes a source from the list to improve a count. A hype-cycle voice worth adding is named in the lead's report.
@@ -70,7 +70,7 @@ The commodity board has no hype cycle. It uses steps 1 to 4, 7 and 8 for its vie
 
 > You did not gather any of this. Open the pages and decide what may stay on the board, in its final form. Be strict: what cannot be found on the page is removed, never softened from memory.
 > 1. Open each document. Is it there, is the date right, does it open without accepting anything, and did you see all of it or a part? For a PDF, how many pages does it have, and is each cited page the right one? If the page asks for terms, an investor type or a place of residence, set `gate`, even when your tool shows you the text behind the question, and look for the same source's open copy. A page you could not open goes under `not_reached`, its link written exactly as on the board. Its old view then stays as it was for 14 days after it was last checked, and becomes context after that.
-> 2. Judge every view against the theme's **proposition** with the six tests of `THEME_BOARD.md` §2. Rewrite the claim so that it says what the page says and no more. Expect many votes to become `related`. Do not keep a vote to be kind to the count, and do not remove a fair one to look strict.
+> 2. Judge every view against the theme's **proposition** with the six tests of `THEME_BOARD.md` §2. Rewrite the claim so that it says what the page says and no more. Expect many votes to become `related`. Do not keep a vote to be kind to the count, and do not remove a fair one to look strict. For a claim about a price, write down the benchmark, the period of each figure, the starting price and the conditions before you judge. Where a theme has ten times more agreement than disagreement, all its votes are read once more by an agent who is not told how they were counted, and one more search starts from neutral words and then looks for the other side by name.
 > 3. Confirm a quote word for word with a second look. No clear yes, no quote.
 > 4. One view per theme per source, two only when they say really different things. At most three `related` views per source.
 > 5. Prefer the newest. If the source has published something newer that changes its answer, use that.
@@ -109,7 +109,7 @@ The lead's file, `lead.json`: `{ "note": "...", "themes": { "<theme_id>": { "own
 
 ```
 python3 scripts/build_theme_hype.py --board <SCRATCH>/theme_board.views.json --previous <SCRATCH>/previous.json --gathered <SCRATCH> --as-of <DATE> --out <SCRATCH>/theme_board.candidate.json
-python3 scripts/validate_theme_board.py --previous <SCRATCH>/previous.json <SCRATCH>/theme_board.candidate.json
+python3 scripts/validate_theme_board.py <SCRATCH>/theme_board.candidate.json
 ```
 
 The builder drops every row that no checker confirmed and every row older than six months, works out each place, records which themes moved and which sources moved them, and prints the count for every theme. It invents nothing: a theme that is short after the second round needs a `short_note`, and the page then shows its real count.
