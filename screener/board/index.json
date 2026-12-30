@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T21:29:22Z",
+  "generated_at": "2026-12-30T21:39:10Z",
   "inbox": [
     {
       "inbox_id": "INB-20261230-897",
@@ -928,6 +928,56 @@
           "name": "Lufax",
           "ticker": "06623",
           "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-928",
+      "headline": "Japan’s SMBC to take control of Yes Bank in Rs 70,000 crore deal",
+      "headline_en": null,
+      "url": "https://timesofindia.indiatimes.com/business/india-business/japans-smbc-to-take-control-of-yes-bank-in-rs-70000-crore-deal/articleshow/137182283.cms",
+      "source_name": "The Times of India (Business)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T20:59:35Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Japan's SMBC is to take control of Yes Bank in a deal the headline values at Rs 70,000 crore, a named large acquisition, which would bring in a major foreign owner and capital.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Japan's SMBC is to take control of Yes Bank in a deal the headline values at Rs 70,000 crore, a named large acquisition, which would bring in a major foreign owner and capital.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna",
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Yes Bank",
+          "ticker": "YESBANK",
+          "listing_country": "IN"
         }
       ],
       "size_bucket": "mid",
@@ -1929,55 +1979,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-765",
-      "headline": "Snap to pay near $800m to settle US child-safety claims",
-      "headline_en": null,
-      "url": "https://www.afr.com/technology/snap-to-pay-near-800m-to-settle-us-child-safety-claims-20261231-p61pfk?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T15:33:53Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Snap agreed to pay about $800 million to settle US child-safety claims, a quantified legal cost that is also the settlement linked to the teen time-limit in headline 4.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Snap agreed to pay about $800 million to settle US child-safety claims, a quantified legal cost that is also the settlement linked to the teen time-limit in headline 4.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 82,
-      "rank_factors": {
-        "materiality": 82,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 3,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Snap Inc.",
-          "ticker": "SNAP",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -373453,9 +373454,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 26285,
-    "news_picked_today": 1821,
-    "news_dropped_today": 15793
+    "news_seen_today": 26515,
+    "news_picked_today": 1856,
+    "news_dropped_today": 15988
   },
   "book_momentum": {
     "live_count": 8,
