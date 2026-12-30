@@ -23,6 +23,7 @@ import path from 'node:path'
 import { promisify } from 'node:util'
 import { CLAUDE_BIN, CODE_PR_TOKEN, DEFAULT_MODEL, REPO_ROOT, STATE_DIR, feedbackDispatchReady } from './config'
 import { appendFeedbackEvent, itemDir, type FeedbackItemRecord } from './feedback-store'
+import { BARRED_WEBFETCH_RULES } from './news/sources/approved-domains'
 
 const execFileAsync = promisify(execFile)
 
@@ -195,6 +196,10 @@ async function readOutcome(wt: string, id: string, env: NodeJS.ProcessEnv): Prom
   return { outcome: 'assessed', note: 'The agent finished without opening a PR (no outcome file, no PR found).' }
 }
 
+/** The run has every tool, but its web tool is refused the sites whose terms forbid programs. */
+export const runArgs = (prompt: string): string[] => ['--print', prompt, '--output-format', 'stream-json', '--verbose',
+  '--permission-mode', 'bypassPermissions', '--model', DEFAULT_MODEL, '--max-turns', String(MAX_TURNS), '--max-budget-usd', String(BUDGET_USD), '--disallowed-tools', BARRED_WEBFETCH_RULES.join(' ')]
+
 /** The background run: worktree → spawn agent → record outcome → cleanup. Never throws to the caller. */
 async function runDispatch(item: FeedbackItemRecord, user: string): Promise<void> {
   const id = item.feedback_id
@@ -205,12 +210,10 @@ async function runDispatch(item: FeedbackItemRecord, user: string): Promise<void
     // configure git to auth via the PAT for this worktree's pushes
     try { await execFileAsync('gh', ['auth', 'setup-git'], { cwd: wt, env }) } catch { /* gh may be absent; push will then fail and we record assessed */ }
     const prompt = buildPrompt(item)
-    const args = ['--print', prompt, '--output-format', 'stream-json', '--verbose',
-      '--permission-mode', 'bypassPermissions', '--model', DEFAULT_MODEL, '--max-turns', String(MAX_TURNS), '--max-budget-usd', String(BUDGET_USD)]
     const logPath = path.join(wt, '.feedback-run.log')
     const out = fs.openSync(logPath, 'a')
     const code: number = await new Promise((resolve) => {
-      const child = spawn(CLAUDE_BIN, args, { cwd: wt, env, stdio: ['ignore', out, out] })
+      const child = spawn(CLAUDE_BIN, runArgs(prompt), { cwd: wt, env, stdio: ['ignore', out, out] })
       child.on('exit', (c) => resolve(c ?? -1))
       child.on('error', (e) => { log(`spawn error ${id}: ${e.message}`); resolve(-1) })
     })

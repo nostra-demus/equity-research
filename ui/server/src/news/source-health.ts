@@ -11,6 +11,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { readFeed } from './feed'
 import { barsPrograms } from './sources/approved-domains'
+import { readExchangeRequests, type ExchangeRequests } from './exchange-requests'
 
 const HEALTH_FILE = 'news-source-health.json'
 
@@ -89,6 +90,8 @@ export interface SourceRow {
   feed_type: string // 'news' | 'filing' | 'recall' (RSS: inferred from source_name; adapters: fixed)
   via: string // rss | gdelt | gov | reddit | none (barred)
   terms_url?: string // barred only: the page with the terms that forbid it
+  requests?: number // barred only: what was sent to it in the last 24 hours, its published feeds left out
+  requests_since?: string | null // counted from here; null = not counting
   health: Health
   last_data_at: string | null // when an item from this source last arrived (firehose)
   items_24h: number
@@ -121,15 +124,16 @@ export interface SourcesReport {
     repair_active: number
   }
   sources: SourceRow[]
+  exchange_requests: ExchangeRequests // every request really sent to an exchange that forbids programs, by address
 }
 
 const MS_H = 3_600_000
-// What nothing here reads, because the terms of the site forbid programs. No approved feed covers the same filings.
+// What nothing here reads, because the terms of the site do not allow it. No approved feed covers the same filings.
 const BARRED = [
   { name: 'Hong Kong company filings (HKEXnews)', region: 'HK', host: 'hkexnews.hk' },
   { name: 'Australian company filings (ASX)', region: 'AU', host: 'asx.com.au' },
-  { name: 'Text of Indian company filings (NSE). Headlines come from its own feeds', region: 'IN', host: 'nseindia.com' },
-  { name: 'Text of Indian company filings (BSE). Headlines come from its own feeds', region: 'IN', host: 'bseindia.com' },
+  { name: 'Text of Indian company filings (NSE). Its own feeds bring one line for each', region: 'IN', host: 'nseindia.com' },
+  { name: 'Text of Indian company filings (BSE). Its own feeds bring one line for each', region: 'IN', host: 'bseindia.com' },
 ]
 // "Failing" must mean a SUSTAINED problem, not one unlucky cycle. undici raises a generic "fetch failed"
 // for transient host-level network blips (a momentary DNS/connectivity hiccup, the laptop waking), and
@@ -158,6 +162,7 @@ export function buildSourcesReport(repoRoot: string, stateDir: string, opts: { n
     counts: { total: 0, healthy: 0, quiet: 0, failing: 0, idle: 0, barred: 0 },
     coverage: { connection_coverage_pct: 0, groups: [], critical_gaps: [], repair_active: 0 },
     sources: [],
+    exchange_requests: { since: null, requests: [] },
   }
   try {
     // 1. roster — every RSS feed (by source_name) + the fixed JSON-adapter sources
@@ -264,9 +269,11 @@ export function buildSourcesReport(repoRoot: string, stateDir: string, opts: { n
     }
 
     // 5. the gaps, in the same list: last_data_at is null even where older items are still on file, because none will come
+    const sent = readExchangeRequests(stateDir, [...roster.values()].flatMap((r) => r.url ?? []), now)
     for (const b of BARRED) {
       const terms = barsPrograms(b.host)
-      if (terms) rows.push({ id: `barred:${b.host}`, name: b.name, url: null, region: b.region, feed_type: 'filing', via: 'none', terms_url: terms, health: 'barred',
+      const asked = sent.requests.filter((r) => !r.published_feed && barsPrograms(r.host) === terms).reduce((n, r) => n + r.count, 0)
+      if (terms) rows.push({ id: `barred:${b.host}`, name: b.name, url: null, region: b.region, feed_type: 'filing', via: 'none', terms_url: terms, health: 'barred', requests: asked, requests_since: sent.since,
         last_data_at: null, items_24h: 0, items_7d: 0, fetch_status: null, last_error: null, last_ok_at: null, repair: { state: 'none', fallback_covered: false, action: null } })
     }
 
@@ -326,6 +333,7 @@ export function buildSourcesReport(repoRoot: string, stateDir: string, opts: { n
         repair_active: repairActive,
       },
       sources: rows,
+      exchange_requests: sent,
     }
   } catch {
     return empty

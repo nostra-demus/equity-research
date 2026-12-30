@@ -64,7 +64,7 @@ This module does NOT:
 4. Earnings transcripts and investor presentations (management-flagged events)
 5. Credit-rating calendars / regulator schedules
 6. User notes
-7. Web sources — only for a scheduled date not in the pool (e.g. an exchange results-date calendar, a regulator hearing date). Label web-sourced dates as unverified, with the date pulled.
+7. Web sources — only for a scheduled date not in the pool (e.g. an exchange results-date calendar, a regulator hearing date; never an exchange site `CLAUDE.md` §4 closes to programs). Label web-sourced dates as unverified, with the date pulled.
 8. Your own inference — must be labeled *"Inference, not from filings."*
 
 ---

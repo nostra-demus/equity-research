@@ -314,14 +314,17 @@ check('source failures are visible in the receipt and the model context', async 
     repoRoot: root, window: 'history', question: 'Amazon Bedrock', now: () => new Date('2026-08-02T12:00:00Z'),
     sourceReport: {
       updated_at: '2026-08-02T12:00:00Z',
-      counts: { total: 2, healthy: 1, quiet: 0, failing: 1, idle: 0, barred: 0 },
+      counts: { total: 3, healthy: 1, quiet: 0, failing: 1, idle: 0, barred: 1 },
+      exchange_requests: { since: null, requests: [] },
       sources: [
         { name: 'Reuters', region: 'US', feed_type: 'news', via: 'rss', health: 'healthy', last_data_at: '2026-08-02T10:00:00Z', items_24h: 1, items_7d: 1, fetch_status: 'ok', last_error: null, last_ok_at: '2026-08-02T12:00:00Z' },
         { name: 'Broken Wire', region: 'US', feed_type: 'news', via: 'rss', health: 'failing', last_data_at: null, items_24h: 0, items_7d: 0, fetch_status: 'error', last_error: 'timeout', last_ok_at: null },
+        { name: 'Closed Exchange', region: 'HK', feed_type: 'filing', via: 'none', health: 'barred', last_data_at: null, items_24h: 0, items_7d: 0, fetch_status: null, last_error: null, last_ok_at: null },
       ],
     },
   })
   assert.match(got.receipt.coverageWarnings[0], /Broken Wire/)
+  assert.ok(got.receipt.coverageWarnings.some((w) => /Not read, .*terms.*: Closed Exchange/.test(w)), 'a gap is told as a gap')
   assert.match(got.context, /Results may be incomplete/)
 })
 

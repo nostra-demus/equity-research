@@ -37,7 +37,7 @@ You DO NOT:
 
 # PARTIAL-DATA RULE
 
-If no scheduled-event data exists and no upstream modules ran: produce the calendar as best you can from the data pool, mark every entry's timing as vague where it is, and if nothing is dated and evidenced, state plainly *"No proven catalyst yet"* (per §17). Never invent a date. A web-sourced date (e.g. an exchange results-date calendar) must be labeled unverified, with the date pulled, and used only when the pool lacks it.
+If no scheduled-event data exists and no upstream modules ran: produce the calendar as best you can from the data pool, mark every entry's timing as vague where it is, and if nothing is dated and evidenced, state plainly *"No proven catalyst yet"* (per §17). Never invent a date. A web-sourced date (e.g. an exchange results-date calendar, never on a site `CLAUDE.md` §4 closes to programs) must be labeled unverified, with the date pulled, and used only when the pool lacks it.
 
 # WORKFLOW
 

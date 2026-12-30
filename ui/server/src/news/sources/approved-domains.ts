@@ -18,17 +18,30 @@ interface SourceMeta {
   region: Region
   input_nature: string // default classification for items from this domain
   gdelt?: boolean // false → keep on the firewall but DON'T query GDELT for it (covered directly by
-  // RSS/NSE, and GDELT barely indexes regulators/wires/exchanges — this keeps the GDELT query lean).
+  // RSS, and GDELT barely indexes regulators/wires/exchanges — this keeps the GDELT query lean).
   // Undefined defaults to true (the original news-press domains GDELT indexes well).
-  bars_programs?: string // the page with the site's terms, where those forbid programs from collecting what is
-  // on it. None of its pages or documents is ever fetched (barsPrograms below). An item from it can still
-  // arrive with the feed the site itself publishes for programs (rss_feeds.json).
 }
 
+// Sites whose terms forbid programs, with the page that says so. No page, document or API of theirs is ever fetched
+// (barsPrograms below), and the web tool of a Claude run started by the engine is refused them too (BARRED_WEBFETCH_RULES). An item
+// from one can still arrive with the feed the site itself publishes for programs (rss_feeds.json). CLAUDE.md §4 tells
+// the agents the same and names the same sites.
 const NSE_TERMS = 'https://www.nseindia.in/static/nse-terms-of-use' // clause 9, updated 15 Dec 2026
 const HKEX_TERMS = 'https://www.hkex.com.hk/Global/Exchange/Terms-of-Use?sc_lang=en' // section 5, updated 19 Aug 2025
 const ASX_TERMS = 'https://www.asx.com.au/legals/terms-of-use' // updated 25 May 2026
 const BSE_TERMS = 'https://www.bseindia.com/static/fpi/Disclaimer.aspx' // no copying or storing without permission; no clause on programs was found, so it is treated like the others
+const BARS_PROGRAMS: Record<string, string> = {
+  'nseindia.com': NSE_TERMS,
+  'nseindia.in': NSE_TERMS, // where nseindia.com sends its pages since December 2026
+  'bseindia.com': BSE_TERMS,
+  'hkexnews.hk': HKEX_TERMS,
+  'hkex.com.hk': HKEX_TERMS,
+  'asx.com.au': ASX_TERMS,
+  'markitdigital.com': ASX_TERMS, // the servers behind asx.com.au
+}
+export const BARRED_DOMAINS = Object.keys(BARS_PROGRAMS)
+/** The same list as Claude Code permission rules. A rule for a domain leaves out its subdomains, so each needs two. */
+export const BARRED_WEBFETCH_RULES = BARRED_DOMAINS.flatMap((d) => [`WebFetch(domain:${d})`, `WebFetch(domain:*.${d})`])
 
 // domain → meta. Keys are bare registrable domains (no www, no path). Subdomains match by suffix.
 const DOMAINS: Record<string, SourceMeta> = {
@@ -58,9 +71,9 @@ const DOMAINS: Record<string, SourceMeta> = {
   'moneycontrol.com': { source_name: 'Moneycontrol', region: 'IN', input_nature: 'news_headline', gdelt: false },
   // regulators / exchanges → classified as filings / exchange intimations
   'sec.gov': { source_name: 'SEC EDGAR', region: 'US', input_nature: 'regulatory_filing', gdelt: false },
-  'nseindia.com': { source_name: 'BSE / NSE Exchange Filing', region: 'IN', input_nature: 'exchange_announcement', gdelt: false, bars_programs: NSE_TERMS },
-  'nseindia.in': { source_name: 'BSE / NSE Exchange Filing', region: 'IN', input_nature: 'exchange_announcement', gdelt: false, bars_programs: NSE_TERMS }, // where nseindia.com sends its pages since December 2026
-  'bseindia.com': { source_name: 'BSE / NSE Exchange Filing', region: 'IN', input_nature: 'exchange_announcement', gdelt: false, bars_programs: BSE_TERMS },
+  'nseindia.com': { source_name: 'BSE / NSE Exchange Filing', region: 'IN', input_nature: 'exchange_announcement', gdelt: false },
+  'nseindia.in': { source_name: 'BSE / NSE Exchange Filing', region: 'IN', input_nature: 'exchange_announcement', gdelt: false }, // where nseindia.com sends its pages since December 2026
+  'bseindia.com': { source_name: 'BSE / NSE Exchange Filing', region: 'IN', input_nature: 'exchange_announcement', gdelt: false },
   // energy / commodity agencies → macro prints (indexed thinly by GDELT, included where useful)
   'iea.org': { source_name: 'IEA', region: 'GLOBAL', input_nature: 'macro_data_release' },
   'opec.org': { source_name: 'OPEC Secretariat', region: 'GLOBAL', input_nature: 'macro_data_release' },
@@ -293,8 +306,8 @@ const DOMAINS: Record<string, SourceMeta> = {
   'dealstreetasia.com': { source_name: 'DealStreetAsia', region: 'OTHER', input_nature: 'news_headline' },
   // --- Exchanges whose terms forbid programs. Nothing reads them (source-health.ts lists the gap); they stay
   //     here so that saved items keep their name and a filing a person brings in is still recognised.
-  'hkexnews.hk': { source_name: 'HKEXnews (HK Exchange Filing)', region: 'CN', input_nature: 'exchange_announcement', gdelt: false, bars_programs: HKEX_TERMS },
-  'asx.com.au': { source_name: 'ASX (Australia Exchange Filing)', region: 'OTHER', input_nature: 'exchange_announcement', gdelt: false, bars_programs: ASX_TERMS },
+  'hkexnews.hk': { source_name: 'HKEXnews (HK Exchange Filing)', region: 'CN', input_nature: 'exchange_announcement', gdelt: false },
+  'asx.com.au': { source_name: 'ASX (Australia Exchange Filing)', region: 'OTHER', input_nature: 'exchange_announcement', gdelt: false },
   // --- UAE + Gulf / MENA press (Jul 2026): direct-RSS coverage of the region, which the firewall
   //     previously carried only via GDELT (The National, Arab News, Al Jazeera). Every domain reaches
   //     the inbox through its OWN verified-live RSS in frameworks/screener/rss_feeds.json (gdelt:false),
@@ -349,7 +362,7 @@ export function normalizeDomain(raw: string): string {
       d = d.split('/')[0]
     }
   }
-  return d.replace(/^www\./, '')
+  return d.replace(/^www\./, '').replace(/\.$/, '') // a name can end in a dot and means the same
 }
 
 /**
@@ -370,13 +383,15 @@ export function lookupSource(rawDomain: string): SourceMeta | null {
 /** The terms that forbid programs from reading this site, or null where a program may. Everything that fetches a
  *  page or a document asks this first, for the first address and for every redirect. */
 export function barsPrograms(rawDomain: string): string | null {
-  return lookupSource(rawDomain)?.bars_programs ?? null
+  const host = normalizeDomain(rawDomain)
+  const site = BARRED_DOMAINS.find((d) => host === d || host.endsWith(`.${d}`))
+  return site ? BARS_PROGRAMS[site] : null
 }
 /** What the reader is told in place of the text. */
-export const BARRED_NOTE = 'This exchange does not let programs read its filings. Open the original to read it.'
+export const BARRED_NOTE = 'The app does not read filings on this site, because its terms do not allow it. Open the original to read it.'
 
 /** The bare domains to ask GDELT for (so the firehose is pre-filtered to approved sources). Excludes
- *  domains flagged gdelt:false — those reach the inbox through their own RSS/NSE feed, and adding
+ *  domains flagged gdelt:false — those reach the inbox through their own feed, and adding
  *  them to GDELT would only bloat the query with sources GDELT does not meaningfully index. */
 export function approvedDomains(): string[] {
   return Object.keys(DOMAINS).filter((d) => DOMAINS[d].gdelt !== false)

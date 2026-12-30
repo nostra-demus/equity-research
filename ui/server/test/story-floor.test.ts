@@ -68,6 +68,11 @@ check('isFilingEvent fires on each independent signal', () => {
   assert.ok(!isFilingEvent({ headline: 'Apple beats earnings, raises guidance', source_name: 'Reuters', domain: 'reuters.com' }), 'a normal news item is NOT a filing')
 })
 
+check('a filing whose headline is only the company tells what the feed said it filed', () => {
+  const r = storyFloor({ headline: 'KPI Green Energy Ltd (542323)', domain: 'www.bseindia.com', snippet: 'Intimation regarding Proposed Acquisition of a 60% stake in a wind farm developer' })
+  assert.match(r.summary, /KPI Green Energy Ltd.*60% stake/)
+})
+
 check('a normal article with a feed lede leads with the lede', () => {
   const r = storyFloor({ headline: 'Acme posts record quarter', source_name: 'Reuters', domain: 'reuters.com', snippet: 'Acme Corp reported quarterly revenue of $4.2 billion, up 18% year over year, beating analyst expectations on strong cloud demand.' })
   assert.equal(r.kind, 'article')
