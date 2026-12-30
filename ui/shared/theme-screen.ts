@@ -22,6 +22,8 @@ export interface ScreenGroup {
   industries: string[]
   /** Why a row has no listed company, when that is known. */
   none_listed?: string
+  /** What the row turns on is not known for the US-listed companies, or only in part. */
+  not_known?: string
 }
 
 /** One dated headline the news archive filed under a company. */
@@ -194,7 +196,7 @@ export function isThemeScreenRead(value: unknown): value is ThemeScreenRead {
   if (!r.scope || !Number.isInteger(r.scope.total) || !Array.isArray(r.scope.home) || !r.scope.home.every((h: any) => h && text(h.market) && (h.companies === null || Number.isInteger(h.companies))) || r.scope.stopped !== undefined && r.scope.stopped !== true || !textOrNull(r.scope.oldest) || !textOrNull(r.scope.newest) || !textOrNull(r.filings_end) || !isNewsRead(r.news)
     || !Array.isArray(r.undercut_by) || !r.undercut_by.every((u: any) => u && text(u.theme) && Array.isArray(u.rows) && u.rows.every(text))) return false
   const groups = r.groups.every((g: any) => g && ['beneficiary', 'harmed', 'supplier'].includes(g.side) && textOrNull(g.sector) && text(g.label)
-    && (g.feeds === undefined || text(g.feeds)) && (g.none_listed === undefined || text(g.none_listed)) && Array.isArray(g.industries) && g.industries.every(text))
+    && (g.feeds === undefined || text(g.feeds)) && (g.none_listed === undefined || text(g.none_listed)) && (g.not_known === undefined || text(g.not_known)) && Array.isArray(g.industries) && g.industries.every(text))
   return groups && r.companies.every((c: any) => c && text(c.ticker) && text(c.name) && textOrNull(c.industry) && textOrNull(c.country) && textOrNull(c.exchange) && textOrNull(c.index)
     && Array.isArray(c.groups) && c.groups.length > 0 && c.groups.every((i: unknown) => Number.isInteger(i) && (i as number) >= 0 && (i as number) < r.groups.length)
     && FLAGS.every((k) => typeof c[k] === 'boolean') && NUMBERS.every((k) => num(c[k])) && ['capital', 'equity'].includes(c.return_basis)

@@ -225,7 +225,22 @@ const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => b
   assert.deepEqual([a.sales_rank, a.industry_size, a.sales_share_pct], [null, null, null], 'with one company’s sales missing no place is certain')
   assert.deepEqual([...companyFacts([bare('AAA', 'Alpha Inc'), bare('BBB', 'Beta Inc')], filings('AAA', 'BBB'), NOW).values()].map((f) => f.sales_rank), [1, 2])
   const dear = buildThemeScreen(theme(), map([{ side: 'beneficiary', sub_sector: 'Grid makers', industries: ['Semiconductors'], where: { min_price_to_sales: 15 } }, { side: 'harmed', sub_sector: 'Power users', industries: ['Semiconductors'] }, { side: 'beneficiary', sub_sector: 'Start-ups', none_listed: 'Private companies' }]), closed)!
-  assert.deepEqual([dear.groups[0].none_listed, dear.groups[1].none_listed, tickers(dear, 1)], ['Not known now: no price to sales for any company', undefined, ['AAA', 'BBB']], 'an empty row says why')
+  assert.deepEqual([dear.groups[0].not_known, dear.groups[1].not_known, tickers(dear, 1)], ['US-listed companies not known: no price to sales', undefined, ['AAA', 'BBB']], 'an empty row says why')
+  // The long-term part of the debt can only be too low: over the level it is an answer, under it the row says what it stands on.
+  const owing = (min_debt_to_equity: number) => { const built = buildThemeScreen(theme(), map([{ side: 'beneficiary', sub_sector: 'Grid makers', industries: ['Semiconductors'], where: { min_debt_to_equity } }, { side: 'harmed', sub_sector: 'Power users', industries: ['Copper'] }, { side: 'beneficiary', sub_sector: 'Start-ups', none_listed: 'Private companies' }]), closed)!; return [tickers(built, 0), built.groups[0].not_known] }
+  const part = 'US-listed companies by long-term debt alone, so some can be missing'
+  assert.deepEqual([owing(0.4), owing(1.5)], [[['AAA'], part], [[], part]])
+  // A loss a year ago takes nobody out while no company has a P/E, and the forecast that would decide is hidden.
+  const lost = { version: 2 as const, retrieved_at: AT, newest_end: '2026-09-30', companies: { AAA: { accounts: { ...year, net_income: -5e6 } } } }
+  assert.equal(companyFacts([bare('AAA', 'Alpha Inc')], lost, NOW).get('AAA')!.loss_making, false)
+  assert.equal(companyFacts([company('AAA', 'Alpha Inc', 'Semiconductors', { marketCap: 1000 })], lost, NOW).get('AAA')!.loss_making, true)
+  // Two banks can file two different lines as their sales.
+  const lender = (t: string, n: string) => { const c = company(t, n, 'Banks - Diversified', {}, { sector: 'Financial' }); return { ...c, price: null, finviz: identityOnly(c.finviz) } }
+  const banks = [...companyFacts([lender('AAA', 'Alpha Bank'), lender('BBB', 'Beta Bank')], filings('AAA', 'BBB'), NOW).values()]
+  assert.deepEqual(banks.map((f) => [f.sales_musd, f.sales_rank]), [[400, null], [400, null]])
+  // Two share classes: the one the funds hold more of stands for the company where no trading is known.
+  const lines = (a: number, b: number) => ({ ...market, lines: { BRKA: { ...market.lines.AAA, funds: a }, BRKB: { ...market.lines.AAA, funds: b } } })
+  for (const [a, b, first] of [[1, 9, 'BRK-B'], [9, 1, 'BRK-A']] as const) assert.equal(companyFacts([bare('BRK-A', 'Berkshire Hathaway'), bare('BRK-B', 'Berkshire Hathaway')], null, NOW, lines(a, b)).get('BRK-A')!.ticker, first)
 
   // The sum behind a filing's return goes with it, so that a reader can check it. Newmont, year to 30 Sep 2026.
   const newmont = only({ roi: 21 }, { ...year, net_income: 9240e6, equity: 35675e6, long_term_debt: 5087e6 })
@@ -278,6 +293,14 @@ const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => b
   const hon = facts.get('2317.TW')!
   assert.deepEqual([hon.sales_rank, hon.industry_size, facts.get('APH')!.sales_rank], [1, 2, 2], 'one industry, ranked across markets')
   assert.deepEqual([hon.covered, hon.trailing_pe, hon.forward_pe, hon.pe_vs_peers_pct, hon.red_flags, hon.price_change_1y_pct], [true, 13.5, null, null, null, null], 'what its exchange does not publish is not known')
+  // Its US line without numbers of its own takes the ones from home, each with its source, and keeps what it has.
+  const adr = company('TSM', 'Taiwan Semiconductor Manufacturing ADR', 'Semiconductors', { averageVolume: null as unknown as number }, { country: 'Taiwan' })
+  const more = { from: 'twse' as const, at: '2026-12-29', values: { dividend: 1.4, debt: 0.2 } }
+  const tsmc = home('2330.TW', 'TSMC', { industry: 'Semiconductors', us_ticker: 'TSM', more, sources: { size: { from: 'twse', at: '2026-12-29' }, return: { from: 'twse', at: '2026-09-30' }, earnings: { from: 'twse', at: '2026-12-29' } } })
+  const f = companyFacts([adr, company('NVDA', 'Nvidia Corp', 'Semiconductors', { marketCap: 4e6, PS: 20 })], null, Date.parse(AT), null, [tsmc]).get('TSM')!
+  assert.deepEqual([f.ticker, f.market_cap_musd, f.return_pct, f.trailing_pe, f.price_to_sales, f.debt_to_equity, f.more, f.sales_rank], ['TSM', 97_000, 9.3, 13.5, 0.4, 0.2, more, 1])
+  assert.deepEqual([f.sources.size?.from, f.sources.return?.from, f.sources.earnings?.from], ['twse', 'twse', 'twse'])
+  assert.deepEqual([facts.get('TSM')!.market_cap_musd, facts.get('TSM')!.sources.size?.from], [1_600_000, 'finviz'], 'a number it has is not replaced')
   const grid = map([{ side: 'beneficiary', sub_sector: 'Grid makers', industries: ['Electronic Components'], where: { countries: ['Taiwan'] } }, { side: 'harmed', sub_sector: 'Power users', industries: ['Copper'] }, { side: 'beneficiary', sub_sector: 'Start-ups', none_listed: 'Private' }])
   const named = (exchange: string, ticker = '2317') => theme({ companies: [{ name: 'Foxconn', ticker, exchange, side: 'beneficiary', sector: 'Industrials', sub_sector: 'Grid makers' }] as unknown as InvestorTheme['companies'] })
   for (const [exchange, ticker] of [['TWSE', '2317'], ['Taiwan', '2317.TW']]) {

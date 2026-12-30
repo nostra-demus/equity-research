@@ -155,11 +155,11 @@ const ADDED: Step[] = [
     { measure: 'What is left of sales after the cost of what was sold', source: FILED, home: AT_HOME, gap: APART }, { year: true, sourced: { key: 'margin', field: 'gross_margin_pct' } }),
   added('Profit', 'operating_margin', 'Operating margin', 'past 12 months', 15, level('≥', '%', more('operating_margin'), axis('%', -10, 50, 3, [-10, 5, 20, 35, 50])), percent, { measure: 'Operating profit ÷ sales', home: BY_REPORT }, { year: true }),
   added('Profit', 'cash_yield', 'Free cash flow yield', 'past 12 months', 4, level('≥', '%', more('cash_yield'), axis('%', 0, 15, 1, [0, 5, 10, 15], 0.5), { min: 0 }), percent,
-    { measure: 'Cash left after investment ÷ market value', home: BY_REPORT, gap: 'None where more cash goes out than comes in. Not worked out for banks and insurers' }, { year: true, strict: true }),
+    { measure: 'Cash left after investment ÷ market value', home: BY_REPORT, gap: 'In Europe, none where more cash goes out than comes in. Not worked out for banks and insurers' }, { year: true, strict: true }),
   added('Growth', 'growth5', 'Sales growth, 5 years', 'average a year', 10, level('≥', '%', (c) => c.sales_growth_5y_pct, axis('%', -10, 40, 2.5, [-10, 0, 10, 20, 30, 40])), (v) => signed(v), { measure: 'Sales over the past five years, as an average a year' }),
   added('Growth', 'profit_forecast', 'EPS growth forecast', 'earnings per share, next year', 15, level('≥', '%', more('profit_forecast'), axis('%', -20, 80, 5, [-20, 0, 20, 40, 60, 80])), (v) => signed(v), { measure: 'Forecast growth of earnings per share (EPS) in the next fiscal year', how: 'Not total profit, which grows at another pace when the number of shares changes' }),
   added('Debt, payouts', 'debt', 'Debt to equity', 'newest balance sheet', 1, level('≤', '×', more('debt'), axis('×', 0, 4, 0.2, [0, 1, 2, 3, 4], 0.1), { min: 0 }), (v) => `${Math.round(v * 100) / 100}×`, { measure: 'All debt ÷ equity', home: BY_REPORT, gap: 'No number, or equity below zero. Not used for banks and insurers' }),
-  added('Debt, payouts', 'dividend', 'Dividend yield', 'at the price last read', 2, level('≥', '%', more('dividend'), axis('%', 0, 10, 0.5, [0, 2, 4, 6, 8, 10], 0.5), { min: 0 }), percent, { measure: 'A year’s dividend ÷ share price', home: BY_REPORT, gap: 'None where no dividend is paid' }, { strict: true }),
+  added('Debt, payouts', 'dividend', 'Dividend yield', 'at the price last read', 2, level('≥', '%', more('dividend'), axis('%', 0, 10, 0.5, [0, 2, 4, 6, 8, 10], 0.5), { min: 0 }), percent, { measure: 'A year’s dividend ÷ share price', home: BY_REPORT, gap: 'In Europe, none where no dividend is paid' }, { strict: true }),
   added('Owners', 'insiders', 'Insiders own', 'of the company', 5, level('≥', '%', (c) => c.insider_own_pct, axis('%', 0, 50, 2.5, [0, 10, 20, 30, 40, 50]), { min: 0 }), percent, { measure: 'The part of its shares that its own management holds' }),
   added('Owners', 'trades', 'Change in insider holdings', 'period not given', 0, level('≥', '%', (c) => c.insider_change_pct, axis('%', -20, 20, 2, [-20, -10, 0, 10, 20])), (v) => signed(v), { measure: 'How much the shares its own management holds changed, in percent', how: 'Not proof of buying on the market, and 0% is no change' }),
   added('Owners', 'funds', 'Funds own', 'of the company', 80, level('≤', '%', (c) => c.institutions_own_pct, axis('%', 0, 100, 5, [0, 25, 50, 75, 100]), { min: 0 }), percent,
@@ -295,9 +295,9 @@ export const freshSettings = (): Settings => ({ levels: Object.fromEntries(STEPS
 /** One step switched on or off, and its level with it where one is given. */
 export const setStep = (settings: Settings, id: StepId, on: boolean, level = settings.levels[id]): Settings =>
   ({ ...settings, levels: { ...settings.levels, [id]: level }, off: STEPS.map((s) => s.id).filter((x) => (x === id ? !on : settings.off.includes(x))) })
-/** A filter put into the funnel. */
-export const addStep = (settings: Settings, step: Step): Settings =>
-  ({ ...setStep(settings, step.id, true), knownOnly: step.strict ? [...settings.knownOnly.filter((x) => x !== step.id), step.id] : settings.knownOnly })
+/** A filter put into the funnel. `closed`: the source for the US gives no numbers now, so an empty one is no answer. */
+export const addStep = (settings: Settings, step: Step, closed = false): Settings =>
+  ({ ...setStep(settings, step.id, true), knownOnly: step.strict && !closed ? [...settings.knownOnly.filter((x) => x !== step.id), step.id] : settings.knownOnly })
 /** A filter taken out again: it leaves nothing behind. */
 export function removeStep(settings: Settings, step: Step): Settings {
   const rest = (list: string[]) => list.filter((x) => x !== step.id)

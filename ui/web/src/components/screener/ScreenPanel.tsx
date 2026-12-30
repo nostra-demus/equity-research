@@ -260,7 +260,7 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
       {choices.length > 0 && (
         <div className="screen__add">
           <button type="button" className="screen__addbtn" aria-expanded={adding} onClick={() => setAdding(!adding)}><span aria-hidden>{adding ? '−' : '+'}</span>Add a filter</button>
-          {adding && <dl>{choices.map(({ group, steps }) => <div key={group}><dt>{group}</dt><dd>{steps.map((s) => <button key={s.id} type="button" title={`${s.rule.measure}. ${noteOf(s, settings)}`} onClick={() => { setSettings(addStep(settings, s)); setAdding(false); setAt(s.id); setSide('left') }}>{s.label}</button>)}</dd></div>)}</dl>}
+          {adding && <dl>{choices.map(({ group, steps }) => <div key={group}><dt>{group}</dt><dd>{steps.map((s) => <button key={s.id} type="button" title={`${s.rule.measure}. ${noteOf(s, settings)}`} onClick={() => { setSettings(addStep(settings, s, data.scope.stopped)); setAdding(false); setAt(s.id); setSide('left') }}>{s.label}</button>)}</dd></div>)}</dl>}
         </div>
       )}
     </>
@@ -562,7 +562,7 @@ function Groups({ side, data, all, market, picks, setPicks }: PickProps & { side
               <div className="screen__pick">
                 <button type="button" className="screen__group" aria-pressed={now} disabled={!n} onClick={() => setPicks(pickGroups(picks, [i], now !== 'true'))}>
                   <i className="screen__tick" aria-hidden>{TICK[now]}</i>
-                  <span>{g.label}{g.feeds && <small>Sells to {g.feeds}</small>}{!n && <small>{g.none_listed ?? (market === null ? 'No company in our numbers' : `None ${inMarket(market)}`)}</small>}</span>
+                  <span>{g.label}{g.feeds && <small>Sells to {g.feeds}</small>}{g.not_known ? <small>{g.not_known}</small> : !n && <small>{g.none_listed ?? (market === null ? 'No company in our numbers' : `None ${inMarket(market)}`)}</small>}</span>
                   <span className="screen__size" aria-hidden><i style={{ width: `${n / most * 100}%` }} /></span>
                   <b>{count(n)}</b>
                 </button>

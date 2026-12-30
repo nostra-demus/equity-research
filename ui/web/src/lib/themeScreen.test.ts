@@ -284,6 +284,8 @@ assert.ok(STEPS.every((s) => s.rule.measure && s.rule.source && s.rule.gap && (s
   // An empty dividend nearly always means that none is paid, so this one starts without them.
   const more = (values: NonNullable<ScreenCompany['more']>['values']) => ({ more: { from: 'finviz' as const, at: '2026-12-30', values } })
   const paid = addStep(off(), stepOf('dividend')); assert.deepEqual(paid.knownOnly, ['dividend'])
+  // With its source closed an empty one says nothing, so nobody is left out for it.
+  assert.deepEqual(addStep(off(), stepOf('dividend'), true).knownOnly, [])
   const pay = stage(runFunnel([co('PAYS', more({ dividend: 3.1 })), co('LESS', more({ dividend: 1 })), co('NONE')], groups, freshPicks(groups), paid), 'dividend')
   assert.deepEqual([names(pay.left), pay.dropped, pay.unknown, pay.unknownOut], ['PAYS', 2, 0, 1])
   assert.deepEqual(answersFor(co('PAYS', more({ dividend: 3.1 })), paid).filter((a) => a.id === 'dividend').map((a) => [a.text, a.source]), [['3.1% · at the price last read', 'Finviz, read 30 Dec']])

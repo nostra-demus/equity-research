@@ -35,12 +35,15 @@ try {
   assert.equal(read.rows[0].finviz!.technical!.retrieved_at, old, 'the day it was read stays'); assert.deepEqual([read.rows[0].price, read.rows[0].finviz!.overview!.text], [null, { ticker: 'CO', company: 'Company Inc', country: 'USA', industry: 'Software' }]); assert.doesNotMatch(JSON.stringify(read), /9876\d/, 'no number and no headline of it leaves'); await model.close()
 
   // The whole app around it: its start, its own timers, the grid, the popup, the Screening panel and the price check.
+  const held: unknown[] = []
   for (const root of [dir, fs.mkdtempSync(path.join(dir, 'empty-'))]) {
-    const app = Fastify(); const universe = registerUniverseModel(app, root, root, ''); await app.ready()
+    const app = Fastify(); const universe = registerUniverseModel(app, root, root, '', { quotes: async (asked) => { held.push(...asked.map((a) => a.entryPrice)); return new Map() } }); await app.ready()
     const grid = (await app.inject({ url: '/api/screener/universe-model', headers: { 'x-nostra-model': MODEL_CLIENT_VERSION } })).json()
     assert.equal(grid.error, FINVIZ_CLOSED); assert.doesNotMatch(JSON.stringify(grid), /9876\d/); assert.equal(grid.closed, true)
     const data = (await app.inject('/api/screener/universe-model/data?ticker=CO&company=Company%20Inc')).json(); assert.deepEqual([data.error, data.closed], [FINVIZ_CLOSED, true]); assert.doesNotMatch(JSON.stringify(data), /9876\d/)
     const companies = await universe.companies(); assert.doesNotMatch(JSON.stringify(companies), /9876\d/); assert.equal(await universe.price('CO'), null, 'so Research has no second price')
+    // A quote is still held against the saved price, so that one in cents is not shown as dollars. That price is not given out.
+    if (root === dir) { const prices = (await app.inject('/api/screener/universe-model/quotes?tickers=CO')).json(); assert.deepEqual([held, prices.rows[0].quote], [[98768], null]); assert.doesNotMatch(JSON.stringify(prices), /9876\d/) }
     if (root === dir) assert.deepEqual([companies.closed, companies.rows.length], [true, 1])
     else assert.deepEqual([companies.rows, companies.failed], [[], { retry_at: null }], 'with nothing saved it says so, and promises no next try')
     await new Promise((resolve) => setTimeout(resolve, 100)); await app.close()

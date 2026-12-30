@@ -412,6 +412,8 @@ export function createUniverseModel(file: string, deps: {
     }
   return {
     read,
+    /** The saved price, only for telling a quote on a wrong scale (cents for dollars) apart. It is never given out. */
+    async scaleOf(ticker: string): Promise<number | null> { await load(); return (saved?.rows ?? progress).find((row) => row.ticker === ticker)?.price ?? null },
     async start() {
       if (unread) { await load(); return }
       if (closed || background) return
@@ -480,8 +482,8 @@ export function registerUniverseModel(app: FastifyInstance, stateDir: string, ro
     }
     const read = await model.read()
     const selected = read.rows.filter((row) => tickerSet.has(row.ticker))
-    const quotes = await (deps.quotes ?? getQuotes)(selected.map((row) => ({ ticker: row.ticker, currency: row.currency,
-      companyName: row.company, entryPrice: row.price })), { stateDir, repoRoot: root, ttlMs: MODEL_PRICE_REFRESH_MS })
+    const quotes = await (deps.quotes ?? getQuotes)(await Promise.all(selected.map(async (row) => ({ ticker: row.ticker, currency: row.currency,
+      companyName: row.company, entryPrice: await model.scaleOf(row.ticker) }))), { stateDir, repoRoot: root, ttlMs: MODEL_PRICE_REFRESH_MS })
     const rows: ModelPricesRead['rows'] = selected.map((row) => {
       const q = quotes.get(row.ticker)?.quote
       return { ticker: row.ticker, company: row.company, quote: q && q.currency === 'USD' && q.retrieved_at ? {
