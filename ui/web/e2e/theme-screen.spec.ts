@@ -16,16 +16,19 @@ const gains = theme.sectors.findIndex((s: { side: string }) => s.side === 'benef
 const loses = theme.sectors.findIndex((s: { side: string }) => s.side === 'harmed')
 const supplier = theme.sectors.length
 
+const FILED = { from: 'filing' as const, at: '2026-09-30', agrees: true }
+const READ = { from: 'finviz' as const, at: '2026-12-30' }
+const BOTH: ScreenCompany['sources'] = { size: { ...READ, agrees: true }, sales: { ...READ, agrees: true }, growth: FILED, return: FILED, margin: FILED, earnings: READ, owners: READ, price: READ }
 const co = (ticker: string, extra: Partial<ScreenCompany> = {}): ScreenCompany => ({
-  ticker, name: `${ticker} Works`, industry: 'Electrical Equipment & Parts', country: 'USA', exchange: 'NYSE', index: null, groups: [gains], named: false, covered: true, market_cap_musd: 8000, return_pct: 20, return_basis: 'capital', gross_margin_pct: 40,
-  sales_rank: 3, sales_share_pct: 9, industry_size: 24, forward_pe: 18, loss_making: false, pe_vs_peers_pct: -10, peer_pe: 20, sales_growth_pct: 15, sales_growth_5y_pct: 9, order_book: null, plant: null,
+  ticker, name: `${ticker} Works`, industry: 'Electrical Equipment & Parts', country: 'USA', exchange: 'NYSE', index: null, groups: [gains], named: false, covered: true, sources: BOTH, filing: { end: '2026-09-30', url: 'https://www.sec.gov/Archives/edgar/data/3/4/' }, market_cap_musd: 8000, sales_musd: 2000, return_pct: 20, return_basis: 'capital', gross_margin_pct: 40,
+  sales_rank: 3, sales_share_pct: 9, industry_size: 24, forward_pe: 18, trailing_pe: null, loss_making: false, pe_vs_peers_pct: -10, peer_pe: 20, sales_growth_pct: 15, sales_growth_5y_pct: 9, order_book: null, plant: null,
   insider_own_pct: 2, insider_change_pct: 0, institutions_own_pct: 70, price_change_1y_pct: 20, ai_undercut: false, contracts: [], guidance: [], red_flags: [], capacity: [], ...extra })
 const flag = { headline: 'Auditor resigns', url: 'https://example.com/auditor', source: 'Reuters', reported_at: '2026-12-02T00:00:00Z', direction: 'negative' as const }
 const screen: Extract<ThemeScreenRead, { state: 'ok' }> = {
   state: 'ok', theme_id: theme.theme_id, scope: { total: 7, oldest: '2026-12-30T05:00:00Z', newest: '2026-12-30T05:00:00Z' }, filings_end: '2026-09-30', news_days: 90,
   groups: [...theme.sectors.map((s: any) => ({ side: s.side, sector: s.sector, label: s.sub_sector, industries: ['Electrical Equipment & Parts'] })), { side: 'supplier', sector: null, label: 'Copper miners', feeds: 'grid makers', industries: ['Copper'] }],
   companies: [
-    co('BEST', { order_book: { now: 3e9, prior: 2e9, end: '2026-09-30', url: 'https://www.sec.gov/Archives/edgar/data/1/2/' } }), co('LOWR', { return_pct: 6 }), co('GAPS', { return_pct: null, return_basis: 'capital' }),
+    co('BEST', { order_book: { now: 3e9, prior: 2e9, end: '2026-09-30', url: 'https://www.sec.gov/Archives/edgar/data/1/2/' } }), co('LOWR', { return_pct: 6 }), co('GAPS', { return_pct: null, return_basis: 'capital', sources: { ...BOTH, return: undefined } }),
     co('DEAR', { forward_pe: 55 }), co('FLAG', { red_flags: [flag] }), co('MINE', { groups: [supplier] }), co('LOSE', { groups: [loses] }),
   ],
 }
@@ -62,7 +65,7 @@ test('the funnel counts each step from the one before, and a missing number drop
   await expect(panel(page).getByRole('heading', { level: 3 })).toHaveText('5 companies left after Moat')
   await panel(page).getByRole('button', { name: 'Dropped', exact: true }).click()
   await expect(listed(page)).toHaveText(['LOWR Works'])
-  const none = step(page, 'Moat').getByRole('button', { name: 'No number' })
+  const none = step(page, 'Moat').getByRole('button', { name: 'Not known' })
   await expect(none).toHaveAttribute('aria-pressed', 'true')
   await none.click()
   await expect(row(page, 'Moat')).toHaveAccessibleName('Moat, 15%+: 4 left, 2 dropped')
@@ -148,6 +151,11 @@ test('one market is picked in one click, and kept for the next theme', async ({ 
   await page.reload()
   await expect(row(page, 'Market')).toHaveAccessibleName('Market, US: 0 left, 7 dropped')
   await expect(panel(page).getByText('No company in the US for this theme.')).toBeVisible()
+  const data = panel(page).getByRole('button', { name: /^Data/ })
+  await data.click()
+  await expect(panel(page).getByText('No company in the US for this theme.')).toBeVisible()
+  await expect(panel(page).locator('.screen__check')).toHaveCount(0)
+  await data.click()
   await row(page, 'Market').click()
   await expect(markets).toHaveText(['All markets7', 'Taiwan7', 'US0'])
   await markets.first().click()
@@ -210,12 +218,37 @@ test('a company opens on every point, with its number and its source', async ({ 
   await expect(google).toHaveAttribute('href', 'https://www.google.com/finance/quote/BEST:NYSE')
   await expect(google).toHaveAttribute('target', '_blank')
   await expect(answers).toContainText('Signed orders $3.0bn, +50% in a year (30 Sept 2026)')
-  await expect(answers.getByRole('link', { name: 'Filing ↗' })).toHaveAttribute('href', /^https:\/\/www\.sec\.gov\//)
+  await expect(answers.getByRole('link', { name: 'Filing ↗' }).last()).toHaveAttribute('href', /^https:\/\/www\.sec\.gov\//)
   await expect(answers).toContainText('No number yet') // capacity: no filing and no news
   await row(page, 'Governance').click()
   await panel(page).getByRole('button', { name: 'Dropped', exact: true }).click()
   await panel(page).getByRole('button', { name: /^FLAG Works/ }).click()
   await expect(answers.getByRole('link', { name: /Auditor resigns/ })).toHaveAttribute('href', flag.url)
+})
+
+test('two sources that disagree give no pass, and the Data view shows both numbers', async ({ page, context }) => {
+  await page.clock.setFixedTime('2026-12-30T12:00:00Z') // how old a number is depends on the day
+  const apart = co('SPLT', { return_pct: 22, sources: { ...BOTH, return: { from: 'filing', at: '2026-09-30', agrees: false, other: 8 } } })
+  await open(page, context, () => ({ json: { ...screen, companies: [...screen.companies, apart] } }))
+  await expect(row(page, 'Moat')).toHaveAccessibleName('Moat, 15%+: 6 left, 1 dropped, 2 without a number')
+  await panel(page).getByRole('button', { name: /^SPLT Works/ }).click()
+  const moat = panel(page).locator('.screen__answers > div').first()
+  await expect(moat).toContainText('22% return on capital (to 30 Sept 2026, Finviz says 8%), 40% gross margin')
+  await expect(moat.getByLabel('mixed')).toBeVisible()
+  await expect(panel(page).locator('.screen__answers > div').nth(2)).toContainText('18× next year’s earnings Finviz, 30 Dec')
+
+  const data = panel(page).getByRole('button', { name: /^Data/ })
+  await data.click()
+  await expect(panel(page).locator('.screen__check')).toHaveCount(8)
+  await expect(panel(page).getByRole('button', { name: 'Return: Two agree 6, Differ 1, No number 1' })).toHaveAttribute('aria-pressed', 'true')
+  const rows = panel(page).locator('.screen__sources li')
+  await expect(rows).toHaveText(['SPLT Works SPLT22% Filing ↗, 30 Sept · 8% Finviz'])
+  await panel(page).getByRole('button', { name: 'No number 1', exact: true }).click()
+  await expect(rows).toHaveText([/^GAPS Works/])
+  await panel(page).getByRole('button', { name: /^P\/E:/ }).click()
+  await expect(rows).toHaveCount(8)
+  await data.click()
+  await expect(row(page, 'Moat')).toBeVisible()
 })
 
 test('full screen: a table to sort, search and download; Escape goes back', async ({ page, context }) => {
