@@ -180,8 +180,8 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
   })
   const setUndo = (next: typeof undo) => { setUndoState(next); store.write(undoKey, next && { theme: theme.theme_id, settings: next.settings, picks: namedPicks(data.groups, next.picks) }) }
   const differs = (a: unknown, b: unknown) => JSON.stringify(a) !== JSON.stringify(b)
-  const setSettings = (next: Settings) => { if (undo && differs(next, settings)) setUndo(null); setSettingsState(next); store.write(settingsKey, next) }
-  const setPicks = (next: Picks) => { if (undo && differs(next, picks)) setUndo(null); setPicksState(next); store.write(picksKey, namedPicks(data.groups, next)) }
+  const setSettings = (next: Settings) => { if (differs(next, settings)) setUndo(null); setSettingsState(next); store.write(settingsKey, next) }
+  const setPicks = (next: Picks) => { if (differs(next, picks)) setUndo(null); setPicksState(next); store.write(picksKey, namedPicks(data.groups, next)) }
   const back = () => { setAt(null); setAdding(false); setSide('left') }
   const reset = () => { setSettings(freshSettings()); setPicks(freshPicks(data.groups)); setUndo({ settings, picks }); back() }
   const takeBack = () => { if (undo) { setSettings(undo.settings); setPicks(undo.picks); setUndo(null); back() } }

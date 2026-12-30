@@ -378,14 +378,13 @@ export function createUniverseModel(file: string, deps: {
         const wanted = new Map(task.rows.map((row) => [row.ticker, row.company]))
         const quotes = new Map(page.rows.filter((row) => row.company === wanted.get(row.ticker) && row.finviz?.[task.view.id]).map((row) => [row.ticker, row]))
         const missed = task.rows.filter((row) => !quotes.has(row.ticker))
-        // Not one row of several can be read: that is the page's fault, and no company's.
-        if (!page.rows.length && task.rows.length > 1) throw new Error('Finviz returned no company row that can be read. Last successful data retained.')
+        // Not one of a full batch: that is the page's fault, and no company's. A smaller one can be made of odd companies only.
+        if (!quotes.size && task.rows.length === task.view.size) throw new Error('Finviz returned none of the companies asked for. Last successful data retained.')
         if (missed.length) {
           for (const row of missed) aside.set(asideKey(task.view.id, row), { until: now() + ASIDE_MS, odd: true })
           asked = null
           const returned = new Map(page.rows.map((row) => [row.ticker, row.company]))
           console.warn(`[finviz] ${task.view.label}: no match for ${missed.map(({ ticker }) => `${ticker} (${returned.has(ticker) ? `returned as ${JSON.stringify(returned.get(ticker))}` : 'no row that can be read'})`).join(', ')}`)
-          if (!quotes.size) throw new Error('Finviz data batch did not match every requested company. Last successful data retained.')
         }
         saved = { ...saved, rows: saved.rows.map((row) => quotes.has(row.ticker)
           ? { ...row, finviz: { ...row.finviz, [task.view.id]: quotes.get(row.ticker)!.finviz![task.view.id] } } : row) }

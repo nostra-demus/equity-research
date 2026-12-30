@@ -296,7 +296,8 @@ try {
   failed = { retry_at: AT }
   assert.deepEqual((await ask(here)).body, { state: 'unavailable', retry_at: AT }, 'a collection that failed is not still loading'); assert.ok(isThemeScreenRead((await ask(here)).body))
   failed = null
-  rows = [company('FCX', 'Freeport-McMoRan Inc', 'Copper', { marketCap: 60_000, PS: 2 }, { bad: [news('Fined', 'negative')] })]
+  rows = [company('FCX', 'Freeport-McMoRan Inc', 'Copper', { marketCap: 60_000, PS: 2 }, { bad: [news('Fined', 'negative')], outlook: [news('Raised its outlook', 'positive')], signals: { guidance: [news('Raised its outlook', 'positive')] } }),
+    company('SCCO', 'Southern Copper Corp', 'Copper', {}, { signals: { guidance: [news('Cut its outlook', 'negative')] } })]
   const before = reads
   const [ok, again] = await Promise.all([ask(here), ask(here)])
   assert.equal(ok.body.state, 'ok'); assert.ok(isThemeScreenRead(ok.body)); assert.deepEqual(again.body, ok.body)
@@ -319,6 +320,7 @@ try {
       const { body } = await ask(here); assert.ok(isThemeScreenRead(body)); assert.equal(body.news.state, state, what)
       assert.ok(body.companies.length && body.companies.every((c: any) => [c.red_flags, c.legal, c.guidance, c.contracts, c.capacity].every((v) => v === null || v.length > 0)), what)
       assert.deepEqual(body.companies.find((c: any) => c.ticker === 'FCX').legal.map((n: any) => n.headline), ['Fined'], 'a bad report it holds is still true')
+      assert.deepEqual(['FCX', 'SCCO'].map((t) => body.companies.find((c: any) => c.ticker === t).guidance?.[0].headline), [undefined, 'Cut its outlook'], 'a good outlook is not')
       assert.deepEqual(body.companies.map((c: any) => c.market_cap_musd), ok.body.companies.map((c: any) => c.market_cap_musd))
       await new Promise((resolve) => { setTimeout(resolve, 450) })
     }

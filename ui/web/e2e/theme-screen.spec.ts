@@ -331,6 +331,18 @@ test('subsectors are ticked inside their sector, alone or together, and kept', a
   await expect(panel(page).getByRole('button', { name: 'Undo reset' })).toHaveCount(0)
 })
 
+test('a reset can no longer be taken back once a filter was changed in another theme', async ({ page, context }) => {
+  await open(page, context)
+  await context.route('**/api/swarm/theme-screen?*', (route) => route.fulfill({ json: { ...screen, theme_id: new URL(route.request().url()).searchParams.get('theme') } }))
+  const toggle = () => step(page, 'Return on capital').getByRole('switch').click()
+  const undo = panel(page).getByRole('button', { name: 'Undo reset' }); const themes = page.locator('.tdesk__item')
+  await toggle(); await panel(page).getByRole('button', { name: 'Reset', exact: true }).click()
+  await themes.nth(1).click(); await expect(themes.nth(1)).toHaveAttribute('aria-current', 'page'); await expect(row(page, 'Return on capital')).toBeVisible(); await expect(undo).toHaveCount(0)
+  await themes.nth(0).click(); await expect(undo).toHaveCount(1)
+  await themes.nth(1).click(); await expect(undo).toHaveCount(0); await toggle(); await toggle()
+  await themes.nth(0).click(); await expect(themes.nth(0)).toHaveAttribute('aria-current', 'page'); await expect(row(page, 'Return on capital')).toBeVisible(); await expect(undo).toHaveCount(0)
+})
+
 test('a filter is added, turned round and removed again', async ({ page, context }) => {
   await open(page, context, () => ({ json: { ...screen, companies: screen.companies.map((c) => (c.ticker === 'BEST' ? { ...c, market_cap_musd: 60_000 } : c)) } }))
   await panel(page).getByRole('button', { name: 'Add a filter' }).click()

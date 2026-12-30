@@ -136,7 +136,7 @@ try {
   const identity = createUniverseModel(file, { now: () => time, wait: async () => {}, fetchPage })
   await identity.read(); await identity.settled()
   const refused = await identity.read()
-  assert.match(refused.data!.error!, /match every requested company/)
+  assert.match(refused.data!.error!, /one company as asked: CO\./)
   assert.equal(refused.rows[0].finviz!.technical!.text.company, 'Company Inc')
   await identity.close()
 
@@ -150,11 +150,12 @@ try {
       const rows = asked.flatMap((ticker) => { const company = q.has('t') ? spoil(ticker, view) : `${ticker} Inc`; return company === null ? [] : [{ ...model, text: { ...model.text, ticker, company } }] })
       return html({ ...base, data: { ...base.data, totalCount: rows.length, rows: rows.map((row, order) => ({ ...row, numbers: { ...row.numbers, order } })) }, blocks: { news: {} } })
     }
-    let clock = at; let stage: 'fine' | 'odd' | 'row' | 'page' | 'rows' = 'fine'; const views: string[] = []
+    let clock = at; let stage: 'fine' | 'odd' | 'row' | 'page' | 'rows' | 'tail' = 'fine'; const views: string[] = []
     const lane = createUniverseModel(path.join(dir, 'lane.json'), { now: () => clock, wait: async () => { clock += 10 }, fetchPage: async (url) => {
       const q = new URL(url).searchParams; if (q.get('v') === '351') views.push(q.get('t')!)
       if (stage === 'page' && q.get('v') === '351' && q.get('t')!.includes('C03')) return '<html>One moment</html>'
       if (stage === 'row' && q.get('v') === '351') return fake(url, (ticker) => (ticker === 'C03' ? ' ' : `${ticker} Inc`))
+      if (stage === 'tail' && q.get('v') === '351') return fake(url, (ticker) => (ticker > 'C20' ? ' ' : `${ticker} Inc`))
       if (stage === 'rows' && q.get('v') === '351') return fake(url, (ticker) => (q.get('t')!.includes('C03') ? ' ' : `${ticker} Inc`))
       return fake(url, (ticker, view) => (stage === 'odd' && view === '351' ? ticker === 'C03' ? 'C03 Renamed Inc' : ticker === 'C17' ? null : `${ticker} Inc` : `${ticker} Inc`))
     } })
@@ -175,6 +176,8 @@ try {
     // One row that cannot be read costs only that company its turn, not the batch.
     const again = async (next: typeof stage, turns = 6, gap = 60_000) => { stage = next; clock += FINVIZ_DATA_REFRESH_MS + 60_000; views.length = 0; const was = new Map(got.rows.map((r) => [r.ticker, r.finviz!.technical!.retrieved_at])); for (let i = 0; i < turns; i++) { got = await step(); await lane.settled(); clock += gap } return listed.filter((t) => read(t).retrieved_at === was.get(t)) }
     assert.deepEqual(await again('row'), ['C03']); assert.match(got.data!.error!, /one company as asked: C03\./)
+    // Odd companies alone in a batch are named and wait too, and hold up nobody.
+    clock += 7 * 60 * 60_000; assert.deepEqual(await again('tail'), ['C21', 'C22']); assert.match(got.data!.error!, /2 companies as asked: C21, C22\./)
     // A page nobody can read: the batches behind it get their turn, and its companies come back within the hour, not six.
     for (const spoiled of ['page', 'rows'] as const) {
       clock += 7 * 60 * 60_000
