@@ -23,8 +23,8 @@ export const CHECKS: Check[] = [
 ]
 
 const DAY = 86_400_000
-/** A price source is read every day. A company files every three months and has about forty days to do it. */
-const OLD_AFTER = { finviz: 7 * DAY, filing: 200 * DAY }
+/** Prices are read every day. Companies and funds report every three months, and have about forty days to do it. */
+const OLD_AFTER = { finviz: 7 * DAY, closes: 7 * DAY, filing: 200 * DAY, funds: 200 * DAY }
 export function dataState(c: ScreenCompany, check: Check, now = Date.now()): DataState {
   // A company that loses money has no price to earnings, and that is an answer.
   if (check.key === 'earnings' && c.loss_making) return 'one'

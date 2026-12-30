@@ -138,6 +138,19 @@ assert.deepEqual(all.map((s) => s.point), [null, 13, 1, 3, 4, 5, 6, 7, 8, 9, 10,
   // Finviz in front: its day under the number, and what the filing says beside it.
   const sales = co('S', { sales_rank: 3, industry_size: 9, sales_share_pct: 12, sales_musd: 4000, sources: { sales: { from: 'finviz', at: '2026-12-30', agrees: false, other: 5200 } } })
   assert.deepEqual(answersFor(sales, off())[1], { point: 3, label: 'Monopoly', verdict: 'pass', text: '#3 of 9 by sales (its filing says $5.2bn a year, not $4.0bn), 12% of the group', source: 'Finviz, 30 Dec' })
+  // The price of a year ago and what the funds hold have an official second source too, each under its own name.
+  const read = { from: 'finviz' as const, at: '2026-12-30' }
+  const year = (price: object = {}, owners: object = {}, more: Partial<ScreenCompany> = {}) => co('Y', { price_change_1y_pct: 60, institutions_own_pct: 70, sources: { price: { ...read, ...price }, owners: { ...read, ...owners } }, ...more })
+  const found = (c: ScreenCompany, level = 50) => answersFor(c, setStep(off(), 'discovered', true, level)).find((a) => a.label === 'Discovered')!
+  assert.deepEqual([found(year()).text, found(year()).source], ['Shares +60% in a year, institutions own 70%', 'Finviz, 30 Dec'])
+  assert.equal(found(year({ agrees: true, other: 57, other_at: '2026-12-30' }, { agrees: false, other: 41, other_at: '2026-09-30' })).text, 'Shares +60% in a year, institutions own 70% (the funds’ own reports say 41%)')
+  const split = year({ agrees: false, other: -20, other_at: '2026-12-30' })
+  assert.deepEqual([found(split).text, found(split).mixed, found(split).verdict, found(split, 100).verdict], ['Shares +60% in a year (the SEC’s prices say −20%), institutions own 70%', true, 'unknown', 'pass'])
+  const official = year({ from: 'closes' }, { from: 'funds', at: '2026-09-30' }, { insider_own_pct: 3, red_flags: [] })
+  assert.deepEqual([found(official).text, found(official).source], ['Shares +60% in a year, institutions own 70% (fund reports to 30 Sept 2026)', 'SEC prices, 30 Dec']); assert.equal(answersFor(official, off()).find((a) => a.label === 'Governance')!.source, undefined, 'the funds say nothing about insiders')
+  // A foreign company's filing keeps its currency.
+  const taiwan = co('TSM', { plant: { now: 3_600e9, prior: 3_000e9, end: '2025-12-31', url: 'https://www.sec.gov/t', currency: 'TWD' }, order_book: { now: 30e6, prior: 20e6, end: '2026-09-30', url: 'https://www.sec.gov/o' } })
+  assert.deepEqual(answersFor(taiwan, off()).filter((a) => a.link).map((a) => a.text), ['Signed orders $30m, +50% in a year (30 Sept 2026)', 'Plant and equipment TWD 3.6tn, +20% in a year (31 Dec 2025)'])
   // Last year's earnings stand in for a forecast nobody made, and are called that.
   const past = co('P', { trailing_pe: 14, sources: { earnings: { from: 'finviz', at: '2026-12-30' } } })
   assert.equal(verdictOf(stepOf('valuation'), past, setStep(off(), 'valuation', true, 30)), 'pass'); assert.equal(answersFor(past, off())[2].text, '14× last year’s earnings'); assert.equal(answersFor({ ...past, forward_pe: 12 }, off())[2].text, '12× next year’s earnings')
@@ -149,10 +162,12 @@ assert.deepEqual(all.map((s) => s.point), [null, 13, 1, 3, 4, 5, 6, 7, 8, 9, 10,
   const list = [
     co('BOTH', { return_pct: 20, filing, sources: { return: { from: 'filing', at: '2026-09-30', agrees: true } } }), co('ONE', { return_pct: 20, sources: { return: { from: 'finviz', at: '2026-12-29' } } }),
     co('APART', { return_pct: 20, filing, sources: { return: { from: 'filing', at: '2026-09-30', agrees: false, other: 4 } } }), co('LATE', { return_pct: 20, filing, sources: { return: { from: 'filing', at: '2026-03-31' } } }),
-    co('STALE', { return_pct: 20, sources: { return: { from: 'finviz', at: '2026-12-10' } } }), co('GAP'), co('LOSS', { loss_making: true })]
+    co('STALE', { return_pct: 20, sources: { return: { from: 'finviz', at: '2026-12-10' } } }), co('GAP'), co('LOSS', { loss_making: true }),
+    co('HELD', { institutions_own_pct: 60, sources: { owners: { from: 'funds', at: '2026-09-30' } } }), co('SOLD', { institutions_own_pct: 60, sources: { owners: { from: 'funds', at: '2026-03-31' } } })]
   const counted = countData(list, now)
   const of = (key: string) => Object.fromEntries(Object.entries(counted.find((r) => r.check.key === key)!.of).map(([state, l]) => [state, names(l)]))
-  assert.deepEqual(of('return'), { agree: 'BOTH', one: 'ONE', differ: 'APART', old: 'LATE STALE', missing: 'GAP LOSS' })
+  assert.deepEqual(of('return'), { agree: 'BOTH', one: 'ONE', differ: 'APART', old: 'LATE STALE', missing: 'GAP LOSS HELD SOLD' })
+  assert.deepEqual([of('owners').one, of('owners').old], ['HELD', 'SOLD'], 'funds report every quarter')
   assert.equal(of('earnings').one, 'LOSS', 'a loss is an answer, not a gap')
   assert.ok(counted.every((r) => Object.values(r.of).flat().length === list.length))
   assert.deepEqual(worst(counted), { key: 'return', state: 'differ' }); assert.equal(worst(countData([list[1]], now)).state, 'missing')

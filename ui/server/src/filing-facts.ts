@@ -1,12 +1,9 @@
-import fs from 'node:fs/promises'
-import path from 'node:path'
-import { randomUUID } from 'node:crypto'
 import type { ScreenFiling } from '../../shared/theme-screen'
-import { providerDeployPending } from './deploy-barrier'
+import { createSecStore, type Sec, type SecDeps } from './sec-store'
 
-// What US companies report about themselves, read from the SEC for the whole market at once. The SEC publishes one
+// What listed companies report about themselves, read from the SEC for the whole market at once. The SEC publishes one
 // free file per line of the accounts and per period ("frames"), so a day costs about a hundred requests and never one
-// per company. Every figure is the company's own filing, in dollars, with the day its period ended and a link.
+// per company. Every figure is the company's own filing, with the day its period ended and a link.
 //
 // Three rules hold for every figure here:
 //   - a year is the twelve months to a quarter's end, a quarter is compared with the same quarter a year before, and all of
@@ -39,10 +36,7 @@ export type FilingCompany = Partial<Record<Line, ScreenFiling>> & { accounts?: F
 export type FilingFacts = { version: 2; retrieved_at: string; newest_end: string | null; companies: Record<string, FilingCompany> }
 
 const DAY_MS = 86_400_000
-const REFRESH_MS = DAY_MS
 const RETRY_MS = 60 * 60_000
-const GAP_MS = 500 // The SEC allows ten requests a second. Two is plenty for a daily job.
-const MAX_BYTES = 40_000_000
 /** Most filers have reported a quarter within 45 days of its end. */
 const FILED_AFTER_MS = 45 * DAY_MS
 const QUARTERS_BACK = 4
@@ -51,8 +45,6 @@ const FLOW_QUARTERS = 9
 const FLOW_YEARS = 3
 /** Two dates that mean the same period end: companies close on a weekday near it, and a year can have 53 weeks. */
 const SAME_END = 12 * DAY_MS
-/** A read with far fewer companies than the last one is a fault at the source, not news about the companies. */
-const THIN = 0.7
 
 type Quarter = { year: number; quarter: number }
 const before = (q: Quarter, n: number): Quarter => {
@@ -66,7 +58,8 @@ export function latestFiledQuarter(now: number): Quarter {
 /** The SEC's names for a period: a balance on a day (I), a quarter, a year. */
 const onDay = (q: Quarter) => `CY${q.year}Q${q.quarter}I`
 const inQuarter = (q: Quarter) => `CY${q.year}Q${q.quarter}`
-export const frameUrl = (tag: string, period: string, unit = 'USD') => `https://data.sec.gov/api/xbrl/frames/us-gaap/${tag}/${unit}/${period}.json`
+type Taxonomy = 'us-gaap' | 'ifrs-full'
+export const frameUrl = (tag: string, period: string, unit = 'USD', taxonomy: Taxonomy = 'us-gaap') => `https://data.sec.gov/api/xbrl/frames/${taxonomy}/${tag}/${unit}/${period}.json`
 /** Which company files under which number, its tickers, and the exchange each one trades on. */
 export const SEC_TICKERS_URL = 'https://www.sec.gov/files/company_tickers_exchange.json'
 
@@ -156,22 +149,11 @@ export function accountsOf(cik: number, lines: { sales: Flow[]; gross_profit: Fl
   return Object.keys(accounts).length > 2 ? accounts : null
 }
 
-/** null: the SEC has no such file, which is how it answers for a period nobody has filed yet. */
-async function fetchSecJson(url: string, closing: AbortSignal): Promise<unknown> {
-  const response = await fetch(url, { signal: AbortSignal.any([closing, AbortSignal.timeout(60_000)]), headers: { 'User-Agent': 'Nostra-Research/1.0 (company filings reader)', Accept: 'application/json' } })
-  if (response.status === 404) { await response.body?.cancel(); return null }
-  if (!response.ok) { await response.body?.cancel(); throw new Error(`The SEC answered HTTP ${response.status}.`) }
-  if (Number(response.headers.get('content-length')) > MAX_BYTES) { await response.body?.cancel(); throw new Error('The SEC file is larger than expected.') }
-  const body = await response.text()
-  if (body.length > MAX_BYTES) throw new Error('The SEC file is larger than expected.')
-  return JSON.parse(body)
-}
-
 export function isFilingFacts(value: unknown): value is FilingFacts {
   const f = value as FilingFacts | null
   const number = (v: unknown) => v === undefined || typeof v === 'number' && Number.isFinite(v)
   const link = (v: unknown) => typeof v === 'string' && v.startsWith('https://www.sec.gov/')
-  const ok = (x: unknown) => { const v = x as ScreenFiling; return !!v && Number.isFinite(v.now) && Number.isFinite(v.prior) && v.prior > 0 && typeof v.end === 'string' && link(v.url) }
+  const ok = (x: unknown) => { const v = x as ScreenFiling; return !!v && Number.isFinite(v.now) && Number.isFinite(v.prior) && v.prior > 0 && typeof v.end === 'string' && link(v.url) && (v.currency === undefined || typeof v.currency === 'string') }
   const accounts = (x: unknown) => { const v = x as FilingAccounts; return !!v && isDay(v.end) && link(v.url) && [v.sales, v.gross_profit, v.net_income, v.equity, v.long_term_debt, v.shares].every(number)
     && (v.quarter_sales === undefined || Number.isFinite(v.quarter_sales?.now) && v.quarter_sales.prior > 0) }
   return !!f && f.version === 2 && typeof f.retrieved_at === 'string' && Number.isFinite(Date.parse(f.retrieved_at)) && (f.newest_end === null || typeof f.newest_end === 'string')
@@ -180,117 +162,106 @@ export function isFilingFacts(value: unknown): value is FilingFacts {
       && (c.accounts === undefined || accounts(c.accounts)) && (c.exchange === undefined || typeof c.exchange === 'string'))
 }
 
-export function createFilingFacts(file: string, deps: {
-  fetchJson?: (url: string, closing: AbortSignal) => Promise<unknown>
-  wait?: (ms: number) => Promise<void>
-  now?: () => number
-} = {}) {
-  const now = deps.now ?? Date.now
-  const fetchJson = deps.fetchJson ?? fetchSecJson
-  const wait = deps.wait ?? ((ms) => new Promise<void>((resolve) => { setTimeout(resolve, ms).unref() }))
-  let saved: FilingFacts | null = null
-  let loaded: Promise<void> | null = null
-  let pending: Promise<void> | null = null
-  let nextAt = 0
-  // A restart must not wait for a download: closing cuts it off, and the next start asks again.
-  const closing = new AbortController()
-  let closed = false
-  let timer: ReturnType<typeof setInterval> | null = null
-  const load = () => loaded ??= (async () => {
-    try {
-      const value: unknown = JSON.parse(await fs.readFile(file, 'utf8'))
-      if (isFilingFacts(value)) { saved = value; nextAt = Date.parse(value.retrieved_at) + REFRESH_MS }
-    } catch { /* First use, or a damaged file: read the filings again. */ }
-  })()
-  const stopped = () => closed || providerDeployPending(path.dirname(file))
-  /** One request, asked a second time after a short wait: a hundred in a row must not be lost to one bad moment. */
-  const get = async (url: string): Promise<unknown> => {
-    await wait(GAP_MS)
-    if (stopped()) throw new Error('stopped')
-    try { return await fetchJson(url, closing.signal) }
-    catch (error) { await wait(10 * GAP_MS); if (stopped()) throw error; return fetchJson(url, closing.signal) }
+/** One line of one kind of accounts, in one currency. */
+type Named = { tag: string; unit?: string; taxonomy?: Taxonomy }
+async function readFrame(sec: Sec, { tag, unit, taxonomy }: Named, period: string): Promise<Map<number, Fact>> {
+  const raw = await sec.json(frameUrl(tag, period, unit, taxonomy))
+  return raw === null ? new Map() : parseFrame(raw, tag, period, unit)
+}
+type Tickers = ReturnType<typeof parseTickers>
+type Put = (cik: number, end: string, write: (company: FilingCompany) => void) => void
+/** One balance now and a year before, for every listed company that reports it. Newest quarter first, and only where the
+ *  same company also reported the line a year before. Some give it once a year, so older quarters fill in the ones
+ *  still missing. */
+async function yearOnYear(sec: Sec, line: Line, named: Named, latest: Quarter, quarters: number, tickers: Tickers, put: Put): Promise<void> {
+  const frames = new Map<string, Map<number, Fact>>()
+  const balance = async (q: Quarter) => {
+    const period = onDay(q)
+    if (!frames.has(period)) frames.set(period, await readFrame(sec, named, period))
+    return frames.get(period)!
   }
-  const frame = async (tag: string, period: string, unit?: string): Promise<Map<number, Fact>> => {
-    const raw = await get(frameUrl(tag, period, unit))
-    return raw === null ? new Map() : parseFrame(raw, tag, period, unit)
-  }
-  const collect = async (): Promise<FilingFacts> => {
-    const tickers = parseTickers(await get(SEC_TICKERS_URL))
-    const latest = latestFiledQuarter(now())
-    const companies: FilingFacts['companies'] = {}
-    let newest: string | null = null
-    const put = (cik: number, end: string, write: (company: FilingCompany) => void) => {
-      const listed = tickers.get(cik)
-      if (!listed) return
-      for (const { ticker, exchange } of listed) write(companies[ticker] ??= exchange ? { exchange } : {})
-      if (!newest || end > newest) newest = end
+  for (let back = 0; back < quarters; back++) {
+    const current = await balance(before(latest, back))
+    if (![...current.keys()].some((cik) => tickers.has(cik))) continue
+    const prior = await balance(before(latest, back + 4))
+    for (const [cik, fact] of current) {
+      const old = prior.get(cik)
+      // A reported zero is a figure (the order book is gone); a negative one is not a plain balance. Growth from
+      // nothing has no percentage.
+      if (fact.val < 0 || !old || old.val <= 0) continue
+      put(cik, fact.end, (company) => { if (!company[line] || company[line].end < fact.end) company[line] = { now: fact.val, prior: old.val, end: fact.end, url: filingUrl(cik, fact.accn), ...(named.unit && named.unit !== 'USD' ? { currency: named.unit } : {}) } })
     }
-    for (const line of Object.keys(TAGS) as Line[]) {
-      // Newest quarter first, and only where the same company also reported the line a year before. Some
-      // companies give their order book once a year, so older quarters fill in the ones still missing.
-      const frames = new Map<string, Map<number, Fact>>()
-      const balance = async (q: Quarter) => {
-        const period = onDay(q)
-        if (!frames.has(period)) frames.set(period, await frame(TAGS[line], period))
-        return frames.get(period)!
-      }
-      for (let back = 0; back < QUARTERS_BACK; back++) {
-        const current = await balance(before(latest, back))
-        const prior = await balance(before(latest, back + 4))
-        for (const [cik, fact] of current) {
-          const old = prior.get(cik)
-          // A reported zero is a figure (the order book is gone); a negative one is not a plain balance. Growth from
-          // nothing has no percentage.
-          if (fact.val < 0 || !old || old.val <= 0) continue
-          put(cik, fact.end, (company) => { company[line] ??= { now: fact.val, prior: old.val, end: fact.end, url: filingUrl(cik, fact.accn) } })
-        }
-      }
-    }
-    const next = before(latest, -1)
-    const flow = async (tag: string, unit = 'USD', quarters = FLOW_QUARTERS, years = FLOW_YEARS): Promise<(cik: number) => Flow> => {
-      const q: Map<number, Fact>[] = []; const y: Map<number, Fact>[] = []
-      for (let back = 0; back < quarters; back++) q.push(await frame(tag, inQuarter(before(next, back)), unit))
-      for (let back = 0; back < years; back++) y.push(await frame(tag, `CY${next.year - back}`, unit))
-      const of = (periods: Map<number, Fact>[], cik: number) => periods.flatMap((m) => m.get(cik) ?? [])
-      return (cik) => ({ quarters: of(q, cik), years: of(y, cik) })
-    }
-    const balances = async (tag: string): Promise<(cik: number) => Fact[]> => {
-      const days: Map<number, Fact>[] = []
-      for (let back = 0; back < 3; back++) days.push(await frame(tag, onDay(before(next, back))))
-      return (cik) => days.flatMap((m) => m.get(cik) ?? [])
-    }
-    const sales = []; for (const tag of SALES) sales.push(await flow(tag))
-    const gross = await flow('GrossProfit'); const income = await flow('NetIncomeLoss'); const shares = await flow(SHARES, 'shares', 3, 2)
-    const equity = await balances(EQUITY)
-    const debt = []; for (const tag of DEBT) debt.push(await balances(tag))
-    for (const cik of tickers.keys()) {
-      const accounts = accountsOf(cik, { sales: sales.map((f) => f(cik)), gross_profit: gross(cik), net_income: income(cik), shares: shares(cik), equity: equity(cik), debt: debt.map((f) => f(cik)) })
-      if (accounts) put(cik, accounts.end, (company) => { company.accounts = accounts })
-    }
-    return { version: 2, retrieved_at: new Date(now()).toISOString(), newest_end: newest, companies }
   }
-  const refresh = async () => {
-    try {
-      const value = await collect()
-      const count = (f: FilingFacts) => Object.values(f.companies).filter((c) => c.accounts).length
-      if (saved && now() - Date.parse(saved.retrieved_at) < 7 * DAY_MS && count(value) < count(saved) * THIN) throw new Error('The SEC files hold far fewer companies than yesterday.')
-      const tmp = `${file}.${randomUUID()}.tmp`
-      try { await fs.mkdir(path.dirname(file), { recursive: true }); await fs.writeFile(tmp, JSON.stringify(value)); await fs.rename(tmp, file) }
-      finally { await fs.rm(tmp, { force: true }).catch(() => {}) }
-      saved = value
-      nextAt = now() + REFRESH_MS
-    } catch { nextAt = now() + RETRY_MS /* the last good file stays in use, with its own dates on every figure */ }
+}
+/** The companies found so far, by ticker, and the newest day any of them reports on. */
+function gather(tickers: Tickers) {
+  const found = { companies: {} as FilingFacts['companies'], newest_end: null as string | null }
+  const put: Put = (cik, end, write) => {
+    const listed = tickers.get(cik)
+    if (!listed) return
+    for (const { ticker, exchange } of listed) write(found.companies[ticker] ??= exchange ? { exchange } : {})
+    if (!found.newest_end || end > found.newest_end) found.newest_end = end
   }
-  const read = async (): Promise<FilingFacts | null> => {
-    await load()
-    if (!stopped() && !pending && now() >= nextAt) pending = refresh().finally(() => { pending = null })
-    return saved
+  return { found, put }
+}
+
+async function collect(sec: Sec, now: number): Promise<FilingFacts> {
+  const tickers = parseTickers(await sec.json(SEC_TICKERS_URL))
+  const latest = latestFiledQuarter(now)
+  const { found, put } = gather(tickers)
+  for (const line of Object.keys(TAGS) as Line[]) await yearOnYear(sec, line, { tag: TAGS[line] }, latest, QUARTERS_BACK, tickers, put)
+  const next = before(latest, -1)
+  const flow = async (tag: string, unit = 'USD', quarters = FLOW_QUARTERS, years = FLOW_YEARS): Promise<(cik: number) => Flow> => {
+    const q: Map<number, Fact>[] = []; const y: Map<number, Fact>[] = []
+    for (let back = 0; back < quarters; back++) q.push(await readFrame(sec, { tag, unit }, inQuarter(before(next, back))))
+    for (let back = 0; back < years; back++) y.push(await readFrame(sec, { tag, unit }, `CY${next.year - back}`))
+    const of = (periods: Map<number, Fact>[], cik: number) => periods.flatMap((m) => m.get(cik) ?? [])
+    return (cik) => ({ quarters: of(q, cik), years: of(y, cik) })
   }
-  return {
-    read,
-    /** Read once a minute whether the daily refresh is due, so the first person to open the screen has numbers. */
-    start() { if (!timer && !closed) { void read(); timer = setInterval(() => void read(), 60_000); timer.unref() } },
-    async settled() { await pending },
-    async close() { closed = true; closing.abort(); if (timer) clearInterval(timer); timer = null; await pending },
+  const balances = async (tag: string): Promise<(cik: number) => Fact[]> => {
+    const days: Map<number, Fact>[] = []
+    for (let back = 0; back < 3; back++) days.push(await readFrame(sec, { tag }, onDay(before(next, back))))
+    return (cik) => days.flatMap((m) => m.get(cik) ?? [])
   }
+  const sales = []; for (const tag of SALES) sales.push(await flow(tag))
+  const gross = await flow('GrossProfit'); const income = await flow('NetIncomeLoss'); const shares = await flow(SHARES, 'shares', 3, 2)
+  const equity = await balances(EQUITY)
+  const debt = []; for (const tag of DEBT) debt.push(await balances(tag))
+  for (const cik of tickers.keys()) {
+    const accounts = accountsOf(cik, { sales: sales.map((f) => f(cik)), gross_profit: gross(cik), net_income: income(cik), shares: shares(cik), equity: equity(cik), debt: debt.map((f) => f(cik)) })
+    if (accounts) put(cik, accounts.end, (company) => { company.accounts = accounts })
+  }
+  return { version: 2, retrieved_at: new Date(now).toISOString(), ...found }
+}
+export const createFilingFacts = (file: string, deps: SecDeps = {}) => createSecStore<FilingFacts>(file, {
+  every: DAY_MS, retry: RETRY_MS, valid: isFilingFacts, size: (f) => Object.values(f.companies).filter((c) => c.accounts).length, collect,
+}, deps)
+
+// A foreign company listed in the US files once a year, under the international rules or the American ones, and in its own
+// currency. Its order book and its plant are read from that report: growth is the same in any currency. Its sales and
+// profits are not, because a year that ended months ago says something else than the last four quarters do.
+const FOREIGN: Omit<Named, 'tag'>[] = [
+  ...['USD', 'EUR', 'GBP', 'CHF', 'SEK', 'NOK', 'DKK', 'PLN', 'TRY', 'ILS', 'ZAR', 'CAD', 'MXN', 'BRL', 'ARS', 'CLP', 'COP', 'PEN', 'CNY', 'HKD', 'TWD', 'JPY', 'KRW', 'INR', 'IDR', 'PHP', 'SGD', 'AUD'].map((unit) => ({ unit, taxonomy: 'ifrs-full' as const })),
+  ...['CAD', 'EUR', 'GBP', 'CNY', 'JPY'].map((unit) => ({ unit, taxonomy: 'us-gaap' as const })),
+]
+const IFRS_TAGS = { order_book: 'TransactionPriceAllocatedToRemainingPerformanceObligations', plant: 'PropertyPlantAndEquipment' } as const
+/** A year's report is out four months after the year. Until then the one before it stands. */
+const YEARLY_QUARTERS = 5
+async function collectForeign(sec: Sec, now: number): Promise<FilingFacts> {
+  const tickers = parseTickers(await sec.json(SEC_TICKERS_URL))
+  const { found, put } = gather(tickers)
+  for (const named of FOREIGN) for (const line of Object.keys(TAGS) as Line[]) {
+    await yearOnYear(sec, line, { ...named, tag: (named.taxonomy === 'ifrs-full' ? IFRS_TAGS : TAGS)[line] }, latestFiledQuarter(now), YEARLY_QUARTERS, tickers, put)
+  }
+  return { version: 2, retrieved_at: new Date(now).toISOString(), ...found }
+}
+export const createForeignFilings = (file: string, deps: SecDeps = {}) => createSecStore<FilingFacts>(file, {
+  every: 7 * DAY_MS, retry: 6 * RETRY_MS, valid: isFilingFacts, size: (f) => Object.keys(f.companies).length, collect: collectForeign,
+}, deps)
+/** One set of facts from both. What a company files in dollars every quarter goes before what it files once a year. */
+export function withForeign(home: FilingFacts | null, foreign: FilingFacts | null): FilingFacts | null {
+  if (!home || !foreign) return home ?? foreign
+  const companies = { ...home.companies }
+  for (const [ticker, facts] of Object.entries(foreign.companies)) companies[ticker] = { ...facts, ...companies[ticker] }
+  return { ...home, companies }
 }

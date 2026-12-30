@@ -8,7 +8,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { SEC_TICKERS_URL, accountsOf, createFilingFacts, frameUrl, isFilingFacts, latestFiledQuarter, parseFrame, parseTickers, quarterTo, yearTo, type Fact, type Flow } from '../src/filing-facts'
+import { SEC_TICKERS_URL, accountsOf, createFilingFacts, createForeignFilings, frameUrl, isFilingFacts, latestFiledQuarter, parseFrame, parseTickers, quarterTo, withForeign, yearTo, type Fact, type Flow } from '../src/filing-facts'
 
 const DAY = 86_400_000
 const start = Date.parse('2026-12-30T06:00:00Z')
@@ -16,6 +16,7 @@ assert.deepEqual(latestFiledQuarter(start), { year: 2026, quarter: 3 })
 assert.deepEqual(latestFiledQuarter(Date.parse('2026-11-10T00:00:00Z')), { year: 2026, quarter: 2 }, 'six weeks after a quarter ends most filers are not in yet')
 assert.deepEqual(latestFiledQuarter(Date.parse('2027-01-20T00:00:00Z')), { year: 2026, quarter: 3 })
 assert.match(frameUrl('Revenues', 'CY2026Q3'), /us-gaap\/Revenues\/USD\/CY2026Q3\.json$/)
+assert.match(frameUrl('PropertyPlantAndEquipment', 'CY2025Q4I', 'TWD', 'ifrs-full'), /ifrs-full\/PropertyPlantAndEquipment\/TWD\/CY2025Q4I\.json$/)
 
 // Two companies as they filed (sales, in millions of dollars). Caterpillar closes its year in December. Apple closes
 // it in September, so its newest quarter exists only as the year less the other three.
@@ -128,5 +129,30 @@ try {
   const slow = createFilingFacts(cut, { ...deps, fetchJson: (_url, closing) => new Promise((_resolve, reject) => { closing.addEventListener('abort', () => reject(closing.reason)) }) })
   await slow.read(); await new Promise(setImmediate); await slow.close(); assert.equal(fs.existsSync(cut), false)
   assert.deepEqual(fs.readdirSync(path.dirname(file)), ['filing-facts.json'], 'no half-written file is left behind')
+
+  // Foreign companies: once a year, in their own currency, under either set of rules.
+  const wanted: string[] = []
+  const abroad: Record<string, [number, number][]> = {
+    'ifrs-full PropertyPlantAndEquipment TWD CY2025Q4I': [[80, 360], [99, 1]], 'ifrs-full PropertyPlantAndEquipment TWD CY2024Q4I': [[80, 300], [99, 1]], // 99 is not listed in the US
+    'ifrs-full TransactionPriceAllocatedToRemainingPerformanceObligations EUR CY2025Q4I': [[81, 39]], 'ifrs-full TransactionPriceAllocatedToRemainingPerformanceObligations EUR CY2024Q4I': [[81, 36]],
+    'us-gaap PropertyPlantAndEquipmentNet CNY CY2026Q1I': [[82, 11]], 'us-gaap PropertyPlantAndEquipmentNet CNY CY2025Q1I': [[82, 10]],
+    'ifrs-full PropertyPlantAndEquipment USD CY2025Q4I': [[10, 999]], 'ifrs-full PropertyPlantAndEquipment USD CY2024Q4I': [[10, 1]],
+  }
+  const foreign = createForeignFilings(path.join(dir, 'abroad', 'foreign.json'), { now: () => clock, wait: async () => {}, fetchJson: async (url) => {
+    wanted.push(url)
+    if (url === SEC_TICKERS_URL) return { fields: ['cik', 'name', 'ticker', 'exchange'], data: [[80, 'T', 'TSM', 'NYSE'], [81, 'S', 'ASML', 'Nasdaq'], [82, 'B', 'BABA', 'NYSE'], [10, 'A', 'AAA', 'NYSE']] }
+    const [, rules, tag, unit, ccp] = /frames\/([\w-]+)\/(\w+)\/([\w-]+)\/(CY\d{4}Q\dI)\.json$/.exec(url)!
+    const rows = abroad[`${rules} ${tag} ${unit} ${ccp}`]
+    return rows ? frame(tag, ccp, rows, unit) : null
+  } })
+  await foreign.read(); await foreign.settled()
+  const yearly = (await foreign.read())!; assert.ok(isFilingFacts(yearly))
+  assert.deepEqual(yearly.companies.TSM.plant, { now: 360, prior: 300, end: '2025-12-31', url: 'https://www.sec.gov/Archives/edgar/data/80/000000000126000001/', currency: 'TWD' })
+  assert.deepEqual([yearly.companies.ASML.order_book!.currency, yearly.companies.ASML.order_book!.now, yearly.companies.BABA.plant!.currency, yearly.companies.BABA.plant!.end], ['EUR', 39, 'CNY', '2026-03-31'])
+  assert.equal(yearly.companies.AAA.plant!.currency, undefined, 'dollars need no name'); assert.ok(wanted.length < 400, `${wanted.length} requests a week`)
+  const asked7 = wanted.length; clock += 6 * DAY; await foreign.read(); await foreign.settled(); assert.equal(wanted.length, asked7, 'once a week')
+  await foreign.close()
+  const all = withForeign(value, yearly)!
+  assert.deepEqual([all.companies.AAA.plant, all.companies.TSM.plant!.now, all.newest_end], [value.companies.AAA.plant, 360, value.newest_end], 'what a company files every quarter goes first'); assert.deepEqual([withForeign(null, yearly), withForeign(value, null), withForeign(null, null)], [yearly, value, null])
 } finally { fs.rmSync(dir, { recursive: true, force: true }) }
 console.log('filing-facts: real quarters and years, figures that add up, last good file kept, one read a day')
