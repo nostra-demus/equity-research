@@ -22,12 +22,13 @@ import type { InvestorTheme } from '../../shared/theme-board'
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..')
 const AT = '2026-12-30T05:00:00.000Z'
 type Numbers = Record<string, number | null>
-const company = (ticker: string, name: string, industry: string, numbers: Numbers = {}, more: { sector?: string; country?: string; signals?: unknown; bad?: ModelEvent[] } = {}): ScreenRow => ({
+const company = (ticker: string, name: string, industry: string, numbers: Numbers = {}, more: { sector?: string; country?: string; signals?: unknown; bad?: ModelEvent[]; outlook?: ModelEvent[]; exchange?: string; index?: string } = {}): ScreenRow => ({
   ticker, company: name, price: 10, currency: 'USD', retrieved_at: AT, signals: (more.signals === undefined ? {} : more.signals) as ModelRow['signals'],
-  adverse: more.signals === null ? null : {
+  window: more.signals === null ? null : {
+    outlook: more.outlook ?? [],
     bad: more.bad ?? filed(more.signals).filter((e) => e.direction === 'negative').sort((a, b) => b.reported_at.localeCompare(a.reported_at)),
     unclear: filed(more.signals).some((e) => e.direction === 'unknown' || e.direction === 'mixed') },
-  finviz: { overview: { source_url: 'https://finviz.com/', retrieved_at: AT, text: { industry, sector: more.sector ?? 'Technology', country: more.country ?? 'USA' }, numbers: { averageVolume: 1, ...numbers } } },
+  finviz: { overview: { source_url: 'https://finviz.com/', retrieved_at: AT, text: { industry, sector: more.sector ?? 'Technology', country: more.country ?? 'USA', exchange: more.exchange ?? 'NYSE', ...(more.index ? { index: more.index } : {}) }, numbers: { averageVolume: 1, ...numbers } } },
 })
 /** What the archive reader files as bad governance and legal reports, when the window holds no more than the signals do. */
 const filed = (signals: any): ModelEvent[] => [...signals?.governance ?? [], ...signals?.legal ?? []]
@@ -46,7 +47,7 @@ const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => b
 
 { // 1. Membership.
   const facts = companyFacts([
-    company('ETN', 'Eaton Corp plc', 'Electrical Equipment & Parts'), company('ABBN', 'Abb Ltd', 'Electrical Equipment & Parts', {}, { country: 'Switzerland' }),
+    company('ETN', 'Eaton Corp plc', 'Electrical Equipment & Parts', {}, { index: 'S&P 500' }), company('ABBN', 'Abb Ltd', 'Electrical Equipment & Parts', {}, { country: 'Switzerland' }),
     company('AA', 'Alcoa Corp', 'Aluminum', { debtEq: 1.4 }), company('KALU', 'Kaiser Aluminum', 'Aluminum', { debtEq: 0.2 }), company('CENX', 'Century Aluminum', 'Aluminum'),
     company('FCX', 'Freeport-McMoRan Inc', 'Copper'), company('MSFT', 'Microsoft Corporation', 'Software - Infrastructure'),
   ], null)
@@ -57,6 +58,7 @@ const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => b
   ], [{ label: 'Copper', feeds: 'grid makers', companies: [{ ticker: 'FCX', name: 'Freeport' }] }])
   const built = buildThemeScreen(theme(), m, facts)
   assert.deepEqual(tickers(built, 0), ['ETN', 'MSFT'], 'an industry narrowed by country, plus a named company')
+  assert.deepEqual(['ETN', 'AA'].map((t) => built!.companies.find((c) => c.ticker === t)!.index), ['S&P 500', null], 'a table that names no index leaves it open')
   assert.deepEqual(tickers(built, 1), ['AA'], 'a company whose debt is unknown is not taken for an indebted one')
   assert.deepEqual(tickers(built, 2), [])
   assert.equal(built!.groups[2].none_listed, 'Private companies')
@@ -103,6 +105,9 @@ const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => b
   const split = (goog: unknown, googl: unknown) => companyFacts([company('GOOG', 'Alphabet Inc', 'Internet Content & Information', { averageVolume: 2 }, { signals: goog }), company('GOOGL', 'Alphabet Inc', 'Internet Content & Information', { averageVolume: 9 }, { signals: googl })], null).get('GOOGL')!
   const other = split({ guidance: [news('Outlook up', 'positive')], legal: [news('Fined', 'negative')] }, {})
   assert.deepEqual([other.guidance!.map((n) => n.headline), other.red_flags!.map((n) => n.headline), other.contracts], [['Outlook up'], ['Fined'], []])
+  const crowd = ['Beat', 'Record quarter', 'Sales up'].map((h) => news(h, 'positive')); const plunge = news('Shares plunge on outlook', 'negative', '2026-12-19')
+  const mixed = companyFacts([company('MIX', 'Mix Inc', 'Semiconductors', {}, { signals: { results: crowd }, outlook: [crowd[0], plunge], exchange: 'NASD' })], null).get('MIX')!
+  assert.deepEqual(mixed.guidance!.map((n) => n.headline), ['Beat', 'Record quarter', 'Sales up', 'Shares plunge on outlook'], 'a side the newest three leave out is put in with them'); assert.equal(mixed.exchange, 'NASD')
   assert.deepEqual([split(null, {}).red_flags, split(null, {}).guidance], [null, null], 'a class nobody could look up leaves the answer open')
   assert.equal(split(null, { legal: [news('Fined', 'negative')] }).red_flags!.length, 1)
   const built = buildThemeScreen(theme(), map([{ side: 'beneficiary', sub_sector: 'Grid makers', industries: ['Internet Content & Information'], companies: [{ ticker: 'GOOG', name: 'Alphabet' }] }]), facts)

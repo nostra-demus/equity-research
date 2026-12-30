@@ -1110,8 +1110,8 @@ export async function analyzeTicker(
 ): Promise<DataStatus> {
   const progress = (update: DataScanUpdate): void => { try { onProgress?.(update) } catch { /* UI reporting is never allowed to stop classification */ } }
   progress({ stage: 'finding', completed: 0, total: 0, currentFile: null })
-  // Containment: the /api/data-status route validates TICKER_RE, but that allows dots — a lone '..'
-  // slips through path.join and escapes DATA_DIR. Resolve and confine to DATA_DIR; an escaping ticker
+  // Containment: not every caller is a route that validated TICKER_RE, and a lone '..' would slip through
+  // path.join and escape DATA_DIR. Resolve and confine to DATA_DIR; an escaping ticker
   // returns the empty (no-data) status. EARLY return so the guard dominates every read below (incl.
   // classifyFile), never just the readdir — that's what makes `dir` safe at every sink. (Clears CodeQL
   // js/path-injection.)
@@ -1123,7 +1123,7 @@ export async function analyzeTicker(
   }
   const dir = options.exactDataDir ? path.resolve(options.exactDataDir) : path.resolve(DATA_DIR, subject)
   // Reserved system folders (e.g. the news-archive mirror) are never companies — refuse to classify them
-  // even if hit directly, alongside the path-containment guard ('..' slips through TICKER_RE's dots).
+  // even if hit directly, alongside the path-containment guard.
   if (isReservedDataFolder(subject)
       || (!options.exactDataDir && dir !== DATA_DIR && !dir.startsWith(DATA_DIR + path.sep))) {
     const modules = Object.fromEntries(listModuleNames().map((m) => [m, { status: 'Insufficient' as Sufficiency, reasons: ['no data uploaded'], caps: [] }]))

@@ -321,6 +321,7 @@ jobs:
       - name: Themes boards — validator selftest, frozen fixtures, the published boards, and the company map
         run: |
           python3 scripts/validate_theme_board.py --selftest
+          python3 scripts/build_theme_hype.py --selftest
           python3 scripts/validate_theme_board.py --fixture
           python3 scripts/validate_theme_board.py screener/themes/board.json
           python3 scripts/validate_theme_board.py commodity/themes/board.json --registry frameworks/commodity/theme_sources.json

@@ -3,32 +3,36 @@
 //   - each step counts from the one before it, and the counts add up;
 //   - the sector and supplier steps pick groups, and a supplier is never lost at the sector step;
 //   - the score never flatters: unknown points are not passes, and are not counted as answers;
+//   - the picture of a step holds everyone who reaches it once, and colours them by the step's own verdict;
+//   - a step that is off drops nobody and keeps its level; a typed level is read as it is written;
+//   - the market is picked before everything else, and every company is in exactly one;
 //   - settings from an older page keep only what still means something;
 //   - the spreadsheet cannot carry a formula.
 import assert from 'node:assert/strict'
 import type { ScreenCompany, ScreenGroup } from '../../../shared/theme-screen'
-import { STEPS, answersFor, freshPicks, freshSettings, growth, levelWords, money, readSettings, runFunnel, scorecard, signed, sortCompanies, toCsv, type Settings } from './themeScreen'
+import { STEPS, answersFor, barWords, googleFinance, freshPicks, freshSettings, growth, inMarket, levelWords, marketOf, marketsIn, money, readLevel, readSettings, runFunnel, scorecard, setStep, signed, sortCompanies, spread, toCsv, type Settings, type StepId } from './themeScreen'
 
 const co = (ticker: string, extra: Partial<ScreenCompany> = {}): ScreenCompany => ({
-  ticker, name: `${ticker} Inc`, industry: 'Copper', country: 'USA', groups: [0], named: false, covered: true, market_cap_musd: 5000, return_pct: null, return_basis: 'capital', gross_margin_pct: null,
+  ticker, name: `${ticker} Inc`, industry: 'Copper', country: 'USA', exchange: 'NYSE', index: null, groups: [0], named: false, covered: true, market_cap_musd: 5000, return_pct: null, return_basis: 'capital', gross_margin_pct: null,
   sales_rank: null, sales_share_pct: null, industry_size: null, forward_pe: null, loss_making: false, pe_vs_peers_pct: null, peer_pe: null, sales_growth_pct: null, sales_growth_5y_pct: null, order_book: null, plant: null,
   insider_own_pct: null, insider_change_pct: null, institutions_own_pct: null, price_change_1y_pct: null, ai_undercut: false, contracts: null, guidance: null, red_flags: null, capacity: null, ...extra })
 const groups: ScreenGroup[] = [
   { side: 'beneficiary', sector: 'Industrials', label: 'Grid makers', industries: ['A'] }, { side: 'harmed', sector: 'Materials', label: 'Power users', industries: ['B'] },
   { side: 'supplier', sector: null, label: 'Copper', feeds: 'grid makers', industries: ['C'] }, { side: 'beneficiary', sector: 'Industrials', label: 'Start-ups', industries: [], none_listed: 'Private' }]
-const off = (): Settings => ({ levels: Object.fromEntries(STEPS.map((s) => [s.id, null])), knownOnly: [], aiProof: false })
+const off = (): Settings => ({ ...freshSettings(), off: STEPS.map((s) => s.id) })
+const stepOf = (id: StepId) => STEPS.find((s) => s.id === id)!
 const names = (list: ScreenCompany[]) => list.map((c) => c.ticker).join(' ')
 const stage = (stages: ReturnType<typeof runFunnel>, id: string) => stages.find((s) => s.id === id)!
 const news = (direction: 'positive' | 'negative' | 'mixed', headline = 'x') => ({ headline, url: 'https://example.com/a', source: 'Reuters', reported_at: '2026-12-01T00:00:00Z', direction })
 
-// The steps are his points: 13 first, then 1 to 12 in order, with point 2 left to the panel.
+// The market comes first, then the steps are his points: 13 first, then 1 to 12 in order, with point 2 left to the panel.
 const all = runFunnel([co('A')], groups, freshPicks(groups), freshSettings())
 assert.deepEqual(all.map((s) => s.point), [null, 13, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])
 
 // Dropped by a number, never by a gap.
 {
   const list = [co('HI', { return_pct: 30 }), co('LO', { return_pct: 5 }), co('GAP')]
-  const s: Settings = { ...off(), levels: { ...off().levels, moat: 15 } }
+  const s = setStep(off(), 'moat', true, 15)
   const moat = stage(runFunnel(list, groups, freshPicks(groups), s), 'moat')
   assert.equal(names(moat.left), 'HI GAP'); assert.equal(moat.dropped, 1); assert.equal(moat.unknown, 1); assert.equal(moat.setting, '15%+')
   const known = stage(runFunnel(list, groups, freshPicks(groups), { ...s, knownOnly: ['moat'] }), 'moat')
@@ -54,49 +58,114 @@ assert.deepEqual(all.map((s) => s.point), [null, 13, 1, 3, 4, 5, 6, 7, 8, 9, 10,
   assert.equal(names(stage(runFunnel(list.slice(0, 2), groups.slice(0, 2), { groups: [0], chain: 'suppliers' }, off()), 'suppliers').left), 'MAKER', 'a kept "only suppliers" drops nobody once the supplier groups are gone')
 }
 
+// The market: where a company is run from, not where it trades.
+{
+  const at = (country: string | null, extra: Partial<ScreenCompany> = {}) => marketOf(co('A', { country, ...extra }))
+  assert.equal(at('Taiwan'), 'Taiwan', 'TSMC trades in New York'); assert.equal(at('Netherlands'), 'Europe'); assert.equal(at('Hong Kong'), 'China'); assert.equal(at('Bermuda'), 'Other')
+  assert.equal(at('Ireland', { index: 'S&P 500' }), 'US', 'Eaton: a legal seat in Ireland, run from Ohio'); assert.equal(at('Ireland', { index: null }), 'Europe', 'the index is not read yet, so the country stands')
+  assert.equal(at('Netherlands', { index: 'NASDAQ 100' }), 'Europe', 'ASML: that index takes foreign companies'); assert.equal(at('Monaco', { index: 'RUSSELL 2000' }), 'Europe', 'Scorpio Tankers: so does that one')
+  assert.equal(at(null, { exchange: 'NSE' }), 'India'); assert.equal(at(null, { exchange: 'NASD' }), 'US'); assert.equal(at(null, { exchange: 'US' }), 'US'); assert.equal(at(null, { exchange: null }), 'Other')
+  assert.equal(marketOf(co('6501', { country: null, exchange: 'TSE' })), 'Japan'); assert.equal(marketOf(co('SHOP', { country: null, exchange: 'TSE' })), 'Other', 'Toronto writes TSE too')
+
+  const list = [co('TSM', { country: 'Taiwan', groups: [1] }), co('ETN', { country: 'Ireland', index: 'S&P 500' }), co('SAP', { country: 'Germany' }), co('ASML', { country: 'Netherlands' }), co('BM', { country: 'Bermuda' })]
+  assert.deepEqual(marketsIn(list).map((m) => `${m.market} ${m.n}`), ['US 1', 'Europe 2', 'Taiwan 1', 'Other 1'], 'the US first, then by size, the rest last')
+  const run = (market: string | null) => runFunnel(list, groups, { groups: [0, 1], chain: 'all' }, { ...off(), market })
+  assert.equal(names(run(null)[0].left), 'TSM ETN SAP ASML BM'); assert.equal(run(null)[0].setting, 'All')
+  const europe = run('Europe')
+  assert.equal(names(europe[0].left), 'SAP ASML'); assert.equal(europe[0].dropped, 3); assert.equal(names(europe[europe.length - 1].left), 'SAP ASML')
+  assert.equal(stage(europe, 'sector').setting, '1 of 1', 'sectors are counted in the chosen market'); assert.equal(stage(run(null), 'sector').setting, '2 of 2')
+  const japan = run('Japan')
+  assert.equal(japan[0].left.length, 0, 'a theme with nobody there says so, and does not quietly show other markets'); assert.equal(japan[0].setting, 'Japan'); assert.equal(japan[0].dropped, 5)
+  assert.equal(inMarket('US'), 'in the US'); assert.equal(inMarket('Other'), 'in other markets')
+  assert.equal(readSettings({ ...freshSettings(), market: 'Japan' }).market, 'Japan'); assert.equal(readSettings({ ...freshSettings(), market: 'Atlantis' }).market, null)
+}
+
 // Every test at its edge, in the direction it reads.
 {
-  const verdict = (id: string, c: ScreenCompany, level: number) => STEPS.find((s) => s.id === id)!.test(c, level)
+  const verdict = (id: StepId, c: ScreenCompany, level: number) => stepOf(id).test(c, level)
   const filing = (now: number, prior: number) => ({ now, prior, end: '2026-09-30', url: 'https://www.sec.gov/' })
   assert.equal(verdict('moat', co('A', { return_pct: 15 }), 15), 'pass')
   assert.equal(verdict('monopoly', co('A', { sales_rank: 5 }), 5), 'pass'); assert.equal(verdict('monopoly', co('A', { sales_rank: 6 }), 5), 'fail')
   assert.equal(verdict('valuation', co('A', { forward_pe: 31 }), 30), 'fail'); assert.equal(verdict('valuation', co('A', { loss_making: true }), 30), 'fail', 'a loss is not a missing number'); assert.equal(verdict('valuation', co('A'), 30), 'unknown')
   assert.equal(verdict('peers', co('A', { pe_vs_peers_pct: -21 }), -20), 'pass'); assert.equal(verdict('peers', co('A', { pe_vs_peers_pct: 3 }), 0), 'fail')
-  assert.equal(growth(filing(150, 100)), 50); assert.equal(verdict('orders', co('A', { order_book: filing(100, 100) }), 0), 'fail', 'flat is not growing'); assert.equal(verdict('orders', co('A', { order_book: filing(101, 100) }), 0), 'pass')
+  assert.equal(growth(filing(150, 100)), 50); assert.equal(verdict('orders', co('A', { order_book: filing(100, 100) }), 0), 'pass', 'at least 0% means what it says'); assert.equal(verdict('orders', co('A', { order_book: filing(99, 100) }), 0), 'fail')
   assert.equal(verdict('governance', co('A', { red_flags: [] }), 0), 'pass'); assert.equal(verdict('governance', co('A', { red_flags: [news('negative')] }), 0), 'fail'); assert.equal(verdict('governance', co('A'), 0), 'unknown')
-  assert.equal(verdict('guidance', co('A', { guidance: [news('mixed'), news('negative'), news('positive')] }), 0), 'fail', 'the newest report that takes a side decides'); assert.equal(verdict('guidance', co('A', { guidance: [] }), 0), 'unknown')
+  const on = (direction: 'positive' | 'negative' | 'mixed', day: string) => ({ ...news(direction), reported_at: `2026-${day}T09:00:00Z` })
+  assert.equal(verdict('guidance', co('A', { guidance: [on('negative', '12-01'), on('positive', '10-29')] }), 0), 'fail', 'the latest round decides'); assert.equal(verdict('guidance', co('A', { guidance: [on('positive', '10-30'), on('positive', '10-29')] }), 0), 'pass')
+  assert.equal(verdict('guidance', co('A', { guidance: [on('positive', '10-30'), on('negative', '10-29')] }), 0), 'unknown', 'good beside bad in one round is no clean answer'); assert.equal(stepOf('guidance').show(co('A', { guidance: [on('positive', '10-30'), on('mixed', '10-29')] })), 'Mixed')
+  assert.equal(verdict('guidance', co('A', { guidance: [] }), 0), 'unknown')
   assert.equal(verdict('discovered', co('A', { price_change_1y_pct: 80 }), 50), 'fail'); assert.equal(verdict('capacity', co('A', { plant: filing(110, 100) }), 10), 'pass')
 }
 
-// The AI half of point 1 works with the return test on or off.
+// The AI half of point 1 belongs to its switch: a step that is off drops nobody.
 {
   const list = [co('SAFE', { return_pct: 20 }), co('COPY', { return_pct: 40, ai_undercut: true })]
   // Whoever that choice drops fails Moat on the card and in the marks too, and passes there again without it.
-  const strict = { levels: { ...off().levels, moat: 15 }, knownOnly: [], aiProof: true }
+  const strict: Settings = { ...setStep(off(), 'moat', true, 15), aiProof: true }
   assert.equal(scorecard(list[1], strict).marks[0].verdict, 'fail'); assert.equal(answersFor(list[1], strict)[0].verdict, 'fail'); assert.equal(scorecard(list[0], strict).marks[0].verdict, 'pass')
   assert.equal(scorecard(list[1], { ...strict, aiProof: false }).marks[0].verdict, 'pass')
-  for (const moat of [15, null]) {
-    const m = stage(runFunnel(list, groups, freshPicks(groups), { levels: { ...off().levels, moat }, knownOnly: [], aiProof: true }), 'moat')
-    assert.equal(names(m.left), 'SAFE'); assert.ok(m.setting!.includes('AI-proof'))
-  }
+  const moat = (settings: Settings) => stage(runFunnel(list, groups, freshPicks(groups), settings), 'moat')
+  assert.equal(names(moat(strict).left), 'SAFE'); assert.equal(moat(strict).setting, '15%+, after AI')
+  assert.equal(names(moat(setStep(strict, 'moat', false)).left), 'SAFE COPY'); assert.equal(moat(setStep(strict, 'moat', false)).setting, null)
 }
 
 // Score and order.
 {
   const strong = co('S', { return_pct: 30, forward_pe: 12, sales_growth_pct: 20, market_cap_musd: 1 }); const thin = co('T', { return_pct: 30, market_cap_musd: 900_000 })
-  assert.deepEqual([scorecard(strong, off()).passed, scorecard(strong, off()).known], [3, 3], 'a step that is off is still judged, at its usual level')
+  assert.deepEqual([scorecard(strong, off()).passed, scorecard(strong, off()).known], [3, 3], 'a step that is off is still judged, at the level in its row')
   assert.deepEqual([scorecard(thin, off()).passed, scorecard(thin, off()).known], [1, 1])
-  assert.equal(scorecard(strong, { ...off(), levels: { ...off().levels, moat: 40 } }).passed, 2, 'and at the reader’s own level once it is set')
+  assert.equal(scorecard(strong, setStep(off(), 'moat', false, 40)).passed, 2)
   assert.equal(names(sortCompanies([thin, strong], off(), 'fits', true)), 'S T', 'one known point must not outrank three')
   assert.equal(names(sortCompanies([co('N'), co('B', { forward_pe: 9 }), co('L', { loss_making: true }), co('A', { forward_pe: 4 })], off(), 'valuation', false)), 'A B L N', 'cheapest first, then losses, then no number')
   assert.equal(names(sortCompanies([co('N'), co('B', { forward_pe: 9 }), co('A', { forward_pe: 4 })], off(), 'valuation', true)), 'B A N', 'no number is last in either direction')
 }
 
-// Settings kept by an older page.
+// A step switched off and on again comes back at the reader's own level.
+{
+  const mine = setStep(freshSettings(), 'moat', true, 22)
+  assert.deepEqual(setStep(setStep(mine, 'moat', false), 'moat', true), mine); assert.ok(setStep(mine, 'moat', false).off.includes('moat'))
+  assert.deepEqual(setStep(setStep(freshSettings(), 'peers', true), 'peers', false), freshSettings(), 'back at the start is the start, so Reset goes away')
+}
+
+// A typed level.
+{
+  const typed = (id: StepId, text: string) => readLevel(stepOf(id), text)
+  assert.deepEqual(['20', ' 12.5 %', '−20', '-20', '1,000', '', '-', '1.2.3', 'x'].map((t) => typed('peers', t)), [20, 12.5, -20, -20, 1000, null, null, null, null])
+  assert.equal(typed('monopoly', '3.6'), 4); assert.equal(typed('monopoly', '0'), 1); assert.equal(typed('valuation', '-5'), 1)
+}
+
+// The picture of a step.
+{
+  const list = [co('NEG', { return_pct: -8 }), co('LOW', { return_pct: 14.9 }), co('EDGE', { return_pct: 15 }), co('COPY', { return_pct: 16, ai_undercut: true }), co('TOP', { return_pct: 50 }), co('GAP')]
+  const at = (settings: Settings) => spread(stepOf('moat'), list, settings)
+  const some = (p: ReturnType<typeof at>) => p.bars.filter((b) => b.stay + b.go).map((b) => [barWords(stepOf('moat'), b), b.stay, b.go])
+  const s = setStep(off(), 'moat', true, 15)
+  assert.deepEqual(some(at(s)), [['Under 0%', 0, 1], ['12.5% to 15%', 0, 1], ['15% to 17.5%', 2, 0], ['Over 50%', 1, 0]]); assert.equal(at(s).unknown, 1)
+  assert.deepEqual(some(at({ ...s, aiProof: true }))[2], ['15% to 17.5%', 1, 1], 'whoever AI undercuts goes, wherever the handle is')
+  assert.equal(spread(stepOf('moat'), [co('A', { ai_undercut: true })], { ...s, aiProof: true }).unknown, 0, 'and is not among those kept for want of a number')
+  // "At most" ends a bar on its level, and a loss is neither a number nor a gap.
+  const priced = spread(stepOf('valuation'), [co('A', { forward_pe: 30 }), co('B', { forward_pe: 30.1 }), co('C', { forward_pe: 90 }), co('L', { loss_making: true }), co('N')], setStep(off(), 'valuation', true, 30))
+  assert.deepEqual(priced.bars.filter((b) => b.stay + b.go).map((b) => [barWords(stepOf('valuation'), b), b.stay, b.go]), [['27× to 30×', 1, 0], ['30× to 33×', 0, 1], ['Over 60×', 0, 1]]); assert.deepEqual([priced.losses, priced.unknown], [1, 1])
+  const ranks = spread(stepOf('monopoly'), [co('A', { sales_rank: 1 }), co('B', { sales_rank: 5 }), co('C', { sales_rank: 21 })], setStep(off(), 'monopoly', true, 5))
+  assert.deepEqual(ranks.bars.filter((b) => b.stay + b.go).map((b) => [barWords(stepOf('monopoly'), b), b.stay, b.go]), [['#1', 1, 0], ['#5', 1, 0], ['Over #20', 0, 1]])
+  // Every step's picture holds everyone who reaches it, and agrees with the funnel on who goes, at any level.
+  const mixed = Array.from({ length: 60 }, (_, i) => co(`M${i}`, { return_pct: i % 7 ? i * 1.3 - 10 : null, sales_rank: i % 5 ? i : null, forward_pe: i % 9 ? i * 1.7 + 1 : null, loss_making: i % 9 === 0 && i % 2 === 0, pe_vs_peers_pct: i % 9 ? i * 4 - 90 : null, sales_growth_pct: i * 2.1 - 40, price_change_1y_pct: i * 5 - 90,
+    order_book: i % 3 ? null : { now: 90 + i, prior: 100, end: '2026-09-30', url: 'https://www.sec.gov/' }, plant: { now: 70 + 2 * i, prior: 100, end: '2026-09-30', url: 'https://www.sec.gov/' } }))
+  for (const step of STEPS.filter((x) => x.level)) for (const level of [step.level!.axis.from, step.usual, 17, step.level!.axis.to]) {
+    const settings = setStep(off(), step.id, true, readLevel(step, String(level))!)
+    const p = spread(step, mixed, settings); const total = (key: 'stay' | 'go') => p.bars.reduce((sum, b) => sum + b[key], 0)
+    assert.equal(total('stay') + total('go') + p.losses + p.unknown, 60, `${step.id} holds everyone`); assert.equal(total('go') + p.losses, stage(runFunnel(mixed, groups, freshPicks(groups), settings), step.id).dropped, `${step.id} at ${level}`)
+  }
+}
+
+// Settings kept by an older page: null was how it said "off".
 assert.deepEqual(readSettings(null), freshSettings()); assert.deepEqual(readSettings({ levels: 'x' }), freshSettings())
 {
-  const read = readSettings({ levels: { moat: 25, scale: null, valuation: 'cheap', gone: 4 }, knownOnly: ['moat', 'gone'], aiProof: 1 })
-  assert.equal(read.levels.moat, 25); assert.equal(read.levels.scale, null); assert.equal(read.levels.valuation, 30); assert.ok(!('gone' in read.levels)); assert.deepEqual(read.knownOnly, ['moat']); assert.equal(read.aiProof, false)
+  const read = readSettings({ levels: { moat: 25, scale: null, valuation: 'cheap', monopoly: 3, gone: 4 }, knownOnly: ['moat', 'gone'], aiProof: 1 })
+  assert.equal(read.levels.moat, 25); assert.equal(read.levels.scale, 10); assert.equal(read.levels.valuation, 30); assert.ok(!('gone' in read.levels)); assert.deepEqual(read.knownOnly, ['moat']); assert.equal(read.aiProof, false)
+  assert.deepEqual(read.off, ['peers', 'scale', 'orders', 'guidance', 'discovered', 'capacity'], 'off where it said so, and where it said nothing the start')
+  const now = { ...setStep(setStep(freshSettings(), 'moat', false, 22), 'peers', true, -20), knownOnly: ['peers'] }
+  assert.deepEqual(readSettings(JSON.parse(JSON.stringify(now))), now)
 }
 
 // Words.
@@ -108,8 +177,19 @@ assert.equal(levelWords(STEPS.find((s) => s.id === 'valuation')!, 22), 'Under 22
   assert.equal(text(co('A', { order_book: { now: 2.5e9, prior: 2e9, end: '2026-09-30', url: 'https://www.sec.gov/' } }), 8), 'Signed orders $2.5bn, +25% in a year (30 Sept 2026)')
   assert.equal(text(co('A', { plant: { now: 4.5e8, prior: 4.5e8, end: '2026-09-30', url: 'https://www.sec.gov/' } }), 12), 'Plant and equipment $450m, 0% in a year (30 Sept 2026)')
   assert.equal(text(co('A', { pe_vs_peers_pct: 0, peer_pe: 14 }), 5), 'In line with its industry’s 14×')
+  const orders = { now: 2.5e9, prior: 2e9, end: '2026-09-30', url: 'https://www.sec.gov/' }
+  assert.equal(text(co('A', { order_book: orders, contracts: [news('negative')] }), 8), 'Signed orders $2.5bn, +25% in a year (30 Sept 2026). News since then is bad')
+  assert.ok(!text(co('A', { order_book: { ...orders, end: '2026-12-01' }, contracts: [news('negative')] }), 8).includes('since'), 'news the filing already covers is not newer')
+  assert.equal(text(co('A', { guidance: [news('positive'), news('negative')] }), 10), 'Latest news is mixed')
+  const mixed = (c: ScreenCompany) => answersFor(c, freshSettings()).filter((a) => a.mixed).map((a) => a.label)
+  assert.deepEqual([mixed(co('A', { order_book: orders, contracts: [news('negative')], guidance: [news('positive'), news('negative')] })), mixed(co('A', { order_book: orders, contracts: [news('positive')], guidance: [news('negative')] }))], [['Order book', 'Guidance'], []])
   assert.ok(answersFor(co('A'), freshSettings()).every((a) => a.verdict === 'unknown' && a.text === 'No number yet'))
 }
+
+// The link to Google Finance, in the codes Google itself lists, and none on a guess.
+assert.deepEqual([['CAT', 'NYSE'], ['BRK-B', 'NYSE'], ['NVDA', 'NASD'], ['META', 'NASDAQ'], ['IMO', 'AMEX'], ['BAJAJ-AUTO', 'NSE'], ['6501', 'TSE']].map(([ticker, exchange]) => googleFinance({ ticker, exchange })!.split('/quote/')[1]),
+  ['CAT:NYSE', 'BRK.B:NYSE', 'NVDA:NASDAQ', 'META:NASDAQ', 'IMO:NYSEAMERICAN', 'BAJAJ-AUTO:NSE', '6501:TYO'])
+assert.deepEqual([['LFTO', 'US'], ['RY', 'TSE'], ['X', null]].map(([ticker, exchange]) => googleFinance({ ticker: ticker!, exchange })), [null, null, null])
 
 // The spreadsheet.
 {

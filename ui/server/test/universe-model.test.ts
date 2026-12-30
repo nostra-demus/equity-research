@@ -102,16 +102,23 @@ const legal = await readUniverseEvents('fixture-adverse', '', at, { ...io, scan:
   return { status: 'read' as const, lines: 4, complete: true, next: null }
 } })
 assert.deepEqual(legal.companies[key].legal?.map((r) => r.id), ['c', 'b', 'a'])
-assert.deepEqual([legal.adverse![key].bad.map((r) => r.id), legal.adverse![key].unclear], [['fined'], false])
+assert.deepEqual([legal.window![key].bad.map((r) => r.id), legal.window![key].unclear], [['fined'], false])
 for (const [direction, unclear] of [['unknown', true], ['mixed', true], ['neutral', false], ['positive', false]] as const) {
   const one = await readUniverseEvents(`fixture-${direction}`, '', at, { ...io, scan: (...args: Parameters<typeof scanDayItems>) => { args[4]?.(law('only', '10', direction)); return { status: 'read' as const, lines: 1, complete: true, next: null } } })
-  assert.deepEqual(one.adverse![key], { bad: [], unclear }, `a ${direction} report ${unclear ? 'never proves' : 'leaves'} a clean record`)
+  assert.deepEqual(one.window![key], { bad: [], unclear, outlook: [] }, `a ${direction} report ${unclear ? 'never proves' : 'leaves'} a clean record`)
 }
+// Three good reports of one results day hide the bad one from the signals. The window still holds the newest of each side.
+const results = (id: string, day: string, direction: string) => ({ ...law(id, day, direction), event_types: ['earnings_revenue_margin'] }) as typeof event
+const day = await readUniverseEvents('fixture-outlook', '', at, { ...io, scan: (...args: Parameters<typeof scanDayItems>) => {
+  for (const item of [results('old', '01', 'positive'), results('plunge', '14', 'negative'), results('x', '15', 'positive'), results('y', '16', 'positive'), results('z', '17', 'positive'), results('q', '18', 'neutral')]) args[4]?.(item)
+  return { status: 'read' as const, lines: 6, complete: true, next: null }
+} })
+assert.ok(!day.companies[key].results!.some((r) => r.id === 'plunge')); assert.deepEqual(day.window![key].outlook.map((r) => r.id).sort(), ['plunge', 'z'])
 const adverseReader = createUniverseEventsReader('', '', async () => legal)
-assert.equal(adverseReader([subject], Date.parse(at)).adverse({ ...subject, signals: null }), null, 'an archive nobody read has no answer')
+assert.equal(adverseReader([subject], Date.parse(at)).window({ ...subject, signals: null }), null, 'an archive nobody read has no answer')
 await new Promise(setImmediate)
 const answered = adverseReader([subject, { ...subject, ticker: 'QQQQ', company: 'Quiet Ltd' }], Date.parse(at))
-assert.deepEqual(answered.rows.map((row) => answered.adverse(row)?.bad.length), [1, 0])
+assert.deepEqual(answered.rows.map((row) => answered.window(row)?.bad.length), [1, 0])
 stamp = 'appended'
 await readUniverseEvents('fixture-cache', '', at, io)
 assert.equal(scans, 2, 'only a changing partition is rebuilt')

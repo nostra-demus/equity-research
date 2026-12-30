@@ -280,7 +280,7 @@ check('half a second angle, or a company nothing vouches for, is refused', () =>
 })
 
 // The fixture stays in the older shape on purpose (a board written before this rule must still be read), so
-// the combined one is built here: Gartner's chart and one survey place the same technology.
+// the combined one is built here: Gartner's chart, one survey and one named person place the same technology.
 const combinedFixture = () => {
   const b = fixture()
   const ref = b.hype_cycle_reference
@@ -295,10 +295,21 @@ const combinedFixture = () => {
     ...chart, reading_id: 'survey-row', stage_in_source: '4 of 5, scaling', mapping: 'translated', scale_step: 'scaling', phase: 'slope_of_enlightenment', position: 'mid',
     time_to_plateau: 'not_stated', report_id: 'survey', evidence: 'publisher_page', source_name: 'Example Firm', url: 'https://www.example.com/page', published: '2026-09',
   })
+  ref.reports.push({
+    report_id: 'person', title: 'Example talk', publisher: 'Jane Doe', role: 'Economist, Example University', published: '2026-10', url: 'https://www.example.com/talk', access: 'public',
+    kind: 'expert_view', scale: 'stated_judgement', scale_note: 'Plain words, mapped by the reviewed table.',
+  })
   const peak = { phase: 'peak_of_inflated_expectations', position: 'mid' }
+  ref.placements.push({
+    ...chart, ...peak, reading_id: 'person-row', stage_in_source: 'Says it has run ahead of the facts', mapping: 'translated', scale_step: 'ahead_of_itself',
+    time_to_plateau: 'not_stated', report_id: 'person', evidence: 'own_words', source_name: 'Example Review', url: 'https://www.example.com/talk', published: '2026-10',
+    quote: 'It has run ahead of the facts.',
+  })
   b.themes[0].hype_cycle = {
-    ...peak, basis: 'combined', reading_refs: ['gartner-row', 'survey-row'], own_reading: { ...peak, position: 'late' },
-    range: { low: peak, high: { phase: 'slope_of_enlightenment', position: 'mid' } }, agreement: 'mixed', rationale: 'Two firms and our own reading, worked out by the fixed rule.',
+    ...peak, basis: 'combined', reading_refs: ['gartner-row', 'survey-row', 'person-row'], own_reading: { ...peak, position: 'late' },
+    range: { low: peak, high: { ...peak, position: 'late' } }, agreement: 'agree', rationale: 'Two firms, one person and our own reading, worked out by the fixed rule.',
+    against: ['person-row'], short_note: 'Three sources only: looked in two places.',
+    moved: { from: { ...peak, position: 'early' }, since: '2026-12-01', by: [{ voice: 'Jane Doe', change: 'new' }] },
   }
   return b
 }
@@ -314,13 +325,17 @@ check('a combined hype-cycle position: both gates accept it, and the reader keep
   if (!r.ok) return
   assert.deepEqual(r.board.themes[0].hype_cycle, raw.themes[0].hype_cycle)
   const rows = r.board.hype_cycle_reference.placements.filter((p) => p.reading_id)
-  assert.deepEqual(rows.map((p) => [p.reading_id, p.stage_in_source, p.mapping]), [['gartner-row', 'Drawn at the Peak', 'own_hype_cycle'], ['survey-row', '4 of 5, scaling', 'translated']])
-  assert.equal(r.board.hype_cycle_reference.reports.at(-1)?.scale_note, 'Five adoption steps, mapped by the reviewed table.')
+  assert.deepEqual(rows.map((p) => [p.reading_id, p.stage_in_source, p.mapping]), [['gartner-row', 'Drawn at the Peak', 'own_hype_cycle'], ['survey-row', '4 of 5, scaling', 'translated'], ['person-row', 'Says it has run ahead of the facts', 'translated']])
+  assert.equal(r.board.hype_cycle_reference.reports.at(-2)?.scale_note, 'Five adoption steps, mapped by the reviewed table.')
+  assert.equal(r.board.hype_cycle_reference.reports.at(-1)?.role, 'Economist, Example University')
   const damaged: [string, (b: any) => void, RegExp][] = [
     ['a reading the board does not list', (b) => { b.themes[0].hype_cycle.reading_refs = ['ghost-row'] }, /unknown reading ghost-row/],
     ['no readings at all', (b) => { b.themes[0].hype_cycle.reading_refs = [] }, /must name the readings/],
     ['no vote of our own', (b) => { delete b.themes[0].hype_cycle.own_reading }, /own_reading: must be an object/],
     ['half a range', (b) => { delete b.themes[0].hype_cycle.range.high }, /range\.high: must be an object/],
+    ['a critic the board does not list', (b) => { b.themes[0].hype_cycle.against = ['ghost-row'] }, /unknown reading ghost-row/],
+    ['a move with nobody behind it', (b) => { b.themes[0].hype_cycle.moved.by = [] }, /moved\.by: needs at least 1 item/],
+    ['a move for an unknown reason', (b) => { b.themes[0].hype_cycle.moved.by[0].change = 'luck' }, /change: must be one of/],
     ['an unknown agreement', (b) => { b.themes[0].hype_cycle.agreement = 'unanimous' }, /agreement: must be one of/],
     ['one technology placed twice with nothing to tell the rows apart', (b) => { delete b.hype_cycle_reference.placements.at(-1).reading_id }, /duplicate technology/],
     ['two rows under one id', (b) => { b.hype_cycle_reference.placements.at(-1).reading_id = 'gartner-row' }, /duplicate reading/],

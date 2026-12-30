@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T09:11:48Z",
+  "generated_at": "2026-12-30T09:37:55Z",
   "inbox": [
     {
       "inbox_id": "INB-20261230-439",
@@ -145,6 +145,105 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-459",
+      "headline": "Samsung SDI to buy Stellantis' stake in US battery venture for W1tr",
+      "headline_en": null,
+      "url": "https://www.koreaherald.com/article/10984583",
+      "source_name": "The Korea Herald — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T09:17:05Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Samsung SDI will buy Stellantis' stake in their US battery venture for 1 trillion won (headline reads 'W1tr', so the figure may be truncated), giving full control but adding a cash cost.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Samsung SDI will buy Stellantis' stake in their US battery venture for 1 trillion won (headline reads 'W1tr', so the figure may be truncated), giving full control but adding a cash cost.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 13,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Samsung SDI",
+          "ticker": "006400",
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-458",
+      "headline": "South Korea blocks Naver's $11 billion takeover of crypto exchange operator",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/cryptocurrency/crypto-news/south-korea-blocks-navers-11-billion-takeover-of-crypto-exchange-operator/articleshow/137164391.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T08:50:53Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "South Korea's regulator blocked Naver's $11 billion takeover of a crypto exchange operator, so a large planned acquisition will not go ahead.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "South Korea's regulator blocked Naver's $11 billion takeover of a crypto exchange operator, so a large planned acquisition will not go ahead.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 82,
+      "rank_factors": {
+        "materiality": 82,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 3,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Naver",
+          "ticker": "035420",
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1891,104 +1990,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-049",
-      "headline": "NVX: Yorkville Funding Agreement [price-sensitive]",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.NVX?key=2924-03179325-2A1719406",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-30T00:35:20Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Novonix entered into a funding agreement with Yorkville to secure capital, which is explicitly labeled as price-sensitive.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "Novonix entered into a funding agreement with Yorkville to secure capital, which is explicitly labeled as price-sensitive.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 7,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "debt_credit",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Novonix",
-          "ticker": "NVX",
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-006",
-      "headline": "JIUJIUWANG (01927): MAJOR TRANSACTION AND DISCLOSEABLE TRANSACTION IN RELATION TO DISPOSAL OF PROPERTIES",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123000011.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-29T22:12:00Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "The company is disposing of properties in a major transaction, which impacts asset structure and cash flow.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "The company is disposing of properties in a major transaction, which impacts asset structure and cash flow.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "JIUJIUWANG",
-          "ticker": "01927",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -331083,77 +331084,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-83bd5483df63",
-      "idea_version": "IDEAV-391e56ee58a4f463",
-      "idea_version_started_at": "2026-12-28T22:00:43Z",
-      "ticker": "NXT",
-      "company": "NextDC",
-      "exchange": "ASX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The board's rejection of the unsolicited proposal indicates that a near-term control premium is off the table, likely leading to a retracement of the speculative premium built into the stock price.",
-      "why_now": "The company issued a formal rejection of the proposal on 2026-12-28, removing the immediate catalyst for a takeover bid.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-0a0430b3784a"
-      ],
-      "primary_source_event_id": "EVT-0a0430b3784a",
-      "source_headlines": [
-        "NXT: Ackland Proposal - Board Rejects Control Without a Premium [price-sensitive]"
-      ],
-      "source_headline": "NXT: Ackland Proposal - Board Rejects Control Without a Premium [price-sensitive]",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.NXT?key=2924-03178963-2A1719091",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-28T21:35:30Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-28T22:00:43Z",
-      "updated_at": "2026-12-28T22:00:43Z",
-      "decay_at": "2026-12-30T09:35:30Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-d40739d42c90",
       "idea_version": "IDEAV-bbede852602fd8dd",
       "idea_version_started_at": "2026-12-29T08:40:03Z",
@@ -333927,6 +333857,77 @@
       "surfaced_at": "2026-12-28T01:32:22Z",
       "updated_at": "2026-12-28T01:32:22Z",
       "decay_at": "2026-12-29T11:37:14Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-83bd5483df63",
+      "idea_version": "IDEAV-391e56ee58a4f463",
+      "idea_version_started_at": "2026-12-28T22:00:43Z",
+      "ticker": "NXT",
+      "company": "NextDC",
+      "exchange": "ASX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The board's rejection of the unsolicited proposal indicates that a near-term control premium is off the table, likely leading to a retracement of the speculative premium built into the stock price.",
+      "why_now": "The company issued a formal rejection of the proposal on 2026-12-28, removing the immediate catalyst for a takeover bid.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-0a0430b3784a"
+      ],
+      "primary_source_event_id": "EVT-0a0430b3784a",
+      "source_headlines": [
+        "NXT: Ackland Proposal - Board Rejects Control Without a Premium [price-sensitive]"
+      ],
+      "source_headline": "NXT: Ackland Proposal - Board Rejects Control Without a Premium [price-sensitive]",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.NXT?key=2924-03178963-2A1719091",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-28T21:35:30Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-28T22:00:43Z",
+      "updated_at": "2026-12-28T22:00:43Z",
+      "decay_at": "2026-12-30T09:35:30Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -336820,9 +336821,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 550,
+    "total_count": 551,
     "shown_count": 497,
-    "hidden_count": 53,
+    "hidden_count": 54,
     "side_counts": {
       "long": {
         "total_count": 277,
@@ -336830,9 +336831,9 @@
         "hidden_count": 27
       },
       "short": {
-        "total_count": 276,
+        "total_count": 277,
         "shown_count": 250,
-        "hidden_count": 26
+        "hidden_count": 27
       }
     },
     "retention": {
@@ -336851,6 +336852,80 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-83bd5483df63",
+        "idea_version": "IDEAV-391e56ee58a4f463",
+        "idea_version_started_at": "2026-12-28T22:00:43Z",
+        "ticker": "NXT",
+        "company": "NextDC",
+        "exchange": "ASX",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The board's rejection of the unsolicited proposal indicates that a near-term control premium is off the table, likely leading to a retracement of the speculative premium built into the stock price.",
+        "why_now": "The company issued a formal rejection of the proposal on 2026-12-28, removing the immediate catalyst for a takeover bid.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-0a0430b3784a"
+        ],
+        "primary_source_event_id": "EVT-0a0430b3784a",
+        "source_headlines": [
+          "NXT: Ackland Proposal - Board Rejects Control Without a Premium [price-sensitive]"
+        ],
+        "source_headline": "NXT: Ackland Proposal - Board Rejects Control Without a Premium [price-sensitive]",
+        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.NXT?key=2924-03178963-2A1719091",
+        "source_name": "ASX (Australia Exchange Filing)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-28T21:35:30Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-28T22:00:43Z",
+        "updated_at": "2026-12-28T22:00:43Z",
+        "decay_at": "2026-12-30T09:35:30Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-30T09:35:30Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-336e9c9e4e5f",
         "idea_version": "IDEAV-489c75bb09251bd5",
@@ -373710,85 +373785,12 @@
         "archived_at": "2026-12-13T22:16:00Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-b49875024913",
-        "idea_version": "IDEAV-9821b8dc1e7af0b2",
-        "idea_version_started_at": "2026-12-10T20:59:32Z",
-        "ticker": "OXM",
-        "company": "Oxford Industries",
-        "exchange": "NYSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company issued a surprise loss forecast for the holiday quarter, indicating significant margin compression and weak consumer demand for its apparel brands.",
-        "why_now": "The guidance revision was released after market hours on 2026-12-10.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 67,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-681f11865220"
-        ],
-        "primary_source_event_id": "EVT-681f11865220",
-        "source_headlines": [
-          "Oxford Industries Stock Sinks 19% After Hours on a Surprise Holiday-Quarter Loss Forecast"
-        ],
-        "source_headline": "Oxford Industries Stock Sinks 19% After Hours on a Surprise Holiday-Quarter Loss Forecast",
-        "source_url": "https://247wallst.com/investing/2026/12/10/oxford-industries-stock-sinks-19-after-hours-on-a-surprise-holiday-quarter-loss-forecast/",
-        "source_name": "24/7 Wall St.",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-10T17:13:07Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-10T20:59:32Z",
-        "updated_at": "2026-12-10T20:59:32Z",
-        "decay_at": "2026-12-12T05:13:07Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-13T17:13:10Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3783,
-    "live_count": 62,
+    "live_count": 61,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -373807,9 +373809,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 16480,
-    "news_picked_today": 721,
-    "news_dropped_today": 8979
+    "news_seen_today": 16659,
+    "news_picked_today": 745,
+    "news_dropped_today": 9089
   },
   "book_momentum": {
     "live_count": 8,

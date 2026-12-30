@@ -17,7 +17,7 @@ const loses = theme.sectors.findIndex((s: { side: string }) => s.side === 'harme
 const supplier = theme.sectors.length
 
 const co = (ticker: string, extra: Partial<ScreenCompany> = {}): ScreenCompany => ({
-  ticker, name: `${ticker} Works`, industry: 'Electrical Equipment & Parts', country: 'USA', groups: [gains], named: false, covered: true, market_cap_musd: 8000, return_pct: 20, return_basis: 'capital', gross_margin_pct: 40,
+  ticker, name: `${ticker} Works`, industry: 'Electrical Equipment & Parts', country: 'USA', exchange: 'NYSE', index: null, groups: [gains], named: false, covered: true, market_cap_musd: 8000, return_pct: 20, return_basis: 'capital', gross_margin_pct: 40,
   sales_rank: 3, sales_share_pct: 9, industry_size: 24, forward_pe: 18, loss_making: false, pe_vs_peers_pct: -10, peer_pe: 20, sales_growth_pct: 15, sales_growth_5y_pct: 9, order_book: null, plant: null,
   insider_own_pct: 2, insider_change_pct: 0, institutions_own_pct: 70, price_change_1y_pct: 20, ai_undercut: false, contracts: [], guidance: [], red_flags: [], capacity: [], ...extra })
 const flag = { headline: 'Auditor resigns', url: 'https://example.com/auditor', source: 'Reuters', reported_at: '2026-12-02T00:00:00Z', direction: 'negative' as const }
@@ -39,14 +39,16 @@ async function open(page: Page, context: BrowserContext, answer: () => { status?
 }
 const panel = (page: Page) => page.getByRole('complementary', { name: 'Screening' })
 const step = (page: Page, name: string) => panel(page).locator('.screen__step').filter({ has: page.locator('.screen__name', { hasText: new RegExp(`^${name}`) }) })
-const row = (page: Page, name: string) => step(page, name).locator('> .screen__row')
+/** The row itself is one button; the switch and the level lie in it. */
+const row = (page: Page, name: string) => step(page, name).locator('.screen__name')
+const level = (page: Page, name: string) => step(page, name).getByRole('textbox')
 const listed = (page: Page) => panel(page).locator('.screen__coname')
 
 test('the funnel counts each step from the one before, and a missing number drops nobody', async ({ page, context }) => {
   await open(page, context)
-  // His own points in his own order, after the sector step.
+  // The market, the sector, then his own points in his own order.
   await expect(panel(page).locator('.screen__point')).toHaveText(['', '', ...Array.from({ length: 12 }, (_, i) => String(i + 1))])
-  await expect(row(page, 'All companies')).toHaveAccessibleName('All companies, everyone: 7 left')
+  await expect(row(page, 'Market')).toHaveAccessibleName('Market, All: 7 left')
   await expect(row(page, 'Sector')).toHaveAccessibleName(/6 left, 1 dropped/)
   await expect(row(page, 'Moat')).toHaveAccessibleName('Moat, 15%+: 5 left, 1 dropped, 1 without a number')
   await expect(row(page, 'Valuation')).toHaveAccessibleName(/4 left, 1 dropped/)
@@ -60,23 +62,111 @@ test('the funnel counts each step from the one before, and a missing number drop
   await expect(panel(page).getByRole('heading', { level: 3 })).toHaveText('5 companies left after Moat')
   await panel(page).getByRole('button', { name: 'Dropped', exact: true }).click()
   await expect(listed(page)).toHaveText(['LOWR Works'])
-  await step(page, 'Moat').getByRole('button', { name: 'Leave out 1 with no number' }).click()
+  const none = step(page, 'Moat').getByRole('button', { name: 'No number' })
+  await expect(none).toHaveAttribute('aria-pressed', 'true')
+  await none.click()
   await expect(row(page, 'Moat')).toHaveAccessibleName('Moat, 15%+: 4 left, 2 dropped')
-  await step(page, 'Moat').getByRole('button', { name: 'Only with a number' }).click()
-  await step(page, 'Moat').getByRole('button', { name: 'Off', exact: true }).click()
-  await expect(row(page, 'Moat')).toHaveAccessibleName(/^Moat, off: 6 left/)
-  // A level of the reader's own.
-  await row(page, 'Valuation').click()
-  await step(page, 'Valuation').getByRole('spinbutton').fill('60')
-  await step(page, 'Valuation').getByRole('spinbutton').press('Enter')
-  await expect(row(page, 'Valuation')).toHaveAccessibleName('Valuation, Under 60×: 6 left')
+  await none.click()
+  await expect(row(page, 'Moat')).toHaveAccessibleName(/5 left, 1 dropped, 1 without/)
+})
 
-  // The choice is kept, and Reset puts the framework back.
+test('a level is set in its row, on the picture or by keyboard, and the switch remembers it', async ({ page, context }) => {
+  await open(page, context)
+  // Typed: the funnel follows every key, and Escape puts back what was there.
+  await level(page, 'Valuation').click()
+  await page.keyboard.type('6')
+  await expect(row(page, 'Valuation')).toHaveAccessibleName('Valuation, Under 6×: 0 left, 5 dropped')
+  await page.keyboard.type('0')
+  await expect(row(page, 'Valuation')).toHaveAccessibleName('Valuation, Under 60×: 5 left')
+  await page.keyboard.press('Escape')
+  await expect(level(page, 'Valuation')).toHaveValue('30')
+  await level(page, 'Valuation').fill('60')
+  await page.keyboard.press('Enter')
+
+  // Dragged: the handle is where the level is, and the bars it passes leave.
+  const slider = step(page, 'Valuation').getByRole('slider')
+  await expect(slider).toHaveValue('60')
+  const plot = (await step(page, 'Valuation').locator('.screen__plot').boundingBox())!
+  const place = (times: number) => plot.x + plot.width * (times / 3) / 21 // twenty bars of 3× and one for what is over 60×
+  await page.mouse.move(place(60), plot.y + 40)
+  await page.mouse.down()
+  await page.mouse.move(place(33), plot.y + 30, { steps: 5 })
+  await expect(level(page, 'Valuation')).toHaveValue('33')
+  await expect(row(page, 'Valuation')).toHaveAccessibleName('Valuation, Under 33×: 4 left, 1 dropped')
+  await page.mouse.move(place(15), plot.y + 30, { steps: 5 })
+  await page.mouse.up()
+  await expect(level(page, 'Valuation')).toHaveValue('15')
+  await expect(slider).toHaveAttribute('aria-valuetext', 'Under 15×')
+  await page.keyboard.press('ArrowRight')
+  await expect(level(page, 'Valuation')).toHaveValue('16')
+  // The bar under the pointer says what it holds.
+  await page.mouse.move(place(16.5), plot.y + 60)
+  await expect(step(page, 'Valuation').locator('.screen__measure')).toContainText('15× to 18×4')
+
+  // Off drops nobody and keeps the level; a move of the level switches the step on again.
+  const onOff = step(page, 'Valuation').getByRole('switch')
+  await onOff.click()
+  await expect(row(page, 'Valuation')).toHaveAccessibleName(/^Valuation, off: 5 left$/)
+  await expect(level(page, 'Valuation')).toHaveValue('16')
+  await onOff.click()
+  await expect(row(page, 'Valuation')).toHaveAccessibleName('Valuation, Under 16×: 0 left, 5 dropped')
+  await onOff.click()
+  await level(page, 'Valuation').fill('20')
+  await expect(onOff).toHaveAttribute('aria-checked', 'true')
+
+  // Kept over a reload and in the next theme; Reset puts the framework back.
   await page.reload()
-  await expect(row(page, 'Valuation')).toHaveAccessibleName('Valuation, Under 60×: 6 left')
+  await expect(row(page, 'Valuation')).toHaveAccessibleName(/^Valuation, Under 20×: 4 left/)
   await panel(page).getByRole('button', { name: 'Reset' }).click()
-  await expect(row(page, 'Moat')).toHaveAccessibleName(/15%\+: 5 left/)
+  await expect(level(page, 'Valuation')).toHaveValue('30')
   await expect(panel(page).getByRole('button', { name: 'Reset' })).toHaveCount(0)
+})
+
+test('one market is picked in one click, and kept for the next theme', async ({ page, context }) => {
+  // DEAR is Eaton's case: a legal seat in Ireland, but a member of the index that takes only US-run companies.
+  const seats: Record<string, Partial<ScreenCompany>> = { DEAR: { country: 'Ireland', index: 'S&P 500' }, GAPS: { country: 'Taiwan' }, LOWR: { country: 'Germany' }, MINE: { country: 'Canada' } }
+  let companies = screen.companies.map((c) => ({ ...c, ...seats[c.ticker] }))
+  await open(page, context, () => ({ json: { ...screen, companies } }))
+  await row(page, 'Market').click()
+  const markets = step(page, 'Market').getByRole('button').filter({ has: page.locator('.screen__tick') })
+  await expect(markets).toHaveText(['All markets7', 'US4', 'Canada1', 'Europe1', 'Taiwan1'])
+  await expect(markets.first()).toHaveAttribute('aria-pressed', 'true')
+  await markets.nth(1).click()
+  await expect(row(page, 'Market')).toHaveAccessibleName('Market, US: 4 left, 3 dropped')
+  await expect(markets.nth(1)).toHaveAttribute('aria-pressed', 'true'); await expect(markets.first()).toHaveAttribute('aria-pressed', 'false')
+  await expect(panel(page).getByRole('heading', { level: 3 })).toHaveText('4 companies in the US')
+  await panel(page).getByRole('button', { name: 'Dropped', exact: true }).click()
+  await expect(panel(page).getByRole('heading', { level: 3 })).toHaveText('3 companies in the other markets')
+  // The steps below count that market only.
+  await row(page, 'Suppliers').click()
+  await expect(step(page, 'Suppliers').getByText('None in the US')).toBeVisible()
+
+  // Kept over a reload. Where nobody is in it the page says so, and does not show other markets in its place.
+  await page.reload()
+  await expect(row(page, 'Market')).toHaveAccessibleName('Market, US: 4 left, 3 dropped')
+  companies = companies.map((c) => ({ ...c, country: 'Taiwan', index: null }))
+  await page.reload()
+  await expect(row(page, 'Market')).toHaveAccessibleName('Market, US: 0 left, 7 dropped')
+  await expect(panel(page).getByText('No company in the US for this theme.')).toBeVisible()
+  await row(page, 'Market').click()
+  await expect(markets).toHaveText(['All markets7', 'Taiwan7', 'US0'])
+  await markets.first().click()
+  await expect(row(page, 'Market')).toHaveAccessibleName('Market, All: 7 left')
+  await expect(panel(page).getByRole('button', { name: 'Reset' })).toHaveCount(0)
+})
+
+test('a step with no scale is picked by its groups, and adoption shows the curve', async ({ page, context }) => {
+  await open(page, context)
+  await row(page, 'Governance').click()
+  const flagged = step(page, 'Governance').getByRole('button', { name: /Red flag/ })
+  await expect(flagged).toHaveAttribute('aria-pressed', 'false')
+  await flagged.click()
+  await expect(step(page, 'Governance').getByRole('switch')).toHaveAttribute('aria-checked', 'false')
+  await expect(row(page, 'Governance')).toHaveAccessibleName('Governance, off: 4 left')
+  await expect(listed(page)).toContainText(['FLAG Works'])
+  await row(page, 'Adoption').click()
+  await expect(step(page, 'Adoption').locator('svg')).toBeVisible()
+  await expect(panel(page).getByRole('heading', { level: 3 })).toHaveText('4 companies')
 })
 
 test('sectors and second-order suppliers are switched by group', async ({ page, context }) => {
@@ -92,10 +182,21 @@ test('sectors and second-order suppliers are switched by group', async ({ page, 
     await expect(step(page, 'Sector').getByRole('button', { name: theme.sectors[empty].sub_sector })).toBeDisabled()
     await expect(step(page, 'Sector').getByText('No US-listed company over $2bn').first()).toBeVisible()
   }
+  // One click for the whole side.
+  const side = step(page, 'Sector').getByRole('checkbox', { name: 'Likely to lose' })
+  await expect(side).toHaveAttribute('aria-checked', 'true')
+  await side.click()
+  await expect(losing).toHaveAttribute('aria-pressed', 'false')
+  await losing.click()
+
   await row(page, 'Suppliers').click()
-  await step(page, 'Suppliers').getByRole('button', { name: 'Only suppliers' }).click()
+  const supplies = step(page, 'Suppliers').getByRole('button', { name: /Suppliers$/ })
+  const supplied = step(page, 'Suppliers').getByRole('button', { name: /they supply$/ })
+  await supplied.click()
   await expect(listed(page)).toHaveText(['MINE Works'])
-  await step(page, 'Suppliers').getByRole('button', { name: 'Left out' }).click()
+  // The last one left cannot go: the other comes back in its place.
+  await supplies.click()
+  await expect(supplied).toHaveAttribute('aria-pressed', 'true')
   await expect(listed(page)).not.toContainText(['MINE Works'])
 })
 
@@ -105,6 +206,9 @@ test('a company opens on every point, with its number and its source', async ({ 
   const answers = panel(page).locator('.screen__answers')
   await expect(answers.locator('dt')).toHaveCount(10)
   await expect(answers).toContainText('20% return on capital')
+  const google = panel(page).getByRole('link', { name: 'Google Finance' })
+  await expect(google).toHaveAttribute('href', 'https://www.google.com/finance/quote/BEST:NYSE')
+  await expect(google).toHaveAttribute('target', '_blank')
   await expect(answers).toContainText('Signed orders $3.0bn, +50% in a year (30 Sept 2026)')
   await expect(answers.getByRole('link', { name: 'Filing ↗' })).toHaveAttribute('href', /^https:\/\/www\.sec\.gov\//)
   await expect(answers).toContainText('No number yet') // capacity: no filing and no news
@@ -119,7 +223,7 @@ test('full screen: a table to sort, search and download; Escape goes back', asyn
   await panel(page).getByRole('button', { name: 'Full screen' }).click()
   const box = (await panel(page).boundingBox())!
   expect(box.x).toBe(0); expect(box.width).toBe(1600)
-  await row(page, 'All companies').click()
+  await row(page, 'Market').click()
   const names = panel(page).locator('tbody th button')
   await expect(names).toHaveCount(7)
   await panel(page).getByRole('button', { name: 'Valuation', exact: true }).click()

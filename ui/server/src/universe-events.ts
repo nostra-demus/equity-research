@@ -7,13 +7,16 @@ import { cleanText } from './news/clean'
 import type { FeedItem } from './news/types'
 import { runDiscoveryInWorker } from './news/ideas/ideas-worker'
 
-/** Bad governance and legal reports of the whole window. `signals` keeps only the newest three of each kind, so an
- *  older bad report behind three newer ones is not in it, and its absence there proves nothing. `unclear`: a report
- *  nobody read a direction from, or a mixed one, which has a loser and does not say which company that is. */
-export type AdverseReports = { bad: ModelEvent[]; unclear: boolean }
+/** What the whole window holds. `signals` keeps only the newest three reports of each kind, so its silence about an
+ *  older or a contrary one proves nothing. `bad`: bad governance and legal reports. `unclear`: one of those nobody read
+ *  a direction from, or a mixed one, which has a loser and does not say which company that is. `outlook`: the newest
+ *  good, the newest bad and the newest mixed report on results or guidance. */
+export type WindowNews = { bad: ModelEvent[]; unclear: boolean; outlook: ModelEvent[] }
+const nothing = (): WindowNews => ({ bad: [], unclear: false, outlook: [] })
+const OUTLOOK_SIGNALS: SignalId[] = ['guidance', 'results']
 const ADVERSE_SIGNALS: SignalId[] = ['governance', 'legal']
 const ADVERSE_KEPT = 3
-export type UniverseEventIndex = { coverage: EventCoverage; companies: Record<string, ModelSignals>; adverse?: Record<string, AdverseReports> }
+export type UniverseEventIndex = { coverage: EventCoverage; companies: Record<string, ModelSignals>; window?: Record<string, WindowNews> }
 export const universeCompanyKey = (ticker: string, company: string) => `${normTicker(ticker)}|${coreCompanyName(company)}`
 const timeBounds = new WeakMap<EventCoverage, { from: number; to: number }>()
 
@@ -71,7 +74,7 @@ export async function readUniverseEvents(root: string, archiveDir: string, nowIS
   const fromMs = now - 90 * 86_400_000
   const from = new Date(fromMs).toISOString()
   const index: UniverseEventIndex = { coverage: { checked_at: nowISO, from, to: nowISO, archive_days: 0,
-    reports_scanned: 0, latest_report_at: null, refreshing: false, error: null }, companies: {}, adverse: {} }
+    reports_scanned: 0, latest_report_at: null, refreshing: false, error: null }, companies: {}, window: {} }
   const observed: [string, string][] = []
   for (const date of io.dates(root, archiveDir)) {
     if (date < from.slice(0, 10) || date > nowISO.slice(0, 10)) continue
@@ -111,12 +114,16 @@ export async function readUniverseEvents(root: string, archiveDir: string, nowIS
           const reports = target[signal.id] ??= []
           if (!reports.some((r) => r.id === report.id || r.url === report.url)) reports.push(report)
           reports.sort((a, b) => b.reported_at.localeCompare(a.reported_at)); reports.splice(3)
+          const window = index.window![company] ??= nothing()
+          if (OUTLOOK_SIGNALS.includes(signal.id) && ['positive', 'negative', 'mixed'].includes(report.direction)) {
+            const held = window.outlook.find((r) => r.direction === report.direction)
+            if (!held || report.reported_at > held.reported_at) window.outlook = [...window.outlook.filter((r) => r !== held), report]
+          }
           if (!ADVERSE_SIGNALS.includes(signal.id)) continue
-          const adverse = index.adverse![company] ??= { bad: [], unclear: false }
-          if (report.direction === 'unknown' || report.direction === 'mixed') adverse.unclear = true
-          if (report.direction !== 'negative' || adverse.bad.some((r) => r.id === report.id || r.url === report.url)) continue
-          adverse.bad.push(report)
-          adverse.bad.sort((a, b) => b.reported_at.localeCompare(a.reported_at)); adverse.bad.splice(ADVERSE_KEPT)
+          if (report.direction === 'unknown' || report.direction === 'mixed') window.unclear = true
+          if (report.direction !== 'negative' || window.bad.some((r) => r.id === report.id || r.url === report.url)) continue
+          window.bad.push(report)
+          window.bad.sort((a, b) => b.reported_at.localeCompare(a.reported_at)); window.bad.splice(ADVERSE_KEPT)
         }
       }
     }
@@ -136,7 +143,7 @@ export function createUniverseEventsReader(root: string, archiveDir: string,
   let pending: Promise<void> | null = null
   let checkedAt = 0
   let error: string | null = null
-  return (rows: ModelRow[], now = Date.now()): { rows: ModelRow[]; events: EventCoverage | null; adverse: (row: ModelRow) => AdverseReports | null } => {
+  return (rows: ModelRow[], now = Date.now()): { rows: ModelRow[]; events: EventCoverage | null; window: (row: ModelRow) => WindowNews | null } => {
     if (!pending && now - checkedAt >= 60_000) {
       checkedAt = now
       pending = readIndex(new Date(now).toISOString()).then((value) => {
@@ -154,8 +161,8 @@ export function createUniverseEventsReader(root: string, archiveDir: string,
     const available = !!index && !error && now - Date.parse(index.coverage.checked_at) < 5 * 60_000
       && !!index.coverage.latest_report_at && now - Date.parse(index.coverage.latest_report_at) < 48 * 60 * 60_000
     // For a row this call returned: null wherever its signals are, because the same archive answers both.
-    const adverse = (row: ModelRow) => (row.signals === null || !index?.adverse ? null : index.adverse[universeCompanyKey(row.ticker, row.company)] ?? { bad: [], unclear: false })
-    return { events: coverage, adverse, rows: rows.map((row) => ({ ...row,
+    const window = (row: ModelRow) => (row.signals === null || !index?.window ? null : index.window[universeCompanyKey(row.ticker, row.company)] ?? nothing())
+    return { events: coverage, window, rows: rows.map((row) => ({ ...row,
       signals: available && !countryConflicts.has(normTicker(row.ticker)) ? index!.companies[universeCompanyKey(row.ticker, row.company)]
         || (taggedTickers.has(normTicker(row.ticker)) ? null : {}) : null })) }
   }

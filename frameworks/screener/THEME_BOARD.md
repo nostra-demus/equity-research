@@ -7,7 +7,10 @@ It is a reading of other people's published views, consolidated. It is not the e
 - Data file: `screener/themes/board.json` (one file, rewritten whole on each refresh).
 - Schema: `frameworks/screener/theme_board.schema.json`.
 - Trusted list: `frameworks/screener/theme_sources.json`.
-- Hype-cycle scales: `frameworks/screener/hype_scales.json` (how each firm's own words map to our five phases, §7).
+- Hype-cycle scales: `frameworks/screener/hype_scales.json` (how each source's own words map to our five phases, §7).
+- Hype-cycle voices: `frameworks/screener/hype_voices.json` (the organisations and people who may place a theme, and the floor of 10 and 5, §7).
+- How a refresh runs: `frameworks/screener/THEME_REFRESH.md` (several agents gather, others check).
+- Builder of the hype cycle: `scripts/build_theme_hype.py`.
 - Checker: `scripts/validate_theme_board.py` (run before every publish; a board that fails is not published).
 - Producer: `/screener:themes` (`.claude/commands/screener/themes.md`).
 - Reader: the cockpit, through the server. The UI never reads agent prose.
@@ -99,26 +102,40 @@ Each theme lists observable developments that would weaken or break it (§8, §1
 
 Every theme is plotted on the five phases of the technology hype cycle: Innovation Trigger → Peak of Inflated Expectations → Trough of Disillusionment → Slope of Enlightenment → Plateau of Productivity. The chart is a second angle on the same theme: how far the story has run.
 
-It is **our own hype cycle**: a best guess worked out from every reputable firm that says something free about how far a technology or a story has come, plus our own reading. It is not Gartner's chart, and the screen says so.
+It is **our own hype cycle**: a best guess worked out from organisations and named experts who say something free about how far a story has come, plus our own reading. It is not Gartner's chart, and the screen says so.
 
-**The readings.** `hype_cycle_reference.reports` lists the firms' publications; `placements` holds one row per firm per subject. A row records what the firm itself said (`stage_in_source`, with its number), where it was read, and where that lands on our five phases. Firms worth checking at every refresh, all with free material:
+**The floor: 10 organisations and 5 people.** Every theme rests on at least 10 authoritative organisations and at least 5 named experts speaking for themselves (the owner's rule, 2026-12-30). `hype_voices.json` holds the numbers and the list of names. Each name counts once per theme, however many rows it has. Only a view that passes all of these counts:
 
-| What they publish (`kind`) | Firms |
+- **Fresh.** Six months old or less (183 days), measured from the day the author published it. A new write-up of an old report is an old view.
+- **Its own.** The author's own survey, data, chart or judgement. A firm that repeats another firm's numbers is the other firm's reading. Two copies of one report are one row: keep the author's own page over a write-up of it. A person whose employer already votes on the theme does not count beside it.
+- **About this theme, and about how far it has run.** "We like it" is not a reading. "4% of factories have done this" and "the most crowded trade" are.
+- **Checked.** An agent that did not gather the row opened the link and found the words. `checked` is the day it did.
+
+A theme that cannot honestly reach 15 is not padded. It keeps its real count, says in `short_note` where we looked, and the screen marks it as short.
+
+**Disagreement is looked for on purpose.** One agent of every refresh searches only for credible people who think a theme is wrong. `against` names the readings that argue against the theme. When there are none, `no_dissent_note` says where a critic was looked for.
+
+**What moved.** When a theme's place differs from the board before, `moved` records where it was, the date of that board, and the fewest changes of vote that explain the move. The builder works it out, `--previous` checks it, and the screen shows it as a short mark.
+
+**The readings.** `hype_cycle_reference.reports` lists the publications; `placements` holds one row per voice per subject, its newest (each hype-cycle chart stays). A row records what the author said (`stage_in_source`, with its number), where it was read, and where that lands on our five phases.
+
+| What was published (`kind`) | Whose |
 | --- | --- |
 | Hype-cycle charts (`hype_cycle`) | Gartner. Its charts are for subscribers, so use its free releases and articles (gartner.com, gartner.co.jp), the copies its clients officially offer to the public, and dated write-ups. |
-| Maturity scores and adoption surveys (`maturity_survey`) | McKinsey (Technology Trends Outlook, State of AI), BCG, PwC, Forrester, HFS Research, Capgemini, InfoQ, IoT Analytics, Roland Berger, Deloitte, KPMG, ABI Research |
-| Technology radars (`technology_radar`) | Munich Re and ERGO, Thoughtworks, DHL |
-| Investor surveys and holdings (`market_positioning`) | Bank of America fund manager surveys, Natixis, Morgan Stanley and Goldman Sachs prime brokerage, Citi, the Federal Reserve's market-contact survey, the CFTC's futures positions |
-| Data that test a story (`data_check`) | Central banks and statistics offices, Bank of America Institute card data, PwC's media outlook |
+| Maturity scores and adoption surveys (`maturity_survey`) | Consulting and research firms, statistics offices |
+| Technology radars (`technology_radar`) | Munich Re and ERGO, Thoughtworks |
+| Investor surveys and holdings (`market_positioning`) | Fund manager surveys, prime brokers, the Federal Reserve's market contacts, the CFTC |
+| Data that test a story (`data_check`) | Central banks, statistics offices, card and shipment data |
+| An organisation's judgement in words (`research_view`) | Official bodies, research houses, universities |
+| A named expert speaking for themselves (`expert_view`) | The people in `hype_voices.json`. The publisher is the person, and `role` says who they are. |
 
-- A row is `gartner_page` (read on Gartner's own site), `publisher_page` (read on the firm's own site) or `secondary_report` (a dated description or copy hosted by someone else, shown as "reported by <source>, unverified", §5).
-- Never state a placement from memory, never log in, never use a leaked copy. If a firm says nothing about a theme, it has no row for it. Do not stretch a reading to a theme it is not about.
-- A reading is at most 400 days old.
-- Write the firm's name the same way everywhere (`publisher`): one firm has one vote, whichever of its offices or reports it came from.
+- `evidence` says where it was read: `gartner_page`, `publisher_page` (the organisation's own site), `own_words` (a person's own article, talk or interview, wherever it appeared) or `secondary_report` (a dated description hosted by someone else, shown as "reported by <source>, unverified", §5).
+- Never state a placement from memory, never log in, never use a leaked copy. If someone says nothing about a theme, they have no row for it. Do not stretch a reading to a theme it is not about.
+- Write the name the same way everywhere (`publisher`): one name has one vote, whichever of its offices or reports it came from.
 
-**Translating a firm's words.** Only Gartner draws a hype cycle. Every other firm uses its own scale, and `frameworks/screener/hype_scales.json` fixes what each step of each scale means on our curve. The report names the `scale` and says in `scale_note`, in one plain sentence, how it maps; the row names the `scale_step`. The checker refuses any other position. Changing that file moves themes without new evidence, so it is a reviewed code change. A survey of how many companies use something says how far it has come, never that people are let down by it, so those scales cannot show a trough.
+**Translating their words.** Only Gartner draws a hype cycle. Everyone else uses their own scale or plain words, and `frameworks/screener/hype_scales.json` fixes what each step of each scale means on our curve. The report names the `scale` and says in `scale_note`, in one plain sentence, how it maps; the row names the `scale_step`. The checker refuses any other position. Changing that file moves themes without new evidence, so it is a reviewed code change. A survey of how many companies use something says how far it has come, never that people are let down by it, so those scales cannot show a trough. `stated_judgement` is the scale for a judgement in words, and can. Every row on it carries the words themselves in `quote`, so the reader can judge the step.
 
-**Our own reading** (`own_reading`) is one vote among the firms, read from the investor sources with this rubric:
+**Our own reading** (`own_reading`) is one vote among the others, read from the investor sources with this rubric:
 
 | Phase | The investor story looks like this |
 | --- | --- |
@@ -132,14 +149,14 @@ It is **our own hype cycle**: a best guess worked out from every reputable firm 
 
 **Working out the position** (`basis: combined`). The curve is 15 slots: five phases, each early, mid and late.
 
-1. `reading_refs` names the readings used. Once a theme uses one firm's reading of a subject, it must use every firm's reading of that subject, so a firm that disagrees cannot be left out. Each firm is then reduced to one slot. If it has several readings of the theme, take the middle one; its own hype-cycle chart outranks its other scales.
-2. A firm that drew the theme on a hype-cycle chart counts twice. Every other firm counts once. Our own reading counts once.
+1. `reading_refs` names the readings used. Once a theme uses one source's reading of a subject, it must use every source's reading of that subject, so one that disagrees cannot be left out. Each organisation and each person is then reduced to one slot. If it has several readings of the theme, take the middle one; its own hype-cycle chart outranks its other scales.
+2. A firm that drew the theme on a hype-cycle chart counts twice. Every other organisation and every person counts once. Our own reading counts once.
 3. The position is the slot where half the votes are reached, counting from the start of the curve. It is never an average: a firm at the peak and a firm on the slope would average out to a trough neither of them described. A tie takes the earlier slot, because saying a story has matured needs more proof than saying it has not.
-4. `range` is the earliest and the latest vote, ours included. `agreement` is `single` when only one firm places the theme; otherwise `agree` (3 slots apart or fewer), `mixed` (4 to 6) or `split` (more).
+4. `range` is where the middle half of the votes fall: the slots where a quarter and three quarters of them are reached, ours included. With 15 sources, some of them critics, the earliest and the latest vote are far apart on every theme and say nothing. `agreement` is `single` when only one source places the theme; otherwise it goes by that range: `agree` (3 slots apart or fewer), `mixed` (4 to 6) or `split` (more).
 
-`scripts/validate_theme_board.py` repeats this sum and refuses a board that differs. To move a theme, bring a new reading. `rationale` says in one or two plain sentences what drove the result and which firm disagrees most.
+`scripts/validate_theme_board.py` repeats this sum and refuses a board that differs. To move a theme, bring a new reading. `rationale` says in one or two plain sentences what drove the result and who disagrees most.
 
-`basis: inference` is for a theme no firm places: the position is our own reading alone and the screen says so. `basis: gartner` is the older form (one Gartner entry copied through `gartner_ref`); it still validates, and new boards do not use it.
+`basis: inference` is for a theme nobody places: the position is our own reading alone and the screen says so. `basis: gartner` is the older form (one Gartner entry copied through `gartner_ref`); it still validates, and new boards do not use it.
 
 ## 7b. The price outlook (in place of the hype cycle)
 
@@ -182,6 +199,6 @@ The Screening panel beside an open Screener theme filters every listed company o
 - **`none_listed`** says in a few words why a row has nobody ("Mostly private companies"). Never fill such a row with a company that is only near it.
 - **`suppliers`** are the second-order names: who sells to the companies that gain. `feeds` says to whom. Leave the list empty rather than stretch it.
 - **`ai_undercuts`** marks a row only where the sources themselves say AI undercuts that kind of business.
-- The numbers are not in the map. The engine joins them from data it already collects: US-listed companies above $2bn, 90 days of news, and the order book and plant figures companies file with the SEC. A missing number is shown as missing and drops nobody.
+- The numbers are not in the map. The engine joins them from data it already collects: US-listed companies above $2bn, 90 days of news, and the order book and plant figures companies file with the SEC. A missing number is shown as missing and drops nobody. News that disagrees with itself inside one week is mixed, and mixed is not a pass.
 - **A company the sources name is always in the screen.** When the board has no row for its sector, the engine gives it one, "<sector>, named by the sources".
 - A company passing every step is a name to look at, not a recommendation.

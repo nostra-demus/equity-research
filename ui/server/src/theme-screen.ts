@@ -5,7 +5,7 @@ import { readRepoJson, readThemeBoard } from './theme-board'
 import type { FilingFacts } from './filing-facts'
 import type { FinvizData } from '../../shared/finviz-data'
 import type { ModelEvent, ModelRow, SignalId } from '../../shared/universe-model'
-import type { AdverseReports } from './universe-events'
+import type { WindowNews } from './universe-events'
 import type { InvestorTheme } from '../../shared/theme-board'
 import type { ScreenCompany, ScreenGroup, ScreenNews, ScreenSide, ThemeScreenRead } from '../../shared/theme-screen'
 
@@ -57,8 +57,8 @@ export function sameCompany(listed: string, provider: string): boolean {
   return within(a, b) || within(b, a)
 }
 
-/** A covered company as the engine holds it. `adverse`: every bad governance or legal report of the news window. */
-export type ScreenRow = ModelRow & { adverse: AdverseReports | null }
+/** A covered company as the engine holds it. `window`: what the whole news window holds behind the newest reports. */
+export type ScreenRow = ModelRow & { window: WindowNews | null }
 /** `failed` is set only when nothing was collected yet and the collector is waiting to try again. */
 export interface ScreenUniverse { rows: ScreenRow[]; news_days: number | null; failed: { retry_at: string | null } | null }
 
@@ -112,11 +112,19 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null): Ma
     // A report whose direction is not known or is mixed is not a clean record: with no red flag beside it, the
     // answer is "not known", never "no red flag".
     const flags = () => {
-      const bad = newest(group.flatMap((r) => r.adverse?.bad ?? []))
-      return bad.length || group.every((r) => r.adverse !== null && !r.adverse.unclear) ? bad : null
+      const bad = newest(group.flatMap((r) => r.window?.bad ?? []))
+      return bad.length || group.every((r) => r.window !== null && !r.window.unclear) ? bad : null
+    }
+    // One results day brings good and bad reports. The newest three can all be one side of it, so the newest report of
+    // every other side is put in with them, and the page can tell a mixed answer from a clean one.
+    const outlook = (): ScreenNews[] | null => {
+      const shown = news('guidance', 'results')
+      if (!shown) return null
+      const sides = newest(group.flatMap((r) => r.window?.outlook ?? [])).filter((n) => !shown.some((s) => s.direction === n.direction))
+      return [...shown, ...sides].sort((a, b) => b.reported_at.localeCompare(a.reported_at))
     }
     const facts: Facts = {
-      ticker: row.ticker, name: row.company, industry, country: t('country'), covered: true, market_cap_musd: cap,
+      ticker: row.ticker, name: row.company, industry, country: t('country'), exchange: t('exchange'), index: t('index'), covered: true, market_cap_musd: cap,
       return_pct: financial ? n('roe') : n('roi'), return_basis: financial ? 'equity' as const : 'capital' as const, gross_margin_pct: n('grossMargin'),
       sales_rank: null, sales_share_pct: null, industry_size: null,
       forward_pe: forward !== null && forward > 0 ? forward : null,
@@ -126,7 +134,7 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null): Ma
       sales_growth_pct: n('salesQoQ'), sales_growth_5y_pct: n('sales5Years'),
       order_book: filings?.companies[row.ticker]?.order_book ?? null, plant: filings?.companies[row.ticker]?.plant ?? null,
       insider_own_pct: n('insiderOwn'), insider_change_pct: n('insiderTrans'), institutions_own_pct: n('instOwn'), price_change_1y_pct: n('perf52w'),
-      contracts: news('contracts'), guidance: news('guidance', 'results'),
+      contracts: news('contracts'), guidance: outlook(),
       red_flags: flags(), capacity: news('capacity'),
       debt_to_equity: n('debtEq'), net_margin_pct: n('netMargin'), price_to_sales: ps,
     }
@@ -203,7 +211,7 @@ export function buildThemeScreen(theme: InvestorTheme, map: ScreenMap, facts: Ma
     if (f) { add(f.ticker, place); continue }
     const listed = uncovered.find((u) => u.ticker === c.ticker && u.name === c.name)
     if (listed) { if (!listed.groups.includes(place)) listed.groups.push(place); continue }
-    uncovered.push({ ticker: c.ticker, name: c.name, industry: null, country: null, groups: [place], named: true, covered: false, ...NOTHING })
+    uncovered.push({ ticker: c.ticker, name: c.name, industry: null, country: null, exchange: c.exchange, index: null, groups: [place], named: true, covered: false, ...NOTHING })
   }
 
   const companies: ScreenCompany[] = [...found].map(([ticker, places]) => {
