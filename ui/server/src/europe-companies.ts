@@ -21,11 +21,11 @@ BWY.L|GB0000904986|Bellway|Residential Construction|BLWYY
 BKG.L|GB00BP0RGD03|Berkeley Group|Residential Construction|BKGFY
 BLND.L|GB0001367019|British Land|REIT - Diversified|BTLCY
 BT-A.L|GB0030913577|BT Group|Telecom Services|BTGOF
-BNZL.L|GB00B0744B38|Bunzl|Food Distribution|BZLFY
+BNZL.L|GB00B0744B38|Bunzl|Industrial Distribution|BZLFY
 BRBY.L|GB0031743007|Burberry|Luxury Goods|BURBY
 CNA.L|GB00B033F229|Centrica|Utilities - Regulated Gas|CPYYY
 CCH.L|CH0198251305|Coca-Cola HBC|Beverages - Non-Alcoholic|CCHGY
-CPG.L|GB00BD6K4575|Compass Group|Restaurants|CMPGY
+CPG.L|GB00BD6K4575|Compass Group|Specialty Business Services|CMPGY
 CTEC.L|GB00BD3VFW73|ConvaTec|Medical Instruments & Supplies|CNVVY
 CRDA.L|GB00BJFFLV09|Croda International|Specialty Chemicals|COIHY
 CCC.L|GB00BV9FP302|Computacenter|Information Technology Services|CTRCY
@@ -90,7 +90,7 @@ WEIR.L|GB0009465807|Weir Group|Farm & Heavy Construction Machinery|WEGRY
 WTB.L|GB00B1KJJ408|Whitbread|Lodging|WTBDY
 AI.PA|FR0000120073|Air Liquide|Specialty Chemicals|AIQUY
 AIR.PA|NL0000235190|Airbus|Aerospace & Defense|EADSY
-ALO.PA|FR0010220475|Alstom|Railroads|ALSMY
+ALO.PA|FR0010220475|Alstom|Specialty Industrial Machinery|ALSMY
 AKE.PA|FR0010313833|Arkema|Specialty Chemicals|ARKAY
 CS.PA|FR0000120628|AXA|Insurance - Diversified|AXAHY
 BNP.PA|FR0000131104|BNP Paribas|Banks - Diversified|BNPQY
@@ -130,7 +130,7 @@ RNO.PA|FR0000131906|Renault|Auto Manufacturers|RNLSY
 RXL.PA|FR0010451203|Rexel|Industrial Distribution|RXEEY
 SAF.PA|FR0000073272|Safran|Aerospace & Defense|SAFRY
 SGO.PA|FR0000125007|Saint-Gobain|Building Products & Equipment|CODYY
-DIM.PA|FR0013154002|Sartorius Stedim|Medical Instruments & Supplies|SRTOY
+DIM.PA|FR0013154002|Sartorius Stedim|Diagnostics & Research|SRTOY
 SU.PA|FR0000121972|Schneider Electric|Electrical Equipment & Parts|SBGSY
 SCR.PA|FR0010411983|SCOR|Insurance - Reinsurance|SCRYY
 GLE.PA|FR0000130809|Societe Generale|Banks - Diversified|SCGLY
@@ -218,7 +218,7 @@ ASM.AS|NL0000334118|ASM International|Semiconductor Equipment & Materials|ASMIY
 ASRNL.AS|NL0011872643|ASR Nederland|Insurance - Diversified|ARNNY
 BESI.AS|NL0012866412|BE Semiconductor|Semiconductor Equipment & Materials|BESIY
 CVC.AS|JE00BRX98089|CVC Capital Partners|Asset Management|
-EXO.AS|NL0012059018|Exor|Conglomerates|EXXRF
+EXO.AS|NL0012059018|Exor|Asset Management|EXXRF
 ENX.PA|NL0006294274|Euronext|Financial Data & Stock Exchanges|ERNXY
 HEIA.AS|NL0000009165|Heineken|Beverages - Brewers|HEINY
 IMCD.AS|NL0010801007|IMCD|Specialty Chemicals|IMCDY
@@ -291,7 +291,7 @@ TRYG.CO|DK0060636678|Tryg|Insurance - Property & Casualty|TGVSY
 VWS.CO|DK0061539921|Vestas|Specialty Industrial Machinery|VWDRY
 ZEAL.CO|DK0060257814|Zealand Pharma|Biotechnology|ZLDPY
 ELISA.HE|FI0009007884|Elisa|Telecom Services|ELMUY
-FORTUM.HE|FI0009007132|Fortum|Utilities - Regulated Electric|FOJCY
+FORTUM.HE|FI0009007132|Fortum|Utilities - Independent Power Producers|FOJCY
 HUH1V.HE|FI0009000459|Huhtamaki|Packaging & Containers|HMKIY
 KESKOB.HE|FI0009000202|Kesko|Grocery Stores|KKOYY
 KNEBV.HE|FI0009013403|Kone|Specialty Industrial Machinery|KNYJY

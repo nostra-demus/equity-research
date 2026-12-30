@@ -10,7 +10,7 @@ import type { ModelEvent, ModelRow, SignalId } from '../../shared/universe-model
 import type { WindowNews } from './universe-events'
 import type { SourceStatusRow } from '../../shared/source-status'
 import type { InvestorTheme } from '../../shared/theme-board'
-import { newsSays, officialFor, type MoreId, type ScreenCompany, type ScreenGroup, type ScreenMore, type ScreenNews, type ScreenNewsRead, type ScreenSide, type ScreenSource, type Sourced, type ThemeScreenRead } from '../../shared/theme-screen'
+import { CLAIM_BY, LINK_KINDS, newsSays, officialFor, type MoreId, type ScreenCompany, type ScreenGroup, type ScreenLink, type ScreenMore, type ScreenNews, type ScreenNewsRead, type ScreenSide, type ScreenSource, type Sourced, type ThemeScreenRead } from '../../shared/theme-screen'
 import { PRICE_YEAR_MS, heldPart, marketSymbol, recentClose, splitIn, type MarketLine, type SecMarket } from './sec-market'
 import { insiderTrades, type InsiderTrades, type SecInsiders } from './sec-insiders'
 
@@ -25,7 +25,14 @@ const MIN_PEERS = 5
 const NEWS_PER_POINT = 3
 
 export interface MapWhere { countries?: string[]; not_countries?: string[]; min_debt_to_equity?: number; max_net_margin?: number; min_price_to_sales?: number }
-export interface MapMembers { industries?: string[]; companies?: { ticker: string; name: string }[]; where?: MapWhere; none_listed?: string }
+/** What a page somebody opened says about a company in a row (THEME_BOARD.md §11). */
+export interface MapLink { verdict: 'shown' | 'partly'; says: string; gap: string; url: string; publisher: string; by: typeof CLAIM_BY[number]; published: string | null; opened: string }
+export interface MapMembers { industries?: string[]
+  /** 'all': being in the industry is the link itself. 'some', or nothing: only part of it fits, and nobody said which. */
+  covers?: 'all' | 'some'
+  /** Companies the industries would bring in that do not belong. */
+  not?: { ticker: string; name: string; why: string; url?: string }[]
+  companies?: { ticker: string; name: string; link?: MapLink }[]; where?: MapWhere; none_listed?: string }
 export interface MapRow extends MapMembers { side: 'beneficiary' | 'harmed'; sub_sector: string; ai_undercuts?: true }
 export interface MapSupplier extends MapMembers { label: string; feeds: string }
 export interface ScreenMap { themes: { theme_id: string; rows: MapRow[]; suppliers: MapSupplier[] }[] }
@@ -37,7 +44,9 @@ export function parseScreenMap(value: unknown): { ok: true; map: ScreenMap } | {
   const words = (x: unknown) => typeof x === 'string' && !!x.trim()
   const list = (x: unknown) => x === undefined || Array.isArray(x) && x.every(words)
   const level = (x: unknown) => x === undefined || typeof x === 'number' && Number.isFinite(x)
-  const members = (m: any) => m && list(m.industries) && (m.companies === undefined || Array.isArray(m.companies) && m.companies.every((c: any) => c && words(c.ticker) && words(c.name)))
+  const page = (l: any) => l === undefined || l && ['shown', 'partly'].includes(l.verdict) && words(l.says) && words(l.gap) && words(l.url) && /^https:\/\//.test(l.url) && words(l.publisher) && CLAIM_BY.includes(l.by) && (l.published === null || words(l.published)) && words(l.opened)
+  const companies = (x: unknown) => x === undefined || Array.isArray(x) && x.every((c: any) => c && words(c.ticker) && words(c.name) && page(c.link))
+  const members = (m: any) => m && list(m.industries) && companies(m.companies) && companies(m.not) && (m.covers === undefined || m.covers === 'all' || m.covers === 'some')
     && (m.none_listed === undefined || words(m.none_listed))
     && (m.where === undefined || m.where && list(m.where.countries) && list(m.where.not_countries) && level(m.where.min_debt_to_equity) && level(m.where.max_net_margin) && level(m.where.min_price_to_sales))
   const errors: string[] = []
@@ -345,7 +354,17 @@ function fits(f: Facts, where: MapWhere | undefined): boolean {
   return true
 }
 
-/** Which companies are in a theme, and in which of its rows. */
+/** What a row asks of its industries, in words that follow "companies with" on the page. */
+function conditionOf(where: MapWhere | undefined, f: Facts): string | null {
+  if (!where) return null
+  const { min_debt_to_equity: debt, max_net_margin: margin, min_price_to_sales: price } = where
+  const words = [...(debt === undefined ? [] : [`debt to equity of ${debt} or more`]), ...(margin === undefined ? [] : [margin === 0 ? 'no profit' : `a net margin of ${margin}% or less`]), ...(price === undefined ? [] : [`a price to sales of ${price} or more`]),
+    ...((where.countries || where.not_countries) && f.country ? [`a home in ${f.country === 'USA' ? 'the US' : f.country}`] : [])]
+  return words.join(' and ') || null
+}
+const pageLink = ({ verdict, says, gap, url, publisher, by, published, opened }: MapLink): ScreenLink => ({ kind: verdict === 'shown' ? 'page' : 'part', says, gap, url, publisher, by, published, opened })
+
+/** Which companies are in a theme, in which of its rows, and what ties each one to that row. */
 export function buildThemeScreen(theme: InvestorTheme, map: ScreenMap, facts: Map<string, Facts>): { groups: ScreenGroup[]; companies: ScreenCompany[] } | null {
   const mapped = map.themes.find((t) => t.theme_id === theme.theme_id)
   if (!mapped) return null
@@ -355,20 +374,35 @@ export function buildThemeScreen(theme: InvestorTheme, map: ScreenMap, facts: Ma
   })
   for (const s of mapped.suppliers) groups.push({ side: 'supplier', sector: null, label: s.label, feeds: s.feeds, industries: s.industries ?? [], members: s })
 
-  const found = new Map<string, Set<number>>()
-  const add = (ticker: string, group: number) => { const set = found.get(ticker) ?? new Set<number>(); set.add(group); found.set(ticker, set) }
+  const found = new Map<string, Map<number, ScreenLink>>()
+  /** Of two reasons to be in a row the stronger one stands. A page that was opened stays under the source that names it. */
+  const add = (ticker: string, group: number, link: ScreenLink) => {
+    const places = found.get(ticker) ?? new Map<number, ScreenLink>(); const old = places.get(group)
+    const strength = (l: ScreenLink) => LINK_KINDS.indexOf(l.kind)
+    if (!old || strength(link) < strength(old)) places.set(group, link.kind === 'named' && old?.url ? { ...link, also: old } : link)
+    found.set(ticker, places)
+  }
+  /** The listed company behind a line of the map, where the ticker still belongs to it. */
+  const listed = ({ ticker, name }: { ticker: string; name: string }) => { const f = facts.get(ticker); return f && sameCompany(name, f.name) ? f : null }
+  // A company picked by hand as harmed must not come back as a winner through its industry, nor the other way round.
+  const picked = (side: ScreenSide) => new Set(groups.flatMap((g) => (g.side === side ? (g.members?.companies ?? []).flatMap((c) => listed(c) ?? []) : [])))
+  const opposite = { beneficiary: picked('harmed'), harmed: picked('beneficiary'), supplier: new Set<Facts>() }
   groups.forEach((g, i) => {
     if (!g.members) return
     const industries = new Set(g.members.industries ?? [])
-    const inside = [...new Set(facts.values())].filter((f) => f.industry && industries.has(f.industry))
-    for (const f of inside) if (fits(f, g.members.where)) add(f.ticker, i)
+    const out = new Set((g.members.not ?? []).flatMap((c) => listed(c) ?? []))
+    const inside = [...new Set(facts.values())].filter((f) => f.industry && industries.has(f.industry) && !out.has(f) && !opposite[g.side].has(f))
+    for (const f of inside) if (fits(f, g.members.where)) {
+      const condition = conditionOf(g.members.where, f)
+      add(f.ticker, i, { kind: g.members.covers === 'all' ? 'industry' : 'unchecked', industry: f.industry!, ...(condition ? { condition } : {}) })
+    }
     // A row about a number that no US-listed company has at the moment is not a row without companies.
     const us = inside.filter((f) => !f.home); const level = g.members.where?.min_debt_to_equity
     for (const [key, of, word] of NEEDS) if (us.length && g.members.where?.[key] !== undefined) {
       if (us.every((f) => f[of] === null)) g.not_known = `US-listed companies not known: no ${word}`
       else if (of === 'debt_to_equity' && us.some((f) => f.long_debt_only && f.debt_to_equity !== null && level !== undefined && f.debt_to_equity < level)) g.not_known = 'US-listed companies by long-term debt alone, so some can be missing'
     }
-    for (const c of g.members.companies ?? []) { const f = facts.get(c.ticker); if (f && sameCompany(c.name, f.name)) add(f.ticker, i) }
+    for (const c of g.members.companies ?? []) { const f = listed(c); if (f) add(f.ticker, i, c.link ? pageLink(c.link) : { kind: 'unchecked' }) }
   })
 
   // Every listed company a source names is in the list, also when our numbers do not cover it (an Indian
@@ -388,24 +422,27 @@ export function buildThemeScreen(theme: InvestorTheme, map: ScreenMap, facts: Ma
     // renamed), its place in this same theme settles it: a second copy without numbers would pass every step.
     const f = isTaiwan(c.exchange) ? taiwan ?? null : known && isUsListing(c.exchange) && (sameCompany(c.name, known.name) || firstWord(c.name) === firstWord(known.name) || found.has(known.ticker)) ? known : null
     if (f) named.add(f.ticker)
+    // A board may list a company nobody named, as one of its industry's largest. That is our own reasoning, not a source.
+    const link: ScreenLink = c.source_refs.length ? { kind: 'named', says: c.note, source_refs: c.source_refs } : { kind: 'unchecked' }
     if (place < 0) {
       // The sources name a company in a sector the board has no row for. It keeps the place another row gave it;
       // with none, it gets a row that says where it came from.
-      if (f && [...found.get(f.ticker) ?? []].some((i) => groups[i].side === side)) continue
+      const has = f ? [...found.get(f.ticker)?.keys() ?? []].filter((i) => groups[i].side === side) : []
+      if (f && has.length) { for (const i of has) add(f.ticker, i, link); continue }
       place = groups.push({ side, sector, label: sector ? `${sector}, named by the sources` : 'Named by the sources', industries: [] }) - 1
     }
-    if (f) { add(f.ticker, place); continue }
-    const listed = uncovered.find((u) => u.ticker === c.ticker && u.name === c.name)
-    if (listed) { if (!listed.groups.includes(place)) listed.groups.push(place); continue }
-    uncovered.push({ ticker: c.ticker, name: c.name, industry: null, country: null, exchange: c.exchange, groups: [place], named: true, covered: false, ...NOTHING })
+    if (f) { add(f.ticker, place, link); continue }
+    const before = uncovered.find((u) => u.ticker === c.ticker && u.name === c.name)
+    if (before) { if (!before.groups.includes(place)) { before.groups.push(place); before.links![place] = link } continue }
+    uncovered.push({ ticker: c.ticker, name: c.name, industry: null, country: null, exchange: c.exchange, groups: [place], links: { [place]: link }, named: true, covered: false, ...NOTHING })
   }
 
   const companies: ScreenCompany[] = [...found].map(([ticker, places]) => {
     const { debt_to_equity: _d, long_debt_only: _l, home: _h, net_margin_pct: _n, price_to_sales: _p, ...f } = facts.get(ticker)!
-    const list = [...places].sort((a, b) => a - b)
+    const list = [...places.keys()].sort((a, b) => a - b)
     // The same sources that say AI undercuts a kind of business also say which companies in it are safe.
     const ai = list.some((i) => groups[i].ai) && !list.some((i) => groups[i].side === 'beneficiary')
-    return { ...f, groups: list, named: named.has(ticker), ai_undercut: ai }
+    return { ...f, groups: list, links: Object.fromEntries(places), named: named.has(ticker), ai_undercut: ai }
   })
   companies.push(...uncovered)
   companies.sort((a, b) => (b.market_cap_musd ?? -1) - (a.market_cap_musd ?? -1) || a.name.localeCompare(b.name))

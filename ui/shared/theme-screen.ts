@@ -67,6 +67,35 @@ export interface ScreenMore { from: SourceId; by?: Partial<Record<MoreId, Source
 /** The source behind `other`. */
 export const otherSource = (key: Sourced, from: SourceId): SourceId => (from === 'finviz' ? officialFor(key) : 'finviz')
 
+/** What ties a company to a row of the theme, the strongest first. `named`: a source of the theme names it. `page`: a page
+ *  somebody opened shows it. `part`: it shows some of it. `industry`: the row means the whole industry, so nobody looked at
+ *  this company alone. `unchecked`: nobody has looked. A gap, never a finding against the company. */
+export const LINK_KINDS = ['named', 'page', 'part', 'industry', 'unchecked'] as const
+export type LinkKind = typeof LINK_KINDS[number]
+/** Whose claim the page is. */
+export const CLAIM_BY = ['company', 'filing', 'official', 'press'] as const
+export interface ScreenLink {
+  kind: LinkKind
+  /** `named`: the board's note on the company. `page` and `part`: what the page says. */
+  says?: string
+  /** What the page does not show. */
+  gap?: string
+  url?: string
+  publisher?: string
+  by?: typeof CLAIM_BY[number]
+  /** null: the page gives no date. */
+  published?: string | null
+  opened?: string
+  /** `named`: the sources on the board, by their id. */
+  source_refs?: string[]
+  /** The industry that brought it in. Not on a company somebody picked by hand. */
+  industry?: string
+  /** What the row asks of that industry, in words: "debt to equity of 2 or more". */
+  condition?: string
+  /** `named`: the page that was also opened for it. */
+  also?: ScreenLink
+}
+
 export interface ScreenCompany {
   ticker: string
   name: string
@@ -78,6 +107,8 @@ export interface ScreenCompany {
   american?: true
   /** Places in `groups` this company belongs to. Never empty. */
   groups: number[]
+  /** What ties it to each of those places. Absent from an older engine, and read with `readLink` only. */
+  links?: Partial<Record<number, ScreenLink>>
   /** A source on the board names this company. */
   named: boolean
   /** False: a source names it, but it is outside the list our numbers cover. Every number is then null. */
@@ -156,6 +187,20 @@ export type ThemeScreenRead =
   | { state: 'unavailable'; retry_at: string | null }
   | { state: 'unmapped' }
   | { state: 'invalid'; errors: string[] }
+
+/** A link as this page knows it, or null. What a newer engine calls by another name is left out here instead of taking the
+ *  whole screen away, and an address that is not a web page never becomes a link. */
+export function readLink(value: unknown): ScreenLink | null {
+  const v = value as Record<string, unknown> | null | undefined
+  if (!v || typeof v !== 'object' || !(LINK_KINDS as readonly unknown[]).includes(v.kind)) return null
+  const words = (key: string) => (typeof v[key] === 'string' && v[key] ? { [key]: v[key] } : {})
+  const also = readLink(v.also)
+  return {
+    kind: v.kind as LinkKind, ...words('says'), ...words('gap'), ...words('publisher'), ...words('opened'), ...words('industry'), ...words('condition'),
+    ...(link(v.url) ? { url: v.url as string } : {}), ...((CLAIM_BY as readonly unknown[]).includes(v.by) ? { by: v.by as ScreenLink['by'] } : {}),
+    ...(textOrNull(v.published) ? { published: v.published as string | null } : {}), ...(Array.isArray(v.source_refs) ? { source_refs: v.source_refs.filter(text) as string[] } : {}), ...(also ? { also } : {}),
+  }
+}
 
 const num = (v: unknown) => v === null || typeof v === 'number' && Number.isFinite(v)
 const text = (v: unknown) => typeof v === 'string'

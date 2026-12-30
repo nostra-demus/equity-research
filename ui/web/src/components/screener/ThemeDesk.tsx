@@ -343,7 +343,7 @@ function Desk({ swarmId, title, voices, board, trusted, refreshCommand, screenin
           <div className="tdesk__notice" role="status"><h2>The board has no themes</h2><p>{board.method}</p></div>
         )}
       </div>
-      {screening && theme && <ScreenPanel swarmId={swarmId} theme={theme} />}
+      {screening && theme && <ScreenPanel swarmId={swarmId} theme={theme} sources={board.sources} />}
     </div>
   )
 }
