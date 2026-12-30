@@ -1,5 +1,6 @@
 import type { FastifyInstance } from 'fastify'
 import { REPO_ROOT } from './config'
+import { barsPrograms } from './news/sources/approved-domains'
 import { swarmById } from './swarms'
 import { readRepoJson, readThemeBoard } from './theme-board'
 import type { FilingFacts } from './filing-facts'
@@ -7,6 +8,7 @@ import type { SourceStatus } from './source-store'
 import type { FinvizData } from '../../shared/finviz-data'
 import type { ModelEvent, ModelRow, SignalId } from '../../shared/universe-model'
 import type { WindowNews } from './universe-events'
+import type { SourceStatusRow } from '../../shared/source-status'
 import type { InvestorTheme } from '../../shared/theme-board'
 import { newsSays, officialFor, type MoreId, type ScreenCompany, type ScreenGroup, type ScreenMore, type ScreenNews, type ScreenNewsRead, type ScreenSide, type ScreenSource, type Sourced, type ThemeScreenRead } from '../../shared/theme-screen'
 import { PRICE_YEAR_MS, heldPart, marketSymbol, recentClose, splitIn, type MarketLine, type SecMarket } from './sec-market'
@@ -437,12 +439,22 @@ const SLOW_MS = 10_000
 /** Older than this, a list cannot say that nothing bad was reported. Its numbers carry their own dates and stand. */
 const NEWS_GOOD_MS = 5 * 60_000
 
+const NEWS_ROW: Record<ScreenNewsRead['state'], Pick<SourceStatusRow, 'state' | 'reason'>> = {
+  read: { state: 'current' }, reading: { state: 'running' }, failed: { state: 'failed' }, old: { state: 'stale', reason: 'No new report for two days.' },
+}
+const newsRow = (news: ScreenNewsRead): SourceStatusRow => ({ id: 'news', name: 'Company news (our own news archive)', ...NEWS_ROW[news.state], ...(news.newest ? { data_as_of: news.newest } : {}) })
+/** What it alone had. Said in the list, so that nobody takes a filter without numbers for one that found nothing. */
+const FINVIZ_ROW: SourceStatusRow = { id: 'finviz', name: 'Finviz', url: barsPrograms('finviz.com')!, state: 'not_used',
+  reason: 'Its rules bar programs, so nothing is asked there. Forecasts for next year, price targets, short interest, insider holdings and the distance from the high have no other source here yet.' }
+
 export function registerThemeScreen(app: FastifyInstance, deps: {
   universe: () => Promise<ScreenUniverse>
   filings: () => Promise<FilingFacts | null>
   market?: () => Promise<SecMarket | null>
   /** The markets read at home, by name: the companies of each (none: not read yet) and how its reading goes. */
   home?: Record<string, { read: () => Promise<{ companies: HomeCompany[] } | null>; status?: () => SourceStatus }>
+  /** One row for every source behind the numbers, as the readers tell it. */
+  sources?: () => SourceStatusRow[]
   repoRoot?: string
   /** How long a reader waits for a new list while there is an older one, in milliseconds. */
   patience?: number
@@ -473,6 +485,11 @@ export function registerThemeScreen(app: FastifyInstance, deps: {
     await Promise.race([pending, new Promise<void>((resolve) => { timer = setTimeout(resolve, deps.patience ?? PATIENCE_MS) })])
     clearTimeout(timer)
   }
+  // Where the numbers come from and how each source does, also while there is no list of companies yet.
+  app.get<{ Querystring: { swarm?: string } }>('/api/swarm/theme-screen/sources', { config: { rateLimit: { max: 120, timeWindow: '1 minute' } } }, async (req, reply) => {
+    if (!(req.query.swarm ? swarmById(req.query.swarm) : undefined)?.themeBoard?.screen) return reply.code(404).send({ error: 'no company screen declared for this swarm' })
+    return { rows: [...deps.sources?.() ?? [], ...(kept ? [newsRow(kept.news)] : []), ...(kept?.scope.stopped ? [FINVIZ_ROW] : [])] }
+  })
   app.get<{ Querystring: { swarm?: string; theme?: string } }>('/api/swarm/theme-screen', { config: { rateLimit: { max: 240, timeWindow: '1 minute' } } }, async (req, reply) => {
     const swarm = req.query.swarm ? swarmById(req.query.swarm) : undefined
     if (!swarm?.themeBoard?.screen) return reply.code(404).send({ error: 'no company screen declared for this swarm' })

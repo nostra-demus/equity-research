@@ -16,6 +16,7 @@ import path from 'node:path'
 import { EUROPE, europeCompanies } from '../src/europe-facts'
 import type { InDollars } from '../src/fed-rates'
 import type { SourceStatus } from '../src/source-store'
+import { isSourceStatusRow } from '../../shared/source-status'
 import { fileURLToPath } from 'node:url'
 import Fastify from 'fastify'
 import { buildThemeScreen, companyFacts, parseScreenMap, registerThemeScreen, sameCompany, undercutBy, undercutTickers, type HomeCompany, type ScreenMap, type ScreenRow, type ScreenUniverse } from '../src/theme-screen'
@@ -381,7 +382,8 @@ try {
   const app = Fastify()
   const alone = { ticker: '2317.TW', name: 'Hon Hai', industry: 'Copper', country: 'Taiwan', exchange: 'TWSE', sources: {}, market_cap_musd: 97_000 } as unknown as HomeCompany
   let trouble: 'slow' | 'fails' | null = null
-  registerThemeScreen(app, { repoRoot: root, patience: 50, universe: async () => { reads++; if (trouble === 'fails') throw new Error('disk'); if (trouble === 'slow') await new Promise((resolve) => { setTimeout(resolve, 400) }); return { rows, news: archive, failed } }, filings: async () => null, home: { Taiwan: { read: async () => ({ companies: [alone] }) }, Japan: { read: async () => null } } })
+  const reader = { id: 'sec-market:prices', name: 'US share prices (SEC)', state: 'current' as const, companies: 5_900, data_as_of: '2026-12-14' }
+  registerThemeScreen(app, { repoRoot: root, patience: 50, universe: async () => { reads++; if (trouble === 'fails') throw new Error('disk'); if (trouble === 'slow') await new Promise((resolve) => { setTimeout(resolve, 400) }); return { rows, news: archive, failed, closed: true } }, filings: async () => null, sources: () => [reader], home: { Taiwan: { read: async () => ({ companies: [alone] }) }, Japan: { read: async () => null } } })
   const ask = async (query: string) => { const r = await app.inject({ url: `/api/swarm/theme-screen?${query}` }); return { status: r.statusCode, body: r.json() } }
   const here = `swarm=screener&theme=${first.theme_id}`
   assert.equal((await ask(`swarm=commodity&theme=${first.theme_id}`)).status, 404, 'a swarm that maps no companies has no screen')
@@ -390,6 +392,9 @@ try {
   put('screener/themes/screen_map.json', '{ not json')
   assert.equal((await ask(here)).body.state, 'invalid')
   put('screener/themes/screen_map.json', good)
+  // The sources tell how they do before there is a list. The news and what nothing reads any more follow with it.
+  const sources = async (swarm = 'screener') => { const r = await app.inject({ url: `/api/swarm/theme-screen/sources?swarm=${swarm}` }); return r.statusCode === 200 ? r.json().rows : r.statusCode }
+  assert.deepEqual([await sources(), await sources('commodity')], [[reader], 404])
   assert.deepEqual((await ask(here)).body, { state: 'loading' }, 'no company collected yet is not an empty theme, and Taiwan alone is not the list')
   failed = { retry_at: AT }
   assert.deepEqual((await ask(here)).body, { state: 'unavailable', retry_at: AT }, 'a collection that failed is not still loading'); assert.ok(isThemeScreenRead((await ask(here)).body))
@@ -402,6 +407,7 @@ try {
   assert.equal(reads, before + 1, 'readers at the same moment share one join')
   assert.deepEqual(ok.body.scope.home, [{ market: 'Taiwan', companies: 1 }, { market: 'Japan', companies: null }], 'a market not read yet is said to be missing')
   assert.equal(ok.body.scope.newest, AT); assert.deepEqual(ok.body.news, archive); assert.deepEqual(ok.body.undercut_by, []); assert.equal(ok.body.companies.find((c: any) => c.ticker === 'FCX').groups.length, first.sectors.length)
+  const told = await sources(); assert.ok(told.every(isSourceStatusRow)); assert.deepEqual(told.map((r: any) => [r.id, r.state, r.data_as_of]), [['sec-market:prices', 'current', '2026-12-14'], ['news', 'current', archive.newest], ['finviz', 'not_used', undefined]])
   // A new list that is slow or fails leaves the last one on screen, and the reader waits a moment at most.
   const clock = Date.now; const warn = console.warn; const said: string[] = []; console.warn = (text: string) => { said.push(text) }
   try {
@@ -437,7 +443,7 @@ try {
     { EUR: { on: () => 1.1, over: () => 1.1 } as unknown as InDollars }, Date.parse(AT), listed)
     put('screener/themes/screen_map.json', { ...good, themes: [{ ...good.themes[0], rows: good.themes[0].rows.map((r: any) => ({ ...r, industries: [listed[0].industry] })) }] })
     const whole = Fastify(); let read: { companies: HomeCompany[] } | null = { companies: [] }
-    let status: SourceStatus = { state: 'failed', step: null, since: AT, read_at: null, whole: false, error: 'HTTP 503', retry_at: AT, every_hours: 24, holds: null }
+    let status: SourceStatus = { state: 'failed', step: null, since: AT, read_at: null, whole: false, error: 'HTTP 503', retry_at: AT, every_hours: 24 }
     registerThemeScreen(whole, { repoRoot: root, universe: async () => ({ rows, news: archive, failed: null }), filings: async () => null, home: { Europe: { read: async () => read, status: () => status } } })
     const see = async () => (await whole.inject({ url: `/api/swarm/theme-screen?${here}` })).json()
     const without = await see(); assert.deepEqual([without.scope.home, without.companies.filter((c: any) => c.ticker === 'SU.PA')], [[{ market: 'Europe', companies: null, reading: { step: null, failed: true, retry_at: AT } }], []], 'nobody from a market that is not read yet')

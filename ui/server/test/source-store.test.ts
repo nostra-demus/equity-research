@@ -39,13 +39,13 @@ const warn = console.warn; console.warn = () => {}
 // Cut off twice in one start (a file is asked for twice), then once more after a restart: every try goes on.
 limit = 100_000
 const first = await run()
-assert.equal(first.state, 'failed'); assert.ok(first.error); assert.equal(first.holds, null)
+assert.equal(first.state, 'failed'); assert.ok(first.error)
 assert.equal(asked[0].range, undefined)
 assert.equal(asked[1].range, 'bytes=100000-', 'the second try goes on')
 limit = Infinity; asked.length = 0
 const second = await run()
 assert.deepEqual(asked.map((a) => a.sent), [200_000], 'one request, for the rest only')
-assert.deepEqual([second.state, second.step, second.error, second.holds?.companies], ['read', null, null, data.length])
+assert.deepEqual([second.state, second.step, second.error], ['read', null, null])
 assert.equal(parts(), 0, 'nothing is left behind')
 
 // Another file under the same address starts from the beginning, and so does one from a server that sends no parts.
@@ -96,14 +96,25 @@ fs.rmSync(file, { force: true })
 let clock = Date.now(); let fails = false
 const slow = () => createSourceStore<Facts>(file, {
   every: 86_400_000, retry: 3_600_000, valid: (v): v is Facts => !!(v as Facts)?.retrieved_at, size: (f) => f.bytes,
-  collect: async (_source, now, _last, keep) => { await keep({ retrieved_at: '', bytes: 80 }); if (fails) throw new Error('HTTP 503'); return { retrieved_at: new Date(now).toISOString(), bytes: 100 } },
+  parts: { prices: { name: 'Prices', url: 'https://a.test', of: 120, days: (f) => [...Array(f.bytes).fill('2026-12-11'), '2026-12-14', undefined], left_out: () => ['no price', 'under $2bn', 'no price'] }, funds: { name: 'Funds', url: 'https://b.test', days: () => [undefined] } },
+  collect: async (source, now, _last, keep) => { source.step('the large file'); await keep({ retrieved_at: '', bytes: 80 }); if (fails) throw new Error('HTTP 503'); return { retrieved_at: new Date(now).toISOString(), bytes: 100 } },
 }, { wait: async () => {}, now: () => clock })
-const long = slow(); await long.read(); await long.settled(); assert.deepEqual([long.status().state, long.status().whole], ['read', true])
+const long = slow()
+const said = () => long.rows().map((r) => [r.state, r.reason, r.companies, r.data_as_of])
+assert.deepEqual(long.rows()[0], { id: 'facts:prices', name: 'Prices', url: 'https://a.test', of: 120, state: 'not_tried' }, 'nobody has asked yet')
+await long.read(); assert.deepEqual(said(), [['running', 'The large file.', undefined, undefined], ['running', 'The large file.', undefined, undefined]])
+await long.settled(); assert.deepEqual([long.status().state, long.status().whole], ['read', true])
+const began = new Date(clock).toISOString()
+assert.deepEqual(long.rows()[0], { id: 'facts:prices', name: 'Prices', url: 'https://a.test', companies: 101, of: 120, state: 'current', reason: 'Left out: no price 2, under $2bn 1.', last_try: began, last_success: began, data_as_of: '2026-12-14', next_run: new Date(clock + 86_400_000).toISOString() })
+assert.deepEqual([said()[1], long.rows()[1].of], [['nothing_recent', undefined, 0, undefined], undefined], 'read, and nobody has the number: not up to date')
 fails = true; clock += 25 * 3_600_000; await long.read(); assert.deepEqual([long.status().state, long.status().whole], ['reading', true], 'a day later, with all there')
-await long.settled(); assert.deepEqual([long.status().state, long.status().holds?.companies, long.status().whole], ['failed', 80, false])
+await long.settled(); assert.deepEqual([long.status().state, long.status().whole], ['failed', false])
+assert.deepEqual(said(), [['stale', 'HTTP 503. Left out: no price 2, under $2bn 1.', 81, '2026-12-14'], ['failed', 'HTTP 503.', undefined, undefined]], 'what is there stays, with its own day and why it is not newer')
+assert.deepEqual([long.rows()[0].last_try, long.rows()[0].last_success], [new Date(clock).toISOString(), began], 'the last try is not the last that worked')
 clock += 11 * 60_000; await long.read(); assert.deepEqual([long.status().state, long.status().whole], ['reading', false]); await long.close()
 const held = slow(); await held.close(); await held.read() // a start that may not read yet, as while an update waits
 assert.deepEqual([held.status().state, held.status().whole, !!held.status().read_at], ['waiting', false, true])
+assert.deepEqual([held.rows()[0].state, held.rows()[0].reason], ['part', 'Not read to the end yet. Left out: no price 2, under $2bn 1.'])
 console.warn = warn
 server.close(); fs.rmSync(dir, { recursive: true, force: true })
 console.log('source-store.test.ts: all checks passed')

@@ -2,7 +2,7 @@ import { EUROPE_COMPANIES } from './europe-companies'
 import { DOLLAR, inDollars, type InDollars } from './fed-rates'
 import { moduleWorker } from './module-worker'
 import { CLOSES_PAGE, closeFiles, marketSymbol, readCloses, secDate, splitIn, zipLinks, type Close, type Share } from './sec-market'
-import { createSourceStore, fetchSecText, type Source, type SourceDeps, type SourceHolds } from './source-store'
+import { createSourceStore, fetchSecText, type Source, type SourceDeps } from './source-store'
 import { fetchText } from './taiwan-facts'
 import type { HomeCompany } from './theme-screen'
 import type { MoreId, ScreenMore, ScreenSource } from '../../shared/theme-screen'
@@ -309,13 +309,13 @@ async function collect(source: Source, now: number, last: EuropeFacts | null, ke
   const { held, certificates, accounts } = structuredClone<Parts>(last ? { held: last.held, certificates: last.certificates, accounts: last.accounts } : { held: { sets: [], shares: {} }, certificates: { files: [], closes: {} }, accounts: {} })
   const facts = (): EuropeFacts => ({ version: 1, retrieved_at: new Date(now).toISOString(), held, certificates, accounts, ...europeCompanies({ held, certificates, accounts }, rates, now) })
   /** One source's bad moment does not cost the others: what was read of it before stays, with its own dates. */
-  const part = async (name: string, read: () => Promise<void>) => {
+  const part = async (id: 'prices' | 'reports', name: string, read: () => Promise<void>) => {
     try { await read() }
-    catch (error) { source.check(); source.missed(`${name} not read: ${error instanceof Error ? error.message : String(error)}`) }
+    catch (error) { source.check(); source.missed(`${name} not read: ${error instanceof Error ? error.message : String(error)}`, id) }
   }
 
   // The fund reports: half a gigabyte a quarter, each read once.
-  await part('fund reports', async () => {
+  await part('prices', 'fund reports', async () => {
     const sets = holdingSets(await source.text(FUND_HOLDINGS_PAGE)).slice(-FIRST_SETS)
     if (!sets.length) throw new Error('the SEC page lists no file.')
     const wanted = new Set(EUROPE.map((c) => c.isin))
@@ -334,7 +334,7 @@ async function collect(source: Source, now: number, last: EuropeFacts | null, ke
   if (!held.sets.length) throw new Error('no fund report was read.')
 
   // The certificates' closes, from the funds' last days on.
-  await part('certificate prices', async () => {
+  await part('prices', 'certificate prices', async () => {
     const wanted = new Set(EUROPE.flatMap((c) => (c.us ? [marketSymbol(c.us)] : [])))
     const oldest = Object.values(held.shares).map((s) => s.prices.at(-1)![0]).sort()[0]
     if (!oldest) return
@@ -356,7 +356,7 @@ async function collect(source: Source, now: number, last: EuropeFacts | null, ke
   })
 
   // The yearly reports of the companies that have a price. Each is read once.
-  await part('yearly reports', async () => {
+  await part('reports', 'yearly reports', async () => {
     const year = new Date(now).getUTCFullYear()
     const indexes: unknown[] = []
     source.step('list of yearly reports')
@@ -382,21 +382,19 @@ async function collect(source: Source, now: number, last: EuropeFacts | null, ke
         if (++away >= AWAY) throw new Error(`${why} ${read} of ${due.length} read.`)
       }
     }
-    if (failed.length) source.missed(`${failed.length} of ${due.length} yearly reports not read: ${failed.join(', ')}.`)
+    if (failed.length) source.missed(`${failed.length} of ${due.length} yearly reports not read: ${failed.join(', ')}.`, 'reports')
   })
   const value = facts()
   if (!value.companies.length) throw new Error('no company has both a price and a yearly report.')
   return value
 }
 
-function holds({ companies, left_out }: EuropeFacts): SourceHolds {
-  const why: Record<string, number> = {}
-  for (const reason of Object.values(left_out)) why[reason] = (why[reason] ?? 0) + 1
-  const span = (days: (string | undefined)[]): [string, string] => { const s = days.flatMap((d) => d ?? []).sort(); return [s[0], s.at(-1)!] }
-  return { companies: companies.length, of: EUROPE.length, left_out: why, days: companies.length ? { prices: span(companies.map((c) => c.sources.size?.at)), reports: span(companies.map((c) => c.filing?.end)) } : {} }
-}
 const hosted = (url: string) => /(^|\.)sec\.gov$/.test(new URL(url).hostname)
-export const createEuropeFacts = (file: string, deps: SourceDeps = {}) => createSourceStore<EuropeFacts>(file, { every: DAY_MS, retry: RETRY_MS, valid, size: (f) => f.companies.length, holds, collect }, {
+export const createEuropeFacts = (file: string, deps: SourceDeps = {}) => createSourceStore<EuropeFacts>(file, { every: DAY_MS, retry: RETRY_MS, valid, size: (f) => f.companies.length, collect,
+  parts: {
+    prices: { name: 'Europe: share prices (from US fund reports at the SEC)', url: FUND_HOLDINGS_PAGE, of: EUROPE.length, days: (f) => f.companies.map((c) => c.sources.size?.at) },
+    reports: { name: 'Europe: yearly reports (filings.xbrl.org)', url: FILINGS, of: EUROPE.length, days: (f) => f.companies.map((c) => c.filing?.end), left_out: (f) => Object.values(f.left_out) },
+  } }, {
   fetchText: (url, closing) => (hosted(url) ? fetchSecText(url, closing) : fetchText(url, closing, MAX_BYTES, SECONDS)),
   // The index of a new year is not there on its first days.
   fetchJson: (url, closing) => fetchText(url, closing, MAX_BYTES, SECONDS).then((text) => JSON.parse(text), (error) => { if (/HTTP 404/.test(String(error))) return null; throw error }),

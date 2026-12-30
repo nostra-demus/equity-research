@@ -94,6 +94,8 @@ const inQuarter = (q: Quarter) => `CY${q.year}Q${q.quarter}`
 type Taxonomy = 'us-gaap' | 'ifrs-full' | 'dei'
 export const frameUrl = (tag: string, period: string, unit = 'USD', taxonomy: Taxonomy = 'us-gaap') => `https://data.sec.gov/api/xbrl/frames/${taxonomy}/${tag}/${unit}/${period}.json`
 /** Which company files under which number, its tickers, and the exchange each one trades on. */
+/** Where the SEC explains these files, for a reader who wants to look. */
+const SEC_FRAMES_PAGE = 'https://www.sec.gov/search-filings/edgar-application-programming-interfaces'
 export const SEC_TICKERS_URL = 'https://www.sec.gov/files/company_tickers_exchange.json'
 
 export type Fact = { val: number; start: string | null; end: string; accn: string }
@@ -321,6 +323,7 @@ async function collect(sec: Source, now: number): Promise<FilingFacts> {
 }
 export const createFilingFacts = (file: string, deps: SourceDeps = {}) => createSourceStore<FilingFacts>(file, {
   every: DAY_MS, retry: RETRY_MS, valid: isFilingFacts, outdated: (f) => f.version < 3, size: (f) => Object.values(f.companies).filter((c) => c.accounts).length, collect,
+  parts: { accounts: { name: 'US quarterly and yearly reports (SEC)', url: SEC_FRAMES_PAGE, days: (f) => Object.values(f.companies).map((c) => c.accounts?.end) } },
 }, deps)
 
 // A foreign company listed in the US files once a year, under the international rules or the American ones, and in its own
@@ -343,6 +346,7 @@ async function collectForeign(sec: Source, now: number): Promise<FilingFacts> {
 }
 export const createForeignFilings = (file: string, deps: SourceDeps = {}) => createSourceStore<FilingFacts>(file, {
   every: 7 * DAY_MS, retry: 6 * RETRY_MS, valid: isFilingFacts, size: (f) => Object.keys(f.companies).length, collect: collectForeign,
+  parts: { reports: { name: 'Yearly reports of foreign companies listed in the US (SEC)', url: SEC_FRAMES_PAGE, days: (f) => Object.values(f.companies).map((c) => c.order_book?.end ?? c.plant?.end) } },
 }, deps)
 /** One set of facts from both. What a company files in dollars every quarter goes before what it files once a year. */
 export function withForeign(home: FilingFacts | null, foreign: FilingFacts | null): FilingFacts | null {
