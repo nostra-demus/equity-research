@@ -1,9 +1,9 @@
 {
   "idea_id": "IDEA-5dc59772f97e",
-  "idea_version": "IDEAV-e70ce3d58e6aecfd",
-  "idea_version_started_at": "2026-12-30T04:26:17Z",
+  "idea_version": "IDEAV-df259dc0869eb835",
+  "idea_version_started_at": "2026-12-30T17:39:24Z",
   "ticker": "COIN",
-  "company": "Coinbase Global",
+  "company": "Coinbase Global, Inc.",
   "exchange": "NASDAQ",
   "ticker_verified": true,
   "listing_verified": true,
@@ -11,15 +11,15 @@
   "listing_verification_source": "yahoo_symbol_directory",
   "direction": "short",
   "pair_with": null,
-  "reason": "An explicit 87.5 million dollar loss from a cyber exploit directly hits net income and erodes customer trust in platform security.",
-  "why_now": "Confirmed on December 30, 2026, following the Christmas Day exploit.",
-  "conviction": 70,
+  "reason": "The company confirmed an $87.5 million loss from a Christmas Day hack, which directly impacts quarterly earnings and raises concerns regarding security protocols.",
+  "why_now": "The confirmation of the specific loss amount and the attribution to a Solana bug occurred on December 30, 2026.",
+  "conviction": 60,
   "conviction_basis": "pre_edge_proxy",
-  "trade_score": 65,
+  "trade_score": 67,
   "trade_score_basis": "event_driven_v3",
   "trade_score_breakdown": {
     "evidence": 14,
-    "impact": 19,
+    "impact": 21,
     "specificity": 15,
     "timing": 10,
     "expression": 7,
@@ -47,17 +47,17 @@
   "origin_type": "wire",
   "source_themes": [],
   "source_event_ids": [
-    "EVT-6455a53a1769"
+    "EVT-a3e800874b95"
   ],
-  "primary_source_event_id": "EVT-6455a53a1769",
+  "primary_source_event_id": "EVT-a3e800874b95",
   "source_headlines": [
-    "Coinbase confirms $87.5M loss from Christmas Day exploit"
+    "Coinbase Confirms Christmas Day Hack Cost It $87.5 Million, Blames It on Solana Bug"
   ],
-  "source_headline": "Coinbase confirms $87.5M loss from Christmas Day exploit",
-  "source_url": "https://cointelegraph.com/news/coinbase-confirms-875m-loss-from-christmas-day-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-  "source_name": "Cointelegraph",
-  "materiality_max": 92,
-  "newest_source_at": "2026-12-30T03:58:16Z",
+  "source_headline": "Coinbase Confirms Christmas Day Hack Cost It $87.5 Million, Blames It on Solana Bug",
+  "source_url": "https://decrypt.co/385809/coinbase-hack-cost-87-5-million-solana-bug",
+  "source_name": "Decrypt — Crypto News",
+  "materiality_max": 100,
+  "newest_source_at": "2026-12-30T16:36:58Z",
   "prior_coverage": {
     "has_run": false,
     "latest_run": null,
@@ -65,8 +65,8 @@
     "data_pool_present": false
   },
   "surfaced_at": "2026-12-30T04:26:17Z",
-  "updated_at": "2026-12-30T04:26:17Z",
-  "decay_at": "2026-12-31T15:58:16Z",
+  "updated_at": "2026-12-30T17:39:24Z",
+  "decay_at": "2027-01-01T04:36:58Z",
   "status": "live",
   "promoted_signal_id": null
 }
