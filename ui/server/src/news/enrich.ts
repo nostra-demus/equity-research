@@ -658,8 +658,9 @@ function loadCache(stateDir: string, onReadFailure?: () => void): Record<string,
 function saveCache(stateDir: string, cache: Record<string, EventEnrichment>): void {
   try {
     fs.mkdirSync(stateDir, { recursive: true })
-    // bound growth — keep the 400 most recent
-    const entries = Object.entries(cache).sort((a, b) => String(b[1].fetched_at).localeCompare(String(a[1].fetched_at))).slice(0, 400)
+    // bound growth — keep the 400 most recent, and what can never be read again (no more of those are added)
+    const lasting = (e: EventEnrichment) => { try { return e.read_from?.kind === 'filing_doc' && !!barsPrograms(new URL(e.read_from.url!).hostname) } catch { return false } }
+    const entries = Object.entries(cache).sort((a, b) => String(b[1].fetched_at).localeCompare(String(a[1].fetched_at))).filter(([, e], i) => i < 400 || lasting(e))
     const json = JSON.stringify(Object.fromEntries(entries))
     const main = path.join(stateDir, CACHE_FILE)
     // BACKUP: copy the current good file aside BEFORE overwriting, so a crash mid-write leaves a recoverable
@@ -1262,6 +1263,9 @@ export async function enrichEvent(input: EnrichInput, deps: EnrichDeps): Promise
   const result: EventEnrichment = { event_id: input.event_id, ok: true, fetched_at: nowIso, prior_coverage, related }
 
   const host = url ? (() => { try { return new URL(url).hostname.toLowerCase() } catch { return '' } })() : ''
+  // Read before we knew its site forbids programs: that text can't be read again, so it stays instead of making
+  // way for a bare headline when its 12 hours are up.
+  if (hit && barsPrograms(host) && isEnrichmentComplete(hit) && hit.read_from?.kind === 'filing_doc') return { ...hit, prior_coverage, related }
   // classify once: a regulatory/exchange filing's meaning lives in the headline (its body is a PDF/
   // attachment), so we never try to "read" it — we synthesize the story from what we hold (story-floor.ts).
   const filingInput = { headline, headline_en: headlineEn, url, snippet, input_nature: inputNature, source_tier: sourceTier, source_name: sourceName, domain: host, companies }
@@ -1288,7 +1292,7 @@ export async function enrichEvent(input: EnrichInput, deps: EnrichDeps): Promise
 
   // FILING DOCUMENT first: when the event links to the disclosure itself (a direct PDF), read THAT. The
   // document is the primary source (§4). An exchange that forbids programs is never asked: its filings keep
-  // the headline and the lede the wire already holds.
+  // the headline and the lede its own feed brought.
   const docRef = resolveFilingDocUrl(url)
   let docText = ''
   let docNote = ''

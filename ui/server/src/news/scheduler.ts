@@ -16,6 +16,7 @@ import { acquireSingletonLock, releaseSingletonLock } from '../singleton-lock'
 import { refreshBoard } from './write-inbox'
 import { DEFERRED_CAP, DEFERRED_MAX_AGE_MS, inspectDeferredBacklog, loadDeferred, runIngestCycle, triageGroqTokenBound, triagePaceTokenBound } from './runCycle'
 import { healEnrichCache } from './enrich-heal'
+import { logExchangeRequests } from './exchange-requests'
 import { runIdeaPass } from './ideas/run-idea-pass'
 import { markIdeasPublicationPending, publishPendingIdeas, startIdeasPublicationLoop } from './ideas/ideas-publisher'
 import { initializeIdeasHealth, inspectIdeaSnapshots, updateIdeasHealth } from './ideas/ideas-health'
@@ -1729,6 +1730,7 @@ export function releaseIngesterLock(stateDir: string): void {
 let stopIdeasPublication: (() => void) | null = null
 export function startNewsIngester(): void {
   const log = (m: string) => console.log(`[news] ${m}`) // eslint-disable-line no-console
+  logExchangeRequests(STATE_DIR)
   // This loop belongs to the cockpit process, not to the news provider. Start it before every news-mode
   // branch; its own guard makes repeated startNewsIngester calls idempotent.
   startQualifiedIdeaOutcomeLoop(log)

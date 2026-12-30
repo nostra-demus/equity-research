@@ -86,7 +86,7 @@ State the FX date and rate for any cross-currency event (§15/§27): the period-
 ## 4. Datasets required
 
 Deliberately light — dropping the multiple-change term in fallback removes most heavy data needs:
-- Current market cap (price × fully-diluted shares, with the share-count source stated, §15) — the agent fetches it from the exchange / a dated market-data quote (`01_ticker-mapping` names the ticker and exchange but does **not** carry a market cap).
+- Current market cap (price × fully-diluted shares, with the share-count source stated, §15) — the agent fetches it from a dated market-data quote (`01_ticker-mapping` names the ticker and exchange but does **not** carry a market cap).
 - The current earnings base (net income / EPS, or EBITDA on EV terms) — the forward base in primary mode.
 - Company financials sufficient to anchor incremental margin and the tax rate.
 - The quantified news event (the signal + its source filing).

@@ -13,7 +13,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { parseFeed, DEFAULT_UA, CONTACT_UA, RSS_ACCEPT } from '../ui/server/src/news/sources/rss'
+import { fetchFeed, parseFeed, DEFAULT_UA, CONTACT_UA, RSS_ACCEPT } from '../ui/server/src/news/sources/rss'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const REPO = path.resolve(__dirname, '..')
@@ -49,7 +49,7 @@ async function fetchOnce(url: string, ua: string, timeoutMs: number): Promise<{ 
   const ctrl = new AbortController()
   const timer = setTimeout(() => ctrl.abort(), timeoutMs)
   try {
-    const res = await fetch(url, { headers: { 'user-agent': ua, accept: RSS_ACCEPT }, signal: ctrl.signal })
+    const res = await fetchFeed(url, { headers: { 'user-agent': ua, accept: RSS_ACCEPT }, signal: ctrl.signal })
     if (!res.ok) return { status: res.status }
     return { status: res.status, xml: await res.text() }
   } catch (e: any) {

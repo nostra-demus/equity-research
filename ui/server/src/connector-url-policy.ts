@@ -5,6 +5,7 @@
 
 import { lookup as dnsLookup } from 'node:dns/promises'
 import { BlockList, isIP } from 'node:net'
+import { barsPrograms } from './news/sources/approved-domains'
 
 export interface SafeConnectorUrl {
   url: string
@@ -74,7 +75,7 @@ export function safeConnectorSourceUrl(raw: unknown): SafeConnectorUrl | null {
     // URL normalises alternate IPv4 spellings (127.1, integer/hex forms).  Bracketed IPv6 is
     // rejected by DNS syntax too, but strip brackets here so the intent remains explicit.
     const bareHost = host.startsWith('[') && host.endsWith(']') ? host.slice(1, -1) : host
-    if (isIP(bareHost) !== 0 || !DNS_NAME_RE.test(host)) return null
+    if (isIP(bareHost) !== 0 || !DNS_NAME_RE.test(host) || barsPrograms(host)) return null
     for (const key of parsed.searchParams.keys()) if (credentialQueryKey(key)) return null
     parsed.hash = ''
     const url = parsed.toString()

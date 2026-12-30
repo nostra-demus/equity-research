@@ -12,6 +12,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import type { RawArticle } from '../types'
 import { recordRssHealth, type FetchStatus } from '../source-health'
+import { barsPrograms } from './approved-domains'
+import { cleanText } from '../clean'
 
 // Default User-Agent: a real browser string. Many publishers (LiveMint, Moneycontrol, several India/
 // EU sites) soft-block non-browser agents — they answer 200 with an empty challenge page, so a
@@ -425,6 +427,39 @@ export function parseFeed(xml: string, maxItems = 60, baseUrl?: string): { title
   return out
 }
 
+/** Ask for a feed and follow its redirects one by one, so that a feed can never lead us onto a page of a site that
+ *  forbids programs. The one move accepted there is the same file on another host of the same exchange. */
+export async function fetchFeed(url: string, init: RequestInit, fetchFn: typeof fetch = fetch): Promise<Response> {
+  let at = new URL(url)
+  for (let hop = 0; hop <= 5; hop++) {
+    const res = await fetchFn(at.href, { ...init, redirect: 'manual' })
+    const to = [301, 302, 303, 307, 308].includes(res.status) ? res.headers.get('location') : null
+    if (!to) return res
+    await res.body?.cancel().catch(() => {})
+    const next = new URL(to, at)
+    if (!/^https?:$/.test(next.protocol)) throw new Error('redirect to an address that is not a web page')
+    const bars = barsPrograms(next.hostname)
+    if (bars && (bars !== barsPrograms(at.hostname) || next.pathname !== at.pathname)) throw new Error(`redirect to a page of ${next.hostname}, which forbids programs`)
+    at = next
+  }
+  throw new Error('too many redirects')
+}
+
+/** NSE and BSE put only the company in an item's title, and what it filed in the description. Triage reads the
+ *  headline alone, so join the two: "Company: what was filed". A description that only dates a routine table
+ *  ("AS ON DATE : …") leaves the title as it is. */
+export function exchangeHeadline(title: string, description: string | null): string {
+  // BSE runs some names into the next word: "… International Ltdhas informed BSE".
+  const parts = cleanText(description).replace(/\b(Ltd|Limited)(?=has\b)/g, '$1 ').split('|').map((p) => p.trim())
+  const field = (name: string) => parts.find((p) => p.toUpperCase().startsWith(`${name}:`))?.slice(name.length + 1).trim()
+  const meeting = field('MEETING DATE')
+  const filed = field('PURPOSE')
+    || (field('RELATING TO') && `financial results, ${field('RELATING TO')}, period ended ${field('PERIOD ENDED') || 'not given'}`)
+    || (/^AS ON DATE\b/i.test(parts[0]) ? '' : `${meeting ? `board meeting ${meeting}, ` : ''}${parts[0]}`)
+  if (!filed || title.toLowerCase().includes(filed.toLowerCase())) return title
+  return `${title}: ${filed}`.slice(0, 500)
+}
+
 /**
  * Pull every configured feed (in parallel, isolated) and return raw articles tagged via:'rss'.
  * Never throws: a missing/invalid feed list or a failing feed degrades to fewer items + a log line.
@@ -494,7 +529,7 @@ export async function fetchRss(opts: RssOptions, deps: RssDeps = {}): Promise<Ra
         const cond = cache[endpoint]
         if (cond?.etag) headers['if-none-match'] = cond.etag
         if (cond?.lastModified) headers['if-modified-since'] = cond.lastModified
-        const res = await fetchFn(endpoint, { headers, signal: ctrl.signal })
+        const res = await fetchFeed(endpoint, { headers, signal: ctrl.signal }, fetchFn)
         if (res.status === 304) { rec(feed, 'unchanged', 0, undefined, endpoint); return [] } // unchanged since last cycle
         if (!res.ok) {
           // cloak-shaped block → retry IMMEDIATELY with the honest contact UA before counting a failure
@@ -531,7 +566,7 @@ export async function fetchRss(opts: RssOptions, deps: RssDeps = {}): Promise<Ra
             continue
           }
           arts.push({
-            title: it.title,
+            title: barsPrograms(new URL(endpoint).hostname) ? exchangeHeadline(it.title, it.snippet) : it.title,
             url: it.link,
             domain,
             seendate: d && !Number.isNaN(d.getTime()) ? d.toISOString().replace(/\.\d{3}Z$/, 'Z') : now().toISOString().replace(/\.\d{3}Z$/, 'Z'),

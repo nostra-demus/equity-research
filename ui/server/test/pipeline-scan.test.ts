@@ -14,7 +14,16 @@ function check(name: string, cond: boolean, detail = '') {
 const hasToken = (haystack: string, token: string) =>
   new RegExp(`(?<![\\w.])${token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w])`).test(haystack)
 
-const { scanActivityTarget, classifyScanLine, extractLastJsonObject, buildScanPrompt } = await import('../src/pipeline-scan')
+const { scanActivityTarget, classifyScanLine, extractLastJsonObject, buildScanPrompt, readOnlyToolArgs } = await import('../src/pipeline-scan')
+
+// ---- the toolset: read-only, and closed to the exchanges whose terms forbid programs ----
+for (const flags of [['--tools', '--disallowed-tools'], ['--allowedTools', '--disallowed-tools']]) {
+  const args = readOnlyToolArgs(new Set(flags))
+  const refused = args[args.indexOf('--disallowed-tools') + 1].split(' ')
+  check(`${flags[0]}: only the three read tools`, args[1] === 'WebFetch WebSearch Read' && args[0] === flags[0])
+  check(`${flags[0]}: the exchange sites are refused`, ['nseindia.com', '*.nseindia.com', '*.hkexnews.hk', '*.asx.com.au'].every((d) => refused.includes(`WebFetch(domain:${d})`)))
+  check(`${flags[0]}: an older program still loses the write tools by name`, refused.includes('Bash') === (flags[0] === '--allowedTools'))
+}
 
 // ---- scanActivityTarget: "what is being scanned right now" ----
 check('WebFetch target = hostname', scanActivityTarget('WebFetch', { url: 'https://api.cftc.gov/x?y=1' }) === 'api.cftc.gov')

@@ -29,7 +29,7 @@ You DO NOT:
 # WORKFLOW
 
 1. Read the repo root `CLAUDE.md`, then `.claude/agents/screener/SWARM.md`, then `.claude/agents/screener/candidate-surfacing/MODULE_RULES.md`, and apply all three. Verify the preconditions (locked record, routing in band) — if not met, STOP and report.
-2. For each `carry_forward: true` party (primary first), enumerate listed companies in that industry within the geography the blast radius implies. WebSearch for constituents/peers; verify each name's listing (exchange, symbol) against an exchange or major financial-data page (WebFetch one confirmation per name; date it).
+2. For each `carry_forward: true` party (primary first), enumerate listed companies in that industry within the geography the blast radius implies. WebSearch for constituents/peers; verify each name's listing (exchange, symbol) against the company's own website or a major financial-data page (WebFetch one confirmation per name; date it; never an exchange site closed to programs, `CLAUDE.md` §4).
 3. For each candidate: the exposure mechanism in one sentence (HOW the thesis mechanism reaches its P&L — name the segment/commodity/contract), and the quantification where findable (segment share of revenue/EBITDA from filings/IR — cite; else mark "exposure not yet quantified").
 4. Note investability per name: listing status, rough liquidity (large/mid/small/micro), any suspension or pending corporate action encountered.
 5. Sides: beneficiary parties → long candidates; harmed parties → short candidates; tag pair-leg hints from `pair_trade_notes`.
