@@ -308,13 +308,14 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
     const total = sold.reduce((sum, m) => sum + m.sales!, 0)
     sold.forEach((m, i) => { m.facts.sales_rank = i + 1; m.facts.industry_size = sold.length; m.facts.sales_share_pct = total > 0 ? round(m.sales! / total * 100) : null })
     // One measure for all of them: next year's earnings where anyone has a forecast, or else the last year's.
-    const pe = (m: typeof members[number]) => m.facts[members.some((x) => x.facts.forward_pe !== null) ? 'forward_pe' : 'trailing_pe']
+    const basis = members.some((x) => x.facts.forward_pe !== null) ? 'forward_pe' as const : 'trailing_pe' as const
+    const known = members.flatMap((m) => { const pe = m.facts[basis]; return pe === null ? [] : [{ m, pe }] })
     for (const m of members) {
-      const peers = members.filter((p) => p !== m && pe(p) !== null).map((p) => pe(p)!)
+      const peers = known.filter((p) => p.m !== m).map((p) => p.pe)
       const peer = peers.length >= MIN_PEERS ? middle(peers) : null
       if (peer === null) continue
       m.facts.peer_pe = round(peer)
-      const mine = pe(m); if (mine !== null) m.facts.pe_vs_peers_pct = round((mine / peer - 1) * 100)
+      const mine = m.facts[basis]; if (mine !== null) m.facts.pe_vs_peers_pct = round((mine / peer - 1) * 100)
     }
   }
   return new Map(base.flatMap((b) => b.tickers.map((ticker) => [ticker, b.facts] as const)))
