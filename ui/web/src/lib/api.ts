@@ -3,6 +3,7 @@ import { isDiscoveryPage, isDiscoveryCard } from '../../../shared/ideas-workspac
 import type { DiscoveryCard, DiscoveryPage, IdeaLane } from '../../../shared/ideas-workspace'
 import { staticPromptPath } from './prompts'
 import type { ThemeBoardRead } from '../../../shared/theme-board'
+import { isThemeScreenRead, type ThemeScreenRead } from '../../../shared/theme-screen'
 import { checkThemeBoardRead } from './themeDesk'
 import type {
   PipelinesRead, PortfolioIdeaCreated, WatchResolveRead, WatchRowInput, WatchlistRead,
@@ -722,6 +723,18 @@ export const api = {
       throw e
     }
     return checkThemeBoardRead(raw)
+  },
+  // The companies of one theme, with a number behind each point of the framework. null: this engine has no
+  // screen for it, or sent a form this page does not know.
+  themeScreen: async (swarmId: string, themeId: string): Promise<ThemeScreenRead | null> => {
+    if ((await ensureMode()) === 'static') return null
+    try {
+      const raw = await get<unknown>(`/api/swarm/theme-screen?swarm=${encodeURIComponent(swarmId)}&theme=${encodeURIComponent(themeId)}`, 20_000)
+      return isThemeScreenRead(raw) ? raw : null
+    } catch (e) {
+      if ((e as { status?: number } | null)?.status === 404) return null
+      throw e
+    }
   },
   // Subjects of a non-research constellation swarm (e.g. commodity) for its subject picker. Research
   // uses tickers(). Returns both the plain name list (used for the wire's subject grouping) AND the

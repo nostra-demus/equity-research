@@ -23,6 +23,7 @@ import { EventDetail } from './EventDetail'
 import { HypeCycleView } from './HypeCycleView'
 import { LeadingCompanies } from './LeadingCompanies'
 import { PriceOverview } from './PriceOutlook'
+import { ScreenPanel } from './ScreenPanel'
 import { ThemeReader } from './ThemeReader'
 import { ThemeSourcesView } from './ThemeSourcesView'
 import './themedesk.css'
@@ -59,13 +60,15 @@ function savedPane(swarmId: string): Pane | null {
   return null
 }
 
-export function ThemeDesk({ swarmId, title, voices, refreshCommand, config, checks, more }: {
+export function ThemeDesk({ swarmId, title, voices, refreshCommand, screening = false, config, checks, more }: {
   swarmId: string
   /** The board's name and whose views it carries, as the manifest declares them. */
   title?: string
   voices?: string
   /** The command that rebuilds the board, as the manifest declares it (shown to the reader; never run from here). */
   refreshCommand: string | null
+  /** The server screens the companies of these themes: an open theme has the Screening panel beside it. */
+  screening?: boolean
   config: WireConfig
   /** The swarm's existing run view — shown when the reader opens an event check. null: this desk has none. */
   checks: ReactNode
@@ -158,7 +161,7 @@ export function ThemeDesk({ swarmId, title, voices, refreshCommand, config, chec
   if (read?.state === 'ok') {
     return (
       <Desk
-        swarmId={swarmId} title={title || 'Investor themes'} voices={voices || 'the largest investors and banks'} board={read.board} trusted={read.trusted} refreshCommand={read.refresh_command ?? refreshCommand}
+        swarmId={swarmId} title={title || 'Investor themes'} voices={voices || 'the largest investors and banks'} board={read.board} trusted={read.trusted} refreshCommand={read.refresh_command ?? refreshCommand} screening={screening}
         loadedAt={loadedAt} refreshFailure={failure} onRetry={() => void load(false)} busy={busy}
         onOpenChecks={signal && checks ? openChecks : null} checkRunning={checkRunning} more={more ?? null}
       />
@@ -210,13 +213,14 @@ function DeskSkeleton() {
   )
 }
 
-function Desk({ swarmId, title, voices, board, trusted, refreshCommand, loadedAt, refreshFailure, onRetry, busy, onOpenChecks, checkRunning, more }: {
+function Desk({ swarmId, title, voices, board, trusted, refreshCommand, screening, loadedAt, refreshFailure, onRetry, busy, onOpenChecks, checkRunning, more }: {
   swarmId: string
   title: string
   voices: string
   board: ThemeBoard
   trusted: TrustedSource[]
   refreshCommand: string | null
+  screening: boolean
   loadedAt: number | null
   refreshFailure: string | null
   onRetry: () => void
@@ -337,6 +341,7 @@ function Desk({ swarmId, title, voices, board, trusted, refreshCommand, loadedAt
           <div className="tdesk__notice" role="status"><h2>The board has no themes</h2><p>{board.method}</p></div>
         )}
       </div>
+      {screening && theme && <ScreenPanel swarmId={swarmId} theme={theme} />}
     </div>
   )
 }

@@ -135,7 +135,7 @@ export function WireSurface({ config, home }: { config: WireConfig; home: ReactN
             {focusedCompany ? <CompanyView /> : event ? <EventDetail it={event} /> : ideasOpen ? <BestIdeasView /> : calendarOpen ? <CalendarView />
               : deskOpen ? (
                 <ThemeDesk
-                  key={config.swarmId} swarmId={config.swarmId} title={themeBoard.title} voices={themeBoard.voices} refreshCommand={themeBoard.refreshCommand}
+                  key={config.swarmId} swarmId={config.swarmId} title={themeBoard.title} voices={themeBoard.voices} refreshCommand={themeBoard.refreshCommand} screening={themeBoard.screen === true}
                   config={config} checks={null} more={newsThemes ? { label: 'Themes from the news', onOpen: () => setReadingNews(true) } : null}
                 />
               )

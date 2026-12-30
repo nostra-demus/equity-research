@@ -24,7 +24,7 @@ type FileRead = { kind: 'missing' } | { kind: 'error'; message: string } | { kin
 // real path must stay inside the real location of the file's own top-level store folder. That keeps a
 // sanctioned projection of a whole store working, and refuses a link placed deeper inside it that points
 // somewhere else — a manifest path can never become a read of an arbitrary file.
-function readRepoJson(repoRoot: string, rel: string, maxBytes: number): FileRead {
+export function readRepoJson(repoRoot: string, rel: string, maxBytes: number): FileRead {
   const parts = rel.split('/')
   try {
     const baseReal = fs.realpathSync(path.join(repoRoot, parts[0]))

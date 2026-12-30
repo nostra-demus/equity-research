@@ -267,6 +267,7 @@ FIXTURE_PAIRS = [
     ("frameworks/screener/board_index.schema.json", "screener/board/index.json"),
     ("frameworks/screener/theme_board.schema.json", "frameworks/screener/fixtures/theme_board.json"),
     ("frameworks/screener/theme_board.schema.json", "screener/themes/board.json"),
+    ("frameworks/screener/screen_map.schema.json", "screener/themes/screen_map.json"),
     ("frameworks/screener/theme_board.schema.json", "frameworks/commodity/fixtures/theme_board.json"),
     ("frameworks/screener/theme_board.schema.json", "commodity/themes/board.json"),
 ]

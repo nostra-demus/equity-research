@@ -1,5 +1,7 @@
 import { registerIdeasWorkspace } from './news/ideas/ideas-workspace'
 import { registerUniverseModel } from './universe-model'
+import { createFilingFacts } from './filing-facts'
+import { registerThemeScreen } from './theme-screen'
 import { registerPrivateMemoRoutes } from './private-memos'
 import { createHash, randomUUID, timingSafeEqual } from 'node:crypto'
 import fs from 'node:fs'
@@ -622,7 +624,7 @@ app.get('/api/swarms', async () =>
   listSwarms().map((s) => ({
     id: s.id, label: s.label, color: s.color, unit: s.unit, order: s.order, layout: s.layout, verdictField: s.routing?.verdictField,
     ...(s.wire ? { wire: s.wire } : {}),
-    ...(s.themeBoard ? { themeBoard: { refreshCommand: themeBoardRefreshCommand(s), title: s.themeBoard.title, voices: s.themeBoard.voices } } : {}),
+    ...(s.themeBoard ? { themeBoard: { refreshCommand: themeBoardRefreshCommand(s), title: s.themeBoard.title, voices: s.themeBoard.voices, ...(s.themeBoard.screen ? { screen: true } : {}) } } : {}),
   })),
 )
 
@@ -6907,7 +6909,12 @@ app.get('/api/calls/decision', async (req, reply) => {
 
 // ---------- screener swarm (dedicated, sandboxed readers — /api/output stays locked to analyses/) ----------
 const screenerLanding = registerIdeasWorkspace(app, REPO_ROOT, NEWS.newsArchiveDir, () => markIdeasPublicationPending(STATE_DIR))
-registerUniverseModel(app, STATE_DIR, REPO_ROOT, NEWS.newsArchiveDir, { canRun: originAllowed })
+const universeModel = registerUniverseModel(app, STATE_DIR, REPO_ROOT, NEWS.newsArchiveDir, { canRun: originAllowed })
+// The company screen of a theme, for a swarm whose manifest maps its board to listed companies (theme-screen.ts).
+const filingFacts = createFilingFacts(path.join(STATE_DIR, 'filing-facts.json'))
+registerThemeScreen(app, { universe: universeModel.companies, filings: filingFacts.read })
+app.addHook('onReady', async () => { filingFacts.start() })
+app.addHook('onClose', async () => { await filingFacts.close() })
 
 app.get('/api/screener/board', async (_req, reply) => {
   try {

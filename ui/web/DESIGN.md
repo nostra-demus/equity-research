@@ -136,6 +136,7 @@ merging.**
 | `src/components/screener/{EventRail,EventDetail,ThemesView,FeedFilters,CompanyView,LiveFeed,PulseMap,SendToResearchMenu}.tsx` | the wire's organs — screener-named for history, cross-swarm in effect | screener, commodity |
 | `src/lib/{dedup,scope,taxonomy,themes,wire}.ts` | wire data plumbing: dedup clusters, event scope, taxonomy, theme grouping, wire config | screener, commodity |
 | `src/components/screener/{ThemeDesk,ThemeReader,HypeCycleView,HypePlot,HypeReadings,SectorMap,AgreementBar,PriceOutlook,LeadingCompanies,ThemeSourcesView}.tsx` + `themedesk.css`, `src/lib/{themeDesk,hypeCurve,hypeReadings,sectorMap,priceOutlook,leadingCompanies}.ts`, `ui/shared/theme-board.ts` | the themes desk (§10) — for any swarm whose manifest declares `theme_board:`: the front page of a flow swarm, the Themes tab of a swarm on the wire surface | screener, commodity |
+| `src/components/screener/ScreenPanel.tsx` + `screenpanel.css`, `src/lib/{themeScreen,useOpenResearch}.ts`, `ui/shared/theme-screen.ts` | the Screening panel (§10b), beside an open theme of any swarm whose `theme_board:` names a `screen:` map | screener |
 | `src/components/answer/*` — `AnswerStage`, `PriceTrack`, `DecisionParts` + `answer.css`, `src/lib/answer.ts` | the answer page: what the engine decided about one company or commodity, and the price line every scenario sits on | every run swarm (research, commodity) |
 | `src/components/RunParts.tsx` + `src/styles/run-parts.css`, `src/lib/runPopup.ts` | what every run popup is made of: provider and model choice, cost and time, plan usage, and their wording | all swarms, desktop and phone |
 | `src/components/{RunPopup,LaunchConfirm,ResumeConfirm}.tsx` | the popup shell, and the two dialogs that use it: a new run and a continued one | all swarms |
@@ -496,6 +497,24 @@ put through the checks, as one row each.
 
 *This document is linked from `ui/README.md` and its zero-touch swarm rule is CLAUDE.md §26.
 Changes to it are code — they ride the normal code-PR review (CLAUDE.md §28).*
+
+## 10b. The Screening panel
+
+Beside an open theme: every listed company in it, run through the investor's own framework. The owner asked for it on 2026-12-30: a right panel, the simplest and most intuitive there can be, that can go full screen, with a funnel ("i like funnel view").
+
+- **The funnel is the panel.** One row per point of the framework, in the framework's own order and with its own numbers. Point 13 (sector, then names) comes first because everything is counted from it. Point 2 (adoption) is one answer for the whole theme, so its row states it and has no bar.
+- A row says four things: the point, its setting, how many are left (the bar, centred, so the rows together draw a funnel) and how many it dropped. A step that is off keeps its place and shows a thin line, no number.
+- **A company is dropped only by a number that fails.** With no number it stays, and the hatched ends of the bar are those companies. "Leave out N with no number" is the reader's choice, never the default. Losing money is an answer, not a missing number.
+- **One click, one place.** A click on a step opens its levels under it and turns the list below into who is left there; "Dropped" shows who fell out there. No popup and no settings page.
+- **What is measured is named, never dressed up.** Moat is a return on capital, monopoly a sales rank in its industry, governance red flags in recent news. The step's own line and the company's card say which. The panel has no judgement of its own to show, so it shows none.
+- **"Fits 7 of 9" counts known points only**, at the reader's level, or at the usual level for a step that is off. The best fit is first by points passed, so a company with one known number cannot lead.
+- A mark for each point: tall passes, short and red fails, a flat line is not known. The shape says it without the colour, and the table does it with a filled cell, red text and a dash.
+- Full screen is the same funnel beside a table: sort by any point, search, download. Escape returns.
+- It hides to a tab at the edge that still says how many are left. On a stage under 1160px it lies over the theme and starts closed, so the theme is never squeezed.
+- The framework's levels are kept for every theme, the sector choices for each theme. "Reset" shows only when something was changed.
+- The scope ("US-listed, over $2bn") and the day of the numbers are in the header, always. A company a source names outside that scope is listed as "outside our numbers", with dashes.
+- Which companies sit in a sector is a reviewed file (`screen_map.json`, `frameworks/screener/THEME_BOARD.md` §11). An unmapped theme or an older engine shows no panel, never an empty one.
+- An open panel asks for the numbers again by itself, and what is open in it stays open. When the first collection failed it says when the next try is, because there is nothing for the reader to press.
 
 ## 11. Price tiles (the pulse strip)
 
