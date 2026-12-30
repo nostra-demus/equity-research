@@ -81,7 +81,7 @@ export function splitIn(before: number, after: number): number {
 interface Share { symbol: string; name: string; seen: number; days: number[]; prices: number[] }
 /** One half-month file, added to the shares found so far. */
 async function readCloses(file: string, shares: Map<string, Share>, check: () => void): Promise<void> {
-  await zipTable(file, /\.txt$/i, '|', ['SETTLEMENT DATE', 'CUSIP', 'SYMBOL', 'DESCRIPTION', 'PRICE'], (date, cusip, ticker, name, price) => {
+  await zipTable(file, /fails|\.txt$/i, '|', ['SETTLEMENT DATE', 'CUSIP', 'SYMBOL', 'DESCRIPTION', 'PRICE'], (date, cusip, ticker, name, price) => {
     if (!/^\d{8}$/.test(date) || !/^[0-9A-Z]{9}$/.test(cusip)) return
     // A number that was replaced, or is not in use yet, has its ticker with four letters more.
     const symbol = marketSymbol(ticker).replace(/^(.+)(?:XXXX|ZZZZ)$/, '$1')
@@ -143,14 +143,16 @@ export async function readFunds(file: string, priced: (cusip: string, end: strin
   return { end, shares }
 }
 
-/** What the files say about each ticker. */
-export function marketLines(shares: Map<string, Share>, funds: SecMarket['funds'], now: number): SecMarket['lines'] {
+/** What the files say about each ticker. A year of closes of every share is a second of work, so it lets others in. */
+export async function marketLines(shares: Map<string, Share>, funds: SecMarket['funds'], now: number): Promise<SecMarket['lines']> {
   const byTicker = new Map<string, [string, Share][]>()
   for (const entry of shares) byTicker.set(entry[1].symbol, [...byTicker.get(entry[1].symbol) ?? [], entry])
   const target = Math.floor((now - PRICE_YEAR_MS) / DAY_MS)
   const word = (s: Share) => s.name.toUpperCase().match(/[A-Z0-9]+/)?.[0]
   const lines: SecMarket['lines'] = {}
+  let done = 0
   for (const [symbol, found] of byTicker) {
+    if (++done % 100 === 0) await new Promise((resolve) => { setImmediate(resolve) })
     found.sort((a, b) => b[1].seen - a[1].seen)
     // A share gets a new number when the company moves its seat or merges its shares, and keeps its ticker. A ticker
     // that went to another company starts anew.
@@ -187,7 +189,7 @@ async function collect(sec: Sec, now: number, last: SecMarket | null): Promise<S
       if (read && read.end >= (funds?.end ?? '') && Object.keys(read.shares).length >= 0.7 * Object.keys(funds?.shares ?? {}).length) funds = { file: url, ...read }
     }
   } catch { sec.check() }
-  const lines = marketLines(shares, funds, now)
+  const lines = await marketLines(shares, funds, now)
   if (!Object.values(lines).some((l) => l.year_ago.length)) throw new Error('The SEC files hold no price of a year ago.')
   return { version: 1, retrieved_at: new Date(now).toISOString(), funds, lines }
 }

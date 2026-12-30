@@ -61,7 +61,7 @@ export async function zipTable(file: string, wanted: RegExp, separator: string, 
   await zipLines(file, wanted, (text) => {
     const cells = text.split(separator)
     if (places) { if (cells.length > Math.max(...places)) row(...places.map((i) => cells[i])); return }
-    const names = cells.map((name) => name.trim().toUpperCase())
+    const names = cells.map((name) => name.replace(/^\u00ef\u00bb\u00bf/, '').trim().toUpperCase()) // a file can open with a byte-order mark
     places = columns.map((name) => names.indexOf(name))
     if (places.includes(-1)) throw new Error('The columns of the SEC file have changed.')
   }, check)

@@ -96,7 +96,7 @@ try {
     download: async (url: string, to: string) => { asked.push(url); if (broken && url.includes(broken)) throw new Error('HTTP 503')
       const half = /cnsfails(\w+)\.zip/.exec(url)?.[1]
       if (half === '202603a') return false // one that is missing does not cost the year
-      fs.writeFileSync(to, half ? zip({ [`cnsfails${half}.txt`]: rows(half) }) : funds); return true } }
+      fs.writeFileSync(to, half ? zip({ [`cnsfails${half}${half.endsWith('a') ? '.txt' : ''}`]: (half === '202512b' ? '\u00ef\u00bb\u00bf' : '') + rows(half) }) : funds); return true } }
   const reader = createSecMarket(file, deps)
   assert.equal(await reader.read(), null, 'nobody waits for the download'); await reader.settled()
   const value = (await reader.read())!
