@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T20:29:53Z",
+  "generated_at": "2026-12-30T20:34:47Z",
   "inbox": [
     {
       "inbox_id": "INB-20261230-858",
@@ -931,6 +931,66 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-891",
+      "headline": "SK hynix’s $7 Billion ASML Deal Raises the Stakes for Micron as AI Memory Race Intensifies",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/sk-hynixs-7-billion-asml-deal-raises-stakes-micron-ai-memory-race-intensifies",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T19:59:34Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "SK hynix is investing $7 billion in ASML equipment, which increases competitive pressure on Micron in the AI memory market.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SK hynix is investing $7 billion in ASML equipment, which increases competitive pressure on Micron in the AI memory market.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex",
+        "commercial"
+      ],
+      "issuer_linkage": "secondary",
+      "companies": [
+        {
+          "name": "SK hynix",
+          "ticker": null,
+          "listing_country": "KR"
+        },
+        {
+          "name": "ASML",
+          "ticker": null,
+          "listing_country": "NL"
+        },
+        {
+          "name": "Micron",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1918,55 +1978,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-589",
-      "headline": "SK hynix to Acquire 9.3-Trillion-Won ASML DUV Equipment",
-      "headline_en": null,
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=285021",
-      "source_name": "Business Korea — All English Articles",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T15:04:09Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "SK Hynix is making a major 9.3 trillion won investment in ASML equipment to expand capacity.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "SK Hynix is making a major 9.3 trillion won investment in ASML equipment to expand capacity.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SK Hynix",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -331422,78 +331433,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-d40739d42c90",
-      "idea_version": "IDEAV-bbede852602fd8dd",
-      "idea_version_started_at": "2026-12-29T08:40:03Z",
-      "ticker": "01238",
-      "company": "Powerlong Real Estate",
-      "exchange": "HKEX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The issuance of new shares to facilitate onshore bond restructuring indicates significant equity dilution for existing shareholders and ongoing liquidity stress.",
-      "why_now": "The filing was released on 2026-12-29, confirming the dilution event is currently underway.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-50f276d51455"
-      ],
-      "primary_source_event_id": "EVT-50f276d51455",
-      "source_headlines": [
-        "POWERLONG (01238): FURTHER ANNOUNCEMENT ISSUE OF NEW SHARES UNDER GENERAL MANDATE IN RELATION TO THE ONSHORE BOND RESTRUCTURING"
-      ],
-      "source_headline": "POWERLONG (01238): FURTHER ANNOUNCEMENT ISSUE OF NEW SHARES UNDER GENERAL MANDATE IN RELATION TO THE ONSHORE BOND RESTRUCTURING",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1229/2026122900416.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 99,
-      "newest_source_at": "2026-12-29T08:34:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-29T08:40:03Z",
-      "updated_at": "2026-12-29T08:40:03Z",
-      "decay_at": "2026-12-30T20:34:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-a715901dbcb3",
       "idea_version": "IDEAV-d3fcd805c2f96eac",
       "idea_version_started_at": "2026-12-30T06:06:02Z",
@@ -334703,6 +334642,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-d40739d42c90",
+      "idea_version": "IDEAV-bbede852602fd8dd",
+      "idea_version_started_at": "2026-12-29T08:40:03Z",
+      "ticker": "01238",
+      "company": "Powerlong Real Estate",
+      "exchange": "HKEX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The issuance of new shares to facilitate onshore bond restructuring indicates significant equity dilution for existing shareholders and ongoing liquidity stress.",
+      "why_now": "The filing was released on 2026-12-29, confirming the dilution event is currently underway.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-50f276d51455"
+      ],
+      "primary_source_event_id": "EVT-50f276d51455",
+      "source_headlines": [
+        "POWERLONG (01238): FURTHER ANNOUNCEMENT ISSUE OF NEW SHARES UNDER GENERAL MANDATE IN RELATION TO THE ONSHORE BOND RESTRUCTURING"
+      ],
+      "source_headline": "POWERLONG (01238): FURTHER ANNOUNCEMENT ISSUE OF NEW SHARES UNDER GENERAL MANDATE IN RELATION TO THE ONSHORE BOND RESTRUCTURING",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1229/2026122900416.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 99,
+      "newest_source_at": "2026-12-29T08:34:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-29T08:40:03Z",
+      "updated_at": "2026-12-29T08:40:03Z",
+      "decay_at": "2026-12-30T20:34:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-3f40e2d5c554",
       "idea_version": "IDEAV-5d8438ab3cee0931",
       "idea_version_started_at": "2026-12-28T11:10:17Z",
@@ -336439,9 +336450,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 550,
+    "total_count": 551,
     "shown_count": 497,
-    "hidden_count": 53,
+    "hidden_count": 54,
     "side_counts": {
       "long": {
         "total_count": 271,
@@ -336449,9 +336460,9 @@
         "hidden_count": 21
       },
       "short": {
-        "total_count": 282,
+        "total_count": 283,
         "shown_count": 250,
-        "hidden_count": 32
+        "hidden_count": 33
       }
     },
     "retention": {
@@ -336470,6 +336481,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-d40739d42c90",
+        "idea_version": "IDEAV-bbede852602fd8dd",
+        "idea_version_started_at": "2026-12-29T08:40:03Z",
+        "ticker": "01238",
+        "company": "Powerlong Real Estate",
+        "exchange": "HKEX",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The issuance of new shares to facilitate onshore bond restructuring indicates significant equity dilution for existing shareholders and ongoing liquidity stress.",
+        "why_now": "The filing was released on 2026-12-29, confirming the dilution event is currently underway.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "priced-in risk",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "priced",
+        "thesis_type": "balance_sheet_survival",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-50f276d51455"
+        ],
+        "primary_source_event_id": "EVT-50f276d51455",
+        "source_headlines": [
+          "POWERLONG (01238): FURTHER ANNOUNCEMENT ISSUE OF NEW SHARES UNDER GENERAL MANDATE IN RELATION TO THE ONSHORE BOND RESTRUCTURING"
+        ],
+        "source_headline": "POWERLONG (01238): FURTHER ANNOUNCEMENT ISSUE OF NEW SHARES UNDER GENERAL MANDATE IN RELATION TO THE ONSHORE BOND RESTRUCTURING",
+        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1229/2026122900416.pdf",
+        "source_name": "HKEXnews (HK Exchange Filing)",
+        "materiality_max": 99,
+        "newest_source_at": "2026-12-29T08:34:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-29T08:40:03Z",
+        "updated_at": "2026-12-29T08:40:03Z",
+        "decay_at": "2026-12-30T20:34:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-30T20:34:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-0215ea4eddcd",
         "idea_version": "IDEAV-1f50d240b97b7072",
@@ -373338,86 +373424,12 @@
         "archived_at": "2026-12-14T19:23:24Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-960a78c2fa62",
-        "idea_version": "IDEAV-c763a617e0b94b5f",
-        "idea_version_started_at": "2026-12-11T14:58:01Z",
-        "ticker": "06838",
-        "company": "WINOX",
-        "exchange": "HKEX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company issued a profit warning, indicating a deterioration in earnings performance that will likely lead to downward revisions in analyst estimates.",
-        "why_now": "The profit warning was filed with the HKEX on December 11, 2026.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-224f59b6c362"
-        ],
-        "primary_source_event_id": "EVT-224f59b6c362",
-        "source_headlines": [
-          "WINOX (06838): Profit Warning"
-        ],
-        "source_headline": "WINOX (06838): Profit Warning",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1211/2026121100624.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-11T09:09:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-11T14:58:01Z",
-        "updated_at": "2026-12-11T14:58:01Z",
-        "decay_at": "2026-12-12T21:09:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-14T11:05:36Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3797,
-    "live_count": 57,
+    "live_count": 56,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -373436,9 +373448,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 25133,
-    "news_picked_today": 1739,
-    "news_dropped_today": 15170
+    "news_seen_today": 25175,
+    "news_picked_today": 1742,
+    "news_dropped_today": 15209
   },
   "book_momentum": {
     "live_count": 8,
