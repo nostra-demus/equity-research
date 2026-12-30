@@ -30,9 +30,8 @@ export interface ScreenNews { headline: string; url: string; source: string; rep
 /** The same line of the balance sheet or notes in two filings, a year apart. */
 export interface ScreenFiling { now: number; prior: number; end: string; url: string }
 
-/** Where one number comes from. `at`: the end of the period in a filing, or the day it was read at Finviz. `agrees`
- *  is there only when a second source was compared: true, it says the same; false, it does not, and `other` is what
- *  it says. */
+/** Where one number comes from. `at`: the end of the period in a filing, or the day it was read at Finviz. `other`
+ *  is what a second source says, where there is one, and `agrees` whether that is close enough to be the same. */
 export interface ScreenSource { from: 'filing' | 'finviz'; at: string; agrees?: boolean; other?: number }
 export const SOURCED = ['size', 'sales', 'growth', 'return', 'margin', 'earnings', 'owners', 'price'] as const
 export type Sourced = typeof SOURCED[number]

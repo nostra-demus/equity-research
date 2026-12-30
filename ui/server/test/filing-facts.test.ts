@@ -51,6 +51,11 @@ assert.deepEqual([Math.round(book.net_income! / 1e6), book.equity, book.long_ter
 const later = accountsOf(1, { ...empty, sales: [{ ...caterpillar, quarters: caterpillar.quarters.slice(0, -1) }], net_income: part(caterpillar, 0.1) })!
 assert.deepEqual([later.end, later.sales, later.quarter_sales], ['2026-09-30', undefined, undefined], 'sales of an older quarter never stand beside the profit of a newer one')
 assert.equal(accountsOf(1, empty), null)
+// A quarter without any sales, after one that had some, is a fall of all of it and not a missing number.
+const stopped = accountsOf(1, { ...empty, sales: [none, { ...caterpillar, quarters: caterpillar.quarters.map((q) => (q.end === '2026-09-30' ? { ...q, val: 0 } : q)) }] })!
+assert.deepEqual(stopped.quarter_sales, { now: 0, prior: 17638e6 })
+const silent: Flow = { quarters: caterpillar.quarters.map((q) => ({ ...q, val: 0 })), years: caterpillar.years.map((y) => ({ ...y, val: 0 })) }
+assert.deepEqual(accountsOf(1, { ...empty, sales: [silent], net_income: part(caterpillar, -0.1) })!.sales, undefined, 'no year of sales, so nothing is measured against it')
 
 const frame = (tag: string, ccp: string, rows: [number, number][], uom = 'USD') => ({ taxonomy: 'us-gaap', tag, ccp, uom, data: rows.map(([cik, val]) => {
   const year = ccp.slice(2, 6); const q = Number(ccp[7]); const end = q ? `${year}-${['03-31', '06-30', '09-30', '12-31'][q - 1]}` : `${year}-12-31`

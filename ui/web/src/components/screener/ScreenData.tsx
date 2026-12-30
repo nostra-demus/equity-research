@@ -58,7 +58,7 @@ export function ScreenData({ companies }: { companies: ScreenCompany[] }) {
   )
 }
 
-/** What each source says about one company, the one in use first. */
+/** What each source says about one company, the one in use first, also where they agree. */
 function Says({ c, check }: { c: ScreenCompany; check: Check }) {
   const source = c.sources[check.key]
   const value = check.value(c)

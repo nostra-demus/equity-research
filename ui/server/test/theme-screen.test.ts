@@ -165,9 +165,9 @@ const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => b
     companyFacts([company('AAA', 'Alpha Inc', 'Semiconductors', numbers, more)], accounts ? { version: 2, retrieved_at: AT, newest_end: '2026-09-30', companies: { AAA: { accounts: accounts as typeof year, exchange: 'NASDAQ' } } } : null, NOW).get('AAA')!
   const both = only(nv, year)
   assert.deepEqual([both.return_pct, both.gross_margin_pct, both.sales_growth_pct], [20, 40, 12], 'the number is the filing\u2019s, not a blend')
-  assert.deepEqual(both.sources.return, { from: 'filing', at: '2026-09-30', agrees: true }); assert.deepEqual(both.sources.growth, { from: 'filing', at: '2026-09-30', agrees: true })
-  assert.equal(both.market_cap_musd, 1050); assert.deepEqual(both.sources.size, { from: 'finviz', at: '2026-12-30', agrees: true }, '50m shares at $20 is $1.0bn: within reach')
-  assert.equal(both.sales_musd, 420); assert.deepEqual(both.sources.sales, { from: 'finviz', at: '2026-12-30', agrees: true }, 'an industry is ranked on one measure')
+  assert.deepEqual(both.sources.return, { from: 'filing', at: '2026-09-30', agrees: true, other: 21 }, 'what agrees is told too: it can still lie on the other side of a level'); assert.deepEqual(both.sources.growth, { from: 'filing', at: '2026-09-30', agrees: true, other: 12.4 })
+  assert.equal(both.market_cap_musd, 1050); assert.deepEqual(both.sources.size, { from: 'finviz', at: '2026-12-30', agrees: true, other: 1000 }, '50m shares at $20 is $1.0bn: within reach')
+  assert.equal(both.sales_musd, 420); assert.deepEqual(both.sources.sales, { from: 'finviz', at: '2026-12-30', agrees: true, other: 400 }, 'an industry is ranked on one measure')
   assert.deepEqual(both.sources.earnings, { from: 'finviz', at: '2026-12-30' }, 'one source is not an agreement'); assert.deepEqual(both.filing, { end: '2026-09-30', url: URL })
   assert.deepEqual([both.sources.owners, both.sources.price], [{ from: 'finviz', at: '2026-12-30' }, { from: 'finviz', at: '2026-12-30' }])
 

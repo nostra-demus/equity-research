@@ -118,6 +118,10 @@ assert.deepEqual(all.map((s) => s.point), [null, 13, 1, 3, 4, 5, 6, 7, 8, 9, 10,
   assert.deepEqual([at(two(20, 9)), at(two(9, 20)), at(two(30, 20)), at(two(9, 2)), at(two(20, 9), 5)], ['unknown', 'unknown', 'pass', 'fail', 'pass'])
   assert.equal(verdictOf(stepOf('moat'), two(20, 9, { ai_undercut: true }), { ...setStep(off(), 'moat', true, 15), aiProof: true }), 'fail', 'what AI undercuts fails whichever number is right')
   assert.equal(verdictOf(stepOf('scale'), co('G', { sales_growth_pct: 14, sources: { growth: { from: 'filing', at: '2026-09-30', agrees: false, other: 3 } } }), setStep(off(), 'scale', true, 10)), 'unknown')
+  // Close enough to agree, and still two answers at this level. Two that read the same on the page are one.
+  const close = (value: number, other: number, level = 15) => { const c = two(value, other); c.sources.return!.agrees = true; return { v: at(c, level), a: answersFor(c, setStep(off(), 'moat', true, level))[0] } }
+  assert.deepEqual([close(16, 14).v, close(14, 16).v, close(15.2, 14.7).v, close(16, 14, 10).v], ['unknown', 'unknown', 'pass', 'pass'])
+  assert.deepEqual([close(16, 14).a.text, close(16, 14, 10).a.text], ['16% return on capital (to 30 Sept 2026, Finviz says 14%)', '16% return on capital (to 30 Sept 2026)'])
   const settings = setStep(off(), 'moat', true, 15)
   const moat = stage(runFunnel([two(20, 9), two(30, 20), two(9, 2)], groups, freshPicks(groups), settings), 'moat')
   assert.deepEqual([moat.left.length, moat.dropped, moat.unknown], [2, 1, 1], 'kept, and counted as not known')
@@ -125,6 +129,12 @@ assert.deepEqual(all.map((s) => s.point), [null, 13, 1, 3, 4, 5, 6, 7, 8, 9, 10,
   const answer = answersFor(two(20, 9), settings)[0]
   assert.deepEqual([answer.text, answer.mixed, answer.link?.url], ['20% return on capital (to 30 Sept 2026, Finviz says 9%)', true, 'https://www.sec.gov/a'])
   assert.equal(answersFor(two(30, 20), settings)[0].mixed, undefined, 'apart, but the answer is the same')
+  // Each number in one answer keeps its own source.
+  const margin = (from: 'filing' | 'finviz', more = {}) => answersFor(two(30, 28, { gross_margin_pct: 40, sources: { return: { from: 'filing', at: '2026-09-30' }, margin: { from, at: from === 'filing' ? '2026-09-30' : '2026-12-30', ...more } } }), settings)[0].text
+  assert.equal(margin('filing'), '30% return on capital (to 30 Sept 2026), 40% gross margin'); assert.equal(margin('finviz'), '30% return on capital (to 30 Sept 2026), 40% gross margin (Finviz, 30 Dec)')
+  assert.equal(margin('filing', { agrees: false, other: 52 }), '30% return on capital (to 30 Sept 2026), 40% gross margin (Finviz says 52%)')
+  assert.equal(answersFor(two(30, 28, { gross_margin_pct: 40, filing: null, sources: { return: { from: 'finviz', at: '2026-12-30' }, margin: { from: 'filing', at: '2026-09-30' } } }), settings)[0].text, '30% return on capital, 40% gross margin (filing to 30 Sept 2026)')
+  assert.equal(answersFor(co('G', { sales_growth_pct: 14, sales_growth_5y_pct: 6, sources: { growth: { from: 'filing', at: '2026-09-30' } } }), settings)[4].text, 'Latest quarter’s sales +14% on a year ago (to 30 Sept 2026), +6% a year over five (Finviz)')
   // Finviz in front: its day under the number, and what the filing says beside it.
   const sales = co('S', { sales_rank: 3, industry_size: 9, sales_share_pct: 12, sales_musd: 4000, sources: { sales: { from: 'finviz', at: '2026-12-30', agrees: false, other: 5200 } } })
   assert.deepEqual(answersFor(sales, off())[1], { point: 3, label: 'Monopoly', verdict: 'pass', text: '#3 of 9 by sales (its filing says $5.2bn a year, not $4.0bn), 12% of the group', source: 'Finviz, 30 Dec' })

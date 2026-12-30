@@ -140,13 +140,14 @@ export function accountsOf(cik: number, lines: { sales: Flow[]; gross_profit: Fl
   const end = Date.parse(last.end)
   const at = (facts: Fact[]) => facts.find((f) => near(f.end, end))?.val
   // Of the names a company uses for its sales, the widest one is the total: the others leave a part of it out.
-  const widest = (value: (flow: Flow) => number | null) => lines.sales.reduce<{ flow: Flow; v: number } | null>((best, flow) => { const v = value(flow); return v !== null && v > 0 && (!best || v > best.v) ? { flow, v } : best }, null)
+  // No sales at all is a figure too, after a quarter that had some.
+  const widest = (value: (flow: Flow) => number | null) => lines.sales.reduce<{ flow: Flow; v: number } | null>((best, flow) => { const v = value(flow); return v !== null && v >= 0 && (!best || v > best.v) ? { flow, v } : best }, null)
   const quarter = widest((flow) => (quarterTo(flow, end - 364 * DAY_MS) ?? 0) > 0 ? quarterTo(flow, end) : null)
   const year = widest((flow) => yearTo(flow, end))
   const accounts: FilingAccounts = { end: last.end, url: filingUrl(cik, last.accn) }
   const put = (key: 'gross_profit' | 'net_income' | 'equity' | 'long_term_debt' | 'shares', v: number | null | undefined) => { if (v !== null && v !== undefined) accounts[key] = v }
   if (quarter) accounts.quarter_sales = { now: quarter.v, prior: quarterTo(quarter.flow, end - 364 * DAY_MS)! }
-  if (year) accounts.sales = year.v
+  if (year && year.v > 0) accounts.sales = year.v
   put('gross_profit', yearTo(lines.gross_profit, end))
   put('net_income', yearTo(lines.net_income, end))
   put('equity', at(lines.equity))

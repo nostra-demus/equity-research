@@ -91,7 +91,7 @@ function settle(key: keyof typeof APART, filing: Read | null, finviz: Read | nul
   if (other && fresh) {
     const gap = Math.abs(other.value - used.value)
     source.agrees = (key === 'size' || key === 'sales' ? gap / Math.abs(used.value) : gap) <= APART[key]
-    if (!source.agrees) source.other = round(other.value)
+    source.other = round(other.value)
   }
   return { value: used.value, source }
 }
