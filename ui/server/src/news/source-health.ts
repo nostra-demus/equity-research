@@ -135,7 +135,7 @@ const BARRED: { name: string; region: string; host: string; feed_type?: string }
   { name: 'Australian company filings (ASX)', region: 'AU', host: 'asx.com.au' },
   { name: 'Text of Indian company filings (NSE). Its own feeds bring one line for each', region: 'IN', host: 'nseindia.com' },
   { name: 'Text of Indian company filings (BSE). Its own feeds bring one line for each', region: 'IN', host: 'bseindia.com' },
-  { name: 'US company list and numbers (Finviz). The last copy stays in use, with its dates', region: 'US', host: 'finviz.com', feed_type: 'market data' },
+  { name: 'Forecasts, short interest and insider holdings of US companies (Finviz). The rest comes from the SEC', region: 'US', host: 'finviz.com', feed_type: 'market data' },
 ]
 // "Failing" must mean a SUSTAINED problem, not one unlucky cycle. undici raises a generic "fetch failed"
 // for transient host-level network blips (a momentary DNS/connectivity hiccup, the laptop waking), and

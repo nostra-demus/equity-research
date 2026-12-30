@@ -61,7 +61,7 @@ export function sameCompany(listed: string, provider: string): boolean {
 
 /** A covered company as the engine holds it. `window`: what the whole news window holds behind the newest reports. */
 export type ScreenRow = ModelRow & { window: WindowNews | null }
-/** `failed` is set only when nothing was collected yet and the collector is waiting to try again. */
+/** `failed` is set only when there is no list at all. */
 export interface ScreenUniverse { rows: ScreenRow[]; news: ScreenNewsRead; failed: { retry_at: string | null } | null; closed?: true
   /** The rows come from the SEC's files, read at `at`. */
   listed?: { at: string; no_industry: number; carried: number } }

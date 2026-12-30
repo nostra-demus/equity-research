@@ -4,8 +4,9 @@
 //
 // Two jobs:
 //  1. marketPrice() asks the live quote lane (news/equity-quote.ts, with its currency, name, age and scale
-//     gates) and, for a US listing, compares it with a second read: the Finviz list the engine already keeps.
-//     When the first source fails the second one answers. No other free source allows this use outside the US.
+//     gates) and, for a US listing, compares it with a second read where it is handed one (`usPrice`). When the
+//     first source fails the second one answers. That was Finviz's list, which may not be read or shown since
+//     2026-12-30, and no other free source allows this use, so today there is none.
 //  2. identifyListing() works out WHICH listing a data folder is about. Ticker letters repeat across exchanges,
 //     so a bare ticker is never enough: the engine's own decision, the Watchlist row, the "(NYSE:XYZ)" tag that
 //     data exports carry, and last a symbol directory whose company name the folder's documents must confirm.
@@ -59,11 +60,9 @@ export interface MarketPrice {
 export type PriceGap = AbsentReason | 'not_identified'
 export interface MarketPriceAnswer { price: MarketPrice | null; reason: PriceGap | null }
 
-/** The US company list the engine keeps on disk. It states when it was read, not the time of the quote. */
+/** A price from another list. It states when it was read, not the time of the quote. */
 export interface ListedPrice { company: string; price: number; retrieved_at: string }
 type UsPriceList = (ticker: string) => Promise<ListedPrice | null>
-let usPriceList: UsPriceList | null = null
-export function useUsPriceList(read: UsPriceList): void { usPriceList = read }
 
 export interface MarketPriceDeps extends QuoteDeps {
   usPrice?: UsPriceList | null
@@ -94,10 +93,9 @@ export async function marketPrice(listing: Listing, deps: MarketPriceDeps = {}):
   if (!country || !currency) return { price: null, reason: 'no_currency' }
   if (HIDDEN_MINOR_UNIT.has(currency) && !listing.entryPrice) return { price: null, reason: 'implausible_price' }
   const now = (deps.now ?? (() => new Date()))().getTime()
-  const list = deps.usPrice === undefined ? usPriceList : deps.usPrice
   const [quotes, listed] = await Promise.all([
     getQuotes([{ ticker: listing.ticker, currency, exchange: listing.exchange, companyName: listing.companyName, entryPrice: listing.entryPrice }], deps),
-    country === 'US' && list ? list(normTicker(listing.ticker)).catch(() => null) : null,
+    country === 'US' && deps.usPrice ? deps.usPrice(normTicker(listing.ticker)).catch(() => null) : null,
   ])
   const { quote, reason } = quotes.get(listing.ticker) ?? { quote: null, reason: 'feed_unavailable' as const }
   const second = listed && listed.price > 0 && !!listing.companyName && namesMatch(listing.companyName, listed.company)
