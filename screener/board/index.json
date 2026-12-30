@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-30T09:47:30Z",
+  "generated_at": "2026-12-30T10:02:07Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261230-478",
+      "headline": "COFOE MEDICAL (01187): SUPPLEMENTAL ANNOUNCEMENT DISCLOSEABLE TRANSACTION ACQUISITION OF 60% EQUITY INTEREST IN THE TARGET COMPANY",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123000806.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-30T09:45:00Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Company is acquiring a 60% equity interest in a target company, representing a significant M&A transaction.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Company is acquiring a 60% equity interest in a target company, representing a significant M&A transaction.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "COFOE MEDICAL",
+          "ticker": "01187",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261230-439",
       "headline": "CMRU (01636): INSIDE INFORMATION - (1) QUARTERLY UPDATE ON RESUMPTION PROGRESS; (2) UPDATE ON DELAY IN PUBLICATION OF RESULTS AND REPORTS; AND (3) CONTINUED SUSPENSION OF TRADING",
@@ -1942,60 +1991,6 @@
           "name": "Stellantis",
           "ticker": null,
           "listing_country": "NL"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-409",
-      "headline": "삼성SDI, 스텔란티스 합작법인 지분 100% 확보",
-      "headline_en": "Samsung SDI secures 100% stake in joint venture with Stellantis",
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=285011",
-      "source_name": "Business Korea — All Articles (CDN)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T08:20:44Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Samsung SDI acquired 100% stake in its joint venture with Stellantis.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Samsung SDI acquired 100% stake in its joint venture with Stellantis.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Samsung SDI",
-          "ticker": null,
-          "listing_country": "KR"
-        },
-        {
-          "name": "Stellantis",
-          "ticker": null,
-          "listing_country": null
         }
       ],
       "size_bucket": "large",
@@ -373818,9 +373813,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 16861,
-    "news_picked_today": 770,
-    "news_dropped_today": 9185
+    "news_seen_today": 17108,
+    "news_picked_today": 782,
+    "news_dropped_today": 9245
   },
   "book_momentum": {
     "live_count": 8,
