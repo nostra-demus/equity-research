@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-30T11:26:54Z",
+  "generated_at": "2026-12-30T11:37:28Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261230-573",
+      "headline": "ITC NEOCLOUD (00199): SUPPLEMENTAL ANNOUNCEMENT RELATING TO DISCLOSEABLE TRANSACTION REGARDING THE ACQUISITION OF 80% EQUITY INTEREST IN AN ARTIFICIAL INTELLIGENCE COMPUTING SERVICE COMPANY HOLDING 26 DELIVERED HIGH PERFORMANCE SERVERS AND RMB648.96 MILLION CUSTOMER CONTRACTS; AND TERMINATION OF DISCLOSEABLE TRANSACTION",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123001265.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-30T11:30:00Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "The company is acquiring an 80% stake in an AI computing firm with RMB648.96 million in customer contracts.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The company is acquiring an 80% stake in an AI computing firm with RMB648.96 million in customer contracts.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ITC NEOCLOUD",
+          "ticker": "00199",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261230-567",
       "headline": "WLS HOLDINGS (08021): PROFIT WARNING",
@@ -1953,56 +2002,6 @@
         },
         {
           "name": "Kia",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-063",
-      "headline": "법원, 고려아연 주총 결의 취소 판결…'의결권 제한은 권리남용'",
-      "headline_en": "Court rules to cancel Korea Zinc's general meeting resolution... 'Restriction of voting rights is an abuse of rights'",
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284929",
-      "source_name": "Business Korea — All Articles (CDN)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T00:37:48Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "A court ruling canceling Korea Zinc's general meeting resolution creates significant corporate governance uncertainty and management instability.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "A court ruling canceling Korea Zinc's general meeting resolution creates significant corporate governance uncertainty and management instability.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "ownership_activist",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "management",
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Korea Zinc",
           "ticker": null,
           "listing_country": "KR"
         }
@@ -373549,9 +373548,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 17980,
-    "news_picked_today": 939,
-    "news_dropped_today": 9881
+    "news_seen_today": 18058,
+    "news_picked_today": 954,
+    "news_dropped_today": 9944
   },
   "book_momentum": {
     "live_count": 8,
