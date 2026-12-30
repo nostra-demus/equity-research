@@ -4,10 +4,11 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import {
-  SOURCE_KIND_GROUP_LABEL, SOURCE_STATUS_LABEL, agreementWords, boardAgeDays, boardCounts, checkThemeBoardRead, clickGlide, foldedCount, glideBehavior, sourceGroups, sourceNames, stanceLine, viewsBySourceKind,
+  SOURCE_KIND_GROUP_LABEL, SOURCE_STATUS_LABEL, agreementWords, boardAgeDays, boardCounts, checkThemeBoardRead, clickGlide, countingNotes, factIsDue, foldedCount, glideBehavior, lookedAtRows, missedRefresh, readingOf, sourceGroups,
+  sourceNames, stanceLine, viewTags, viewsBySourceKind, voteWords,
 } from './themeDesk'
 import {
-  SOURCE_KINDS, SOURCE_STATUSES, parseThemeBoard, parseTrustedSources, themeTally, type InvestorTheme, type ThemeBoard, type ThemeSource,
+  SOURCE_KINDS, SOURCE_STATUSES, parseThemeBoard, parseTrustedSources, themeTally, type InvestorTheme, type ThemeBoard, type ThemeDocument, type ThemeSource, type ThemeView,
 } from '../../../shared/theme-board'
 
 const repoFile = (rel: string) => JSON.parse(fs.readFileSync(fileURLToPath(new URL(`../../../../${rel}`, import.meta.url)), 'utf8'))
@@ -55,16 +56,18 @@ for (const theme of board.themes) {
   assert.equal(all.length, tally.sources, `${theme.theme_id}: every source appears exactly once`)
   assert.equal(new Set(all.map((s) => s.source.source_id)).size, all.length)
   assert.equal(all.reduce((n, s) => n + s.views.length, 0), theme.views.length, `${theme.theme_id}: no view is dropped`)
-  assert.equal(groups.reduce((n, g) => n + g.supports, 0), tally.supports)
-  assert.equal(groups.reduce((n, g) => n + g.challenges, 0), tally.challenges)
-  assert.equal(groups.reduce((n, g) => n + g.mixed, 0), tally.mixed)
+  const counted = groups.filter((g) => g.counted)
+  assert.equal(counted.reduce((n, g) => n + g.supports, 0), tally.supports)
+  assert.equal(counted.reduce((n, g) => n + g.challenges, 0), tally.challenges)
+  assert.equal(counted.reduce((n, g) => n + g.mixed, 0), tally.mixed)
+  assert.equal(groups.reduce((n, g) => n + g.related, 0), tally.related)
   const kindOrder = groups.map((g) => SOURCE_KINDS.indexOf(g.kind))
   assert.deepEqual(kindOrder, [...kindOrder].sort((x, y) => x - y), 'groups follow the fixed kind order')
   for (const g of groups) {
     assert.equal(g.label, SOURCE_KIND_GROUP_LABEL[g.kind])
     assert.equal(g.countsTowardLabel, g.kind !== 'venture_capital')
     assert.ok(g.sources.every((s) => s.source.kind === g.kind))
-    const rank = { supports: 0, mixed: 1, challenges: 2 } as const
+    const rank = { related: 0, supports: 1, mixed: 2, challenges: 3 } as const
     const ranks = g.sources.map((s) => rank[s.stance])
     assert.deepEqual(ranks, [...ranks].sort((x, y) => y - x), 'inside a group, sources that disagree come first')
     for (const s of g.sources) for (const v of s.views) assert.ok(v.doc && v.doc.doc_id === v.view.doc_id, 'each view carries its document')
@@ -81,22 +84,29 @@ for (const theme of board.themes) {
     { source_id: 'vc-1', name: 'Venture One', kind: 'venture_capital', status: 'read', documents: [doc('d4')] },
     { source_id: 'bank-1', name: 'Bank One', kind: 'sell_side', status: 'read', documents: [doc('d5')] },
   ]
-  const view = (source_id: string, doc_id: string, stance: 'supports' | 'challenges' | 'mixed') => ({ source_id, doc_id, stance, claim: `${source_id} ${stance}` })
+  const view = (source_id: string, doc_id: string, stance: ThemeView['stance']) => ({ source_id, doc_id, stance, claim: `${source_id} ${stance}` })
   const theme: Pick<InvestorTheme, 'views'> = { views: [
     view('am-1', 'd1', 'supports'), view('vc-1', 'd4', 'challenges'), view('am-2', 'd2', 'mixed'),
     view('am-3', 'd3', 'supports'), view('am-1', 'd1', 'challenges'), view('bank-1', 'd5', 'supports'), view('ghost', 'd9', 'supports'),
+    view('bank-1', 'd5', 'related'),
   ] }
   const groups = viewsBySourceKind(theme, sources)
   assert.deepEqual(groups.map((g) => g.kind), ['asset_manager', 'sell_side', 'venture_capital'])
   assert.deepEqual(groups[0].sources.map((s) => [s.source.source_id, s.stance, s.views.length]), [['am-1', 'challenges', 2], ['am-2', 'mixed', 1], ['am-3', 'supports', 1]],
     'a source with a supporting and a disagreeing view is listed as disagreeing, first in its group')
   assert.deepEqual([groups[0].supports, groups[0].challenges, groups[0].mixed], [1, 1, 1])
-  assert.equal(groups[2].countsTowardLabel, false)
+  assert.deepEqual(groups.map((g) => [g.countsTowardLabel, g.counted]), [[true, true], [true, true], [false, false]])
+  assert.deepEqual([groups[1].supports, groups[1].related], [1, 0], 'a source that votes is not also listed as related')
+  const tally = themeTally({ views: theme.views.filter((v) => v.source_id !== 'ghost') }, sources)
+  assert.equal(voteWords(tally), '4 votes, 5 sources', 'the venture firm is on the page and is no vote')
+  assert.equal(voteWords({ votes: 1, sources: 1 }), '1 source')
+  assert.equal(countingNotes(tally), 'Venture capital firms are not counted.')
   assert.equal(groups.flatMap((g) => g.sources).length, 5, 'a view from a source the board does not carry is left out')
   assert.equal(stanceLine(groups[0]), '1 agrees · 1 in two minds · 1 disagrees', 'in the order of the agreement bar')
   assert.equal(agreementWords({ supports: 21, challenges: 3, mixed: 7 }), '21 agree, 7 in two minds, 3 disagree')
   assert.equal(agreementWords({ supports: 0, challenges: 0, mixed: 0 }), '')
   assert.equal(stanceLine({ supports: 12, challenges: 0, mixed: 0 }), '12 agree')
+  assert.equal(stanceLine({ supports: 2, challenges: 0, mixed: 0, related: 3 }), '2 agree · 3 related')
   assert.equal(stanceLine({ supports: 0, challenges: 2, mixed: 0 }), '2 disagree')
   assert.equal(stanceLine({ supports: 0, challenges: 0, mixed: 0 }), '')
   assert.deepEqual(sourceNames(['bank-1', 'ghost', 'am-2'], sources), ['Bank One', 'Manager Two'])
@@ -125,11 +135,14 @@ for (const theme of board.themes) {
   assert.equal(counts.paywalled, board.sources.filter((s) => s.status === 'paywalled').length)
   assert.ok(counts.paywalled >= 1, 'the fixture keeps a paywalled source, listed and marked')
   assert.equal(counts.notOnBoard, trusted.length - board.sources.length, 'a trusted source the board has no row for is "not read yet", never "read"')
-  assert.equal(counts.read + counts.paywalled + counts.noRecentOutlook + counts.unreachable + counts.notOnBoard, counts.listed, 'the counts add up to the list')
+  assert.equal(counts.read + counts.gated + counts.paywalled + counts.noRecentOutlook + counts.unreachable + counts.notOnBoard, counts.listed, 'the counts add up to the list')
   assert.equal(groups.reduce((n, g) => n + g.read, 0), counts.read)
   const kindOrder = groups.map((g) => SOURCE_KINDS.indexOf(g.kind))
   assert.deepEqual(kindOrder, [...kindOrder].sort((x, y) => x - y))
   assert.equal(groups.at(-1)?.kind, 'venture_capital', 'venture capital is its own group, last')
+
+  assert.equal(counts.pressOnly, board.sources.filter((s) => s.status === 'read' && s.documents.every((d) => d.access === 'secondary')).length)
+  assert.ok(counts.pressOnly > 0 && counts.readInPart === 0, 'a source known only from a press report is counted apart; an older board records no partial reads')
 
   const paywalled = rows.find((r) => r.status === 'paywalled')!
   assert.equal(paywalled.themes, 0, 'a paywalled source is never quoted')
@@ -165,7 +178,7 @@ for (const theme of board.themes) {
   // The groups come dissent-first, so "the first N" really is every dissenter: hold the ordering this relies on.
   for (const theme of board.themes) for (const group of viewsBySourceKind(theme, board.sources)) {
     const keep = foldedCount(group.sources, 4)
-    assert.ok(group.sources.slice(keep).every((s) => s.stance === 'supports'), `${theme.theme_id} / ${group.kind}: a dissenting source would be folded away`)
+    assert.ok(group.sources.slice(keep).every((s) => s.stance === 'supports' || s.stance === 'related'), `${theme.theme_id} / ${group.kind}: a dissenting source would be folded away`)
   }
 }
 
@@ -174,5 +187,37 @@ assert.equal(boardAgeDays('2026-12-28', Date.parse('2026-12-28T09:00:00Z')), 0)
 assert.equal(boardAgeDays('2026-12-28', Date.parse('2027-01-12T00:00:00Z')), 15)
 assert.equal(boardAgeDays('2026-12-28', Date.parse('2026-12-20T00:00:00Z')), 0, 'a board dated ahead of the clock is not "minus" days old')
 assert.equal(boardAgeDays('not a date'), null)
+
+// ---- how much was read, what to know about a view, and whether the refresh ran ----
+{
+  const doc = (more: Partial<ThemeDocument>): ThemeDocument => ({ doc_id: 'd', title: 'd', url: 'https://example.test/x', published: '2026-12-01', retrieved: '2026-12-28', access: 'primary', ...more })
+  assert.equal(readingOf([doc({})]), 'full', 'a board from before coverage was recorded')
+  assert.equal(readingOf([doc({ coverage: 'part', coverage_note: 'p. 1' }), doc({ coverage: 'full' })]), 'full')
+  assert.equal(readingOf([doc({ coverage: 'part', coverage_note: 'p. 1' }), doc({ access: 'secondary', via: 'A paper' })]), 'part')
+  assert.equal(readingOf([doc({ access: 'secondary', via: 'A paper' }), doc({ gate: 'terms' })]), 'press', 'a page behind a gate was not read')
+
+  const fact = { fact_id: 'fed', label: 'Fed policy rate', value: '4%', as_of: '2026-12-09', change: 'Fed rate rise', source_name: 'Fed', url: 'https://example.test/f', checked: '2026-12-28', next_event: '2027-01-27', themes: ['t'] }
+  const at = { as_of: '2026-12-28', facts: [fact] }
+  const view = (more: Partial<ThemeView>): ThemeView => ({ source_id: 's', doc_id: 'd', stance: 'supports', claim: 'c', ...more })
+  const words = (v: Partial<ThemeView>, d: Partial<ThemeDocument>, theme = 't') => viewTags(view(v), doc(d), at, theme).map((t) => t.text)
+  assert.deepEqual(words({ said_as: 'forecast', horizon: 'window' }, { published: '2026-12-10' }), [])
+  assert.deepEqual(words({}, {}), ['Before the Fed rate rise'])
+  assert.deepEqual(words({}, {}, 'another'), [], 'a fact marks only the themes that rest on it')
+  assert.deepEqual(words({}, { published: '2026-12' }), [], 'a month alone is not known to be before the 9th')
+  assert.deepEqual(words({}, { published: '2026-06-28' }), ['Before the Fed rate rise'], '183 days old is still fresh')
+  assert.deepEqual(words({}, { published: '2026-06-27' }), ['Before the Fed rate rise', 'Over six months old'])
+  assert.deepEqual(words({ said_as: 'risk', horizon: 'longer', speaks_for_source: false }, { published: '2026-12-10', coverage: 'part', coverage_note: 'p. 1' }), ['A risk, not a forecast', 'Beyond 12 months', 'Own view, not the firm’s', 'Read in part'])
+
+  const clock = (day: string) => Date.parse(`${day}T09:00:00Z`)
+  assert.equal(factIsDue(fact, clock('2027-01-27')), false)
+  assert.equal(factIsDue(fact, clock('2027-01-28')), true, 'the day after the next event, the value may have changed')
+  const refresh = { last_run: '2026-12-28', next_run: '2027-01-04', last_search: '2026-12-28' }
+  assert.equal(missedRefresh(refresh, clock('2027-01-05')), null, 'a run has a day to land')
+  assert.equal(missedRefresh(refresh, clock('2027-01-06')), '2027-01-04')
+  assert.equal(missedRefresh(undefined), null)
+  assert.deepEqual(lookedAtRows({ sources: [{ name: 'A', checked: '2026-12-28', outcome: 'gated', reason: 'Asks first.' }, { name: 'B', url: 'https://b.test', checked: '2026-12-28', outcome: 'same_house', reason: 'Owned by A.' }] }), [
+    { id: 'A', name: 'A', state: 'gated', reason: 'Asks first.', last_try: '2026-12-28' }, { id: 'B', name: 'B', url: 'https://b.test', state: 'not_used', reason: 'Owned by A.', last_try: '2026-12-28' },
+  ])
+}
 
 console.log('themeDesk: ok')

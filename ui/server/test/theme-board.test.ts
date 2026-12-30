@@ -135,7 +135,12 @@ check('every enum in theme_board.schema.json equals its TypeScript list (same va
     ['source.kind', shared.SOURCE_KINDS, def('source').properties.kind.enum],
     ['source.status', shared.SOURCE_STATUSES, def('source').properties.status.enum],
     ['document.access', shared.DOCUMENT_ACCESS, def('document').properties.access.enum],
+    ['document.coverage', shared.DOCUMENT_COVERAGE, def('document').properties.coverage.enum],
+    ['document.gate', shared.DOCUMENT_GATES, def('document').properties.gate.enum],
     ['view.stance', shared.VIEW_STANCES, def('view').properties.stance.enum],
+    ['view.horizon', shared.VIEW_HORIZONS, def('view').properties.horizon.enum],
+    ['view.said_as', shared.VIEW_SAID_AS, def('view').properties.said_as.enum],
+    ['watch.sources.outcome', shared.WATCH_OUTCOMES, def('watch_source').properties.outcome.enum],
     ['side', shared.SECTOR_SIDES, def('side').enum],
     ['company.side', shared.COMPANY_SIDES, def('company').properties.side.enum],
     ['basis', shared.CLAIM_BASES, def('basis').enum],
@@ -177,6 +182,27 @@ check('the frozen fixture passes the runtime contract unchanged', () => {
   if (!r.ok) return
   assert.deepEqual(r.board, raw, 'a valid board must come out exactly as it went in (nothing dropped or invented)')
   assert.ok(r.board.themes.length >= 3 && r.board.themes.every((t) => t.sectors.some((s) => s.side === 'beneficiary') && t.sectors.some((s) => s.side === 'harmed')))
+})
+
+check('a board that ties votes to an exact claim, and records its refresh, comes out unchanged', () => {
+  const raw = fixture()
+  const day = '2026-12-28'
+  const [source, theme] = [raw.sources[0], raw.themes[0]]
+  Object.assign(source, { checked: day, last_read: day })
+  Object.assign(source.documents[0], { coverage: 'part', coverage_note: 'The first of its two pages.' })
+  raw.sources.find((s: any) => s.status !== 'read').documents = [{ doc_id: 'asks-first', title: 'Outlook', url: 'https://example.com/o', published: day, retrieved: day, access: 'primary', gate: 'investor_type' }]
+  theme.proposition = 'A claim that a source can agree or disagree with.'
+  Object.assign(theme.views[0], { stance: 'related', horizon: 'longer', said_as: 'risk', speaks_for_source: false, checked: day })
+  raw.refresh = { last_run: day, next_run: '2027-01-04', last_search: day }
+  raw.facts = [{ fact_id: 'fed', label: 'Fed policy rate', value: '3.75% to 4%', as_of: '2026-12-09', change: 'Fed rate rise', source_name: 'Federal Reserve', url: 'https://example.com/fed', checked: day, next_event: '2027-01-27', themes: [theme.theme_id] }]
+  raw.watch = {
+    sources: [{ name: 'Some House', url: 'https://example.com/s', checked: day, outcome: 'gated', reason: 'Asks what kind of investor you are.' }],
+    claims: [{ claim: 'The dollar falls in 2027.', sources: ['Some House'], first_seen: day, checked: day, missing: 'Two more houses.' }],
+    retired: [{ theme_id: 'an-old-theme', title: 'An old theme', on: day, reason: 'Nobody says it any more.' }],
+  }
+  const r = shared.parseThemeBoard(raw)
+  assert.ok(r.ok, `refused: ${JSON.stringify(!r.ok && r.errors)}`)
+  if (r.ok) assert.deepEqual(r.board, raw)
 })
 
 check('a company is filed under a sector and tied to the sector map; a board from before that field still loads', () => {
@@ -225,6 +251,13 @@ check('each kind of damage the screen could not survive is refused', () => {
     ['a theme missing its summary', (b) => { delete b.themes[0].summary }, /summary: must be non-empty text/],
     ['a read source with no document', (b) => { const s = b.sources.find((x: any) => x.status === 'read'); s.documents = [] }, /documents: needs at least 1 item/],
     ['an unread source with no reason', (b) => { const s = b.sources.find((x: any) => x.status !== 'read'); delete s.status_note }, /must say why/],
+    ['a document read in part that does not say what was read', (b) => { b.sources[0].documents[0].coverage = 'part' }, /must say what was read/],
+    ['an unknown way of reading', (b) => { b.sources[0].documents[0].coverage = 'skimmed' }, /coverage: must be one of/],
+    ['an unknown gate', (b) => { b.sources[0].documents[0].gate = 'password' }, /gate: must be one of/],
+    ['a check on no real day', (b) => { b.sources[0].checked = '2026-12' }, /checked: has the wrong format/],
+    ['a view that does not say how it was said in a known word', (b) => { b.themes[0].views[0].said_as = 'hunch' }, /said_as: must be one of/],
+    ['a fact with no next event', (b) => { b.facts = [{ fact_id: 'fed', label: 'Fed policy rate', value: '3.75%', as_of: '2026-12-09', source_name: 'Fed', url: 'https://example.com/fed', checked: '2026-12-28', themes: [b.themes[0].theme_id] }] }, /next_event/],
+    ['a source looked at with no reason', (b) => { b.watch = { sources: [{ name: 'X', checked: '2026-12-28', outcome: 'gated' }], claims: [], retired: [] } }, /reason/],
     ['a secondary document with no publisher', (b) => { const d = b.sources.flatMap((s: any) => s.documents).find((x: any) => x.access === 'secondary'); delete d.via }, /must say who reported it/],
     ['themes that are not a list', (b) => { b.themes = { a: 1 } }, /themes: must be a list/],
   ]
@@ -407,10 +440,13 @@ check('reading helpers: a source counts once under its least favourable stance; 
   const theme = { views: [
     { source_id: 'a', stance: 'supports' }, { source_id: 'a', stance: 'challenges' }, { source_id: 'b', stance: 'supports' },
     { source_id: 'c', stance: 'mixed' }, { source_id: 'c', stance: 'supports' }, { source_id: 'd', stance: 'supports' },
+    { source_id: 'e', stance: 'related' }, { source_id: 'b', stance: 'related' },
   ] } as unknown as shared.InvestorTheme
-  const kinds = [{ source_id: 'a', kind: 'asset_manager' }, { source_id: 'b', kind: 'sell_side' }, { source_id: 'c', kind: 'venture_capital' }, { source_id: 'd', kind: 'industry_participant' }] as const
-  assert.deepEqual(shared.themeTally(theme, kinds), { sources: 4, counted: 2, apart: { venture_capital: 1, industry_participant: 1 }, supports: 2, challenges: 1, mixed: 1 })
-  assert.deepEqual(shared.themeTally(theme, []), { sources: 4, counted: 4, apart: {}, supports: 2, challenges: 1, mixed: 1 }, 'an unknown source is never silently kept apart')
+  const kinds = [{ source_id: 'a', kind: 'asset_manager' }, { source_id: 'b', kind: 'sell_side' }, { source_id: 'c', kind: 'venture_capital' }, { source_id: 'd', kind: 'industry_participant' }, { source_id: 'e', kind: 'sell_side' }] as const
+  assert.deepEqual(shared.themeTally(theme, kinds), {
+    sources: 5, votes: 3, supports: 2, challenges: 1, mixed: 0, related: 1, apart: { venture_capital: { supports: 0, mixed: 1, challenges: 0 } }, cannotLift: ['industry_participant'],
+  }, 'a venture firm is counted beside the votes, a related view nowhere, and a vote always outranks a related view of the same source')
+  assert.deepEqual(shared.themeTally(theme, []), { sources: 5, votes: 4, supports: 2, challenges: 1, mixed: 1, related: 1, apart: {}, cannotLift: [] }, 'an unknown source is never silently kept apart')
   assert.equal(shared.formatLooseDate('2026-12-08'), '8 Dec 2026')
   assert.equal(shared.formatLooseDate('2026-12'), 'Dec 2026')
   assert.equal(shared.formatLooseDate('2026'), '2026')

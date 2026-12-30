@@ -27,11 +27,11 @@ Rules it enforces (frameworks/screener/THEME_BOARD.md states them for the author
   9. The consensus label is derived, not chosen, from the balance of views. Each source counts once,
      under its least favourable stance. Three or fewer sources that can lift a label -> emerging. Otherwise:
      fewer than three in five agree, or at least one in four disagrees -> contested; at least four in
-     five agree and no more than one in ten disagrees -> consensus; in between -> majority. Venture
-     capital firms invest in private companies, and producers, users and their trade bodies gain or lose
-     from the answer, so these kinds never add to the count behind `emerging` and can never lift a label:
-     the balance is taken over every source and again without them, and the theme gets the weaker of the
-     two. Their pushback still counts.
+     five agree and no more than one in ten disagrees -> consensus; in between -> majority. A `related`
+     view is no vote. Venture capital firms invest in private companies: their votes are shown apart and
+     are no part of the label. Producers, users and their trade bodies gain or lose from the answer: they
+     never add to the count behind `emerging` and can never lift a label, but their pushback counts (the
+     balance is taken with them and again without them, and the theme gets the weaker of the two).
  10. A hype-cycle position marked `combined` is worked out, not chosen: this script recomputes it from the
      readings it names (combine_readings below) and refuses any other phase, position, range or agreement.
      It must name every firm's reading of each subject it uses, so a firm that disagrees cannot be left out.
@@ -56,6 +56,17 @@ Rules it enforces (frameworks/screener/THEME_BOARD.md states them for the author
      argue against it, or says where a critic was looked for.
  17. With --previous <board>: a theme whose place changed since that board carries `moved`, worked out by
      moved_by below, and no other theme does.
+
+ 18. The exact claim (boards that carry a `proposition`, and every board from EXACT_CLAIM_FROM on, unless the
+     trusted list says `exact_claim: false`). Every theme states one proposition, and a view may vote only
+     when it speaks about the period of the board, as a forecast or a preference, for the source itself, was
+     found again in the document by an agent that did not gather it, and comes from a document no older than
+     VOTE_MAX_AGE_DAYS that opens without accepting anything. Everything else is `related`.
+ 19. A person and the firm they work for, or two arms of one house, are one voice: the trusted list says so in
+     `same_voice_as`, and only one of them may vote on a theme.
+ 20. A fact that an event can change (`facts`) is looked up again once `next_event` has passed.
+ 21. With --previous <board>: a theme that is new needs NEW_THEME_MIN_AGREE sources that agree, venture
+     capital aside, and a theme that is gone is named under `watch.retired` with the reason.
 
 Usage:
     python3 scripts/validate_theme_board.py <board.json> [--registry <theme_sources.json>] [--previous <board.json>]
@@ -93,11 +104,18 @@ MAX_DOCUMENT_AGE_DAYS = 400
 EMERGING_MAX_SOURCES = 3
 SOURCE_KINDS = (
     "official_body", "asset_manager", "sell_side", "alternative_manager", "hedge_fund", "independent_research",
-    "industry_participant", "venture_capital",
+    "named_person", "industry_participant", "venture_capital",
 )
 # Kinds shown apart that can never lift a label (THEME_BOARD.md §3): venture firms do not invest in listed
 # markets, and producers, users and their trade bodies gain or lose from the answer.
 KINDS_KEPT_APART = ("industry_participant", "venture_capital")
+# Of those, the kinds that are no part of the label at all, in either direction.
+KINDS_NOT_COUNTED = ("venture_capital",)
+# Rule 18 to 21 (THEME_BOARD.md §2 and §3).
+EXACT_CLAIM_FROM = "2026-12-31"
+VOTE_MAX_AGE_DAYS = 183
+VOTE_SAID_AS = ("forecast", "preference")
+NEW_THEME_MIN_AGREE = 3
 # What a board's trusted list may ask of it, in its `board_rules` (THEME_BOARD.md §5 and §7).
 SECOND_ANGLES = ("hype_cycle", "price_outlook")
 
@@ -168,18 +186,118 @@ def balance_label(stances: list[str]) -> str:
     return "majority"
 
 
-def kept_apart_ids(sources) -> set[str]:
-    """The ids of the sources whose kind cannot lift a label."""
-    return {source["source_id"] for source in sources if source["kind"] in KINDS_KEPT_APART}
+def ids_of_kinds(sources, kinds: tuple[str, ...]) -> set[str]:
+    return {source["source_id"] for source in sources if source["kind"] in kinds}
 
 
-def derived_consensus(views: list[dict], apart_ids: frozenset[str] | set[str] = frozenset()) -> str:
-    worst = source_stances(views)
-    counted = [stance for source, stance in worst.items() if source not in apart_ids]
-    if len(counted) <= EMERGING_MAX_SOURCES:
+def derived_consensus(views: list[dict], sources) -> str:
+    """The label of a theme, from its votes and the kinds of the sources that cast them."""
+    not_counted, cannot_lift = ids_of_kinds(sources, KINDS_NOT_COUNTED), ids_of_kinds(sources, KINDS_KEPT_APART)
+    votes = {source: stance for source, stance in source_stances(views).items() if source not in not_counted}
+    lifting = [stance for source, stance in votes.items() if source not in cannot_lift]
+    if len(lifting) <= EMERGING_MAX_SOURCES:
         return "emerging"
-    # The kinds kept apart cannot lift a label: it has to hold among the other sources alone as well.
-    return min(balance_label(list(worst.values())), balance_label(counted), key=BALANCE_LABELS.index)
+    # A kind that cannot lift a label: it has to hold among the other sources alone as well.
+    return min(balance_label(list(votes.values())), balance_label(lifting), key=BALANCE_LABELS.index)
+
+
+def is_vote(view: dict) -> bool:
+    return view.get("stance") in STANCE_RANK
+
+
+def asks_exact_claim(board: dict, registry: dict | None) -> bool:
+    if ((registry or {}).get("board_rules") or {}).get("exact_claim") is False:
+        return False
+    return board["as_of"] >= EXACT_CLAIM_FROM or any("proposition" in theme for theme in board["themes"])
+
+
+def exact_claim_errors(board: dict, registry: dict | None, docs: dict) -> list[str]:
+    """Rules 18 to 20: what makes a view a vote, one voice per house, and facts an event can change."""
+    errors: list[str] = []
+    as_of = datetime.date.fromisoformat(board["as_of"])
+    voice_of = {row["source_id"]: row.get("same_voice_as", row["source_id"]) for row in (registry or {}).get("sources", [])}
+    for ti, theme in enumerate(board["themes"]):
+        label = f"themes[{ti}]({theme['theme_id']})"
+        if "proposition" not in theme:
+            errors.append(f"{label}.proposition — say in one sentence what the votes are about")
+        heard: dict[str, str] = {}
+        for vi, view in enumerate(theme["views"]):
+            at = f"{label}.views[{vi}]({view['source_id']})"
+            missing = [key for key in ("horizon", "said_as", "speaks_for_source") if key not in view]
+            if missing:
+                errors.append(f"{at} — {', '.join(missing)} missing")
+                continue
+            if not is_vote(view):
+                continue
+            doc = docs.get(view["doc_id"], {})
+            if view["horizon"] != "window":
+                errors.append(f"{at}.horizon — {view['horizon']!r} cannot vote; only a view about the {board['horizon']} can. Make it `related`")
+            if view["said_as"] not in VOTE_SAID_AS:
+                errors.append(f"{at}.said_as — a {view['said_as']} cannot vote. Make it `related`")
+            if not view["speaks_for_source"]:
+                errors.append(f"{at}.speaks_for_source — somebody the source quotes cannot vote for it. Make it `related`")
+            if "checked" not in view:
+                errors.append(f"{at}.checked — a vote is opened again by an agent that did not gather it. Until then it is `related`")
+            elif doc and not doc["retrieved"] <= view["checked"] <= board["as_of"]:
+                errors.append(f"{at}.checked — {view['checked']} must fall between retrieved and as_of")
+            if doc and (as_of - loose_date_start(doc["published"])).days > VOTE_MAX_AGE_DAYS:
+                errors.append(f"{at}.doc_id — published {doc['published']}; only a document of {VOTE_MAX_AGE_DAYS} days or less can vote. Make it `related`")
+            voice = voice_of.get(view["source_id"], view["source_id"])
+            if heard.setdefault(voice, view["source_id"]) != view["source_id"]:
+                errors.append(f"{at} — {view['source_id']!r} and {heard[voice]!r} are one voice (same_voice_as) and both vote; keep one")
+    theme_ids = {theme["theme_id"] for theme in board["themes"]}
+    fact_ids: set[str] = set()
+    for fi, fact in enumerate(board.get("facts", [])):
+        at = f"facts[{fi}]({fact['fact_id']})"
+        if fact["fact_id"] in fact_ids:
+            errors.append(f"{at} — duplicate")
+        fact_ids.add(fact["fact_id"])
+        if not fact["as_of"] <= fact["checked"] <= board["as_of"]:
+            errors.append(f"{at}.checked — {fact['checked']} must fall between the fact's as_of and the board's")
+        if fact["next_event"] <= board["as_of"]:
+            errors.append(f"{at}.next_event — {fact['next_event']} has come: look the fact up again and set the next date")
+        for ref in fact["themes"]:
+            if ref not in theme_ids:
+                errors.append(f"{at}.themes — {ref!r} is not a theme on this board")
+    refresh = board.get("refresh")
+    if not refresh:
+        errors.append("refresh — say when this board was refreshed and when the next run is due")
+    else:
+        if not refresh["last_search"] <= refresh["last_run"] <= board["as_of"]:
+            errors.append("refresh — last_search, last_run and as_of must follow each other")
+        if refresh["next_run"] <= board["as_of"]:
+            errors.append(f"refresh.next_run — {refresh['next_run']} is not after as_of {board['as_of']}")
+    for si, source in enumerate(board["sources"]):
+        at = f"sources[{si}]({source['source_id']})"
+        if "checked" not in source:
+            errors.append(f"{at}.checked — the last day somebody tried to read it")
+        elif source["checked"] > board["as_of"]:
+            errors.append(f"{at}.checked — {source['checked']} is after as_of")
+        if source["status"] == "read":
+            if "last_read" not in source:
+                errors.append(f"{at}.last_read — required for a source that was read")
+            for di, doc in enumerate(source["documents"]):
+                if "coverage" not in doc:
+                    errors.append(f"{at}.documents[{di}].coverage — say whether the document was read in full or in part")
+    return errors
+
+
+def theme_change_errors(board: dict, previous: dict) -> list[str]:
+    """Rule 21: how a theme arrives and how it leaves."""
+    before, now = {t["theme_id"]: t for t in previous["themes"]}, {t["theme_id"] for t in board["themes"]}
+    kinds = {source["source_id"]: source["kind"] for source in board["sources"]}
+    retired = {row["theme_id"] for row in board.get("watch", {}).get("retired", [])}
+    errors = []
+    for ti, theme in enumerate(board["themes"]):
+        if theme["theme_id"] in before:
+            continue
+        agree = sum(1 for source, stance in source_stances(theme["views"]).items() if stance == "supports" and kinds.get(source) not in KINDS_KEPT_APART)
+        if agree < NEW_THEME_MIN_AGREE:
+            errors.append(f"themes[{ti}]({theme['theme_id']}) — a new theme needs {NEW_THEME_MIN_AGREE} sources that agree, this one has {agree}; keep it under watch.claims")
+    for theme_id in before:
+        if theme_id not in now and theme_id not in retired:
+            errors.append(f"watch.retired — {theme_id!r} was on the board of {previous['as_of']} and is gone; name it and say why")
+    return errors
 
 
 def board_rules(registry) -> dict:
@@ -541,12 +659,13 @@ def validate_registry(registry) -> list[str]:
     if not isinstance(registry, dict) or not isinstance(registry.get("sources"), list) or not registry["sources"]:
         return ["registry — must be an object with a non-empty `sources` list"]
     rules = registry.get("board_rules", {})
-    if not isinstance(rules, dict) or set(rules) - {"second_angle", "leading_companies"}:
-        return ["registry.board_rules — may only hold second_angle and leading_companies"]
+    if not isinstance(rules, dict) or set(rules) - {"second_angle", "leading_companies", "exact_claim"}:
+        return ["registry.board_rules — may only hold second_angle, leading_companies and exact_claim"]
     if rules.get("second_angle", "hype_cycle") not in SECOND_ANGLES:
         errors.append(f"registry.board_rules.second_angle — must be one of {', '.join(SECOND_ANGLES)}")
-    if not isinstance(rules.get("leading_companies", False), bool):
-        errors.append("registry.board_rules.leading_companies — must be true or false")
+    for key in ("leading_companies", "exact_claim"):
+        if not isinstance(rules.get(key, False), bool):
+            errors.append(f"registry.board_rules.{key} — must be true or false")
     seen: set[str] = set()
     for index, row in enumerate(registry["sources"]):
         label = f"registry.sources[{index}]"
@@ -577,6 +696,38 @@ def validate_registry(registry) -> list[str]:
             errors.append(f"{label}.search_hint — the words to search for this source's latest outlook")
         if row.get("free_access") not in ("free", "partly_free", "paywalled"):
             errors.append(f"{label}.free_access — must be free, partly_free or paywalled")
+    ids = {row.get("source_id") for row in registry["sources"] if isinstance(row, dict)}
+    unproven = 0
+    for index, row in enumerate(registry["sources"]):
+        if not isinstance(row, dict):
+            continue
+        label = f"registry.sources[{index}]"
+        other = row.get("same_voice_as")
+        if other is not None and (other not in ids or other == row.get("source_id")):
+            errors.append(f"{label}.same_voice_as — {other!r} is not another source on the list")
+        if "admitted" not in row:
+            unproven += 1
+            continue
+        errors += [f"{label}.admitted{error}" for error in admission_errors(row["admitted"])]
+    founding = registry.get("founding_sources")
+    if founding is not None and unproven > founding:
+        errors.append(f"registry — {unproven} sources carry no `admitted`, but only {founding} were on the list before the admission test (THEME_BOARD.md §1)")
+    return errors
+
+
+def admission_errors(proof) -> list[str]:
+    """How a source got onto the list: the day, and the free, recent page of its own that was read."""
+    if not isinstance(proof, dict) or set(proof) != {"on", "page", "published"}:
+        return [" — needs exactly on, page and published"]
+    try:
+        on, published = datetime.date.fromisoformat(proof["on"]), loose_date_start(proof["published"])
+    except (TypeError, ValueError):
+        return [" — on is YYYY-MM-DD and published is a date"]
+    errors = []
+    if not isinstance(proof["page"], str) or not proof["page"].startswith("https://"):
+        errors.append(".page — must be an https link")
+    if not 0 <= (on - published).days <= MAX_DOCUMENT_AGE_DAYS:
+        errors.append(f".published — {proof['published']} is not within {MAX_DOCUMENT_AGE_DAYS} days before {proof['on']}")
     return errors
 
 
@@ -584,6 +735,7 @@ def own_sentences(theme: dict):
     """(path, text) for every sentence the engine wrote itself in a theme — quotes excluded."""
     for key in ("title", "summary", "what_is_changing", "why_now"):
         yield key, theme.get(key, "")
+    yield "proposition", theme.get("proposition", "")
     for i, view in enumerate(theme.get("views", [])):
         yield f"views[{i}].claim", view.get("claim", "")
     for i, row in enumerate(theme.get("sectors", [])):
@@ -690,7 +842,8 @@ def cross_check(board: dict, registry: dict | None) -> list[str]:
                 if first != reading_id:
                     errors.append(f"hype_cycle_reference.placements — {first!r} and {reading_id!r} are one report on one subject; keep the one read on the author's own page")
 
-    apart_ids = kept_apart_ids(sources.values())
+    if asks_exact_claim(board, registry):
+        errors += exact_claim_errors(board, registry, docs)
     theme_ids: set[str] = set()
     for ti, theme in enumerate(board["themes"]):
         label = f"themes[{ti}]({theme['theme_id']})"
@@ -718,6 +871,8 @@ def cross_check(board: dict, registry: dict | None) -> list[str]:
             if doc_owner.get(did) != sid:
                 errors.append(f"{vlabel}.doc_id — {did!r} is not a document of {sid!r}")
             else:
+                if docs[did].get("gate"):
+                    errors.append(f"{vlabel}.doc_id — {did!r} asks for {docs[did]['gate']} before reading; no view may rest on it")
                 # A stamp that gives only a year or a month is read as its FIRST day — the conservative
                 # reading (CLAUDE.md §4). Reading it as its last day would let a January note stamped
                 # with the bare year pass for most of a second year.
@@ -732,7 +887,7 @@ def cross_check(board: dict, registry: dict | None) -> list[str]:
             if quote and len(quote.split()) > MAX_QUOTE_WORDS:
                 errors.append(f"{vlabel}.quote — {len(quote.split())} words; the limit is {MAX_QUOTE_WORDS}")
 
-        expected = derived_consensus(theme["views"], apart_ids)
+        expected = derived_consensus(theme["views"], sources.values())
         if theme["consensus"] != expected:
             errors.append(f"{label}.consensus — {theme['consensus']!r} but the views under it derive {expected!r}")
 
@@ -805,7 +960,9 @@ def validate_board(board, registry=None, schema=None, previous=None) -> list[str
         if registry_errors:
             return registry_errors
     errors = cross_check(board, registry)
-    return errors + move_errors(board, previous) if previous is not None and not errors else errors
+    if previous is None or errors:
+        return errors
+    return move_errors(board, previous) + (theme_change_errors(board, previous) if asks_exact_claim(board, registry) else [])
 
 
 def selftest() -> int:
@@ -1087,39 +1244,122 @@ def selftest() -> int:
     expect("banned word", lambda b: theme0(b).update({"summary": theme0(b)["summary"] + " Demand is robust."}), "banned word")
     expect("duplicate theme", lambda b: b["themes"].append(copy.deepcopy(theme0(b))), "duplicate")
 
+    # The exact claim (rules 18 to 21), on a board that carries propositions.
+    exact_registry = {**registry, "founding_sources": len(registry["sources"])}
+
+    def exact(b):
+        for source in b["sources"]:
+            source.update({"checked": b["as_of"], **({"last_read": b["as_of"]} if source["status"] == "read" else {})})
+            for doc in source["documents"]:
+                doc.update({"published": b["as_of"], "coverage": "full"})
+        for theme in b["themes"]:
+            theme["proposition"] = "Selftest: the thing this theme says happens in 2027."
+            for view in theme["views"]:
+                view.update({"horizon": "window", "said_as": "forecast", "speaks_for_source": True, "checked": b["as_of"]})
+        b["refresh"] = {"last_run": b["as_of"], "last_search": b["as_of"], "next_run": "2999-01-01"}
+        b["facts"] = [{"fact_id": "policy-rate", "label": "US policy rate", "value": "4.00% to 4.25%", "as_of": b["as_of"], "change": "Fed rate rise", "source_name": "Example Bank",
+                       "url": "https://example.com/rate", "checked": b["as_of"], "next_event": "2999-01-01", "themes": [theme0(b)["theme_id"]]}]
+        b["watch"] = {"sources": [], "claims": [], "retired": []}
+
+    good_exact = copy.deepcopy(board)
+    exact(good_exact)
+    if validate_board(good_exact, exact_registry):
+        failures.append(f"a board with exact claims must be valid, got {validate_board(good_exact, exact_registry)[:5]}")
+
+    def expect_exact(name: str, mutate, needle: str, asked=None):
+        candidate = copy.deepcopy(good_exact)
+        mutate(candidate)
+        found = validate_board(candidate, asked or exact_registry)
+        if not any(needle in error for error in found):
+            failures.append(f"{name}: expected an error containing {needle!r}, got {found[:3]}")
+    vote0 = lambda b: theme0(b)["views"][0]  # noqa: E731
+    doc0 = lambda b: next(d for source in b["sources"] for d in source["documents"] if d["doc_id"] == vote0(b)["doc_id"])  # noqa: E731
+    expect_exact("exact: no proposition", lambda b: theme0(b).pop("proposition"), "what the votes are about")
+    expect_exact("exact: horizon left out", lambda b: vote0(b).pop("horizon"), "horizon missing")
+    expect_exact("exact: a five-year view votes", lambda b: vote0(b).update({"horizon": "longer"}), "'longer' cannot vote")
+    expect_exact("exact: a tail risk votes", lambda b: vote0(b).update({"said_as": "risk"}), "a risk cannot vote")
+    expect_exact("exact: a past fact votes", lambda b: vote0(b).update({"said_as": "fact"}), "a fact cannot vote")
+    expect_exact("exact: a guest votes for the house", lambda b: vote0(b).update({"speaks_for_source": False}), "cannot vote for it")
+    expect_exact("exact: nobody opened it again", lambda b: vote0(b).pop("checked"), "is opened again by an agent")
+    expect_exact("exact: checked before it was read", lambda b: vote0(b).update({"checked": "2026-01-01"}), "must fall between")
+    expect_exact("exact: an old document votes", lambda b: doc0(b).update({"published": "2026-05-01"}), "183 days or less can vote")
+    expect_exact("exact: a gated document", lambda b: doc0(b).update({"gate": "terms"}), "no view may rest on it")
+    expect_exact("exact: part-read with no word on what", lambda b: doc0(b).update({"coverage": "part"}), "coverage_note")
+    expect_exact("exact: coverage left out", lambda b: doc0(b).pop("coverage"), "in full or in part")
+    expect_exact("exact: source with no try date", lambda b: b["sources"][0].pop("checked"), "tried to read it")
+    expect_exact("exact: a fact whose event has come", lambda b: b["facts"][0].update({"next_event": b["as_of"]}), "look the fact up again")
+    expect_exact("exact: a fact about no theme", lambda b: b["facts"][0].update({"themes": ["ghost-theme"]}), "is not a theme on this board")
+    expect_exact("exact: next run in the past", lambda b: b["refresh"].update({"next_run": b["as_of"]}), "is not after as_of")
+    expect_exact("exact: no refresh dates", lambda b: b.pop("refresh"), "when the next run is due")
+    voters = [v["source_id"] for v in theme0(good_exact)["views"]]
+    pair = [voters[0], next(v for v in voters if v != voters[0])]
+    one_voice = {**exact_registry, "sources": [{**row, **({"same_voice_as": pair[1]} if row["source_id"] == pair[0] else {})} for row in registry["sources"]]}
+    expect_exact("exact: a person beside their own firm", lambda b: None, "are one voice", one_voice)
+    expect_exact("list: one voice as a source that is not there", lambda b: None, "is not another source on the list", {**registry, "sources": [{**registry["sources"][0], "same_voice_as": "ghost-source"}, *registry["sources"][1:]]})
+    expect_exact("list: a new source with no proof", lambda b: None, "carry no `admitted`", {**registry, "founding_sources": len(registry["sources"]) - 1})
+    expect_exact("list: proof older than the limit", lambda b: None, ".published —", {**registry, "sources": [{**registry["sources"][0], "admitted": {"on": "2026-12-30", "page": "https://example.com/x", "published": "2024"}}, *registry["sources"][1:]]})
+    related = copy.deepcopy(good_exact)
+    vote0(related).update({"stance": "related", "horizon": "longer", "said_as": "risk", "speaks_for_source": False})
+    vote0(related).pop("checked")
+    theme0(related)["consensus"] = derived_consensus(theme0(related)["views"], related["sources"])
+    if validate_board(related, exact_registry):
+        failures.append(f"a related view needs none of what a vote needs, got {validate_board(related, exact_registry)[:3]}")
+
+    def expect_change(name: str, change, needle: str):
+        now, then = copy.deepcopy(good_exact), copy.deepcopy(good_exact)
+        change(now, then)
+        for b in (now, then):
+            for theme in b["themes"]:
+                theme["consensus"] = derived_consensus(theme["views"], b["sources"])
+        found = validate_board(now, exact_registry, previous=then)
+        if not any(needle in error for error in found) if needle else found:
+            failures.append(f"{name}: expected {needle!r}, got {found[:3]}")
+    small = min(range(len(board["themes"])), key=lambda i: len(board["themes"][i]["views"]))
+    # A theme only some venture firms back is not a new theme yet, however many of them there are.
+    expect_change("new theme with too few houses", lambda now, then: (then["themes"].pop(small), now["themes"][small].update({"views": now["themes"][small]["views"][:1], "sectors": [{**row, "basis": "inference", "source_refs": []} for row in now["themes"][small]["sectors"]], "companies": [], "what_would_change_it": [{**row, "basis": "inference", "source_refs": []} for row in now["themes"][small]["what_would_change_it"]]})), "keep it under watch.claims")
+    expect_change("new theme with enough houses", lambda now, then: then["themes"].pop(0), "")
+    expect_change("theme gone without a word", lambda now, then: now["themes"].pop(small), "is gone; name it")
+
     def votes(agree: int, mixed: int = 0, disagree: int = 0, prefix: str = "s") -> list[dict]:
         stances = ["supports"] * agree + ["mixed"] * mixed + ["challenges"] * disagree
         return [{"source_id": f"{prefix}{i}", "stance": stance} for i, stance in enumerate(stances)]
 
+    kind_of = {"s": "asset_manager", "v": "venture_capital", "p": "industry_participant", "r": "sell_side"}
+    label = lambda views: derived_consensus(views, [{"source_id": v["source_id"], "kind": kind_of[v["source_id"][0]]} for v in views])  # noqa: E731
+
     # Too few sources that can lift a label is `emerging`, whatever they say and however many venture firms agree.
-    assert derived_consensus(votes(3)) == "emerging"
-    assert derived_consensus(votes(2, 1)) == "emerging"
+    assert label(votes(3)) == "emerging"
+    assert label(votes(2, 1)) == "emerging"
     venture = votes(6, prefix="v")
-    assert derived_consensus(votes(3) + venture, {v["source_id"] for v in venture}) == "emerging"
+    assert label(votes(3) + venture) == "emerging"
     # The balance decides the rest. One doubter among many no longer makes a theme `contested`.
-    assert derived_consensus(votes(4)) == "consensus"
-    assert derived_consensus(votes(21, 7, 3)) == "majority"      # 68% agree, 10% disagree
-    assert derived_consensus(votes(17, 3, 1)) == "consensus"     # 81% agree, 5% disagree
-    assert derived_consensus(votes(8, 5, 3)) == "contested"      # 50% agree
-    assert derived_consensus(votes(6, 0, 4)) == "contested"      # 60% agree, but 40% disagree
-    assert derived_consensus(votes(3, 1)) == "majority"          # 75% agree, none disagrees
+    assert label(votes(4)) == "consensus"
+    assert label(votes(21, 7, 3)) == "majority"      # 68% agree, 10% disagree
+    assert label(votes(17, 3, 1)) == "consensus"     # 81% agree, 5% disagree
+    assert label(votes(8, 5, 3)) == "contested"      # 50% agree
+    assert label(votes(6, 0, 4)) == "contested"      # 60% agree, but 40% disagree
+    assert label(votes(3, 1)) == "majority"          # 75% agree, none disagrees
     # Exactly on a line: four in five and one in ten are both inside `consensus`; three in five is
     # inside `majority`; one in four disagreeing is `contested`.
-    assert derived_consensus(votes(8, 1, 1)) == "consensus"
-    assert derived_consensus(votes(8, 0, 2)) == "majority"
-    assert derived_consensus(votes(79, 21)) == "majority"
-    assert derived_consensus(votes(3, 2)) == "majority"
-    assert derived_consensus(votes(59, 41)) == "contested"
-    assert derived_consensus(votes(3, 0, 1)) == "contested"
-    assert derived_consensus(votes(4, 0, 1)) == "majority"
+    assert label(votes(8, 1, 1)) == "consensus"
+    assert label(votes(8, 0, 2)) == "majority"
+    assert label(votes(79, 21)) == "majority"
+    assert label(votes(3, 2)) == "majority"
+    assert label(votes(59, 41)) == "contested"
+    assert label(votes(3, 0, 1)) == "contested"
+    assert label(votes(4, 0, 1)) == "majority"
     # A source counts once, under its least favourable stance.
     twice = votes(4) + [{"source_id": "s0", "stance": "challenges"}]
-    assert source_stances(twice)["s0"] == "challenges" and derived_consensus(twice) == "contested"
-    # Venture firms cannot lift a label, and their pushback still counts.
-    assert derived_consensus(votes(3, 2) + venture, {v["source_id"] for v in venture}) == "majority"
-    assert derived_consensus(votes(5) + votes(0, 0, 2, prefix="v"), {"v0", "v1"}) == "contested"
+    assert source_stances(twice)["s0"] == "challenges" and label(twice) == "contested"
+    # Venture firms are no part of the label, whichever way they lean. Producers and users cannot lift it, but
+    # their pushback counts. A `related` view is no vote.
+    assert label(votes(3, 2) + venture) == "majority"
+    assert label(votes(5) + votes(0, 0, 2, prefix="v")) == "consensus"
+    assert label(votes(5) + votes(0, 0, 2, prefix="p")) == "contested"
+    assert label(votes(3, 2) + votes(6, prefix="p")) == "majority"
+    assert label(votes(4) + [{"source_id": f"r{i}", "stance": "related"} for i in range(9)]) == "consensus"
     # Producers, users and their trade bodies are kept apart the same way; official agencies are not.
-    assert kept_apart_ids([{"source_id": k, "kind": k} for k in SOURCE_KINDS]) == {"industry_participant", "venture_capital"}
+    assert ids_of_kinds([{"source_id": k, "kind": k} for k in SOURCE_KINDS], KINDS_KEPT_APART) == {"industry_participant", "venture_capital"}
     assert loose_date_start("2026-12") == datetime.date(2026, 12, 1) and loose_date_start("2026") == datetime.date(2026, 1, 1)
 
     def guess(own: int, *rows) -> dict:

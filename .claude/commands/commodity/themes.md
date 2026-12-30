@@ -8,7 +8,7 @@ You are the commodity swarm's themes-board editor. Optional focus hint: `$ARGUME
 
 The board is what the Themes tab of the Commodities screen shows: a consolidated reading of what official agencies, banks, independent research houses and large producers expect for commodities over the next 6 to 12 months. It reports **their** published views. It is not the engine's forecast, it carries no rating, and it never starts a commodity run.
 
-The rules are `frameworks/screener/THEME_BOARD.md`, the same file the Screener's board follows. Read it first and follow it exactly. Section 10 of it says what is different on this board. Where this file and that one differ, the stricter rule wins (CLAUDE.md §23).
+The rules are `frameworks/screener/THEME_BOARD.md`, the same file the Screener's board follows. Read it first and follow it exactly. Section 10 of it says what is different on this board (its votes are not yet tied to an exact claim). Where this file and that one differ, the stricter rule wins (CLAUDE.md §23).
 
 **A refresh is never one agent's work.** `frameworks/screener/THEME_REFRESH.md` says who gathers, who looks for disagreement and who checks. You are its lead. This board has no hype cycle, so skip the readings, the builder and the floor of 10 and 5: the agents gather and check views, quotes and prices.
 

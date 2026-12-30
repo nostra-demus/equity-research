@@ -1,6 +1,6 @@
 # Refreshing a themes board
 
-How every refresh runs, weekly or by hand, for `/screener:themes` and `/commodity:themes`. The rules for the content are in `THEME_BOARD.md`; this file says who does what, in what order, and what stops a bad board. The page format is in `ui/web/DESIGN.md`; nothing here repeats it.
+How every refresh runs, on its schedule or by hand, for `/screener:themes` and `/commodity:themes`. The rules for the content are in `THEME_BOARD.md`; this file says who does what, in what order, and what stops a bad board. The page format is in `ui/web/DESIGN.md`; nothing here repeats it.
 
 **Never do a refresh with one agent.** The agent that finds a source is not the one that confirms it.
 
@@ -8,21 +8,22 @@ How every refresh runs, weekly or by hand, for `/screener:themes` and `/commodit
 | --- | --- | --- |
 | 1. Plan | The lead (the command itself) | the scratch folder and the split |
 | 2. Gather | Several gatherers in parallel, about 3 themes each | one `gather-<n>.json` each |
-| 3. Look for disagreement | A separate agent that looks for nothing else (two when there are more than a dozen themes) | `dissent-<n>.json` |
-| 4. Check at the source | Checkers who gathered nothing | one `check-<n>.json` each |
-| 5. Build | `scripts/build_theme_hype.py` | the candidate board |
+| 3. Look for what is missing | One agent that only looks for disagreement (two when there are more than a dozen themes), and one that only looks for new sources and new themes (section 7) | `dissent-<n>.json`, `scout.json` |
+| 4. Check at the source | Checkers who gathered nothing | one `check-<n>.json` each for the readings, one `views-<n>.json` each for the views |
+| 5. Build | `scripts/build_theme_views.py`, then `scripts/build_theme_hype.py` | the candidate board |
 | 6. Fill the gaps | One more round of 2 and 4, for the themes still short | more files of both kinds |
 | 7. Check the whole | `scripts/validate_theme_board.py --previous`, then one format checker | a pass, or a list to fix |
 | 8. Publish | The lead | the board and, for the Screener, its company map |
 
-A refresh may change **only the board file and, for the Screener, the company map** (`screener/themes/screen_map.json`, `THEME_BOARD.md` §11), which are published together. It never edits the trusted lists, `hype_voices.json`, `hype_scales.json`, the schema, the checker or the rules: those are reviewed code (CLAUDE.md §28). A voice worth adding is named in the lead's report.
+A refresh changes **the board file and, for the Screener, the company map** (`screener/themes/screen_map.json`, `THEME_BOARD.md` §11), which are published together. It may also **add a row to the trusted list** when a source passes the admission test (`THEME_BOARD.md` §1), and then everything goes in one pull request that passes the full set of checks, because the list is code (CLAUDE.md §28). It never edits `hype_voices.json`, `hype_scales.json`, the schema, the checker or the rules, and it never removes a source from the list to improve a count. A hype-cycle voice worth adding is named in the lead's report.
 
 The commodity board has no hype cycle. It uses steps 1 to 4, 7 and 8 for its views and prices, and skips the readings.
 
 ## 1. The lead
 
 1. Make a private scratch folder (`mktemp -d`). Save the current board there as `previous.json`.
-2. Refresh the views first (sections 1 to 6 of `THEME_BOARD.md`): split the trusted list between gatherers, about 12 sources each, and merge what they bring into `theme_board.views.json`, a copy of the current board. Themes keep their ids; a new theme needs no `hype_cycle` yet, only an `own_reading` and a `rationale` in `lead.json`.
+2. Refresh the views first (sections 1 to 6 of `THEME_BOARD.md`): split the trusted list between gatherers, about 12 sources each, then hand what they bring to other agents with the view checker's brief (section 4b). `scripts/build_theme_views.py` puts the checked files on a copy of the current board, `theme_board.views.json`. Themes keep their ids; a new theme needs no `hype_cycle` yet, only an `own_reading` and a `rationale` in `lead.json`.
+   - **Look up every fact again** whose `next_event` has passed, before any view is judged: a vote on the policy rate means nothing against last month's rate.
 3. Then the readings. Split the themes so that themes with the same sources go to one agent.
 4. Start the gatherers and the disagreement agent **in the same message**, so they run together. Give each one the brief below, its themes, the scratch folder and the date. Use `general-purpose` agents.
    - **Pages are limited.** The agents share one allowance (400 opened pages an hour and 1,000 searches a turn when this was written). Plan about 12 agents an hour. An agent that is refused a page stops opening pages, saves, and lists what it did not reach; the lead sends those rows to a new round an hour later. Nobody retries in a loop.
@@ -65,6 +66,23 @@ The commodity board has no hype cycle. It uses steps 1 to 4, 7 and 8 for its vie
 >
 > Write one line per row you opened. Leave a row you could not reach out of the file and name it in your reply: `refused` means you looked and it does not hold. Do not fix a row by guessing.
 
+## 4b. The view checker's brief
+
+> You did not gather any of this. Open the pages and decide what may stay on the board, in its final form. Be strict: what cannot be found on the page is removed, never softened from memory.
+> 1. Open each document. Is it there, is the date right, does it open without accepting anything, and did you see all of it or a part? If the page asks for terms, an investor type or a place of residence, set `gate`, even when your tool shows you the text behind the question, and look for the same source's open copy. A page you could not open goes under `not_reached`; its old view is then shown as context with its old date, and does not vote.
+> 2. Judge every view against the theme's **proposition** with the six tests of `THEME_BOARD.md` §2. Rewrite the claim so that it says what the page says and no more. Expect many votes to become `related`. Do not keep a vote to be kind to the count, and do not remove a fair one to look strict.
+> 3. Confirm a quote word for word with a second look. No clear yes, no quote.
+> 4. One view per theme per source, two only when they say really different things. At most three `related` views per source.
+> 5. Prefer the newest. If the source has published something newer that changes its answer, use that.
+
+A view checker's file: `{ "sources": [{ "source_id", "status", "status_note", "checked", "documents": [...], "views": [...], "removed": [{ "theme_id", "claim_starts", "reason" }], "not_reached": ["url"] }] }`, with the documents and views in the board's own shape. For a source that is not on the list yet it also carries `name`, `kind`, `why_trusted`, `free_access`, `where_to_look`, `search_hint` and `authoritative` (true or false, with the reason).
+
+```
+python3 scripts/build_theme_views.py --board <SCRATCH>/previous.json --checked <SCRATCH> --as-of <DATE> --out <SCRATCH>/theme_board.views.json
+```
+
+The builder replaces each checked source and its views as a whole, turns a view that no checker saw into `related`, works out every label, and prints which labels changed, which sources voted where and which sources nobody reached. It invents nothing.
+
 ## 5. The files the agents write
 
 A gatherer's file (also the disagreement agent's):
@@ -104,3 +122,36 @@ Last, one agent that did none of the work reads the finished board. It edits not
 - one subject under two names, and any wording that breaks §8 or the page rule in `ui/web/DESIGN.md`: trade terms, explaining text, a field used for a message to the reader.
 
 Fix what it finds in the scratch files, never in the candidate, because every build starts again from `theme_board.views.json`. Build again, run the checker again, then publish.
+
+## 7. Finding what is missing
+
+The list and the themes are never finished. Every refresh gives one agent (more when there are pages to spare) this job and nothing else:
+
+> You do not refresh what is on the board. You look for what is **not** on it. Read `THEME_BOARD.md` §1 to §3, the trusted list, and the board's `watch`.
+>
+> **New sources.** For each theme with the fewest votes, and for the parts of the world and the kinds of source the board hears least from, search for institutions and named people who say something about the coming 6 to 12 months in a page that is free and open to anyone. Look past the names everybody knows. For each one give its newest page, that page's date, which propositions it answers and how, and whether it belongs to a house already on the list.
+>
+> **New themes.** Read the newest outlooks for a change that many describe and the board does not have. Write it as one sentence that can be agreed or disagreed with, and list who says it. Look again at every claim under `watch.claims`: has anyone new said it, has anyone dropped it?
+>
+> **Themes that are over.** Name any theme whose sources have gone quiet or whose period has passed.
+
+The scout only proposes. A checker who did not see the scout's reasons opens each page, and then:
+
+- a source that passes the admission test is added to the trusted list with its `admitted` proof, in the same pull request as its first views;
+- a source that does not goes under `watch.sources` with the outcome and the reason (gated, paywalled, nothing recent, answers no theme, same house, not an authority on the subject). It is looked at again only when something about it changed or after three months;
+- a claim with three or more independent sources that agree becomes a theme, with its sectors, its companies and its rows in `screen_map.json` (one per sector row, `none_listed` with a reason where nobody is listed) in the same pull request. One with fewer goes under `watch.claims`.
+
+**This does not find everything, and the report never says that it does.** Search engines miss pages, some of the best research is not free, and nobody reads every language. The report names the themes and the parts of the world where the board is thin.
+
+## 8. The schedule, and how a missed run shows
+
+| Run | What it does |
+| --- | --- |
+| Monday, the full refresh | Every source on the list, every theme, the hype cycle, sections 1 to 7 |
+| Thursday, the short one | Facts whose `next_event` has passed; sources with a new document since Monday; what Monday left under `not_reached`; the scout (section 7) |
+
+- Both write `refresh` on the board: the day it ran, the day the next one is due, and the day of the last search for new sources. **A run that finds nothing new still publishes**, because the dates are the proof that it looked.
+- The screen compares `next_run` with the clock. A day after a missed run the left bar says which one did not happen, on every page and to everyone. No agent has to notice.
+- Each run first reads `refresh` on the board. If the run before it is missing, it does that work too and says so in its report.
+- A page that fails is tried once more later in the same run, then listed under `not_reached` and tried first by the next run. After three runs in a row without a reading the source is marked `unreachable`, with the day it was last read. Nobody retries in a loop, and nobody fills the gap from memory.
+- When a check fails, the last good board stays up. Fix the data and run the checks again; never weaken a rule to publish. If it cannot be published that day, the report says why, and the screen will say the run is missing.

@@ -1,6 +1,7 @@
 {
   "registry_version": "theme-sources/v1",
-  "note": "The trusted list for the investor themes board (frameworks/screener/THEME_BOARD.md). Only free material is read: an investor's own outlook page, PDF or press release first, and a dated press report of it second. A source on this list that cannot be read for free in a given run is still shown on the board, marked paywalled / unreachable / no recent outlook, and supports nothing. Adding or removing a source is a reviewed change to this file — the board itself can never add one.",
+  "note": "The trusted list for the investor themes board (frameworks/screener/THEME_BOARD.md). Only free material is read: an investor's own outlook page, PDF or press release first, and a dated press report of it second. A source on this list that cannot be read for free in a given run is still shown on the board, marked paywalled / unreachable / no recent outlook, and supports nothing. Adding or removing a source is a reviewed change to this file — the board itself can never add one. A source added after the first 80 carries `admitted`: the day it passed the admission test and the free, recent page of its own that was read (THEME_BOARD.md §1). `same_voice_as` names the row of the same house.",
+  "founding_sources": 80,
   "sources": [
     { "source_id": "blackrock", "name": "BlackRock Investment Institute", "kind": "asset_manager", "free_access": "free",
       "why_trusted": "The research arm of the world's largest asset manager; publishes a full global outlook and weekly commentary.",

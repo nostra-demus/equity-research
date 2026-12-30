@@ -19,13 +19,13 @@ import { PriceOutlookSection } from './PriceOutlook'
 import { COMPANY_SIDE_GLYPH, COMPANY_SIDE_LABEL, SectorMap } from './SectorMap'
 import { companyRowIndex, mapRowKey } from '../../lib/sectorMap'
 import { changeWords, formatPrice, middleOf, priceCalls } from '../../lib/priceOutlook'
-import { clickGlide, countingNotes, foldedCount, sourceNames, stanceLine, STANCE_LABEL, viewsBySourceKind, type SourceViews, type ViewGroup } from '../../lib/themeDesk'
+import { agreementWords, clickGlide, countingNotes, factIsDue, foldedCount, SOURCE_KIND_GROUP_LABEL, sourceNames, stanceLine, STANCE_LABEL, viewsBySourceKind, viewTags, type SourceViews, type ViewGroup } from '../../lib/themeDesk'
 import {
   HYPE_AGREEMENT_LABEL, HYPE_AGREEMENT_MEANING, HYPE_RANGE_LABEL, HYPE_VOTE_RULE, OWN_HYPE_CYCLE_TAG, isCombinedBoard, movedByWords, movedWords, rangeWidth, sourceCount,
   sourceCountWords, themeReadings,
 } from '../../lib/hypeReadings'
 import {
-  CATEGORY_LABEL, CONSENSUS_COUNTING_NOTE, CONSENSUS_LABEL, CONSENSUS_MEANING, HYPE_PHASE_LABEL, TIME_TO_PLATEAU_LABEL, formatLooseDate, withHypeCycle,
+  CATEGORY_LABEL, CONSENSUS_COUNTING_NOTE, CONSENSUS_LABEL, CONSENSUS_MEANING, HYPE_PHASE_LABEL, KINDS_NOT_COUNTED, TIME_TO_PLATEAU_LABEL, formatLooseDate, withHypeCycle,
   type InvestorTheme, type ThemeBoard, type ThemeTally, type ViewStance,
 } from '../../../../shared/theme-board'
 
@@ -46,13 +46,15 @@ const SECTIONS = [
   { id: 'hype', label: 'Hype cycle' },
 ] as const
 
-const STANCE_GLYPH: Record<ViewStance, string> = { supports: '✓', challenges: '✕', mixed: '≈' }
+const STANCE_GLYPH: Record<ViewStance, string> = { supports: '✓', challenges: '✕', mixed: '≈', related: '·' }
 
 function StanceTag({ stance }: { stance: ViewStance }) {
   return <span className={`treader__stance treader__stance--${stance}`}><span aria-hidden>{STANCE_GLYPH[stance]}</span> {STANCE_LABEL[stance]}</span>
 }
 
-function SourceCard({ entry }: { entry: SourceViews }) {
+type Filter = 'all' | ViewStance | 'apart'
+
+function SourceCard({ entry, board, themeId }: { entry: SourceViews; board: ThemeBoard; themeId: string }) {
   return (
     <li className="treader__source">
       <div className="treader__sourcehead">
@@ -64,6 +66,7 @@ function SourceCard({ entry }: { entry: SourceViews }) {
           <p className="treader__claim">
             {view.stance !== entry.stance && <><StanceTag stance={view.stance} />{' '}</>}
             {view.claim}
+            {viewTags(view, doc, board, themeId).map((tag) => <span key={tag.text} className="treader__tag" title={tag.title}>{tag.text}</span>)}
           </p>
           {view.quote && (
             <blockquote>
@@ -85,12 +88,14 @@ function SourceCard({ entry }: { entry: SourceViews }) {
   )
 }
 
-function ViewGroupBlock({ group, filter }: { group: ViewGroup; filter: 'all' | ViewStance }) {
+function ViewGroupBlock({ group, filter, board, themeId }: { group: ViewGroup; filter: Filter; board: ThemeBoard; themeId: string }) {
   const [open, setOpen] = useState(false)
-  const members = filter === 'all' ? group.sources : group.sources.filter((s) => s.stance === filter)
+  // The three vote filters show exactly the votes the label counts; the kinds that are not counted have their own.
+  const members = filter === 'all' ? group.sources : filter === 'apart' ? (group.counted ? [] : group.sources)
+    : group.sources.filter((s) => s.stance === filter && (group.counted || filter === 'related'))
   if (!members.length) return null
   // A stance filter is the reader asking for a specific set — never fold it. Unfiltered, the fold keeps
-  // every source that disagrees or is in two minds (they are listed first) and tucks away only agreement.
+  // every source that disagrees or is in two minds (they are listed first) and tucks away the rest.
   const keep = foldedCount(members, GROUP_FOLD)
   const foldable = filter === 'all' && members.length > keep
   const shown = foldable && !open ? members.slice(0, keep) : members
@@ -100,7 +105,7 @@ function ViewGroupBlock({ group, filter }: { group: ViewGroup; filter: 'all' | V
         {group.label}
         <span className="treader__groupmeta">{group.sources.length} {group.sources.length === 1 ? 'source' : 'sources'} · {stanceLine(group)}</span>
       </h4>
-      <ul className="treader__sources">{shown.map((entry) => <SourceCard key={entry.source.source_id} entry={entry} />)}</ul>
+      <ul className="treader__sources">{shown.map((entry) => <SourceCard key={entry.source.source_id} entry={entry} board={board} themeId={themeId} />)}</ul>
       {foldable && (
         <button type="button" className="treader__more" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
           {open ? 'Show fewer' : `Show all ${members.length} sources`}
@@ -135,7 +140,7 @@ export function ThemeReader({ board, theme, number, tally, numbers, tallies, pre
     if (!companyTarget) return
     companiesRef.current?.querySelector(`[data-company="${companyTarget.index}"]`)?.scrollIntoView({ block: 'center', behavior: companyTarget.behavior })
   }, [companyTarget])
-  const [filter, setFilter] = useState<'all' | ViewStance>('all')
+  const [filter, setFilter] = useState<Filter>('all')
 
   const openResearch = useOpenResearch()
 
@@ -152,12 +157,16 @@ export function ThemeReader({ board, theme, number, tally, numbers, tallies, pre
   const readings = hypeBoard && hype?.basis === 'combined' ? themeReadings({ hype_cycle: hype }, hypeBoard.hype_cycle_reference) : []
   const jump = (id: string, behavior: ScrollBehavior) => document.getElementById(`treader-${id}`)?.scrollIntoView({ block: 'start', behavior })
 
-  const filters: { id: 'all' | ViewStance; label: string; n: number }[] = [
+  const apart = KINDS_NOT_COUNTED.flatMap((kind) => (tally.apart[kind] ? [{ kind, lean: tally.apart[kind] }] : []))
+  const filters: { id: Filter; label: string; n: number }[] = [
     { id: 'all', label: 'Everyone', n: tally.sources },
     { id: 'supports', label: 'Agree', n: tally.supports },
     { id: 'mixed', label: 'In two minds', n: tally.mixed },
     { id: 'challenges', label: 'Disagree', n: tally.challenges },
+    { id: 'related', label: 'Related', n: tally.related },
+    ...(apart.length ? [{ id: 'apart' as const, label: apart.map(({ kind }) => SOURCE_KIND_GROUP_LABEL[kind]).join(', '), n: groups.filter((g) => !g.counted).reduce((n, g) => n + g.sources.length, 0) }] : []),
   ]
+  const facts = (board.facts ?? []).filter((f) => f.themes.includes(theme.theme_id))
 
   return (
     <article className="treader" aria-labelledby="treader-title">
@@ -170,10 +179,12 @@ export function ThemeReader({ board, theme, number, tally, numbers, tallies, pre
             <dt>How widely held</dt>
             <dd className="treader__held">
               <span className="treader__heldtop">
-                <span className={`tdesk__label tdesk__label--${theme.consensus}`} title={`${CONSENSUS_MEANING[theme.consensus]} ${countingNotes(tally.apart)}`.trim()}>{CONSENSUS_LABEL[theme.consensus]}</span>
+                <span className={`tdesk__label tdesk__label--${theme.consensus}`} title={`${CONSENSUS_MEANING[theme.consensus]} ${countingNotes(tally)}`.trim()}>{CONSENSUS_LABEL[theme.consensus]}</span>
                 <AgreementBar tally={tally} size="full" />
               </span>
               <AgreementCounts tally={tally} />
+              {apart.map(({ kind, lean }) => <span key={kind} className="treader__apart">{SOURCE_KIND_GROUP_LABEL[kind]}, not counted: {agreementWords(lean)}</span>)}
+              {theme.proposition && <span className="treader__claimed">The claim: {theme.proposition}</span>}
             </dd>
           </div>
           {hype && hypeBoard && (
@@ -186,6 +197,7 @@ export function ThemeReader({ board, theme, number, tally, numbers, tallies, pre
                   {hype.basis === 'combined'
                     ? hype.agreement && <span className={`hype__agree hype__agree--${hype.agreement}`} title={HYPE_AGREEMENT_MEANING[hype.agreement]}>{HYPE_AGREEMENT_LABEL[hype.agreement]}</span>
                     : hype.basis === 'gartner' ? <span className="treader__muted">Gartner’s chart, as reported</span> : <span className="treader__inference">Our inference</span>}
+                  {readings.length > 0 && <span className="treader__muted">{sourceCountWords(sourceCount(readings))}</span>}
                 </span>
               </dd>
             </div>
@@ -215,6 +227,16 @@ export function ThemeReader({ board, theme, number, tally, numbers, tallies, pre
           <h3>Why now</h3>
           <p>{theme.why_now}</p>
         </div>
+        {facts.length > 0 && (
+          <ul className="treader__latest" aria-label="Latest facts">
+            {facts.map((f) => (
+              <li key={f.fact_id}>
+                {f.label}: <b>{f.value}</b>, {formatLooseDate(f.as_of)} · <a href={f.url} target="_blank" rel="noreferrer">{f.source_name} ↗</a>
+                {factIsDue(f) && <span className="treader__tag treader__tag--due" title={`Next event: ${formatLooseDate(f.next_event)}`}>Due a check</span>}
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
 
       {prices.length > 0 && (
@@ -312,7 +334,7 @@ export function ThemeReader({ board, theme, number, tally, numbers, tallies, pre
             <button key={f.id} type="button" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>{f.label} <span>{f.n}</span></button>
           ))}
         </div>
-        {groups.map((g) => <ViewGroupBlock key={g.kind} group={g} filter={filter} />)}
+        {groups.map((g) => <ViewGroupBlock key={g.kind} group={g} filter={filter} board={board} themeId={theme.theme_id} />)}
       </section>
 
       {hype && hypeBoard && <section id="treader-hype" className="treader__section">

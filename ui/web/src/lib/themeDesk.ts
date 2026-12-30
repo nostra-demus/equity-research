@@ -6,10 +6,11 @@
 // group so a "show more" fold can never be what hides the dissent (CLAUDE.md §3: do not hide contradictions).
 
 import {
-  CONSENSUS_COUNTING_NOTE, KINDS_KEPT_APART, SOURCE_KINDS, countsTowardLabel, parseThemeBoard, parseTrustedSources,
-  type FreeAccess, type InvestorTheme, type SourceKind, type SourceStatus,
+  CONSENSUS_COUNTING_NOTE, KINDS_KEPT_APART, KINDS_NOT_COUNTED, SOURCE_KINDS, countsTowardLabel, leastFavourable, parseThemeBoard, parseTrustedSources,
+  type BoardFact, type BoardWatch, type FreeAccess, type InvestorTheme, type SourceKind, type SourceStatus,
   type ThemeBoard, type ThemeBoardRead, type ThemeDocument, type ThemeSource, type ThemeTally, type ThemeView, type TrustedSource, type ViewStance,
 } from '../../../shared/theme-board'
+import type { SourceState, SourceStatusRow } from '../../../shared/source-status'
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
 
@@ -34,7 +35,7 @@ export function checkThemeBoardRead(raw: unknown): ThemeBoardRead {
 
 // ---- who says what ------------------------------------------------------------------------------------
 
-const STANCE_RANK: Record<ViewStance, number> = { supports: 0, mixed: 1, challenges: 2 }
+const STANCE_RANK: Record<ViewStance, number> = { related: 0, supports: 1, mixed: 2, challenges: 3 }
 
 export interface SourceViews {
   source: ThemeSource
@@ -45,17 +46,20 @@ export interface SourceViews {
 export interface ViewGroup {
   kind: SourceKind
   label: string
-  /** false for the kinds kept apart (KINDS_KEPT_APART): shown and counted in the balance, but they can never lift the theme's label. */
+  /** false for the kinds kept apart (KINDS_KEPT_APART): shown, but they can never lift the theme's label. */
   countsTowardLabel: boolean
+  /** false for the kinds that are no part of the label at all (KINDS_NOT_COUNTED). */
+  counted: boolean
   sources: SourceViews[]
   supports: number
   challenges: number
   mixed: number
+  related: number
 }
 
 /** A theme's views, one entry per source, grouped by the kind of source. Groups follow the fixed kind
  *  order (the kinds that cannot lift a label last). Inside a group, sources that disagree come first, then those in two
- *  minds, then those that agree; ties keep the board's own order. */
+ *  minds, then those that agree, then those with something beside the claim; ties keep the board's own order. */
 export function viewsBySourceKind(theme: Pick<InvestorTheme, 'views'>, sources: readonly ThemeSource[]): ViewGroup[] {
   const byId = new Map(sources.map((s) => [s.source_id, s]))
   const perSource = new Map<string, SourceViews>()
@@ -66,7 +70,7 @@ export function viewsBySourceKind(theme: Pick<InvestorTheme, 'views'>, sources: 
     const entry = perSource.get(source.source_id)
     if (entry) {
       entry.views.push({ view, doc })
-      if (STANCE_RANK[view.stance] > STANCE_RANK[entry.stance]) entry.stance = view.stance
+      entry.stance = leastFavourable(entry.stance, view.stance)
     } else {
       perSource.set(source.source_id, { source, stance: view.stance, views: [{ view, doc }] })
     }
@@ -78,20 +82,21 @@ export function viewsBySourceKind(theme: Pick<InvestorTheme, 'views'>, sources: 
     // Array.prototype.sort is stable, so equal stances keep the board's order.
     members.sort((a, b) => STANCE_RANK[b.stance] - STANCE_RANK[a.stance])
     groups.push({
-      kind, label: SOURCE_KIND_GROUP_LABEL[kind], countsTowardLabel: countsTowardLabel(kind), sources: members,
+      kind, label: SOURCE_KIND_GROUP_LABEL[kind], countsTowardLabel: countsTowardLabel(kind), counted: !KINDS_NOT_COUNTED.includes(kind), sources: members,
       supports: members.filter((m) => m.stance === 'supports').length,
       challenges: members.filter((m) => m.stance === 'challenges').length,
       mixed: members.filter((m) => m.stance === 'mixed').length,
+      related: members.filter((m) => m.stance === 'related').length,
     })
   }
   return groups
 }
 
 /** How many of a group's sources stay on screen while the group is folded. Sources that disagree or
- *  are in two minds are listed first and are ALL kept, however many there are; sources that agree fill
- *  what is left of `fold`. So a fold can only tuck away agreement, never dissent. */
+ *  are in two minds are listed first and are ALL kept, however many there are; the rest fill what is
+ *  left of `fold`. So a fold can only tuck away agreement and context, never dissent. */
 export function foldedCount(members: readonly Pick<SourceViews, 'stance'>[], fold: number): number {
-  return Math.max(fold, members.filter((m) => m.stance !== 'supports').length)
+  return Math.max(fold, members.filter((m) => m.stance === 'challenges' || m.stance === 'mixed').length)
 }
 
 /** Group headings: the kind of source, in the plural. Venture capital is always named as such. */
@@ -102,19 +107,26 @@ export const SOURCE_KIND_GROUP_LABEL: Record<SourceKind, string> = {
   alternative_manager: 'Private-markets managers',
   hedge_fund: 'Hedge funds',
   independent_research: 'Independent research',
+  named_person: 'Named people',
   industry_participant: 'Producers, users and their trade bodies',
   venture_capital: 'Venture capital firms',
 }
 
 /** What the kinds kept apart cannot do, for each one that speaks to the theme; empty when none does. */
-export const countingNotes = (apart: ThemeTally['apart']): string =>
-  KINDS_KEPT_APART.filter((kind) => apart[kind]).map((kind) => CONSENSUS_COUNTING_NOTE[kind]).join(' ')
+export const countingNotes = (tally: Pick<ThemeTally, 'apart' | 'cannotLift'>): string =>
+  KINDS_KEPT_APART.filter((kind) => tally.apart[kind] || tally.cannotLift.includes(kind)).map((kind) => CONSENSUS_COUNTING_NOTE[kind]).join(' ')
 
-export const STANCE_LABEL: Record<ViewStance, string> = { supports: 'Agrees', challenges: 'Disagrees', mixed: 'In two minds' }
+/** How many voted, and out of how many on the page when those differ: "13 votes, 25 sources". */
+export function voteWords({ votes, sources }: Pick<ThemeTally, 'votes' | 'sources'>): string {
+  const all = `${sources} ${sources === 1 ? 'source' : 'sources'}`
+  return votes === sources ? all : `${votes} ${votes === 1 ? 'vote' : 'votes'}, ${all}`
+}
 
-/** "7 agree · 1 in two minds · 2 disagree", leaving out the zero parts. The order is the agreement bar's. */
-export function stanceLine(t: { supports: number; challenges: number; mixed: number }): string {
-  return stanceParts(t).join(' · ')
+export const STANCE_LABEL: Record<ViewStance, string> = { supports: 'Agrees', challenges: 'Disagrees', mixed: 'In two minds', related: 'Related' }
+
+/** "7 agree · 1 in two minds · 2 disagree · 3 related", leaving out the zero parts. The order is the agreement bar's. */
+export function stanceLine(t: { supports: number; challenges: number; mixed: number; related?: number }): string {
+  return [...stanceParts(t), ...(t.related ? [`${t.related} related`] : [])].join(' · ')
 }
 
 /** The same counts as one phrase, for a picture's label: "21 agree, 7 in two minds, 3 disagree". */
@@ -158,6 +170,18 @@ export function sourceNames(refs: readonly string[], sources: readonly Pick<Them
 
 /** 'not_on_board' = on the trusted list, but the published board has no row for it yet. */
 export type SourceRowStatus = SourceStatus | 'not_on_board'
+/** How much of a source was read. `press` = only somebody else's report of it was. */
+export type Reading = 'full' | 'part' | 'press'
+export const READING_LABEL: Record<Reading, string> = { full: 'Read', part: 'Read in part', press: 'From a press report' }
+
+/** What a source's documents amount to. A document from before coverage was recorded counts as read in full;
+ *  one behind a gate was not read at all. */
+export function readingOf(documents: readonly ThemeDocument[]): Reading {
+  const own = documents.filter((d) => d.access === 'primary' && !d.gate)
+  if (own.some((d) => d.coverage !== 'part')) return 'full'
+  return own.length ? 'part' : 'press'
+}
+
 export interface SourceRow {
   source_id: string
   name: string
@@ -167,15 +191,22 @@ export interface SourceRow {
   free_access: FreeAccess | null
   why_trusted: string | null
   documents: ThemeDocument[]
+  /** null for a source that was not read. */
+  reading: Reading | null
+  checked: string | null
+  last_read: string | null
+  /** The date on its newest document that was read. */
+  newest: string | null
   /** How many themes on the board carry a view from this source. */
   themes: number
 }
-export interface SourceGroup { kind: SourceKind; label: string; rows: SourceRow[]; read: number }
+export interface SourceGroup { kind: SourceKind; label: string; rows: SourceRow[]; read: number; notInFull: number }
 
 export const SOURCE_STATUS_LABEL: Record<SourceRowStatus, string> = {
   read: 'Read',
   paywalled: 'Behind a paywall',
   unreachable: 'Could not be reached',
+  gated: 'Asks for terms or who you are',
   no_recent_outlook: 'No recent outlook found',
   not_on_board: 'Not read yet',
 }
@@ -189,6 +220,10 @@ export function sourceGroups(board: Pick<ThemeBoard, 'sources' | 'themes'>, trus
     for (const id of new Set(theme.views.map((v) => v.source_id))) themeCount.set(id, (themeCount.get(id) ?? 0) + 1)
   }
   const onBoard = new Map(board.sources.map((s) => [s.source_id, s]))
+  const reading = (b?: ThemeSource) => ({
+    documents: b?.documents ?? [], reading: b?.status === 'read' ? readingOf(b.documents) : null, checked: b?.checked ?? null, last_read: b?.last_read ?? null,
+    newest: b?.documents.filter((d) => !d.gate).map((d) => d.published).sort().at(-1) ?? null,
+  })
   const rows: SourceRow[] = []
   const listed = new Set<string>()
   for (const t of trusted) {
@@ -197,25 +232,26 @@ export function sourceGroups(board: Pick<ThemeBoard, 'sources' | 'themes'>, trus
     rows.push({
       source_id: t.source_id, name: b?.name ?? t.name, kind: b?.kind ?? t.kind,
       status: b ? b.status : 'not_on_board', status_note: b?.status_note ?? null,
-      free_access: t.free_access, why_trusted: t.why_trusted, documents: b?.documents ?? [], themes: themeCount.get(t.source_id) ?? 0,
+      free_access: t.free_access, why_trusted: t.why_trusted, ...reading(b), themes: themeCount.get(t.source_id) ?? 0,
     })
   }
   for (const b of board.sources) {
     if (listed.has(b.source_id)) continue
     rows.push({
       source_id: b.source_id, name: b.name, kind: b.kind, status: b.status, status_note: b.status_note ?? null,
-      free_access: null, why_trusted: null, documents: b.documents, themes: themeCount.get(b.source_id) ?? 0,
+      free_access: null, why_trusted: null, ...reading(b), themes: themeCount.get(b.source_id) ?? 0,
     })
   }
   const groups: SourceGroup[] = []
   for (const kind of SOURCE_KINDS) {
     const members = rows.filter((r) => r.kind === kind)
-    if (members.length) groups.push({ kind, label: SOURCE_KIND_GROUP_LABEL[kind], rows: members, read: members.filter((r) => r.status === 'read').length })
+    if (members.length) groups.push({ kind, label: SOURCE_KIND_GROUP_LABEL[kind], rows: members, read: members.filter((r) => r.status === 'read').length, notInFull: members.filter((r) => r.reading === 'part' || r.reading === 'press').length })
   }
   return groups
 }
 
-export interface BoardCounts { listed: number; read: number; paywalled: number; noRecentOutlook: number; unreachable: number; notOnBoard: number }
+/** `read` holds the three ways of reading; the two that are not a full read are counted again beside it. */
+export interface BoardCounts { listed: number; read: number; readInPart: number; pressOnly: number; gated: number; paywalled: number; noRecentOutlook: number; unreachable: number; notOnBoard: number }
 
 /** The headline counts, from the same rows the sources view lists — so the two can never disagree. */
 export function boardCounts(groups: readonly SourceGroup[]): BoardCounts {
@@ -224,6 +260,9 @@ export function boardCounts(groups: readonly SourceGroup[]): BoardCounts {
   return {
     listed: rows.length,
     read: read.length,
+    readInPart: read.filter((r) => r.reading === 'part').length,
+    pressOnly: read.filter((r) => r.reading === 'press').length,
+    gated: rows.filter((r) => r.status === 'gated').length,
     paywalled: rows.filter((r) => r.status === 'paywalled').length,
     noRecentOutlook: rows.filter((r) => r.status === 'no_recent_outlook').length,
     unreachable: rows.filter((r) => r.status === 'unreachable').length,
@@ -236,4 +275,50 @@ export function boardAgeDays(asOf: string, now: number = Date.now()): number | n
   const at = Date.parse(`${asOf}T00:00:00Z`)
   if (!Number.isFinite(at)) return null
   return Math.max(0, Math.floor((now - at) / 86_400_000))
+}
+
+// ---- what the refresh recorded beside the views -------------------------------------------------------
+
+const today = (now: number): string => new Date(now).toISOString().slice(0, 10)
+const daysAfter = (date: string, days: number): string => today(Date.parse(`${date}T00:00:00Z`) + days * 86_400_000)
+
+/** The day a refresh was due and did not happen, or null. A run lands within a day of its date. */
+export function missedRefresh(refresh: ThemeBoard['refresh'], now: number = Date.now()): string | null {
+  return refresh && today(now) > daysAfter(refresh.next_run, 1) ? refresh.next_run : null
+}
+
+/** A fact whose next event has passed may no longer be true. */
+export const factIsDue = (fact: Pick<BoardFact, 'next_event'>, now: number = Date.now()): boolean => today(now) > fact.next_event
+
+/** Views older than this are marked (THEME_BOARD.md §3: about six months). */
+const FRESH_DAYS = 183
+
+/** What a reader has to know about one view before leaning on it, in a few words each. A board from before
+ *  these were recorded gives none of them. */
+export function viewTags(view: ThemeView, doc: ThemeDocument | null, board: Pick<ThemeBoard, 'as_of' | 'facts'>, themeId: string): { text: string; title?: string }[] {
+  const tags: { text: string; title?: string }[] = []
+  if (view.said_as === 'risk') tags.push({ text: 'A risk, not a forecast' })
+  if (view.said_as === 'fact') tags.push({ text: 'A fact, not a forecast' })
+  if (view.said_as === 'preference') tags.push({ text: 'A preference' })
+  if (view.horizon === 'longer') tags.push({ text: 'Beyond 12 months' })
+  if (view.horizon === 'past') tags.push({ text: 'Looks back' })
+  if (view.speaks_for_source === false) tags.push({ text: 'Own view, not the firm’s' })
+  if (!doc) return tags
+  if (doc.coverage === 'part') tags.push({ text: 'Read in part', title: doc.coverage_note })
+  // A loose date is compared only as far as it goes: "2026-12" is not known to be before 9 December.
+  const upTo = (day: string) => day.slice(0, doc.published.length)
+  for (const fact of board.facts ?? []) {
+    if (fact.change && fact.themes.includes(themeId) && doc.published < upTo(fact.as_of)) tags.push({ text: `Before the ${fact.change}`, title: `${fact.label}: ${fact.value}` })
+  }
+  if (doc.published < upTo(daysAfter(board.as_of, -FRESH_DAYS))) tags.push({ text: 'Over six months old' })
+  return tags
+}
+
+const OUTCOME_STATE: Record<BoardWatch['sources'][number]['outcome'], SourceState> = {
+  gated: 'gated', paywalled: 'paywalled', failed: 'failed', nothing_recent: 'nothing_recent', no_answer: 'not_used', same_house: 'not_used', not_authoritative: 'not_used',
+}
+
+/** Sources somebody looked at and did not add, in the shape every source table uses. */
+export function lookedAtRows(watch: Pick<BoardWatch, 'sources'>): SourceStatusRow[] {
+  return watch.sources.map((s) => ({ id: s.name, name: s.name, ...(s.url ? { url: s.url } : {}), state: OUTCOME_STATE[s.outcome], reason: s.reason, last_try: s.checked }))
 }

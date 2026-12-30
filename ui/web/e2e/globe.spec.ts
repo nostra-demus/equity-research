@@ -125,7 +125,14 @@ test('closing the report chooser does not press the check behind it', async ({ p
   await switchTo(page, 'Globe').click()
   await expect(drawn(page)).toBeVisible()
   await name(page, 'alpha').click()
-  const spot = async (label: string | RegExp) => { const b = (await stage(page).getByRole('button', { name: label, exact: true }).boundingBox())!; return b }
+  await expect(name(page, 'alpha')).toHaveAttribute('aria-expanded', 'true')
+  // Where a mark is once the drawing holds still: a place read while the globe is still turning is a miss.
+  const spot = async (label: string) => {
+    const mark = stage(page).getByRole('button', { name: label, exact: true })
+    let last = ''
+    await expect.poll(async () => { const was = last; last = JSON.stringify(await mark.boundingBox()); return last !== 'null' && last === was }).toBe(true)
+    return JSON.parse(last) as { x: number; y: number; width: number; height: number }
+  }
   const check = await spot('check 1 Says alpha')
   const hub = await spot('summary')
   await page.mouse.click(hub.x + hub.width / 2, hub.y - 14)

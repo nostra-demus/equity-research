@@ -11,10 +11,16 @@
 
 export const THEME_BOARD_SCHEMA_VERSION = 'theme-board/v1'
 
-export const SOURCE_KINDS = ['official_body', 'asset_manager', 'sell_side', 'alternative_manager', 'hedge_fund', 'independent_research', 'industry_participant', 'venture_capital'] as const
-export const SOURCE_STATUSES = ['read', 'paywalled', 'unreachable', 'no_recent_outlook'] as const
+export const SOURCE_KINDS = ['official_body', 'asset_manager', 'sell_side', 'alternative_manager', 'hedge_fund', 'independent_research', 'named_person', 'industry_participant', 'venture_capital'] as const
+export const SOURCE_STATUSES = ['read', 'paywalled', 'unreachable', 'no_recent_outlook', 'gated'] as const
 export const DOCUMENT_ACCESS = ['primary', 'secondary'] as const
-export const VIEW_STANCES = ['supports', 'challenges', 'mixed'] as const
+/** The first three are votes on the theme's proposition. `related` is context: shown, never counted. */
+export const VIEW_STANCES = ['supports', 'challenges', 'mixed', 'related'] as const
+export const DOCUMENT_COVERAGE = ['full', 'part'] as const
+export const DOCUMENT_GATES = ['terms', 'investor_type', 'residency', 'sign_in'] as const
+export const VIEW_HORIZONS = ['window', 'longer', 'past', 'not_stated'] as const
+export const VIEW_SAID_AS = ['forecast', 'preference', 'risk', 'fact'] as const
+export const WATCH_OUTCOMES = ['gated', 'paywalled', 'failed', 'nothing_recent', 'no_answer', 'same_house', 'not_authoritative'] as const
 export const SECTOR_SIDES = ['beneficiary', 'harmed'] as const
 export const COMPANY_SIDES = ['beneficiary', 'harmed', 'mixed'] as const
 export const CLAIM_BASES = ['source', 'inference'] as const
@@ -43,6 +49,8 @@ export type SourceKind = (typeof SOURCE_KINDS)[number]
 export type SourceStatus = (typeof SOURCE_STATUSES)[number]
 export type DocumentAccess = (typeof DOCUMENT_ACCESS)[number]
 export type ViewStance = (typeof VIEW_STANCES)[number]
+export type Vote = Exclude<ViewStance, 'related'>
+export type WatchOutcome = (typeof WATCH_OUTCOMES)[number]
 export type SectorSide = (typeof SECTOR_SIDES)[number]
 export type CompanySide = (typeof COMPANY_SIDES)[number]
 export type ClaimBasis = (typeof CLAIM_BASES)[number]
@@ -68,6 +76,11 @@ export interface ThemeDocument {
   access: DocumentAccess
   via?: string // the publisher of a secondary report
   authors?: string
+  /** Absent on a board published before this was recorded. */
+  coverage?: (typeof DOCUMENT_COVERAGE)[number]
+  coverage_note?: string // what was and was not read, when coverage is `part`
+  /** What the page asks for before reading. Such a document carries no view. */
+  gate?: (typeof DOCUMENT_GATES)[number]
 }
 export interface ThemeSource {
   source_id: string
@@ -75,6 +88,8 @@ export interface ThemeSource {
   kind: SourceKind
   status: SourceStatus
   status_note?: string
+  checked?: string // the last day somebody tried to read it
+  last_read?: string // the last day that worked
   documents: ThemeDocument[]
 }
 export interface ThemeView {
@@ -85,6 +100,29 @@ export interface ThemeView {
   quote?: string
   speaker?: string
   locator?: string
+  horizon?: (typeof VIEW_HORIZONS)[number]
+  said_as?: (typeof VIEW_SAID_AS)[number]
+  speaks_for_source?: boolean
+  checked?: string // the day a second agent found it again in the document
+}
+/** A fact several themes lean on that an event can change (a policy rate, a price). */
+export interface BoardFact {
+  fact_id: string
+  label: string
+  value: string
+  as_of: string
+  change?: string // the decision behind the value, in a few words: 'Fed rate rise'
+  source_name: string
+  url: string
+  checked: string
+  next_event: string
+  themes: string[]
+}
+/** What the refresh looked at and did not use: sources off the list, claims short of a theme, themes gone. */
+export interface BoardWatch {
+  sources: { name: string; url?: string; checked: string; outcome: WatchOutcome; reason: string }[]
+  claims: { claim: string; sources: string[]; first_seen: string; checked: string; missing: string }[]
+  retired: { theme_id: string; title: string; on: string; reason: string }[]
 }
 export interface SectorRow {
   side: SectorSide
@@ -168,6 +206,8 @@ export interface InvestorTheme {
   theme_id: string
   title: string
   summary: string
+  /** The one sentence the votes are about. Absent on a board published before votes were tied to one. */
+  proposition?: string
   category: ThemeCategory
   consensus: ConsensusLabel
   what_is_changing: string
@@ -220,6 +260,9 @@ export interface ThemeBoard {
   method: string
   sources: ThemeSource[]
   themes: InvestorTheme[]
+  refresh?: { last_run: string; next_run: string; last_search: string }
+  facts?: BoardFact[]
+  watch?: BoardWatch
   /** Present exactly when the themes carry `hype_cycle`. */
   hype_cycle_reference?: { note: string; reports: HypeReport[]; placements: HypePlacement[] }
 }
@@ -280,6 +323,13 @@ class Check {
     if (typeof v !== 'string' || !v.trim()) { this.fail(`${where}.${key}`, 'must be text or null'); return null }
     return v
   }
+  /** An optional full date, and an optional value from a fixed list: absent is fine, wrong is not. */
+  optDate(o: Obj, key: string, where: string): string | undefined {
+    return o[key] === undefined ? undefined : this.str(o, key, where, FULL_DATE) || undefined
+  }
+  optOneOf<T extends string>(o: Obj, key: string, where: string, allowed: readonly T[]): T | undefined {
+    return o[key] === undefined ? undefined : this.oneOf(o, key, where, allowed)
+  }
   positive(o: Obj, key: string, where: string): number {
     const v = o[key]
     if (typeof v === 'number' && Number.isFinite(v) && v > 0) return v
@@ -314,10 +364,15 @@ function parseDocument(c: Check, v: unknown, where: string): ThemeDocument | nul
   const via = c.optStr(o, 'via', where)
   if (access === 'secondary' && !via) c.fail(where, 'a secondary document must say who reported it (via)')
   const authors = c.optStr(o, 'authors', where)
+  const coverage = c.optOneOf(o, 'coverage', where, DOCUMENT_COVERAGE)
+  const coverage_note = o.coverage_note === undefined ? undefined : c.str(o, 'coverage_note', where)
+  const gate = c.optOneOf(o, 'gate', where, DOCUMENT_GATES)
+  if (coverage === 'part' && !coverage_note) c.fail(where, 'a document read in part must say what was read (coverage_note)')
   return {
     doc_id: c.str(o, 'doc_id', where, ID), title: c.str(o, 'title', where), url: c.str(o, 'url', where, HTTPS),
     published: c.str(o, 'published', where, LOOSE_DATE), retrieved: c.str(o, 'retrieved', where, FULL_DATE), access,
     ...(via ? { via } : {}), ...(authors ? { authors } : {}),
+    ...(coverage ? { coverage } : {}), ...(coverage_note ? { coverage_note } : {}), ...(gate ? { gate } : {}),
   }
 }
 
@@ -329,9 +384,11 @@ function parseSource(c: Check, v: unknown, where: string): ThemeSource | null {
   const documents = c.list(o, 'documents', where, status === 'read' ? 1 : 0)
     .map((d, i) => parseDocument(c, d, `${where}.documents[${i}]`)).filter((d): d is ThemeDocument => d !== null)
   if (status !== 'read' && !note) c.fail(where, 'a source that was not read must say why (status_note)')
+  const checked = c.optDate(o, 'checked', where)
+  const last_read = c.optDate(o, 'last_read', where)
   return {
     source_id: c.str(o, 'source_id', where, ID), name: c.str(o, 'name', where), kind: c.oneOf(o, 'kind', where, SOURCE_KINDS), status,
-    ...(note ? { status_note: note } : {}), documents,
+    ...(note ? { status_note: note } : {}), ...(checked ? { checked } : {}), ...(last_read ? { last_read } : {}), documents,
   }
 }
 
@@ -341,9 +398,51 @@ function parseView(c: Check, v: unknown, where: string): ThemeView | null {
   const quote = c.optStr(o, 'quote', where)
   const speaker = c.optStr(o, 'speaker', where)
   const locator = c.optStr(o, 'locator', where)
+  const horizon = c.optOneOf(o, 'horizon', where, VIEW_HORIZONS)
+  const said_as = c.optOneOf(o, 'said_as', where, VIEW_SAID_AS)
+  const checked = c.optDate(o, 'checked', where)
+  if (o.speaks_for_source !== undefined && typeof o.speaks_for_source !== 'boolean') c.fail(`${where}.speaks_for_source`, 'must be true or false')
   return {
     source_id: c.str(o, 'source_id', where, ID), doc_id: c.str(o, 'doc_id', where, ID), stance: c.oneOf(o, 'stance', where, VIEW_STANCES),
     claim: c.str(o, 'claim', where), ...(quote ? { quote } : {}), ...(speaker ? { speaker } : {}), ...(locator ? { locator } : {}),
+    ...(horizon ? { horizon } : {}), ...(said_as ? { said_as } : {}), ...(checked ? { checked } : {}),
+    ...(typeof o.speaks_for_source === 'boolean' ? { speaks_for_source: o.speaks_for_source } : {}),
+  }
+}
+
+function parseRefresh(c: Check, v: unknown): NonNullable<ThemeBoard['refresh']> {
+  const o = c.obj(v, 'refresh') || {}
+  const day = (key: string) => c.str(o, key, 'refresh', FULL_DATE)
+  return { last_run: day('last_run'), next_run: day('next_run'), last_search: day('last_search') }
+}
+
+function parseFact(c: Check, v: unknown, where: string): BoardFact | null {
+  const o = c.obj(v, where)
+  if (!o) return null
+  return {
+    fact_id: c.str(o, 'fact_id', where, ID), label: c.str(o, 'label', where), value: c.str(o, 'value', where), as_of: c.str(o, 'as_of', where, FULL_DATE),
+    ...(o.change === undefined ? {} : { change: c.str(o, 'change', where) }),
+    source_name: c.str(o, 'source_name', where), url: c.str(o, 'url', where, HTTPS), checked: c.str(o, 'checked', where, FULL_DATE),
+    next_event: c.str(o, 'next_event', where, FULL_DATE), themes: c.ids(o, 'themes', where),
+  }
+}
+
+function parseWatch(c: Check, v: unknown): BoardWatch {
+  const o = c.obj(v, 'watch') || {}
+  const rows = <T>(key: string, read: (row: Obj, at: string) => T): T[] => c.list(o, key, 'watch').flatMap((x, i) => {
+    const row = c.obj(x, `watch.${key}[${i}]`)
+    return row ? [read(row, `watch.${key}[${i}]`)] : []
+  })
+  return {
+    sources: rows('sources', (r, at) => ({
+      name: c.str(r, 'name', at), ...(r.url === undefined ? {} : { url: c.str(r, 'url', at, HTTPS) }), checked: c.str(r, 'checked', at, FULL_DATE),
+      outcome: c.oneOf(r, 'outcome', at, WATCH_OUTCOMES), reason: c.str(r, 'reason', at),
+    })),
+    claims: rows('claims', (r, at) => ({
+      claim: c.str(r, 'claim', at), sources: c.list(r, 'sources', at, 1).filter((x): x is string => typeof x === 'string'),
+      first_seen: c.str(r, 'first_seen', at, FULL_DATE), checked: c.str(r, 'checked', at, FULL_DATE), missing: c.str(r, 'missing', at),
+    })),
+    retired: rows('retired', (r, at) => ({ theme_id: c.str(r, 'theme_id', at, ID), title: c.str(r, 'title', at), on: c.str(r, 'on', at, FULL_DATE), reason: c.str(r, 'reason', at) })),
   }
 }
 
@@ -450,6 +549,7 @@ function parseTheme(c: Check, v: unknown, where: string): InvestorTheme | null {
   const keep = <T>(items: (T | null)[]): T[] => items.filter((x): x is T => x !== null)
   return {
     theme_id: c.str(o, 'theme_id', where, ID), title: c.str(o, 'title', where), summary: c.str(o, 'summary', where),
+    ...(o.proposition === undefined ? {} : { proposition: c.str(o, 'proposition', where) }),
     category: c.oneOf(o, 'category', where, THEME_CATEGORIES), consensus: c.oneOf(o, 'consensus', where, CONSENSUS_LABELS),
     what_is_changing: c.str(o, 'what_is_changing', where), why_now: c.str(o, 'why_now', where),
     views: keep(c.list(o, 'views', where, 1).map((x, i) => parseView(c, x, `${where}.views[${i}]`))),
@@ -520,7 +620,9 @@ export function parseThemeBoard(value: unknown): { ok: true; board: ThemeBoard }
     schema_version: THEME_BOARD_SCHEMA_VERSION,
     generated_at: c.str(o, 'generated_at', 'board'), as_of: c.str(o, 'as_of', 'board', FULL_DATE),
     horizon: c.str(o, 'horizon', 'board'), method: c.str(o, 'method', 'board'),
-    sources, themes, ...(hasHype ? { hype_cycle_reference: { note: c.str(ref, 'note', 'hype_cycle_reference'), reports, placements } } : {}),
+    sources, themes, ...(o.refresh === undefined ? {} : { refresh: parseRefresh(c, o.refresh) }),
+    ...(o.facts === undefined ? {} : { facts: keep(c.list(o, 'facts', 'board').map((x, i) => parseFact(c, x, `facts[${i}]`))) }),
+    ...(o.watch === undefined ? {} : { watch: parseWatch(c, o.watch) }), ...(hasHype ? { hype_cycle_reference: { note: c.str(ref, 'note', 'hype_cycle_reference'), reports, placements } } : {}),
   }
 
   // References the screen follows. A dangling one would render a view with no source or a dead link.
@@ -595,14 +697,16 @@ export const SOURCE_KIND_LABEL: Record<SourceKind, string> = {
   alternative_manager: 'Private-markets manager',
   hedge_fund: 'Hedge fund',
   independent_research: 'Independent research',
+  named_person: 'Named person',
   industry_participant: 'Producer, user or trade body',
   venture_capital: 'Venture capital',
 }
 
 /** The kinds that cannot lift a theme's label, and why (THEME_BOARD.md §3). Their views are shown as their own
- *  group and their pushback still counts. Venture firms invest in private companies, not listed markets;
- *  producers, users and their trade bodies earn more or pay less if the theme comes true. */
+ *  group. Producers, users and their trade bodies earn more or pay less if the theme comes true: their pushback
+ *  counts. Venture firms invest in private companies, not listed markets: they are no part of the label. */
 export const KINDS_KEPT_APART: readonly SourceKind[] = ['industry_participant', 'venture_capital']
+export const KINDS_NOT_COUNTED: readonly SourceKind[] = ['venture_capital']
 export const countsTowardLabel = (kind: SourceKind): boolean => !KINDS_KEPT_APART.includes(kind)
 
 export const CATEGORY_LABEL: Record<ThemeCategory, string> = {
@@ -625,12 +729,12 @@ export const CATEGORY_LABEL: Record<ThemeCategory, string> = {
 export const CONSENSUS_LABEL: Record<ConsensusLabel, string> = { consensus: 'Widely agreed', majority: 'Mostly agreed', contested: 'Divided', emerging: 'Early' }
 
 /** What each label means, in the words of the derivation rule (THEME_BOARD.md §3). The label follows the
- *  balance of views: every source read on the theme counts once, under its least favourable stance. The
+ *  balance of votes: every source that answers the theme's proposition counts once, under its least favourable stance. The
  *  publish gate (scripts/validate_theme_board.py) derives it; the screen shows what the board carries. */
 export const CONSENSUS_MEANING: Record<ConsensusLabel, string> = {
-  consensus: 'At least 4 in 5 sources agree, and no more than 1 in 10 disagrees.',
-  majority: 'At least 3 in 5 sources agree, and fewer than 1 in 4 disagrees.',
-  contested: 'Fewer than 3 in 5 sources agree, or at least 1 in 4 disagrees.',
+  consensus: 'At least 4 in 5 votes agree, and no more than 1 in 10 disagrees.',
+  majority: 'At least 3 in 5 votes agree, and fewer than 1 in 4 disagrees.',
+  contested: 'Fewer than 3 in 5 votes agree, or at least 1 in 4 disagrees.',
   emerging: '3 or fewer sources that can lift a label describe it so far: too early to call agreement.',
 }
 
@@ -640,7 +744,7 @@ export const CONSENSUS_MEANING: Record<ConsensusLabel, string> = {
  *  (THEME_BOARD.md §1 rule 7 and §3). */
 export const CONSENSUS_COUNTING_NOTE: Partial<Record<SourceKind, string>> = {
   industry_participant: 'Producers, users and their trade bodies cannot lift a label.',
-  venture_capital: 'Venture capital firms cannot lift a label.',
+  venture_capital: 'Venture capital firms are not counted.',
 }
 
 export const HYPE_PHASE_LABEL: Record<HypePhase, string> = {
@@ -659,33 +763,41 @@ export const TIME_TO_PLATEAU_LABEL: Record<TimeToPlateau, string> = {
   not_stated: 'not stated',
 }
 
-export interface ThemeTally {
+type Lean = Record<Vote, number>
+/** How a theme's sources lean. The three counts are the votes behind the label, and nothing else. */
+export interface ThemeTally extends Lean {
+  /** Every source with a view on the theme, whether or not it is a vote. */
   sources: number
-  /** Sources that can lift the label, and those of a kind kept apart, by kind. */
-  counted: number
-  apart: Partial<Record<SourceKind, number>>
-  supports: number
-  challenges: number
-  mixed: number
+  /** How many sources voted: supports + mixed + challenges. */
+  votes: number
+  /** The kinds that are no part of the label, each with its own counts (KINDS_NOT_COUNTED). */
+  apart: Partial<Record<SourceKind, Lean>>
+  /** Kinds inside the counts that can lower the label and never lift it. */
+  cannotLift: SourceKind[]
+  /** Sources with something to say beside the proposition: shown, never counted. */
+  related: number
 }
 
-/** How many distinct sources speak to a theme, and how they lean. A source with several views counts once,
- *  under its least favourable stance (challenges > mixed > supports), so dissent is never averaged away.
- *  The kinds that cannot lift a label are counted apart (KINDS_KEPT_APART). */
+const STANCE_ORDER: Record<ViewStance, number> = { related: -1, supports: 0, mixed: 1, challenges: 2 }
+/** The least favourable of two stances (challenges > mixed > supports), so dissent is never averaged away.
+ *  A vote always outranks a related view. */
+export const leastFavourable = (a: ViewStance, b: ViewStance): ViewStance => (STANCE_ORDER[b] > STANCE_ORDER[a] ? b : a)
+
+/** How the sources of a theme lean. A source with several views counts once, under its least favourable vote. */
 export function themeTally(theme: Pick<InvestorTheme, 'views'>, sources: readonly Pick<ThemeSource, 'source_id' | 'kind'>[]): ThemeTally {
-  const rank: Record<ViewStance, number> = { supports: 0, mixed: 1, challenges: 2 }
   const worst = new Map<string, ViewStance>()
-  for (const v of theme.views) {
-    const prev = worst.get(v.source_id)
-    if (!prev || rank[v.stance] > rank[prev]) worst.set(v.source_id, v.stance)
-  }
+  for (const v of theme.views) worst.set(v.source_id, leastFavourable(worst.get(v.source_id) ?? 'related', v.stance))
   const kinds = new Map(sources.map((s) => [s.source_id, s.kind]))
-  const tally: ThemeTally = { sources: worst.size, counted: 0, apart: {}, supports: 0, challenges: 0, mixed: 0 }
+  const tally: ThemeTally = { sources: worst.size, votes: 0, supports: 0, mixed: 0, challenges: 0, apart: {}, cannotLift: [], related: 0 }
   for (const [id, stance] of worst) {
-    tally[stance] += 1
     const kind = kinds.get(id)
-    if (!kind || countsTowardLabel(kind)) tally.counted += 1
-    else tally.apart[kind] = (tally.apart[kind] ?? 0) + 1
+    if (stance === 'related') tally.related += 1
+    else if (kind && KINDS_NOT_COUNTED.includes(kind)) (tally.apart[kind] ??= { supports: 0, mixed: 0, challenges: 0 })[stance] += 1
+    else {
+      tally.votes += 1
+      tally[stance] += 1
+      if (kind && !countsTowardLabel(kind) && !tally.cannotLift.includes(kind)) tally.cannotLift.push(kind)
+    }
   }
   return tally
 }
