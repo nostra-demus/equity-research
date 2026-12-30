@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T07:25:45Z",
+  "generated_at": "2026-12-30T07:27:28Z",
   "inbox": [
     {
       "inbox_id": "INB-20261230-048",
@@ -331595,6 +331595,148 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-76be0086bcc8",
+      "idea_version": "IDEAV-ce8de0a18318232b",
+      "idea_version_started_at": "2026-12-30T07:26:13Z",
+      "ticker": "4053",
+      "company": "Sun* Inc.",
+      "exchange": "TSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The Tokyo Stock Exchange has placed the company under supervision for examination, which typically precedes potential delisting and signals severe governance or financial reporting concerns.",
+      "why_now": "The designation was officially announced by the exchange on 2026-12-30.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 16,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-75389c895159"
+      ],
+      "primary_source_event_id": "EVT-75389c895159",
+      "source_headlines": [
+        "[TSE]Designation of Securities Under Supervision (Examination): Sun* Inc. and 2 Other Issues"
+      ],
+      "source_headline": "[TSE]Designation of Securities Under Supervision (Examination): Sun* Inc. and 2 Other Issues",
+      "source_url": "https://www.jpx.co.jp/english/news/1021/20261230-24.html",
+      "source_name": "Japan Exchange Group (JPX) — Market News",
+      "materiality_max": 93,
+      "newest_source_at": "2026-12-30T07:00:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-30T07:26:13Z",
+      "updated_at": "2026-12-30T07:26:13Z",
+      "decay_at": "2026-12-31T19:00:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-cbf663e4e3b5",
+      "idea_version": "IDEAV-3066b8ba69c2c2c3",
+      "idea_version_started_at": "2026-12-30T07:26:13Z",
+      "ticker": "7593",
+      "company": "SEIWA CHUO HOLDINGS CORPORATION",
+      "exchange": "TSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The Tokyo Stock Exchange has placed the company under supervision for confirmation, indicating a high risk of delisting due to regulatory or financial non-compliance.",
+      "why_now": "The designation was officially announced by the exchange on 2026-12-30.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 17,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-8556e9ef92ab"
+      ],
+      "primary_source_event_id": "EVT-8556e9ef92ab",
+      "source_headlines": [
+        "[TSE]Designation of Securities Under Supervision (Confirmation):SEIWA CHUO HOLDINGS CORPORATION and 3 Other Issue(s)"
+      ],
+      "source_headline": "[TSE]Designation of Securities Under Supervision (Confirmation):SEIWA CHUO HOLDINGS CORPORATION and 3 Other Issue(s)",
+      "source_url": "https://www.jpx.co.jp/english/news/1021/20261230-23.html",
+      "source_name": "Japan Exchange Group (JPX) — Market News",
+      "materiality_max": 93,
+      "newest_source_at": "2026-12-30T07:00:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-30T07:26:13Z",
+      "updated_at": "2026-12-30T07:26:13Z",
+      "decay_at": "2026-12-31T19:00:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-e4878a658d1f",
       "idea_version": "IDEAV-cde2ba7b0abc1b1c",
       "idea_version_started_at": "2026-12-30T04:26:17Z",
@@ -334738,152 +334880,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-6dc030a4f1dc",
-      "idea_version": "IDEAV-cedeec797abe44be",
-      "idea_version_started_at": "2026-12-27T08:08:22Z",
-      "ticker": "SPCE",
-      "company": "SpaceX",
-      "exchange": null,
-      "direction": "long",
-      "pair_with": null,
-      "reason": "A significant deal linking SpaceX and Anthropic could boost SpaceX's valuation and strategic position in the AI sector.",
-      "why_now": "The deal is highlighted as potentially impacting stock performance by year-end 2027.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-86846b0bc865"
-      ],
-      "primary_source_event_id": "EVT-86846b0bc865",
-      "source_headlines": [
-        "The $120.5 Billion Deal Linking SpaceX and Anthropic, and What It Could Mean for Both Stocks by Year-End 2027"
-      ],
-      "source_headline": "The $120.5 Billion Deal Linking SpaceX and Anthropic, and What It Could Mean for Both Stocks by Year-End 2027",
-      "source_url": "https://www.nasdaq.com/articles/1205-billion-deal-linking-spacex-and-anthropic-and-what-it-could-mean-both-stocks-year-end",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-27T06:40:02Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-27T08:08:22Z",
-      "updated_at": "2026-12-27T08:08:22Z",
-      "decay_at": "2026-12-28T18:40:02Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-dc9bf3957802",
-      "idea_version": "IDEAV-afc4288c57b909fc",
-      "idea_version_started_at": "2026-12-27T08:08:22Z",
-      "ticker": "ANTH",
-      "company": "Anthropic",
-      "exchange": null,
-      "direction": "long",
-      "pair_with": null,
-      "reason": "A significant deal linking SpaceX and Anthropic could boost Anthropic's valuation and strategic position in the AI sector.",
-      "why_now": "The deal is highlighted as potentially impacting stock performance by year-end 2027.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-86846b0bc865"
-      ],
-      "primary_source_event_id": "EVT-86846b0bc865",
-      "source_headlines": [
-        "The $120.5 Billion Deal Linking SpaceX and Anthropic, and What It Could Mean for Both Stocks by Year-End 2027"
-      ],
-      "source_headline": "The $120.5 Billion Deal Linking SpaceX and Anthropic, and What It Could Mean for Both Stocks by Year-End 2027",
-      "source_url": "https://www.nasdaq.com/articles/1205-billion-deal-linking-spacex-and-anthropic-and-what-it-could-mean-both-stocks-year-end",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-27T06:40:02Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-27T08:08:22Z",
-      "updated_at": "2026-12-27T08:08:22Z",
-      "decay_at": "2026-12-28T18:40:02Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-3f40e2d5c554",
       "idea_version": "IDEAV-5d8438ab3cee0931",
       "idea_version_started_at": "2026-12-28T11:10:17Z",
@@ -335888,78 +335884,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-2658f33c8670",
-      "idea_version": "IDEAV-f527f4038c87e47e",
-      "idea_version_started_at": "2026-12-27T08:08:22Z",
-      "ticker": "EMB",
-      "company": "Embraer",
-      "exchange": null,
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Embraer's record backlog is expected to drive sustained revenue visibility, supporting its financial outlook.",
-      "why_now": "The outlook for 2027 is presented as a current driver for the company's performance.",
-      "conviction": 50,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 14,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-4e129d615a6b"
-      ],
-      "primary_source_event_id": "EVT-4e129d615a6b",
-      "source_headlines": [
-        "Embraer's 2027 Outlook: Record Backlog Drives Sustained Revenue Visibility"
-      ],
-      "source_headline": "Embraer's 2027 Outlook: Record Backlog Drives Sustained Revenue Visibility",
-      "source_url": "https://www.fool.com/coverage/moneyball/2026/12/27/embraer-s-2027-outlook-record-backlog-drives-sustained-revenue-visibility/?source=iedfolrf0000001",
-      "source_name": "The Motley Fool",
-      "materiality_max": 90,
-      "newest_source_at": "2026-12-27T07:09:09Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-27T08:08:22Z",
-      "updated_at": "2026-12-27T08:08:22Z",
-      "decay_at": "2026-12-28T19:09:09Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-b7e145613037",
       "idea_version": "IDEAV-7fe60b79a2d7b8a3",
       "idea_version_started_at": "2026-12-28T03:10:07Z",
@@ -336536,78 +336460,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-382f408522e8",
-      "idea_version": "IDEAV-176813f42b80d723",
-      "idea_version_started_at": "2026-12-27T07:45:02Z",
-      "ticker": "ELUX",
-      "company": "Electrolux",
-      "exchange": "STO",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A significant cybersecurity breach involving customer financial data creates immediate reputational risk and potential regulatory fines, which typically weigh on margins and consumer trust.",
-      "why_now": "The breach was reported on 2026-12-27, making the impact on near-term operations and potential litigation costs live.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 15,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-ab70a78767da"
-      ],
-      "primary_source_event_id": "EVT-ab70a78767da",
-      "source_headlines": [
-        "Electrolux cyberattack may have exposed credit card details of 18,000 Australian customers"
-      ],
-      "source_headline": "Electrolux cyberattack may have exposed credit card details of 18,000 Australian customers",
-      "source_url": "https://www.emirates247.com/technology/electrolux-cyberattack-may-have-exposed-credit-card-details-of-18000-australian-customers/9276",
-      "source_name": "Emirates 24|7 — Flash News (general)",
-      "materiality_max": 87,
-      "newest_source_at": "2026-12-27T07:18:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-27T07:45:02Z",
-      "updated_at": "2026-12-27T07:45:02Z",
-      "decay_at": "2026-12-28T19:18:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-b30b911c186b",
       "idea_version": "IDEAV-6562b618ffb77eb5",
       "idea_version_started_at": "2026-12-28T00:49:31Z",
@@ -336906,33 +336758,33 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 555,
+    "total_count": 551,
     "shown_count": 497,
-    "hidden_count": 58,
+    "hidden_count": 54,
     "side_counts": {
       "long": {
-        "total_count": 280,
+        "total_count": 277,
         "shown_count": 250,
-        "hidden_count": 30
+        "hidden_count": 27
       },
       "short": {
-        "total_count": 278,
+        "total_count": 277,
         "shown_count": 250,
-        "hidden_count": 28
+        "hidden_count": 27
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 3165,
-      "oldest_retained_at": "2026-12-10T06:02:12Z",
+      "evicted_count": 3169,
+      "oldest_retained_at": "2026-12-10T06:18:26Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1973,
-          "oldest_retained_at": "2026-12-16T07:39:55Z"
+          "evicted_count": 1976,
+          "oldest_retained_at": "2026-12-16T12:08:54Z"
         },
         "short": {
-          "evicted_count": 1196,
-          "oldest_retained_at": "2026-12-10T06:02:12Z"
+          "evicted_count": 1197,
+          "oldest_retained_at": "2026-12-10T06:18:26Z"
         }
       }
     },
@@ -341030,8 +340882,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-28T19:18:00Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-30T07:26:37Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -341105,8 +340957,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-28T19:09:09Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-30T07:26:37Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -341181,8 +341033,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-28T18:40:02Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-30T07:26:37Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -341257,8 +341109,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-28T18:40:02Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-30T07:26:37Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -373873,8 +373725,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3779,
-    "live_count": 58,
+    "surfaced_total": 3781,
+    "live_count": 60,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
