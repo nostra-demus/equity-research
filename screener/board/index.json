@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-30T14:06:19Z",
+  "generated_at": "2026-12-30T14:10:30Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261230-694",
+      "headline": "COSCO SHIP HOLD (01919): VOLUNTARY ANNOUNCEMENT CONSTRUCTION OF TWELVE 6,000 TEU-CLASS CONTAINER VESSELS",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123001681.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-30T14:05:00Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "COSCO Shipping Holdings announced the construction of twelve 6,000 TEU-class container vessels, representing a significant capital expenditure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "COSCO Shipping Holdings announced the construction of twelve 6,000 TEU-class container vessels, representing a significant capital expenditure.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "COSCO Shipping Holdings",
+          "ticker": "01919",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261230-667",
       "headline": "REACH NEW HLDGS (08471): DISCLOSEABLE TRANSACTION IN RELATION TO DISPOSAL OF 90% OF THE EQUITY INTEREST IN THE TARGET COMPANY",
@@ -1968,55 +2017,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-405",
-      "headline": "Reckitt Settles Most Baby Formula Claims for Up to $425 Million",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-30/reckitt-settles-most-baby-formula-claims-for-up-to-425-million",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T08:16:10Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Reckitt is settling baby formula claims for up to $425 million, a significant financial impact and legal liability resolution.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Reckitt is settling baby formula claims for up to $425 million, a significant financial impact and legal liability resolution.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Reckitt",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -373557,9 +373557,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 19675,
-    "news_picked_today": 1262,
-    "news_dropped_today": 11212
+    "news_seen_today": 19729,
+    "news_picked_today": 1270,
+    "news_dropped_today": 11258
   },
   "book_momentum": {
     "live_count": 8,
