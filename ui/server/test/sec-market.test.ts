@@ -109,7 +109,9 @@ try {
   clock += 7 * DAY - 1000; await reader.read(); await reader.settled(); assert.equal(asked.length, first, 'once a week')
   clock += 2000; await reader.read(); await reader.settled(); assert.ok(asked.length > first); assert.equal(count(), 1); assert.equal((await reader.read())!.lines.AAPL.funds, 155)
   fundsLink = '01dec2026-28feb2027'; broken = 'form13f'; clock += 7 * DAY; await reader.read(); await reader.settled()
-  assert.deepEqual([(await reader.read())!.funds!.file, (await reader.read())!.retrieved_at], [value.funds!.file, new Date(clock).toISOString()], 'a fund file that fails costs the prices nothing')
+  assert.deepEqual([(await reader.read())!.funds!.file, (await reader.read())!.lines.AAPL.last], [value.funds!.file, AAPL.last], 'a fund file that fails costs the prices nothing')
+  // It is no full read either: which shares are certificates is in there, and without that there is no company list.
+  const partly = reader.status(); assert.deepEqual([partly.state, partly.error], ['partly', 'Fund reports not read: HTTP 503.']); assert.ok(Date.parse(partly.retry_at!) - clock <= 6 * 3_600_000, 'not a week later')
   // Without the closes there is nothing to read, and the last good file stays.
   const kept = await reader.read(); broken = CLOSES_PAGE; clock += 7 * DAY; await reader.read(); await reader.settled(); assert.deepEqual(await reader.read(), kept)
   halves.splice(0, 6); broken = ''; clock += 6 * 3_600_000; await reader.read(); await reader.settled(); assert.deepEqual(await reader.read(), kept, 'nor when the page lists only part of the year')

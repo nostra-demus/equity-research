@@ -212,15 +212,17 @@ async function collect(sec: Source, now: number, last: SecMarket | null): Promis
   const shares = new Map<string, Share>()
   for (const url of files) await sec.file(url, (file) => readCloses(file, shares, sec.check))
   // The fund reports are a hundred megabytes and change once a quarter, so a set that was read is kept. A bad moment
-  // there does not cost the prices: the last quarter stays, with its own date.
+  // there does not cost the prices: the last quarter stays, with its own date, and the read is tried again soon.
   let funds = last?.funds ?? null
   try {
     const url = fundsFile(await sec.text(FUNDS_PAGE))
-    if (url && (url !== funds?.file || !funds.ads)) {
+    if (!url) sec.missed('The SEC page lists no fund reports.')
+    else if (url !== funds?.file || !funds.ads) {
       const read = await sec.file(url, (file) => readFunds(file, (cusip, end) => closeOn(shares.get(cusip), dayOf(end)), sec.check))
       if (read && read.end >= (funds?.end ?? '') && Object.keys(read.shares).length >= 0.7 * Object.keys(funds?.shares ?? {}).length) funds = { file: url, ...read }
+      else sec.missed('The newest fund reports are not all there.')
     }
-  } catch (error) { sec.check(); console.warn(`[sec-market] fund reports not read: ${error instanceof Error ? error.message : String(error)}`) }
+  } catch (error) { sec.check(); sec.missed(`Fund reports not read: ${error instanceof Error ? error.message : String(error)}.`) }
   const lines = await marketLines(shares, funds, now)
   if (!Object.values(lines).some((l) => l.year_ago.length)) throw new Error('The SEC files hold no price of a year ago.')
   return { version: 3, retrieved_at: new Date(now).toISOString(), funds, lines }
