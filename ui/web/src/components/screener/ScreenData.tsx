@@ -3,7 +3,7 @@
 
 import { useMemo, useState } from 'react'
 import { DATA_STATES, countData, worst, type Check, type DataState } from '../../lib/screenData'
-import { SOURCE_NAME } from '../../lib/themeScreen'
+import { SOURCE_NAME, reportLink } from '../../lib/themeScreen'
 import { otherSource, type ScreenCompany, type SourceId, type Sourced } from '../../../../shared/theme-screen'
 
 const PAGE = 60
@@ -64,6 +64,6 @@ function Says({ c, check }: { c: ScreenCompany; check: Check }) {
   const value = check.value(c)
   if (check.key === 'earnings' && c.loss_making) return <span>Loses money</span>
   if (!source || value === null) return <span>{c.covered ? 'No number' : 'Outside our numbers'}</span>
-  const name = (from: SourceId) => ((from === 'filing' || from === 'annual') && c.filing ? <a href={c.filing.url} target="_blank" rel="noreferrer">{SOURCE_NAME[from]} ↗</a> : SOURCE_NAME[from])
+  const name = (from: SourceId) => ((from === 'filing' || from === 'annual') && c.filing ? <a href={reportLink(c.filing.url)} target="_blank" rel="noreferrer">{SOURCE_NAME[from]} ↗</a> : SOURCE_NAME[from])
   return <span><b>{check.say(value)}</b> {name(source.from)}, {day(source.at)}{source.other !== undefined && source.other_at !== undefined && <> <span aria-hidden>·</span> <b>{check.say(source.other)}</b> {name(otherSource(check.key, source.from))}, {day(source.other_at)}</>}</span>
 }

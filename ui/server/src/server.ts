@@ -5,6 +5,7 @@ import { createSecMarket } from './sec-market'
 import { createTaiwanFacts } from './taiwan-facts'
 import { createEuropeFacts } from './europe-facts'
 import { registerThemeScreen } from './theme-screen'
+import { registerFilingLinks } from './company-filings'
 import { registerPrivateMemoRoutes } from './private-memos'
 import { createHash, randomUUID, timingSafeEqual } from 'node:crypto'
 import fs from 'node:fs'
@@ -394,6 +395,8 @@ app.get('/api/health', async (_req, reply) => {
   return {
     ok: true,
     repoRoot: REPO_ROOT,
+    // When this process started, so that a page that failed for a moment can be held against a restart.
+    startedAt: new Date(nodePerformance.timeOrigin).toISOString(),
     deploymentPending: providerDeployPending(STATE_DIR),
     deployment: await readDeploymentStatus(STATE_DIR),
     // Sealed publications the startup recovery pass could not publish (count only: no run identity).
@@ -6930,6 +6933,7 @@ const secMarket = createSecMarket(path.join(STATE_DIR, 'sec-market.json'))
 const taiwanFacts = createTaiwanFacts(path.join(STATE_DIR, 'taiwan-facts.json'))
 const europeFacts = createEuropeFacts(path.join(STATE_DIR, 'europe-facts.json'))
 const dailyReaders = [filingFacts, foreignFilings, secMarket, taiwanFacts, europeFacts]
+registerFilingLinks(app)
 registerThemeScreen(app, { universe: universeModel.companies, filings: async () => withForeign(await filingFacts.read(), await foreignFilings.read()), market: secMarket.read, home: { Taiwan: taiwanFacts.read, Europe: async () => { const read = await europeFacts.read(); return read?.companies.length ? read : null } } })
 app.addHook('onReady', async () => { for (const reader of dailyReaders) reader.start() })
 app.addHook('onClose', async () => { await Promise.all(dailyReaders.map((reader) => reader.close())) })

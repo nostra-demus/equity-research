@@ -8,6 +8,7 @@
 
 import fs from 'node:fs'
 import path from 'node:path'
+import type { FastifyInstance } from 'fastify'
 import { DATA_DIR, fetchedFiling } from './config'
 import { analyzeTicker, monthsSince, poolDocuments } from './data-status'
 import { SEC_TICKERS_URL, parseTickers } from './filing-facts'
@@ -39,6 +40,7 @@ export interface FilingDeps extends MarketPriceDeps {
 }
 
 const ASK_AGAIN_MS = 60 * 60_000
+const LINK_TIMEOUT_MS = 8_000
 const TICKERS_KEPT_MS = 24 * 60 * 60_000
 const TIMEOUT_MS = 60_000
 const MAX_BYTES = 40_000_000
@@ -66,6 +68,36 @@ export function newestReports(cik: number, raw: unknown): Map<FileType, SecRepor
     found.set(kind.type, { form: String(form), period, filed, accession, url: `https://www.sec.gov/Archives/edgar/data/${cik}/${accession.replace(/-/g, '')}/${page}` })
   })
   return found
+}
+
+/** The filers whose list was asked for, so a second look at a company's reports asks nobody. */
+const pages = new Map<number, { at: number; reports: Promise<Map<string, string>> }>()
+/** The report inside a filing, as a page to open: the filer's own list names it. Where that list does not have it, or
+ *  cannot be read, it is the filing's index page, which lists what was filed. */
+export async function reportPage(cik: number, accession: string, fetchFn: typeof fetch = fetch, now = Date.now()): Promise<string> {
+  const folder = `https://www.sec.gov/Archives/edgar/data/${cik}/${accession.replace(/-/g, '')}/`
+  let held = pages.get(cik)
+  if (!held || now - held.at > ASK_AGAIN_MS) {
+    const reports = read(`https://data.sec.gov/submissions/CIK${String(cik).padStart(10, '0')}.json`, fetchFn, AbortSignal.timeout(LINK_TIMEOUT_MS)).then((raw) => {
+      const recent = JSON.parse(raw.toString('utf8'))?.filings?.recent
+      if (!Array.isArray(recent?.accessionNumber)) throw new Error('The SEC list of filings has an unexpected form.')
+      return new Map<string, string>(recent.accessionNumber.map((id: unknown, i: number) => [String(id), String(recent.primaryDocument?.[i] ?? '')]))
+    })
+    held = { at: now, reports }
+    pages.set(cik, held)
+    if (pages.size > 500) pages.delete(pages.keys().next().value!)
+    reports.catch(() => { pages.delete(cik) })
+  }
+  const page = await held.reports.then((reports) => reports.get(accession), () => undefined)
+  return folder + (page && /^[\w.-]+\.html?$/i.test(page) ? page : `${accession}-index.htm`)
+}
+/** Opens a filing's report from the two numbers that name it. It leads to the SEC's site and nowhere else. */
+export function registerFilingLinks(app: FastifyInstance, fetchFn: typeof fetch = fetch) {
+  app.get<{ Params: { cik: string; accession: string } }>('/api/screener/filing/:cik/:accession', { config: { rateLimit: { max: 60, timeWindow: '1 minute' } } }, async (req, reply) => {
+    const { cik, accession } = req.params
+    if (!/^[1-9]\d{0,9}$/.test(cik) || !/^\d{10}-\d{2}-\d{6}$/.test(accession)) return reply.code(404).send({ error: 'unknown filing' })
+    return reply.header('Cache-Control', 'no-store').redirect(await reportPage(Number(cik), accession, fetchFn))
+  })
 }
 
 const hasBalanceSheet = (html: Buffer): boolean => /total(?:\s|&nbsp;|&#160;|&#xa0;|<[a-z\/][^>]*>)+assets/i.test(html.toString('utf8'))

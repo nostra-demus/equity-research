@@ -7,10 +7,11 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
+import Fastify from 'fastify'
 
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'company-filings-'))
 process.env.ENGINE_REPO_ROOT = TMP
-const { addMissingReports, annualExhibit, newestReports } = await import('../src/company-filings')
+const { addMissingReports, annualExhibit, newestReports, registerFilingLinks } = await import('../src/company-filings')
 const { analyzeTicker } = await import('../src/data-status')
 const { fetchedFiling } = await import('../src/config')
 
@@ -139,6 +140,22 @@ await check('the newest report counts, an amendment does not, and a strange file
 await check('only a file the engine fetched is known as one, so only those arrive without starting an analysis', () => {
   assert.equal(fetchedFiling('/data/ACME/ACME annual report 10-K 2025-12-31 (SEC).htm'), '2025-12-31')
   for (const name of ['Acme 10-K 2025.pdf', 'ACME annual report 10-K 2025-12-31.htm', 'nostra_live_price.txt']) assert.equal(fetchedFiling(name), null)
+})
+
+await check('a filing opens on its report, on its index where the report is not known, and never on another site', async () => {
+  let down = false; const asked: string[] = []
+  const app = Fastify()
+  registerFilingLinks(app, (async (url: string, init: any) => { asked.push(url); assert.ok(!/@/.test(JSON.stringify(init?.headers))); return down ? new Response('', { status: 403 }) : new Response(JSON.stringify(filer([row('10-Q', QUARTER, 2, 'acme-q3.htm'), row('10-K', YEAR, 5, '//evil.test/x.htm')]))) }) as unknown as typeof fetch)
+  const open = async (at: string) => { const r = await app.inject(`/api/screener/filing/${at}`); return r.statusCode === 302 ? r.headers.location : r.statusCode }
+  const folder = (n: number) => `https://www.sec.gov/Archives/edgar/data/7/00000000072600000${n}/`
+  assert.equal(await open('7/0000000007-26-000002'), `${folder(2)}acme-q3.htm`)
+  assert.equal(await open('7/0000000007-26-000005'), `${folder(5)}0000000007-26-000005-index.htm`, 'a strange page name is never followed')
+  assert.equal(await open('7/0000000007-26-000009'), `${folder(9)}0000000007-26-000009-index.htm`)
+  assert.deepEqual(asked, ['https://data.sec.gov/submissions/CIK0000000007.json'], 'one read answers for all of a company’s filings')
+  for (const bad of ['0/0000000007-26-000002', '7/12', 'x/0000000007-26-000002', '7/0000000007-26-000002%2F..', '12345678901/0000000007-26-000002']) assert.equal(await open(bad), 404, bad)
+  down = true
+  assert.equal(await open('8/0000000008-26-000001'), 'https://www.sec.gov/Archives/edgar/data/8/000000000826000001/0000000008-26-000001-index.htm', 'a refusal still leads to the filing')
+  await app.close()
 })
 
 fs.rmSync(TMP, { recursive: true, force: true })
