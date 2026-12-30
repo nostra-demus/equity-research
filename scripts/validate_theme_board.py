@@ -52,7 +52,7 @@ Rules it enforces (frameworks/screener/THEME_BOARD.md states them for the author
      rows it has, or says in `short_note` where we looked. Only a fresh, checked row of a name on the list
      may be used: six months old at most from the day the author published it, opened again by an agent that
      did not gather it, one row per voice and subject (hype-cycle charts aside). A person is an `expert_view` with a role, and does not
-     count beside their own employer. A judgement in words carries the words. A theme names the readings that
+     count beside their own employer: that theme leaves the row out, and other themes may still use it. A judgement in words carries the words. A theme names the readings that
      argue against it, or says where a critic was looked for.
  17. With --previous <board>: a theme whose place changed since that board carries `moved`, worked out by
      moved_by below, and no other theme does.
@@ -488,7 +488,15 @@ def reference_errors(reference: dict, as_of: datetime.date, scales: dict) -> tup
     return errors, reports, by_technology, readings
 
 
-def theme_hype_errors(hype: dict, as_of: datetime.date, reports: dict, by_technology: dict, readings: dict) -> list[str]:
+def beside_employer(reading_ids: list[str], reports: dict, readings: dict, voices: dict) -> set[str]:
+    """The readings of people who work for one of the organisations that vote among `reading_ids`."""
+    employers = {row["name"]: employers_of(row) for row in voices["voices"]}
+    voice = {rid: reports[readings[rid]["report_id"]] for rid in readings if readings[rid]["report_id"] in reports}
+    firms = {voice[rid]["publisher"] for rid in reading_ids if rid in voice and voice[rid].get("kind") != PERSON_KIND}
+    return {rid for rid, report in voice.items() if report.get("kind") == PERSON_KIND and employers.get(report["publisher"], set()) & firms}
+
+
+def theme_hype_errors(hype: dict, as_of: datetime.date, reports: dict, by_technology: dict, readings: dict, voices: dict) -> list[str]:
     errors: list[str] = []
     ref = hype.get("gartner_ref")
     if ref is not None:
@@ -513,9 +521,11 @@ def theme_hype_errors(hype: dict, as_of: datetime.date, reports: dict, by_techno
         if age > MAX_DOCUMENT_AGE_DAYS:
             errors.append(f".reading_refs — {reading_id!r} was published {reading['published']}, {age} days before as_of; the limit is {MAX_DOCUMENT_AGE_DAYS}")
         named.append(reading)
-    # Leaving a firm out would move the theme and hide the disagreement without any new evidence.
+    # Leaving a firm out would move the theme and hide the disagreement without any new evidence. A person whose
+    # employer votes here is the one exception: that reading may still count on a theme the employer is not on.
     subjects = {reading["technology_id"] for reading in named}
-    left_out = [rid for rid, reading in readings.items() if reading["technology_id"] in subjects and rid not in hype["reading_refs"]]
+    excused = beside_employer(hype["reading_refs"], reports, readings, voices)
+    left_out = [rid for rid, reading in readings.items() if reading["technology_id"] in subjects and rid not in hype["reading_refs"] and rid not in excused]
     if left_out:
         errors.append(f".reading_refs — leaves out {', '.join(left_out)}, which place the same subject; name every firm's reading of it")
     if errors or any("mapping" not in reading or reading["report_id"] not in reports for reading in named):
@@ -755,7 +765,7 @@ def cross_check(board: dict, registry: dict | None) -> list[str]:
                     errors.append(f"{label}.companies[{ci}].proof_of_scale.{key} — {proof[key]} is after as_of {as_of}")
 
         if "hype_cycle" in theme:
-            errors += [f"{label}.hype_cycle{error}" for error in theme_hype_errors(theme["hype_cycle"], as_of, reports, by_technology, readings)]
+            errors += [f"{label}.hype_cycle{error}" for error in theme_hype_errors(theme["hype_cycle"], as_of, reports, by_technology, readings, voices)]
             if floored:
                 errors += [f"{label}.hype_cycle{error}" for error in floor_errors(theme, as_of, reports, readings, voices)]
         errors += price_outlook_errors(label, theme, cited, docs, doc_owner, as_of)
@@ -974,6 +984,22 @@ def selftest() -> int:
     if employed:
         boss = next(o for o in organisations if o["name"] in employers_of(employed))
         expect_floor("floor: a person beside their own employer", lambda r, h: (r["reports"][-1].update({"publisher": employed["name"], "role": employed["role"]}), r["reports"][-floor["people"] - 1].update({"publisher": boss["name"]})), "works for")
+
+        def left_out(b, with_boss):
+            """The last person is swapped for one who works for a voice on the list, and left out of the theme."""
+            floored(b)
+            reference, hype = b["hype_cycle_reference"], theme0(b)["hype_cycle"]
+            reference["reports"][-1].update({"publisher": employed["name"], "role": employed["role"]})
+            hype["reading_refs"].remove(last)
+            hype["short_note"] = "Selftest: looked in two places."
+            if with_boss:
+                reference["reports"][-floor["people"] - 1].update({"publisher": boss["name"]})
+        beside, alone = copy.deepcopy(board), copy.deepcopy(board)
+        left_out(beside, True), left_out(alone, False)
+        if any("leaves out" in error for error in validate_board(beside, registry)):
+            failures.append("a person beside their own employer must be left out of the theme without an error")
+        if boss["name"] not in {o["name"] for o in organisations[:floor["organisations"]]} and not any("leaves out" in error for error in validate_board(alone, registry)):
+            failures.append("a person whose employer has no vote on the theme must not be left out")
 
     def moved_errors(change) -> list[str]:
         now, then = copy.deepcopy(good_floor), copy.deepcopy(good_floor)

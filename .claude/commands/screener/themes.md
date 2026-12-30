@@ -69,15 +69,15 @@ Follow THEME_BOARD.md §2–§7. In short:
 
 ## 6. Write and validate
 
-Write the candidate to a scratch file first, never straight over the live file. Make a private scratch folder with `mktemp -d` (call it `<SCRATCH>`; never a shared fixed path), write the candidate to `<SCRATCH>/theme_board.candidate.json`, then:
+Write the candidate to a scratch file first, never straight over the live file. Make a private scratch folder with `mktemp -d` (call it `<SCRATCH>`; never a shared fixed path), write the board with its themes and views to `<SCRATCH>/theme_board.views.json`, then build the candidate from it:
 
 ```
 cp screener/themes/board.json "<SCRATCH>/previous.json"
-python3 scripts/build_theme_hype.py --board "<SCRATCH>/theme_board.candidate.json" --previous "<SCRATCH>/previous.json" --gathered "<SCRATCH>" --as-of <DATE> --out "<SCRATCH>/theme_board.candidate.json"
+python3 scripts/build_theme_hype.py --board "<SCRATCH>/theme_board.views.json" --previous "<SCRATCH>/previous.json" --gathered "<SCRATCH>" --as-of <DATE> --out "<SCRATCH>/theme_board.candidate.json"
 python3 scripts/validate_theme_board.py "<SCRATCH>/theme_board.candidate.json" --previous "<SCRATCH>/previous.json"
 ```
 
-The builder drops every reading no checker confirmed and every view older than six months, and prints the count for each theme.
+The builder drops every reading no checker confirmed and every view older than six months, and prints the count for each theme. To build again, after a second round or a fix, change the scratch files and run the same command: every build starts from `theme_board.views.json`, so never edit the candidate by hand.
 
 The validator checks the schema and the cross-rules (sources on the trusted list, document dates, quote length, citation discipline, winners and losers both present, consensus label, the floor of 10 organisations and 5 people, hype-cycle places and what moved, banned words). **Fix every error it reports and validate again.** Do not weaken a claim to pass a check; fix the data or drop the row.
 

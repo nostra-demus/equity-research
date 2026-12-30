@@ -10,12 +10,13 @@ that opened each link again, and `lead.json` holds the few words only the lead w
   2. A view older than the floor allows leaves the board, however it was found.
   3. One voice has one row per subject, its newest; within one report, its author's own page is kept over a
      write-up. A hype-cycle chart is the exception: each chart stays.
-  4. A person whose employer has a vote on the theme leaves the board: one shop, one vote.
+  4. A person whose employer has a vote on a theme does not vote on that theme too: one shop, one vote.
   5. Each theme uses every row on its subjects, and its place, range and agreement follow from the rule in
      scripts/validate_theme_board.py. So do the marks of what moved since the board before.
 
 It adds no reading, no quote and no reason of its own. What is still missing is printed, and the checker
-refuses the board until it is filled.
+refuses the board until it is filled. A refresh builds more than once, so --board is never written over: every
+build starts again from the same candidate and all the files gathered so far.
 
 Usage:
     python3 scripts/build_theme_hype.py --board <candidate.json> --previous <board.json> --gathered <folder>
@@ -25,9 +26,11 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import contextlib
 import copy
 import datetime
 import glob
+import io
 import json
 import os
 import sys
@@ -94,6 +97,9 @@ def join(board: dict, gathered: list[dict], verdicts: dict[str, dict], as_of: st
         for report in file.get("reports", []):
             report_id = report["report_id"]
             same = known_pages.get((report["publisher"], report.get("url")))
+            if "url" not in report:  # no link to compare: the same report only under the same id and title
+                known = reports.get(report_id, {})
+                same = report_id if (known.get("publisher"), known.get("title")) == (report["publisher"], report["title"]) else None
             if same and reports[same].get("scale") == report.get("scale"):
                 renamed[report_id] = same  # two agents read the same page
                 continue
@@ -106,6 +112,7 @@ def join(board: dict, gathered: list[dict], verdicts: dict[str, dict], as_of: st
                 raise BuildError(f"reading {row['reading_id']!r} appears twice")
             fresh_ids.add(row["reading_id"])
             rows[row["reading_id"]] = {**copy.deepcopy(row), "report_id": renamed.get(row["report_id"], row["report_id"])}
+            rows[row["reading_id"]].pop("checked", None)  # only a checker's verdict says so, never the one who found it
 
     left: dict[str, str] = {}
     for reading_id, row in list(rows.items()):
@@ -184,7 +191,7 @@ def build(board: dict, previous: dict, gathered: list[dict], verdicts: dict[str,
     against: dict[str, set[str]] = {}
     notes: dict[str, dict] = {}
     for theme in board["themes"]:
-        hype, theme_id = theme["hype_cycle"], theme["theme_id"]
+        hype, theme_id = theme.setdefault("hype_cycle", {}), theme["theme_id"]  # a new theme has no place yet
         subjects[theme_id] = [old_rows[rid]["technology_id"] for rid in hype.get("reading_refs", []) if rid in old_rows]
         against[theme_id] = set(hype.get("against", []))
         notes[theme_id] = {key: hype[key] for key in ("short_note", "no_dissent_note") if key in hype}
@@ -197,8 +204,9 @@ def build(board: dict, previous: dict, gathered: list[dict], verdicts: dict[str,
             notes[theme_id].update({key: found[key] for key in ("short_note", "no_dissent_note") if found.get(key)})
 
     # A critic whose words turn out not to disagree is a plain reading. A critic found twice stays a critic:
-    # the mark moves to the row that was kept.
-    against = {theme_id: {twins.get(rid, rid) for rid in ids if not verdicts.get(rid, {}).get("not_against")} for theme_id, ids in against.items()}
+    # the mark moves to the row that was kept, unless a checker found that this one does not disagree.
+    plain = {rid for rid, check in verdicts.items() if check.get("not_against")}
+    against = {theme_id: {twins.get(rid, rid) for rid in ids - plain} - plain for theme_id, ids in against.items()}
     employers = {row["name"]: rules.employers_of(row) for row in voices["voices"]}
     roles = {row["name"]: row["role"] for row in voices["voices"] if "role" in row}
     for report in reports.values():  # one name, one role, however each agent wrote it
@@ -211,17 +219,18 @@ def build(board: dict, previous: dict, gathered: list[dict], verdicts: dict[str,
     def person(rid):
         return reports[rows[rid]["report_id"]].get("kind") == rules.PERSON_KIND
 
-    def on_theme(theme_id):
-        return [rid for rid, row in rows.items() if row["technology_id"] in subjects[theme_id]]
+    beside_employer: dict[str, list[str]] = {}
 
-    for theme in board["themes"]:
-        here = on_theme(theme["theme_id"])
+    def on_theme(theme_id):
+        """The rows on its subjects, without the people whose employer votes on this same theme."""
+        here = [rid for rid, row in rows.items() if row["technology_id"] in subjects[theme_id]]
         firms = {publisher(rid) for rid in here if not person(rid)}
-        for rid in here:
+        for rid in list(here):
             shared = employers.get(publisher(rid), set()) & firms if person(rid) else set()
             if shared:
-                left[rid] = f"works for {', '.join(sorted(shared))}, which already votes on {theme['theme_id']}"
-                del rows[rid]
+                beside_employer.setdefault(rid, []).append(f"works for {', '.join(sorted(shared))}, which already votes on {theme_id}")
+                here.remove(rid)
+        return here
 
     report_lines: list[str] = []
     for theme in board["themes"]:
@@ -230,11 +239,14 @@ def build(board: dict, previous: dict, gathered: list[dict], verdicts: dict[str,
         if set(words) - set(LEAD_FIELDS):
             raise BuildError(f"lead.json: {theme_id} may only set {', '.join(LEAD_FIELDS)}")
         refs = on_theme(theme_id)
-        own = words.get("own_reading") or hype.get("own_reading") or {"phase": hype["phase"], "position": hype["position"]}
+        own = words.get("own_reading") or hype.get("own_reading") or {key: hype[key] for key in ("phase", "position") if key in hype}
+        rationale = words.get("rationale") or hype.get("rationale")
+        if not own or not rationale:
+            raise BuildError(f"lead.json: {theme_id} is new, so it needs an own_reading and a rationale")
         firms = {publisher(rid) for rid in refs if not person(rid)}
         people = {publisher(rid) for rid in refs if person(rid)}
         short = len(firms) < voices["floor"]["organisations"] or len(people) < voices["floor"]["people"]
-        new = {"rationale": words.get("rationale", hype["rationale"])}
+        new = {"rationale": rationale}
         if refs:
             place = rules.combine_readings([(publisher(rid), rows[rid]) for rid in refs], own)
             critics = [rid for rid in refs if rid in against[theme_id]]
@@ -257,7 +269,7 @@ def build(board: dict, previous: dict, gathered: list[dict], verdicts: dict[str,
 
     used = {rid for theme in board["themes"] for rid in theme["hype_cycle"].get("reading_refs", [])}
     for rid in set(rows) - used:
-        left[rid] = "no theme uses its subject"
+        left[rid] = "; ".join(beside_employer.get(rid, ["no theme uses its subject"]))
     order = list(reports)
     placed = sorted((rows[rid] for rid in used), key=lambda row: (order.index(row["report_id"]), row["reading_id"]))
     in_use = {row["report_id"] for row in placed}
@@ -341,6 +353,56 @@ def selftest() -> int:
         except BuildError:
             continue
         raise AssertionError(f"a checker must not change {bad}")
+    # A mark never outlives the newest view: a checker who found that it does not disagree has the last word.
+    board, _, _ = run(twice, {**good("new", "copy", "late"), "newer": {"reading_id": "newer", "verdict": "confirmed", "not_against": True}})
+    assert board["themes"][0]["hype_cycle"]["against"] == [], board["themes"][0]["hype_cycle"]
+    # A gatherer's own `checked` date is worth nothing.
+    signed = copy.deepcopy(files)
+    signed[0]["readings"].append(row("signed", "r-new", "scaling", checked="2026-12-29"))
+    _, left, _ = run(signed, good("new", "copy", "late"))
+    assert left["signed"] == "no checker opened it", left
+    # Two reports without a link are two reports, unless they carry the same id and title.
+    no_link = copy.deepcopy(files)
+    for report_id, title in (("r-one", "First chart"), ("r-two", "Second chart")):
+        no_link[0]["reports"].append({key: value for key, value in report(report_id, other, "2026-12-01", title=title, kind="hype_cycle").items() if key not in ("url", "scale")})
+        no_link[0]["readings"].append({**row(f"in-{report_id}", report_id, "", phase="peak_of_inflated_expectations", position="mid")})
+        del no_link[0]["readings"][-1]["scale_step"]
+    no_link.append({"reports": [no_link[0]["reports"][-1]], "readings": []})
+    board, _, _ = run(no_link, good("new", "in-r-one", "in-r-two"))
+    assert {"r-one", "r-two"} <= {r["report_id"] for r in board["hype_cycle_reference"]["reports"]}, board["hype_cycle_reference"]["reports"]
+    # A person leaves only the theme their employer votes on, and keeps the vote on another.
+    expert = next(voice for voice in known if voice["type"] == "person" and rules.employers_of(voice) & {v["name"] for v in known})
+    boss = sorted(rules.employers_of(expert) & {v["name"] for v in known})[0]
+    second = {**copy.deepcopy(base["themes"][0]), "theme_id": "second-theme"}
+    shared = [{"reports": [report("r-boss", boss, "2026-12-01"), report("r-expert", expert["name"], "2026-12-01", kind=rules.PERSON_KIND, role=expert["role"])],
+               "readings": [row("boss", "r-boss", "scaling", technology_id="boss-only"), row("expert", "r-expert", "scaling")],
+               "themes": {theme_id: {"subjects": ["boss-only"]}}}]
+    board, left, _ = build({**base, "themes": [base["themes"][0], second]}, base, shared, good("boss", "expert"), {}, "2026-12-30")
+    assert [theme["hype_cycle"]["reading_refs"] for theme in board["themes"]] == [["old", "boss"], ["old", "expert"]] and not left, (board["themes"], left)
+    # A new theme comes without a place, and the lead's own reading starts it.
+    newcomer = {key: value for key, value in second.items() if key != "hype_cycle"}
+    words = {"own_reading": {"phase": "innovation_trigger", "position": "mid"}, "rationale": "Selftest: a new theme."}
+    grown = {**base, "themes": [base["themes"][0], newcomer]}
+    board, _, _ = build(grown, base, files, good("new"), {"themes": {"second-theme": words}}, "2026-12-30")
+    assert board["themes"][1]["hype_cycle"]["basis"] == "inference" and "moved" not in board["themes"][1]["hype_cycle"], board["themes"][1]
+    try:
+        build(grown, base, files, good("new"), {}, "2026-12-30")
+        raise AssertionError("a new theme without an own reading must stop the build")
+    except BuildError:
+        pass
+    # A second build from the same candidate and files gives the same board, and may not write over it.
+    with tempfile.TemporaryDirectory() as folder:
+        def path(name):
+            return os.path.join(folder, name)
+        for name, content in (("in.json", base), ("gather-1.json", files[0]), ("check-1.json", {"checks": list(good("new").values())})):
+            with open(path(name), "w", encoding="utf-8") as handle:
+                json.dump(content, handle)
+
+        def again(out):
+            with contextlib.redirect_stdout(io.StringIO()):
+                return main(["", "--board", path("in.json"), "--previous", path("in.json"), "--gathered", folder, "--as-of", "2026-12-30", "--out", path(out)])
+        assert again("in.json") == 1 and rules.load_json(path("in.json")) == base
+        assert again("out.json") == 0 and again("out.json") == 0
     # The tenth file is read after the second, so the last checker has the last word.
     with tempfile.TemporaryDirectory() as folder:
         for number, verdict in ((2, "refused"), (10, "confirmed")):
@@ -358,6 +420,9 @@ def main(argv: list[str]) -> int:
     for name in ("board", "previous", "gathered", "as-of", "out"):
         parser.add_argument(f"--{name}", required=True)
     args = parser.parse_args(argv[1:])
+    if os.path.realpath(args.out) in {os.path.realpath(path) for path in (args.board, args.previous)}:
+        print("FAIL --out must be a new file: the next build starts from the same --board and --previous again")
+        return 1
     try:
         gathered, verdicts, lead = read_folder(args.gathered)
         board, left, lines = build(rules.load_json(args.board), rules.load_json(args.previous), gathered, verdicts, lead, args.as_of)

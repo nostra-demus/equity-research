@@ -22,7 +22,7 @@ The commodity board has no hype cycle. It uses steps 1 to 4, 7 and 8 for its vie
 ## 1. The lead
 
 1. Make a private scratch folder (`mktemp -d`). Save the current board there as `previous.json`.
-2. Refresh the views first (sections 1 to 6 of `THEME_BOARD.md`): split the trusted list between gatherers, about 12 sources each, and merge what they bring into the candidate board. Themes keep their ids.
+2. Refresh the views first (sections 1 to 6 of `THEME_BOARD.md`): split the trusted list between gatherers, about 12 sources each, and merge what they bring into `theme_board.views.json`, a copy of the current board. Themes keep their ids; a new theme needs no `hype_cycle` yet, only an `own_reading` and a `rationale` in `lead.json`.
 3. Then the readings. Split the themes so that themes with the same sources go to one agent.
 4. Start the gatherers and the disagreement agent **in the same message**, so they run together. Give each one the brief below, its themes, the scratch folder and the date. Use `general-purpose` agents.
    - **Pages are limited.** The agents share one allowance (400 opened pages an hour and 1,000 searches a turn when this was written). Plan about 12 agents an hour. An agent that is refused a page stops opening pages, saves, and lists what it did not reach; the lead sends those rows to a new round an hour later. Nobody retries in a loop.
@@ -90,8 +90,8 @@ The lead's file, `lead.json`: `{ "note": "...", "themes": { "<theme_id>": { "own
 ## 6. Build, check, publish
 
 ```
-python3 scripts/build_theme_hype.py --board <SCRATCH>/candidate.json --previous <SCRATCH>/previous.json --gathered <SCRATCH> --as-of <DATE> --out <SCRATCH>/built.json
-python3 scripts/validate_theme_board.py --previous <SCRATCH>/previous.json <SCRATCH>/built.json
+python3 scripts/build_theme_hype.py --board <SCRATCH>/theme_board.views.json --previous <SCRATCH>/previous.json --gathered <SCRATCH> --as-of <DATE> --out <SCRATCH>/theme_board.candidate.json
+python3 scripts/validate_theme_board.py --previous <SCRATCH>/previous.json <SCRATCH>/theme_board.candidate.json
 ```
 
 The builder drops every row that no checker confirmed and every row older than six months, works out each place, records which themes moved and which sources moved them, and prints the count for every theme. It invents nothing: a theme that is short after the second round needs a `short_note`, and the page then shows its real count.
@@ -103,4 +103,4 @@ Last, one agent that did none of the work reads the finished board. It edits not
 - one source heard under two names: an article that rests on a survey already counted, or the same talk twice;
 - one subject under two names, and any wording that breaks §8 or the page rule in `ui/web/DESIGN.md`: trade terms, explaining text, a field used for a message to the reader.
 
-Fix what it finds in the scratch files, build again, run the checker again, then publish.
+Fix what it finds in the scratch files, never in the candidate, because every build starts again from `theme_board.views.json`. Build again, run the checker again, then publish.
