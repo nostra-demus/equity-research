@@ -37,6 +37,8 @@ export interface ScreenCompany {
   country: string | null
   /** As its source names it ("NYSE", "NASD"). null = the source gives none. */
   exchange: string | null
+  /** The stock indexes it is in, in the provider's words. null: not read yet, or in none. */
+  index: string | null
   /** Places in `groups` this company belongs to. Never empty. */
   groups: number[]
   /** A source on the board names this company. */
@@ -120,7 +122,7 @@ export function isThemeScreenRead(value: unknown): value is ThemeScreenRead {
   if (!r.scope || !Number.isInteger(r.scope.total) || !textOrNull(r.scope.oldest) || !textOrNull(r.scope.newest) || !textOrNull(r.filings_end) || !num(r.news_days)) return false
   const groups = r.groups.every((g: any) => g && ['beneficiary', 'harmed', 'supplier'].includes(g.side) && textOrNull(g.sector) && text(g.label)
     && (g.feeds === undefined || text(g.feeds)) && (g.none_listed === undefined || text(g.none_listed)) && Array.isArray(g.industries) && g.industries.every(text))
-  return groups && r.companies.every((c: any) => c && text(c.ticker) && text(c.name) && textOrNull(c.industry) && textOrNull(c.country) && textOrNull(c.exchange)
+  return groups && r.companies.every((c: any) => c && text(c.ticker) && text(c.name) && textOrNull(c.industry) && textOrNull(c.country) && textOrNull(c.exchange) && textOrNull(c.index)
     && Array.isArray(c.groups) && c.groups.length > 0 && c.groups.every((i: unknown) => Number.isInteger(i) && (i as number) >= 0 && (i as number) < r.groups.length)
     && FLAGS.every((k) => typeof c[k] === 'boolean') && NUMBERS.every((k) => num(c[k])) && ['capital', 'equity'].includes(c.return_basis)
     && (c.order_book === null || isFiling(c.order_book)) && (c.plant === null || isFiling(c.plant))
