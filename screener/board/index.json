@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T03:38:52Z",
+  "generated_at": "2026-12-30T03:49:21Z",
   "inbox": [
     {
       "inbox_id": "INB-20261230-048",
@@ -1709,6 +1709,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261230-151",
+      "headline": "FAA eases Cuba airspace restrictions for US airlines after military strikes",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/world/faa-eases-cuba-airspace-restrictions-for-us-airlines-after-military-strikes-20062489.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T03:36:57Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "FAA easing airspace restrictions provides operational relief for US airlines operating in the region.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "FAA easing airspace restrictions provides operational relief for US airlines operating in the region.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261230-105",
       "headline": "Seatrium’s market value soars S$1 billion on major LNG contract win",
       "headline_en": null,
@@ -1949,55 +1992,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-093",
-      "headline": "NextDC’s spurned suitors accuse CEO of soliciting their interest",
-      "headline_en": null,
-      "url": "https://www.afr.com/companies/financial-services/nextdc-s-spurned-suitors-accuse-ceo-of-soliciting-their-interest-20261230-p61pcc?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T01:59:01Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "NextDC's CEO is being accused by suitors of soliciting interest, which raises governance and credibility concerns.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "NextDC's CEO is being accused by suitors of soliciting interest, which raises governance and credibility concerns.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "NextDC",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -373816,9 +373810,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1084,
-    "news_picked_today": 205,
-    "news_dropped_today": 858
+    "news_seen_today": 1137,
+    "news_picked_today": 218,
+    "news_dropped_today": 898
   },
   "book_momentum": {
     "live_count": 8,
