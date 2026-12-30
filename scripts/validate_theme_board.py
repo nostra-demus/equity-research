@@ -696,7 +696,7 @@ def validate_registry(registry) -> list[str]:
             errors.append(f"{label}.search_hint — the words to search for this source's latest outlook")
         if row.get("free_access") not in ("free", "partly_free", "paywalled"):
             errors.append(f"{label}.free_access — must be free, partly_free or paywalled")
-    ids = {row.get("source_id") for row in registry["sources"] if isinstance(row, dict)}
+    ids = {row.get("source_id"): row.get("same_voice_as") for row in registry["sources"] if isinstance(row, dict)}
     unproven = 0
     for index, row in enumerate(registry["sources"]):
         if not isinstance(row, dict):
@@ -705,6 +705,8 @@ def validate_registry(registry) -> list[str]:
         other = row.get("same_voice_as")
         if other is not None and (other not in ids or other == row.get("source_id")):
             errors.append(f"{label}.same_voice_as — {other!r} is not another source on the list")
+        elif other is not None and ids[other] is not None:
+            errors.append(f"{label}.same_voice_as — {other!r} is itself a voice of {ids[other]!r}; name the house")
         if "admitted" not in row:
             unproven += 1
             continue
@@ -1296,6 +1298,9 @@ def selftest() -> int:
     one_voice = {**exact_registry, "sources": [{**row, **({"same_voice_as": pair[1]} if row["source_id"] == pair[0] else {})} for row in registry["sources"]]}
     expect_exact("exact: a person beside their own firm", lambda b: None, "are one voice", one_voice)
     expect_exact("list: one voice as a source that is not there", lambda b: None, "is not another source on the list", {**registry, "sources": [{**registry["sources"][0], "same_voice_as": "ghost-source"}, *registry["sources"][1:]]})
+    chain = [{**row, "same_voice_as": registry["sources"][index + 1]["source_id"]} if index < 2 else row for index, row in enumerate(registry["sources"])]
+    expect_exact("list: a voice of a voice", lambda b: None, "name the house", {**registry, "sources": chain})
+    expect_exact("exact: a vote on a document that is not on the board", lambda b: vote0(b).update({"doc_id": "ghost-doc"}), "ghost-doc")
     expect_exact("list: a new source with no proof", lambda b: None, "carry no `admitted`", {**registry, "founding_sources": len(registry["sources"]) - 1})
     expect_exact("list: proof older than the limit", lambda b: None, ".published —", {**registry, "sources": [{**registry["sources"][0], "admitted": {"on": "2026-12-30", "page": "https://example.com/x", "published": "2024"}}, *registry["sources"][1:]]})
     related = copy.deepcopy(good_exact)

@@ -7,8 +7,8 @@ sources they opened, with the documents and views in their final form. This scri
   1. A checked source replaces its old row and its old views as a whole. A later file wins over an earlier one.
   2. A view the checker could not find again (`seen_by_checker: false`), and every view of a source nobody
      reached, stays as context: `related`, with no `checked` date. It cannot vote until somebody opens it again.
-  3. Two rows of one house (`same_voice_as` on the trusted list) cast one vote: the house's own. The other
-     row's vote on that theme becomes `related`.
+  3. All rows of one house (`same_voice_as` on the trusted list) cast one vote: the house's own, or, when the
+     house has none on that theme, the voice with the newest document. The others' votes become `related`.
   4. A sector row, a company or a change trigger that rests on a source with no view left in the theme loses
      that reference. With none left, a sector row or trigger becomes our inference and a company comes off.
   5. Each label follows from the votes, by the rule in scripts/validate_theme_board.py.
@@ -78,12 +78,19 @@ def with_defaults(view: dict) -> dict:
     return {"horizon": "not_stated", "said_as": "forecast", "speaks_for_source": True, **view}
 
 
-def one_voice(theme: dict, voice_of: dict[str, str], log: list[str]) -> None:
-    voters = {view["source_id"] for view in theme["views"] if rules.is_vote(view)}
-    for source in sorted(voters):
-        if voice_of[source] != source and voice_of[source] in voters:
-            theme["views"] = [as_context(v) if v["source_id"] == source else v for v in theme["views"]]
-            log.append(f"{theme['theme_id']}: {source} speaks for the same house as {voice_of[source]}; its vote is now context")
+def one_voice(theme: dict, voice_of: dict[str, str], published: dict[str, str], log: list[str]) -> None:
+    """The house's own row votes for it. When it has no vote here, the voice with the newest document does; of two as new, the less favourable."""
+    stances = rules.source_stances(theme["views"])
+    newest = {source: max(published[v["doc_id"]] for v in theme["views"] if v["source_id"] == source and rules.is_vote(v)) for source in stances}
+    houses: dict[str, list[str]] = {}
+    for source in sorted(stances):
+        houses.setdefault(voice_of[source], []).append(source)
+    for house, voices in houses.items():
+        keep = house if house in voices else max(voices, key=lambda source: (newest[source], rules.STANCE_RANK[stances[source]]))
+        for source in voices:
+            if source != keep:
+                theme["views"] = [as_context(v) if v["source_id"] == source else v for v in theme["views"]]
+                log.append(f"{theme['theme_id']}: {source} speaks for the same house as {keep}; its vote is now context")
 
 
 def drop_lost_references(theme: dict, log: list[str]) -> None:
@@ -106,11 +113,15 @@ def drop_lost_references(theme: dict, log: list[str]) -> None:
 
 def build(board: dict, checked: dict[str, dict], registry: dict, as_of: str, next_run: str, searched: bool) -> tuple[dict, list[str]]:
     board, log = copy.deepcopy(board), []
+    refresh = board.get("refresh")
+    if not searched and not (isinstance(refresh, dict) and refresh.get("last_search")):
+        raise ValueError("this board does not say when anybody last searched for new sources and themes: search, and pass --searched")
     before = {theme["theme_id"]: theme["consensus"] for theme in board["themes"]}
     old_rows = {source["source_id"]: source for source in board["sources"]}
     listed = {row["source_id"]: row for row in registry["sources"]}
     voice_of = {source_id: row.get("same_voice_as", source_id) for source_id, row in listed.items()}
     board["sources"] = [source_row(row, checked.get(source_id), old_rows.get(source_id)) for source_id, row in listed.items()]
+    published = {doc["doc_id"]: doc["published"] for source in board["sources"] for doc in source["documents"]}
     readable = {source["source_id"]: {doc["doc_id"] for doc in source["documents"] if not doc.get("gate")} for source in board["sources"] if source["status"] == "read"}
     for theme in board["themes"]:
         views = [as_context(with_defaults(view)) for view in theme["views"] if view["source_id"] not in checked]
@@ -120,7 +131,7 @@ def build(board: dict, checked: dict[str, dict], registry: dict, as_of: str, nex
                     seen = view.get("seen_by_checker", True)
                     views.append({**view, "checked": source["checked"]} if seen else as_context(view))
         theme["views"] = [ordered(view, VIEW_ORDER) for view in views if view["doc_id"] in readable.get(view["source_id"], ())]
-        one_voice(theme, voice_of, log)
+        one_voice(theme, voice_of, published, log)
         drop_lost_references(theme, log)
         theme["consensus"] = rules.derived_consensus(theme["views"], board["sources"])
         theme["updated"] = as_of
@@ -134,8 +145,7 @@ def build(board: dict, checked: dict[str, dict], registry: dict, as_of: str, nex
     log += [f"{source_id}: not on the trusted list, left out" for source_id in checked if source_id not in listed]
     log += [f"{source_id}: nobody opened it in this refresh; its views are context" for source_id in listed if source_id not in checked]
     board["as_of"] = as_of
-    last_search = as_of if searched else board.get("refresh", {}).get("last_search", as_of)
-    board["refresh"] = {"last_run": as_of, "next_run": next_run, "last_search": last_search}
+    board["refresh"] = {"last_run": as_of, "next_run": next_run, "last_search": as_of if searched else refresh["last_search"]}
     return board, log
 
 
@@ -175,12 +185,12 @@ def selftest() -> int:
         if not held:
             failures.append(name)
 
-    def run(entries: list[dict], listing: dict = registry) -> tuple[dict, dict, list[str]]:
+    def run(entries: list[dict], listing: dict = registry, board: dict = board, searched: bool = True) -> tuple[dict, dict, list[str]]:
         with tempfile.TemporaryDirectory() as folder:
             for number, item in enumerate(entries, 1):
                 with open(os.path.join(folder, f"views-{number}.json"), "w", encoding="utf-8") as handle:
                     json.dump({"sources": [item]}, handle)
-            built, log = build(board, read_checked(folder), listing, "2026-12-28", "2027-01-04", True)
+            built, log = build(board, read_checked(folder), listing, "2026-12-28", "2027-01-04", searched)
         return built, next(t for t in built["themes"] if t["theme_id"] == theme["theme_id"]), log
 
     built, found, log = run([entry, new])
@@ -203,6 +213,26 @@ def selftest() -> int:
     housed = {**registry, "sources": [{**row, "same_voice_as": first["source_id"]} if row["source_id"] == second["source_id"] else row for row in registry["sources"]]}
     _, shared, _ = run([entry, other], housed)
     check("one house casts one vote", sorted(v["stance"] for v in shared["views"] if v["source_id"] in (first["source_id"], second["source_id"])) == ["challenges", "related"])
+    house = board["sources"][2]["source_id"]
+    family = {**registry, "sources": [{**row, "same_voice_as": house} if row["source_id"] in (first["source_id"], second["source_id"]) else row for row in registry["sources"]]}
+    pair = (first["source_id"], second["source_id"])
+
+    def two_voices(first_day: str, second_day: str, second_stance: str) -> list[str]:
+        ours = {**entry, "documents": [{**doc, "published": first_day}]}
+        theirs = {**other, "documents": [{**other["documents"][0], "published": second_day}], "views": [{**other["views"][0], "stance": second_stance}]}
+        _, both, _ = run([ours, theirs], family)
+        return [next(v["stance"] for v in both["views"] if v["source_id"] == source) for source in pair]
+
+    check("two voices of a house that has no vote cast one, the newest", two_voices("2026-12-01", "2026-12-20", "supports") == ["related", "supports"])
+    check("of two as new, the less favourable", two_voices("2026-12-20", "2026-12-20", "supports") == ["challenges", "related"])
+    searched_before = {**board, "refresh": {"last_run": "2026-12-20", "next_run": "2026-12-27", "last_search": "2026-12-20"}}
+    check("a run that did not search keeps the day of the last search", run([entry], board=searched_before, searched=False)[0]["refresh"]["last_search"] == "2026-12-20")
+    for broken in (None, [], "yesterday", {}):
+        try:
+            run([entry], board={**board, "refresh": broken}, searched=False)
+            check(f"a search nobody made is never claimed ({broken!r})", False)
+        except ValueError:
+            pass
     rows = proposals({"a-new-house": new, first["source_id"]: entry}, registry, "2026-12-28")
     check("a new source is proposed with its proof", len(rows) == 1 and rows[0]["admitted"] == {"on": "2026-12-28", "page": doc["url"], "published": doc["published"]})
     check("a gated or unproven one is not", not proposals({"x": {**new, "source_id": "x", "authoritative": False}, "y": {**new, "source_id": "y", "documents": [{**doc, "doc_id": "n", "gate": "terms"}]}}, registry, "2026-12-28"))
@@ -227,7 +257,10 @@ def main() -> int:
     registry, checked = rules.load_json(args.registry), read_checked(args.checked)
     if not checked:
         parser.error(f"no views-<n>.json in {args.checked}")
-    board, log = build(rules.load_json(args.board), checked, registry, args.as_of, args.next_run, args.searched)
+    try:
+        board, log = build(rules.load_json(args.board), checked, registry, args.as_of, args.next_run, args.searched)
+    except ValueError as problem:
+        parser.error(str(problem))
     with open(args.out, "w", encoding="utf-8") as handle:
         handle.write(json.dumps(board, indent=2, ensure_ascii=False) + "\n")
     if args.propose:

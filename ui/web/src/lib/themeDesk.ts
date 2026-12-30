@@ -284,7 +284,8 @@ const daysAfter = (date: string, days: number): string => today(Date.parse(`${da
 
 /** The day a refresh was due and did not happen, or null. A run lands within a day of its date. */
 export function missedRefresh(refresh: ThemeBoard['refresh'], now: number = Date.now()): string | null {
-  return refresh && today(now) > daysAfter(refresh.next_run, 1) ? refresh.next_run : null
+  if (!refresh) return null
+  return today(now) > daysAfter(refresh.next_run, 1) ? refresh.next_run : null
 }
 
 /** A fact whose next event has passed may no longer be true. */
