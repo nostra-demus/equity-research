@@ -3,7 +3,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseTrustedSources } from '../../shared/theme-board'
-import { isThemeScreenRead, type ScreenCompany, type ThemeScreenRead } from '../../shared/theme-screen'
+import { isThemeScreenRead, type ScreenCompany, type ScreenLink, type ThemeScreenRead } from '../../shared/theme-screen'
 import type { SourceStatusRow } from '../../shared/source-status'
 
 // The Screening panel in a real browser, against the frozen board fixture and companies made up here. No engine
@@ -425,6 +425,78 @@ test('a company opens on every point, with its number and its source', async ({ 
   await panel(page).getByRole('button', { name: 'Removed', exact: true }).click()
   await panel(page).getByRole('button', { name: /^FLAG Works/ }).click()
   await expect(answers.getByRole('link', { name: /Auditor resigns/ })).toHaveAttribute('href', flag.url)
+})
+
+test('every company says what ties it to the theme, and nobody unchecked reads as checked', async ({ page, context }) => {
+  const shown: ScreenLink = { kind: 'page', says: 'It makes transformers for power grids.', gap: 'How much of its sales they are.', url: 'https://example.com/grid', publisher: 'PAGE Works', by: 'company', published: '2026-10-28', opened: '2026-12-30' }
+  const links: Record<string, { groups?: number[]; links: ScreenCompany['links'] }> = {
+    BEST: { links: { [gains]: { kind: 'named', says: 'Cited for faster work with AI.', source_refs: ['capital-group'], also: shown } } }, LOWR: { links: { [gains]: shown } },
+    GAPS: { links: { [gains]: { ...shown, kind: 'part', by: 'press', publisher: 'Example Times', published: null } } }, DEAR: { groups: [gains, loses], links: { [gains]: { kind: 'industry', industry: 'Airlines', condition: 'debt to equity of 2 or more' }, [loses]: shown } },
+    FLAG: { links: { [gains]: { kind: 'unchecked', industry: 'Steel' } } }, MINE: { links: { [supplier]: { kind: 'unchecked' } } }, LOSE: { links: { [loses]: { kind: 'a newer kind' } as unknown as ScreenLink } } }
+  let companies = screen.companies.map((c) => ({ ...c, ...links[c.ticker] }))
+  await open(page, context, () => ({ json: { ...screen, companies } }))
+  const co = (ticker: string) => panel(page).locator('.screen__co').filter({ hasText: `${ticker} Works` })
+  const tag = (ticker: string) => co(ticker).locator('.screen__cotop .screen__link')
+
+  // One more row after the suppliers, two lines high like the others. It removes nobody and says how many are open.
+  await expect(panel(page).getByRole('list', { name: 'Which companies' }).locator('.screen__name')).toHaveText([/^Market/, /^Sector/, /^Suppliers/, 'Link to the themewhy each company is here'])
+  await expect(row(page, 'Link to the theme')).toHaveAccessibleName('Link to the theme, why each company is here, All: 6 left, incl. 2 not checked')
+  const heights = await Promise.all(['Suppliers', 'Link to the theme'].map(async (name) => (await step(page, name).locator('.screen__row').boundingBox())!.height))
+  expect(heights[1]).toBe(heights[0])
+
+  // One tag each: the strongest link in the rows that are ticked. DEAR's page is about the losing row, which is not.
+  await row(page, 'Link to the theme').click()
+  await expect(tag('BEST')).toHaveText('Named by a source'); await expect(tag('LOWR')).toHaveText('Shown on a page'); await expect(tag('GAPS')).toHaveText('Partly shown')
+  await expect(tag('DEAR')).toHaveText('Whole industry'); await expect(tag('FLAG')).toHaveText('Not checked'); await expect(tag('MINE')).toHaveText('Not checked')
+  const kinds = step(page, 'Link to the theme').locator('.screen__group')
+  await expect(kinds).toHaveText(['✓Named by a source1', '✓Shown on a page1', '✓Partly shown1', '✓Whole industry1', '✓Not checked2'])
+  await kinds.last().click()
+  await expect(kinds.last()).toHaveAttribute('aria-pressed', 'false')
+  await expect(row(page, 'Link to the theme')).toHaveAccessibleName('Link to the theme, why each company is here, 4 of 5: 4 left, 2 removed, 2 not checked left out')
+  await panel(page).getByRole('button', { name: 'Removed', exact: true }).click()
+  await expect(listed(page)).toHaveText(['MINE Works', 'FLAG Works'])
+  // Kept over a reload, and put back by the reset.
+  await page.reload()
+  await expect(row(page, 'Link to the theme')).toHaveAccessibleName(/4 of 5: 4 left/)
+  await panel(page).getByRole('button', { name: 'Reset', exact: true }).click()
+  await expect(row(page, 'Link to the theme')).toHaveAccessibleName(/All: 6 left/)
+
+  // The card: a reason for every row it is in, the evidence with whose claim it is and its date, and what it does not show.
+  await row(page, 'Link to the theme').click()
+  const why = (ticker: string) => co(ticker).getByRole('list', { name: 'Link to the theme' })
+  await co('BEST').getByRole('button').first().click()
+  await expect(why('BEST')).toContainText('Named by Capital Group: Cited for faster work with AI.')
+  await expect(why('BEST')).toContainText('Company’s own claim, PAGE Works, 28 Oct 2026')
+  await co('LOWR').getByRole('button').first().click()
+  await expect(why('LOWR').locator('p')).toHaveText(['It makes transformers for power grids.', 'Company’s own claim, PAGE Works, 28 Oct 2026 Open the page ↗', 'Does not show: How much of its sales they are.'])
+  await expect(why('LOWR').getByRole('link')).toHaveAttribute('href', 'https://example.com/grid')
+  await co('GAPS').getByRole('button').first().click()
+  await expect(why('GAPS')).toContainText('Press, Example Times, no date on the page')
+  await co('DEAR').getByRole('button').first().click()
+  await expect(why('DEAR').getByRole('listitem')).toHaveCount(2)
+  await expect(why('DEAR')).toContainText('In this theme because its whole industry is: Airlines, for companies with debt to equity of 2 or more. Not checked one by one.')
+  await co('FLAG').getByRole('button').first().click()
+  await expect(why('FLAG').locator('p')).toHaveText(['Nobody has checked this one yet. It is here through its industry: Steel.'])
+
+  // With the losing side ticked DEAR has a page. A kind this page does not know is a gap, and takes nothing away.
+  await row(page, 'Sector').click()
+  await step(page, 'Sector').getByRole('checkbox', { name: 'Likely to lose' }).click()
+  await expect(tag('DEAR')).toHaveText('Shown on a page'); await expect(tag('LOSE')).toHaveText('Not checked')
+
+  // In full screen it is a column, and the file has it with the page behind it.
+  await panel(page).getByRole('button', { name: 'Full screen' }).click()
+  await expect(panel(page).getByRole('columnheader', { name: 'Link to the theme' })).toBeVisible()
+  await expect(panel(page).locator('tbody tr').filter({ hasText: 'DEAR Works' }).locator('.screen__link')).toHaveText('Shown on a page')
+  const [file] = await Promise.all([page.waitForEvent('download'), panel(page).getByRole('button', { name: 'Download' }).click()])
+  expect(fs.readFileSync((await file.path())!, 'utf8')).toMatch(/Where in the theme,Link to the theme,Evidence link,[\s\S]*,Shown on a page,https:\/\/example\.com\/grid,/)
+
+  // An older engine says nothing about links: no step, no tag, no column, and the card names the rows as before.
+  companies = screen.companies
+  await page.reload()
+  await expect(listed(page).first()).toBeVisible()
+  await expect(row(page, 'Link to the theme')).toHaveCount(0); await expect(panel(page).locator('.screen__link')).toHaveCount(0)
+  await co('BEST').getByRole('button').first().click()
+  await expect(co('BEST').locator('.screen__where')).toContainText(theme.sectors[gains].sub_sector); await expect(co('BEST').locator('.screen__why')).toHaveCount(0)
 })
 
 test('a company listed only in Taiwan shows what its exchange publishes, and leaves the rest open', async ({ page, context }) => {

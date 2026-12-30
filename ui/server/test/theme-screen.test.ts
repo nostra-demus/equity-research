@@ -6,7 +6,8 @@
 //   3. rank, share and the peers' middle P/E are taken over companies, not share classes;
 //   4. a reused ticker never brings in another company, and a source's named company is kept without numbers;
 //   5. a number comes from the company's own filing first, Finviz fills in, and where they differ both are told;
-//   6. the route says loading / unmapped / invalid / ok honestly, and is closed where no manifest declares it.
+//   6. every company says what ties it to each of its rows, the strongest first, and nobody is called checked who was not;
+//   7. the route says loading / unmapped / invalid / ok honestly, and is closed where no manifest declares it.
 // Run: npx tsx test/theme-screen.test.ts
 process.env.ENGINE_ACTIVITY_LOG_DISABLED = '1'
 import assert from 'node:assert/strict'
@@ -43,7 +44,7 @@ const theme = (extra: Partial<InvestorTheme> = {}): InvestorTheme => ({
     { side: 'beneficiary', sector: 'Industrials', sub_sector: 'Grid makers' },
     { side: 'harmed', sector: 'Materials', sub_sector: 'Power users' },
     { side: 'beneficiary', sector: 'Industrials', sub_sector: 'Start-ups' },
-  ], companies: [], ...extra } as unknown as InvestorTheme)
+  ], ...extra, companies: (extra.companies ?? []).map((c) => ({ note: 'A source says why.', source_refs: ['a-source'], ...c })) } as unknown as InvestorTheme)
 const map = (rows: object[], suppliers: object[] = []): ScreenMap => {
   const parsed = parseScreenMap({ schema_version: 'theme-screen-map/v1', as_of: '2026-12-30', themes: [{ theme_id: 'grid', rows, suppliers }] })
   assert.ok(parsed.ok, JSON.stringify(parsed)); return parsed.map
@@ -169,6 +170,53 @@ const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => b
   assert.deepEqual(stray.companies.map((c) => [c.ticker, c.named, c.groups]).sort(), [['BHARTIARTL', true, [3]], ['ETN', true, [0]], ['IDEA', true, [3]], ['RIL', true, [4]]])
 }
 
+{ // What ties a company to a row. Each kind, the strongest first, and never one that says more than somebody looked at.
+  const page = { verdict: 'shown', says: 'Eaton says it makes transformers for power grids.', gap: 'How much of its sales they are.', url: 'https://www.eaton.com/grid', publisher: 'Eaton', by: 'company', published: '2026-10-28', opened: '2026-12-30' } as const
+  const { verdict: _v, ...shown } = page
+  const facts = companyFacts([
+    company('ETN', 'Eaton Corp plc', 'Electrical Equipment & Parts'), company('HUBB', 'Hubbell Inc', 'Electrical Equipment & Parts'), company('NVT', 'nVent Electric', 'Electrical Equipment & Parts'),
+    company('AA', 'Alcoa Corp', 'Aluminum', { debtEq: 2.4 }, { country: 'USA' }), company('CENX', 'Century Aluminum', 'Aluminum', { debtEq: 3 }), company('FCX', 'Freeport-McMoRan Inc', 'Copper'), company('SCCO', 'Southern Copper', 'Copper'),
+    company('GOOG', 'Alphabet Inc', 'Internet Content & Information', { averageVolume: 2 }), company('GOOGL', 'Alphabet Inc', 'Internet Content & Information', { averageVolume: 9 }), company('META', 'Meta Platforms', 'Internet Content & Information'),
+  ], null)
+  const ties = (built: ReturnType<typeof buildThemeScreen>, ticker: string) => built!.companies.find((c) => c.ticker === ticker)?.links
+  const m = map([
+    { side: 'beneficiary', sub_sector: 'Grid makers', industries: ['Electrical Equipment & Parts'], covers: 'some', not: [{ ticker: 'HUBB', name: 'Hubbell', why: 'Wiring for homes' }], companies: [{ ticker: 'ETN', name: 'Eaton', link: page }, { ticker: 'FCX', name: 'Freeport' }] },
+    { side: 'harmed', sub_sector: 'Power users', industries: ['Aluminum'], covers: 'all', where: { min_debt_to_equity: 2, countries: ['USA'] }, companies: [{ ticker: 'CENX', name: 'Century Aluminum', link: { ...page, verdict: 'partly', published: null } }] },
+  ], [{ label: 'Copper', feeds: 'grid makers', industries: ['Copper'] }])
+  const built = buildThemeScreen(theme(), m, facts)!
+  assert.deepEqual(ties(built, 'ETN'), { 0: { kind: 'page', ...shown } }, 'a page somebody opened stands over the industry it is in too')
+  assert.deepEqual(ties(built, 'NVT'), { 0: { kind: 'unchecked', industry: 'Electrical Equipment & Parts' } }, 'a row that means only some of the industry vouches for nobody')
+  assert.deepEqual(ties(built, 'FCX'), { 0: { kind: 'unchecked' }, 3: { kind: 'unchecked', industry: 'Copper' } }, 'picked by hand without a page, and an industry nobody decided on: neither is a check')
+  assert.deepEqual(ties(built, 'AA'), { 1: { kind: 'industry', industry: 'Aluminum', condition: 'debt to equity of 2 or more and a home in the US' } })
+  assert.deepEqual(ties(built, 'CENX'), { 1: { kind: 'part', ...shown, published: null } }, 'a page that shows part of it still says more than its industry')
+  assert.equal(ties(built, 'HUBB'), undefined, 'left out of the row its industry would bring it into')
+  assert.ok(isThemeScreenRead(JSON.parse(JSON.stringify({ state: 'ok', theme_id: 'grid', ...built, scope: { total: 1, home: [], oldest: null, newest: null }, filings_end: null, news: { state: 'read', days: 90, reports: 1, newest: null }, undercut_by: [] }))))
+
+  // A source that names the company goes first, with the board's own note, and only in the row the source put it in. A page
+  // opened for it stays beside that. Where the board has no row for it, the row it has keeps the source's word too.
+  const note = 'Capital Group names it for grid orders.'
+  const named = buildThemeScreen(theme({ companies: [
+    { name: 'Eaton', ticker: 'ETN', exchange: 'NYSE', side: 'beneficiary', sector: 'Industrials', sub_sector: 'Grid makers', note, source_refs: ['capital-group'] },
+    { name: 'Freeport', ticker: 'FCX', exchange: 'NYSE', side: 'beneficiary', sector: 'Utilities', note }, { name: 'Hubbell', ticker: 'HUBB', exchange: 'NYSE', side: 'beneficiary', sector: 'Industrials', sub_sector: 'Grid makers', note },
+    { name: 'nVent', ticker: 'NVT', exchange: 'NYSE', side: 'beneficiary', sector: 'Industrials', sub_sector: 'Grid makers', note, source_refs: [] }, { name: 'Reliance', ticker: 'RELIANCE', exchange: 'NSE', side: 'harmed', sector: 'Materials', note },
+  ] as unknown as InvestorTheme['companies'] }), m, facts)!
+  assert.deepEqual(ties(named, 'ETN'), { 0: { kind: 'named', says: note, source_refs: ['capital-group'], also: { kind: 'page', ...shown } } })
+  assert.deepEqual([ties(named, 'FCX')![0].kind, ties(named, 'FCX')![3].kind], ['named', 'unchecked'], 'the supplier row is ours, not the source\u2019s')
+  assert.equal(ties(named, 'HUBB')![0].kind, 'named', 'a source outweighs our own list of who to leave out')
+  assert.equal(ties(named, 'NVT')![0].kind, 'unchecked', 'a company on the board that nobody named is not called named')
+  assert.deepEqual(ties(named, 'RELIANCE'), { 1: { kind: 'named', says: note, source_refs: ['a-source'] } }, 'also outside our numbers')
+
+  // Picked by hand on the one side, a company does not come back on the other through its industry, whichever of its tickers
+  // is written down. With a line of its own on both sides it is on both. A supplier group is on neither side.
+  const other = (rows: object[], suppliers: object[] = []) => { const b = buildThemeScreen(theme(), map(rows, suppliers), facts); return [tickers(b, 0), tickers(b, 1), suppliers.length ? tickers(b, 3) : []] }
+  const web = ['Internet Content & Information']; const alphabet = { ticker: 'GOOG', name: 'Alphabet' }
+  assert.deepEqual(other([{ side: 'beneficiary', sub_sector: 'Grid makers', industries: web }, { side: 'harmed', sub_sector: 'Power users', companies: [alphabet] }], [{ label: 'Sites', feeds: 'both', industries: web }]), [['META'], ['GOOGL'], ['GOOGL', 'META']])
+  assert.deepEqual(other([{ side: 'beneficiary', sub_sector: 'Grid makers', companies: [alphabet] }, { side: 'harmed', sub_sector: 'Power users', industries: web, covers: 'all' }]), [['GOOGL'], ['META'], []])
+  assert.deepEqual(other([{ side: 'beneficiary', sub_sector: 'Grid makers', companies: [alphabet] }, { side: 'harmed', sub_sector: 'Power users', industries: web, companies: [alphabet] }]), [['GOOGL'], ['GOOGL', 'META'], []])
+  assert.deepEqual(other([{ side: 'beneficiary', sub_sector: 'Grid makers', industries: web, not: [{ ...alphabet, why: 'x' }] }]), [['META'], [], []], 'the other share class of a company left out is left out')
+  assert.deepEqual(other([{ side: 'beneficiary', sub_sector: 'Grid makers', industries: web, not: [{ ticker: 'META', name: 'Metals Inc', why: 'x' }] }]), [['GOOGL', 'META'], [], []], 'a ticker that went to another company leaves nobody out')
+}
+
 { // The AI mark: set by a row the sources say AI undercuts, and lifted for a company that also gains from the theme.
   const facts = companyFacts([company('DXC', 'DXC Technology', 'Information Technology Services'), company('IBM', 'IBM', 'Information Technology Services')], null)
   const m = map([{ side: 'harmed', sub_sector: 'Power users', industries: ['Information Technology Services'], ai_undercuts: true }, { side: 'beneficiary', sub_sector: 'Grid makers', companies: [{ ticker: 'IBM', name: 'IBM' }] }])
@@ -177,7 +225,8 @@ const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => b
 
 { // The map's shape: the join never trips on a damaged file.
   assert.equal(parseScreenMap(null).ok, false); assert.equal(parseScreenMap({ schema_version: 'x', themes: [] }).ok, false)
-  for (const rows of [[{ side: 'up', sub_sector: 'x' }], [{ side: 'harmed', sub_sector: 'x', industries: 'Copper' }], [{ side: 'harmed', sub_sector: 'x', companies: [{ ticker: 'A' }] }], [{ side: 'harmed', sub_sector: 'x', where: { min_debt_to_equity: '1' } }]]) {
+  for (const rows of [[{ side: 'up', sub_sector: 'x' }], [{ side: 'harmed', sub_sector: 'x', industries: 'Copper' }], [{ side: 'harmed', sub_sector: 'x', companies: [{ ticker: 'A' }] }], [{ side: 'harmed', sub_sector: 'x', where: { min_debt_to_equity: '1' } }],
+    [{ side: 'harmed', sub_sector: 'x', industries: ['Copper'], covers: 'most' }], [{ side: 'harmed', sub_sector: 'x', industries: ['Copper'], not: 'FCX' }], [{ side: 'harmed', sub_sector: 'x', companies: [{ ticker: 'A', name: 'A', link: { verdict: 'shown', says: 'x' } }] }]]) {
     assert.equal(parseScreenMap({ schema_version: 'theme-screen-map/v1', themes: [{ theme_id: 'grid', rows, suppliers: [] }] }).ok, false, JSON.stringify(rows))
   }
 }

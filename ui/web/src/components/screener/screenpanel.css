@@ -173,6 +173,13 @@ button.screen__tile { cursor: pointer; transition: transform var(--dur-fast) var
 .screen__co { border-bottom: 1px solid var(--hairline); }
 .screen__co:last-child { border-bottom: 0; }
 .screen__cobtn { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 3px 10px; width: 100%; padding: 8px; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.screen__cotop { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; min-width: 0; }
+/* What stands behind a company's place here. Words, no border and no tick, so it does not look like a choice. The hatch
+   means the same as on the bars: not known, here because nobody has checked. */
+.screen__link { flex: none; padding: 1px 7px; border-radius: var(--r-sm); background: var(--surface-3); font: 500 var(--type-xs)/1.5 var(--font-sans); color: var(--text-muted); white-space: nowrap; }
+.screen__link--named, .screen__link--page { background: var(--accent-wash); color: var(--accent-bright); }
+.screen__link--unchecked { padding-left: 0; background: transparent; }
+.screen__link--unchecked::before { content: ''; display: inline-block; width: 12px; height: 9px; margin-right: 6px; border-radius: 2px; background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--accent) 45%, var(--surface-1)) 0 1.5px, var(--surface-1) 1.5px 4px); }
 .screen__coname { font-size: 13px; font-weight: 550; line-height: 1.3; }
 .screen__cometa { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--type-sm); color: var(--text-faint); }
 .screen__score { justify-self: end; font: 500 12px/1 var(--font-mono); color: var(--text-muted); white-space: nowrap; }
@@ -192,6 +199,14 @@ button.screen__tile { cursor: pointer; transition: transform var(--dur-fast) var
 .screen__links:empty { display: none; }
 .screen__where { list-style: none; display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; }
 .screen__tag { padding: 2px 8px; border-radius: var(--r-sm); background: var(--surface-3); font-size: var(--type-sm); line-height: 1.45; color: var(--text-muted); }
+/* One reason for each row of the theme, or for the rows that share it. */
+.screen__why { list-style: none; display: grid; gap: 10px; width: 100%; margin: 0; padding: 0 0 10px; border-bottom: 1px solid var(--hairline); }
+.screen__why .screen__where { align-items: center; margin-bottom: 4px; }
+.screen__why p { margin: 0; max-width: 72ch; font-size: 12.5px; line-height: 1.45; color: var(--text); }
+.screen__why p + p { margin-top: 2px; }
+.screen__why .screen__claim { font-size: 12px; color: var(--text-muted); }
+.screen__why .screen__claim + p:not(.screen__claim) { margin-top: 8px; }
+.screen__why a { color: var(--accent-bright); text-decoration: none; }
 .screen__tag > span { color: var(--good); font-size: 9px; }
 .screen__tag--harmed > span { color: var(--bad); }
 .screen__answers { width: 100%; margin: 0; display: grid; gap: 7px; }
@@ -264,6 +279,7 @@ button.screen__tile { cursor: pointer; transition: transform var(--dur-fast) var
 .screen__table tbody th { background: var(--bg); font-weight: 400; }
 .screen__table tbody th button { display: block; max-width: 230px; overflow: hidden; text-overflow: ellipsis; padding: 0; border: 0; background: transparent; color: var(--text); font: 550 13px/1.35 var(--font-sans); text-align: left; cursor: pointer; }
 .screen__table tbody th small { display: block; max-width: 230px; overflow: hidden; text-overflow: ellipsis; font-size: var(--type-sm); color: var(--text-faint); }
+.screen__table thead .screen__linkhead, .screen__table .screen__linkcell { padding: 7px 8px; text-align: left; }
 .screen__table tbody tr { cursor: pointer; }
 .screen__cell { display: inline-block; min-width: 44px; padding: 3px 7px; border-radius: var(--r-sm); text-align: center; }
 .screen__cell--pass { background: var(--accent-wash); color: var(--text); }
@@ -277,7 +293,7 @@ button.screen__tile { cursor: pointer; transition: transform var(--dur-fast) var
 
 .screen__icon:active, button.screen__tile:active { transform: scale(0.97); }
 .screentab:focus-visible, .screen__icon:focus-visible, .screen__reset:focus-visible, .screen__about button:focus-visible, .screen__cross:focus-visible, .screen__addbtn:focus-visible, .screen__add dd button:focus-visible, .screen__level button:focus-visible, .screen__more-in:focus-visible, .screen__only:focus-visible, .screen__datebtn:focus-visible, .screen__check:focus-visible, .screen__sources a:focus-visible, button.screen__name:focus-visible::after, .screen__switch:focus-visible, button.screen__tile:focus-visible, .screen__tickline:focus-visible, .screen__group:focus-visible,
-.screen__seg button:focus-visible, .screen__cobtn:focus-visible, .screen__search:focus-visible, .screen__table button:focus-visible, .screen__answers a:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: -1px; }
+.screen__seg button:focus-visible, .screen__cobtn:focus-visible, .screen__search:focus-visible, .screen__why a:focus-visible, .screen__table button:focus-visible, .screen__answers a:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: -1px; }
 @media (hover: hover) and (pointer: fine) {
   .screen__step:not(.screen__step--open) .screen__row:hover, .screen__cobtn:hover, .screen__check:hover, .screen__datebtn:not([aria-pressed='true']):hover, .screen__group:not(:disabled):hover, .screentab:hover { background: var(--surface-2); }
   .screen__about > button:hover { background: var(--surface-2); }

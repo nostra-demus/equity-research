@@ -13,10 +13,12 @@
 //     changes what a filing's number says;
 //   - a number read too long ago is not used and says so, and every added number has its own day;
 //   - an added filter is in the funnel until it is removed, and leaves nothing behind;
+//   - every company says what ties it to the rows that are ticked, nobody unchecked reads as checked or as at fault, and an
+//     engine that sends no links, or one this page does not know, takes nothing away;
 //   - the spreadsheet cannot carry a formula.
 import assert from 'node:assert/strict'
-import type { ScreenCompany, ScreenGroup, ScreenNewsRead, ScreenSource } from '../../../shared/theme-screen'
-import { STEPS, addStep, answersFor, barWords, clean, flipStep, keepUnknown, noteOf, pickGroups, pickOnly, pickSubsector, removeStep, sourcesOf, spanWords, stepsOf, tradesIn, wordsFor, subsectorsIn, toAdd, googleFinance, freshPicks, freshSettings, growth, inMarket, levelWords, marketOf, marketsIn, missingMarket, money, readLevel, readSettings, reportLink, runFunnel, scorecard, setStep, signed, sortCompanies, spread, toCsv, tooOld, undercutHere, verdictOf, type Settings, type StepId } from './themeScreen'
+import { isThemeScreenRead, readLink, type ScreenCompany, type ScreenGroup, type ScreenLink, type ScreenNewsRead, ScreenSource } from '../../../shared/theme-screen'
+import { LINK_LABEL, STEPS, addStep, answersFor, barWords, clean, flipStep, keepUnknown, noteOf, pickGroups, pickOnly, pickSubsector, removeStep, sourcesOf, spanWords, stepsOf, tradesIn, wordsFor, subsectorsIn, toAdd, googleFinance, freshPicks, freshSettings, growth, hasLinks, inMarket, levelWords, linkIn, linkNow, marketOf, marketsIn, missingMarket, money, readLevel, readSettings, reasonFor, reportLink, runFunnel, scorecard, setStep, signed, sortCompanies, spread, toCsv, tooOld, undercutHere, verdictOf, type Settings, type StepId } from './themeScreen'
 import { CHECKS, countData, dataState, worst } from './screenData'
 
 const co = (ticker: string, extra: Partial<ScreenCompany> = {}): ScreenCompany => ({
@@ -446,6 +448,52 @@ assert.equal(names(sortCompanies([co('SMALL', { return_pct: 30, market_cap_musd:
 assert.deepEqual([['CAT', 'NYSE'], ['BRK-B', 'NYSE'], ['NVDA', 'NASD'], ['META', 'NASDAQ'], ['IMO', 'AMEX'], ['BAJAJ-AUTO', 'NSE'], ['6501', 'TSE'], ['2317.TW', 'TWSE'], ['SU.PA', 'Euronext Paris'], ['BT-A.L', 'LSE'], ['ATCO-A.ST', 'Nasdaq Stockholm']].map(([ticker, exchange]) => googleFinance({ ticker, exchange })!.split('/quote/')[1]),
   ['CAT:NYSE', 'BRK.B:NYSE', 'NVDA:NASDAQ', 'META:NASDAQ', 'IMO:NYSEAMERICAN', 'BAJAJ-AUTO:NSE', '6501:TYO', '2317:TPE', 'SU:EPA', 'BT.A:LON', 'ATCO-A:STO'])
 assert.deepEqual([['LFTO', 'US'], ['RY', 'TSE'], ['DNB.OL', 'Oslo Bors'], ['X', null]].map(([ticker, exchange]) => googleFinance({ ticker: ticker!, exchange })), [null, null, null, null])
+
+// What ties a company to the theme.
+{
+  const page: ScreenLink = { kind: 'page', says: 'It makes transformers for power grids.', gap: 'How much of its sales they are.', url: 'https://www.eaton.com/grid', publisher: 'Eaton', by: 'company', published: '2026-10-28', opened: '2026-12-30' }
+  const list = [
+    co('SAID', { groups: [0], links: { 0: { kind: 'named', says: 'Named for grid orders.', source_refs: ['x'], also: page } } }), co('PAGE', { groups: [0, 1], links: { 0: { kind: 'industry', industry: 'Steel' }, 1: page } }),
+    co('PART', { groups: [2], links: { 2: { ...page, kind: 'part', by: 'press', published: null } } }), co('INDU', { groups: [0, 2], links: { 0: { kind: 'unchecked' }, 2: { kind: 'industry', industry: 'Copper' } } }), co('OPEN', { links: { 0: { kind: 'unchecked', industry: 'Steel' } } })]
+  const fresh = freshPicks(groups)
+  const kinds = (p: typeof fresh) => list.map((c) => linkNow(c, groups, p).kind)
+  assert.deepEqual(kinds(fresh), ['named', 'industry', 'part', 'industry', 'unchecked'], 'the strongest link in what is ticked, not one from a row that is not')
+  assert.deepEqual(kinds({ ...fresh, groups: [0, 1, 2] }), ['named', 'page', 'part', 'industry', 'unchecked'])
+  assert.equal(linkNow(list[3], groups, { ...fresh, chain: 'direct' }).kind, 'unchecked', 'with the suppliers left out, what a supplier row says does not count')
+  assert.equal(linkNow(list[1], groups, { ...fresh, groups: [3] }).kind, 'page', 'in no ticked row: the best it has')
+
+  // The step stands right after the suppliers, starts with all of them in, and says how many nobody has checked.
+  const run = (s: Settings) => { const stages = runFunnel(list, groups, fresh, s); const x = stage(stages, 'link'); return [stages.map((y) => y.id).indexOf('link'), names(x.left), x.setting, x.unknown, x.unknownOut] }
+  assert.deepEqual(run(off()), [3, 'SAID PAGE PART INDU OPEN', 'All', 1, 0], 'nobody is dropped unasked')
+  assert.deepEqual(run({ ...off(), linksOut: ['unchecked'] }), [3, 'SAID PAGE PART INDU', '4 of 5', 0, 1])
+  assert.deepEqual(run({ ...off(), linksOut: ['industry', 'unchecked'] }), [3, 'SAID PART', '3 of 5', 0, 1])
+  assert.deepEqual([readSettings({ ...freshSettings(), linksOut: ['unchecked', 'proof', 3] }).linksOut, readSettings({ levels: {} }).linksOut], [['unchecked'], []], 'kept, and settings from before it leave nobody out')
+
+  // The words on the card.
+  assert.deepEqual(Object.values(LINK_LABEL), ['Named by a source', 'Shown on a page', 'Partly shown', 'Whole industry', 'Not checked'])
+  const shown = { text: 'It makes transformers for power grids.', url: page.url, gap: 'How much of its sales they are.', claim: 'Company’s own claim, Eaton, 28 Oct 2026' }
+  assert.deepEqual(reasonFor(page), shown)
+  assert.deepEqual(reasonFor(linkIn(list[0], 0), ['Capital Group', 'Citrini']), { text: 'Named by Capital Group, Citrini: Named for grid orders.', also: shown })
+  assert.equal(reasonFor(linkIn(list[2], 2)).claim, 'Press, Eaton, no date on the page')
+  assert.equal(reasonFor({ ...page, by: 'filing' }).claim, 'Company filing, Eaton, 28 Oct 2026'); assert.equal(reasonFor({ ...page, by: 'official' }).claim, 'Official, Eaton, 28 Oct 2026')
+  assert.deepEqual(reasonFor({ kind: 'industry', industry: 'Airlines', condition: 'debt to equity of 2 or more' }), { text: 'In this theme because its whole industry is: Airlines, for companies with debt to equity of 2 or more. Not checked one by one.' })
+  assert.deepEqual([reasonFor({ kind: 'unchecked' }), reasonFor({ kind: 'unchecked', industry: 'Steel' })], [{ text: 'Nobody has checked this one yet.' }, { text: 'Nobody has checked this one yet. It is here through its industry: Steel.' }])
+
+  // An older engine sends none: no step and no column. A newer one may use words this page does not have: never a check.
+  assert.ok(!hasLinks([co('A')]) && !runFunnel([co('A')], groups, fresh, { ...off(), linksOut: ['unchecked'] }).some((s) => s.id === 'link'))
+  const odd = co('ODD', { links: { 0: { kind: 'proof', says: 'x' } } as unknown as ScreenCompany['links'] })
+  assert.ok(!hasLinks([odd]) && hasLinks([odd, list[4]])); assert.equal(linkNow(odd, groups, fresh).kind, 'unchecked')
+  assert.deepEqual([null, 'x', [], { kind: 'page', says: 3, url: 'javascript:alert(1)', by: 'us', published: 5, also: 'x', source_refs: [1, 'a'] }].map(readLink), [null, null, null, { kind: 'page', source_refs: ['a'] }], 'an address that is no web page never becomes a link')
+  for (const links of [undefined, null, 'x', 4, [], { 0: null }, { 0: { kind: 'proof' } }, { 99: page }]) {
+    const c = co('A', { links: links as ScreenCompany['links'] })
+    assert.ok(isThemeScreenRead({ state: 'ok', theme_id: 't', groups, companies: [c], scope: { total: 1, home: [], oldest: null, newest: null }, filings_end: null, news: archive, undercut_by: [] }), JSON.stringify(links))
+    assert.equal(linkNow(c, groups, fresh).kind, 'unchecked'); assert.ok(runFunnel([c], groups, fresh, off()).length)
+  }
+
+  const csv = toCsv(list, groups, off(), fresh).split('\r\n').map((line) => line.split(','))
+  assert.deepEqual(csv.map((r) => r.slice(5, 7)), [['Link to the theme', 'Evidence link'], ['Named by a source', page.url], ['Whole industry', ''], ['Partly shown', page.url], ['Whole industry', ''], ['Not checked', '']])
+  assert.ok(!toCsv([co('A')], groups, off()).includes('Link to the theme'))
+}
 
 // The spreadsheet.
 {
