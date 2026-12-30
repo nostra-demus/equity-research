@@ -1101,6 +1101,11 @@ viol.extend(sic.eval_bp_forecast_outcome_partition(_live_date, d.get("forecast_l
 # Eleven of the 23 "not assessable" forecast reads on file are this defect. Uses `_live_date` for the same
 # reason BA/BK/BP do.
 viol.extend(sic.eval_bq_forecast_settlement_basis(_live_date, d.get("forecast_ledger")) or [])
+# check BW — a numeric forecast's window stays open past the report that settles it (live pre-publish;
+# mirrors eval.py check BW via the same module). UBER_2026-08-09 forecast Q3 EBITDA at or above $2,960m in a
+# window closing on the expected report day; $2,963m printed one day later, so a right call is scored a miss.
+# Uses `_live_date` for the same reason BA/BK/BP/BQ do.
+viol.extend(sic.eval_bw_forecast_window_outlasts_release(_live_date, d.get("forecast_ledger")) or [])
 # checks AM/AR — §8 bear-case / bull-case sanity (live pre-publish; mirrors eval.py checks AM/AR
 # via scripts/scenario_integrity_checks.py, the same shared module as AT/AU/AV/BC/BA above).
 # CLAUDE.md §8 requires every thesis to state "the strongest bear case" (and, by the same
