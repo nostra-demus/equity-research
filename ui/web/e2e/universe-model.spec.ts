@@ -86,6 +86,11 @@ test('Current prices refresh independently, preserve source/time and degrade wit
   body.data!.error = 'Finviz restricted free access (HTTP 429). Refresh paused for 30 minutes.'
   await page.clock.fastForward(15_100)
   await expect(page.getByRole('alert')).toContainText('429')
+  // Closed to programs: the last copy is called that, and there is nothing to retry or to wait for.
+  Object.assign(body, { closed: true, stale: true, next_refresh_at: null, error: 'Finviz does not let programs read its screener pages.' })
+  await page.clock.fastForward(15_100)
+  await expect(page.getByText('Universe last read')).toBeVisible()
+  await expect(page.getByRole('alert')).toContainText('does not let programs'); await expect(page.getByRole('alert').getByRole('button')).toHaveCount(0)
   await expect(page.getByRole('alert')).toBeVisible()
   await expect(page.locator('tbody tr').locator('td').last()).toHaveText('—Unassessed')
   expect(writes).toEqual([])

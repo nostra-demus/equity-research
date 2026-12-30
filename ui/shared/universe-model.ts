@@ -104,6 +104,8 @@ export interface ModelRead {
   started_at: string | null
   completed_at: string | null
   next_refresh_at: string | null
+  /** The site bars programs: nothing is asked of it any more, and what is here stays as it was last read. */
+  closed?: true
   stale: boolean
   error: string | null
   events: EventCoverage | null
@@ -199,7 +201,7 @@ export function isModelRead(value: unknown): value is ModelRead {
   const r = value as ModelRead | null
   return !!r && r.schema_version === MODEL_SCHEMA && r.source_url === UNIVERSE_URL
     && (r.engine === undefined || isUniverseEngineRead(r.engine))
-    && typeof r.complete === 'boolean' && typeof r.refreshing === 'boolean' && typeof r.stale === 'boolean'
+    && typeof r.complete === 'boolean' && typeof r.refreshing === 'boolean' && typeof r.stale === 'boolean' && (r.closed === undefined || r.closed === true)
     && Number.isInteger(r.fetched) && r.fetched >= 0
     && (r.total === null || (Number.isInteger(r.total) && r.total >= 0))
     && (r.refresh_total === undefined || r.refresh_total === null || Number.isInteger(r.refresh_total) && r.refresh_total >= 0)

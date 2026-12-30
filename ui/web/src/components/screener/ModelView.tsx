@@ -119,7 +119,7 @@ export function ModelView() {
     <div className="model__status" role="status">
       <strong>{read?.rows.length ? `${read.rows.length.toLocaleString()} companies` : 'Loading companies…'}</strong>
       {read?.refreshing && <span>{read.refresh_phase === 'membership' ? 'Universe' : 'Finviz'} refreshing · {read.fetched.toLocaleString()}{read.refresh_total ? ` / ${read.refresh_total.toLocaleString()}` : ''} checked</span>}
-      {read?.complete && <span>{read.stale ? 'Universe refresh due' : 'Universe updated'} · {date(read.completed_at)}</span>}
+      {read?.complete && <span>{read.closed ? 'Universe last read' : read.stale ? 'Universe refresh due' : 'Universe updated'} · {date(read.completed_at)}</span>}
       {!read?.complete && !!read?.rows.length && <span>Partial coverage</span>}
       <span>Prices · every {MODEL_PRICE_REFRESH_MS / 1000}s</span>
     </div>
@@ -133,11 +133,11 @@ export function ModelView() {
     {!!read?.rows.length && read.rows.every((row) => row.signals === null) && <p role="status">Event coverage unavailable · signals unscored.</p>}
     {(error || read?.error || read?.data?.error || eventCoverage?.error) && <div className="model__error" role="alert"><span>{error || read?.error || read?.data?.error || eventCoverage?.error}{(read?.error || read?.data?.error) && read?.next_refresh_at && ` Retry after ${date(read.next_refresh_at)}.`}</span>
       {read?.error?.startsWith('Model updated.') ? <button type="button" onClick={() => window.location.reload()}>Reload</button>
-        : <button type="button" disabled={loading} onClick={() => void refresh()}>Retry</button>}</div>}
+        : !(read?.closed && !error && !eventCoverage?.error) && <button type="button" disabled={loading} onClick={() => void refresh()}>Retry</button>}</div>}
     {priceError && !!shown.length && <p role="status">Price feed unavailable · saved prices shown.</p>}
     <details className="model__rules"><summary>Data & coverage</summary>
-      <p>Finviz universe and company data refresh in the background. Free Finviz prices are delayed. Visible prices use the existing CNBC feed every {MODEL_PRICE_REFRESH_MS / 1000}s, with its market timestamp and delivery status.</p>
-      <p>Company data · {read?.data ? `${read.data.captured.toLocaleString()} / ${read.data.expected.toLocaleString()} views collected${read.data.refreshing ? ' · collecting' : ''}` : 'awaiting collection'} · hourly refresh target between price checks. Open a company for details.</p>
+      <p>{read?.closed ? 'Finviz is no longer read: its companies, prices and data are the last copy, each with its own date.' : 'Finviz universe and company data refresh in the background. Free Finviz prices are delayed.'} Visible prices use the existing CNBC feed every {MODEL_PRICE_REFRESH_MS / 1000}s, with its market timestamp and delivery status.</p>
+      <p>Company data · {read?.data ? `${read.data.captured.toLocaleString()} / ${read.data.expected.toLocaleString()} views collected${read.data.refreshing ? ' · collecting' : ''}` : 'awaiting collection'}{read?.closed ? '' : ' · hourly refresh target between price checks'}. Open a company for details.</p>
       {read?.data?.error && <p role="alert">{read.data.error}</p>}
       {!read?.complete && <p>Partial coverage · only retrieved companies are ranked.</p>}
       <p>Event archive · {eventCoverage?.reports_scanned ? `checked ${date(eventCoverage.checked_at)}` : eventCoverage?.refreshing ? 'loading saved reports' : 'coverage unavailable'} · {eventCoverage?.archive_days ?? 0} days covered in the 90-day window.</p>

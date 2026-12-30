@@ -61,7 +61,7 @@ export function sameCompany(listed: string, provider: string): boolean {
 /** A covered company as the engine holds it. `window`: what the whole news window holds behind the newest reports. */
 export type ScreenRow = ModelRow & { window: WindowNews | null }
 /** `failed` is set only when nothing was collected yet and the collector is waiting to try again. */
-export interface ScreenUniverse { rows: ScreenRow[]; news: ScreenNewsRead; failed: { retry_at: string | null } | null }
+export interface ScreenUniverse { rows: ScreenRow[]; news: ScreenNewsRead; failed: { retry_at: string | null } | null; closed?: true }
 
 /** A company listed only outside the US, in the numbers that are free there: its home exchange's (taiwan-facts.ts), or its
  *  own yearly report's (europe-facts.ts). The rest of what the screen measures is shown as not known. */
@@ -388,7 +388,7 @@ export function registerThemeScreen(app: FastifyInstance, deps: {
       Promise.all(Object.entries(deps.home ?? {}).map(async ([name, read]) => ({ name, companies: (await read())?.companies ?? null })))])
     const times = universe.rows.flatMap((r) => Object.values(r.finviz ?? {}).flatMap((v) => (v ? [v.retrieved_at] : []))).sort()
     kept = { at: Date.now(), facts: companyFacts(universe.rows, filings, Date.now(), market, home.flatMap((m) => m.companies ?? [])),
-      scope: { total: universe.rows.length, home: home.map((m) => ({ market: m.name, companies: m.companies?.length ?? null })), oldest: times[0] ?? null, newest: times[times.length - 1] ?? null },
+      scope: { total: universe.rows.length, home: home.map((m) => ({ market: m.name, companies: m.companies?.length ?? null })), oldest: times[0] ?? null, newest: times[times.length - 1] ?? null, ...(universe.closed ? { stopped: true as const } : {}) },
       filings_end: filings?.newest_end ?? null, news: universe.news, failed: universe.failed }
     broken = false
     if (kept.at - began > SLOW_MS) console.warn(`[theme-screen] the companies took ${Math.round((kept.at - began) / 100) / 10} seconds to put together`)

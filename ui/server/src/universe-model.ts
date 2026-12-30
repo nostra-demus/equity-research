@@ -13,11 +13,12 @@ import { getQuotes } from './news/equity-quote'
 import { providerDeployPending } from './deploy-barrier'
 import { FINVIZ_VIEWS, FINVIZ_DETAIL_VIEWS, FINVIZ_PRICE_VIEWS, FINVIZ_DATA_REFRESH_MS, finvizField, isFinvizData, type FinvizViewId, type FinvizSnapshot, type FinvizDataRead } from '../../shared/finviz-data'
 
-// Standard public screener views, never an Elite export/API. No credentials, paid providers,
-// browser challenges, proxies or per-company quote fan-out. One paced collector shared by all readers.
+// Finviz is not read. Its robots.txt closes /screener/stocks?* to every program, and that is the only address this
+// collector ever asked, so the code that sent the requests is gone (the owner, 2026-12-30). What was read before stays,
+// each number with its own day, and nothing calls it current. A test hands in `fetchPage`; the app never does.
+export const FINVIZ_CLOSED = 'Finviz does not let programs read its screener pages, so this app no longer does. These are the last numbers read, each with its own date. They are not updated.'
 const PAGE_GAP_MS = 2_000
 const MAX_ROWS = 10_000
-const MAX_HTML_BYTES = 2_000_000
 const ERROR_BACKOFF_MS = 30 * 60_000
 /** A company that Finviz did not return as asked waits this long before it is asked for again. It would otherwise stand
  *  first in line every time, and nothing behind it would ever be read. */
@@ -119,33 +120,6 @@ export function parseFinvizPage(html: string, firstRow: number, retrievedAt: str
   return { rows, total: data.totalCount, pageSize: data.pageSize }
 }
 
-async function fetchPublicPage(url: string): Promise<string> {
-  const response = await fetch(url, { signal: AbortSignal.timeout(20_000), headers: {
-    'User-Agent': 'Nostra-Universe/1.0 (personal free screener)', Accept: 'text/html',
-  } })
-  if (!response.ok) {
-    await response.body?.cancel()
-    throw new Error(response.status === 403 || response.status === 429
-      ? `Finviz restricted free access (HTTP ${response.status}). Refresh paused for 30 minutes.`
-      : `Finviz free page failed (HTTP ${response.status}).`)
-  }
-  if (!response.headers.get('content-type')?.includes('text/html')) { await response.body?.cancel(); throw new Error('Finviz returned an unexpected response type.') }
-  const reader = response.body?.getReader()
-  if (!reader) throw new Error('Finviz returned an empty response.')
-  const chunks: Uint8Array[] = []
-  let size = 0
-  try {
-    while (true) {
-      const { done, value } = await reader.read()
-      if (done) break
-      size += value.byteLength
-      if (size > MAX_HTML_BYTES) throw new Error('Finviz page exceeded the expected size.')
-      chunks.push(value)
-    }
-  } finally { await reader.cancel().catch(() => {}) }
-  return Buffer.concat(chunks).toString('utf8')
-}
-
 export function createUniverseModel(file: string, deps: {
   fetchPage?: (url: string) => Promise<string>
   wait?: (ms: number) => Promise<void>
@@ -153,7 +127,8 @@ export function createUniverseModel(file: string, deps: {
   schedule?: (tick: () => Promise<void>) => () => void
 } = {}) {
   const now = deps.now ?? Date.now
-  const fetchPage = deps.fetchPage ?? fetchPublicPage
+  const unread = !deps.fetchPage
+  const fetchPage = deps.fetchPage ?? (async (): Promise<string> => { throw new Error(FINVIZ_CLOSED) })
   const wait = deps.wait ?? ((ms) => new Promise<void>((resolve) => { setTimeout(resolve, ms) }))
   let saved: ModelRead | null = null
   let loaded: Promise<void> | null = null
@@ -417,19 +392,20 @@ export function createUniverseModel(file: string, deps: {
   const read = async (): Promise<ModelRead> => {
       await load()
       lastReadAt = now()
-      if (!stopped() && !pending && (now() >= nextAt || saved && now() >= detailNextAt && nextDetail())) pending = work().finally(() => { pending = null })
+      if (!unread && !stopped() && !pending && (now() >= nextAt || saved && now() >= detailNextAt && nextDetail())) pending = work().finally(() => { pending = null })
       const completeAt = saved?.completed_at ?? null
       return { schema_version: MODEL_SCHEMA, source_url: UNIVERSE_URL, rows: saved?.rows ?? progress,
         total: saved?.total ?? total, refresh_total: total, refresh_phase: phase, complete: !!saved, refreshing: quoteRefreshing, fetched,
         started_at: startedAt ?? saved?.started_at ?? null, completed_at: completeAt,
-        next_refresh_at: nextAt ? new Date(nextAt).toISOString() : null,
-        stale: !completeAt || now() - Date.parse(completeAt) >= MODEL_REFRESH_MS || !!error, error, events: null,
+        next_refresh_at: nextAt && !unread ? new Date(nextAt).toISOString() : null, ...(unread ? { closed: true as const } : {}),
+        stale: unread || !completeAt || now() - Date.parse(completeAt) >= MODEL_REFRESH_MS || !!error, error: unread ? FINVIZ_CLOSED : error, events: null,
         data: { captured: (saved?.rows ?? []).reduce((sum, row) => sum + Object.keys(row.finviz ?? {}).length, 0),
-          expected: (saved?.rows.length ?? 0) * FINVIZ_VIEWS.length, refreshing: enriching, error: detailError ?? missing() } }
+          expected: (saved?.rows.length ?? 0) * FINVIZ_VIEWS.length, refreshing: enriching, error: unread ? FINVIZ_CLOSED : detailError ?? missing() } }
     }
   return {
     read,
     async start() {
+      if (unread) { await load(); return }
       if (closed || background) return
       background = true
       const tick = async () => { try { await read() } catch { error = 'Finviz background refresh unavailable.' } }
@@ -534,7 +510,7 @@ export function registerUniverseModel(app: FastifyInstance, stateDir: string, ro
       await events.ready(NEWS_WAIT_MS)
       // With their data: the news under a foreign name is read by the company's own country.
       const observed = events(read.rows)
-      return { rows: observed.rows.map((row) => ({ ...row, window: observed.window(row) })), news: observed.news, failed: null }
+      return { rows: observed.rows.map((row) => ({ ...row, window: observed.window(row) })), news: observed.news, failed: null, ...(read.closed ? { closed: true as const } : {}) }
     },
   }
 }

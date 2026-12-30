@@ -11,6 +11,7 @@
 .screen__head { flex-shrink: 0; display: flex; align-items: center; gap: 10px; padding: 14px 10px 10px 16px; }
 .screen__head h2 { margin: 0; font-size: 15px; font-weight: var(--type-weight-metric); letter-spacing: -0.1px; white-space: nowrap; }
 .screen__head h2 span { margin-left: 8px; font-weight: 400; color: var(--text-muted); }
+.screen__stopped { margin: 0; padding: 8px 16px; border-bottom: 1px solid var(--hairline); font-size: var(--type-sm); color: var(--text-muted); }
 .screen__scope { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--type-sm); color: var(--text-faint); }
 .screen__tools { margin-left: auto; display: flex; align-items: center; gap: 2px; }
 .screen__icon { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--text-muted); cursor: pointer; transition: transform var(--dur-fast) var(--ease-out); }

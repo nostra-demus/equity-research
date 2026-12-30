@@ -459,6 +459,14 @@ test('a European company shows its yearly report and opens it', async ({ page, c
   await expect(panel(page).locator('.screen__sources li')).toHaveText(['Schneider Electric SU.PA$151bn SEC prices, 14 Dec'])
 })
 
+test('a source that may not be read any more is said to be so, where its numbers are on screen', async ({ page, context }) => {
+  const body = { ...screen, scope: { ...screen.scope, stopped: true } }
+  await open(page, context, () => ({ json: body }))
+  await expect(panel(page)).toContainText('Finviz is no longer read. Its numbers stay as they were on 30 Dec or before.')
+  await open(page, context, () => ({ json: { ...body, companies: body.companies.map((c) => ({ ...c, sources: {} })) } }))
+  await expect(panel(page).locator('.screen__scope')).toBeVisible(); await expect(panel(page).locator('.screen__stopped')).toHaveCount(0)
+})
+
 test('two sources that disagree give no pass, and the Data view shows both numbers', async ({ page, context }) => {
   await page.clock.setFixedTime('2026-12-30T12:00:00Z') // how old a number is depends on the day
   const apart = co('SPLT', { return_pct: 22, sources: { ...BOTH, return: { from: 'filing', at: '2026-09-30', agrees: false, other: 8, other_at: '2026-12-30' } } })
