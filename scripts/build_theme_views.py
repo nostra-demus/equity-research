@@ -205,13 +205,14 @@ def build(board: dict, checked: dict[str, dict], registry: dict, as_of: str, nex
 
 def proposals(checked: dict[str, dict], registry: dict, theme_ids: set[str], as_of: str) -> list[dict]:
     """The rows a lead may add to the trusted list: authoritative, read, and with an open page of its own that answers a theme's
-    proposition. A view that is only context, or that the checker did not find, is no answer."""
+    proposition. A view that is only context, or that the checker did not find, is no answer. A person speaks through
+    others, so an open, dated report of an interview or a talk is their own page."""
     listed, rows = {row["source_id"] for row in registry["sources"]}, []
     for source_id, source in checked.items():
         if source_id in listed or not source.get("authoritative") or source["status"] != "read":
             continue
         cited = {view["doc_id"] for view in source["views"] if rules.is_vote(view) and view.get("seen_by_checker", True) and view["theme_id"] in theme_ids}
-        pages = [doc for doc in source["documents"] if doc["doc_id"] in cited and doc["access"] == "primary" and not doc.get("gate")]
+        pages = [doc for doc in source["documents"] if doc["doc_id"] in cited and (doc["access"] == "primary" or source["kind"] == "named_person") and not doc.get("gate")]
         if pages:
             newest = max(pages, key=lambda doc: doc["published"])
             rows.append({**ordered(source, ROW_ORDER), **({"same_voice_as": source["goes_under"]} if source.get("goes_under") else {}),
@@ -330,6 +331,8 @@ def selftest() -> int:
         except BuildError:
             pass
     known = {t["theme_id"] for t in board["themes"]}
+    reported = {**new, "documents": [{**new["documents"][0], "access": "secondary", "via": "Example Times"}]}
+    check("a press report proposes a person, never an institution", len(proposals({"p": {**reported, "source_id": "p", "kind": "named_person"}}, registry, known, "2026-12-28")) == 1 and not proposals({"h": {**reported, "source_id": "h"}}, registry, known, "2026-12-28"))
     rows = proposals({"a-new-house": new, first["source_id"]: entry}, registry, known, "2026-12-28")
     check("a new source is proposed with its proof", len(rows) == 1 and rows[0]["admitted"] == {"on": "2026-12-28", "page": doc["url"], "published": doc["published"]})
     check("a gated or unproven one is not", not proposals({"x": {**new, "source_id": "x", "authoritative": False}, "y": {**new, "source_id": "y", "documents": [{**doc, "doc_id": "n", "gate": "terms"}]}}, registry, known, "2026-12-28"))
