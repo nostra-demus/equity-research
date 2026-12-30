@@ -11,7 +11,7 @@
    ========================================================================== */
 
 /* Registering a token buys TWO things, and the accent family needs both.
-   (1) SERIALIZATION, for the three tokens the 3D globe reads through getComputedStyle
+   (1) SERIALIZATION, for the three accent tokens the globe reads through getComputedStyle
    (useGlobeColors.ts): registration makes a derived, color-mix()-based swarm palette (below)
    resolve to a CONCRETE color at computed-value time — an unregistered custom property would hand
    the bridge the literal "color-mix(…)" string. Note the resolved form is CSS Color 4

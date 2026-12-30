@@ -20,15 +20,10 @@ export default defineConfig({
       },
       output: {
         manualChunks(id) {
-          // React (and its scheduler) pinned to their OWN chunk. Without this, rolldown hoisted the
-          // react runtime INTO the 'three' chunk (their shared dependency), which made three-*.js a
-          // static import of the desktop entry — 971 KB fetched on every cold boot despite the lazy
-          // GlobeStage — and any second entry importing React would inherit it. The trailing slash
-          // keeps react-markdown/react-dom-adjacent packages out of the pin.
+          // React (and its scheduler) pinned to their OWN chunk. Without this, rolldown can hoist the react
+          // runtime into the chunk of whatever else both pages use, and the phone page then downloads that
+          // too. The trailing slash keeps react-markdown/react-dom-adjacent packages out of the pin.
           if (/node_modules\/(?:react|react-dom|scheduler)\//.test(id)) return 'react'
-          // The heavy 3D stack stays in its own chunk so it downloads only when the globe is opened.
-          if (id.includes('node_modules/three')) return 'three'
-          if (id.includes('@react-three')) return 'three'
         },
       },
     },

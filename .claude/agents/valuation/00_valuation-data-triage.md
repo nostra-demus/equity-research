@@ -44,7 +44,7 @@ Apply `frameworks/MODULE_PIPELINE.md` Step 1.5. If `NOSTRA_FROZEN_EVIDENCE_ROOT`
 2. **Pre-extract multi-tab workbooks, then list every file *and every tab*.** Capital IQ / NSE / broker exports often bundle several datasets as TABS inside one `.xls`/`.xlsx` (e.g. one `EstimatesReport.xls` whose tabs are Consensus / Recent Changes / Multiples / Surprise / Trends / Revisions). Legacy `.xls` is OLE2/BIFF and `.xlsx` cells are binary, so a filename-only inventory silently drops every tab but the first. Resolve the EVIDENCE BINDING above. It is the only permitted path selection; only standalone mode invokes the extractor.
 
    It splits each workbook into one text extract per tab. Then list every file in `DATA_PATH` (recursive) — and **every workbook tab from `GENERATION_ROOT/manifest.json` as its own inventory row** (parent file + sheet name + rows×cols). Note filename, size, and the **reporting period parsed from INSIDE the document** (period-end / "as of" / fiscal-year lines) — NOT the file's last-modified date, which for a Drive-synced pool is the sync date and makes a 2-year-old re-synced export falsely read as current (fix F23). A multi-tab workbook must NEVER appear as a single opaque row. **Treat extraction failures as MISSING data (fix F03):** any source whose `status` is `fail`, `fallback-text`, or `missing-dependency` counts as **NOT in the pool** for the sufficiency verdict and every score cap, never "present" or "supplementary, no effect". Report the literal manifest error per failed source, and distinguish a true Drive pointer stub (`gdrive-pointer`) from an extraction failure on a real file. If a structured export the module relies on (e.g. the multiples/peer/current-price export) is in a failure state, downgrade to Partial/Insufficient and bind the matching cap — a hollow pool must not pass as "Sufficient".
-3. Classify each file by valuation-relevance: annual filing, quarterly filing, capital-structure data, consensus/estimate export, multiples export, peer/comps export, current-price source (IBKR/Capital IQ), cash flow data, segment data, transcript, deck, user note, other.
+3. Classify each file by valuation-relevance: annual filing, quarterly filing, capital-structure data, consensus/estimate export, multiples export, peer/comps export, current-price source (the engine's live price note `nostra_live_price.txt`, IBKR, Capital IQ), cash flow data, segment data, transcript, deck, user note, other.
 4. Identify the MOST RECENT instance of each type.
 5. **Detect and record the listing jurisdiction, reporting standard, and reporting currency** (Section 1A) so downstream agents apply the right local-equivalent source map (CLAUDE.md §27, MODULE_RULES Jurisdiction-Aware Sourcing). Read these from the filings themselves — listing country/exchange, the reporting standard the financials are prepared under (US GAAP / IFRS / Ind AS), and the company's own currency and fiscal-year end. For non-US issuers, do NOT mark US forms (10-K, 10-Q, 8-K, Form 4) "missing" when the local equivalent (e.g. India: Annual Report, quarterly results, exchange intimation, shareholding-pattern filing) exists.
 ## Language is not a data gap (CLAUDE.md §27)
@@ -107,7 +107,7 @@ Set these so downstream agents read and cite the local-equivalent document (CLAU
 | Consensus / estimate export | | | |
 | Multiples export | | | |
 | Peer / comps export | | | |
-| Current price (IBKR / Capital IQ) | | | |
+| Current price (live price note / IBKR / Capital IQ) | | | |
 | Cash flow statement | | | |
 | Segment data | | | |
 

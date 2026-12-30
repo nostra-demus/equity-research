@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-30T09:47:30Z",
+  "generated_at": "2026-12-30T10:15:05Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261230-478",
+      "headline": "COFOE MEDICAL (01187): SUPPLEMENTAL ANNOUNCEMENT DISCLOSEABLE TRANSACTION ACQUISITION OF 60% EQUITY INTEREST IN THE TARGET COMPANY",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123000806.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-30T09:45:00Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Company is acquiring a 60% equity interest in a target company, representing a significant M&A transaction.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Company is acquiring a 60% equity interest in a target company, representing a significant M&A transaction.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "COFOE MEDICAL",
+          "ticker": "01187",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261230-439",
       "headline": "CMRU (01636): INSIDE INFORMATION - (1) QUARTERLY UPDATE ON RESUMPTION PROGRESS; (2) UPDATE ON DELAY IN PUBLICATION OF RESULTS AND REPORTS; AND (3) CONTINUED SUSPENSION OF TRADING",
@@ -145,6 +194,214 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-505",
+      "headline": "Reckitt Benckiser to Pay Up to $425 Million to Settle Baby-Formula Lawsuits",
+      "headline_en": null,
+      "url": "https://www.wsj.com/business/reckitt-benckiser-to-pay-up-to-425-million-to-settle-baby-formula-lawsuits-5aa06e3f?mod=pls_whats_news_us_business_f",
+      "source_name": "The Wall Street Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T10:03:00Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Reckitt Benckiser agreed to pay up to $425 million to settle baby-formula lawsuits.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Reckitt Benckiser agreed to pay up to $425 million to settle baby-formula lawsuits.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Reckitt Benckiser",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-497",
+      "headline": "Yes Bank board approves ₹53,180 crore SMBC capital infusion; Open offer price at ₹22.1 apiece",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/yes-bank-share-price-board-approves-53180-crore-smbc-capital-infusion-open-offer-rate-promoter-stake-target-structure-20062888.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T10:01:28Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "The board approved a ₹53,180 crore (about $6 billion) capital infusion from SMBC, which strengthens the bank's capital but triggers an open offer at ₹22.1 per share that dilutes existing holders.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The board approved a ₹53,180 crore (about $6 billion) capital infusion from SMBC, which strengthens the bank's capital but triggers an open offer at ₹22.1 per share that dilutes existing holders.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 82,
+      "rank_factors": {
+        "materiality": 82,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 3,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capital_actions",
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Yes Bank",
+          "ticker": "YESBANK",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-502",
+      "headline": "Sumitomo Mitsui to Take Control of Yes Bank in $5.7 Billion Deal",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-30/sumitomo-mitsui-to-take-control-of-yes-bank-in-5-7-billion-deal",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T10:00:32Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Sumitomo Mitsui is to take control of Yes Bank in a $5.7 billion deal, a named deal value.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Sumitomo Mitsui is to take control of Yes Bank in a $5.7 billion deal, a named deal value.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 88,
+      "rank_factors": {
+        "materiality": 88,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna",
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Yes Bank",
+          "ticker": "YESBANK",
+          "listing_country": "IN"
+        },
+        {
+          "name": "Sumitomo Mitsui Financial Group",
+          "ticker": "SMFG",
+          "listing_country": "JP"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-506",
+      "headline": "South Korea's SK Hynix to buy DUV scanners from ASML for $6.9 billion",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/info-tech/south-koreas-sk-hynix-to-buy-duv-scanners-from-asml-for-69-billion/article71872226.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T09:56:52Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "SK Hynix is purchasing DUV scanners from ASML for $6.9 billion, a significant capacity expansion investment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SK Hynix is purchasing DUV scanners from ASML for $6.9 billion, a significant capacity expansion investment.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SK Hynix",
+          "ticker": null,
+          "listing_country": "KR"
+        },
+        {
+          "name": "ASML",
+          "ticker": null,
+          "listing_country": "NL"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1697,31 +1954,31 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261230-446",
-      "headline": "HI SUN TECH (00818): SUPPLEMENTAL ANNOUNCEMENT DISCLOSEABLE TRANSACTION AMENDMENTS TO TERMS OF SHARE OPTIONS GRANTED AND THE FINTECH GLOBAL SHARE INCENTIVE SCHEME",
+      "inbox_id": "INB-20261230-496",
+      "headline": "CHI ECO LAND MT (08507): VOLUNTARY ANNOUNCEMENT - FRAMEWORK AGREEMENT IN RELATION TO POSSIBLE ACQUISITION",
       "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123000504.pdf",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/gem/2026/1230/2026123000852.pdf",
       "source_name": "HKEXnews (HK Exchange Filing)",
       "input_nature": "exchange_announcement",
-      "found_at": "2026-12-30T08:52:00Z",
+      "found_at": "2026-12-30T09:57:00Z",
       "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Supplemental HKEX notice of a discloseable transaction plus amended terms of share options under a share incentive scheme; the headline gives no deal value.",
+      "prelim_note": "A framework agreement for a possible acquisition is an early, non-binding step with no deal value stated in the headline.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 97,
-      "triage_reason": "Supplemental HKEX notice of a discloseable transaction plus amended terms of share options under a share incentive scheme; the headline gives no deal value.",
+      "triage_reason": "A framework agreement for a possible acquisition is an early, non-binding step with no deal value stated in the headline.",
       "region": "OTHER",
       "relevance": "material",
-      "materiality_pre_score": 55,
+      "materiality_pre_score": 58,
       "rank_factors": {
-        "materiality": 55,
+        "materiality": 58,
         "source_tier": 8,
         "scope": 5,
         "event": 9,
         "size": 0,
         "recency": 5,
-        "materiality_label_floor": 15,
+        "materiality_label_floor": 12,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "multi_name",
@@ -1730,275 +1987,17 @@
         "size_bucket": "unknown"
       },
       "event_types": [
-        "mna",
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Hi Sun Technology",
-          "ticker": "00818",
-          "listing_country": "HK"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-421",
-      "headline": "CHINA CINDA (01359): PROPOSED ISSUANCE OF ONSHORE UNDATED CAPITAL BONDS AND NOTICE OF THE 2027 FIRST EXTRAORDINARY SHAREHOLDERS' MEETING",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123000356.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-30T08:30:00Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "China Cinda proposes to issue onshore undated capital bonds (a perpetual-style bond that counts toward capital), subject to a shareholder vote at the 2027 first EGM; the bond size is not given in the headline.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "China Cinda proposes to issue onshore undated capital bonds (a perpetual-style bond that counts toward capital), subject to a shareholder vote at the 2027 first EGM; the bond size is not given in the headline.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 7,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "debt_credit",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "capital_actions",
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "China Cinda Asset Management",
-          "ticker": "01359",
-          "listing_country": "HK"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-001",
-      "headline": "CHINA FEIHE (06186): RESIGNATION OF PRESIDENT",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123000071.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-29T23:54:00Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "The president of China Feihe has resigned, which is a significant management change.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "The president of China Feihe has resigned, which is a significant management change.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "executive_exit",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "executive_exit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "China Feihe",
-          "ticker": "06186",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-003",
-      "headline": "CHINA SANDI (00910): CONNECTED TRANSACTION PROPOSED RESTRUCTURING INVOLVING, INTER ALIA, (1) AMENDMENTS TO THE TERMS AND CONDITIONS OF THE EXISTING CONVERTIBLE BONDS; AND (2) ISSUE OF NEW CONVERTIBLE BONDS UNDER SPECIFIC MANDATE; AND (3) PROPOSED RIGHTS ISSUE ON THE BASIS OF THREE (3) RIGHTS SHARES FOR EVERY ONE (1) EXISTING SHARE HELD ON THE RECORD DATE ON A FULLY UNDERWRITTEN BASIS; AND RESUMPTION OF TRADING",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123000009.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-29T22:12:00Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "China Sandi announced a complex restructuring involving convertible bonds and a rights issue.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "China Sandi announced a complex restructuring involving convertible bonds and a rights issue.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "restructuring_layoffs",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "restructuring_layoffs",
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "China Sandi",
-          "ticker": "00910",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-476",
-      "headline": "Samsung SDI to take full ownership of U.S. battery JV with Stellantis",
-      "headline_en": null,
-      "url": "https://en.yna.co.kr/view/AEN20261230008400320",
-      "source_name": "Yonhap News Agency — All News (English)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T09:31:53Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Samsung SDI is taking full ownership of its U.S. battery joint venture with Stellantis, a significant strategic consolidation of its manufacturing footprint.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Samsung SDI is taking full ownership of its U.S. battery joint venture with Stellantis, a significant strategic consolidation of its manufacturing footprint.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
         "mna"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Samsung SDI",
-          "ticker": null,
-          "listing_country": "KR"
-        },
-        {
-          "name": "Stellantis",
-          "ticker": null,
-          "listing_country": "NL"
+          "name": "CHI ECO LAND MT",
+          "ticker": "08507",
+          "listing_country": "HK"
         }
       ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-409",
-      "headline": "삼성SDI, 스텔란티스 합작법인 지분 100% 확보",
-      "headline_en": "Samsung SDI secures 100% stake in joint venture with Stellantis",
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=285011",
-      "source_name": "Business Korea — All Articles (CDN)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T08:20:44Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Samsung SDI acquired 100% stake in its joint venture with Stellantis.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Samsung SDI acquired 100% stake in its joint venture with Stellantis.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Samsung SDI",
-          "ticker": null,
-          "listing_country": "KR"
-        },
-        {
-          "name": "Stellantis",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -373818,9 +373817,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 16861,
-    "news_picked_today": 770,
-    "news_dropped_today": 9185
+    "news_seen_today": 17270,
+    "news_picked_today": 815,
+    "news_dropped_today": 9371
   },
   "book_momentum": {
     "live_count": 8,

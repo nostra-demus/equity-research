@@ -39,7 +39,7 @@ import { retainExplicitIncompleteModule } from './module-publication'
 import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
-import { ANALYSES_DIR, DATA_DIR, REPO_ROOT, STATE_DIR } from './config'
+import { ANALYSES_DIR, DATA_DIR, REPO_ROOT, STATE_DIR, isPriceNote } from './config'
 import { canonicalJsonText } from './canonical-json'
 import {
   chainedResumePreflight, durableFrozenGenerationSummaryForRun, estimate, type RunProviderSelection,
@@ -973,7 +973,7 @@ export function dataPoolNewest(ticker: string, dataDir: string = DATA_DIR): { fi
         continue
       }
       if (!e.isFile()) continue
-      if (isOutputDir) continue
+      if (isOutputDir || isPriceNote(e.name)) continue
       files++
       try {
         const st = fs.statSync(p)

@@ -1,6 +1,6 @@
 import { DeferredPanel } from './components/DeferredPanel'
 import { UniverseWorkspace } from './components/screener/UniverseWorkspace'
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useStore } from './lib/store'
 import { CommandBar } from './components/CommandBar'
@@ -8,8 +8,8 @@ import { SwarmField } from './components/swarm/SwarmField'
 import { ViewToggle } from './components/swarm/ViewToggle'
 import { WatchlistStage } from './components/watchlist/WatchlistStage'
 import { WatchComposer } from './components/watchlist/WatchComposer'
-import { isCrossCompany } from './lib/researchView'
-import { GLOBE } from './components/swarm/globe/globe-consts'
+import { isCrossCompany, type ResearchView } from './lib/researchView'
+import { GlobeStage, WRAP_SECONDS } from './components/swarm/globe/GlobeStage'
 import { ScreenerField } from './components/screener/ScreenerField'
 import { ThemeDesk, ThemeDeskPending } from './components/screener/ThemeDesk'
 import { themeDeskHinted } from './lib/screenerLanding'
@@ -51,30 +51,12 @@ const CallsTracker = lazy(() => import('./components/CallsTracker').then(m => ({
 const DataLibrary = lazy(() => import('./components/datalibrary/DataLibrary').then(m => ({ default: m.DataLibrary })))
 const ValuationPlayground = lazy(() => import('./components/ValuationPlayground').then(m => ({ default: m.ValuationPlayground })))
 const ToolsWorkspace = lazy(() => import('./components/tools/ToolsWorkspace').then(m => ({ default: m.ToolsWorkspace })))
-// The 3D globe view is lazy-loaded: this dynamic import is the chunk boundary that keeps three.js out of
-// the main bundle — it (and its three.js deps) only download when the user first opens the globe.
-const GlobeStage = lazy(() => import('./components/swarm/globe/GlobeStage'))
-
-// Polished Suspense fallback while the globe chunk downloads — a calm fade-in, never a blank flash.
-// Reuses the existing spinner idiom (.empty__spin, already reduced-motion-aware).
-function GlobeLoading() {
-  return (
-    <div className="globeloading">
-      <div className="empty__spin" aria-hidden />
-      <div className="globeloading__label">Spinning up the globe…</div>
-    </div>
-  )
-}
 
 // The stage opens on the answer (AnswerStage) and shows one view at a time (lib/researchView.ts). The map of
-// checks behind it has two SEPARATE renderers: the DOM constellation (SwarmField — the original,
-// fully-accessible flat view, untouched) or the lazy 3D globe (GlobeStage). The
-// constellation is NEVER rebuilt in WebGL. Switching is a coordinated crossfade, not a hard cut: the
-// constellation fades + scales out as the globe fades in and WRAPS flat→sphere — and on the way back the
-// globe UNWRAPS toward flat as it dissolves into the constellation. AnimatePresence keeps the outgoing
-// renderer mounted through its exit, so the globe's wrap/unwrap can finish before it unmounts and the two
-// views overlap (both are position:absolute inset:0) for one continuous motion. Reduced-motion → instant
-// swap. No WebGL → only the constellation (the Globe toggle is disabled).
+// checks behind it is drawn two ways: flat (SwarmField, page elements) or as a globe (GlobeStage, WebGL). The
+// globe starts out as the flat map, on the same pixels, and wraps into a sphere; going back it unwraps. So the
+// view being left stays up until the other has taken its place. Reduced motion swaps at once. Without WebGL 2
+// there is only the flat map and the Globe switch is off.
 // the active swarm's wire config (lib/wire.ts), memoized — a fresh object from a bare selector would
 // re-render every subscriber on every store write (the zustand getSnapshot loop).
 function useActiveWireConfig() {
@@ -102,14 +84,16 @@ function ResearchStage() {
   const onRun = !onAnswer && !isCrossCompany(effective)
   const onGlobe = webglOK && effective === 'globe'
   const ease = [0.23, 1, 0.32, 1] as const
-  const W = GLOBE.WRAP_SECONDS // wrap/unwrap duration, shared with GlobeScene's morph
+  const W = WRAP_SECONDS
   // The flat map waits for the globe to unwrap onto it, but only when there was a globe to unwrap.
   const before = useRef(effective)
-  const unwrapping = before.current === 'globe'
+  const from = before.current
+  const unwrapping = from === 'globe'
   useEffect(() => { before.current = effective }, [effective])
   const home = (
     <>
-      <AnimatePresence>
+      {/* `custom` is where we are going: a view that has left the tree reads its exit from there. */}
+      <AnimatePresence custom={effective}>
         {onAnswer ? (
           <motion.div
             key="answer"
@@ -155,32 +139,26 @@ function ResearchStage() {
             <WatchlistStage />
           </motion.div>
         ) : onGlobe ? (
-          // The globe's FLAT state is the EXACT constellation (GlobeStage feeds it as the flat override), so
-          // at morph 0 the globe orbs sit pixel-on-pixel over the constellation. Entering = WRAP: cross-fade
-          // over the SAME duration the constellation fades out (identical pixels → invisible swap) while the
-          // scene wraps flat→sphere. Exiting = UNWRAP: held mounted for the full flatten, opaque until it has
-          // unwrapped back onto the constellation, then a brief end-fade hand-off (no scale → no drift).
           <motion.div
             key="globe"
             className="stageview"
             initial={{ opacity: 0 }}
-            animate={{ opacity: 1, transition: { duration: reduced ? 0 : 0.6, ease } }}
-            exit={reduced ? { opacity: 0, transition: { duration: 0 } } : { opacity: [1, 1, 0], transition: { duration: W, times: [0, 0.72, 1], ease } }}
+            animate={{ opacity: 1, transition: { duration: reduced ? 0 : 0.28, ease } }}
+            exit="gone"
+            variants={{ gone: (to: ResearchView) => (reduced ? { opacity: 0, transition: { duration: 0 } }
+              : to === 'constellation' ? { opacity: [1, 1, 0], transition: { duration: W, times: [0, 0.8, 1], ease: 'linear' } }
+                : { opacity: 0, transition: { duration: 0.16, ease } }) }}
           >
-            <Suspense fallback={<GlobeLoading />}>
-              <GlobeStage />
-            </Suspense>
+            <GlobeStage fromFlat={from === 'constellation'} />
           </motion.div>
         ) : (
-          // Opacity ONLY (no scale) so the constellation stays pixel-aligned with the globe's matched flat
-          // state through the cross-fade. Entering after an UNWRAP: held until the globe has flattened back
-          // onto it (delay ≈ 0.72·W), then a brief fade-in that complements the globe's end-fade.
+          // Opacity only, no scale: the flat map has to stay on the globe's pixels while the two swap.
           <motion.div
             key="constellation"
             className="stageview"
             initial={{ opacity: 0 }}
-            animate={{ opacity: 1, transition: { duration: reduced ? 0 : unwrapping ? W * 0.28 : 0.22, delay: reduced || !unwrapping ? 0 : W * 0.72, ease } }}
-            exit={{ opacity: 0, transition: { duration: reduced ? 0 : effective === 'globe' ? 0.6 : 0.16, ease } }}
+            animate={{ opacity: 1, transition: { duration: reduced ? 0 : 0.22, delay: reduced || !unwrapping ? 0 : W * 0.72, ease } }}
+            exit={{ opacity: 0, transition: { duration: reduced ? 0 : 0.16, ease } }}
           >
             <SwarmField />
           </motion.div>

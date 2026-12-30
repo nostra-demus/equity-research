@@ -25,10 +25,11 @@ import { providerDeployIntentPath, providerDeployPending, readDeploymentStatus }
 import { readActivity, ACTIVITY_FILTER_KINDS, ACTIVITY_FILTER_STATUSES } from './activity-log'
 import { recordDataChange, syncingState, SYNC_WINDOW_MS } from './data-activity'
 import { buildReportHtml, parseMeta, safeName } from './export'
-import { ARTICLE_READ_PROVIDERS, CHAT, DATA_DIR, FILING_READ_PROVIDERS, GDRIVE, HOST, NEWS, PORT, PUBLICATION_SOCKET_ROOT, REPO_ROOT, STATE_DIR, TOOLS, WATCH, WEB_DIST, connectorDispatchReady, feedbackDispatchReady, feedbackEmailReady, isDispatchAdmin, isReservedDataFolder, pipelineScanReady } from './config'
+import { ARTICLE_READ_PROVIDERS, CHAT, DATA_DIR, FILING_READ_PROVIDERS, GDRIVE, HOST, NEWS, PORT, PUBLICATION_SOCKET_ROOT, REPO_ROOT, STATE_DIR, TOOLS, WATCH, WEB_DIST, connectorDispatchReady, feedbackDispatchReady, feedbackEmailReady, isDispatchAdmin, isPriceNote, isReservedDataFolder, pipelineScanReady } from './config'
 import { getCreditStatus } from './credit'
 import { listTickers } from './data-status'
 import { dataScans } from './data-scan'
+import { useUsPriceList } from './market-price'
 import { ensureCompanyFolder, ensureCompanyIdentity, uploadToCompany, deleteDriveFile, deleteDriveFileStrict, driveErrorMessage, GDRIVE_ENABLED, readWatchlistFile, uploadToWatchlist } from './drive'
 import { attachmentExists, attachmentPath, deleteAttachment, readAttachment, saveAttachment, watchlistFilesAvailable } from './watchlist-files'
 import {
@@ -6919,6 +6920,7 @@ app.get('/api/calls/decision', async (req, reply) => {
 // ---------- screener swarm (dedicated, sandboxed readers — /api/output stays locked to analyses/) ----------
 const screenerLanding = registerIdeasWorkspace(app, REPO_ROOT, NEWS.newsArchiveDir, () => markIdeasPublicationPending(STATE_DIR))
 const universeModel = registerUniverseModel(app, STATE_DIR, REPO_ROOT, NEWS.newsArchiveDir, { canRun: originAllowed })
+useUsPriceList(universeModel.price) // the second read behind a US live price (market-price.ts)
 // The company screen of a theme, for a swarm whose manifest maps its board to listed companies (theme-screen.ts).
 const filingFacts = createFilingFacts(path.join(STATE_DIR, 'filing-facts.json'))
 const foreignFilings = createForeignFilings(path.join(STATE_DIR, 'foreign-filings.json'))
@@ -8182,6 +8184,7 @@ function broadcastData(fp: string, change: 'added' | 'removed') {
   }
   const ticker = rel.split(path.sep)[0]
   if (!ticker || ticker.startsWith('..')) return
+  if (isPriceNote(fp)) return // the engine's own price for a run: not a document that arrived, so nothing to analyse
   recordDataChange(ticker, change) // stamp Drive-sync activity so the UI can show a live "syncing…" state
   scheduleAutoIntake(ticker) // debounced, deduped, finished-run-gated auto-analysis of the scoped rerun plan
   const evt = { type: 'data-changed', ticker, change, ts: Date.now() }
