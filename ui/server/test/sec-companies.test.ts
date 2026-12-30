@@ -106,6 +106,9 @@ try {
   assert.ok(of('LATE'), 'its accounts were read before it was listed'); assert.ok(of('BRK-A') && of('BRK-B'), 'two classes at very different prices'); assert.equal(of('SOFI')![1], 'Credit Services', 'it came through a shell and still has its code')
   assert.deepEqual(of('REUS'), ['New Software Corp', null, false], 'nothing of the company that had the ticker before'); assert.deepEqual(of('ODDI')!.slice(1), [null, true]); assert.ok(of('TWOA') && of('TWOK'), 'a class without a letter, known from the last list')
   assert.deepEqual([odd.rows.filter((r) => r.ticker === 'HOLD').length, of('HOLD')![0]], [1, 'New Holding Inc'], 'a ticker under an old and a new holding company'); assert.equal(new Set(odd.rows.map((r) => r.ticker)).size, odd.rows.length)
+  // Strategy has preferred shares under plain tickers, and after a jump in its price nobody can count what the funds hold.
+  const jumped = usList({ ...sec, tickers: [...sec.tickers, ['STRK', 30, 'Nasdaq'], ['MSTR', 30, 'Nasdaq']], filers: { ...sec.filers, 30: { name: 'STRATEGY INC', sic: '7372', country: 'US', domestic: true, filed: '20260810' } } } as SecCompanies, filings, { ...market, lines: { ...market.lines, MSTR: line(150), STRK: line(90, 5e7) } } as SecMarket, none, NOW, 1)!
+  assert.deepEqual(jumped.rows.filter((r) => /STR/.test(r.ticker)).map((r) => r.ticker), ['MSTR'])
   assert.equal(usList(sec, filings, { ...market, funds: { ...market.funds!, ads: undefined } }, none, NOW, 1), null, 'not before it is known which shares are certificates')
 
   // 7. The app: the last list until this one is there, and then this one at every address.

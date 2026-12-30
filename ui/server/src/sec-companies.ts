@@ -101,9 +101,11 @@ export function usList(sec: SecCompanies, filings: FilingFacts, market: SecMarke
     const filer = sec.filers[cik]
     // What the last list said, unless the ticker is another company's now.
     const lastOf = (ticker: string) => { const said = known.get(ticker); return said && (!filer || namesMatch(said.company, filer.name)) ? said : undefined }
-    // The share is the line the funds hold most of. A second class of it (GOOG, BF-A) is one on either list, or one with a
+    // The share is a line on either list, or else the one the funds hold most of: right after a jump in its price nobody can
+    // count what they hold, and the company's notes would come first. A second class of it (GOOG, BF-A) is one on either list, or one with a
     // class letter at about the same price: the same company's notes can trade there too, under tickers like any other.
-    const [main, ...others] = shares.sort((a, b) => b.held - a.held || a.ticker.length - b.ticker.length || a.ticker.localeCompare(b.ticker))
+    const listed = (s: { ticker: string }) => Number(OURS.has(s.ticker) || !!lastOf(s.ticker))
+    const [main, ...others] = shares.sort((a, b) => listed(b) - listed(a) || b.held - a.held || a.ticker.length - b.ticker.length || a.ticker.localeCompare(b.ticker))
     const last = lastOf(main.ticker)
     if (!filer && !last) continue // a fund, or a company that files no accounts
     const sic = filer?.sic ?? null; const ours = OURS.has(main.ticker)
@@ -111,13 +113,14 @@ export function usList(sec: SecCompanies, filings: FilingFacts, market: SecMarke
     // A shell that has found its company keeps the code until its next yearly report, so a name on either list comes first.
     if (!ours && (!last || last.industry === 'Shell Companies') && NO_COMPANY.has(sic ?? '')) continue
     const near = (s: typeof main) => Math.max(s.line.last[1], main.line.last[1]) / Math.min(s.line.last[1], main.line.last[1]) < 1.6
-    const group = [main, ...others.filter((s) => OURS.has(s.ticker) || lastOf(s.ticker) || /-[A-Z]$/.test(s.ticker) && near(s))]
+    const group = [main, ...others.filter((s) => listed(s) || /-[A-Z]$/.test(s.ticker) && near(s))]
     const files_10k = filer ? filer.domestic : last!.country === 'USA'
     const book = group.map((s) => filings.companies[s.ticker]?.accounts).find(Boolean)
     const size = files_10k && heldPart(book, group.map((s) => s.line), main.line, now) !== null ? main.line.last[1] * book!.shares! / 1e6 : null
-    // Without a size: what the funds hold is enough, or it is a foreign company on our own list, which is one of large ones.
+    // Without a size: what the funds hold is enough. Where that cannot be compared or counted, our own list is, which is one
+    // of large companies.
     const foreign = !files_10k || !!main.line.ads
-    const large = size !== null ? size >= LEAST_MUSD : group.reduce((sum, s) => sum + s.held, 0) >= HELD_MUSD || ours && foreign
+    const large = size !== null ? size >= LEAST_MUSD : group.reduce((sum, s) => sum + s.held, 0) >= HELD_MUSD || ours && (foreign || main.line.funds === undefined)
     if (!large && (size !== null || !last)) continue
     if (!industry || industry === ANY_TRUST) no_industry += 1
     if (!large || !filer || industry !== industryOf(main.ticker, sic).industry) carried += 1
