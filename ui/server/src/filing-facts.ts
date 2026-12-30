@@ -323,7 +323,7 @@ async function collect(sec: Source, now: number): Promise<FilingFacts> {
 }
 export const createFilingFacts = (file: string, deps: SourceDeps = {}) => createSourceStore<FilingFacts>(file, {
   every: DAY_MS, retry: RETRY_MS, valid: isFilingFacts, outdated: (f) => f.version < 3, size: (f) => Object.values(f.companies).filter((c) => c.accounts).length, collect,
-  parts: { accounts: { name: 'US quarterly and yearly reports (SEC)', url: SEC_FRAMES_PAGE, days: (f) => Object.values(f.companies).map((c) => c.accounts?.end) } },
+  parts: { accounts: { name: 'US quarterly and yearly reports (SEC)', url: SEC_FRAMES_PAGE, screened: 'all', days: (f) => Object.entries(f.companies).map(([ticker, c]) => [ticker, c.accounts?.end]) } },
 }, deps)
 
 // A foreign company listed in the US files once a year, under the international rules or the American ones, and in its own
@@ -346,7 +346,7 @@ async function collectForeign(sec: Source, now: number): Promise<FilingFacts> {
 }
 export const createForeignFilings = (file: string, deps: SourceDeps = {}) => createSourceStore<FilingFacts>(file, {
   every: 7 * DAY_MS, retry: 6 * RETRY_MS, valid: isFilingFacts, size: (f) => Object.keys(f.companies).length, collect: collectForeign,
-  parts: { reports: { name: 'Yearly reports of foreign companies listed in the US (SEC)', url: SEC_FRAMES_PAGE, days: (f) => Object.values(f.companies).map((c) => c.order_book?.end ?? c.plant?.end) } },
+  parts: { reports: { name: 'Yearly reports of foreign companies listed in the US (SEC)', url: SEC_FRAMES_PAGE, screened: 'some', days: (f) => Object.entries(f.companies).map(([ticker, c]) => [ticker, c.order_book?.end ?? c.plant?.end]) } },
 }, deps)
 /** One set of facts from both. What a company files in dollars every quarter goes before what it files once a year. */
 export function withForeign(home: FilingFacts | null, foreign: FilingFacts | null): FilingFacts | null {

@@ -233,6 +233,7 @@ export interface EuropeFacts {
   /** Why a company of our list is not among them, by ticker. */
   left_out: Record<string, string>
 }
+const NO_PRICE = 'no price'
 type Parts = Pick<EuropeFacts, 'held' | 'certificates' | 'accounts'>
 
 export function europeCompanies({ held, certificates, accounts }: Parts, rates: Record<string, InDollars>, now: number, list = EUROPE): Pick<EuropeFacts, 'companies' | 'left_out'> {
@@ -242,7 +243,7 @@ export function europeCompanies({ held, certificates, accounts }: Parts, rates: 
     const out = (why: string) => { left_out[c.ticker] = why; return [] }
     const share = held.shares[c.isin]
     // A number that is no longer in the newest reports was replaced by another one, most often after a split.
-    if (!share || newest - Date.parse(share.prices.at(-1)![0]) > 95 * DAY_MS) return out('no price')
+    if (!share || newest - Date.parse(share.prices.at(-1)![0]) > 95 * DAY_MS) return out(NO_PRICE)
     const account = accounts[share.lei]; const book = account?.book
     if (!account) return out('no yearly report')
     if (!book?.shares || !book.profit) return out('no profit per share in the report')
@@ -392,8 +393,10 @@ async function collect(source: Source, now: number, last: EuropeFacts | null, ke
 const hosted = (url: string) => /(^|\.)sec\.gov$/.test(new URL(url).hostname)
 export const createEuropeFacts = (file: string, deps: SourceDeps = {}) => createSourceStore<EuropeFacts>(file, { every: DAY_MS, retry: RETRY_MS, valid, size: (f) => f.companies.length, collect,
   parts: {
-    prices: { name: 'Europe: share prices (from US fund reports at the SEC)', url: FUND_HOLDINGS_PAGE, of: EUROPE.length, days: (f) => f.companies.map((c) => c.sources.size?.at) },
-    reports: { name: 'Europe: yearly reports (filings.xbrl.org)', url: FILINGS, of: EUROPE.length, days: (f) => f.companies.map((c) => c.filing?.end), left_out: (f) => Object.values(f.left_out) },
+    prices: { name: 'Europe: share prices (from US fund reports at the SEC)', url: FUND_HOLDINGS_PAGE, of: EUROPE.length, left_out: (f) => Object.values(f.left_out).filter((why) => why === NO_PRICE),
+      days: (f) => EUROPE.map((c) => [c.ticker, f.left_out[c.ticker] === NO_PRICE ? undefined : f.companies.find((x) => x.ticker === c.ticker)?.sources.size?.at ?? f.held.shares[c.isin]?.prices.at(-1)![0]]) },
+    reports: { name: 'Europe: yearly reports (filings.xbrl.org)', url: FILINGS, of: EUROPE.length, left_out: (f) => Object.values(f.left_out),
+      days: (f) => EUROPE.map((c) => [c.ticker, f.accounts[f.held.shares[c.isin]?.lei]?.book?.end]) },
   } }, {
   fetchText: (url, closing) => (hosted(url) ? fetchSecText(url, closing) : fetchText(url, closing, MAX_BYTES, SECONDS)),
   // The index of a new year is not there on its first days.

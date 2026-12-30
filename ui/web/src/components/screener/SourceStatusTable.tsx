@@ -11,8 +11,9 @@ const COLUMNS = [
 ] as const
 
 const when = (at: string) => {
-  const today = at.length > 10 && new Date(at).toDateString() === new Date().toDateString()
-  return today ? new Date(at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : formatLooseDate(at.slice(0, 10))
+  if (at.length <= 10) return formatLooseDate(at)
+  const day = new Date(at).toLocaleDateString('sv') // the reader's own day, as 2026-12-30
+  return day === new Date().toLocaleDateString('sv') ? new Date(at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : formatLooseDate(day)
 }
 
 export function SourceStatusTable({ rows, caption }: { rows: readonly SourceStatusRow[]; caption: string }) {

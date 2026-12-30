@@ -167,6 +167,7 @@ try {
   const first = (await run())!
   assert.deepEqual([first.companies.length, first.retrieved_at.slice(0, 4), first.held.sets.map((s) => s.slice(-16, -10)), first.left_out['SU.PA'], first.left_out['ABF.L']], [0, '1970', ['2026q1', '2026q2'], 'no yearly report', 'no price'], 'kept, and the next start goes on from it')
   assert.equal(warned.length, 4, 'three parts and the whole')
+  assert.deepEqual(listed.map((r) => [r.state, r.companies, r.data_as_of]), [['stale', 2, '2026-03-31'], ['failed', undefined, undefined]], 'a price without a report is still a price')
   assert.deepEqual([status.state, status.read_at, status.retry_at, status.step], ['failed', null, new Date(clock + 10 * 60_000).toISOString(), null], 'a first read that failed is tried again in minutes'); assert.match(status.error!, /^fund reports not read: HTTP 503 certificate prices.* yearly reports.* no company has both/)
   down = null; asked.length = 0; warned.length = 0
   const second = (await run())!
@@ -177,7 +178,7 @@ try {
   assert.deepEqual([asked.filter((u) => /\.zip$/.test(u)), third.companies.map((c) => c.ticker), third.left_out['RR.L'], third.held.shares[SU].prices.length], [[set('2026q4')], ['RR.L', 'SU.PA'], undefined, 4], 'one new file, and the accounts of before')
   assert.ok(warned.some((w) => /yearly reports not read/.test(w)))
   assert.deepEqual([status.state, status.read_at, status.error, status.retry_at, third.retrieved_at.slice(0, 4)], ['partly', second.retrieved_at, 'yearly reports not read: HTTP 503', new Date(clock + 10 * 60_000).toISOString(), '1970'], 'a part that is missing is said and tried again soon, and the read does not count as a full one')
-  assert.deepEqual(listed.map((r) => [r.state, r.reason, r.companies, r.of, r.data_as_of]), [['current', undefined, 2, EUROPE.length, '2026-09-30'], ['part', `Yearly reports not read: HTTP 503. Left out: no price ${EUROPE.length - 2}.`, 2, EUROPE.length, '2025-12-31']], 'the prices are not missing because the reports are')
+  assert.deepEqual(listed.map((r) => [r.state, r.reason, r.companies, r.of, r.data_as_of]), [['current', `Not in the screen: no price ${EUROPE.length - 2}.`, 2, EUROPE.length, '2026-09-30'], ['part', `Yearly reports not read: HTTP 503. Not in the screen: no price ${EUROPE.length - 2}.`, 2, EUROPE.length, '2025-12-31']], 'the prices are not missing because the reports are')
   assert.deepEqual(listed.map((r) => r.last_success), [new Date(clock).toISOString(), second.retrieved_at])
   const cut = createEuropeFacts(file, deps); await cut.read()
   assert.deepEqual([cut.status().state, cut.status().read_at, cut.status().whole], ['reading', second.retrieved_at, false], 'tried again after a restart: the earlier full read does not hide what is missing now'); await cut.close()

@@ -634,7 +634,7 @@ test('the sources of the numbers stand in the Data view, and in its place while 
     { id: 'filing-facts:accounts', name: 'US quarterly and yearly reports (SEC)', url: 'https://www.sec.gov/a', state: 'current', companies: 5412, data_as_of: '2026-11-30', next_run: '2026-12-31T06:00:00Z', ...day },
     { id: 'sec-market:prices', name: 'US share prices (SEC)', url: 'https://www.sec.gov/b', state: 'current', companies: 6120, data_as_of: '2026-12-14', next_run: '2027-01-06T06:00:00Z', ...day },
     { id: 'sec-companies:list', name: 'US company list, countries and industries (SEC)', url: 'https://www.sec.gov/c', state: 'running', reason: 'Filers, file 2 of 5.', last_try: '2026-12-30T06:00:00Z' },
-    { id: 'europe-facts:reports', name: 'Europe: yearly reports (filings.xbrl.org)', url: 'https://filings.xbrl.org', state: 'part', reason: '3 of 87 yearly reports not read. Left out: no price 10, no yearly report 6.', companies: 71, of: 87, data_as_of: '2026-06-30', next_run: '2026-12-30T12:10:00Z', ...day },
+    { id: 'europe-facts:reports', name: 'Europe: yearly reports (filings.xbrl.org)', url: 'https://filings.xbrl.org', state: 'part', reason: '3 of 87 yearly reports not read. Not in the screen: no price 10, no yearly report 6.', companies: 71, of: 87, data_as_of: '2026-06-30', next_run: '2026-12-30T12:10:00Z', ...day },
     { id: 'finviz', name: 'Finviz', state: 'not_used', reason: 'Its rules bar programs.' },
   ]
   let sent: unknown[] = [...rows, { id: 'new', name: 'Newer', state: 'unheard of' }]
@@ -653,7 +653,7 @@ test('the sources of the numbers stand in the Data view, and in its place while 
   await panel(page).locator('.hype__fold summary').click()
   await expect(table.getByRole('columnheader')).toHaveText(['Source', 'State', 'Companies', 'Data as of', 'Last tried', 'Last worked', 'Next run'])
   await expect(table.getByRole('row', { name: /share prices/ }).getByRole('cell')).toHaveText(['Up to date', '6,120', '14 Dec 2026', /./, /./, '6 Jan 2027'])
-  await expect(table.getByRole('row', { name: /yearly reports \(filings/ })).toContainText('Read in part. 3 of 87 yearly reports not read. Left out: no price 10, no yearly report 6.71 of 87')
+  await expect(table.getByRole('row', { name: /yearly reports \(filings/ })).toContainText('Read in part. 3 of 87 yearly reports not read. Not in the screen: no price 10, no yearly report 6.71 of 87')
   await expect(table.getByRole('row', { name: /^Finviz/ })).toContainText('Looked at, not used. Its rules bar programs.–')
   // The checks below it can still be reached.
   await expect(panel(page).getByRole('list', { name: 'Where each number comes from' })).toBeInViewport()

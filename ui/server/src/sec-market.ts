@@ -241,7 +241,7 @@ export function isSecMarket(value: unknown): value is SecMarket {
 export const createSecMarket = (file: string, deps: SourceDeps = {}) => createSourceStore<SecMarket>(file, {
   every: EVERY, retry: RETRY, valid: isSecMarket, outdated: (m) => m.version < 3, size: (m) => Object.values(m.lines).filter((l) => l.year_ago.length).length, collect,
   parts: {
-    prices: { name: 'US share prices (SEC)', url: CLOSES_PAGE, days: (m) => Object.values(m.lines).map((l) => l.last[0]) },
-    funds: { name: 'US shares held by funds (SEC)', url: FUNDS_PAGE, days: (m) => Object.values(m.lines).map((l) => (l.funds === undefined ? undefined : m.funds?.end)) },
+    prices: { name: 'US share prices (SEC)', url: CLOSES_PAGE, screened: 'all', days: (m, now) => Object.entries(m.lines).map(([ticker, l]) => [ticker, recentClose(l, now) ? l.last[0] : undefined]) },
+    funds: { name: 'US shares held by funds (SEC)', url: FUNDS_PAGE, screened: 'all', days: (m) => Object.entries(m.lines).map(([ticker, l]) => [ticker, l.funds === undefined ? undefined : m.funds?.end]) },
   },
 }, deps)

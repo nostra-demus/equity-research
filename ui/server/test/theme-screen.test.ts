@@ -15,7 +15,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { EUROPE, europeCompanies } from '../src/europe-facts'
 import type { InDollars } from '../src/fed-rates'
-import type { SourceStatus } from '../src/source-store'
+import type { Listed, SourceStatus } from '../src/source-store'
 import { isSourceStatusRow } from '../../shared/source-status'
 import { fileURLToPath } from 'node:url'
 import Fastify from 'fastify'
@@ -382,8 +382,9 @@ try {
   const app = Fastify()
   const alone = { ticker: '2317.TW', name: 'Hon Hai', industry: 'Copper', country: 'Taiwan', exchange: 'TWSE', sources: {}, market_cap_musd: 97_000 } as unknown as HomeCompany
   let trouble: 'slow' | 'fails' | null = null
+  let us: Listed | undefined
   const reader = { id: 'sec-market:prices', name: 'US share prices (SEC)', state: 'current' as const, companies: 5_900, data_as_of: '2026-12-14' }
-  registerThemeScreen(app, { repoRoot: root, patience: 50, universe: async () => { reads++; if (trouble === 'fails') throw new Error('disk'); if (trouble === 'slow') await new Promise((resolve) => { setTimeout(resolve, 400) }); return { rows, news: archive, failed, closed: true } }, filings: async () => null, sources: () => [reader], home: { Taiwan: { read: async () => ({ companies: [alone] }) }, Japan: { read: async () => null } } })
+  registerThemeScreen(app, { repoRoot: root, patience: 50, universe: async () => { reads++; if (trouble === 'fails') throw new Error('disk'); if (trouble === 'slow') await new Promise((resolve) => { setTimeout(resolve, 400) }); return { rows, news: archive, failed, closed: true } }, filings: async () => null, sources: (listed) => { us = listed; return [reader] }, home: { Taiwan: { read: async () => ({ companies: [alone] }) }, Japan: { read: async () => null } } })
   const ask = async (query: string) => { const r = await app.inject({ url: `/api/swarm/theme-screen?${query}` }); return { status: r.statusCode, body: r.json() } }
   const here = `swarm=screener&theme=${first.theme_id}`
   assert.equal((await ask(`swarm=commodity&theme=${first.theme_id}`)).status, 404, 'a swarm that maps no companies has no screen')
@@ -408,6 +409,7 @@ try {
   assert.deepEqual(ok.body.scope.home, [{ market: 'Taiwan', companies: 1 }, { market: 'Japan', companies: null }], 'a market not read yet is said to be missing')
   assert.equal(ok.body.scope.newest, AT); assert.deepEqual(ok.body.news, archive); assert.deepEqual(ok.body.undercut_by, []); assert.equal(ok.body.companies.find((c: any) => c.ticker === 'FCX').groups.length, first.sectors.length)
   const told = await sources(); assert.ok(told.every(isSourceStatusRow)); assert.deepEqual(told.map((r: any) => [r.id, r.state, r.data_as_of]), [['sec-market:prices', 'current', '2026-12-14'], ['news', 'current', archive.newest], ['finviz', 'not_used', undefined]])
+  assert.deepEqual([us!.of, us!.company('FCX') !== us!.company('SCCO'), us!.company('2317.TW'), us!.company('XYZ')], [2, true, undefined, undefined], 'counted by the companies of the US list')
   // A new list that is slow or fails leaves the last one on screen, and the reader waits a moment at most.
   const clock = Date.now; const warn = console.warn; const said: string[] = []; console.warn = (text: string) => { said.push(text) }
   try {
@@ -422,6 +424,7 @@ try {
     for (const [what, minutes, state] of [['slow', 10, 'reading'], ['fails', 20, 'failed']] as const) {
       trouble = what; Date.now = () => clock() + minutes * 60_000
       const { body } = await ask(here); assert.ok(isThemeScreenRead(body)); assert.equal(body.news.state, state, what)
+      const row = (await sources()).find((r: any) => r.id === 'news'); assert.deepEqual([row.state, row.data_as_of], [state === 'failed' ? 'failed' : 'running', AT], 'the list of sources says the same')
       assert.ok(body.companies.length && body.companies.every((c: any) => [c.red_flags, c.legal, c.guidance, c.contracts, c.capacity].every((v) => v === null || v.length > 0)), what)
       assert.deepEqual(body.companies.find((c: any) => c.ticker === 'FCX').legal.map((n: any) => n.headline), ['Fined'], 'a bad report it holds is still true')
       assert.deepEqual(['FCX', 'SCCO'].map((t) => body.companies.find((c: any) => c.ticker === t).guidance?.map((n: any) => n.headline)), [undefined, ['Holds a call', 'Cut its outlook']], 'a good outlook is not')
