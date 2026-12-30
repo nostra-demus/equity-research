@@ -404,8 +404,9 @@ test('every theme sits on the hype cycle, by mouse and by keyboard, with the Gar
   await expect(page.getByRole('article').getByRole('heading', { level: 2 })).toHaveText(theme.title)
 })
 
-/** The fixture re-cut as our own hype cycle (frameworks/screener/THEME_BOARD.md §7): three firms and five
- *  readings. Theme 1 is placed from three firms that differ, theme 2 by no firm at all, theme 3 by one. */
+/** The fixture re-cut as our own hype cycle (frameworks/screener/THEME_BOARD.md §7): three organisations,
+ *  two named people and seven readings. Theme 1 is placed by all five, who differ, and moved at the last
+ *  refresh; theme 2 by nobody at all, theme 3 by one organisation. */
 function combinedBoard() {
   const raw = structuredClone(rawBoard)
   const slot = (phase: string, position: string) => ({ phase, position })
@@ -414,26 +415,32 @@ function combinedBoard() {
     published: '2026-10-01', retrieved: '2026-12-28', mapping: 'translated', ...extra,
   })
   raw.hype_cycle_reference = {
-    note: 'This is our own hype cycle, not Gartner’s: a best guess from three firms plus our own reading.',
+    note: 'This is our own hype cycle, not Gartner’s: a best guess from five sources plus our own reading.',
     reports: [
       { report_id: 'gartner-hc-ai-2026', title: 'Hype Cycle for Artificial Intelligence, 2026', publisher: 'Gartner', published: '2026-08-28', access: 'paywalled', kind: 'hype_cycle' },
       { report_id: 'mckinsey-tech-trends-2026', title: 'Technology Trends Outlook 2026', publisher: 'McKinsey', published: '2026-09-15', url: 'https://example.com/mckinsey', access: 'public', kind: 'maturity_survey', scale_note: 'Scored in five steps, from first experiments to fully rolled out.' },
       { report_id: 'thoughtworks-radar-35', title: 'Technology Radar, volume 35', publisher: 'Thoughtworks', published: '2026-11', url: 'https://example.com/radar', access: 'public', kind: 'technology_radar', scale_note: 'Four rings, from Assess to Adopt.' },
+      { report_id: 'jane-doe-essay', title: 'What the models still cannot do', publisher: 'Jane Doe', role: 'Economist, Example University', published: '2026-11-04', url: 'https://example.com/doe', access: 'public', kind: 'expert_view', scale_note: 'Their own words, placed on nine steps.' },
+      { report_id: 'john-roe-talk', title: 'Talk on software in 2027', publisher: 'John Roe', role: 'Investor', published: '2026-12-02', url: 'https://example.com/roe', access: 'public', kind: 'expert_view', scale_note: 'Their own words, placed on nine steps.' },
     ],
     placements: [
       reading('gartner-genai-chart', 'generative-ai', 'Generative AI', 'gartner-hc-ai-2026', slot('trough_of_disillusionment', 'mid'), { evidence: 'secondary_report', source_name: 'FourWeekMBA', mapping: 'own_hype_cycle', stage_in_source: 'In the Trough, under two years from the plateau', quote: 'sits in the trough' }),
       reading('mckinsey-genai', 'generative-ai', 'Generative AI', 'mckinsey-tech-trends-2026', slot('slope_of_enlightenment', 'early'), { source_name: 'McKinsey', stage_in_source: 'Adoption score 4 of 5, scaling' }),
       reading('thoughtworks-genai', 'generative-ai', 'Generative AI', 'thoughtworks-radar-35', slot('peak_of_inflated_expectations', 'mid'), { source_name: 'Thoughtworks', stage_in_source: 'Trial ring' }),
+      reading('jane-doe-genai', 'generative-ai', 'Generative AI', 'jane-doe-essay', slot('peak_of_inflated_expectations', 'mid'), { evidence: 'own_words', source_name: 'Example Review', stage_in_source: 'Hopes are far ahead of results', quote: 'the hopes are far ahead of the results' }),
+      reading('john-roe-genai', 'generative-ai', 'Generative AI', 'john-roe-talk', slot('slope_of_enlightenment', 'early'), { evidence: 'own_words', source_name: 'Example Talks', stage_in_source: 'Starting to pay', quote: 'it is starting to pay' }),
       reading('mckinsey-robots', 'physical-ai', 'Physical AI', 'mckinsey-tech-trends-2026', slot('innovation_trigger', 'late'), { source_name: 'McKinsey', stage_in_source: 'Adoption score 2 of 5, experimenting' }),
       reading('gartner-sovereign-page', 'sovereign-ai', 'Sovereign AI', 'gartner-hc-ai-2026', slot('peak_of_inflated_expectations', 'mid'), { evidence: 'gartner_page', source_name: 'Gartner', mapping: 'own_hype_cycle', stage_in_source: 'At the Peak' }),
     ],
   }
   raw.themes[0].hype_cycle = {
-    ...slot('trough_of_disillusionment', 'mid'), basis: 'combined', reading_refs: ['gartner-genai-chart', 'mckinsey-genai', 'thoughtworks-genai'],
+    ...slot('trough_of_disillusionment', 'mid'), basis: 'combined', reading_refs: ['gartner-genai-chart', 'mckinsey-genai', 'thoughtworks-genai', 'jane-doe-genai', 'john-roe-genai'],
+    against: ['jane-doe-genai'], short_note: 'Looked at the firms on our list and in two journals.',
+    moved: { from: slot('peak_of_inflated_expectations', 'late'), since: '2026-12-21', by: [{ voice: 'John Roe', change: 'new' }] },
     own_reading: slot('trough_of_disillusionment', 'early'), range: { low: slot('peak_of_inflated_expectations', 'mid'), high: slot('slope_of_enlightenment', 'early') },
     agreement: 'mixed', rationale: 'Gartner and our own reading put it in the trough. Thoughtworks still reads a peak.',
   }
-  raw.themes[1].hype_cycle = { ...slot('plateau_of_productivity', 'early'), basis: 'inference', rationale: 'No firm places it, so this is our own reading alone.' }
+  raw.themes[1].hype_cycle = { ...slot('plateau_of_productivity', 'early'), basis: 'inference', rationale: 'Nobody places it, so this is our own reading alone.' }
   raw.themes[2].hype_cycle = {
     ...slot('innovation_trigger', 'late'), basis: 'combined', reading_refs: ['mckinsey-robots'], own_reading: slot('innovation_trigger', 'late'),
     range: { low: slot('innovation_trigger', 'late'), high: slot('innovation_trigger', 'late') }, agreement: 'single', rationale: 'Only McKinsey places it.',
@@ -441,7 +448,7 @@ function combinedBoard() {
   return raw
 }
 
-test('our own hype cycle shows each theme’s best guess, how far apart the firms are, and every firm’s reading', async ({ page, context }) => {
+test('our own hype cycle shows each theme’s best guess, how far apart the sources are, and every reading', async ({ page, context }) => {
   const raw = combinedBoard()
   expect(parseThemeBoard(raw).ok, 'the re-cut fixture is a valid board').toBe(true)
   await serveBoard(context, () => ({ json: { ...okRead, board: raw } }))
@@ -452,36 +459,36 @@ test('our own hype cycle shows each theme’s best guess, how far apart the firm
   // It says whose chart this is, and how much went into it.
   await expect(hype.locator('.hype__head h2 .treader__inference')).toHaveText('Our own, not Gartner’s')
   await expect(hype.locator('.hype__head p')).toHaveCount(0) // a tag in the title, never a paragraph under it
-  await expect(hype.locator('.hype__facts dd')).toHaveText(['3', '5', '3']) // firms, readings, themes
+  await expect(hype.locator('.hype__facts dd')).toHaveText(['3', '2', '7', '3']) // organisations, people, readings, themes
 
   // A marker's look says how sure its place is, and the legend lists only the looks on show.
   await expect(hype.locator('.hype__marker')).toHaveCount(3)
   await expect(hype.locator('.hype__marker--differ')).toHaveCount(1)
-  await expect(hype.locator('.hype__marker--thin')).toHaveCount(2) // one firm, and no firm
+  await expect(hype.locator('.hype__marker--thin')).toHaveCount(2) // one source, and none
   await expect(hype.locator('.hype__marker--gartner, .hype__marker--inference, .hype__marker--agree')).toHaveCount(0)
   const legend = hype.getByRole('list', { name: 'What the marks mean' })
   await expect(legend.getByRole('listitem')).toHaveCount(3)
-  await expect(legend).toContainText('Firms differ')
+  await expect(legend).toContainText('Sources differ')
   await expect(legend).toContainText('Little to go on')
-  await expect(legend).not.toContainText('Firms agree')
+  await expect(legend).not.toContainText('Sources agree')
 
-  // Every firm reading is a dot under the place it lands on; a diamond was drawn on the firm's own chart.
+  // Every reading is a dot under the place it lands on; a diamond was drawn on the firm's own chart.
   const rug = hype.locator('.hype__rug')
-  await expect(rug).toHaveAttribute('aria-label', /^5 firm readings by where they land\. Innovation trigger: 1\. Peak of inflated expectations: 2\. Trough of disillusionment: 1\. Slope of enlightenment: 1\. Plateau of productivity: 0\./)
-  await expect(rug.locator('.hype__rugdot')).toHaveCount(5)
+  await expect(rug).toHaveAttribute('aria-label', /^7 readings by where they land\. Innovation trigger: 1\. Peak of inflated expectations: 3\. Trough of disillusionment: 1\. Slope of enlightenment: 2\. Plateau of productivity: 0\./)
+  await expect(rug.locator('.hype__rugdot')).toHaveCount(7)
   await expect(rug.locator('.hype__rugdot--chart')).toHaveCount(2)
   await expect(hype.locator('.hype__lanegrid')).toHaveCount(0) // the older row of Gartner's technologies is gone
 
   // Pointing at a theme, by keyboard or mouse, draws its range along the curve and lights its readings.
   await expect(hype.locator('.hype__range')).toHaveCount(0)
   const first = hype.getByRole('button', { name: /^Theme 1: / })
-  await expect(first).toHaveAttribute('aria-label', /Our best guess from 3 firms and our own reading: firms differ\. Votes run from Peak of inflated expectations, mid to Slope of enlightenment, early\.$/)
+  await expect(first).toHaveAttribute('aria-label', /Our best guess from 3 organisations, 2 people and our own reading: sources differ\. The middle half of the votes: Peak of inflated expectations, mid to Slope of enlightenment, early\.$/)
   await first.focus()
   await expect(hype.locator('.hype__range')).toHaveCount(1)
-  await expect(rug.locator('.hype__rugdot--lit')).toHaveCount(3)
+  await expect(rug.locator('.hype__rugdot--lit')).toHaveCount(5)
   const tip = hype.getByRole('status')
-  await expect(tip).toContainText('Our best guess from 3 firms and our own reading: firms differ')
-  await expect(tip).toContainText('Votes run from Peak of inflated expectations, mid to Slope of enlightenment, early')
+  await expect(tip).toContainText('Our best guess from 3 organisations, 2 people and our own reading: sources differ')
+  await expect(tip).toContainText('The middle half of the votes: Peak of inflated expectations, mid to Slope of enlightenment, early')
   const stretch = (await hype.locator('.hype__range').boundingBox())!
   const marker = (await first.boundingBox())!
   expect(stretch.x).toBeLessThan(marker.x) // the best guess sits inside the stretch, not at its end
@@ -490,7 +497,7 @@ test('our own hype cycle shows each theme’s best guess, how far apart the firm
   await expect(hype.locator('.hype__range')).toHaveCount(0)
   await expect(rug.locator('.hype__rugdot--lit')).toHaveCount(0)
   await hype.getByRole('button', { name: /^Theme 3: / }).hover()
-  await expect(hype.locator('.hype__range')).toHaveCount(0) // one firm: one place, so there is no stretch to draw
+  await expect(hype.locator('.hype__range')).toHaveCount(0) // one source: one place, so there is no stretch to draw
   await expect(rug.locator('.hype__rugdot--lit')).toHaveCount(1)
   await rug.locator('.hype__rugdot').nth(1).hover() // peak, mid: Gartner's own page on a subject no theme uses
   await expect(tip).toContainText('Gartner: Sovereign AI')
@@ -504,35 +511,40 @@ test('our own hype cycle shows each theme’s best guess, how far apart the firm
   const rows = hype.locator('.hype__phases button')
   await expect(rows).toHaveCount(3)
   const one = rows.filter({ hasText: raw.themes[0].title })
-  await expect(one.locator('.hrange')).toHaveAttribute('aria-label', 'Best guess: Trough of disillusionment, mid. Votes run from Peak of inflated expectations, mid to Slope of enlightenment, early.')
+  await expect(one.locator('.hrange')).toHaveAttribute('aria-label', 'Best guess: Trough of disillusionment, mid. The middle half of the votes: Peak of inflated expectations, mid to Slope of enlightenment, early.')
   await expect(one.locator('.hrange__cell')).toHaveCount(15)
   await expect(one.locator('.hrange__cell--in')).toHaveCount(6)
   await expect(one.locator('.hrange__cell--best')).toHaveCount(1)
-  await expect(one.locator('.hype__phasemeta')).toHaveText('mid · 3 firms differ')
+  await expect(one.locator('.hype__phasemeta')).toHaveText('mid · 5 sources differ · 3 of 10 organisations, 2 of 5 people')
+  await expect(one.locator('.hype__mark--moved')).toHaveText('Moved from the peak, late')
+  await expect(one.locator('.hype__mark--moved')).toHaveAttribute('title', 'New: John Roe.')
+  await expect(hype.locator('.hype__mark--moved')).toHaveCount(1)
   await expect(rows.filter({ hasText: raw.themes[1].title }).locator('.hype__phasemeta')).toHaveText('early · our reading alone')
-  await expect(rows.filter({ hasText: raw.themes[2].title }).locator('.hype__phasemeta')).toHaveText('late · 1 firm')
+  await expect(rows.filter({ hasText: raw.themes[2].title }).locator('.hype__phasemeta')).toHaveText('late · 1 source')
   const best = (await one.locator('.hrange__cell--best').boundingBox())!
   const inside = (await one.locator('.hrange__cell--in').first().boundingBox())!
   expect(best.height).toBeGreaterThan(inside.height) // the best guess is the tall cell, so it does not rest on colour
 
-  // Where the readings come from: the firms at a glance, the tables folded until asked for.
+  // Where the readings come from: who was read, at a glance, the tables folded until asked for.
   await expect(hype.getByRole('heading', { name: 'Where the readings come from' })).toBeVisible()
   await expect(hype.getByRole('heading', { name: 'Where the Gartner placements come from' })).toHaveCount(0)
-  await expect(hype.getByRole('list', { name: 'The firms read, with how many readings each gave' }).getByRole('listitem')).toHaveText(['Gartner 2', 'McKinsey 2', 'Thoughtworks 1'])
+  await expect(hype.getByRole('list', { name: 'Organisations read, with how many readings each gave' }).getByRole('listitem')).toHaveText(['Gartner 2', 'McKinsey 2', 'Thoughtworks 1'])
+  await expect(hype.getByRole('list', { name: 'People read, with how many readings each gave' }).getByRole('listitem')).toHaveText(['Jane Doe 1', 'John Roe 1'])
   await expect(hype.locator('.hype__readings')).toBeHidden()
-  await hype.getByText('The 3 publications, and how each firm’s own scale is read').click()
+  await hype.getByText('The 5 publications, and how each one’s scale is read').click()
   const publications = hype.locator('details.hype__fold').first().locator('tbody tr')
-  await expect(publications).toHaveCount(3)
+  await expect(publications).toHaveCount(5)
   await expect(publications.nth(0)).toContainText('Its own hype cycle: read where the firm drew it.')
   await expect(publications.nth(1)).toContainText('Scored in five steps, from first experiments to fully rolled out.')
-  await hype.getByText('All 5 readings, in each firm’s own words').click()
-  const all = hype.locator('.hype__readings tbody tr')
-  await expect(all).toHaveCount(5)
+  await hype.getByText('All 7 readings, in their own words').click()
+  const all = hype.locator('.hype__readings tbody tr[data-reading]')
+  await expect(all).toHaveCount(7)
   await expect(all.nth(0)).toContainText('In the Trough, under two years from the plateau')
   await expect(all.nth(0)).toContainText('Drawn on its own hype cycle (counts twice)')
   await expect(all.nth(0)).toContainText('reported by FourWeekMBA, unverified')
   await expect(all.nth(0).getByRole('link')).toHaveAttribute('href', 'https://example.com/gartner-genai-chart')
   await expect(all.nth(4)).toContainText('Gartner’s own page')
+  await expect(all.nth(5)).toContainText('own words, Example Review')
 
   // One theme: the picture shows its range and who puts it where; the table gives each firm's own words.
   await first.click()
@@ -541,20 +553,23 @@ test('our own hype cycle shows each theme’s best guess, how far apart the firm
   // The top card is the curve in miniature: the dot at the best guess, the stretch of the votes, few words.
   const card = reader.locator('.treader__hypecard')
   await expect(card.locator('strong')).toHaveText('Trough of disillusionment, mid')
-  await expect(card.locator('.hype__agree--mixed')).toHaveText('Firms differ')
-  await expect(card.locator('.hmini')).toHaveAttribute('aria-label', 'Best guess: Trough of disillusionment, mid. Votes run from Peak of inflated expectations, mid to Slope of enlightenment, early.')
+  await expect(card.locator('.hype__agree--mixed')).toHaveText('Sources differ')
+  await expect(card).not.toContainText('Moved') // the card stays short: the mark is in the section
+  await expect(card.locator('.hmini')).toHaveAttribute('aria-label', 'Best guess: Trough of disillusionment, mid. The middle half of the votes: Peak of inflated expectations, mid to Slope of enlightenment, early.')
   await expect(card.locator('.hmini__range, .hmini__dot')).toHaveCount(2)
   const dot = (await card.locator('.hmini__dot').boundingBox())!
   const band = (await card.locator('.hmini__band').boundingBox())!
   expect(dot.x).toBeGreaterThan(band.x) // the dot sits inside the band drawn over its own phase
   expect(dot.x + dot.width).toBeLessThan(band.x + band.width)
   const section = reader.locator('#treader-hype')
-  await expect(section.locator('.hype__agree--mixed')).toHaveText('Firms differ')
+  await expect(section.locator('.hype__agree--mixed')).toHaveText('Sources differ')
   await expect(section.locator('.hype__range')).toHaveCount(1) // drawn without pointing: this theme is the subject
-  await expect(section.getByRole('list', { name: 'How to read the markers' })).toContainText('From the earliest to the latest vote')
+  await expect(section.getByRole('list', { name: 'How to read the markers' })).toContainText('Where the middle half of the votes fall')
+  await expect(section.locator('.hype__agree--moved')).toHaveText('Moved from the peak, late')
+  await expect(section.locator('.hype__agree--moved')).toHaveAttribute('title', 'New: John Roe.')
   const voices = section.locator('.hype__lane--firms .hype__voice')
-  await expect(voices).toHaveCount(4) // three firms and our own reading
-  await expect(section.getByRole('list', { name: 'Peak of inflated expectations: who puts this theme here' }).getByRole('listitem')).toHaveText(['Thoughtworks mid'])
+  await expect(voices).toHaveCount(6) // three organisations, two people and our own reading
+  await expect(section.getByRole('list', { name: 'Peak of inflated expectations: who puts this theme here' }).getByRole('listitem')).toHaveText(['Thoughtworks mid', 'Jane Doe mid'])
   await expect(section.getByRole('list', { name: 'Trough of disillusionment: who puts this theme here' }).getByRole('listitem')).toHaveText(['Our own reading early', 'Gartner mid'])
   await expect(section.locator('.hype__voice--own')).toHaveCount(1)
   await page.mouse.move(2, 2) // off the drawing, so only the keyboard is pointing
@@ -563,35 +578,43 @@ test('our own hype cycle shows each theme’s best guess, how far apart the firm
   await voices.first().blur()
   // Whose chart it is: three words in the heading. How a place is worked out: tooltips, not sentences.
   await expect(section.getByRole('heading', { level: 3 }).locator('.treader__inference')).toHaveText('Our own, not Gartner’s')
-  await expect(section.locator('.hype__agree--mixed')).toHaveAttribute('title', 'The earliest and the latest vote are 4 to 6 places apart, out of 15 on the curve.')
-  await expect(section.getByRole('list', { name: 'How to read the markers' }).getByRole('listitem').filter({ hasText: 'From the earliest to the latest vote' })).toHaveAttribute('title', /^One vote per firm, plus our own\./)
+  await expect(section.locator('.hype__agree--mixed')).toHaveAttribute('title', 'The middle half of the votes lie 4 to 6 places apart, out of 15 on the curve.')
+  await expect(section.getByRole('list', { name: 'How to read the markers' }).getByRole('listitem').filter({ hasText: 'Where the middle half of the votes fall' })).toHaveAttribute('title', /^One vote per organisation and per person, plus our own\./)
   await expect(section).not.toContainText('Our own best guess, not Gartner’s chart')
-  const mine = section.locator('.hype__readings tbody tr')
-  await expect(mine).toHaveCount(4)
-  await expect(mine.locator('th')).toHaveText(['Thoughtworks', 'Gartner', 'McKinsey', 'Our own reading']) // earliest place first, ours last
-  await expect(mine.nth(3)).toContainText('Trough of disillusionment, early')
-  await expect(mine.nth(3)).toContainText('Counts once')
-  await expect(section).not.toContainText('One vote per firm')
+  // Organisations and people are two groups, each with its count; a theme short of the rule says so in a tag.
+  await expect(section.locator('.hype__count')).toContainText('3 organisations, 2 people')
+  await expect(section.locator('.hype__count .treader__inference')).toHaveText('Fewer than our 10 and 5')
+  await expect(section.locator('.hype__group')).toHaveText(['Organisations 3', 'People 2'])
+  const mine = section.locator('.hype__readings tbody tr[data-reading]')
+  await expect(mine).toHaveCount(6)
+  await expect(mine.locator('.treader__coname')).toHaveText(['Thoughtworks', 'Gartner', 'McKinsey', 'Jane Doe', 'John Roe', 'Our own reading']) // earliest place first in each group, ours last
+  await expect(mine.nth(3)).toContainText('Economist, Example University')
+  await expect(mine.nth(3).locator('.hype__mark')).toHaveText('Disagrees')
+  await expect(mine.nth(4).locator('.hype__mark')).toHaveText('Moved it')
+  await expect(section.locator('.hype__readings .hype__mark')).toHaveCount(2)
+  await expect(mine.nth(5)).toContainText('Trough of disillusionment, early')
+  await expect(section).not.toContainText('One vote per')
   await expect(section).toContainText(raw.themes[0].hype_cycle.rationale)
   await expect(section).not.toContainText('Gartner does not chart this theme itself')
 
-  // A theme no firm places says so, and shows no range, no firms and no table.
+  // A theme nobody places says so, and shows no range, no names and no table.
   await page.getByRole('navigation', { name: 'Investor themes' }).getByRole('button', { name: new RegExp(raw.themes[1].title.slice(0, 20).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) }).click()
   await expect(reader.getByRole('heading', { level: 2 })).toHaveText(raw.themes[1].title)
   await expect(reader.locator('.treader__hypecard .treader__inference')).toHaveText('Our inference')
   await expect(reader.locator('.treader__hypecard .hmini__range')).toHaveCount(0)
   const lone = reader.locator('#treader-hype')
-  await expect(lone).toContainText('None of the firms we read places this theme.')
+  await expect(lone).toContainText('Nobody we read places this theme.')
   await expect(lone.locator('.hype__range, .hype__lane, .hype__readings, .hype__agree')).toHaveCount(0)
 
-  // A theme one firm places: one place, so no stretch, and the words say there is nothing to check it against.
+  // A theme one source places: one place, so no stretch, and the words say there is nothing to check it against.
   await page.getByRole('navigation', { name: 'Investor themes' }).getByRole('button', { name: new RegExp(raw.themes[2].title.slice(0, 20).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) }).click()
   await expect(reader.getByRole('heading', { level: 2 })).toHaveText(raw.themes[2].title)
   const single = reader.locator('#treader-hype')
-  await expect(single.locator('.hype__agree--single')).toHaveText('One firm only')
+  await expect(single.locator('.hype__agree--single')).toHaveText('One source only')
   await expect(single.locator('.hype__range')).toHaveCount(0)
-  await expect(single.getByRole('list', { name: 'How to read the markers' })).not.toContainText('From the earliest to the latest vote')
-  await expect(single.locator('.hype__readings tbody tr')).toHaveCount(2)
+  await expect(single.getByRole('list', { name: 'How to read the markers' })).not.toContainText('Where the middle half of the votes fall')
+  await expect(single.locator('.hype__readings tbody tr[data-reading]')).toHaveCount(2)
+  await expect(single.locator('.hype__group')).toHaveCount(0) // no named people: one plain table, as before
 })
 
 test('the sources view lists who was read and marks a paywalled source instead of quoting it', async ({ page, context }) => {

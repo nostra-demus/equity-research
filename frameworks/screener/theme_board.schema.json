@@ -172,18 +172,46 @@
           "enum": ["gartner", "inference", "combined"],
           "description": "combined = the best guess worked out from every firm's reading named in reading_refs plus our own reading (one vote per firm, weighted median; the checker recomputes it). inference = our own read only, because no firm places the theme; always shown labelled. gartner = older boards only: the phase is copied from one Gartner placement."
         },
-        "reading_refs": { "type": "array", "minItems": 1, "maxItems": 20, "uniqueItems": true, "items": { "$ref": "#/definitions/id" }, "description": "The hype_cycle_reference.placements[].reading_id this theme's position is worked out from. Required when basis is combined." },
+        "reading_refs": { "type": "array", "minItems": 1, "maxItems": 80, "uniqueItems": true, "items": { "$ref": "#/definitions/id" }, "description": "The hype_cycle_reference.placements[].reading_id this theme's position is worked out from. Required when basis is combined." },
         "own_reading": { "$ref": "#/definitions/hype_slot", "description": "Our own read of the investor sources by the rubric in THEME_BOARD.md §7. One vote among the firms." },
         "range": {
           "type": "object",
           "additionalProperties": false,
           "required": ["low", "high"],
-          "description": "The earliest and the latest vote, ours included.",
+          "description": "Where the middle half of the votes fall, ours included: the slots where a quarter and three quarters of the votes are reached.",
           "properties": { "low": { "$ref": "#/definitions/hype_slot" }, "high": { "$ref": "#/definitions/hype_slot" } }
         },
         "agreement": { "type": "string", "enum": ["agree", "mixed", "split", "single"], "description": "Derived from the range: single = only one firm places it; agree = 3 slots or fewer apart; mixed = 4 to 6; split = more." },
         "gartner_ref": { "$ref": "#/definitions/id", "description": "Older boards only: the hype_cycle_reference.placements[].technology_id this theme is tied to. Required when basis is gartner; optional context when basis is inference." },
-        "rationale": { "type": "string", "minLength": 20, "maxLength": 420 }
+        "rationale": { "type": "string", "minLength": 20, "maxLength": 420 },
+        "short_note": { "type": "string", "minLength": 20, "maxLength": 300, "description": "Only on a theme with fewer than 10 organisations or 5 named people: where we looked. The screen then shows the real count." },
+        "against": { "type": "array", "maxItems": 20, "uniqueItems": true, "items": { "$ref": "#/definitions/id" }, "description": "The readings, among reading_refs, whose author says the theme is wrong or far earlier or later than the crowd believes." },
+        "no_dissent_note": { "type": "string", "minLength": 20, "maxLength": 300, "description": "Only when `against` is empty: where we looked for a credible critic." },
+        "moved": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["from", "since", "by"],
+          "description": "Only when the last refresh changed the theme's place. Worked out by scripts/build_theme_hype.py from the board before it.",
+          "properties": {
+            "from": { "$ref": "#/definitions/hype_slot" },
+            "since": { "type": "string", "format": "date", "description": "as_of of the board before." },
+            "by": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 80,
+              "description": "The fewest changes of vote that explain the move, strongest first.",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["voice", "change"],
+                "properties": {
+                  "voice": { "type": "string", "minLength": 2, "maxLength": 80, "description": "The organisation or person as in reports[].publisher, or 'Our own reading'." },
+                  "change": { "type": "string", "enum": ["new", "changed", "left"], "description": "new = it had no vote before. changed = its vote moved. left = its reading is gone or older than six months." }
+                }
+              }
+            }
+          }
+        }
       },
       "allOf": [
         { "if": { "properties": { "basis": { "const": "gartner" } } }, "then": { "required": ["gartner_ref"] } },
@@ -266,13 +294,14 @@
         "report_id": { "$ref": "#/definitions/id" },
         "title": { "type": "string", "minLength": 4, "maxLength": 200 },
         "publisher": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "role": { "type": "string", "minLength": 4, "maxLength": 80, "description": "Who the person is, as in frameworks/screener/hype_voices.json. Only on an expert_view." },
         "published": { "$ref": "#/definitions/loose_date" },
         "url": { "$ref": "#/definitions/https_url" },
         "access": { "type": "string", "enum": ["paywalled", "public"], "description": "paywalled = only the title and summary are free; placements then come from dated secondary reports." },
         "kind": {
           "type": "string",
-          "enum": ["hype_cycle", "maturity_survey", "technology_radar", "market_positioning", "data_check"],
-          "description": "hype_cycle = the firm publishes a hype-cycle chart. maturity_survey = it scores or surveys how far a technology has come. technology_radar = adopt / trial / assess / hold rings. market_positioning = how investors hold or fear something. data_check = official or company data that tests whether a story is true."
+          "enum": ["hype_cycle", "maturity_survey", "technology_radar", "market_positioning", "data_check", "research_view", "expert_view"],
+          "description": "hype_cycle = the firm publishes a hype-cycle chart. maturity_survey = it scores or surveys how far a technology has come. technology_radar = adopt / trial / assess / hold rings. market_positioning = how investors hold or fear something. data_check = official or company data that tests whether a story is true. research_view = an organisation says in words how far a story has run. expert_view = one named person speaking for themselves; `publisher` is then the person's name."
         },
         "scale": { "type": "string", "pattern": "^[a-z0-9_]{2,40}$", "description": "The scale in frameworks/screener/hype_scales.json that turns this firm's words into our phases. Not used for kind hype_cycle." },
         "scale_note": { "type": "string", "minLength": 20, "maxLength": 420, "description": "One plain sentence for the reader: how this firm's scale maps to our five phases." }
@@ -291,8 +320,8 @@
         "report_id": { "$ref": "#/definitions/id" },
         "evidence": {
           "type": "string",
-          "enum": ["gartner_page", "secondary_report", "publisher_page"],
-          "description": "gartner_page = read on a free Gartner page. publisher_page = read on the firm's own free page. secondary_report = a dated third-party description or copy of the firm's work; shown labelled as unverified."
+          "enum": ["gartner_page", "secondary_report", "publisher_page", "own_words"],
+          "description": "gartner_page = read on a free Gartner page. publisher_page = read on the firm's own free page. own_words = a named person's own article, paper, talk or interview, wherever it is hosted. secondary_report = a dated third-party description or copy of the firm's work; shown labelled as unverified."
         },
         "reading_id": { "$ref": "#/definitions/id", "description": "Unique id of this row. One row = one firm's reading of one subject, so technology_id may repeat when every row carries a reading_id." },
         "stage_in_source": { "type": "string", "minLength": 4, "maxLength": 200, "description": "What the firm itself said, in its own scale and with its number: '3 of 5, piloting' or 'net 42% overweight, up from 34%'." },
@@ -302,6 +331,7 @@
         "url": { "$ref": "#/definitions/https_url" },
         "published": { "$ref": "#/definitions/loose_date" },
         "retrieved": { "type": "string", "format": "date" },
+        "checked": { "type": "string", "format": "date", "description": "The day an agent that did not gather this row opened its link and confirmed it (frameworks/screener/THEME_REFRESH.md)." },
         "quote": { "type": "string", "minLength": 8, "maxLength": 260 }
       }
     },

@@ -27,13 +27,16 @@ export const HYPE_PHASES = ['innovation_trigger', 'peak_of_inflated_expectations
 export const HYPE_POSITIONS = ['early', 'mid', 'late'] as const
 export const HYPE_BASES = ['gartner', 'inference', 'combined'] as const
 export const TIME_TO_PLATEAU = ['under_2_years', '2_to_5_years', '5_to_10_years', 'over_10_years', 'not_stated'] as const
-export const HYPE_EVIDENCE = ['gartner_page', 'secondary_report', 'publisher_page'] as const
+export const HYPE_EVIDENCE = ['gartner_page', 'secondary_report', 'publisher_page', 'own_words'] as const
 export const REPORT_ACCESS = ['paywalled', 'public'] as const
-/** What a firm publishes: its own hype-cycle chart, or something its scale turns into one of our phases. */
-export const HYPE_REPORT_KINDS = ['hype_cycle', 'maturity_survey', 'technology_radar', 'market_positioning', 'data_check'] as const
+/** What was published: a hype-cycle chart, or something a scale turns into one of our phases. The publisher of
+ *  an `expert_view` is one named person speaking for themselves; of every other kind it is an organisation. */
+export const HYPE_REPORT_KINDS = ['hype_cycle', 'maturity_survey', 'technology_radar', 'market_positioning', 'data_check', 'research_view', 'expert_view'] as const
 export const HYPE_MAPPINGS = ['own_hype_cycle', 'translated'] as const
 /** How far apart the firms are. Derived by the publish gate, never chosen (THEME_BOARD.md §7). */
 export const HYPE_AGREEMENTS = ['agree', 'mixed', 'split', 'single'] as const
+/** Why a vote pulled a theme to a new place at the last refresh. */
+export const HYPE_MOVE_CHANGES = ['new', 'changed', 'left'] as const
 export const FREE_ACCESS = ['free', 'partly_free', 'paywalled'] as const
 
 export type SourceKind = (typeof SOURCE_KINDS)[number]
@@ -140,14 +143,25 @@ export interface HypeSlot {
   phase: HypePhase
   position: HypePosition
 }
+/** The last refresh changed the theme's place: where it was, on which board, and the votes that carried it. */
+export interface HypeMove {
+  from: HypeSlot
+  since: string
+  by: { voice: string; change: (typeof HYPE_MOVE_CHANGES)[number] }[]
+}
 export interface ThemeHype extends HypeSlot {
   basis: HypeBasis
   gartner_ref?: string
-  /** `combined` only: the firms' readings it was worked out from, our own vote, and how far they spread. */
+  /** `combined` only: the readings it was worked out from, our own vote, where the middle half of the votes
+   *  fall, the readings that argue against the theme, and what the last refresh moved. */
   reading_refs?: string[]
   own_reading?: HypeSlot
   range?: { low: HypeSlot; high: HypeSlot }
   agreement?: HypeAgreement
+  against?: string[]
+  moved?: HypeMove
+  /** Present only on a theme with fewer sources than the rule asks for: where we looked. */
+  short_note?: string
   rationale: string
 }
 export interface InvestorTheme {
@@ -173,6 +187,7 @@ export interface HypeReport {
   report_id: string
   title: string
   publisher: string
+  role?: string // who the person is, on an expert_view
   published: string
   url?: string
   access: (typeof REPORT_ACCESS)[number]
@@ -404,7 +419,7 @@ function parseHype(c: Check, v: unknown, where: string): ThemeHype {
   const basis = c.oneOf(o, 'basis', where, HYPE_BASES)
   const ref = c.optStr(o, 'gartner_ref', where)
   if (basis === 'gartner' && !ref) c.fail(where, 'a Gartner placement must name its reference (gartner_ref)')
-  const hype: ThemeHype = { ...parseSlot(c, v, where), basis, ...(ref ? { gartner_ref: ref } : {}), rationale: c.str(o, 'rationale', where) }
+  const hype: ThemeHype = { ...parseSlot(c, v, where), basis, ...(ref ? { gartner_ref: ref } : {}), rationale: c.str(o, 'rationale', where), ...(o.short_note === undefined ? {} : { short_note: c.str(o, 'short_note', where) }) }
   if (basis !== 'combined') return hype
   const reading_refs = c.ids(o, 'reading_refs', where)
   if (Array.isArray(o.reading_refs) && !reading_refs.length) c.fail(where, 'a combined position must name the readings it was worked out from')
@@ -413,6 +428,19 @@ function parseHype(c: Check, v: unknown, where: string): ThemeHype {
     ...hype, reading_refs, own_reading: parseSlot(c, o.own_reading, `${where}.own_reading`),
     range: { low: parseSlot(c, range.low, `${where}.range.low`), high: parseSlot(c, range.high, `${where}.range.high`) },
     agreement: c.oneOf(o, 'agreement', where, HYPE_AGREEMENTS),
+    ...(o.against === undefined ? {} : { against: c.ids(o, 'against', where) }),
+    ...(o.moved === undefined ? {} : { moved: parseMove(c, o.moved, `${where}.moved`) }),
+  }
+}
+
+function parseMove(c: Check, v: unknown, where: string): HypeMove {
+  const o = c.obj(v, where) || {}
+  return {
+    from: parseSlot(c, o.from, `${where}.from`), since: c.str(o, 'since', where, FULL_DATE),
+    by: c.list(o, 'by', where, 1).map((x, i) => {
+      const vote = c.obj(x, `${where}.by[${i}]`) || {}
+      return { voice: c.str(vote, 'voice', `${where}.by[${i}]`), change: c.oneOf(vote, 'change', `${where}.by[${i}]`, HYPE_MOVE_CHANGES) }
+    }),
   }
 }
 
@@ -443,6 +471,7 @@ function parseReport(c: Check, v: unknown, where: string): HypeReport | null {
   if (url !== undefined && !HTTPS.test(url)) c.fail(`${where}.url`, 'must be an https link')
   return {
     report_id: c.str(o, 'report_id', where, ID), title: c.str(o, 'title', where), publisher: c.str(o, 'publisher', where),
+    ...(o.role === undefined ? {} : { role: c.str(o, 'role', where) }),
     published: c.str(o, 'published', where, LOOSE_DATE), ...(url && HTTPS.test(url) ? { url } : {}), access: c.oneOf(o, 'access', where, REPORT_ACCESS),
     ...(o.kind === undefined ? {} : { kind: c.oneOf(o, 'kind', where, HYPE_REPORT_KINDS) }),
     ...(o.scale_note === undefined ? {} : { scale_note: c.str(o, 'scale_note', where) }),
@@ -532,7 +561,7 @@ export function parseThemeBoard(value: unknown): { ok: true; board: ThemeBoard }
       }
     }
     if (t.hype_cycle?.gartner_ref && !byTech.has(t.hype_cycle.gartner_ref)) c.fail(where, `names an unknown Gartner placement ${t.hype_cycle.gartner_ref}`)
-    for (const r of t.hype_cycle?.reading_refs || []) if (!readingIds.has(r)) c.fail(where, `names an unknown reading ${r}`)
+    for (const r of [...(t.hype_cycle?.reading_refs || []), ...(t.hype_cycle?.against || [])]) if (!readingIds.has(r)) c.fail(where, `names an unknown reading ${r}`)
   }
   return c.errors.length ? { ok: false, errors: c.errors } : { ok: true, board }
 }
