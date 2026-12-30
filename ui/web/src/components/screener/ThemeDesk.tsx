@@ -12,7 +12,7 @@ import { api } from '../../lib/api'
 import { useStore } from '../../lib/store'
 import type { WireConfig } from '../../lib/wire'
 import { hasLeadingCompanies } from '../../lib/leadingCompanies'
-import { boardAgeDays, boardCounts, sourceGroups } from '../../lib/themeDesk'
+import { boardAgeDays, boardCounts, missedRefresh, sourceGroups, voteWords } from '../../lib/themeDesk'
 import {
   CATEGORY_LABEL, CONSENSUS_LABEL, formatLooseDate, themeTally, withHypeCycle, type InvestorTheme, type ThemeBoard, type ThemeBoardRead, type TrustedSource,
 } from '../../../../shared/theme-board'
@@ -256,6 +256,8 @@ function Desk({ swarmId, title, voices, board, trusted, refreshCommand, screenin
 
   const openTheme = useCallback((id: string) => setPane({ kind: 'theme', id }), [setPane])
   const age = boardAgeDays(board.as_of)
+  const missed = missedRefresh(board.refresh)
+  const notInFull = counts.readInPart + counts.pressOnly
 
   return (
     <div className="tdesk">
@@ -264,10 +266,10 @@ function Desk({ swarmId, title, voices, board, trusted, refreshCommand, screenin
           <h1 title={`What ${voices} expect over the ${board.horizon}.`}>{title}</h1>
           <p>{board.horizon.charAt(0).toUpperCase() + board.horizon.slice(1)}</p>
           <p className="tdesk__asof">
-            As of {formatLooseDate(board.as_of)} · {counts.read} of {counts.listed} sources read
+            As of {formatLooseDate(board.as_of)} · {counts.read} of {counts.listed} sources read{notInFull > 0 && `, ${notInFull} not in full`}
           </p>
-          {age !== null && age > STALE_DAYS && (
-            <p className="tdesk__stale" role="status">This board is {age} days old.{refreshCommand ? <> Refresh it with <code>{refreshCommand}</code>.</> : null}</p>
+          {(missed || (age !== null && age > STALE_DAYS)) && (
+            <p className="tdesk__stale" role="status">{missed ? `The refresh due ${formatLooseDate(missed)} did not run. ` : ''}This board is {age} {age === 1 ? 'day' : 'days'} old.{refreshCommand ? <> Refresh it with <code>{refreshCommand}</code>.</> : null}</p>
           )}
           {refreshFailure && (
             <p className="tdesk__stale" role="status" title={refreshFailure}>
@@ -304,7 +306,7 @@ function Desk({ swarmId, title, voices, board, trusted, refreshCommand, screenin
                       <span className={`tdesk__label tdesk__label--${t.consensus}`}>{CONSENSUS_LABEL[t.consensus]}</span>
                     </span>
                     <span className="tdesk__itemmeta">
-                      <span>{tally.sources} {tally.sources === 1 ? 'source' : 'sources'}</span>
+                      <span>{voteWords(tally)}</span>
                       <span>{CATEGORY_LABEL[t.category]}</span>
                     </span>
                   </span>

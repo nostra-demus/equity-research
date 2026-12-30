@@ -23,6 +23,9 @@
       "maxItems": 40,
       "items": { "$ref": "#/definitions/theme" }
     },
+    "refresh": { "type": "object", "additionalProperties": false, "description": "When the board was last refreshed and searched, and when the next run is due. The screen says so when that day has passed.", "required": ["last_run", "next_run", "last_search"], "properties": { "last_run": { "type": "string", "format": "date" }, "next_run": { "type": "string", "format": "date" }, "last_search": { "type": "string", "format": "date", "description": "The last search for sources and themes that are not on the board." } } },
+    "facts": { "type": "array", "maxItems": 12, "items": { "$ref": "#/definitions/board_fact" } },
+    "watch": { "type": "object", "additionalProperties": false, "required": ["sources", "claims", "retired"], "properties": { "sources": { "type": "array", "items": { "$ref": "#/definitions/watch_source" } }, "claims": { "type": "array", "items": { "$ref": "#/definitions/watch_claim" } }, "retired": { "type": "array", "items": { "$ref": "#/definitions/retired_theme" } } } },
     "hype_cycle_reference": { "$ref": "#/definitions/hype_cycle_reference" }
   },
   "definitions": {
@@ -47,13 +50,15 @@
       "properties": {
         "source_id": { "$ref": "#/definitions/id" },
         "name": { "type": "string", "minLength": 2, "maxLength": 80 },
-        "kind": { "type": "string", "enum": ["official_body", "asset_manager", "sell_side", "alternative_manager", "hedge_fund", "independent_research", "industry_participant", "venture_capital"], "description": "official_body = a government agency or an intergovernmental or study-group body that publishes the statistics a market is judged on. industry_participant = a producer, a user, or their trade body: it knows its market and has a stake in the answer. venture_capital firms invest in private companies. The last two are shown under their own label and can never lift a theme's consensus label (THEME_BOARD.md section 3)." },
+        "kind": { "type": "string", "enum": ["official_body", "asset_manager", "sell_side", "alternative_manager", "hedge_fund", "independent_research", "named_person", "industry_participant", "venture_capital"], "description": "official_body = a government agency or an intergovernmental or study-group body that publishes the statistics a market is judged on. named_person = one well-known investor or economist speaking for themselves; the trusted list says when that person and a firm on the list are one voice. industry_participant = a producer, a user, or their trade body: it knows its market and has a stake in the answer. venture_capital firms invest in private companies: their views are shown and counted apart and are no part of a theme's label (THEME_BOARD.md section 3)." },
         "status": {
           "type": "string",
-          "enum": ["read", "paywalled", "unreachable", "no_recent_outlook"],
-          "description": "read = at least one free document was read this run. The other three are honest gaps: the source is listed so the reader can see it was tried, and it may not support any theme."
+          "enum": ["read", "paywalled", "unreachable", "no_recent_outlook", "gated"],
+          "description": "read = at least one free document was read. The others are honest gaps and may not support any theme. gated = every copy found asks the visitor to accept terms or to say who they are first."
         },
         "status_note": { "type": "string", "minLength": 8, "maxLength": 400 },
+        "checked": { "type": "string", "format": "date", "description": "The last day somebody tried to read this source." },
+        "last_read": { "type": "string", "format": "date", "description": "The last day one of its documents was opened and read. Absent when that has never worked." },
         "documents": { "type": "array", "items": { "$ref": "#/definitions/document" } }
       },
       "allOf": [
@@ -76,10 +81,15 @@
           "description": "primary = the investor's own page, PDF or press release. secondary = someone else's dated report of it (always shown labelled, and never used when the primary document was readable)."
         },
         "via": { "type": "string", "minLength": 2, "maxLength": 80, "description": "The outlet that reported it. Required for a secondary document." },
-        "authors": { "type": "string", "maxLength": 200 }
+        "authors": { "type": "string", "maxLength": 200 },
+        "pages": { "type": "integer", "minimum": 1, "description": "How many pages a PDF has. A view cannot cite a page after the last one." },
+        "coverage": { "type": "string", "enum": ["full", "part"], "description": "full = the whole text of this document was read. part = a summary, an extract, some pages, or the free opening." },
+        "coverage_note": { "type": "string", "minLength": 8, "maxLength": 240, "description": "What was and was not read. Required when coverage is part." },
+        "gate": { "type": "string", "enum": ["terms", "investor_type", "residency", "sign_in"], "description": "The page asks the visitor for this before reading. No view may rest on such a document." }
       },
       "allOf": [
-        { "if": { "properties": { "access": { "const": "secondary" } } }, "then": { "required": ["via"] } }
+        { "if": { "properties": { "access": { "const": "secondary" } } }, "then": { "required": ["via"] } },
+        { "if": { "required": ["coverage"], "properties": { "coverage": { "const": "part" } } }, "then": { "required": ["coverage_note"] } }
       ]
     },
     "view": {
@@ -89,13 +99,21 @@
       "properties": {
         "source_id": { "$ref": "#/definitions/id" },
         "doc_id": { "$ref": "#/definitions/id" },
-        "stance": { "type": "string", "enum": ["supports", "challenges", "mixed"] },
+        "stance": { "type": "string", "enum": ["supports", "challenges", "mixed", "related"], "description": "About the theme's proposition and nothing else. supports, challenges and mixed are votes. related = worth reading beside the theme, but it does not answer the proposition, so it is shown and not counted." },
         "claim": { "type": "string", "minLength": 12, "maxLength": 420, "description": "What this source says about the theme, in plain words, with its numbers and its own hedges kept." },
         "quote": { "type": "string", "minLength": 8, "maxLength": 260, "description": "A short verbatim quote (30 words at most) that literally appears in the document." },
         "speaker": { "type": "string", "maxLength": 120 },
-        "locator": { "type": "string", "maxLength": 60, "description": "Page or section, when the document has one (e.g. 'p.10')." }
+        "locator": { "type": "string", "maxLength": 60, "description": "Page or section, when the document has one (e.g. 'p.10')." },
+        "horizon": { "type": "string", "enum": ["window", "longer", "past", "not_stated"], "description": "window = the period the board covers, or a yearly figure inside it. longer = a view over several years. past = what already happened. Only window can vote." },
+        "said_as": { "type": "string", "enum": ["forecast", "preference", "risk", "fact"], "description": "How the source says it. A risk or a scenario outside the base case, and a fact about the past, cannot vote." },
+        "speaks_for_source": { "type": "boolean", "description": "false = a guest, a survey answer or somebody quoted by the source. Cannot vote." },
+        "checked": { "type": "string", "format": "date", "description": "The day an agent that did not gather this view opened the document again and found it there. Required for a vote." }
       }
     },
+    "board_fact": { "type": "object", "additionalProperties": false, "description": "A fact several themes lean on that an event can change. The checker refuses the board once `next_event` has passed, so it is looked up again.", "required": ["fact_id", "label", "value", "as_of", "source_name", "url", "checked", "next_event", "themes"], "properties": { "fact_id": { "$ref": "#/definitions/id" }, "label": { "type": "string", "minLength": 4, "maxLength": 60}, "value": { "type": "string", "minLength": 2, "maxLength": 60}, "as_of": { "type": "string", "format": "date", "description": "The day the value took effect or was quoted. A view written before it is marked on the screen." }, "change": { "type": "string", "minLength": 4, "maxLength": 80, "description": "What happened that day, in a few words, when the value came from a decision ('Fed rate rise'). Absent for a price." }, "source_name": { "type": "string", "minLength": 2, "maxLength": 80}, "url": { "$ref": "#/definitions/https_url" }, "checked": { "type": "string", "format": "date" }, "next_event": { "type": "string", "format": "date" }, "themes": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/id" } } } },
+    "watch_source": { "type": "object", "additionalProperties": false, "description": "A source or person looked at and not on the trusted list.", "required": ["name", "checked", "outcome", "reason"], "properties": { "name": { "type": "string", "minLength": 2, "maxLength": 120}, "url": { "$ref": "#/definitions/https_url" }, "checked": { "type": "string", "format": "date" }, "outcome": { "type": "string", "enum": ["gated", "paywalled", "failed", "nothing_recent", "no_answer", "same_house", "not_authoritative"] }, "reason": { "type": "string", "minLength": 8, "maxLength": 240} } },
+    "watch_claim": { "type": "object", "additionalProperties": false, "description": "A claim that may become a theme: too few independent houses make it so far.", "required": ["claim", "sources", "first_seen", "checked", "missing"], "properties": { "claim": { "type": "string", "minLength": 20, "maxLength": 200}, "sources": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 2, "maxLength": 80} }, "first_seen": { "type": "string", "format": "date" }, "checked": { "type": "string", "format": "date" }, "missing": { "type": "string", "minLength": 8, "maxLength": 200} } },
+    "retired_theme": { "type": "object", "additionalProperties": false, "required": ["theme_id", "title", "on", "reason"], "properties": { "theme_id": { "$ref": "#/definitions/id" }, "title": { "type": "string", "minLength": 6, "maxLength": 80}, "on": { "type": "string", "format": "date" }, "reason": { "type": "string", "minLength": 8, "maxLength": 240} } },
     "sector_row": {
       "type": "object",
       "additionalProperties": false,
@@ -226,6 +244,7 @@
         "theme_id": { "$ref": "#/definitions/id" },
         "title": { "type": "string", "minLength": 6, "maxLength": 80 },
         "summary": { "type": "string", "minLength": 30, "maxLength": 420 },
+        "proposition": { "type": "string", "minLength": 20, "maxLength": 200, "description": "The one sentence every vote on this theme is about, with its date. A source that does not answer it is `related`." },
         "category": {
           "type": "string",
           "enum": ["technology", "rates_and_money", "energy_and_resources", "geopolitics", "credit", "consumer", "health", "regions", "portfolio", "oil_gas_coal", "precious_metals", "base_metals", "critical_minerals", "agriculture"]
@@ -233,11 +252,11 @@
         "consensus": {
           "type": "string",
           "enum": ["consensus", "majority", "contested", "emerging"],
-          "description": "Derived from the balance of views, one vote per source under its least favourable stance (THEME_BOARD.md section 3). emerging = three or fewer public-market sources name it. Otherwise: consensus = at least four in five sources agree and no more than one in ten disagrees; contested = fewer than three in five agree, or at least one in four disagrees; majority = in between. Venture capital firms never add to the count behind emerging and can never lift a label: the balance must also hold among public-market sources alone."
+          "description": "Derived from the balance of votes on the proposition, one vote per source under its least favourable stance (THEME_BOARD.md section 3). `related` views and venture capital firms are left out. emerging = three or fewer sources vote. Otherwise: consensus = at least four in five agree and no more than one in ten disagrees; contested = fewer than three in five agree, or at least one in four disagrees; majority = in between. Producers, users and their trade bodies can lower a label and never lift it."
         },
         "what_is_changing": { "type": "string", "minLength": 30, "maxLength": 700 },
         "why_now": { "type": "string", "minLength": 30, "maxLength": 700 },
-        "views": { "type": "array", "minItems": 1, "maxItems": 60, "items": { "$ref": "#/definitions/view" } },
+        "views": { "type": "array", "minItems": 1, "maxItems": 120, "items": { "$ref": "#/definitions/view" } },
         "sectors": { "type": "array", "minItems": 2, "maxItems": 40, "items": { "$ref": "#/definitions/sector_row" } },
         "companies": { "type": "array", "maxItems": 60, "items": { "$ref": "#/definitions/company" } },
         "what_would_change_it": { "type": "array", "minItems": 1, "maxItems": 8, "items": { "$ref": "#/definitions/change_trigger" } },

@@ -241,6 +241,13 @@ in the pane, then the companies the sources name inside that theme.
   sources were read; whose voices they are is the name's tooltip, not a sentence. The links above the themes come from what the board carries: the hype cycle, or
   "Where prices are heading"; "Leading companies worldwide" when companies are listed for their size;
   "Sources we read" always. A board without one of these has no empty page for it.
+- **What was not fully read is never a plain "Read".** The sources view marks a source as read, read in
+  part, known from a press report, asking for terms, behind a paywall, with nothing recent, or not
+  reached, with the date of its newest document and the day somebody last looked. The left bar counts the
+  partial ones apart. What was looked at and not added, claims that are not yet a theme, themes taken off
+  and the facts the themes rest on are folds of the same page. A missed refresh is said in the left bar,
+  from the board's own `next_run` and the clock. Every list of sources uses one row shape and one table
+  (`ui/shared/source-status.ts`, `SourceStatusTable.tsx`).
 - **On the wire surface the desk takes the main pane, beside the news rail.** The price tiles step aside
   while it is open, because it has its own prices. Themes grouped from the news are a different thing, so
   they are not mixed in: when there are any that passed their checks, one link at the foot of the bar opens
@@ -255,10 +262,12 @@ in the pane, then the companies the sources name inside that theme.
   that fails keeps the board on screen and says so in the left bar; it never blanks the reader.
 - **Nothing is attributed loosely.** A sector row or hype placement either names its sources
   or carries the "Our inference" tag the board gave it. Stance is a glyph plus a word (✓ Agrees,
-  ✕ Disagrees, ≈ In two minds), never colour alone. Inside each group the sources that disagree or
+  ✕ Disagrees, ≈ In two minds, · Related), never colour alone. Inside each group the sources that disagree or
   are in two minds are listed first and are never folded, however many there are: the "Show all" fold
-  keeps every one of them and can only tuck away agreement (`foldedCount`). Venture capital firms, and producers,
-  users and their trade bodies, are each their own group. That they cannot lift a theme's label is the
+  keeps every one of them and can only tuck away agreement and context (`foldedCount`). What a reader has
+  to know about one view is a tag of a few words beside it (`viewTags`: "A risk, not a forecast", "Read in
+  part", "Before the Fed rate rise"), quiet, never a sentence. Venture capital firms, and producers,
+  users and their trade bodies, are each their own group. That the first are not counted and the second cannot lift a theme's label is the
   tooltip of the label and of the group's heading (`CONSENSUS_COUNTING_NOTE`). No box explains who they
   are: the owner had it removed (2026-12-30, "you think i dont know what they are").
 - **The agreement label follows the balance of views, and a bar of the same counts sits beside it.**
@@ -267,7 +276,11 @@ in the pane, then the companies the sources name inside that theme.
   label; the publish gate derives it from the views (THEME_BOARD.md §3), and the screen never works it
   out again, so there is one rule in one place. Beside every label is the agreement bar
   (`AgreementBar.tsx`): one stacked bar, always agree, then in two minds, then disagree, each part as
-  long as its share of the sources, every source counted once (`themeTally`). The order carries the
+  long as its share of the votes, every source counted once (`themeTally`). A related view is no vote. A
+  venture firm's is on a line of its own under the counts, "not counted", never in the bar: five venture
+  firms in it once read as five investors. The filters over "Who says what" show exactly the sources they
+  count, with venture firms under their own button. In the left bar the count says "13 votes, 25 sources"
+  where the two differ. The exact claim the votes are about is printed in the same card. The order carries the
   meaning, so it reads without colour; the counts are its label for a screen reader and are printed
   under it on the theme page. What a label means in numbers is the label's tooltip, not a sentence under it. A part that is drawn keeps a least width, so one dissenter among thirty
   is still seen. In the left bar the bar comes first and is the same width on every row, so the bars
