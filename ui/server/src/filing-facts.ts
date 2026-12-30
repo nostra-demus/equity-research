@@ -47,6 +47,8 @@ export interface FilingAccounts {
   sales?: number
   gross_profit?: number
   net_income?: number
+  /** The yearly report that the twelve months of `net_income` start from, where no filing states them as one figure. */
+  income_year?: { end: string; url: string }
   equity?: number
   long_term_debt?: number
   /** All of it, where the filing shows what is due within a year too. */
@@ -137,12 +139,13 @@ export function quarterTo(flow: Flow, end: number): number | null {
   const others = flow.quarters.filter((f) => Date.parse(f.start!) >= Date.parse(year.start!) - SAME_END && Date.parse(f.end) <= end - 60 * DAY_MS)
   return others.length === 3 ? year.val - others.reduce((sum, f) => sum + f.val, 0) : null
 }
+const lastYear = (flow: Flow, end: number): Fact | undefined => flow.years.filter((f) => Date.parse(f.end) < end).sort((a, b) => b.end.localeCompare(a.end))[0]
 /** The year that ends on a day: a filed year, or the last filed year with its newer quarters put in and the same
  *  quarters of the year before taken out. */
 export function yearTo(flow: Flow, end: number): number | null {
   const filed = flow.years.find((f) => near(f.end, end))
   if (filed) return filed.val
-  const base = flow.years.filter((f) => Date.parse(f.end) < end).sort((a, b) => b.end.localeCompare(a.end))[0]
+  const base = lastYear(flow, end)
   if (!base) return null
   const since = Date.parse(base.end)
   const newer = flow.quarters.filter((f) => Date.parse(f.start!) >= since - SAME_END && Date.parse(f.end) <= end + SAME_END)
@@ -176,6 +179,8 @@ export function accountsOf(cik: number, lines: { sales: Flow[]; gross_profit: Fl
   if (year && year.v > 0) accounts.sales = year.v
   put('gross_profit', yearTo(lines.gross_profit, end))
   put('net_income', yearTo(lines.net_income, end))
+  const base = accounts.net_income === undefined || lines.net_income.years.some((f) => near(f.end, end)) ? undefined : lastYear(lines.net_income, end)
+  if (base) accounts.income_year = { end: base.end, url: filingUrl(cik, base.accn) }
   put('equity', at(lines.equity))
   put('long_term_debt', lines.debt.map(at).find((v) => v !== undefined))
   // The average misses shares issued late in the quarter, and those a loss leaves out. Two counts far apart are not in the
@@ -221,7 +226,7 @@ export function isFilingFacts(value: unknown): value is FilingFacts {
   const ok = (x: unknown) => { const v = x as ScreenFiling; return !!v && Number.isFinite(v.now) && Number.isFinite(v.prior) && v.prior > 0 && typeof v.end === 'string' && link(v.url) && (v.currency === undefined || typeof v.currency === 'string') }
   const accounts = (x: unknown) => { const v = x as FilingAccounts; return !!v && isDay(v.end) && link(v.url) && [v.sales, v.gross_profit, v.net_income, v.equity, v.long_term_debt, v.debt, v.operating_income, v.shares, v.average].every(number)
     && (v.year === undefined || !!v.year && isDay(v.year.end) && [v.year.free_cash, v.year.dividends, v.year.per_share, v.year.sales, v.year.sales_before].every(number))
-    && (v.quarter_sales === undefined || Number.isFinite(v.quarter_sales?.now) && v.quarter_sales.prior > 0) }
+    && (v.income_year === undefined || isDay(v.income_year?.end) && link(v.income_year.url)) && (v.quarter_sales === undefined || Number.isFinite(v.quarter_sales?.now) && v.quarter_sales.prior > 0) }
   return !!f && (f.version === 2 || f.version === 3) && typeof f.retrieved_at === 'string' && Number.isFinite(Date.parse(f.retrieved_at)) && (f.newest_end === null || typeof f.newest_end === 'string')
     && !!f.companies && typeof f.companies === 'object' && !Array.isArray(f.companies)
     && Object.values(f.companies).every((c) => c && (c.order_book === undefined || ok(c.order_book)) && (c.plant === undefined || ok(c.plant))

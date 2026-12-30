@@ -265,7 +265,7 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
       ticker: row.ticker, name: row.company, industry, country: who.country, ...(who.american ? { american: true as const } : {}),
       // The SEC writes plain "NYSE" for its smaller sister markets too, so it only stands in.
       exchange: who.exchange ?? filed?.exchange ?? null, covered: true, sources,
-      filing: book ? { end: book.end, url: book.url, ...(sources.return?.from === 'filing' ? { return_of: { income: book.net_income!, equity: book.equity!, ...(financial ? {} : { debt: book.long_term_debt! }) } } : {}) } : null, market_cap_musd: size, sales_musd: sales === null ? null : round(sales, 0),
+      filing: book ? { end: book.end, url: book.url, ...(sources.return?.from === 'filing' ? { return_of: { income: book.net_income!, equity: book.equity!, ...(financial ? {} : { debt: book.long_term_debt! }), ...(book.income_year ? { year: book.income_year } : {}) } } : {}) } : null, market_cap_musd: size, sales_musd: sales === null ? null : round(sales, 0),
       return_pct: back, return_basis: financial ? 'equity' as const : 'capital' as const, gross_margin_pct: take('margin', own(of(book?.gross_profit, book?.sales)), r('grossMargin')),
       sales_rank: null, sales_share_pct: null, industry_size: null,
       forward_pe: forecast?.value ?? null, trailing_pe: trailing?.value ?? null,
