@@ -16,7 +16,7 @@
 //   - the spreadsheet cannot carry a formula.
 import assert from 'node:assert/strict'
 import type { ScreenCompany, ScreenGroup, ScreenNewsRead } from '../../../shared/theme-screen'
-import { STEPS, addStep, answersFor, barWords, clean, flipStep, noteOf, pickGroups, pickOnly, pickSubsector, removeStep, sourcesOf, spanWords, stepsOf, tradesIn, wordsFor, subsectorsIn, toAdd, googleFinance, freshPicks, freshSettings, growth, inMarket, levelWords, marketOf, marketsIn, money, readLevel, readSettings, reportLink, runFunnel, scorecard, setStep, signed, sortCompanies, spread, toCsv, tooOld, undercutHere, verdictOf, type Settings, type StepId } from './themeScreen'
+import { STEPS, addStep, answersFor, barWords, clean, flipStep, keepUnknown, noteOf, pickGroups, pickOnly, pickSubsector, removeStep, sourcesOf, spanWords, stepsOf, tradesIn, wordsFor, subsectorsIn, toAdd, googleFinance, freshPicks, freshSettings, growth, inMarket, levelWords, marketOf, marketsIn, money, readLevel, readSettings, reportLink, runFunnel, scorecard, setStep, signed, sortCompanies, spread, toCsv, tooOld, undercutHere, verdictOf, type Settings, type StepId } from './themeScreen'
 import { CHECKS, countData, dataState, worst } from './screenData'
 
 const co = (ticker: string, extra: Partial<ScreenCompany> = {}): ScreenCompany => ({
@@ -222,7 +222,7 @@ assert.ok(STEPS.every((s) => s.rule.measure && s.rule.source && s.rule.gap && (s
   assert.deepEqual([wordsFor(stepOf('gross').rule.source, stepOf('gross').rule.home, ['Taiwan']), wordsFor(stepOf('gross').rule.source, stepOf('gross').rule.home, ['Taiwan', 'Europe']), wordsFor('Finviz only', undefined, ['Europe'])],
     ['The company’s SEC filing. Taiwan: its exchange', 'The company’s SEC filing. Taiwan: its exchange. Europe: its yearly report', 'Finviz only'])
   const listed = (ticker: string, from: 'finviz' | 'closes' | 'twse', country: string) => co(ticker, { country, market_cap_musd: 9000, sources: { size: { from, at: '2026-11-30' } } })
-  assert.deepEqual(tradesIn([listed('ASML', 'finviz', 'Netherlands'), listed('SU.PA', 'closes', 'France'), listed('2317.TW', 'twse', 'Taiwan'), listed('CAT', 'finviz', 'USA')]), [{ home: null, n: 2 }, { home: 'Europe', n: 1 }, { home: 'Taiwan', n: 1 }])
+  assert.deepEqual(tradesIn([listed('ASML', 'finviz', 'Netherlands'), listed('SU.PA', 'closes', 'France'), listed('2317.TW', 'twse', 'Taiwan'), listed('CAT', 'finviz', 'USA'), listed('TSM', 'twse', 'Taiwan')]), [{ home: null, n: 3 }, { home: 'Europe', n: 1 }, { home: 'Taiwan', n: 1 }])
   const past = co('P', { trailing_pe: 14, sources: { earnings: { from: 'finviz', at: '2026-12-30' } } })
   assert.equal(verdictOf(stepOf('valuation'), past, setStep(off(), 'valuation', true, 30)), 'pass'); assert.equal(answersFor(past, off())[2].text, '14× last year’s earnings'); assert.equal(answersFor({ ...past, forward_pe: 12 }, off())[2].text, '12× next year’s earnings')
 }
@@ -285,7 +285,7 @@ assert.ok(STEPS.every((s) => s.rule.measure && s.rule.source && s.rule.gap && (s
   const more = (values: NonNullable<ScreenCompany['more']>['values']) => ({ more: { from: 'finviz' as const, at: '2026-12-30', values } })
   const paid = addStep(off(), stepOf('dividend')); assert.deepEqual(paid.knownOnly, ['dividend'])
   // With its source closed an empty one says nothing, so nobody is left out for it.
-  assert.deepEqual(addStep(off(), stepOf('dividend'), true).knownOnly, [])
+  assert.deepEqual(addStep(off(), stepOf('dividend'), true).knownOnly, []); assert.deepEqual(keepUnknown({ ...paid, knownOnly: ['moat', 'dividend'] }).knownOnly, ['moat'])
   const pay = stage(runFunnel([co('PAYS', more({ dividend: 3.1 })), co('LESS', more({ dividend: 1 })), co('NONE')], groups, freshPicks(groups), paid), 'dividend')
   assert.deepEqual([names(pay.left), pay.dropped, pay.unknown, pay.unknownOut], ['PAYS', 2, 0, 1])
   assert.deepEqual(answersFor(co('PAYS', more({ dividend: 3.1 })), paid).filter((a) => a.id === 'dividend').map((a) => [a.text, a.source]), [['3.1% · at the price last read', 'Finviz, read 30 Dec']])

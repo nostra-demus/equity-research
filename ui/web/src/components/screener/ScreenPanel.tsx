@@ -9,7 +9,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties }
 import { api } from '../../lib/api'
 import { useOpenResearch } from '../../lib/useOpenResearch'
 import {
-  NEWS_STATE, SOURCE_NAME, STEPS, addStep, answersFor, barWords, barsOf, clean, flipStep, freshPicks, freshSettings, googleFinance, inMarket, levelWords, marketsIn, money, newsGap, noteOf, pickGroups, pickOnly, pickSubsector, placeOn, readLevel, readSettings, removeStep, runFunnel, scorecard, setStep, signOf,
+  NEWS_STATE, SOURCE_NAME, STEPS, addStep, answersFor, barWords, barsOf, clean, flipStep, freshPicks, freshSettings, googleFinance, inMarket, keepUnknown, levelWords, marketsIn, money, newsGap, noteOf, pickGroups, pickOnly, pickSubsector, placeOn, readLevel, readSettings, removeStep, runFunnel, scorecard, setStep, signOf,
   sortCompanies, sourcesOf, spanWords, spread, stepsOf, subsectorName, subsectorsIn, toAdd, toCsv, tooOld, tradesIn, undercutHere, verdictOf, wordsFor,
   type Picks, type Settings, type SortKey, type Stage, type Step, type StepId, type Verdict,
 } from '../../lib/themeScreen'
@@ -153,12 +153,18 @@ const Close = ({ onClose }: { onClose: () => void }) => (
 function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
   swarmId: string; theme: InvestorTheme; data: Loaded; open: boolean; full: boolean; setOpen: (v: boolean) => void; setFull: (v: boolean) => void
 }) {
-  const settingsKey = `screening.framework.${swarmId}`
+  const settingsKey = `screening.framework.${swarmId}`; const closedKey = `${settingsKey}.closed`
   const picksKey = `screening.sectors.${swarmId}.${theme.theme_id}`
   const undoKey = `screening.undo.${swarmId}`
   const markets = data.scope.home.flatMap((h) => (h.companies === null ? [] : [h.market]))
   const waiting = data.scope.home.flatMap((h) => (h.companies === null ? [h.market] : []))
-  const [settings, setSettingsState] = useState<Settings>(() => readSettings(store.read(settingsKey)))
+  const [settings, setSettingsState] = useState<Settings>(() => {
+    const kept = readSettings(store.read(settingsKey))
+    if (!data.scope.stopped || store.read(closedKey)) return kept
+    const next = keepUnknown(kept)
+    store.write(settingsKey, next); store.write(closedKey, true)
+    return next
+  })
   const [picks, setPicksState] = useState<Picks>(() => readPicks(store.read(picksKey), data.groups))
   const [at, setAt] = useState<StepId | null>(null)
   /** What the theme itself is, and the filters to add: both open apart from the steps. */

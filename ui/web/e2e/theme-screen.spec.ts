@@ -473,6 +473,12 @@ test('a source that may not be read any more is said to be so', async ({ page, c
   // An added filter whose empty numbers used to be an answer leaves nobody out now.
   await panel(page).getByRole('button', { name: 'Add a filter' }).click(); await panel(page).getByRole('button', { name: 'Dividend yield' }).click()
   await expect(row(page, 'Dividend yield')).toHaveAccessibleName(/: (\d) left, incl\. \1 not known/)
+  // The same filter kept from before the source closed: let go once, and what the reader chooses after that stands.
+  await page.evaluate(() => { const key = 'screening.framework.screener'; const kept = JSON.parse(localStorage.getItem(key)!); localStorage.setItem(key, JSON.stringify({ ...kept, knownOnly: ['dividend'] })); localStorage.removeItem(`${key}.closed`) })
+  const nobody = () => ({ json: { ...body, companies: body.companies.map((c) => ({ ...c, more: null })) } })
+  await open(page, context, nobody); await expect(row(page, 'Dividend yield')).toHaveAccessibleName(/incl\. \d not known/)
+  await page.evaluate(() => { const key = 'screening.framework.screener'; localStorage.setItem(key, JSON.stringify({ ...JSON.parse(localStorage.getItem(key)!), knownOnly: ['dividend'] })) })
+  await open(page, context, nobody); await expect(row(page, 'Dividend yield')).toHaveAccessibleName(/: 0 left/)
   await open(page, context, () => ({ json: screen }))
   await expect(panel(page).locator('.screen__scope')).toBeVisible(); await expect(panel(page).locator('.screen__stopped')).toHaveCount(0)
 })

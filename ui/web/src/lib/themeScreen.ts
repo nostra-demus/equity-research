@@ -210,9 +210,8 @@ export function marketsIn(companies: ScreenCompany[]): { market: string; n: numb
 export function tradesIn(companies: ScreenCompany[]): { home: string | null; n: number }[] {
   const n = new Map<string | null, number>()
   for (const c of companies.filter((x) => x.covered)) {
-    // Finviz and the SEC cover what trades in the US. Any other source is there for what does not.
-    const from = c.sources.size?.from
-    const at = from && from !== 'finviz' && from !== 'filing' ? marketOf(c) : null
+    // A company listed only at home carries its market in the ticker ("2330.TW"). A US line has none, wherever its numbers are from.
+    const at = c.ticker.includes('.') ? marketOf(c) : null
     n.set(at, (n.get(at) ?? 0) + 1)
   }
   return [...n].map(([home, n]) => ({ home, n })).sort((a, b) => Number(!!a.home) - Number(!!b.home) || b.n - a.n)
@@ -298,6 +297,8 @@ export const setStep = (settings: Settings, id: StepId, on: boolean, level = set
 /** A filter put into the funnel. `closed`: the source for the US gives no numbers now, so an empty one is no answer. */
 export const addStep = (settings: Settings, step: Step, closed = false): Settings =>
   ({ ...setStep(settings, step.id, true), knownOnly: step.strict && !closed ? [...settings.knownOnly.filter((x) => x !== step.id), step.id] : settings.knownOnly })
+/** Kept settings on the first visit after that source closed: these filters had left out who has no number by themselves. */
+export const keepUnknown = (settings: Settings): Settings => ({ ...settings, knownOnly: settings.knownOnly.filter((id) => !STEPS.some((s) => s.id === id && s.strict)) })
 /** A filter taken out again: it leaves nothing behind. */
 export function removeStep(settings: Settings, step: Step): Settings {
   const rest = (list: string[]) => list.filter((x) => x !== step.id)

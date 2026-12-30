@@ -72,8 +72,9 @@ export type HomeCompany = Pick<ScreenCompany, 'ticker' | 'name' | 'industry' | '
     /** What it has for the filters a reader can add. */
     more?: ScreenMore }
 
-/** `long_debt_only`: the debt is the long-term part alone, so the whole can be more, never less. */
-type Facts = Omit<ScreenCompany, 'groups' | 'named' | 'ai_undercut'> & { debt_to_equity: number | null; long_debt_only?: true; net_margin_pct: number | null; price_to_sales: number | null }
+/** `long_debt_only`: the debt is the long-term part alone, so the whole can be more, never less. `home`: it has numbers from its
+ *  home market, so it says nothing about what is known of the companies that trade in the US alone. */
+type Facts = Omit<ScreenCompany, 'groups' | 'named' | 'ai_undercut'> & { debt_to_equity: number | null; long_debt_only?: true; home?: true; net_margin_pct: number | null; price_to_sales: number | null }
 
 /** One field of a company, from the newest table that carries it. */
 function field(finviz: FinvizData | undefined, kind: 'numbers' | 'text', key: string): number | string | null { return found(finviz, kind, key)?.value ?? null }
@@ -258,7 +259,7 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
     const b = c.us_ticker ? inUs.get(c.us_ticker) : undefined
     if (!b) continue
     b.tickers.push(c.ticker); b.sales ??= c.sales_musd
-    const f = b.facts
+    const f = b.facts; f.home = true
     if (f.return_pct === null) f.return_basis = c.return_basis
     if (f.forward_pe === null && f.trailing_pe === null && !f.loss_making) { f.trailing_pe = c.trailing_pe; f.loss_making = c.loss_making; if (c.sources.earnings) f.sources.earnings = c.sources.earnings }
     if (f.debt_to_equity === null && c.more?.values.debt !== undefined) { f.debt_to_equity = c.more.values.debt; delete f.long_debt_only }
@@ -266,7 +267,7 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
     f.net_margin_pct ??= c.net_margin_pct; f.price_to_sales ??= c.price_to_sales; f.more ??= c.more ?? null; f.filing ??= c.filing ?? null
   }
   const base = [...listed, ...home.filter((c) => !c.us_ticker || !inUs.has(c.us_ticker)).map(({ us_ticker: _us, ...c }) =>
-    ({ tickers: [c.ticker], industry: c.industry, sales: c.sales_musd, facts: { ...NOTHING, ...c, index: null, covered: true, debt_to_equity: c.more?.values.debt ?? null } satisfies Facts as Facts }))]
+    ({ tickers: [c.ticker], industry: c.industry, sales: c.sales_musd, facts: { ...NOTHING, ...c, index: null, covered: true, home: true as const, debt_to_equity: c.more?.values.debt ?? null } satisfies Facts as Facts }))]
   const industries = new Map<string, typeof base>()
   for (const b of base) if (b.industry) industries.set(b.industry, [...(industries.get(b.industry) ?? []), b])
   const usLines = new Set<unknown>(listed)
@@ -317,9 +318,8 @@ export function buildThemeScreen(theme: InvestorTheme, map: ScreenMap, facts: Ma
     const industries = new Set(g.members.industries ?? [])
     const inside = [...new Set(facts.values())].filter((f) => f.industry && industries.has(f.industry))
     for (const f of inside) if (fits(f, g.members.where)) add(f.ticker, i)
-    // A row about a number that no US-listed company has at the moment is not a row without companies. The others carry
-    // their market in the ticker, and their own sources still give it.
-    const us = inside.filter((f) => !f.ticker.includes('.'))
+    // A row about a number that no US-listed company has at the moment is not a row without companies.
+    const us = inside.filter((f) => !f.home)
     for (const [key, of, word] of NEEDS) if (us.length && g.members.where?.[key] !== undefined) {
       if (us.every((f) => f[of] === null)) g.not_known = `US-listed companies not known: no ${word}`
       else if (of === 'debt_to_equity' && us.every((f) => f.long_debt_only)) g.not_known = 'US-listed companies by long-term debt alone, so some can be missing'
@@ -357,7 +357,7 @@ export function buildThemeScreen(theme: InvestorTheme, map: ScreenMap, facts: Ma
   }
 
   const companies: ScreenCompany[] = [...found].map(([ticker, places]) => {
-    const { debt_to_equity: _d, long_debt_only: _l, net_margin_pct: _n, price_to_sales: _p, ...f } = facts.get(ticker)!
+    const { debt_to_equity: _d, long_debt_only: _l, home: _h, net_margin_pct: _n, price_to_sales: _p, ...f } = facts.get(ticker)!
     const list = [...places].sort((a, b) => a - b)
     // The same sources that say AI undercuts a kind of business also say which companies in it are safe.
     const ai = list.some((i) => groups[i].ai) && !list.some((i) => groups[i].side === 'beneficiary')
