@@ -128,14 +128,16 @@ const VIEW_KEY = 'nsw.researchView'
 function loadRunView(): RunView {
   try { return storedRunView(localStorage.getItem(VIEW_KEY)) } catch { return 'constellation' }
 }
-// One-time, cached WebGL capability probe (a context creation, immediately released). The globe needs it;
+// One-time, cached WebGL 2 capability probe (a context creation, immediately released). The globe needs it;
 // the toggle disables the Globe option and we coerce away from it when this is false.
 let webglProbe: boolean | null = null
 function detectWebGL(): boolean {
   if (webglProbe !== null) return webglProbe
   try {
     const c = document.createElement('canvas')
-    webglProbe = !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl')))
+    const gl = c.getContext('webgl2')
+    webglProbe = !!gl
+    gl?.getExtension('WEBGL_lose_context')?.loseContext()
   } catch {
     webglProbe = false
   }
@@ -895,6 +897,8 @@ interface State {
   saveWatchRow: (input: WatchRowInput, entryId?: string | null, files?: File[]) => Promise<boolean>
   detachWatchFile: (entryId: string, attachmentId: string) => Promise<void>
   setResearchView: (v: ResearchView) => void
+  /** the browser said it could draw the globe and then could not: go back to the flat map for this visit */
+  globeFailed: () => void
   webglOK: boolean // WebGL available — gates the globe; when false the flat DOM constellation is shown instead
   // the warp transition between swarms; landing carries an optional research ticker to preselect
   warp: { from: string; to: string; payloadTicker?: string; landTicker?: string; phase: 'collapse' | 'traverse' | 'bloom' } | null
@@ -2891,8 +2895,9 @@ export const useStore = create<State>((set, get) => ({
     }
   },
 
-  // The flat constellation and the globe are the SAME WebGL scene at morph 0 / 1 — switching just changes
-  // the morph target, which the scene animates as one continuous wrap/unwrap. No renderer swap.
+  globeFailed: () => set({
+    webglOK: false, researchView: coerceViewForWebgl(get().researchView, false), runView: coerceViewForWebgl(get().runView, false),
+  }),
   setResearchView: (v) => {
     if (v === 'globe' && !get().webglOK) return // never strand into a view WebGL can't render
     set({ researchView: v })
