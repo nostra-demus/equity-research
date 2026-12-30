@@ -173,14 +173,18 @@ export function accountsOf(cik: number, lines: { sales: Flow[]; gross_profit: Fl
   const widest = (value: (flow: Flow) => number | null) => lines.sales.reduce<{ flow: Flow; v: number } | null>((best, flow) => { const v = value(flow); return v !== null && v >= 0 && (!best || v > best.v) ? { flow, v } : best }, null)
   const quarter = widest((flow) => (quarterTo(flow, end - 364 * DAY_MS) ?? 0) > 0 ? quarterTo(flow, end) : null)
   const year = widest((flow) => yearTo(flow, end))
-  const accounts: FilingAccounts = { end: last.end, url: filingUrl(cik, last.accn) }
+  // The SEC names the filing that gave a figure last, and for a year's income that can be the paper on what the directors are
+  // paid. Only full accounts hold the cash flow, so a year is linked by the filing that gave that.
+  const reportOf = (day: string) => lines.cash?.find((f) => near(f.end, Date.parse(day)))?.accn
+  const accounts: FilingAccounts = { end: last.end, url: filingUrl(cik, reportOf(last.end) ?? last.accn) }
   const put = (key: 'gross_profit' | 'net_income' | 'equity' | 'long_term_debt' | 'debt' | 'operating_income' | 'shares', v: number | null | undefined) => { if (v !== null && v !== undefined) accounts[key] = v }
   if (quarter) accounts.quarter_sales = { now: quarter.v, prior: quarterTo(quarter.flow, end - 364 * DAY_MS)! }
   if (year && year.v > 0) accounts.sales = year.v
   put('gross_profit', yearTo(lines.gross_profit, end))
   put('net_income', yearTo(lines.net_income, end))
   const base = accounts.net_income === undefined || lines.net_income.years.some((f) => near(f.end, end)) ? undefined : lastYear(lines.net_income, end)
-  if (base) accounts.income_year = { end: base.end, url: filingUrl(cik, base.accn) }
+  const report = base && reportOf(base.end)
+  if (report) accounts.income_year = { end: base.end, url: filingUrl(cik, report) }
   put('equity', at(lines.equity))
   put('long_term_debt', lines.debt.map(at).find((v) => v !== undefined))
   // The average misses shares issued late in the quarter, and those a loss leaves out. Two counts far apart are not in the
