@@ -27,8 +27,10 @@ const FEWEST = 1_000
 const DAY_MS = 86_400_000
 
 export interface Filer { name: string; sic: string | null; country: string | null; domestic: boolean; filed: string }
-/** `at`: when it was read, also while a part is still missing. */
-export interface SecCompanies { version: 1; retrieved_at: string; at: string; sets: string[]; filers: Record<string, Filer>; tickers: [ticker: string, cik: number, exchange: string][] }
+/** `at`: when it was read, also while a part is still missing. `first`: whose the tickers were at the first read, made while
+ *  the last list from Finviz was new. It tells a ticker that went to another company since from a company in use under another
+ *  name than its legal one (GE Aerospace is General Electric Co). */
+export interface SecCompanies { version: 1; retrieved_at: string; at: string; first: [ticker: string, cik: number][]; sets: string[]; filers: Record<string, Filer>; tickers: [ticker: string, cik: number, exchange: string][] }
 
 const FORM = /^(10-[KQ]|20-F|40-F)/
 export function dataSets(html: string): string[] {
@@ -90,6 +92,7 @@ export function usList(sec: SecCompanies, filings: FilingFacts, market: SecMarke
   // After a new holding company a ticker can stand under both. It is the one's that filed last.
   const owner = new Map<string, number>()
   for (const [ticker, cik] of sec.tickers) if (!owner.has(ticker) || (sec.filers[cik]?.filed ?? '') > (sec.filers[owner.get(ticker)!]?.filed ?? '')) owner.set(ticker, cik)
+  const first = new Set(sec.first.map(([ticker, cik]) => `${ticker} ${cik}`))
   const lines = new Map<number, { ticker: string; exchange: string; line: MarketLine; held: number }[]>()
   for (const [ticker, cik, exchange] of sec.tickers) {
     const line = market.lines[marketSymbol(ticker)]
@@ -100,7 +103,7 @@ export function usList(sec: SecCompanies, filings: FilingFacts, market: SecMarke
   for (const [cik, shares] of lines) {
     const filer = sec.filers[cik]
     // What the last list said, unless the ticker is another company's now.
-    const lastOf = (ticker: string) => { const said = known.get(ticker); return said && (!filer || namesMatch(said.company, filer.name)) ? said : undefined }
+    const lastOf = (ticker: string) => { const said = known.get(ticker); return said && (!filer || first.has(`${ticker} ${cik}`) || namesMatch(said.company, filer.name)) ? said : undefined }
     // The share is the line the funds hold most of. Right after a jump in its price nobody can count what they hold, and the
     // company's notes would come first, so a line on either list without a count goes before them. A second class of it (GOOG,
     // BF-A) is one on either list, or one with a class letter at about the same price: the same company's notes can trade
@@ -143,12 +146,13 @@ function valid(value: unknown): value is SecCompanies {
   const v = value as SecCompanies | null
   return !!v && v.version === 1 && Number.isFinite(Date.parse(v.retrieved_at)) && Number.isFinite(Date.parse(v.at)) && Array.isArray(v.sets) && v.sets.every((s) => typeof s === 'string')
     && !!v.filers && typeof v.filers === 'object' && Object.values(v.filers).every((f) => typeof f?.name === 'string' && typeof f.domestic === 'boolean' && typeof f.filed === 'string')
-    && Array.isArray(v.tickers) && v.tickers.every((t) => Array.isArray(t) && typeof t[0] === 'string' && Number.isInteger(t[1]) && typeof t[2] === 'string')
+    && Array.isArray(v.first) && v.first.every((t) => Array.isArray(t) && typeof t[0] === 'string' && Number.isInteger(t[1])) && Array.isArray(v.tickers) && v.tickers.every((t) => Array.isArray(t) && typeof t[0] === 'string' && Number.isInteger(t[1]) && typeof t[2] === 'string')
 }
 export const createSecCompanies = (file: string, deps: SourceDeps = {}) => createSourceStore<SecCompanies>(file, {
   every: 7 * DAY_MS, retry: 6 * 60 * 60_000, valid, size: (v) => Object.keys(v.filers).length,
   collect: async (sec, now, last, keep) => {
     const listed = [...parseTickers(await sec.json(SEC_TICKERS_URL))].flatMap(([cik, all]) => all.flatMap(({ ticker, exchange }) => (exchange && !/^OTC/i.test(exchange) ? [[ticker, cik, exchange] as [string, number, string]] : [])))
+    const first = last?.first ?? listed.map(([ticker, cik]): [string, number] => [ticker, cik])
     const wanted = dataSets(await sec.text(PAGE))
     if (wanted.length < SETS - 1) throw new Error('The SEC page lists less than a year of data sets.')
     // A set never changes, so only a new one is read. Its companies are laid over those of the older ones, and each one is
@@ -158,7 +162,7 @@ export const createSecCompanies = (file: string, deps: SourceDeps = {}) => creat
     const sets = old?.sets.filter((url) => wanted.includes(url)) ?? []
     // Every filer is kept, not only those listed today: a set is read once, and a company can list after it filed.
     const from = new Date(now - 500 * DAY_MS).toISOString().slice(0, 10).replace(/-/g, '')
-    const all = (): SecCompanies => ({ version: 1, retrieved_at: new Date(now).toISOString(), at: new Date(now).toISOString(), sets, tickers: listed, filers: Object.fromEntries([...filers].filter(([, f]) => f.filed >= from)) })
+    const all = (): SecCompanies => ({ version: 1, retrieved_at: new Date(now).toISOString(), at: new Date(now).toISOString(), first, sets, tickers: listed, filers: Object.fromEntries([...filers].filter(([, f]) => f.filed >= from)) })
     const due = wanted.filter((u) => !sets.includes(u)).reverse()
     for (const [i, url] of due.entries()) {
       sec.step(`filers, file ${i + 1} of ${due.length}`)

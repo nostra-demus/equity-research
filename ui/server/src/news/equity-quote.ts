@@ -279,13 +279,14 @@ const LEGAL_SUFFIXES = new Set([
  *  dotted name yields its parts and a short record name can still match a longer feed name.
  *
  *  Diacritics are folded (NFD + strip combining marks) BEFORE splitting, so a filing's "Société Générale"
- *  matches the feed's ASCII "Societe Generale" instead of shattering into unrelated fragments. Tokens are
+ *  matches the feed's ASCII "Societe Generale" instead of shattering into unrelated fragments. An "'s" stays
+ *  with its word, because the SEC writes MCDONALDS CORP for McDonald's. Tokens are
  *  Unicode letters/digits (\p{L}\p{N}), not ASCII [a-z0-9], so a wholly non-Latin name still yields real
  *  tokens rather than an EMPTY set — an empty set would make namesMatch vacuously bypass the gate for any
  *  non-Latin company, the wrong-company hazard the gate exists to catch. */
 export function nameTokens(name: string | null | undefined): Set<string> {
   const out = new Set<string>()
-  const folded = String(name ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  const folded = String(name ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['\u2019](?=s(?![\p{L}\p{N}]))/gu, '')
   for (const tok of folded.split(/[^\p{L}\p{N}]+/u)) {
     if (!tok || tok.length < 2) continue // single letters carry no identity
     if (LEGAL_SUFFIXES.has(tok)) continue

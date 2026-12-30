@@ -66,7 +66,7 @@ try {
     await reader.read(); await reader.settled(); assert.deepEqual([asked, reader.status().state, (await reader.read())!.filers[14]], [['2026q4'], 'partly', undefined]); assert.match(reader.status().error!, /2026q4\.zip is not there/)
     missing = ''; clock += DAY; await reader.read(); await reader.settled(); const next = (await reader.read())!
     assert.deepEqual([asked, reader.status().state, next.filers[14].name, next.filers[1].name, next.sets.length], [['2026q4', '2026q4'], 'read', 'NEWCO INC', 'ALPHABET INC.', 5])
-    await reader.close()
+    assert.deepEqual(next.first, sec.first, 'whose the tickers were at the first read'); await reader.close()
   }
 
   // 4. Who is on the list.
@@ -88,7 +88,8 @@ try {
   // 5. What Finviz's last list said fills in where the files say nothing, and is counted.
   const said = (company: string, industry: string, country = 'USA'): KnownCompany => ({ company, industry, country, exchange: 'NYSE' })
   const known = new Map([['ETN', said('Eaton Corporation plc', 'Farm Products', 'Ireland')], ['VAGU', said('Vague Systems Inc', 'Software - Infrastructure')], ['UNSR', said('Unsure Corp', 'Software - Application')], ['NEWCO', said('Newco Inc', 'Oil & Gas E&P')], ['SMOL', said('Small Oil Corp', 'Oil & Gas E&P')], ['GOOG', said('Another Company', 'x')], ['DEAD', said('Dead Inc', 'x')]])
-  const both = usList(sec, filings, market, known, NOW, 1)!
+  const both = usList({ ...sec, first: sec.first.filter(([t]) => t !== 'GOOG') }, filings, market, known, NOW, 1)!
+  assert.equal(row(usList(sec, filings, market, known, NOW, 1)!, 'GOOG')!.company, 'Another Company', 'the same company as at the first read, whatever its legal name')
   assert.deepEqual(both.rows.map((r) => r.ticker), ['ETN', 'GOOG', 'GOOGL', 'NEWCO', 'SPIN', 'TSM', 'UNSR', 'UPC', 'VAGU'], 'one the files leave open stays, one that is too small or no longer trades does not')
   assert.deepEqual([row(both, 'ETN')!.company, row(both, 'GOOG')!.company], ['Eaton Corporation plc', 'Alphabet Inc.'], 'the name in use stays, unless the ticker is another company’s now')
   assert.deepEqual(['ETN', 'VAGU', 'NEWCO'].map((t) => row(both, t)!.listing!.industry), ['Specialty Industrial Machinery', 'Software - Infrastructure', 'Oil & Gas E&P'], 'our own answer first'); assert.deepEqual([both.no_industry, both.carried], [0, 3])
