@@ -103,10 +103,11 @@ try {
     const day = (iso: string) => Date.parse(iso) / DAY; const at = Date.parse('2026-12-30T00:00:00Z')
     const share = (price: (d: number) => number | null): Share => { const days = Array.from({ length: 380 }, (_, i) => day('2025-11-28') + i).filter((d) => price(d) !== null); return { symbol: 'X', name: 'X INC', seen: days[days.length - 1], days, prices: days.map((d) => price(d)!) } }
     const high = async (price: (d: number) => number | null) => (await marketLines(new Map([['1', share(price)]]), null, at)).X.high
-    const peak = day('2026-05-05'); const flat = (d: number) => (d === peak ? 120 : d < day('2025-12-10') ? 130 : 100)
-    assert.deepEqual(await high(flat), ['2026-05-05', 120], 'what was higher before the year does not count')
+    const peak = day('2026-05-05'); const flat = (d: number) => (d === peak ? 118 : d < day('2025-12-10') ? 130 : 100)
+    assert.deepEqual(await high(flat), ['2026-05-05', 118], 'what was higher before the year does not count')
     assert.deepEqual(await high((d) => (d >= peak && d < peak + 10 ? null : flat(d))), ['2026-12-12', 100], 'a few days without a close'); assert.equal(await high((d) => (d >= peak && d < peak + 20 ? null : flat(d))), undefined, 'a higher one can be among them')
-    assert.equal(await high((d) => (d > peak ? 60 : 120)), undefined, 'half the price can be a split')
+    for (const after of [60, 52, 96, 150]) assert.equal(await high((d) => (d > peak ? after : 120)), undefined, `from 120 to ${after} can be a split, with a move of its own`)
+    assert.deepEqual(await high((d) => (d > peak ? 104 : 120)), ['2026-05-05', 120], 'a bad day')
   }
   // The change over a year from these files alone: only where nothing in between looks like a split.
   assert.deepEqual([XOM.before, XOM.jump, NVDA.before, HALF.before, HALF.jump, DUP.before], [['2025-11-28', 100], undefined, undefined, undefined, '2026-11-06', undefined])

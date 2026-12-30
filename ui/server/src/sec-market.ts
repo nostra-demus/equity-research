@@ -30,7 +30,7 @@ export interface MarketLine {
    *  from a crash. */
   before?: Close
   /** The highest close from `before` to `last`. Left out where the list has no close for more than two weeks in between, and
-   *  a higher one can be missing. */
+   *  a higher one can be missing, and where any step from one close to the next is large enough for a split of five for four. */
   high?: Close
   /** The day of the newest such jump. Shares counted before it are not today's. */
   jump?: string
@@ -59,6 +59,9 @@ const YEAR_AGO_FROM = 7; const YEAR_AGO_TO = 15
 const LATE = 46
 /** A share can miss from the list for a few days. For longer, its highest close can be one nobody saw. */
 const MOST_DAYS_OUT = 14
+/** `splitIn` finds the splits that would spoil a change over a year. A high is spoiled by a smaller one too: after five new
+ *  shares for four, a share that lost nothing stands a fifth under its old price. */
+const LARGEST_STEP = 1.2
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']
 
 export const marketSymbol = (ticker: string) => ticker.toUpperCase().replace(/[^A-Z0-9]/g, '')
@@ -206,7 +209,7 @@ export async function marketLines(shares: Map<string, Share>, funds: SecMarket['
     const [near] = closes.filter(([x]) => Math.abs(x - then) <= 6).sort((a, b) => Math.abs(a[0] - then) - Math.abs(b[0] - then))
     const newest = jumps[jumps.length - 1]?.d
     const year = near && !jumps.some((j) => j.d > near[0]) ? closes.filter(([x]) => x >= near[0]) : null
-    const high = year?.every(([x], i) => !i || x - year[i - 1][0] <= MOST_DAYS_OUT) ? year.reduce((top, c) => (c[1] >= top[1] ? c : top)) : null
+    const high = year?.every(([x, p], i) => { const [y, q] = year[i - 1] ?? [x, p]; return x - y <= MOST_DAYS_OUT && Math.max(p, q) / Math.min(p, q) < LARGEST_STEP }) ? year.reduce((top, c) => (c[1] >= top[1] ? c : top)) : null
     lines[symbol] = { last: [iso(d), p], year_ago, split, ...(usable ? { funds: held } : {}), ...(year ? { before: [iso(near[0]), near[1]] as Close } : {}), ...(high ? { high: [iso(high[0]), high[1]] as Close } : {}), ...(newest === undefined ? {} : { jump: iso(newest) }), ...(certificates.has(found[0][0]) || CERTIFICATE.test(found[0][1].name) ? { ads: true as const } : {}) }
   }
   return lines
