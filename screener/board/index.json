@@ -1,6 +1,56 @@
 {
-  "generated_at": "2026-12-30T14:26:51Z",
+  "generated_at": "2026-12-30T14:39:03Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261230-705",
+      "headline": "S. DRAGON (08493): INSIDE INFORMATION (1) KEY FINDINGS OF THE INTERNAL CONTROL REVIEW; AND (2) CONTINUED SUSPENSION OF TRADING",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/gem/2026/1230/2026123001747.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-30T14:25:00Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Internal control review findings and a continued trading suspension signal a governance and accounting red flag, with no quantified impact in the headline.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Internal control review findings and a continued trading suspension signal a governance and accounting red flag, with no quantified impact in the headline.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 7,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "accounting_restatement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "accounting_restatement",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "S. Dragon",
+          "ticker": "08493",
+          "listing_country": "HK"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261230-702",
       "headline": "SINOPHARM TECH (08156): MAJOR AND CONNECTED TRANSACTION IN RELATION TO THE DISPOSAL OF THE ENTIRE EQUITY INTEREST IN THE TARGET COMPANY",
@@ -1962,55 +2012,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-459",
-      "headline": "Samsung SDI to buy Stellantis' stake in US battery venture for W1tr",
-      "headline_en": null,
-      "url": "https://www.koreaherald.com/article/10984583",
-      "source_name": "The Korea Herald — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T09:17:05Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Samsung SDI will buy Stellantis' stake in their US battery venture for 1 trillion won (headline reads 'W1tr', so the figure may be truncated), giving full control but adding a cash cost.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Samsung SDI will buy Stellantis' stake in their US battery venture for 1 trillion won (headline reads 'W1tr', so the figure may be truncated), giving full control but adding a cash cost.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 72,
-      "rank_factors": {
-        "materiality": 72,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 13,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Samsung SDI",
-          "ticker": "006400",
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -331906,79 +331907,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-60e8fc353a88",
-      "idea_version": "IDEAV-5676d01cff726b8c",
-      "idea_version_started_at": "2026-12-29T02:46:48Z",
-      "ticker": "JUNS",
-      "company": "Jupiter Neurosciences, Inc.",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The filing of a Schedule 13D by Ikarian Capital indicates an activist stake, which often precedes efforts to influence management, strategic direction, or potential M&A activity.",
-      "why_now": "The 13D filing was made public on 2026-12-29, signaling immediate investor interest and potential volatility.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 14,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-21b4fea26682",
-        "EVT-9198f4189753"
-      ],
-      "primary_source_event_id": "EVT-21b4fea26682",
-      "source_headlines": [
-        "SCHEDULE 13D - JUPITER NEUROSCIENCES, INC. (0001679628) (Subject)",
-        "SCHEDULE 13D - Ikarian Capital, LLC (0001778253) (Filed by)"
-      ],
-      "source_headline": "SCHEDULE 13D - JUPITER NEUROSCIENCES, INC. (0001679628) (Subject)",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/1679628/000119312526511070/0001193125-26-511070-index.htm",
-      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
-      "materiality_max": 94,
-      "newest_source_at": "2026-12-29T02:30:03Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-29T02:46:48Z",
-      "updated_at": "2026-12-29T02:46:48Z",
-      "decay_at": "2026-12-30T14:30:03Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-76be0086bcc8",
       "idea_version": "IDEAV-ce8de0a18318232b",
       "idea_version_started_at": "2026-12-30T07:26:13Z",
@@ -335110,6 +335038,79 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-60e8fc353a88",
+      "idea_version": "IDEAV-5676d01cff726b8c",
+      "idea_version_started_at": "2026-12-29T02:46:48Z",
+      "ticker": "JUNS",
+      "company": "Jupiter Neurosciences, Inc.",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The filing of a Schedule 13D by Ikarian Capital indicates an activist stake, which often precedes efforts to influence management, strategic direction, or potential M&A activity.",
+      "why_now": "The 13D filing was made public on 2026-12-29, signaling immediate investor interest and potential volatility.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 14,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-21b4fea26682",
+        "EVT-9198f4189753"
+      ],
+      "primary_source_event_id": "EVT-21b4fea26682",
+      "source_headlines": [
+        "SCHEDULE 13D - JUPITER NEUROSCIENCES, INC. (0001679628) (Subject)",
+        "SCHEDULE 13D - Ikarian Capital, LLC (0001778253) (Filed by)"
+      ],
+      "source_headline": "SCHEDULE 13D - JUPITER NEUROSCIENCES, INC. (0001679628) (Subject)",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1679628/000119312526511070/0001193125-26-511070-index.htm",
+      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
+      "materiality_max": 94,
+      "newest_source_at": "2026-12-29T02:30:03Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-29T02:46:48Z",
+      "updated_at": "2026-12-29T02:46:48Z",
+      "decay_at": "2026-12-30T14:30:03Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-f4a0ac692ffe",
       "idea_version": "IDEAV-16b3c8f7b4057fc0",
       "idea_version_started_at": "2026-12-28T08:58:36Z",
@@ -336559,14 +336560,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 549,
+    "total_count": 550,
     "shown_count": 497,
-    "hidden_count": 52,
+    "hidden_count": 53,
     "side_counts": {
       "long": {
-        "total_count": 271,
+        "total_count": 272,
         "shown_count": 250,
-        "hidden_count": 21
+        "hidden_count": 22
       },
       "short": {
         "total_count": 281,
@@ -336590,6 +336591,82 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-60e8fc353a88",
+        "idea_version": "IDEAV-5676d01cff726b8c",
+        "idea_version_started_at": "2026-12-29T02:46:48Z",
+        "ticker": "JUNS",
+        "company": "Jupiter Neurosciences, Inc.",
+        "exchange": "NASDAQ",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The filing of a Schedule 13D by Ikarian Capital indicates an activist stake, which often precedes efforts to influence management, strategic direction, or potential M&A activity.",
+        "why_now": "The 13D filing was made public on 2026-12-29, signaling immediate investor interest and potential volatility.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 14,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-21b4fea26682",
+          "EVT-9198f4189753"
+        ],
+        "primary_source_event_id": "EVT-21b4fea26682",
+        "source_headlines": [
+          "SCHEDULE 13D - JUPITER NEUROSCIENCES, INC. (0001679628) (Subject)",
+          "SCHEDULE 13D - Ikarian Capital, LLC (0001778253) (Filed by)"
+        ],
+        "source_headline": "SCHEDULE 13D - JUPITER NEUROSCIENCES, INC. (0001679628) (Subject)",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1679628/000119312526511070/0001193125-26-511070-index.htm",
+        "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
+        "materiality_max": 94,
+        "newest_source_at": "2026-12-29T02:30:03Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-29T02:46:48Z",
+        "updated_at": "2026-12-29T02:46:48Z",
+        "decay_at": "2026-12-30T14:30:03Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-30T14:30:03Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-889682dac10c",
         "idea_version": "IDEAV-01685669da0b149e",
@@ -367054,81 +367131,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-118885b06957",
-        "idea_version": "IDEAV-6b68d6cadf95a331",
-        "idea_version_started_at": "2026-12-16T05:37:11Z",
-        "ticker": "CVRX",
-        "company": "CVR Energy, Inc.",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "CVR Energy has completed the acquisition of refineries and a related marketing business from Marathon Petroleum, expanding its operational footprint.",
-        "why_now": "The acquisition has been completed, marking a current change in the company's structure and assets.",
-        "conviction": 50,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-912967a73ba4"
-        ],
-        "primary_source_event_id": "EVT-912967a73ba4",
-        "source_headlines": [
-          "CVR Energy, Inc. Completes Acquisition of St. Paul Park and Mandan Refineries and Related Marketing Business from Marathon Petroleum"
-        ],
-        "source_headline": "CVR Energy, Inc. Completes Acquisition of St. Paul Park and Mandan Refineries and Related Marketing Business from Marathon Petroleum",
-        "source_url": "https://www.nasdaq.com/articles/cvr-energy-inc-completes-acquisition-st-paul-park-and-mandan-refineries-and-related",
-        "source_name": "Nasdaq",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-16T04:58:27Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-16T05:37:11Z",
-        "updated_at": "2026-12-16T05:37:11Z",
-        "decay_at": "2026-12-17T16:58:27Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-19T05:08:59Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-18143907a2b3",
         "idea_version": "IDEAV-7f8e27456c3a11a0",
         "idea_version_started_at": "2026-12-16T02:51:28Z",
@@ -373532,7 +373534,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3793,
-    "live_count": 59,
+    "live_count": 58,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -373551,9 +373553,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 19891,
-    "news_picked_today": 1294,
-    "news_dropped_today": 11396
+    "news_seen_today": 20003,
+    "news_picked_today": 1307,
+    "news_dropped_today": 11471
   },
   "book_momentum": {
     "live_count": 8,
