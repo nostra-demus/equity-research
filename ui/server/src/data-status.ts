@@ -2,13 +2,13 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
-import { DATA_DIR, ANALYSES_DIR, REPO_ROOT, isPriceNote, isReservedDataFolder } from './config'
+import { DATA_DIR, ANALYSES_DIR, REPO_ROOT, PRICE_NOTE, isPriceNote, isReservedDataFolder } from './config'
 import { syncingState } from './data-activity'
 import { listModuleNames, moduleReadinessDecls } from './roster'
 import { isValidTicker, safeSubjectSegment, suggestTicker, tickerInvalidReason } from './sandbox'
 import type { ClassifiedFile, CoverageGroup, DataReadinessDecl, DataStatus, FileType, ModuleReadiness, ReadinessToken, Sufficiency, TickerSummary, WorkbookSheet } from './types'
 import type { DataScanUpdate } from './data-scan'
-import type { MarketPriceAnswer, PoolDocument, PriceGap } from './market-price'
+import { priceState, type MarketPriceAnswer, type PoolDocument, type PriceGap } from './market-price'
 
 // ---- persistent extract cache ----
 // Reading workbook tabs / pdf-rtf content spawns python over the Google Drive mount,
@@ -1117,9 +1117,11 @@ export function deriveCoverage(files: ClassifiedFile[], live?: MarketPriceAnswer
 /** What to add for a company with no documents. Its price is fetched, so it is not something to add. */
 const uploadGuide = (): CoverageGroup[] => deriveCoverage([]).filter((g) => g.key !== 'price')
 
-/** A folder's own documents with a way to read how each one opens, for working out which listing they are about. */
+/** A folder's own documents with a way to read how each one opens, for working out which listing they are about.
+ *  Empty files are not documents: a folder of nothing else must stay empty, so a run still stops and asks. */
 function openingTexts(dir: string, rels: string[]): PoolDocument[] {
-  return rels.filter((rel) => !isPriceNote(rel)).map((rel) => ({
+  const holdsText = (rel: string) => { try { return fs.lstatSync(path.join(dir, rel)).size > 0 } catch { return false } }
+  return rels.filter((rel) => !isPriceNote(rel) && holdsText(rel)).map((rel) => ({
     name: path.basename(rel),
     text: async () => {
       const full = path.join(dir, rel)
@@ -1233,9 +1235,11 @@ export async function analyzeTicker(
   // External research names many companies, so it neither says who this one is nor makes the folder about anyone.
   const documents = options.livePrice ? openingTexts(dir, rels) : []
   const live = options.livePrice && documents.length ? await options.livePrice(ticker, documents) : undefined
-  // The note an earlier run left behind is not a price for today; the next run replaces it or takes it out.
-  const counted = live ? files.filter((f) => !isPriceNote(f.filename)) : files
-  const modules = files.length ? evaluateModules(counted, listModuleNames(), !!live?.price) : Object.fromEntries(listModuleNames().map((m) => [m, { status: 'Insufficient' as Sufficiency, reasons: ['no data uploaded'], caps: [] }]))
+  // The note an earlier run left behind is not a price for today; the next run replaces it or takes it out. A frozen
+  // folder is judged on its own note, and only on one that says the price is verified (the valuation cap binds else).
+  const noteCounts = !live && files.some((f) => isPriceNote(f.filename)) && /^Price state: pool-verified$/m.test(readNoteText(path.join(dir, PRICE_NOTE)))
+  const counted = files.filter((f) => !isPriceNote(f.filename) || noteCounts)
+  const modules = files.length ? evaluateModules(counted, listModuleNames(), !!live?.price && priceState(live.price) === 'pool-verified') : Object.fromEntries(listModuleNames().map((m) => [m, { status: 'Insufficient' as Sufficiency, reasons: ['no data uploaded'], caps: [] }]))
   const overallReady = Object.values(modules).some((m) => m.status === 'Sufficient')
 
   return {

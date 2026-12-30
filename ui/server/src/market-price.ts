@@ -16,7 +16,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { ANALYSES_DIR, DATA_DIR, NEWS, PRICE_NOTE } from './config'
 import { countryCurrency, getQuotes, listingCountry, namesMatch, nameTokens, normCurrency, type AbsentReason, type QuoteDeps } from './news/equity-quote'
-import { baseTicker, companyNameMatches, normTicker, searchSymbolsEnriched, type SymbolGroup } from './news/symbology'
+import { baseTicker, companyNameMatches, directoryTickerIdentityKey, normTicker, searchSymbolsEnriched, type SymbolGroup } from './news/symbology'
 import { standingRunDir } from './outputs'
 import { safeSubjectSegment } from './sandbox'
 import { readEntries, type WatchListing } from './watchlist'
@@ -76,6 +76,16 @@ const AGREE_WITHIN_PCT = 5
 // against a price the listing was already known at. With none, no price is safer than one 100 times too high.
 const HIDDEN_MINOR_UNIT = new Set(['ILS', 'ZAR', 'KWD'])
 
+/** When a second read of a US price can still be of the same session as the first. A close is dated by its day, is
+ *  final by 22:00 UTC and stands until the next weekday opens; a price from an open market moves on within hours. */
+function sessionOf(asOf: number, isClose: boolean): [number, number] {
+  const day = new Date(asOf)
+  if (!isClose && day.getUTCHours() < 20) return [asOf - 2 * HOUR, asOf + 2 * HOUR]
+  const open = new Date(Date.UTC(day.getUTCFullYear(), day.getUTCMonth(), day.getUTCDate() + 1, 13, 30))
+  while (open.getUTCDay() % 6 === 0) open.setUTCDate(open.getUTCDate() + 1)
+  return [asOf + (isClose ? 22 : -2) * HOUR, open.getTime()]
+}
+
 export async function marketPrice(listing: Listing, deps: MarketPriceDeps = {}): Promise<MarketPriceAnswer> {
   const country = listingCountry(listing.exchange, listing.currency)
   const currency = normCurrency(listing.currency) || countryCurrency(country)
@@ -99,11 +109,9 @@ export async function marketPrice(listing: Listing, deps: MarketPriceDeps = {}):
   }
   if (!quote) return { price: null, reason: reason ?? 'feed_unavailable' }
 
-  // Two reads are only comparable when they can be the same session's price: the second was taken after the
-  // first one's price existed (a close is dated by its day, and is final by 22:00 UTC) and before it could move on.
-  const from = quote.as_of ? Date.parse(quote.as_of) + (quote.as_of_is_close ? 22 : -2) * HOUR : NaN
   const readAt = second ? Date.parse(second.retrieved_at) : NaN
-  const comparable = readAt >= from && readAt <= Date.parse(quote.retrieved_at!) + 2 * HOUR
+  const [from, until] = quote.as_of ? sessionOf(Date.parse(quote.as_of), quote.as_of_is_close) : [NaN, NaN]
+  const comparable = readAt >= from && readAt < until
   const diff = second ? (second.price / quote.price - 1) * 100 : 0
   return { reason: null, price: { ...base, company: quote.name ?? listing.companyName, exchange: quote.exchange ?? listing.exchange,
     price: quote.price, as_of: quote.as_of, as_of_is_close: quote.as_of_is_close, delayed: quote.delayed, source: 'CNBC',
@@ -185,7 +193,10 @@ export async function identifyListing(folder: string, documents: PoolDocument[],
     if (new Set(tags.map((t) => listingCountry(t.venue, null))).size !== 1) return null
     return { ticker: tags[0].ticker, exchange: tags[0].venue, currency: null, companyName: tags.find((t) => t.company)?.company ?? null }
   }
-  const own = (tags: Tag[]) => tags.filter((t) => t.ticker === wanted)
+  // A folder that names its exchange ("XYZ.DE") is about that line only: the same letters elsewhere are another one.
+  const onItsExchange = (venue: string): boolean => wanted === normTicker(folder)
+    || directoryTickerIdentityKey(folder, listingCountry(venue, null)) === wanted
+  const own = (tags: Tag[]) => tags.filter((t) => t.ticker === wanted && onItsExchange(t.venue))
   const byName = own(documents.flatMap((d) => nameTag(d.name)))
   if (byName.length) return listing(byName)
 
@@ -198,7 +209,7 @@ export async function identifyListing(folder: string, documents: PoolDocument[],
     texts.push(text)
     const tags = textTags(text)
     if (own(tags).length) return listing(own(tags))
-    if (!NAMES_OTHERS.test(d.name) && tags[0]?.header && tags[0].company) subjects.push(tags[0])
+    if (!NAMES_OTHERS.test(d.name) && tags[0]?.header && tags[0].company && onItsExchange(tags[0].venue)) subjects.push(tags[0])
   }
   // A folder named after the company rather than its symbol: every export must open with the same listing, and
   // either two of them do or its name carries the folder's.
@@ -210,7 +221,7 @@ export async function identifyListing(folder: string, documents: PoolDocument[],
   const groups = await (deps.search ?? searchSymbolsEnriched)(folder).catch(() => [])
   const hits = groups.filter((g) => companyNameMatches(words, g.name))
     .flatMap((g) => g.listings ?? [{ name: g.name, symbol: g.symbol, exchange: g.exchange }])
-    .filter((l) => normTicker(baseTicker(l.symbol)) === wanted && listingCountry(l.exchange, null))
+    .filter((l) => normTicker(baseTicker(l.symbol)) === wanted && listingCountry(l.exchange, null) && onItsExchange(l.exchange))
   const exact = hits.filter((l) => normTicker(l.symbol) === normTicker(folder))
   const chosen = exact.length ? exact : hits
   if (new Set(chosen.map((l) => listingCountry(l.exchange, null))).size !== 1) return null

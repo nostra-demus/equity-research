@@ -61,16 +61,24 @@ await check('a listing known by exchange and ticker alone gets its price, keyed 
   assert.equal(price?.retrieved_at, new Date(NOW).toISOString())
   assert.equal(price?.check, null, 'no second source was there, and that is said')
 })
+// One fixed week for the rules about trading hours: a Tuesday's close, looked at on the Wednesday.
+const at = (now: string, last_time: string, read: string, price = 129.1) => marketPrice(ACME, deps([row({ last_time })], { now: () => new Date(now), usPrice: listed(price, read) }))
 await check('a second source that read the same session is compared, and disagreement is not hidden', async () => {
-  const same = (await marketPrice(ACME, deps([row()], { usPrice: listed(129.1) }))).price!
+  const same = (await at('2026-12-30T12:00:00Z', '2026-12-29', '2026-12-30T11:40:00Z')).price!
   assert.deepEqual([same.check?.source, same.check?.diff_pct, same.check?.agrees], ['Finviz', -0.2, true])
   assert.equal(priceState(same), 'pool-verified')
-  const off = (await marketPrice(ACME, deps([row()], { usPrice: listed(1.29) }))).price!
+  assert.ok(renderPriceNote('ACME', same).includes('Second source: Finviz showed USD 129.1'))
+  const off = (await at('2026-12-30T12:00:00Z', '2026-12-29', '2026-12-30T11:40:00Z', 1.29)).price!
   assert.equal(off.check?.agrees, false)
   assert.equal(priceState(off), 'indicative', 'two sources that disagree prove neither')
 })
-await check('a second read from before the close it would be compared with is not a comparison', async () => {
-  assert.equal((await marketPrice(ACME, deps([row()], { usPrice: listed(140, `${YESTERDAY}T15:00:00Z`) }))).price?.check, null)
+await check('two reads from different sessions are not compared, however fresh both are', async () => {
+  const compared = async (...a: Parameters<typeof at>) => !!(await at(...a)).price?.check
+  assert.equal(await compared('2026-12-30T12:00:00Z', '2026-12-29', '2026-12-29T15:00:00Z', 140), false, 'read before that close')
+  assert.equal(await compared('2026-12-30T18:00:00Z', '2026-12-29', '2026-12-30T17:59:00Z', 142), false, 'read while the next day trades')
+  assert.equal(await compared('2026-12-28T12:00:00Z', '2026-12-25', '2026-12-28T11:50:00Z'), true, 'a Friday close stands over the weekend')
+  assert.equal(await compared('2026-12-30T18:00:00Z', '2026-12-30T12:58:00.000-0500', '2026-12-30T17:40:00Z'), true, 'both read in the open market')
+  assert.equal(await compared('2026-12-30T21:30:00Z', '2026-12-30T16:00:00.000-0500', '2026-12-30T17:40:00Z'), false, 'hours apart in one day')
 })
 await check('the second source answers when the first one fails, and says it states no quote time', async () => {
   const { price } = await marketPrice(ACME, deps(null, { usPrice: listed(129.1) }))
@@ -116,6 +124,12 @@ await check('a rival in the same folder is not the subject', async () => {
   const l = await identifyListing('ACME', [doc('Comparable Analysis.xls', 'Zenith (XTRA:ZEN)  Acme Holdings Co (NYSE:ACME)')], deps([]))
   assert.equal(l?.ticker, 'ACME')
   assert.equal(await identifyListing('ACME', [doc('Comparable Analysis.xls', 'Zenith Mining Corp (XTRA:ZEN) > Comps')], deps([])), null)
+})
+await check('a folder that names its exchange never takes the same letters from another one', async () => {
+  const both = [doc('a.xls', 'Acme Holdings Co (NYSE:ACME) > Financials'), doc('b.xls', 'Acme Holdings Co (XTRA:ACME) > Financials')]
+  assert.equal(await identifyListing('ACME.DE', both.slice(0, 1), deps([])), null)
+  assert.equal(await identifyListing('ACME.DE', [doc('Acme Holdings Co NYSE ACME Financials.xls')], deps([])), null)
+  assert.equal((await identifyListing('ACME.DE', both, deps([])))?.exchange, 'Xetra')
 })
 await check('a folder named after the company finds the symbol its exports agree on', async () => {
   const open = (t: string) => `Midland Appliance Group Co., Ltd. (SZSE:${t}) > Financials`
@@ -178,6 +192,18 @@ await check('a folder with no price file shows the live price, and the valuation
   assert.deepEqual([priceGroup(after)?.present, priceGroup(after)?.via, priceGroup(after)?.price?.price], [true, 'live', 129.4])
   assert.doesNotMatch(after.modules.valuation.caps.join(), /no current price/)
 })
+await check('a price the second source disputes is shown but does not lift the valuation cap, live or frozen', async () => {
+  const disputed = () => deps([row({ last_time: '2026-12-29' })], { now: () => new Date('2026-12-30T12:00:00Z'), usPrice: listed(1.29, '2026-12-30T11:40:00Z') })
+  const dir = pool('DISPUTE', { 'Acme Holdings Co NYSE DISPUTE Financials.txt': 'income statement', 'Peer comps.txt': 'peers' })
+  const d = { ...disputed(), known: () => ACME }
+  const s = await analyzeTicker('DISPUTE', undefined, live(d))
+  assert.equal(priceGroup(s)?.price?.check?.agrees, false)
+  assert.match(s.modules.valuation.caps.join(), /no current price/)
+  assert.ok(await writePriceNote('DISPUTE', poolDocuments('DISPUTE'), d))
+  const frozen = await analyzeTicker('DISPUTE', undefined, { exactDataDir: dir })
+  assert.equal(priceGroup(frozen)?.present, false)
+  assert.match(frozen.modules.valuation.caps.join(), /no current price/)
+})
 await check('when there is no price the list says why and what to do', async () => {
   const helps = async (ticker: string, d: Deps) => priceGroup(await analyzeTicker(ticker, undefined, live(d)))?.helps ?? ''
   assert.match(await helps('ACME', deps(null)), /did not answer/)
@@ -195,10 +221,10 @@ await check('a company with no documents is not asked for a price, which comes b
 // ---- the run's note ----
 
 await check('a run finds the price in its folder as a dated note the readiness check accepts', async () => {
-  const p = await writePriceNote('ACME', poolDocuments('ACME'), deps([row()], { usPrice: listed(129.1) }))
+  const p = await writePriceNote('ACME', poolDocuments('ACME'), deps([row()]))
   const text = fs.readFileSync(path.join(TMP, 'data', 'ACME', PRICE_NOTE), 'utf8')
   assert.equal(text, renderPriceNote('ACME', p!))
-  for (const part of ['Current price: USD 129.4', `Last Updated: ${YESTERDAY}`, 'Second source: Finviz showed USD 129.1', 'Price state: pool-verified', 'US:ACME']) assert.ok(text.includes(part), part)
+  for (const part of ['Current price: USD 129.4', `Last Updated: ${YESTERDAY}`, 'Second source: none could be compared', 'Price state: pool-verified', 'US:ACME']) assert.ok(text.includes(part), part)
   assert.notEqual(quoteAsOfMonths(text), null, 'its date is read as the quote date')
   const frozen = await analyzeTicker('ACME', undefined, { exactDataDir: path.join(TMP, 'data', 'ACME') })
   assert.deepEqual([priceGroup(frozen)?.via, priceGroup(frozen)?.filename], ['file', PRICE_NOTE])
@@ -222,6 +248,9 @@ await check('the note never makes an empty folder look like it holds something',
   fs.copyFileSync(path.join(TMP, 'data', 'ACME', PRICE_NOTE), file)
   assert.equal(await writePriceNote('GONE', poolDocuments('GONE'), deps([row()])), null)
   assert.equal(fs.existsSync(file), false)
+  const hollow = pool('HOLLOW', { 'Acme Holdings Co NYSE HOLLOW Financials.xls': '' })
+  assert.equal(await writePriceNote('HOLLOW', poolDocuments('HOLLOW'), deps([row()], { known: () => ACME })), null, 'empty files are no documents')
+  assert.equal(fs.existsSync(path.join(hollow, PRICE_NOTE)), false)
 })
 await check('somebody else\'s file of the same name is left as it is', async () => {
   const file = path.join(pool('MINE', { 'Mine Co NYSE MINE Financials.txt': 'x' }), PRICE_NOTE)
