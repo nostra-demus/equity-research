@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T11:53:08Z",
+  "generated_at": "2026-12-30T12:03:21Z",
   "inbox": [
     {
       "inbox_id": "INB-20261230-573",
@@ -390,6 +390,55 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-596",
+      "headline": "YES Bank–SMBC deal: The key numbers behind the largest FDI in Indian banking",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/business/companies/yes-bank-smbc-deal-the-key-numbers-behind-the-largest-fdi-in-indian-banking-20062947.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T11:52:07Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "YES Bank secured a significant FDI deal with SMBC, representing a major capital event for the bank.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "YES Bank secured a significant FDI deal with SMBC, representing a major capital event for the bank.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "YES Bank",
+          "ticker": "YESBANK",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1952,55 +2001,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-086",
-      "headline": "Johnson & Johnson moves ahead with $5.5 billion talc settlement: What it means for cancer claimants | Explained",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/johnson-johnson-moves-ahead-with-5-5-billion-talc-settlement-what-it-means-for-cancer-claimants-explained-11798593149296.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T01:32:30Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Johnson & Johnson is moving forward with a $5.5 billion settlement, impacting cash flow and legal risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Johnson & Johnson is moving forward with a $5.5 billion settlement, impacting cash flow and legal risk.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Johnson & Johnson",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -373757,9 +373757,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 18202,
-    "news_picked_today": 986,
-    "news_dropped_today": 10056
+    "news_seen_today": 18251,
+    "news_picked_today": 1002,
+    "news_dropped_today": 10089
   },
   "book_momentum": {
     "live_count": 8,
