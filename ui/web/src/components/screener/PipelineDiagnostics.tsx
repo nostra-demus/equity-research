@@ -247,7 +247,7 @@ function BacklogGauge({
             ? 'All caught up.'
             : 'These items are saved for the next check.'}
       </div>
-      <div className="diag__hint">Waiting items expire after {maxAgeHours} hours so old work cannot permanently block newer news. An expired item is still counted as a real miss.</div>
+      <div className="diag__hint">Waiting items expire after {maxAgeHours} hours and count as a miss.</div>
       {/* PERSISTENT legacy loss alert: rolling-deploy summaries may still report rows dropped by the old
           cap-slicing worker. Keyed on the cumulative daily count so later recovery cannot hide prior loss. */}
       {b.lostToday > 0 && (
@@ -331,7 +331,6 @@ export function PipelineDiagnostics() {
       <div className="diag__head">
         <div style={{ minWidth: 0 }}>
           <div className="diag__title">News scanner</div>
-          <div className="diag__sub">Checks incoming news and keeps the useful items. See whether it is working, keeping up, or missing anything.</div>
         </div>
         <div className="diag__tools">
           <button className="btn btn--ghost diag__mini" onClick={() => setTrendMode((value) => !value)}>{trendMode ? 'Live' : 'Trend'}</button>
@@ -509,7 +508,7 @@ export function PipelineDiagnostics() {
                   {(diag.rescue.queuedForLater ?? 0) > 0 && <li>{diag.rescue.queuedForLater!.toLocaleString()} are waiting for a paced slot later today.</li>}
                   <li>{diag.rescue.articleReads.toLocaleString()} articles read · {diag.rescue.ideasCreated.toLocaleString()} ideas created. Shadow mode keeps both at zero.</li>
                 </ul>
-                <div className="diagwhy__foot">Not selected does not mean an item was proven wrong. It means it did not pass the evidence and capacity rules used that day.</div>
+                <div className="diagwhy__foot" title="It means the item did not pass the evidence and capacity rules used that day.">Not selected does not mean proven wrong.</div>
               </div>
             </section>
           )}
@@ -520,7 +519,6 @@ export function PipelineDiagnostics() {
             <div className="diag__tiers">
               {diag.tiers.map((t) => <TierRow key={t.id} tier={t} coolLeftMs={coolLeft(t)} nowTs={nowTs} routerMode={diag.router?.mode} />)}
             </div>
-            <div className="diag__hint">The bars show how much of this app’s daily limit has been used.</div>
             {diag.tiers.length === 0 && <div className="diag__hint">No checking service is set up, so the scanner cannot run.</div>}
           </details>
 

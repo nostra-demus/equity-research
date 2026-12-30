@@ -205,20 +205,19 @@ export function DataPipelinePanel() {
       <div className="dpipe__head">
         <div style={{ minWidth: 0 }}>
           <div className="dpipe__title">Data Pipeline{subject ? <span className="dpipe__subj"> · {subject}</span> : null}</div>
-          <div className="dpipe__sub">Add a source, watch it get checked for relevance live, then have a durable feed built into the right orb.</div>
         </div>
         <button className="btn btn--ghost" style={{ height: 30 }} onClick={close}>Close ✕</button>
       </div>
 
       {!subject ? (
-        <div className="dpipe__body"><div className="dpipe__empty">Pick a company or commodity first — the pipeline is scoped to one run's data needs.</div></div>
+        <div className="dpipe__body"><div className="dpipe__empty">Pick a company or commodity first.</div></div>
       ) : (
         <div className="dpipe__body">
           {/* Recommended data — the needs a run said were capping conviction. */}
           <section className="dpipe__sec">
             <div className="dpipe__sechead">Recommended data <span className="dpipe__count">{needs.length}</span></div>
             {needs.length === 0 ? (
-              <div className="dpipe__hint">No open data needs surfaced yet for {subject}. You can still add any source below — the scan will tell you where it helps.</div>
+              <div className="dpipe__hint">No open data needs for {subject} yet. You can still add a source below.</div>
             ) : (
               <div className="dpipe__needs">
                 {needs.map((n) => (
@@ -302,7 +301,7 @@ export function DataPipelinePanel() {
             ) : listError && (!items || items.length === 0) ? (
               <div className="dpipe__empty">Couldn't load the pipeline. <button className="btn btn--ghost dpipe__mini" onClick={() => void loadList()}>Retry</button></div>
             ) : !items || items.length === 0 ? (
-              <div className="dpipe__hint">No sources added yet. Add one above and watch it get checked.</div>
+              <div className="dpipe__hint">No sources added yet.</div>
             ) : (
               <div className="dpipe__list">
                 {items.map((it) => {

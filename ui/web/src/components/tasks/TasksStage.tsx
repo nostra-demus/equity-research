@@ -199,7 +199,7 @@ function TaskEditor({ task, initial, attachmentsEnabled, onClose, onSaved, saveT
               <div className="taskdecision" role="group" aria-label="Final decision">
                 {DECISIONS.map((decision) => <button key={decision.id} aria-pressed={draft.decision === decision.id} data-decision={decision.id} className={draft.decision === decision.id ? 'is-on' : ''} onClick={() => setDraft({ ...draft, decision: decision.id })}>{decision.label}</button>)}
               </div>
-              {draft.decision === 'watch' && <p className="taskfield__hint">A usable ticker syncs to Watchlist. Without one, the task still saves and can be linked later.</p>}
+              {draft.decision === 'watch' && <p className="taskfield__hint">A task with a ticker syncs to Watchlist.</p>}
             </div>
           )}
           <div className="taskfield">
@@ -217,7 +217,7 @@ function TaskEditor({ task, initial, attachmentsEnabled, onClose, onSaved, saveT
                 <input ref={inputRef} type="file" accept=".pdf,.doc,.docx,.md,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/markdown" multiple hidden onChange={(event) => { addFiles(Array.from(event.target.files ?? [])); event.target.value = '' }} />
                 <span>＋</span> Attach PDF, Word or Markdown
               </button>
-            ) : !attachmentsEnabled ? <p className="taskfield__hint">The Drive folder is not writable right now. The task itself can still be saved.</p> : null}
+            ) : !attachmentsEnabled ? <p className="taskfield__hint">Attaching is off: the Drive folder is not writable right now.</p> : null}
           </div>
         </div>
         <footer className="taskmodal__foot">
@@ -480,7 +480,7 @@ export function TasksStage() {
   return (
     <div className="tasks">
       <header className="tasks__head">
-        <div><div className="tasks__eyebrow">Shared work queue</div><h1>Tasks</h1><p>Track any ticker, idea, event or to-do. Add research details only when they are useful.</p></div>
+        <div><div className="tasks__eyebrow">Shared work queue</div><h1>Tasks</h1></div>
         <div className="tasks__tools">
           <input className="fld fld--search" placeholder="Search tasks…" value={query} onChange={(event) => setQuery(event.target.value)} aria-label="Search tasks" />
           <div className="taskpeople" role="group" aria-label="Filter by person">

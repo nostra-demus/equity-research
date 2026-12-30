@@ -76,7 +76,6 @@ export function ReviewPanel() {
       <div className="review__head">
         <div style={{ minWidth: 0 }}>
           <div className="review__title">Batch review</div>
-          <div className="review__sub">One item at a time — I irrelevant · H should be higher · L should be lower · D duplicate · S skip.</div>
         </div>
         <div className="review__headbtns">
           <span className="review__count mono">{sessionCount} flagged this session</span>
@@ -100,7 +99,7 @@ export function ReviewPanel() {
 
       <div className="review__body">
         {queue.length === 0 ? (
-          <div className="review__empty">No items match these filters right now — loosen one and try again.</div>
+          <div className="review__empty">No items match these filters.</div>
         ) : !it ? (
           <div className="review__empty">You've reviewed everything in this queue ({queue.length} item{queue.length === 1 ? '' : 's'}).</div>
         ) : (

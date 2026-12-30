@@ -275,7 +275,7 @@ function CallsUpdates({ rows, staticMode, onOpen }: { rows: CallUpdate[]; static
       <div className="calls__empty">
         {staticMode
           ? 'Updates are available in the live cockpit. This read-only showcase does not rebuild published history.'
-          : 'No recorded changes yet. A new dated call or completed review will appear here in plain English.'}
+          : 'No recorded changes yet.'}
       </div>
     )
   }

@@ -310,7 +310,6 @@ export function ToolsWorkspace() {
       <div className="pipeline__head toolswork__head">
         <div className="pipeline__titlewrap">
           <div className="pipeline__title" id={titleId}>Tools</div>
-          <div className="pipeline__sub">Small, focused apps for everyday work.</div>
         </div>
         <div className="pipeline__tools">
           <button ref={closeRef} className="btn btn--ghost" onClick={closeWorkspace} title="Close tools" aria-label="Close tools">✕</button>
@@ -337,7 +336,6 @@ export function ToolsWorkspace() {
             <div className="reeltool__intro">
               <span className="reeltool__eyebrow">Media utility</span>
               <h1>Reel to Transcript</h1>
-              <p>Paste an Instagram Reel link. Get every spoken word as clean text.</p>
             </div>
 
             <form className="reeltool__form" onSubmit={transcribe}>

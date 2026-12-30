@@ -115,8 +115,7 @@ export function LogTradeForm({ baseCurrency, onDone, onCancel }: {
       {error && <div className="fundbook__formerror">{error}</div>}
       <div className="fundbook__formfoot">
         <span>
-          Provisional until a statement covers <b>{tradeDate || 'that date'}</b>. It never enters the
-          reconciled book — it says what the book <em>will</em> hold.
+          Provisional until a statement covers <b>{tradeDate || 'that date'}</b>.
         </span>
         <div className="fundbook__formbtns">
           <button type="button" className="fundbook__btn" onClick={onCancel} disabled={busy}>Cancel</button>
@@ -151,9 +150,8 @@ export function ProvisionalEffects({ effects, compact }: { effects: PortfolioMan
         </div>
       ))}
       {!compact && (
-        <div className="fundbook__foot">
-          Quantities only — a NAV or return from a hand-entered fill would need a mark, an FX rate and a
-          settled commission, none of which exist until the statement arrives.
+        <div className="fundbook__foot" title="A NAV or return from a hand-entered fill would need a mark, an FX rate and a settled commission, and none exist until the statement arrives.">
+          Quantities only, until the statement arrives.
         </div>
       )}
     </>
@@ -198,9 +196,8 @@ export function ManualTradeList({ manual, baseCurrency, onChanged }: {
         <>
           <div className="fundbook__subhead fundbook__subhead--split">
             <span>
-              <b>{answered.length}</b> answered by a statement — the broker&rsquo;s own record now covers
-              {answered.length === 1 ? ' that date' : ' those dates'}, so {answered.length === 1 ? 'it no longer counts' : 'they no longer count'}.
-              Kept until you clear {answered.length === 1 ? 'it' : 'them'}, in case one was never executed.
+              <b>{answered.length}</b> answered by a statement, so {answered.length === 1 ? 'it no longer counts' : 'they no longer count'}.
+              Kept until you clear {answered.length === 1 ? 'it' : 'them'}.
             </span>
             <button className="fundbook__btn" disabled={clearing} onClick={async () => {
               setClearing(true); setError(null)
@@ -219,8 +216,7 @@ export function ManualTradeList({ manual, baseCurrency, onChanged }: {
 
       {manual.trades.length === 0 && (
         <div className="fundbook__none">
-          Nothing logged by hand. Use this for fills taken since the last export — they show what the book
-          will hold, and clear themselves out of the way when the statement covering them arrives.
+          Nothing logged by hand. Use this for fills taken since the last export.
           {baseCurrency && ` Amounts are entered in the trade's own currency, not ${baseCurrency}.`}
         </div>
       )}

@@ -603,7 +603,7 @@ export function Holdings({ book, perf, manual, cashEquivalents, live, ideas, onM
           <div className="fundbook__panelhead">
             <div>
               <strong>Logged by hand — not in a statement yet</strong>
-              <small>What the book will hold once these fills land. Nothing here is in the numbers above.</small>
+              <small>Not in the numbers above</small>
             </div>
             <button className="fundbook__btn" onClick={onManage}>Manage</button>
           </div>
@@ -630,9 +630,8 @@ export function Holdings({ book, perf, manual, cashEquivalents, live, ideas, onM
                 every position row — one control in one place instead of one per holding. */}
             {unvalued > 0 && (
             <div className="fundbook__foot fundbook__foot--warn">
-              {unvalued} row{unvalued === 1 ? '' : 's'} could not be valued in {ccy ?? 'the base currency'} —
-              the statement carried no rate for {unvalued === 1 ? 'it' : 'them'}, so {unvalued === 1 ? 'it is' : 'they are'} left
-              out of the totals above rather than added at one-for-one.
+              {unvalued} row{unvalued === 1 ? '' : 's'} left out of the totals above: the statement carried no rate
+              to value {unvalued === 1 ? 'it' : 'them'} in {ccy ?? 'the base currency'}.
             </div>
           )}
           <div className="fundbook__foot fundbook__cashdecl">
@@ -705,7 +704,7 @@ export function Holdings({ book, perf, manual, cashEquivalents, live, ideas, onM
       {book.flows.length > 0 && (
         <div className="fundbook__panel">
           <div className="fundbook__panelhead">
-            <div><strong>Capital flows</strong><small>Removed from the return, so they never read as performance</small></div>
+            <div><strong>Capital flows</strong><small>Removed from the return</small></div>
           </div>
           {[...book.flows].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? '')).map((f, i) => (
             <div key={`${f.date}-${i}`} className="fundbook__bridge">
@@ -819,7 +818,7 @@ function Exposure({ book, risked, parkedValue, nav, ccy, ideas, bars, valueOf, b
       <div className="fundbook__panelhead">
         <div>
           <strong>Exposure</strong>
-          <small>What is at risk against what is parked, and how that risk is spread — {basis}</small>
+          <small>{basis}</small>
         </div>
       </div>
 
@@ -910,11 +909,8 @@ function Exposure({ book, risked, parkedValue, nav, ccy, ideas, bars, valueOf, b
                 <div className="fundbook__barnote">No position carries an idea yet — name one on a holding below.</div>
               )}
               {residualCount > 0 && (
-                <div className="fundbook__barnote">
-                  {residualCount === 1 ? 'One holding is' : `${residualCount} holdings are`} under {fmtMoney(RESIDUAL_VALUE_BASE, ccy)} and
-                  left out of this weighting. Size is the only test applied — the statement says nothing about why a holding is
-                  small, so a deliberate starter position is treated the same as a leftover share. Still listed and still
-                  reconciled below.
+                <div className="fundbook__barnote" title="Size is the only test applied, so a deliberate starter position is treated the same as a leftover share. Still listed and reconciled below.">
+                  {residualCount === 1 ? 'One holding' : `${residualCount} holdings`} under {fmtMoney(RESIDUAL_VALUE_BASE, ccy)} left out of this weighting.
                 </div>
               )}
             </>
@@ -923,9 +919,8 @@ function Exposure({ book, risked, parkedValue, nav, ccy, ideas, bars, valueOf, b
       </div>
 
       <div className="fundbook__foot">
-        No sector split: the statement carries an asset category and a sub-category and nothing else, and
-        a sector guessed from a ticker would be an invention wearing the broker&rsquo;s authority.
-        {derivatives.length > 0 && ' Derivatives are excluded — they are held against margin, so their value is not a share of NAV.'}
+        No sector split: the statement carries none.
+        {derivatives.length > 0 && ' Derivatives are excluded: held against margin, so not a share of NAV.'}
       </div>
     </div>
   )
@@ -1305,8 +1300,7 @@ export function Performance({ perf, cashShare }: { perf: PortfolioPerformance; c
         {bm.unavailable && (
           perf.periods.some((p) => p.benchmark !== null) ? (
             <div className="fundbook__foot">
-              No SINCE-INCEPTION benchmark comparison: {bm.unavailable}. The periods above still compare
-              where the feed covers that shorter window.
+              No SINCE-INCEPTION benchmark comparison: {bm.unavailable}.
             </div>
           ) : (
             <div className="fundbook__foot">
@@ -1375,8 +1369,7 @@ export function Performance({ perf, cashShare }: { perf: PortfolioPerformance; c
 
       {!risk.sufficient && (
         <div className="fundbook__panel"><div className="fundbook__foot">
-          {risk.sampleDays} days of valued history — too few to state Sharpe, Sortino or volatility
-          honestly, so they are left blank rather than guessed. They appear once the book has about a
+          {risk.sampleDays} days of valued history: too few for Sharpe, Sortino or volatility. They need about a
           quarter of daily data.
         </div></div>
       )}
@@ -1551,7 +1544,7 @@ export function Trades({ book, manual, onChanged, ideas, cashEquivalents, import
       <div className="fundbook__panelhead">
         <div>
           <strong>Add trades to the book</strong>
-          <small>A hand-logged fill is provisional — it never enters the reconciled book, and a statement covering its date answers it</small>
+          <small>A hand-logged fill is provisional until a statement covers its date</small>
         </div>
         <div className="fundbook__formbtns">
           <button
@@ -1602,7 +1595,6 @@ export function Trades({ book, manual, onChanged, ideas, cashEquivalents, import
         {allTrades}
         <div className="fundbook__empty">
           <strong>No closed trades yet</strong>
-          <span>A round trip appears once a position has been closed and matched against the lot that opened it.</span>
         </div>
       </>
     )
@@ -1649,11 +1641,7 @@ export function Trades({ book, manual, onChanged, ideas, cashEquivalents, import
       {ideas && (
         <div className="fundbook__panel">
           <div className="fundbook__panelhead">
-            <div><strong>By idea</strong><small>What the money was actually betting on, across every vehicle used to express it</small></div>
-          </div>
-          <div className="fundbook__subhead">
-            Declared, never inferred — a ticker is not an idea, so each closed trade is labelled
-            against <b>the broker&rsquo;s own trade ids</b>. Labelling this year&rsquo;s trade cannot relabel next year&rsquo;s.
+            <div><strong>By idea</strong><small title="Each closed trade is labelled against the broker’s own trade id, so labelling this year’s trade cannot relabel next year’s.">Declared, never inferred</small></div>
           </div>
           {ideaRows.length === 0 ? (
             <div className="fundbook__none">No closed trades yet.</div>
@@ -1689,8 +1677,7 @@ export function Trades({ book, manual, onChanged, ideas, cashEquivalents, import
           )}
           {ideaRows.some((g) => g.unlabellable > 0) && (
             <div className="fundbook__foot">
-              {ideaRows.reduce((a, g) => a + g.unlabellable, 0)} closed trade(s) carry no broker trade id, so they
-              cannot be labelled — they are shown under Unassigned and will stay there.
+              {ideaRows.reduce((a, g) => a + g.unlabellable, 0)} closed trade(s) carry no broker trade id, so they stay under Unassigned.
             </div>
           )}
         </div>
@@ -1738,14 +1725,14 @@ export function Trades({ book, manual, onChanged, ideas, cashEquivalents, import
                 ? `The ${attribution.length} biggest movers, of ${nameCount} closed names.`
                 : 'Every closed name is shown.'}
               {topShare !== null && ` The best three carry ${topShare.toFixed(0)}% of the gross winnings${topShareQualified ? ', counting trades tagged unproven or cost unknown' : ''}.`}
-              {foldedNames > 0 && ` ${foldedNames === 1 ? 'One bar is an idea' : `${foldedNames} bars are ideas`} — every vehicle used to express it, added up.`}
+              {foldedNames > 0 && ` ${foldedNames === 1 ? 'One bar is an idea' : `${foldedNames} bars are ideas`}, every vehicle added up.`}
             </div>
           )}
         </div>
 
         <div className="fundbook__panel">
           <div className="fundbook__panelhead">
-            <div><strong>Stock or currency?</strong><small>How much of the result was the position, and how much was the rate moving under it</small></div>
+            <div><strong>Stock or currency?</strong></div>
           </div>
           {currencyEffect.length === 0 ? (
             <div className="fundbook__none">No closed trade carries both an opening and a closing rate yet.</div>
@@ -1770,7 +1757,7 @@ export function Trades({ book, manual, onChanged, ideas, cashEquivalents, import
               <div className="fundbook__foot">
                 {allBase
                   ? `Every closed trade settled in ${ccy ?? 'the base currency'}, so there is no currency effect to separate.`
-                  : `The currency column is the rate moving between opening and closing the trade. The rate moving on the CAPITAL itself is not realised P&L — it sits in the cash balance and reaches the return through NAV.`}
+                  : `Currency is the rate moving between opening and closing the trade, not the rate moving on the capital itself.`}
               </div>
             </>
           )}
@@ -1781,7 +1768,7 @@ export function Trades({ book, manual, onChanged, ideas, cashEquivalents, import
         <div className="fundbook__panelhead">
           <div>
             <strong>Closed round trips</strong>
-            <small>One row per round trip — every lot it consumed and every order it left in · realised is net of commission on both legs</small>
+            <small>Realised is net of commission on both legs</small>
           </div>
         </div>
         <div className="fundbook__scroll">
@@ -1829,7 +1816,7 @@ function AllTrades({ executions, baseCurrency }: { executions: PortfolioExecutio
       <div className="fundbook__panelhead">
         <div>
           <strong>Every trade</strong>
-          <small>Each fill the broker executed, newest first — buys still held included, with what each one did to the position</small>
+          <small>Newest first, buys still held included</small>
         </div>
         {rows.length > 0 && (
           <div className="fundbook__fillctl">
@@ -2046,8 +2033,7 @@ function ImportTab({ read, onFiles, onChanged, busy, progress, notes, firstRun, 
         <div className="fundbook__droptext">
           <strong>{busy ? 'Importing…' : 'Drop an IBKR Flex export, or click to choose'}</strong>
           <small>
-            Activity Flex Query, XML. Overlapping date ranges are safe — trades are matched on IBKR&rsquo;s own
-            ids, so re-importing a year never double-counts. The file stays on this machine.
+            Activity Flex Query, XML. Overlapping date ranges are safe. The file stays on this machine.
           </small>
         </div>
         {busy && <span className="fundbook__bar"><span style={{ width: `${Math.round(progress * 100)}%` }} /></span>}
@@ -2063,14 +2049,11 @@ function ImportTab({ read, onFiles, onChanged, busy, progress, notes, firstRun, 
           <div className="fundbook__panelhead">
             <div>
               <strong>What this import changed</strong>
-              <small>Measured against the book as it stood before the file was read</small>
             </div>
           </div>
           {changed.nothingMoved ? (
             <div className="fundbook__foot">
-              Nothing in the book moved. That is the expected outcome when the file only repeats a range
-              already imported — but if you meant to add new activity, the export&rsquo;s date range is
-              the first thing to check.
+              Nothing in the book moved. If you meant to add new activity, check the export&rsquo;s date range.
             </div>
           ) : (
             <div className="fundbook__cards fundbook__cards--tight">
@@ -2095,8 +2078,7 @@ function ImportTab({ read, onFiles, onChanged, busy, progress, notes, firstRun, 
             <div>
               <strong>Logged by hand</strong>
               <small>
-                {manual.trades.length} entr{manual.trades.length === 1 ? 'y' : 'ies'} kept from before. They
-                rejoin the Trade history screen as soon as a statement builds a book again.
+                {manual.trades.length} entr{manual.trades.length === 1 ? 'y' : 'ies'} kept from before, shown again once a statement builds a book
               </small>
             </div>
           </div>
@@ -2179,7 +2161,6 @@ function ImportTab({ read, onFiles, onChanged, busy, progress, notes, firstRun, 
           {book && book.sectionsUnmodelled.length > 0 && (
             <div className="fundbook__foot">
               Present in the statement but not read by the importer: <b>{book.sectionsUnmodelled.join(', ')}</b>.
-              Listed so a reconciled book is never mistaken for a fully-consumed statement.
             </div>
           )}
           {book?.warnings.map((w, i) => <div key={i} className="fundbook__foot fundbook__foot--warn">{w}</div>)}

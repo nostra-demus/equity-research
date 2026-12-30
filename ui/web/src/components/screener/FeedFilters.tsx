@@ -57,7 +57,7 @@ export const archiveFiltersActive = (f: FeedFilterState): boolean =>
 export const gicsEmptyMessage = (f: FeedFilterState): string | null => {
   if (!f.gicsSector && !f.gicsSubSector) return null
   const label = `${f.gicsSector}${f.gicsSubSector ? ` → ${f.gicsSubSector}` : ''}`
-  return `Nothing here matches ${label} right now — GICS tags are read from the headline, so a quiet corner of the market can read empty even when the rest of the wire is busy.`
+  return `Nothing here matches ${label} right now. Sector tags are read from the headline.`
 }
 
 // The minimal shape both FeedItem and BoardInboxRow satisfy.
