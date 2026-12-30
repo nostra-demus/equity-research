@@ -9,7 +9,7 @@
 // A step is named after the number it tests. The framework's own word for it ("Moat") stands beside that, never instead.
 
 import { countryFromExchange } from '../../../shared/listing-market'
-import { MORE_IDS, SOURCED, otherSource, type MoreId, type ScreenCompany, type ScreenSource, type ScreenFiling, type ScreenGroup, type ScreenNews, type ScreenNewsRead, type SourceId, type Sourced } from '../../../shared/theme-screen'
+import { MORE_IDS, SOURCED, newsSays, otherSource, type MoreId, type ScreenCompany, type ScreenSource, type ScreenFiling, type ScreenGroup, type ScreenNews, type ScreenNewsRead, type SourceId, type Sourced } from '../../../shared/theme-screen'
 
 export type Verdict = 'pass' | 'fail' | 'unknown'
 export type FrameworkId = 'moat' | 'monopoly' | 'valuation' | 'peers' | 'scale' | 'orders' | 'governance' | 'guidance' | 'discovered' | 'capacity'
@@ -81,15 +81,6 @@ export const earnings = (c: ScreenCompany) => c.forward_pe ?? c.trailing_pe
 export const growth = (f: ScreenFiling | null): number | null => (f ? Math.round((f.now / f.prior - 1) * 1000) / 10 : null)
 export const signed = (v: number, unit = '%') => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v) >= 10 ? Math.round(Math.abs(v)) : Math.round(Math.abs(v) * 10) / 10}${unit}`
 export const percent = (v: number) => `${v < 0 ? '−' : ''}${Math.abs(v) >= 10 ? Math.round(Math.abs(v)) : Math.round(Math.abs(v) * 10) / 10}%`
-const WEEK_MS = 7 * 86_400_000
-/** What the latest round of news says: every report within a week of the newest one that took a side. Good beside bad
- *  is mixed, never the side of whichever came last. Reports that take no side are not an answer. */
-export function newsSays(news: ScreenNews[] | null): 'positive' | 'negative' | 'mixed' | null {
-  const sided = (news ?? []).flatMap((n) => (n.direction === 'positive' || n.direction === 'negative' || n.direction === 'mixed' ? [{ direction: n.direction, at: Date.parse(n.reported_at) }] : []))
-  const newest = Math.max(...sided.map((n) => n.at))
-  const round = new Set(sided.filter((n) => newest - n.at <= WEEK_MS).map((n) => n.direction))
-  return round.size > 1 ? 'mixed' : [...round][0] ?? null
-}
 const SAYS = { positive: 'good', negative: 'bad', mixed: 'mixed' } as const
 
 /** A company's bad reports of one kind. An empty list is an answer only where the archive holds some news on it. */

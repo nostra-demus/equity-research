@@ -378,8 +378,9 @@ export function createUniverseModel(file: string, deps: {
         const wanted = new Map(task.rows.map((row) => [row.ticker, row.company]))
         const quotes = new Map(page.rows.filter((row) => row.company === wanted.get(row.ticker) && row.finviz?.[task.view.id]).map((row) => [row.ticker, row]))
         const missed = task.rows.filter((row) => !quotes.has(row.ticker))
-        // Not one of a full batch: that is the page's fault, and no company's. A smaller one can be made of odd companies only.
-        if (!quotes.size && task.rows.length === task.view.size) throw new Error('Finviz returned none of the companies asked for. Last successful data retained.')
+        // Not one row of a full batch can be read: that is the page's fault, and no company's. A smaller batch can be made
+        // of odd companies only, and those would stop the others every time they come round.
+        if (!page.rows.length && task.rows.length === task.view.size) throw new Error('Finviz returned no company row that can be read. Last successful data retained.')
         if (missed.length) {
           for (const row of missed) aside.set(asideKey(task.view.id, row), { until: now() + ASIDE_MS, odd: true })
           asked = null

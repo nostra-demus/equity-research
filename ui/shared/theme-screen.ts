@@ -27,6 +27,16 @@ export interface ScreenGroup {
 /** One dated headline the news archive filed under a company. */
 export interface ScreenNews { headline: string; url: string; source: string; reported_at: string; direction: 'positive' | 'negative' | 'mixed' | 'neutral' | 'unknown' }
 
+const WEEK_MS = 7 * 86_400_000
+/** What the latest round of news says: every report within a week of the newest one that took a side. Good beside bad
+ *  is mixed, never the side of whichever came last. Reports that take no side are not an answer. */
+export function newsSays(news: ScreenNews[] | null): 'positive' | 'negative' | 'mixed' | null {
+  const sided = (news ?? []).flatMap((n) => (n.direction === 'positive' || n.direction === 'negative' || n.direction === 'mixed' ? [{ direction: n.direction, at: Date.parse(n.reported_at) }] : []))
+  const newest = Math.max(...sided.map((n) => n.at))
+  const round = new Set(sided.filter((n) => newest - n.at <= WEEK_MS).map((n) => n.direction))
+  return round.size > 1 ? 'mixed' : [...round][0] ?? null
+}
+
 /** What the news archive held when the screen was put together. Only `read` can say that a company has no news: `reading`
  *  is not there yet, `old` had no new report for two days, `failed` could not be read. */
 export interface ScreenNewsRead { state: 'read' | 'reading' | 'old' | 'failed'; days: number; reports: number; newest: string | null }

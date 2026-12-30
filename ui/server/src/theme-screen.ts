@@ -7,7 +7,7 @@ import type { FinvizData } from '../../shared/finviz-data'
 import type { ModelEvent, ModelRow, SignalId } from '../../shared/universe-model'
 import type { WindowNews } from './universe-events'
 import type { InvestorTheme } from '../../shared/theme-board'
-import { officialFor, type MoreId, type ScreenCompany, type ScreenGroup, type ScreenMore, type ScreenNews, type ScreenNewsRead, type ScreenSide, type ScreenSource, type Sourced, type ThemeScreenRead } from '../../shared/theme-screen'
+import { newsSays, officialFor, type MoreId, type ScreenCompany, type ScreenGroup, type ScreenMore, type ScreenNews, type ScreenNewsRead, type ScreenSide, type ScreenSource, type Sourced, type ThemeScreenRead } from '../../shared/theme-screen'
 import { PRICE_YEAR_MS, marketSymbol, splitIn, type MarketLine, type SecMarket } from './sec-market'
 
 // The company screen of a theme. The board says which sectors gain and lose; the map (screen_map.json, checked
@@ -424,7 +424,7 @@ export function registerThemeScreen(app: FastifyInstance, deps: {
     // The bad reports it holds stay true. "None" does not, and neither does a good outlook, which a newer report can undo.
     if (aged) for (const c of built.companies) {
       for (const kind of ['contracts', 'red_flags', 'legal', 'capacity'] as const) if (!c[kind]?.length) c[kind] = null
-      if (c.guidance?.[0]?.direction !== 'negative') c.guidance = null
+      if (['positive', null].includes(newsSays(c.guidance))) c.guidance = null
     }
     const news: ScreenNewsRead = aged ? { ...kept.news, state: broken ? 'failed' : 'reading' } : kept.news
     return { state: 'ok', theme_id: theme.theme_id, ...built, scope: kept.scope, filings_end: kept.filings_end, news, undercut_by: undercutBy(board.board, parsed.map) } satisfies ThemeScreenRead
