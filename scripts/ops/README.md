@@ -569,7 +569,7 @@ Keep the rollback directory until the engine has restarted and the queue count h
 
 ```
 launchctl list | grep nostradamus                 # all agents (a doer also shows tunnel + calibration timers)
-curl -s http://127.0.0.1:8787/api/health          # ok + repoRoot + deploymentPending writer-priority state
+curl -s http://127.0.0.1:8787/api/health          # ok + repoRoot + deploymentPending writer-priority state; `pauses` = when it last could not answer (stalled: busy, and `in` which code; stopped: no process)
 curl -fsS http://127.0.0.1:20128/healthz          # exact: ok (cheap every-tick OmniRoute liveness)
 curl -s https://app.nostra-demus.com/api/health   # public path (doer only)
 tail -f ~/Library/Logs/nostradamus-deploy.log     # auto-deploy log (DEPLOY/DONE lines)
