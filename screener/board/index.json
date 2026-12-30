@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T18:20:54Z",
+  "generated_at": "2026-12-30T18:34:58Z",
   "inbox": [
     {
       "inbox_id": "INB-20261230-820",
@@ -887,6 +887,55 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-850",
+      "headline": "Eaton Has a $20 Billion Backlog and Its Worst Quarter in a Decade",
+      "headline_en": null,
+      "url": "https://247wallst.com/investing/2026/12/30/eaton-has-a-20-billion-backlog-and-its-worst-quarter-in-a-decade/",
+      "source_name": "24/7 Wall St.",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T18:02:07Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Eaton reported its worst quarter in a decade despite maintaining a $20 billion backlog.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Eaton reported its worst quarter in a decade despite maintaining a $20 billion backlog.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Eaton",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1935,55 +1984,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-703",
-      "headline": "NRG Energy Plans $3.2 Billion Gas Plant for Hyperscaler Data Center",
-      "headline_en": null,
-      "url": "https://www.wsj.com/business/energy-oil/nrg-energy-plans-3-2-billion-gas-plant-for-hyperscaler-data-center-1b0070d2?mod=pls_whats_news_us_business_f",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T14:17:00Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "NRG Energy announced a $3.2 billion investment in a new gas plant to support data center infrastructure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "NRG Energy announced a $3.2 billion investment in a new gas plant to support data center infrastructure.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "NRG Energy",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -329787,6 +329787,149 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-c9952efd7ccf",
+      "idea_version": "IDEAV-35b134109dafdf7b",
+      "idea_version_started_at": "2026-12-30T18:33:41Z",
+      "ticker": "CSNA3",
+      "company": "Companhia Siderúrgica Nacional",
+      "exchange": "BVMF",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company is unlocking $1.2 billion in liquidity through the sale of its cement business to Huaxin Cement, which will significantly deleverage its balance sheet.",
+      "why_now": "The transaction details were reported on 2026-12-30, providing a clear catalyst for balance sheet improvement.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-68437e2dcd19"
+      ],
+      "primary_source_event_id": "EVT-68437e2dcd19",
+      "source_headlines": [
+        "CSN Unlocks $1.2 Billion Ahead of Cement Sale to China’s Huaxin"
+      ],
+      "source_headline": "CSN Unlocks $1.2 Billion Ahead of Cement Sale to China’s Huaxin",
+      "source_url": "https://www.bloomberg.com/news/articles/2026-12-30/csn-unlocks-1-2-billion-ahead-of-cement-sale-to-china-s-huaxin",
+      "source_name": "Bloomberg",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-30T14:21:27Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-30T18:33:41Z",
+      "updated_at": "2026-12-30T18:33:41Z",
+      "decay_at": "2027-01-01T02:21:27Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-cbfede11282d",
+      "idea_version": "IDEAV-397524da35d85a3b",
+      "idea_version_started_at": "2026-12-30T18:33:41Z",
+      "ticker": "01919",
+      "company": "COSCO Shipping Holdings",
+      "exchange": "HKEX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company is expanding its fleet capacity with an order for twelve 6,000 TEU-class container vessels, signaling management's confidence in long-term shipping demand and potential for future revenue growth.",
+      "why_now": "The announcement was filed on 2026-12-30, making the capital expenditure commitment live news.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-0ee76afea175"
+      ],
+      "primary_source_event_id": "EVT-0ee76afea175",
+      "source_headlines": [
+        "COSCO SHIP HOLD (01919): VOLUNTARY ANNOUNCEMENT CONSTRUCTION OF TWELVE 6,000 TEU-CLASS CONTAINER VESSELS"
+      ],
+      "source_headline": "COSCO SHIP HOLD (01919): VOLUNTARY ANNOUNCEMENT CONSTRUCTION OF TWELVE 6,000 TEU-CLASS CONTAINER VESSELS",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123001681.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-30T14:05:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-30T18:33:41Z",
+      "updated_at": "2026-12-30T18:33:41Z",
+      "decay_at": "2027-01-01T02:05:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-87cbb3009f6f",
       "idea_version": "IDEAV-e69c3336cdda2bd4",
       "idea_version_started_at": "2026-12-30T17:39:24Z",
@@ -334649,78 +334792,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-3f4cdca69cd5",
-      "idea_version": "IDEAV-4c2884f0d60f57be",
-      "idea_version_started_at": "2026-12-27T18:22:45Z",
-      "ticker": "4340",
-      "company": "Al Rajhi REIT",
-      "exchange": "TSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The acquisition of two Jeddah properties for SAR 193 million expands the REIT's income-generating asset base in a key Saudi market.",
-      "why_now": "The acquisition was announced on 2026-12-27.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-1cebae13db40"
-      ],
-      "primary_source_event_id": "EVT-1cebae13db40",
-      "source_headlines": [
-        "‎Al Rajhi REIT to acquire two Jeddah properties for SAR193 M"
-      ],
-      "source_headline": "‎Al Rajhi REIT to acquire two Jeddah properties for SAR193 M",
-      "source_url": "https://www.argaam.com/en/article/articledetail/id/1963879",
-      "source_name": "Argaam — Main News (English)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-27T17:52:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-27T18:22:45Z",
-      "updated_at": "2026-12-27T18:22:45Z",
-      "decay_at": "2026-12-29T05:52:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-3f40e2d5c554",
       "idea_version": "IDEAV-5d8438ab3cee0931",
       "idea_version_started_at": "2026-12-28T11:10:17Z",
@@ -336385,14 +336456,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 550,
+    "total_count": 549,
     "shown_count": 497,
-    "hidden_count": 53,
+    "hidden_count": 52,
     "side_counts": {
       "long": {
-        "total_count": 271,
+        "total_count": 270,
         "shown_count": 250,
-        "hidden_count": 21
+        "hidden_count": 20
       },
       "short": {
         "total_count": 282,
@@ -336402,12 +336473,12 @@
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 3188,
+      "evicted_count": 3189,
       "oldest_retained_at": "2026-12-10T12:48:57Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1989,
-          "oldest_retained_at": "2026-12-16T15:59:52Z"
+          "evicted_count": 1990,
+          "oldest_retained_at": "2026-12-16T16:23:27Z"
         },
         "short": {
           "evicted_count": 1203,
@@ -340357,8 +340428,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-29T05:52:00Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-30T18:33:59Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -373362,8 +373433,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3795,
-    "live_count": 56,
+    "surfaced_total": 3797,
+    "live_count": 58,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -373382,9 +373453,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 22675,
-    "news_picked_today": 1629,
-    "news_dropped_today": 13548
+    "news_seen_today": 22764,
+    "news_picked_today": 1645,
+    "news_dropped_today": 13621
   },
   "book_momentum": {
     "live_count": 8,

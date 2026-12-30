@@ -269,7 +269,7 @@ test('the score counts what is not known, and a number that is too old says so',
     await panel(page).getByRole('button', { name, exact: true }).click()
   }
   await expect(row(page, 'Below its high')).toHaveAccessibleName('Below its high, past 52 weeks · all too old to use, 20% or more: 3 left, incl. 3 not known')
-  await expect(step(page, 'Debt to equity').locator('.screen__facts')).toContainText('appears to count leases as debt'); await expect(step(page, 'Debt to equity').locator('.screen__facts')).toContainText('Finviz 3 · read 30 Dec 2026')
+  await expect(step(page, 'Debt to equity').locator('.screen__facts')).toContainText('Finviz 3 · read 30 Dec 2026')
   await row(page, 'Below its high').click()
   await expect(step(page, 'Below its high').locator('.screen__facts')).toContainText('Too old to use: 3, read 11 Dec')
   await best.click()
@@ -460,11 +460,27 @@ test('a European company shows its yearly report and opens it', async ({ page, c
   await expect(panel(page).locator('.screen__sources li')).toHaveText(['Schneider Electric SU.PA$151bn SEC prices, 14 Dec'])
 })
 
-test('a source that may not be read any more is said to be so, where its numbers are on screen', async ({ page, context }) => {
-  const body = { ...screen, scope: { ...screen.scope, stopped: true } }
+test('a source that may not be read any more is said to be so', async ({ page, context }) => {
+  const body = { ...screen, scope: { ...screen.scope, stopped: true }, groups: screen.groups.map((g, i) => (i ? g : { ...g, not_known: 'US-listed companies not known: no debt figure' })) }
   await open(page, context, () => ({ json: body }))
-  await expect(panel(page)).toContainText('Finviz is no longer read. Its numbers stay as they were on 30 Dec or before.')
-  await open(page, context, () => ({ json: { ...body, companies: body.companies.map((c) => ({ ...c, sources: {} })) } }))
+  await expect(panel(page)).toContainText('Finviz is closed to programs, so its numbers are hidden and count as not known. The US company list and its industries are its last ones, from 30 Dec.')
+  await expect(panel(page).getByRole('button', { name: 'Data', exact: true })).toBeVisible()
+  // Nobody has a price now, so nobody is dropped or passed on one: all are counted as not known.
+  await open(page, context, () => ({ json: { ...body, companies: body.companies.map((c) => ({ ...c, forward_pe: null, trailing_pe: null, loss_making: false, more: null, sources: {} })) } }))
+  await expect(row(page, 'Price to earnings')).toHaveAccessibleName(/5 left, incl\. 5 not known/)
+  await row(page, 'Price to earnings').click(); await expect(step(page, 'Price to earnings').locator('.screen__facts')).toContainText('None for US-listed companies now. Finviz is closed to programs')
+  // A row that turns on such a number says so, also where it still has companies from elsewhere.
+  await row(page, 'Sector').click(); await expect(step(page, 'Sector')).toContainText('US-listed companies not known: no debt figure')
+  // An added filter whose empty numbers used to be an answer leaves nobody out now.
+  await panel(page).getByRole('button', { name: 'Add a filter' }).click(); await panel(page).getByRole('button', { name: 'Dividend yield' }).click()
+  await expect(row(page, 'Dividend yield')).toHaveAccessibleName(/: (\d) left, incl\. \1 not known/)
+  // The same filter kept from before the source closed: let go once, and what the reader chooses after that stands.
+  await page.evaluate(() => { const key = 'screening.framework.screener'; const kept = JSON.parse(localStorage.getItem(key)!); localStorage.setItem(key, JSON.stringify({ ...kept, knownOnly: ['dividend'] })); localStorage.removeItem(`${key}.strict`) })
+  const nobody = () => ({ json: { ...body, companies: body.companies.map((c) => ({ ...c, more: null })) } })
+  await open(page, context, nobody); await expect(row(page, 'Dividend yield')).toHaveAccessibleName(/incl\. \d not known/)
+  await page.evaluate(() => { const key = 'screening.framework.screener'; localStorage.setItem(key, JSON.stringify({ ...JSON.parse(localStorage.getItem(key)!), knownOnly: ['dividend'] })) })
+  await open(page, context, nobody); await expect(row(page, 'Dividend yield')).toHaveAccessibleName(/: 0 left/)
+  await open(page, context, () => ({ json: screen }))
   await expect(panel(page).locator('.screen__scope')).toBeVisible(); await expect(panel(page).locator('.screen__stopped')).toHaveCount(0)
 })
 

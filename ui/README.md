@@ -3,7 +3,7 @@
 ## Universe Model
 
 Screener defaults to Universe (saved Portfolio/Watchlist choices are respected). Universe → Events
-retains the event workspace; Universe → Model shows the last copy of the free Finviz US-listed stock screen (not read since 30 December 2026, see `docs/finviz-universe-data.md`):
+retains the event workspace; Universe → Model shows the companies of the free Finviz US-listed stock screen as last read on 30 December 2026, without its numbers (see `docs/finviz-universe-data.md`):
 market cap above $2bn and average volume above 50,000 shares. Company and USD market price precede
 twelve material-event columns and a descending green-tick count: results, guidance, commercial contracts/JVs,
 capex, products, operations, deals/restructuring, capital/returns, debt/distress, ownership, governance

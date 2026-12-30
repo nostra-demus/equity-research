@@ -73,7 +73,9 @@ export type HomeCompany = Pick<ScreenCompany, 'ticker' | 'name' | 'industry' | '
     /** What it has for the filters a reader can add. */
     more?: ScreenMore }
 
-type Facts = Omit<ScreenCompany, 'groups' | 'named' | 'ai_undercut'> & { debt_to_equity: number | null; net_margin_pct: number | null; price_to_sales: number | null }
+/** `long_debt_only`: the debt is the long-term part alone, so the whole can be more, never less. `home`: it has numbers from its
+ *  home market, so it says nothing about what is known of the companies that trade in the US alone. */
+type Facts = Omit<ScreenCompany, 'groups' | 'named' | 'ai_undercut'> & { debt_to_equity: number | null; long_debt_only?: true; home?: true; net_margin_pct: number | null; price_to_sales: number | null }
 
 /** One field of a company, from the newest table that carries it. */
 function field(finviz: FinvizData | undefined, kind: 'numbers' | 'text', key: string): number | string | null { return found(finviz, kind, key)?.value ?? null }
@@ -138,15 +140,15 @@ function middle(values: number[]): number | null {
 /** The measured facts for every covered company. Industry rank and the peers' middle P/E need the whole list,
  *  so they are worked out here once and not per theme. */
 export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now = Date.now(), market: SecMarket | null = null, home: HomeCompany[] = []): Map<string, Facts> {
-  // Two share classes of one company (GOOG and GOOGL) are one company. The more traded line stands for both,
-  // and either ticker finds it.
+  // Two share classes of one company (GOOG and GOOGL) are one company. The more traded line stands for both, or the one
+  // the funds hold more of where no trading is known, and either ticker finds it.
   const issuers = new Map<string, ScreenRow[]>()
   for (const row of rows) {
     const issuer = plain(row.company) || row.ticker
     const lines = issuers.get(issuer)
     if (lines) lines.push(row); else issuers.set(issuer, [row])
   }
-  const traded = (row: ModelRow) => (field(row.finviz, 'numbers', 'averageVolume') as number | null) ?? 0
+  const traded = (row: ModelRow) => (field(row.finviz, 'numbers', 'averageVolume') as number | null) ?? market?.lines[marketSymbol(row.ticker)]?.funds ?? 0
   const lines = [...issuers.values()].map((group) => ({ row: [...group].sort((a, b) => traded(b) - traded(a) || a.ticker.localeCompare(b.ticker))[0], group }))
   const listed = lines.map(({ row, group }) => {
     const n = (key: string) => field(row.finviz, 'numbers', key) as number | null
@@ -236,8 +238,9 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
       return_pct: back, return_basis: financial ? 'equity' as const : 'capital' as const, gross_margin_pct: take('margin', own(of(book?.gross_profit, book?.sales)), r('grossMargin')),
       sales_rank: null, sales_share_pct: null, industry_size: null,
       forward_pe: forecast?.value ?? null, trailing_pe: trailing?.value ?? null,
-      // A negative forward P/E is a forecast loss, whatever last year earned. Without one, last year's loss decides.
-      loss_making: !industry?.startsWith('REIT') && (forward ? forward < 0 : (n('eps') ?? book?.net_income ?? 0) < 0),
+      // A negative forward P/E is a forecast loss, whatever last year earned. Without one, last year's loss decides. Where
+      // the market value is not known either, nobody has a P/E, and a loss alone takes no company out.
+      loss_making: !industry?.startsWith('REIT') && (forward ? forward < 0 : (n('eps') ?? (cap === null ? null : book?.net_income) ?? 0) < 0),
       pe_vs_peers_pct: null, peer_pe: null,
       sales_growth_pct: take('growth', own(book?.quarter_sales && (book.quarter_sales.now / book.quarter_sales.prior - 1) * 100), r('salesQoQ')), sales_growth_5y_pct: n('sales5Years'),
       order_book: filed?.order_book ?? null, plant: filed?.plant ?? null,
@@ -245,19 +248,35 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
       in_news: group.some((r) => Object.values(r.signals ?? {}).some((reports) => reports?.length)),
       contracts: news('contracts'), guidance: outlook(),
       red_flags: adverse('governance'), legal: adverse('legal'), capacity: news('capacity'),
-      debt_to_equity: n('debtEq') ?? (book?.equity && book.equity > 0 && book.long_term_debt !== undefined ? round(book.long_term_debt / book.equity, 2) : null), net_margin_pct: n('netMargin') ?? of(book?.net_income, book?.sales), price_to_sales: ps,
+      debt_to_equity: n('debtEq') ?? (book?.equity && book.equity > 0 && book.long_term_debt !== undefined ? round(book.long_term_debt / book.equity, 2) : null), ...(n('debtEq') === null ? { long_debt_only: true as const } : {}), net_margin_pct: n('netMargin') ?? of(book?.net_income, book?.sales), price_to_sales: ps,
     }
-    return { tickers: group.map((r) => r.ticker), industry, sales, facts }
+    // Two banks can file two different lines as their sales, so their own filings give no place in the industry.
+    return { tickers: group.map((r) => r.ticker), industry, sales: financial && sources.sales?.from === 'filing' ? null : sales, facts }
   })
-  // A company in both lists is there once, as its US line, and its home ticker finds that one.
+  // A company in both lists is there once, as its US line, and its home ticker finds that one. Many of them file no accounts
+  // the SEC counts together. Theirs then come from home, with their source. What turns on a share price does not: the share
+  // at home is another instrument, with a price of its own. The whole company's size is the same either way.
   const inUs = new Map(listed.flatMap((b) => b.tickers.map((ticker) => [ticker, b] as const)))
-  for (const c of home) if (c.us_ticker) inUs.get(c.us_ticker)?.tickers.push(c.ticker)
+  for (const c of home) {
+    const b = c.us_ticker ? inUs.get(c.us_ticker) : undefined
+    if (!b) continue
+    b.tickers.push(c.ticker)
+    const f = b.facts; f.home = true
+    if (f.filing) continue // its own accounts at the SEC stand alone: one company, one report behind its numbers
+    if (f.return_pct === null) f.return_basis = c.return_basis
+    if (f.debt_to_equity === null && c.more?.values.debt !== undefined) { f.debt_to_equity = c.more.values.debt; delete f.long_debt_only }
+    for (const [key, source] of HOME_FILLS) if (f[key] === null && c[key] !== null) { f[key] = c[key]; if (source && c.sources[source]) f.sources[source] = c.sources[source] }
+    b.sales ??= f.sales_musd
+    f.net_margin_pct ??= c.net_margin_pct; f.filing = c.filing ?? null
+  }
   const base = [...listed, ...home.filter((c) => !c.us_ticker || !inUs.has(c.us_ticker)).map(({ us_ticker: _us, ...c }) =>
-    ({ tickers: [c.ticker], industry: c.industry, sales: c.sales_musd, facts: { ...NOTHING, ...c, index: null, covered: true, debt_to_equity: c.more?.values.debt ?? null } satisfies Facts as Facts }))]
+    ({ tickers: [c.ticker], industry: c.industry, sales: c.sales_musd, facts: { ...NOTHING, ...c, index: null, covered: true, home: true as const, debt_to_equity: c.more?.values.debt ?? null } satisfies Facts as Facts }))]
   const industries = new Map<string, typeof base>()
   for (const b of base) if (b.industry) industries.set(b.industry, [...(industries.get(b.industry) ?? []), b])
+  const usLines = new Set<unknown>(listed)
   for (const members of industries.values()) {
-    const sold = members.filter((m) => m.sales !== null).sort((a, b) => b.sales! - a.sales!)
+    // Where a company of the US list has no sales figure, nobody's place in the industry is certain, so nobody has one.
+    const sold = members.some((m) => m.sales === null && usLines.has(m)) ? [] : members.filter((m) => m.sales !== null).sort((a, b) => b.sales! - a.sales!)
     const total = sold.reduce((sum, m) => sum + m.sales!, 0)
     sold.forEach((m, i) => { m.facts.sales_rank = i + 1; m.facts.industry_size = sold.length; m.facts.sales_share_pct = total > 0 ? round(m.sales! / total * 100) : null })
     for (const m of members) {
@@ -271,11 +290,14 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
   return new Map(base.flatMap((b) => b.tickers.map((ticker) => [ticker, b.facts] as const)))
 }
 
+const HOME_FILLS = [['market_cap_musd', 'size'], ['sales_musd', 'sales'], ['return_pct', 'return'], ['gross_margin_pct', 'margin'], ['sales_growth_pct', 'growth']] as const
+const NEEDS = [['min_debt_to_equity', 'debt_to_equity', 'debt figure'], ['max_net_margin', 'net_margin_pct', 'profit margin'], ['min_price_to_sales', 'price_to_sales', 'price to sales']] as const
 function fits(f: Facts, where: MapWhere | undefined): boolean {
   if (!where) return true
   // A row that is about, say, indebted companies takes only those known to be indebted: an unknown is not a match.
   if (where.countries && !(f.country && where.countries.includes(f.country))) return false
   if (where.not_countries && !(f.country && !where.not_countries.includes(f.country))) return false
+  // The long-term part alone reaches the level or leaves the question open, and an open one is no match either.
   if (where.min_debt_to_equity !== undefined && !(f.debt_to_equity !== null && f.debt_to_equity >= where.min_debt_to_equity)) return false
   if (where.max_net_margin !== undefined && !(f.net_margin_pct !== null && f.net_margin_pct <= where.max_net_margin)) return false
   if (where.min_price_to_sales !== undefined && !(f.price_to_sales !== null && f.price_to_sales >= where.min_price_to_sales)) return false
@@ -297,7 +319,14 @@ export function buildThemeScreen(theme: InvestorTheme, map: ScreenMap, facts: Ma
   groups.forEach((g, i) => {
     if (!g.members) return
     const industries = new Set(g.members.industries ?? [])
-    for (const f of new Set(facts.values())) if (f.industry && industries.has(f.industry) && fits(f, g.members.where)) add(f.ticker, i)
+    const inside = [...new Set(facts.values())].filter((f) => f.industry && industries.has(f.industry))
+    for (const f of inside) if (fits(f, g.members.where)) add(f.ticker, i)
+    // A row about a number that no US-listed company has at the moment is not a row without companies.
+    const us = inside.filter((f) => !f.home)
+    for (const [key, of, word] of NEEDS) if (us.length && g.members.where?.[key] !== undefined) {
+      if (us.every((f) => f[of] === null)) g.not_known = `US-listed companies not known: no ${word}`
+      else if (of === 'debt_to_equity' && us.every((f) => f.long_debt_only)) g.not_known = 'US-listed companies by long-term debt alone, so some can be missing'
+    }
     for (const c of g.members.companies ?? []) { const f = facts.get(c.ticker); if (f && sameCompany(c.name, f.name)) add(f.ticker, i) }
   })
 
@@ -331,7 +360,7 @@ export function buildThemeScreen(theme: InvestorTheme, map: ScreenMap, facts: Ma
   }
 
   const companies: ScreenCompany[] = [...found].map(([ticker, places]) => {
-    const { debt_to_equity: _d, net_margin_pct: _n, price_to_sales: _p, ...f } = facts.get(ticker)!
+    const { debt_to_equity: _d, long_debt_only: _l, home: _h, net_margin_pct: _n, price_to_sales: _p, ...f } = facts.get(ticker)!
     const list = [...places].sort((a, b) => a - b)
     // The same sources that say AI undercuts a kind of business also say which companies in it are safe.
     const ai = list.some((i) => groups[i].ai) && !list.some((i) => groups[i].side === 'beneficiary')

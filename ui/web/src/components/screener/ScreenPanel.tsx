@@ -9,7 +9,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties }
 import { api } from '../../lib/api'
 import { useOpenResearch } from '../../lib/useOpenResearch'
 import {
-  NEWS_STATE, SOURCE_NAME, STEPS, addStep, answersFor, barWords, barsOf, clean, clock, flipStep, freshPicks, freshSettings, googleFinance, inMarket, levelWords, marketsIn, missingMarket, money, newsGap, noteOf, pickGroups, pickOnly, pickSubsector, placeOn, readLevel, readSettings, removeStep, runFunnel, scorecard, setStep, signOf,
+  NEWS_STATE, SOURCE_NAME, STEPS, addStep, answersFor, barWords, barsOf, clean, clock, flipStep, freshPicks, freshSettings, googleFinance, inMarket, keepUnknown, levelWords, marketsIn, missingMarket, money, newsGap, noteOf, pickGroups, pickOnly, pickSubsector, placeOn, readLevel, readSettings, removeStep, runFunnel, scorecard, setStep, signOf,
   sortCompanies, sourcesOf, spanWords, spread, stepsOf, subsectorName, subsectorsIn, toAdd, toCsv, tooOld, tradesIn, undercutHere, verdictOf, wordsFor,
   type Picks, type Settings, type SortKey, type Stage, type Step, type StepId, type Verdict,
 } from '../../lib/themeScreen'
@@ -153,12 +153,18 @@ const Close = ({ onClose }: { onClose: () => void }) => (
 function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
   swarmId: string; theme: InvestorTheme; data: Loaded; open: boolean; full: boolean; setOpen: (v: boolean) => void; setFull: (v: boolean) => void
 }) {
-  const settingsKey = `screening.framework.${swarmId}`
+  const settingsKey = `screening.framework.${swarmId}`; const strictKey = `${settingsKey}.strict`
   const picksKey = `screening.sectors.${swarmId}.${theme.theme_id}`
   const undoKey = `screening.undo.${swarmId}`
   const markets = data.scope.home.flatMap((h) => (h.companies === null ? [] : [h.market]))
   const missing = data.scope.home.flatMap((h) => missingMarket(h) ?? [])
-  const [settings, setSettingsState] = useState<Settings>(() => readSettings(store.read(settingsKey)))
+  const [settings, setSettingsState] = useState<Settings>(() => {
+    const kept = readSettings(store.read(settingsKey))
+    if (store.read(strictKey)) return kept
+    const next = keepUnknown(kept)
+    store.write(settingsKey, next); store.write(strictKey, true)
+    return next
+  })
   const [picks, setPicksState] = useState<Picks>(() => readPicks(store.read(picksKey), data.groups))
   const [at, setAt] = useState<StepId | null>(null)
   /** What the theme itself is, and the filters to add: both open apart from the steps. */
@@ -226,7 +232,7 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
 
   /** Without the news its filters say nothing, and a row of "not known" would read as a result. */
   const quiet = data.news.state === 'read' ? '' : NEWS_STATE[data.news.state]
-  const kept = (s: Stage) => (quiet && s.setting !== null && NEWS_STEPS.has(s.id) ? quiet : s.id === 'sector' ? s.unknown && `incl. ${count(s.unknown)} supplier${s.unknown === 1 ? '' : 's'}` : s.unknownOut ? `${count(s.unknownOut)} not known left out` : s.unknown && `incl. ${count(s.unknown)} not known`) || ''
+  const kept = (s: Stage) => (quiet && s.setting !== null && NEWS_STEPS.has(s.id) ? quiet : s.id === 'sector' ? s.unknown && `incl. ${count(s.unknown)} supplier${s.unknown === 1 ? '' : 's'}` : [s.unknown && `incl. ${count(s.unknown)} not known`, s.unknownOut && `${count(s.unknownOut)} not known left out`].filter(Boolean).join(', ')) || ''
   const rowsOf = (picked: (s: Stage) => boolean) => stages.map((s, i) => {
     if (!picked(s)) return null
     const tested = STEPS.find((x) => x.id === s.id)
@@ -298,14 +304,14 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
         <span className="screen__tools">
           {touched && !checking && <button type="button" className="screen__reset" onClick={reset}>Reset</button>}
           {!touched && undo && !checking && <button type="button" className="screen__reset" onClick={takeBack}>Undo reset</button>}
-          <button type="button" className="screen__datebtn" aria-pressed={checking} title={data.scope.newest ? `Read ${dayMonth(data.scope.newest)}${data.filings_end ? `, filings to ${dayMonth(data.filings_end)}` : ''}` : undefined} onClick={() => setChecking(!checking)}>Data{data.scope.newest && <span> {dayMonth(data.scope.newest)}</span>}</button>
+          <button type="button" className="screen__datebtn" aria-pressed={checking} title={data.scope.stopped ? (data.filings_end ? `Filings to ${dayMonth(data.filings_end)}` : undefined) : data.scope.newest ? `Read ${dayMonth(data.scope.newest)}${data.filings_end ? `, filings to ${dayMonth(data.filings_end)}` : ''}` : undefined} onClick={() => setChecking(!checking)}>Data{data.scope.newest && !data.scope.stopped && <span> {dayMonth(data.scope.newest)}</span>}</button>
           <button type="button" className="screen__icon" aria-label={full ? 'Leave full screen' : 'Full screen'} title={full ? 'Leave full screen (Esc)' : 'Full screen'} onClick={() => setFull(!full)}>
             <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden><path d={full ? 'M6.5 2.5v4h-4M9.5 13.5v-4h4' : 'M9.5 2.5h4v4M6.5 13.5h-4v-4'} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
           {!full && <Close onClose={() => setOpen(false)} />}
         </span>
       </header>
-      {data.scope.stopped && data.scope.newest && here.companies.some((c) => Object.values(c.sources).some((s) => s?.from === 'finviz')) && <p className="screen__stopped">Finviz is no longer read. Its numbers stay as they were on {dayMonth(data.scope.newest)} or before.</p>}
+      {data.scope.stopped && data.scope.newest && <p className="screen__stopped">Finviz is closed to programs, so its numbers are hidden and count as not known. The US company list and its industries are its last ones, from {dayMonth(data.scope.newest)}.</p>}
       {checking ? here.companies.length ? <ScreenData key={market ?? ''} companies={here.companies} /> : none : <div className="screen__body">
         <div className="screen__left">{funnel}</div>
         <div className="screen__right">
@@ -562,7 +568,7 @@ function Groups({ side, data, all, market, picks, setPicks }: PickProps & { side
               <div className="screen__pick">
                 <button type="button" className="screen__group" aria-pressed={now} disabled={!n} onClick={() => setPicks(pickGroups(picks, [i], now !== 'true'))}>
                   <i className="screen__tick" aria-hidden>{TICK[now]}</i>
-                  <span>{g.label}{g.feeds && <small>Sells to {g.feeds}</small>}{!n && <small>{g.none_listed ?? (market === null ? 'No company in our numbers' : `None ${inMarket(market)}`)}</small>}</span>
+                  <span>{g.label}{g.feeds && <small>Sells to {g.feeds}</small>}{g.not_known ? <small>{g.not_known}</small> : !n && <small>{g.none_listed ?? (market === null ? 'No company in our numbers' : `None ${inMarket(market)}`)}</small>}</span>
                   <span className="screen__size" aria-hidden><i style={{ width: `${n / most * 100}%` }} /></span>
                   <b>{count(n)}</b>
                 </button>

@@ -241,17 +241,15 @@ try {
   try {
     const grid = (await app.inject({ url: '/api/screener/universe-model', headers: { 'x-nostra-model': MODEL_CLIENT_VERSION } })).json()
     assert.equal(grid.rows[0].finviz, undefined)
-    assert.equal(grid.data.captured, 8)
+    assert.deepEqual([grid.rows[0].price, grid.data.captured], [null, 0], 'the source is closed: the company stays on the list, its price does not')
     const data = (await app.inject('/api/screener/universe-model/data?ticker=CO&company=Company%20Inc')).json()
     assert.ok(isFinvizDataRead(data))
-    assert.equal(data.fields!.marketCap.unit, 'USD millions', 'the engine data endpoint carries units as well as raw numbers')
-    assert.match(data.fields!.futureMetric.unit, /unverified/)
-    assert.equal(data.fields!['range52w.low'].unit, 'USD')
-    assert.equal(Object.keys(data.rows[0].views).length, 8)
+    assert.deepEqual([data.closed, data.fields, data.rows], [true, {}, [{ ticker: 'CO', company: 'Company Inc', views: {} }]], 'no saved number leaves by the data address either')
     assert.equal((await app.inject('/api/screener/universe-model/data?ticker=CO&company=Other')).json().rows.length, 0)
     assert.equal((await app.inject('/api/screener/universe-model/data')).json().rows.length, 1)
     const inside = await companies()
-    assert.deepEqual(inside.rows.map((r) => [r.ticker, Object.keys(r.finviz!).length]), [['CO', 8]], 'a reader inside the engine gets the same numbers')
+    assert.deepEqual(inside.rows.map((r) => [r.ticker, r.price, Object.values(r.finviz!).flatMap((v) => Object.keys(v!.numbers))]), [['CO', null, []]], 'nor by a reader inside the engine')
+    assert.ok(JSON.stringify((JSON.parse(await fs.readFile(file, 'utf8'))).rows[0].finviz).includes('marketCap'), 'the saved file keeps them')
     assert.deepEqual([inside.news.state === 'read', inside.news.days], [false, 0], 'no news archive here, so no claim that anything was read')
   } finally { await app.close() }
 
