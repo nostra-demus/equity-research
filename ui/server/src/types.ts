@@ -117,6 +117,7 @@ export interface SwarmThemeBoardDecl {
   command?: string // slash-command basename that refreshes the board (e.g. 'themes' -> /screener:themes)
   title?: string // what the desk is called (e.g. 'Commodity themes'); absent => 'Investor themes'
   voices?: string // whose views it carries, for "What <voices> expect over the next …"
+  screen?: string // repo-relative map from the board's sector rows to listed companies; present => the desk screens them
 }
 
 export interface SwarmManifest {

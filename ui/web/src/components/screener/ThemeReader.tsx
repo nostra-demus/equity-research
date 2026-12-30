@@ -10,7 +10,7 @@
 // was worked out is a tooltip. The owner had the explaining text taken off (2026-12-30).
 
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { useStore } from '../../lib/store'
+import { useOpenResearch } from '../../lib/useOpenResearch'
 import { HypePlot } from './HypePlot'
 import { HypeMiniCurve, HypeReadingsTable } from './HypeReadings'
 import { AgreementBar, AgreementCounts } from './AgreementBar'
@@ -134,14 +134,7 @@ export function ThemeReader({ board, theme, number, tally, numbers, tallies, pre
   }, [companyTarget])
   const [filter, setFilter] = useState<'all' | ViewStance>('all')
 
-  // "Open research" appears only for a company whose ticker is already in the research pool. The research
-  // swarm is found by its declared unit (a ticker), never by name.
-  const pool = useStore((s) => s.tickers)
-  const researchSwarm = useStore((s) => s.swarms.filter((x) => x.unit === 'ticker').sort((a, b) => a.order - b.order)[0]?.id ?? null)
-  const activeSwarm = useStore((s) => s.activeSwarm)
-  const switchSwarm = useStore((s) => s.switchSwarm)
-  const inPool = useMemo(() => new Set(pool.filter((t) => t.valid && (t.hasAnyData || t.latestRun)).map((t) => t.ticker.toUpperCase())), [pool])
-  const canOpenResearch = researchSwarm !== null && researchSwarm !== activeSwarm
+  const openResearch = useOpenResearch()
 
   const hype = theme.hype_cycle
   const others = board.themes.length - 1 // the themes drawn beside this one on the hype cycle
@@ -258,6 +251,7 @@ export function ThemeReader({ board, theme, number, tally, numbers, tallies, pre
                 <tbody ref={companiesRef}>
                   {theme.companies.map((c, i) => {
                     const ticker = c.ticker?.toUpperCase() ?? null
+                    const research = openResearch(ticker)
                     const rowIndex = companyRowIndex(theme, c)
                     const industry = rowIndex >= 0 && (
                       <button
@@ -275,9 +269,8 @@ export function ThemeReader({ board, theme, number, tally, numbers, tallies, pre
                           <span className="treader__coname">{c.name}</span>
                           {c.ticker && <span className="treader__ticker">{c.ticker}{c.exchange ? ` · ${c.exchange}` : ''}</span>}
                           {c.country && <span className="treader__ticker">{c.country}</span>}
-                          {canOpenResearch && ticker && inPool.has(ticker) && (
-                            <button type="button" className="treader__research" title={`Open the research workspace for the ticker ${ticker}`}
-                              onClick={() => switchSwarm(researchSwarm!, { payloadTicker: ticker, landTicker: ticker })}>
+                          {research && (
+                            <button type="button" className="treader__research" title={`Open the research workspace for the ticker ${ticker}`} onClick={research}>
                               Open research on {ticker} ▸
                             </button>
                           )}

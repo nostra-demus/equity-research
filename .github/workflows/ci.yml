@@ -318,12 +318,14 @@ jobs:
       - name: Validate screener + commodity JSON schemas against committed fixtures
         run: python3 scripts/validate_screener_json.py --fixture
 
-      - name: Themes boards — validator selftest, frozen fixtures, and the published boards
+      - name: Themes boards — validator selftest, frozen fixtures, the published boards, and the company map
         run: |
           python3 scripts/validate_theme_board.py --selftest
           python3 scripts/validate_theme_board.py --fixture
           python3 scripts/validate_theme_board.py screener/themes/board.json
           python3 scripts/validate_theme_board.py commodity/themes/board.json --registry frameworks/commodity/theme_sources.json
+          python3 scripts/validate_screen_map.py --selftest
+          python3 scripts/validate_screen_map.py screener/themes/screen_map.json --board screener/themes/board.json
 
       - name: Qualified-idea immutable admission + projection-manifest regressions
         run: |

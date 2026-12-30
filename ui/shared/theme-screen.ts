@@ -1,0 +1,126 @@
+/* The company screen of an investor theme: every listed company in the theme's sectors, and one measured
+ * fact for each point of the investor's framework that a fact exists for.
+ *
+ * The server joins (ui/server/src/theme-screen.ts); the browser filters (ui/web/src/lib/themeScreen.ts). This
+ * file is only the shape between them. Two rules hold on both sides:
+ *   - a missing number is `null`, never a zero and never a guess, and the reader is told how many are missing;
+ *   - membership comes from a reviewed map (screen_map.json), not from the sources. The sources name sectors;
+ *     which listed companies sit in a sector is our reading, and a company a source does name is marked.
+ */
+
+export type ScreenSide = 'beneficiary' | 'harmed' | 'supplier'
+
+export interface ScreenGroup {
+  side: ScreenSide
+  /** GICS sector of the board's row; null for a supplier group, which the board does not carry. */
+  sector: string | null
+  /** The board's own words for the row, or the name of a supplier group. */
+  label: string
+  /** What a supplier group sells to, in plain words. */
+  feeds?: string
+  /** The industries the members were taken from, as the data provider names them. */
+  industries: string[]
+  /** Why a row has no listed company, when that is known. */
+  none_listed?: string
+}
+
+/** One dated headline the news archive filed under a company. */
+export interface ScreenNews { headline: string; url: string; source: string; reported_at: string; direction: 'positive' | 'negative' | 'mixed' | 'neutral' | 'unknown' }
+
+/** The same line of the balance sheet or notes in two filings, a year apart. */
+export interface ScreenFiling { now: number; prior: number; end: string; url: string }
+
+export interface ScreenCompany {
+  ticker: string
+  name: string
+  industry: string | null
+  country: string | null
+  /** Places in `groups` this company belongs to. Never empty. */
+  groups: number[]
+  /** A source on the board names this company. */
+  named: boolean
+  /** False: a source names it, but it is outside the list our numbers cover. Every number is then null. */
+  covered: boolean
+  market_cap_musd: number | null
+  /** Return on invested capital, or on equity for banks and insurers, where invested capital means little. */
+  return_pct: number | null
+  return_basis: 'capital' | 'equity'
+  gross_margin_pct: number | null
+  /** Sales rank and share among the covered companies of the same industry. */
+  sales_rank: number | null
+  sales_share_pct: number | null
+  industry_size: number | null
+  forward_pe: number | null
+  /** No forward P/E because the company loses money. That is an answer, not a missing number. */
+  loss_making: boolean
+  /** Forward P/E against the middle one of its industry, in percent. */
+  pe_vs_peers_pct: number | null
+  peer_pe: number | null
+  /** The latest quarter against the same quarter a year before. Not a full year's growth, and never called one. */
+  sales_growth_pct: number | null
+  sales_growth_5y_pct: number | null
+  /** Contracted sales not yet delivered (remaining performance obligation). */
+  order_book: ScreenFiling | null
+  /** Property, plant and equipment, net. */
+  plant: ScreenFiling | null
+  insider_own_pct: number | null
+  insider_change_pct: number | null
+  institutions_own_pct: number | null
+  price_change_1y_pct: number | null
+  /** The sources say AI undercuts this company's kind of business. */
+  ai_undercut: boolean
+  /** null: the news archive cannot say. []: it was read and holds nothing. */
+  contracts: ScreenNews[] | null
+  guidance: ScreenNews[] | null
+  red_flags: ScreenNews[] | null
+  capacity: ScreenNews[] | null
+}
+
+export type ThemeScreenRead =
+  | { state: 'ok'; theme_id: string; groups: ScreenGroup[]; companies: ScreenCompany[]
+      /** What the numbers cover, and how old they are. */
+      scope: { total: number; oldest: string | null; newest: string | null }
+      filings_end: string | null
+      news_days: number | null }
+  | { state: 'loading' }
+  /** The first collection of the company numbers failed. The engine tries again by itself at `retry_at`. */
+  | { state: 'unavailable'; retry_at: string | null }
+  | { state: 'unmapped' }
+  | { state: 'invalid'; errors: string[] }
+
+const num = (v: unknown) => v === null || typeof v === 'number' && Number.isFinite(v)
+const text = (v: unknown) => typeof v === 'string'
+const textOrNull = (v: unknown) => v === null || typeof v === 'string'
+const link = (v: unknown) => typeof v === 'string' && /^https?:\/\//i.test(v)
+const NUMBERS = ['market_cap_musd', 'return_pct', 'gross_margin_pct', 'sales_rank', 'sales_share_pct', 'industry_size', 'forward_pe', 'pe_vs_peers_pct', 'peer_pe',
+  'sales_growth_pct', 'sales_growth_5y_pct', 'insider_own_pct', 'insider_change_pct', 'institutions_own_pct', 'price_change_1y_pct'] as const
+const NEWS = ['contracts', 'guidance', 'red_flags', 'capacity'] as const
+const FLAGS = ['named', 'covered', 'loss_making', 'ai_undercut'] as const
+
+const isNews = (v: unknown): v is ScreenNews => {
+  const n = v as ScreenNews | null
+  return !!n && text(n.headline) && link(n.url) && text(n.source) && text(n.reported_at) && ['positive', 'negative', 'mixed', 'neutral', 'unknown'].includes(n.direction)
+}
+const isFiling = (v: unknown): v is ScreenFiling => {
+  const f = v as ScreenFiling | null
+  return !!f && typeof f.now === 'number' && Number.isFinite(f.now) && typeof f.prior === 'number' && f.prior > 0 && text(f.end) && link(f.url)
+}
+
+/** The browser checks what the server sent before it draws anything (DESIGN.md §5): a newer or older engine
+ *  whose shape differs reads as "not available", never as a table of blanks. */
+export function isThemeScreenRead(value: unknown): value is ThemeScreenRead {
+  const r = value as any
+  if (!r || typeof r !== 'object') return false
+  if (r.state === 'loading' || r.state === 'unmapped') return true
+  if (r.state === 'unavailable') return textOrNull(r.retry_at)
+  if (r.state === 'invalid') return Array.isArray(r.errors) && r.errors.every(text)
+  if (r.state !== 'ok' || !text(r.theme_id) || !Array.isArray(r.groups) || !Array.isArray(r.companies)) return false
+  if (!r.scope || !Number.isInteger(r.scope.total) || !textOrNull(r.scope.oldest) || !textOrNull(r.scope.newest) || !textOrNull(r.filings_end) || !num(r.news_days)) return false
+  const groups = r.groups.every((g: any) => g && ['beneficiary', 'harmed', 'supplier'].includes(g.side) && textOrNull(g.sector) && text(g.label)
+    && (g.feeds === undefined || text(g.feeds)) && (g.none_listed === undefined || text(g.none_listed)) && Array.isArray(g.industries) && g.industries.every(text))
+  return groups && r.companies.every((c: any) => c && text(c.ticker) && text(c.name) && textOrNull(c.industry) && textOrNull(c.country)
+    && Array.isArray(c.groups) && c.groups.length > 0 && c.groups.every((i: unknown) => Number.isInteger(i) && (i as number) >= 0 && (i as number) < r.groups.length)
+    && FLAGS.every((k) => typeof c[k] === 'boolean') && NUMBERS.every((k) => num(c[k])) && ['capital', 'equity'].includes(c.return_basis)
+    && (c.order_book === null || isFiling(c.order_book)) && (c.plant === null || isFiling(c.plant))
+    && NEWS.every((k) => c[k] === null || Array.isArray(c[k]) && c[k].every(isNews)))
+}

@@ -6,6 +6,7 @@ import type { FastifyRequest } from 'fastify'
 import { createUniverseEngine } from './universe-engine'
 import { isModelRead, MODEL_CLIENT_VERSION, MODEL_PRICE_REFRESH_MS, MODEL_REFRESH_MS, MODEL_SCHEMA, UNIVERSE_URL, type ModelPricesRead, type ModelRead, type ModelRow } from '../../shared/universe-model'
 import { createUniverseEventsReader } from './universe-events'
+import type { ScreenUniverse } from './theme-screen'
 import { readUniverseAssessments, registerUniverseEvidence } from './universe-evidence'
 import { getQuotes } from './news/equity-quote'
 import { providerDeployPending } from './deploy-barrier'
@@ -481,4 +482,15 @@ export function registerUniverseModel(app: FastifyInstance, stateDir: string, ro
       fields: Object.fromEntries([...keys].map((key) => [key, finvizField(key)])), rows }
   })
   app.addHook('onClose', async () => { await engine.close(); await model.close() })
+  return {
+    /** Every covered company with its collected data and its dated news signals, for a reader inside the engine. */
+    async companies(): Promise<ScreenUniverse> {
+      const read = await model.read()
+      // Before the first full sweep the rows are a part of the list, and a rank or a count over a part is wrong.
+      if (!read.complete) return { rows: [], news_days: null, failed: read.error && !read.refreshing ? { retry_at: read.next_refresh_at } : null }
+      const observed = events(read.rows.map(({ finviz: _data, ...row }) => row))
+      const data = new Map(read.rows.map((row) => [row.ticker, row.finviz]))
+      return { rows: observed.rows.map((row) => ({ ...row, finviz: data.get(row.ticker), adverse: observed.adverse(row) })), news_days: observed.events?.archive_days || null, failed: null }
+    },
+  }
 }

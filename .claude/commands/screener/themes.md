@@ -74,11 +74,18 @@ The validator checks the schema and the cross-rules (sources on the trusted list
 
 Before publishing, re-read each `quote` against your reading notes once more. A quote you cannot find word for word is removed.
 
-Only when the validator prints `OK`:
+Then bring the company map along (THEME_BOARD.md §11). Copy `screener/themes/screen_map.json` to `<SCRATCH>/screen_map.candidate.json`, map every sector row that is new or reworded, drop the ones that are gone, set `as_of`, and check it against the candidate board:
 
 ```
-mkdir -p screener/themes && mv "<SCRATCH>/theme_board.candidate.json" screener/themes/board.json
+python3 scripts/validate_screen_map.py "<SCRATCH>/screen_map.candidate.json" --board "<SCRATCH>/theme_board.candidate.json"
+```
+
+Only when both validators print `OK`:
+
+```
+mkdir -p screener/themes && mv "<SCRATCH>/theme_board.candidate.json" screener/themes/board.json && mv "<SCRATCH>/screen_map.candidate.json" screener/themes/screen_map.json
 python3 scripts/validate_theme_board.py screener/themes/board.json
+python3 scripts/validate_screen_map.py screener/themes/screen_map.json --board screener/themes/board.json
 ```
 
 If the validator cannot be made to pass, stop: leave the previous `screener/themes/board.json` untouched, delete the candidate, and report what failed. A stale valid board is better than a new invalid one.
@@ -105,5 +112,5 @@ Print: how many sources were read out of how many tried, and the status of each 
 - Free sources only. No log-ins, no paywall workarounds.
 - No source = no claim. No quote from memory. No company the sources did not name.
 - The board reports other people's published views. It never states a rating, a price target of the engine's own, or a recommendation, and it never launches a signal or a research run.
-- This command authors ONLY `screener/themes/board.json`. It writes no run folders, no ledger rows and no inbox rows.
+- This command authors ONLY `screener/themes/board.json` and `screener/themes/screen_map.json`, always together. It writes no run folders, no ledger rows and no inbox rows.
 - Re-running replaces the board as a whole with a newer validated one; `first_seen` on a surviving theme is kept.
