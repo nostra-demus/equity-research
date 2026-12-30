@@ -86,6 +86,19 @@ export function splitIn(before: number, after: number): number {
   return ratio < 1.35 || Math.abs(ratio / whole - 1) > 0.12 ? 1 : before > after ? whole : 1 / whole
 }
 
+/** The SEC's newest close is two to six weeks old. A share that has not been in its list for longer has no price. */
+const CLOSE_OLD_MS = 50 * DAY_MS
+export const recentClose = (line: MarketLine, now: number) => now - Date.parse(line.last[0]) <= CLOSE_OLD_MS
+/** How much of a company the funds hold, in percent, and with it whether its price can be put on the shares in its filing:
+ *  null says no. The funds' own count of all its listed shares says whether the filing's count is in the same unit (Berkshire
+ *  files in A shares, some in thousands). A jump in the price since the filing leaves no answer, and so does one in the
+ *  count that no price shows. Only for a company whose US share is one share of its own. */
+export function heldPart(book: { shares?: number; end: string; recount?: true } | undefined, listed: (MarketLine | undefined)[], line: MarketLine | undefined, now: number): number | null {
+  if (!book?.shares || !line || !recentClose(line, now) || listed.some((l) => l?.funds === undefined)) return null
+  const part = listed.reduce((sum, l) => sum + l!.funds!, 0) / book.shares * 100
+  return part >= 1 && part <= 130 && (line.jump ? line.jump <= book.end : !book.recount) ? part : null
+}
+
 export interface Share { symbol: string; name: string; seen: number; days: number[]; prices: number[] }
 /** One half-month file, added to the shares found so far. */
 export async function readCloses(file: string, shares: Map<string, Share>, check: () => void): Promise<void> {

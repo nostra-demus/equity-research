@@ -20,7 +20,7 @@ const FILED = { from: 'filing' as const, at: '2026-09-30', agrees: true }
 const READ = { from: 'finviz' as const, at: '2026-12-30' }
 const BOTH: ScreenCompany['sources'] = { size: { ...READ, agrees: true }, sales: { ...READ, agrees: true }, growth: FILED, return: FILED, margin: FILED, earnings: READ, owners: { ...READ, agrees: true, other: 66, other_at: '2026-09-30' }, price: { ...READ, agrees: true, other: 21, other_at: '2026-12-30' } }
 const co = (ticker: string, extra: Partial<ScreenCompany> = {}): ScreenCompany => ({
-  ticker, name: `${ticker} Works`, industry: 'Electrical Equipment & Parts', country: 'USA', exchange: 'NYSE', index: null, groups: [gains], named: false, covered: true, sources: BOTH, filing: { end: '2026-09-30', url: 'https://www.sec.gov/Archives/edgar/data/3/4/' }, market_cap_musd: 8000, sales_musd: 2000, return_pct: 20, return_basis: 'capital', gross_margin_pct: 40,
+  ticker, name: `${ticker} Works`, industry: 'Electrical Equipment & Parts', country: 'USA', exchange: 'NYSE', groups: [gains], named: false, covered: true, sources: BOTH, filing: { end: '2026-09-30', url: 'https://www.sec.gov/Archives/edgar/data/3/4/' }, market_cap_musd: 8000, sales_musd: 2000, return_pct: 20, return_basis: 'capital', gross_margin_pct: 40,
   sales_rank: 3, sales_share_pct: 9, industry_size: 24, forward_pe: 18, trailing_pe: null, loss_making: false, pe_vs_peers_pct: -10, peer_pe: 20, sales_growth_pct: 15, sales_growth_5y_pct: 9, order_book: null, plant: null,
   insider_own_pct: 2, insider_change_pct: 0, institutions_own_pct: 70, price_change_1y_pct: 20, more: { from: 'finviz', at: '2026-12-30', values: { operating_margin: 18, dividend: 1 } }, in_news: true, ai_undercut: false, contracts: [], guidance: [], red_flags: [], legal: [], capacity: [], ...extra })
 const flag = { headline: 'Auditor resigns', url: 'https://example.com/auditor', source: 'Reuters', reported_at: '2026-12-02T00:00:00Z', direction: 'negative' as const }
@@ -130,7 +130,7 @@ test('a level is set in its row, on the picture or by keyboard, and the switch r
 
 test('one market is picked in one click, and kept for the next theme', async ({ page, context }) => {
   // DEAR is Eaton's case: a legal seat in Ireland, but a member of the index that takes only US-run companies.
-  const seats: Record<string, Partial<ScreenCompany>> = { DEAR: { country: 'Ireland', index: 'S&P 500' }, GAPS: { country: 'Taiwan' }, LOWR: { country: 'Germany' }, MINE: { country: 'Canada' } }
+  const seats: Record<string, Partial<ScreenCompany>> = { DEAR: { country: 'Ireland', american: true }, GAPS: { country: 'Taiwan' }, LOWR: { country: 'Germany' }, MINE: { country: 'Canada' } }
   let companies = screen.companies.map((c) => ({ ...c, ...seats[c.ticker] }))
   await open(page, context, () => ({ json: { ...screen, companies } }))
   await row(page, 'Market').click()
@@ -150,7 +150,7 @@ test('one market is picked in one click, and kept for the next theme', async ({ 
   // Kept over a reload. Where nobody is in it the page says so, and does not show other markets in its place.
   await page.reload()
   await expect(row(page, 'Market')).toHaveAccessibleName('Market, by home country, US: 4 left, 3 removed')
-  companies = companies.map((c) => ({ ...c, country: 'Taiwan', index: null }))
+  companies = companies.map((c) => ({ ...c, country: 'Taiwan', american: undefined }))
   await page.reload()
   await expect(row(page, 'Market')).toHaveAccessibleName('Market, by home country, US: 0 left, 7 removed')
   await expect(panel(page).getByText('No company in the US for this theme.')).toBeVisible()
@@ -483,6 +483,10 @@ test('a source that may not be read any more is said to be so', async ({ page, c
   await open(page, context, nobody); await expect(row(page, 'Dividend yield')).toHaveAccessibleName(/incl\. \d not known/)
   await page.evaluate(() => { const key = 'screening.framework.screener'; localStorage.setItem(key, JSON.stringify({ ...JSON.parse(localStorage.getItem(key)!), knownOnly: ['dividend'] })) })
   await open(page, context, nobody); await expect(row(page, 'Dividend yield')).toHaveAccessibleName(/: 0 left/)
+  // Once the list comes from the SEC's files, only what still leans on the last one is told.
+  await open(page, context, () => ({ json: { ...body, scope: { ...body.scope, oldest: null, newest: null, listed: { at: '2026-12-30T08:00:00Z', no_industry: 41, carried: 212 } } } }))
+  await expect(panel(page).locator('.screen__stopped')).toHaveText('US share prices come from the SEC’s files and are two to six weeks old. 212 US companies are listed, or put in their industry, by Finviz’s last list, because the SEC’s files leave that open.')
+  await row(page, 'Market').click(); await expect(step(page, 'Market')).toContainText('41 US companies whose industry the SEC’s files leave open. They are in no sector')
   await open(page, context, () => ({ json: screen }))
   await expect(panel(page).locator('.screen__scope')).toBeVisible(); await expect(panel(page).locator('.screen__stopped')).toHaveCount(0)
 })

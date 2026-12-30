@@ -195,7 +195,7 @@ export function createUniverseEventsReader(root: string, archiveDir: string,
   const about = (row: ModelRow): { signals: ModelSignals; window: WindowNews } | null => {
     const names = filed.get(normTicker(row.ticker)) ?? []
     const own = universeCompanyKey(row.ticker, row.company)
-    const abroad = Object.values(row.finviz ?? {}).some((v) => typeof v?.text.country === 'string' && v.text.country !== 'USA')
+    const abroad = row.listing ? row.listing.country !== null && row.listing.country !== 'USA' : Object.values(row.finviz ?? {}).some((v) => typeof v?.text.country === 'string' && v.text.country !== 'USA')
     const fits = names.filter((n) => n.key === own || namesMatch(n.name, row.company))
     // This company under a foreign tag is uncertain identity, and so is a ticker whose reports all carry another name.
     // A foreign company with a US company's ticker is another one, and says nothing here. For a company from abroad it

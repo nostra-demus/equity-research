@@ -2,6 +2,7 @@ import { registerIdeasWorkspace } from './news/ideas/ideas-workspace'
 import { registerUniverseModel } from './universe-model'
 import { createFilingFacts, createForeignFilings, withForeign } from './filing-facts'
 import { createSecMarket } from './sec-market'
+import { createSecCompanies, usList } from './sec-companies'
 import { createTaiwanFacts } from './taiwan-facts'
 import { createEuropeFacts } from './europe-facts'
 import { registerThemeScreen } from './theme-screen'
@@ -6927,15 +6928,17 @@ app.get('/api/calls/decision', async (req, reply) => {
 
 // ---------- screener swarm (dedicated, sandboxed readers — /api/output stays locked to analyses/) ----------
 const screenerLanding = registerIdeasWorkspace(app, REPO_ROOT, NEWS.newsArchiveDir, () => markIdeasPublicationPending(STATE_DIR))
-const universeModel = registerUniverseModel(app, STATE_DIR, REPO_ROOT, NEWS.newsArchiveDir, { canRun: originAllowed })
+const universeModel = registerUniverseModel(app, STATE_DIR, REPO_ROOT, NEWS.newsArchiveDir, { canRun: originAllowed,
+  list: async (known) => { const [companies, filings, market] = await Promise.all([secCompanies.read(), filingFacts.read(), secMarket.read()]); return companies && filings && market && usList(companies, filings, market, known, Date.now()) } })
 useUsPriceList(universeModel.price) // the second read behind a US live price (market-price.ts)
 // The company screen of a theme, for a swarm whose manifest maps its board to listed companies (theme-screen.ts).
 const filingFacts = createFilingFacts(path.join(STATE_DIR, 'filing-facts.json'))
 const foreignFilings = createForeignFilings(path.join(STATE_DIR, 'foreign-filings.json'))
 const secMarket = createSecMarket(path.join(STATE_DIR, 'sec-market.json'))
+const secCompanies = createSecCompanies(path.join(STATE_DIR, 'sec-companies.json'))
 const taiwanFacts = createTaiwanFacts(path.join(STATE_DIR, 'taiwan-facts.json'))
 const europeFacts = createEuropeFacts(path.join(STATE_DIR, 'europe-facts.json'))
-const dailyReaders = [filingFacts, foreignFilings, secMarket, taiwanFacts, europeFacts]
+const dailyReaders = [filingFacts, foreignFilings, secMarket, secCompanies, taiwanFacts, europeFacts]
 registerFilingLinks(app)
 registerThemeScreen(app, { universe: universeModel.companies, filings: async () => withForeign(await filingFacts.read(), await foreignFilings.read()), market: secMarket.read, home: { Taiwan: taiwanFacts, Europe: europeFacts } })
 app.addHook('onReady', async () => { for (const reader of dailyReaders) reader.start() })

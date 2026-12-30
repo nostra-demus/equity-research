@@ -20,7 +20,7 @@ import { STEPS, addStep, answersFor, barWords, clean, flipStep, keepUnknown, not
 import { CHECKS, countData, dataState, worst } from './screenData'
 
 const co = (ticker: string, extra: Partial<ScreenCompany> = {}): ScreenCompany => ({
-  ticker, name: `${ticker} Inc`, industry: 'Copper', country: 'USA', exchange: 'NYSE', index: null, groups: [0], named: false, covered: true, sources: {}, filing: null, market_cap_musd: 5000, sales_musd: null, return_pct: null, return_basis: 'capital', gross_margin_pct: null,
+  ticker, name: `${ticker} Inc`, industry: 'Copper', country: 'USA', exchange: 'NYSE', groups: [0], named: false, covered: true, sources: {}, filing: null, market_cap_musd: 5000, sales_musd: null, return_pct: null, return_basis: 'capital', gross_margin_pct: null,
   sales_rank: null, sales_share_pct: null, industry_size: null, forward_pe: null, trailing_pe: null, loss_making: false, pe_vs_peers_pct: null, peer_pe: null, sales_growth_pct: null, sales_growth_5y_pct: null, order_book: null, plant: null,
   insider_own_pct: null, insider_change_pct: null, institutions_own_pct: null, price_change_1y_pct: null, more: null, in_news: false, ai_undercut: false, contracts: null, guidance: null, red_flags: null, legal: null, capacity: null, ...extra })
 const groups: ScreenGroup[] = [
@@ -98,12 +98,11 @@ assert.ok(STEPS.every((s) => s.rule.measure && s.rule.source && s.rule.gap && (s
 {
   const at = (country: string | null, extra: Partial<ScreenCompany> = {}) => marketOf(co('A', { country, ...extra }))
   assert.equal(at('Taiwan'), 'Taiwan', 'TSMC trades in New York'); assert.equal(at('Netherlands'), 'Europe'); assert.equal(at('Hong Kong'), 'China'); assert.equal(at('Bermuda'), 'Other')
-  assert.equal(at('Ireland', { index: 'S&P 500' }), 'US', 'Eaton: a legal seat in Ireland, run from Ohio'); assert.equal(at('Ireland', { index: null }), 'Europe', 'the index is not read yet, so the country stands')
-  assert.equal(at('Netherlands', { index: 'NASDAQ 100' }), 'Europe', 'ASML: that index takes foreign companies'); assert.equal(at('Monaco', { index: 'RUSSELL 2000' }), 'Europe', 'Scorpio Tankers: so does that one')
+  assert.equal(at('Ireland', { american: true }), 'US', 'Eaton: a legal seat in Ireland, run from Ohio'); assert.equal(at('Ireland'), 'Europe')
   assert.equal(at(null, { exchange: 'NSE' }), 'India'); assert.equal(at(null, { exchange: 'NASD' }), 'US'); assert.equal(at(null, { exchange: 'US' }), 'US'); assert.equal(at(null, { exchange: null }), 'Other')
   assert.equal(marketOf(co('6501', { country: null, exchange: 'TSE' })), 'Japan'); assert.equal(marketOf(co('SHOP', { country: null, exchange: 'TSE' })), 'Other', 'Toronto writes TSE too')
 
-  const list = [co('TSM', { country: 'Taiwan', groups: [1] }), co('ETN', { country: 'Ireland', index: 'S&P 500' }), co('SAP', { country: 'Germany' }), co('ASML', { country: 'Netherlands' }), co('BM', { country: 'Bermuda' })]
+  const list = [co('TSM', { country: 'Taiwan', groups: [1] }), co('ETN', { country: 'Ireland', american: true }), co('SAP', { country: 'Germany' }), co('ASML', { country: 'Netherlands' }), co('BM', { country: 'Bermuda' })]
   assert.deepEqual(marketsIn(list).map((m) => `${m.market} ${m.n}`), ['US 1', 'Europe 2', 'Taiwan 1', 'Other 1'], 'the US first, then by size, the rest last')
   const run = (market: string | null) => runFunnel(list, groups, { groups: [0, 1], out: {}, chain: 'all' }, { ...off(), market })
   assert.equal(names(run(null)[0].left), 'TSM ETN SAP ASML BM'); assert.equal(run(null)[0].setting, 'All')
