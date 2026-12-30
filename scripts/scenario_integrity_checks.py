@@ -53,6 +53,8 @@ import re
 import math
 import datetime
 
+from overdue_checks import _as_due_date, due_date_from_text  # the ONE reader of when a forecast window closes
+
 
 # ---- check AT: the scenario set must SPAN the outcomes, not merely sum to 100% ----------------------
 # CLAUDE.md §10 (span check). Probabilities that add up are necessary and NOT sufficient: a set can be
@@ -1203,6 +1205,89 @@ def eval_bq_forecast_settlement_basis(decision_date, forecast_ledger):
                       f"loop works from public documents and cannot buy a pull; add at least one forecast "
                       f"settled by a company document (§19)")
     return issues
+
+
+# ── Check BW (§17 / §19) — a forecast's window must outlast the report that settles it. Checks BP / BK / BQ
+# make a numeric row a clean yes/no on the right document and definition; none of them asks whether that
+# document will be OUT before the window closes. Report dates are usually vendor-modelled and slip by days.
+# When the window closes on the guessed day, the forecast about the NUMBER is lost to the CALENDAR.
+#
+# On file (2026-12-30), five rows in three runs, all closing on the expected report day itself (ORCL #2 pins no
+# number, so this check would not have judged it; the other four it flags):
+#   - UBER_2026-08-09 #1 (65%): Q3 EBITDA at or above $2,960m, window closed 2026-11-03. The company printed
+#     $2,963m on 2026-11-04. The review recorded `expired`, which calibrate.py scores as a MISS: the engine
+#     was right about the figure and its track record says it was wrong.
+#   - SMPL_2026-08-06 #1: window closed 2026-10-23, printed 2026-10-27; one review says `not assessable`, the
+#     next day's says `expired`.
+#   - ORCL_2026-08-14 #1, #2, #4: a one-day window, 2026-09-04, printed 2026-09-10; each review cites the
+#     missed window among its reasons for not scoring the row.
+#
+# Contract: a numeric row settled `as_reported` / `derived` also carries `settles_on.expected_release`:
+#   - "YYYY-MM-DD", the day the document is expected (the LAST one, if the row needs several). The window
+#     must close at least BW_SLIP_DAYS later; or
+#   - "unscheduled", when no publication date exists: a market price, or an event whose own deadline is what
+#     is being forecast. Refused when `document` is a periodic report, which always has an expected date.
+# The close is read with check AS's own reader, because that is what `overdue` and calibrate.py act on, and
+# from the `time_window` text too, because that is what the reviewer reads; the EARLIER one must clear. A
+# window neither can date is a failure: calibrate.py would never count that forecast as due. A release date
+# already behind the publication date is a failure too: the figure may be out, and then it is no forecast.
+# `vendor` rows are N/A (BQ makes them name a snapshot date). Rows with no usable settles_on are BQ's to
+# report. Whether the expected date is a good estimate stays the author's judgment. Forward-looking.
+BW_DATE = "2027-01-01"
+BW_SLIP_DAYS = 14   # a judgment margin: the slips on file ran 1, 4 and 6 days, too few to measure a rate
+BW_UNSCHEDULED = "unscheduled"
+_BW_PERIODIC = re.compile(r"\b(?:10-[kq]|20-f|40-f|annual\s+report|interim\s+report|half-year(?:ly)?\s+report|"
+                          r"quarterly\s+(?:report|filing)|(?:earnings|results)\s+(?:release|announcement|filing)|"
+                          r"(?:quarterly|interim|annual|half-year|full-year|financial|[qh][1-4]|fy\s?\d{2,4})\s+results)\b", re.I)
+
+def eval_bw_forecast_window_outlasts_release(judged_date, forecast_ledger):
+    """Core of check BW. Returns None (N/A — pre-gate, malformed/empty ledger, or no numeric row settled by a
+    company document) or a list of violation strings (empty = pass). Side-effect-free + module-level so the
+    eval selftest and the live finish gate call the same logic."""
+    if not (_isdate(judged_date) and judged_date >= BW_DATE):
+        return None
+    if not isinstance(forecast_ledger, list):
+        return None  # T flags a non-list ledger
+    issues, judged = [], 0
+    for i, e in enumerate(forecast_ledger):
+        so = e.get("settles_on") if isinstance(e, dict) else None
+        if not isinstance(so, dict) or so.get("basis") not in ("as_reported", "derived") \
+                or not _bk_pins_a_threshold(e):
+            continue
+        judged += 1
+        tag = f"forecast_ledger[{i}] ({str(e.get('forecast_id') or f'#{i}')[:60]})"
+        rel = so.get("expected_release")
+        rel = rel.strip() if isinstance(rel, str) else ""
+        doc = str(so.get("document") or "")
+        # Every judged row needs a readable close; "unscheduled" waives only the release date and the 14 days.
+        closes = [c for c in (_as_due_date(e), due_date_from_text(e.get("time_window"))) if c]
+        if not closes:
+            issues.append(f"{tag} the window has no readable closing date (time_window {str(e.get('time_window'))[:60]!r}) "
+                          f"— write it as 'YYYY-MM-DD to YYYY-MM-DD', or the forecast is never counted as due (§19)")
+        if rel == BW_UNSCHEDULED:
+            if _BW_PERIODIC.search(doc):
+                issues.append(f"{tag} settles_on.expected_release is '{BW_UNSCHEDULED}' but settles_on.document is a "
+                              f"periodic report ({doc[:60]!r}) — give the date it is expected")
+            continue
+        if not (len(rel) == 10 and _isdate(rel)):
+            issues.append(f"{tag} settles_on.expected_release is {so.get('expected_release')!r} — give the "
+                          f"YYYY-MM-DD date the settling document is expected, or '{BW_UNSCHEDULED}' for a market "
+                          f"price or an event whose own deadline is the forecast (§17)")
+            continue
+        if rel < judged_date:
+            issues.append(f"{tag} settles_on.expected_release {rel} is before the publication date {judged_date} — "
+                          f"check whether the document is already out; a published figure is not a forecast, and an "
+                          f"overdue one needs a new expected date (§19)")
+            continue
+        if not closes:
+            continue  # already reported above
+        room = (datetime.date.fromisoformat(min(closes)) - datetime.date.fromisoformat(rel)).days
+        if room < BW_SLIP_DAYS:
+            issues.append(f"{tag} the window closes {min(closes)}, {room} day(s) after the expected release {rel} — "
+                          f"leave at least {BW_SLIP_DAYS}, or a report that slips a few days turns a right call into "
+                          f"a recorded miss (UBER_2026-08-09); move the close in time_window and window_end, not "
+                          f"the threshold (§17/§19)")
+    return issues if judged else None
 
 
 def _isdate(s):

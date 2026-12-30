@@ -60,6 +60,9 @@ PRE_CUTOFF_DATE = "2026-06-01"
 _TODAY = datetime.date.today()
 _NEAR_TERM_DATE = (_TODAY + datetime.timedelta(days=30)).isoformat()
 _FAR_DATE = (_TODAY + datetime.timedelta(days=200)).isoformat()
+# check BW (BW_DATE 2027-01-01): the window closes at least 14 days after the settling report is expected.
+_NEAR_TERM_RELEASE = (_TODAY + datetime.timedelta(days=16)).isoformat()
+_FAR_RELEASE = (_TODAY + datetime.timedelta(days=186)).isoformat()
 
 # A near-term, mechanically resolvable forecast — the positive control. It pins a number (12.3%), so once
 # check BK lands (BK_DATE 2026-12-01) the live gate requires `comparable_basis` + `fired_last_two_periods`
@@ -74,7 +77,8 @@ FC_GOOD = {
     # check BQ (BQ_DATE 2026-12-10) requires a numeric row to name its settling document and definition;
     # carried here for the same reason as the BK fields above — so this control stays PASS after it lands.
     "settles_on": {"document": "Q1 results release", "basis": "derived",
-                   "definition": "EBITDA / Revenue, both as printed in the results release"},
+                   "definition": "EBITDA / Revenue, both as printed in the results release",
+                   "expected_release": _NEAR_TERM_RELEASE},
 }
 # A bare 'beats consensus' with no pinned number anywhere — check AO's core defect.
 FC_BARE_CONSENSUS = {
@@ -98,7 +102,8 @@ FC_FAR = {
     "comparable_basis": "FY28 vs FY27 revenue on the same consolidated basis (FY27: $8.6bn).",
     "fired_last_two_periods": False,
     "settles_on": {"document": "FY28 annual report", "basis": "as_reported",
-                   "definition": "Revenue as the consolidated income statement prints it"},
+                   "definition": "Revenue as the consolidated income statement prints it",
+                   "expected_release": _FAR_RELEASE},
 }
 
 

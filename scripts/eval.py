@@ -759,6 +759,8 @@ from scenario_integrity_checks import (
     BP_DATE,
     eval_bq_forecast_settlement_basis,
     BQ_DATE,
+    eval_bw_forecast_window_outlasts_release,
+    BW_DATE,
     eval_am_bear_case_sanity,
     eval_ar_short_bull_case_sanity,
     AM_DATE,
@@ -4101,6 +4103,48 @@ if scope=="selftest":
         print(("  [ok] " if ok else "  [BAD] ")+f"BQ({_dd!r},fl={_fl!r}) -> {got!r} (want {_want!r})")
         if not ok: bad+=1
 
+    # ---- check BW: a numeric forecast's window outlasts the report that settles it (§17/§19) --
+    # UBER_2026-08-09 #1 / ORCL_2026-08-14 #1 are the shapes on file, moved to dates the gate judges.
+    def _bw(rel="2027-02-03",tw="2027-02-01 to 2027-02-28",basis="as_reported",doc="Q4 FY2026 earnings release",**kw):
+        so={"document":doc,"basis":basis,"definition":"Adjusted EBITDA / Revenue, as the release prints both"}
+        if rel is not None: so["expected_release"]=rel
+        return dict({"forecast_id":"F1","confirmation_trigger":"Adjusted EBITDA at or above $2,960m","falsification_trigger":"Adjusted EBITDA below $2,960m","time_window":tw,"settles_on":so},**kw)
+    bwcases=[
+        (BW_DATE,[_bw()],[]),
+        (BW_DATE,[_bw(basis="derived")],[]),
+        (BW_DATE,[_bw(tw="2027-02-01 to 2027-02-17")],[]),                      # exactly 14 days
+        (BW_DATE,[_bw(tw="2027-02-01 to 2027-02-16")],["13 day(s) after the expected release"]),
+        (BW_DATE,[_bw(tw="Through Feb 3, 2027 (Q4 FY26 earnings release)")],["closes 2027-02-03, 0 day(s)"]),  # the UBER shape
+        (BW_DATE,[_bw(tw="2027-02-03 to 2027-02-03",window_end="2027-02-03T23:59:59-05:00")],["0 day(s)"]),    # the ORCL shape
+        (BW_DATE,[_bw(tw="2027-02-01 to 2027-02-28",window_end="2027-02-05")],["closes 2027-02-05"]),          # text padded, machine field not
+        (BW_DATE,[_bw(tw="By 2027-02-05",window_end="2027-02-28T23:59:59Z")],["closes 2027-02-05"]),           # machine field padded, text not
+        (BW_DATE,[_bw(tw="Results in February 2027")],[]),                       # a month closes on the 28th
+        (BW_DATE,[_bw(tw="Through the FY2026 10-K filing")],["no readable closing date"]),
+        (BW_DATE,[_bw(rel=None)],["settles_on.expected_release is None"]),
+        (BW_DATE,[_bw(rel="early February")],["settles_on.expected_release is 'early February'"]),
+        (BW_DATE,[_bw(rel="20270203")],["settles_on.expected_release is '20270203'"]),
+        (BW_DATE,[_bw(rel=20270203)],["settles_on.expected_release is 20270203"]),
+        ("2027-02-04",[_bw()],["before the publication date"]),                  # may already be out
+        ("2027-02-03",[_bw()],[]),                                               # due today is still a forecast
+        (BW_DATE,[_bw(rel="unscheduled",doc="NYSE official close",tw="By 2027-02-03")],[]),
+        (BW_DATE,[_bw(rel="unscheduled",doc="NYSE official close",tw="at the end of Q1 FY27")],["no readable closing date"]),  # waives the 14 days, not the close
+        (BW_DATE,[_bw(rel="unscheduled")],["is a periodic report"]),
+        (BW_DATE,[_bw(rel="unscheduled",doc="Q2 FY27 results (SEBI LODR), NSE filing")],["is a periodic report"]),
+        (BW_DATE,[_bw(rel=None,basis="vendor",doc="Capital IQ estimates export")],None),                      # BQ's snapshot-date rule
+        (BW_DATE,[_bw(rel=None,basis="vendor"),_bw(rel=None)],["forecast_ledger[1]"]),                        # index tracks the row
+        (BW_DATE,[{"confirmation_trigger":"Revenue at or above $5m","falsification_trigger":"Revenue below $5m"}],None),  # no settles_on → BQ reports it
+        (BW_DATE,[{"confirmation_trigger":"The FY2026 10-K carries a clean opinion.","settles_on":{"document":"FY2026 10-K","basis":"as_reported","definition":"opinion"}}],None),  # event row
+        ("2026-12-31",[_bw(rel=None)],None),                                     # predates BW_DATE
+        (BW_DATE,["row"],None),
+        (BW_DATE,None,None),
+        ("not-a-date",[_bw(rel=None)],None),
+    ]
+    for _dd,_fl,_want in bwcases:
+        got=eval_bw_forecast_window_outlasts_release(_dd,_fl)
+        ok = got is None if _want is None else (got is not None and len(got)==len(_want) and all(any(w in g for g in got) for w in _want))
+        print(("  [ok] " if ok else "  [BAD] ")+f"BW({_dd!r},fl={_fl!r}) -> {got!r} (want {_want!r})")
+        if not ok: bad+=1
+
     # ---- check BB: §16 Sector Cycle Reality Test compounding cap -----------------------------------
     _bb_elev02 = "## 5. Sector Cycle Reality Test\nSector re-rated ~32%.\nRF-VAL-001: own-history band cycle-elevated — sector index re-rated 32% over the window, cited 2026-08-01\n"
     _bb_elev03 = "## 6. Sector Cycle Reality Test\nPeer group re-rated too.\nRF-VAL-001: peer-median anchor cycle-elevated — peer aggregate re-rated 28% over the window, cited 2026-08-01\n"
@@ -5254,6 +5298,16 @@ for drp in runs:
         add("BQ_forecast_settlement_basis", False, "; ".join(_bqr))
     else:
         add("BQ_forecast_settlement_basis", True, "every numeric forecast_ledger row names its settling document, basis and definition")
+    # BW — a numeric forecast's window outlasts the report that settles it (forward-looking; landing BW_DATE).
+    # See the BW_DATE block in scripts/scenario_integrity_checks.py. No advisory: committed runs predate the field.
+    _bwr = eval_bw_forecast_window_outlasts_release(ddte, d.get("forecast_ledger"))
+    if _bwr is None:
+        add("BW_forecast_window_outlasts_release", True,
+            f"N/A (decision_date {ddte!r} predates BW_DATE {BW_DATE!r}, or no numeric row settled by a company document)", na=True)
+    elif _bwr:
+        add("BW_forecast_window_outlasts_release", False, "; ".join(_bwr))
+    else:
+        add("BW_forecast_window_outlasts_release", True, "every numeric forecast window outlasts the report that settles it")
     # The valuation specialist/synthesis text readers are defined ONCE here, unconditionally, at loop-body
     # scope, so every date-gated cap that consumes them (BB below, then AD/AE/AF/AQ) can call them no
     # matter which gate fires first. They were previously defined inside the AD/AE blocks, which sit
@@ -6160,6 +6214,13 @@ FRAMEWORK_CONTRACTS[".claude/commands/research/full.md"] += ["eval_bq_forecast_s
 FRAMEWORK_CONTRACTS[".claude/agents/synthesizer.md"] += ["check BQ", "settles_on"]
 FRAMEWORK_CONTRACTS["frameworks/DECISION_LEDGER.md"] += ["check BQ", "settles_on"]
 FRAMEWORK_CONTRACTS.setdefault(".claude/commands/research/review-decisions.md", []).append("settles_on")
+# Check BW: detector, live wiring, authoring rule, and the reviewer's "an estimate is not a deadline" rule.
+FRAMEWORK_CONTRACTS["scripts/eval.py"] += ["BW_forecast_window_outlasts_release", "eval_bw_forecast_window_outlasts_release", "bwcases"]
+FRAMEWORK_CONTRACTS["scripts/scenario_integrity_checks.py"] += ["BW_DATE", "BW_SLIP_DAYS", "eval_bw_forecast_window_outlasts_release"]
+FRAMEWORK_CONTRACTS[".claude/commands/research/full.md"] += ["eval_bw_forecast_window_outlasts_release(_live_date"]
+FRAMEWORK_CONTRACTS[".claude/agents/synthesizer.md"] += ["check BW", "expected_release"]
+FRAMEWORK_CONTRACTS["frameworks/DECISION_LEDGER.md"] += ["check BW", "expected_release"]
+FRAMEWORK_CONTRACTS[".claude/commands/research/review-decisions.md"].append("expected_release")
 # Check BU: detector, live wiring, and the authoring rule whose "if available" wording caused the blank benchmarks.
 FRAMEWORK_CONTRACTS["scripts/eval.py"] += ["BU_benchmark_measurable", "eval_bu_benchmark_measurable", "bucases"]
 FRAMEWORK_CONTRACTS["scripts/calibration_gate_checks.py"] += ["BU_DATE", "eval_bu_benchmark_measurable"]
