@@ -34,7 +34,7 @@ const CAPEX = ['PaymentsToAcquirePropertyPlantAndEquipment', 'PaymentsToAcquireP
 /** Software and rights that were built or bought, where the filing shows them apart from plant. */
 const CAPEX_MORE = ['PaymentsToDevelopSoftware', 'PaymentsToAcquireIntangibleAssets'] as const
 /** What common shares were paid. The plain name for all dividends counts preferred shares and other owners too, so where the
- *  first is not filed it is the dividend of one share times the shares. */
+ *  first is not filed it is the dividend of one share, which stands against the price of one. */
 const DIVIDENDS = 'PaymentsOfDividendsCommonStock'
 const PER_SHARE = 'CommonStockDividendsPerShareDeclared'
 const GROWTH_YEARS = 5
@@ -58,9 +58,9 @@ export interface FilingAccounts {
   average?: number
   /** Many more or fewer than a quarter before, as after a split. */
   recount?: true
-  /** The last full year: cash from operations less all that was paid for plant, equipment, software and rights, the dividends paid, and its sales
-   *  with those of five years before. */
-  year?: { end: string; free_cash?: number; dividends?: number; sales?: number; sales_before?: number }
+  /** The last full year: cash from operations less all that was paid for plant, equipment, software and rights, the dividends paid,
+   *  or declared on one share where the first is not filed, and its sales with those of five years before. */
+  year?: { end: string; free_cash?: number; dividends?: number; per_share?: number; sales?: number; sales_before?: number }
 }
 export type FilingCompany = Partial<Record<Line, ScreenFiling>> & { accounts?: FilingAccounts; exchange?: string }
 /** Version 2 has no `debt`, `operating_income` and `year`. It stays in use while the new one is read. */
@@ -201,15 +201,14 @@ export function accountsOf(cik: number, lines: { sales: Flow[]; gross_profit: Fl
   const yearly = [lines.cash ?? [], ...lines.sales.map((f) => f.years)].flat().map((f) => f.end).filter((d) => Date.parse(d) >= end - 366 * DAY_MS && Date.parse(d) <= end + SAME_END).sort().pop()
   if (yearly) {
     const on = (facts: Fact[] | undefined, day = Date.parse(yearly)) => facts?.find((f) => near(f.end, day))?.val
-    const cash = on(lines.cash); 
-    const one = on(lines.per_share); const count = on(lines.shares.years)
-    const dividends = on(lines.dividends) ?? (one !== undefined && count !== undefined ? one * count : undefined)
+    const cash = on(lines.cash)
+    const dividends = on(lines.dividends); const per_share = on(lines.per_share)
     // The second name can hold the software already, so it is not added to: the larger of the two is all of it.
     const [plant, wide] = (lines.capex ?? []).map((s) => on(s)); const apart = (lines.capex_more ?? []).reduce((sum, s) => sum + Math.abs(on(s) ?? 0), 0)
     const paid = plant === undefined && wide === undefined ? undefined : Math.max(plant === undefined ? 0 : Math.abs(plant) + apart, Math.abs(wide ?? 0))
     // Both years under one name: a wider one can have come in since.
     const pairs = lines.sales.flatMap((f, i) => { const sales = on(f.years); const sales_before = on(lines.sales_before?.[i], Date.parse(yearly) - GROWTH_YEARS * 365.25 * DAY_MS); return sales && sales_before && sales > 0 && sales_before > 0 ? [{ sales, sales_before }] : [] })
-    const full = { ...(cash !== undefined && paid !== undefined ? { free_cash: cash - paid } : {}), ...(dividends !== undefined ? { dividends: Math.abs(dividends) } : {}), ...pairs.sort((a, b) => b.sales - a.sales)[0] }
+    const full = { ...(cash !== undefined && paid !== undefined ? { free_cash: cash - paid } : {}), ...(dividends !== undefined ? { dividends: Math.abs(dividends) } : per_share !== undefined && per_share >= 0 ? { per_share } : {}), ...pairs.sort((a, b) => b.sales - a.sales)[0] }
     if (Object.keys(full).length) accounts.year = { end: yearly, ...full }
   }
   return Object.keys(accounts).length > 2 ? accounts : null
@@ -221,7 +220,7 @@ export function isFilingFacts(value: unknown): value is FilingFacts {
   const link = (v: unknown) => typeof v === 'string' && v.startsWith('https://www.sec.gov/')
   const ok = (x: unknown) => { const v = x as ScreenFiling; return !!v && Number.isFinite(v.now) && Number.isFinite(v.prior) && v.prior > 0 && typeof v.end === 'string' && link(v.url) && (v.currency === undefined || typeof v.currency === 'string') }
   const accounts = (x: unknown) => { const v = x as FilingAccounts; return !!v && isDay(v.end) && link(v.url) && [v.sales, v.gross_profit, v.net_income, v.equity, v.long_term_debt, v.debt, v.operating_income, v.shares, v.average].every(number)
-    && (v.year === undefined || !!v.year && isDay(v.year.end) && [v.year.free_cash, v.year.dividends, v.year.sales, v.year.sales_before].every(number))
+    && (v.year === undefined || !!v.year && isDay(v.year.end) && [v.year.free_cash, v.year.dividends, v.year.per_share, v.year.sales, v.year.sales_before].every(number))
     && (v.quarter_sales === undefined || Number.isFinite(v.quarter_sales?.now) && v.quarter_sales.prior > 0) }
   return !!f && (f.version === 2 || f.version === 3) && typeof f.retrieved_at === 'string' && Number.isFinite(Date.parse(f.retrieved_at)) && (f.newest_end === null || typeof f.newest_end === 'string')
     && !!f.companies && typeof f.companies === 'object' && !Array.isArray(f.companies)

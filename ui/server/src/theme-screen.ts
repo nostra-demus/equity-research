@@ -236,7 +236,9 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
       const values: ScreenMore['values'] = {}; const read: ScreenMore['read'] = {}
       const put = (id: MoreId, v: number | null | undefined, at: string, places = 1) => { if (v !== null && v !== undefined && Number.isFinite(v)) { values[id] = round(v, places); read[id] = at } }
       const full = book?.year; const yielded = (cash: number | undefined) => (cash !== undefined && size ? cash / (size * 1e6) * 100 : null)
-      if (full) put('dividend', yielded(full.dividends), full.end)
+      // Declared on one share, it stands against the price of one, unless a split came in between.
+      const one = full?.per_share !== undefined && whole && !(line!.jump && line!.jump > full.end) ? full.per_share / line!.last[1] * 100 : null
+      if (full) put('dividend', yielded(full.dividends) ?? one, full.end)
       if (book && !financial) {
         put('operating_margin', of(book.operating_income, book.sales), book.end)
         if (book.debt !== undefined && book.equity && book.equity > 0) put('debt', book.debt / book.equity, book.end, 2)

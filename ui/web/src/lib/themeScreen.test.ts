@@ -209,7 +209,7 @@ assert.ok(STEPS.every((s) => s.rule.measure && s.rule.source && s.rule.gap && (s
   assert.deepEqual([added.verdict, added.text, added.link?.url, added.source], ['pass', '16% · year to 31 Dec 2025', 'https://filings.xbrl.org/su', undefined]); assert.deepEqual(sourcesOf(stepOf('operating_margin'), [measured, su]), [{ from: 'annual', n: 1, first: '2025-12-31', last: '2025-12-31' }])
   // No yearly figure is ever called the past twelve months, whichever filter shows it.
   const extra = (c: ScreenCompany, ...ids: StepId[]) => answersFor(c, ids.reduce((s, id) => addStep(s, stepOf(id)), off())).filter((a) => ids.includes(a.id)).map((a) => [a.text, a.source ?? a.link?.label])
-  assert.deepEqual(extra(measured, 'gross', 'cash_yield', 'debt', 'dividend').map(([text]) => text), ['42% (year to 31 Dec 2025)', '3% · year to 31 Dec 2025, at the newest price', '0.4× · balance sheet of 31 Dec 2025', '2% · paid in the year to 31 Dec 2025, at the newest price'])
+  assert.deepEqual(extra(measured, 'gross', 'cash_yield', 'debt', 'dividend').map(([text]) => text), ['42% (year to 31 Dec 2025)', '3% · year to 31 Dec 2025, at the newest price', '0.4× · balance sheet of 31 Dec 2025', '2% · for the year to 31 Dec 2025, at the newest price'])
   assert.deepEqual(extra({ ...hon, gross_margin_pct: 6, sources: { ...hon.sources, margin: { from: 'twse', at: '2026-09-30' } } }, 'gross'), [['6% · newest report', 'Taiwan Stock Exchange, 30 Sept']])
   assert.deepEqual(extra(co('M', { gross_margin_pct: 69, sources: { margin: { from: 'filing', at: '2026-10-31', other: 64, other_at: '2026-12-11', agrees: false } }, filing: { end: '2026-10-31', url: 'https://www.sec.gov/x' } }), 'gross'), [['69% · past 12 months (to 31 Oct 2026, Finviz says 64%)', 'Filing']])
   // The closed row says so once such a company is there, and only then.
@@ -303,7 +303,7 @@ assert.ok(STEPS.every((s) => s.rule.measure && s.rule.source && s.rule.gap && (s
   const told = answersFor(filed, reads)
   assert.equal(told.find((a) => a.id === 'valuation')!.text, '31.4× last year’s earnings (to 30 Sept 2026), at the price of 10 Dec 2026')
   assert.deepEqual((['size', 'operating_margin', 'dividend', 'growth5'] as const).map((id) => { const a = told.find((x) => x.id === id)!; return [a.text, a.source ?? a.link!.label] }),
-    [['$268bn · at the newest price', 'SEC prices, 10 Dec'], ['18% · past 12 months', 'Filing'], ['1% · paid in the year to 31 Dec 2025, at the newest price', 'filing to 31 Dec 2025'], ['+10% · five years to 31 Dec 2025, average a year', 'filing to 31 Dec 2025']])
+    [['$268bn · at the newest price', 'SEC prices, 10 Dec'], ['18% · past 12 months', 'Filing'], ['1% · for the year to 31 Dec 2025, at the newest price', 'filing to 31 Dec 2025'], ['+10% · five years to 31 Dec 2025, average a year', 'filing to 31 Dec 2025']])
   // Settings of a page from before these filters: they are simply not there yet.
   const old = JSON.parse(JSON.stringify(start)); delete old.flipped; old.off = old.off.filter((id: string) => !STEPS.find((s) => s.id === id)?.group)
   for (const s of STEPS.filter((x) => x.group)) delete old.levels[s.id]

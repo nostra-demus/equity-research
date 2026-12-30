@@ -67,8 +67,8 @@ assert.equal(accountsOf(1, empty), null)
   const paid = (plant: number | null, wide: number | null, ...more: number[]) => accountsOf(1, { ...all, capex: [plant, wide].map((v) => (v === null ? [] : day('2025-12-31', v))), capex_more: more.map((v) => day('2025-12-31', v)) })!.year!.free_cash! / 1e6
   assert.deepEqual([paid(4000, null, 700, 39), paid(4000, 4800, 700), paid(null, 4800, 700)], [7000, 6939, 6939], 'software and rights are paid for too, and never counted twice')
   assert.equal(accountsOf(1, { ...all, capex: [[], []] })!.year!.free_cash, undefined, 'what was paid for plant is not filed, so it is not nought')
-  const shared = { ...all, dividends: [], per_share: day('2025-12-31', 5.84).map((f) => ({ ...f, val: 5.84 })), shares: { quarters: [], years: day('2025-12-31', 471) } }
-  assert.deepEqual([accountsOf(1, shared)!.year!.dividends, accountsOf(1, { ...shared, shares: none })!.year!.dividends], [5.84 * 471e6, undefined], 'the dividend of one share times the shares')
+  const shared = { ...all, per_share: day('2025-12-31', 5.84).map((f) => ({ ...f, val: 5.84 })) }
+  assert.deepEqual([shared, { ...shared, dividends: [] }].map((x) => { const y = accountsOf(1, x)!.year!; return [y.dividends, y.per_share] }), [[2749e6, undefined], [undefined, 5.84]], 'the dividend of one share only where the sum paid is not filed')
   assert.equal(accountsOf(1, { ...all, sales_before: [] })!.year!.sales, undefined)
   // Two names for the sales: both years come from one of them, also where the wider one is new.
   const two = (before: Fact[][]) => { const { sales, sales_before } = accountsOf(1, { ...all, sales: [caterpillar, part(caterpillar, 0.7)], sales_before: before })!.year!; return [sales && Math.round(sales / 1e6), sales_before && sales_before / 1e6] }
