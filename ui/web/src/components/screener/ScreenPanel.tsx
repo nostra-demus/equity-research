@@ -240,6 +240,8 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
       </>}
     </div>
   )
+  // The narrow panel cuts the end off, so what holds for every company comes first.
+  const scope = `Over $2bn, ${['US-listed', ...data.scope.home].join(', ').replace(/, ([^,]*)$/, ' and $1')}`
   const visible = rows.slice(0, shown)
   const none = <p className="screen__none">{needle ? 'No company matches the search.' : market !== null && !stages[0].left.length ? `No company ${inMarket(market)} for this theme.` : 'No company passes. Loosen a step.'}</p>
   const more = rows.length > shown && <button type="button" className="treader__more screen__more" onClick={() => setShown((n) => n + PAGE)}>Show {Math.min(PAGE, rows.length - shown)} more of {count(rows.length)}</button>
@@ -249,7 +251,7 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
     <aside className={`screen${full ? ' screen--full' : ''}`} aria-label="Screening" ref={panel} tabIndex={-1} data-holds-reload={opened !== null || openRow !== null || full || checking || undefined}>
       <header className="screen__head">
         <h2>Screening{full && <span> {theme.title}</span>}</h2>
-        <span className="screen__scope">US-listed, over $2bn</span>
+        <span className="screen__scope" title={scope}>{scope}</span>
         <span className="screen__tools">
           {touched && !checking && <button type="button" className="screen__reset" onClick={reset}>Reset</button>}
           <button type="button" className="screen__datebtn" aria-pressed={checking} title={data.scope.newest ? `Read ${dayMonth(data.scope.newest)}${data.filings_end ? `, filings to ${dayMonth(data.filings_end)}` : ''}` : undefined} onClick={() => setChecking(!checking)}>Data{data.scope.newest && <span> {dayMonth(data.scope.newest)}</span>}</button>
@@ -456,7 +458,7 @@ function Groups({ side, data, market, picks, setPicks }: PickProps & { side: Scr
             <li key={i}>
               <button type="button" className="screen__group" aria-pressed={on} disabled={!sizes[i]} onClick={() => turn([i], !on)}>
                 <i className="screen__tick" aria-hidden>{on ? '✓' : ''}</i>
-                <span>{g.label}{g.feeds && <small>Sells to {g.feeds}</small>}{!sizes[i] && <small>{g.none_listed ?? (market === null ? 'No US-listed company over $2bn' : `None ${inMarket(market)}`)}</small>}</span>
+                <span>{g.label}{g.feeds && <small>Sells to {g.feeds}</small>}{!sizes[i] && <small>{g.none_listed ?? (market === null ? 'No company in our numbers' : `None ${inMarket(market)}`)}</small>}</span>
                 <span className="screen__size" aria-hidden><i style={{ width: `${sizes[i] / most * 100}%` }} /></span>
                 <b>{count(sizes[i])}</b>
               </button>

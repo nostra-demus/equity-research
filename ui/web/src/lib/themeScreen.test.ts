@@ -12,7 +12,7 @@
 import assert from 'node:assert/strict'
 import type { ScreenCompany, ScreenGroup } from '../../../shared/theme-screen'
 import { STEPS, answersFor, barWords, googleFinance, freshPicks, freshSettings, growth, inMarket, levelWords, marketOf, marketsIn, money, readLevel, readSettings, runFunnel, scorecard, setStep, signed, sortCompanies, spread, toCsv, verdictOf, type Settings, type StepId } from './themeScreen'
-import { countData, worst } from './screenData'
+import { CHECKS, countData, dataState, worst } from './screenData'
 
 const co = (ticker: string, extra: Partial<ScreenCompany> = {}): ScreenCompany => ({
   ticker, name: `${ticker} Inc`, industry: 'Copper', country: 'USA', exchange: 'NYSE', index: null, groups: [0], named: false, covered: true, sources: {}, filing: null, market_cap_musd: 5000, sales_musd: null, return_pct: null, return_basis: 'capital', gross_margin_pct: null,
@@ -152,6 +152,12 @@ assert.deepEqual(all.map((s) => s.point), [null, 13, 1, 3, 4, 5, 6, 7, 8, 9, 10,
   const taiwan = co('TSM', { plant: { now: 3_600e9, prior: 3_000e9, end: '2025-12-31', url: 'https://www.sec.gov/t', currency: 'TWD' }, order_book: { now: 30e6, prior: 20e6, end: '2026-09-30', url: 'https://www.sec.gov/o' } })
   assert.deepEqual(answersFor(taiwan, off()).filter((a) => a.link).map((a) => a.text), ['Signed orders $30m, +50% in a year (30 Sept 2026)', 'Plant and equipment TWD 3.6tn, +20% in a year (31 Dec 2025)'])
   // Last year's earnings stand in for a forecast nobody made, and are called that.
+  const twse = (at: string) => ({ from: 'twse' as const, at })
+  const hon = co('2317.TW', { exchange: 'TWSE', country: 'Taiwan', return_pct: 9.3, trailing_pe: 13.49, sales_growth_pct: 41.4, sources: { return: twse('2026-09-30'), earnings: twse('2026-12-28'), growth: twse('2026-11-30') } })
+  const said = answersFor(hon, settings)
+  assert.deepEqual([said[2].text, said[2].source], ['13.5× last year’s earnings', 'Taiwan Stock Exchange, 28 Dec'])
+  assert.deepEqual([said[4].text, said[4].source], ['Sales January to November 2026 +41% on a year ago', 'Taiwan Stock Exchange, 30 Nov'])
+  assert.equal(marketOf(hon), 'Taiwan'); assert.equal(marketOf({ ...hon, country: null }), 'Taiwan', 'the exchange says it where no country does')
   const past = co('P', { trailing_pe: 14, sources: { earnings: { from: 'finviz', at: '2026-12-30' } } })
   assert.equal(verdictOf(stepOf('valuation'), past, setStep(off(), 'valuation', true, 30)), 'pass'); assert.equal(answersFor(past, off())[2].text, '14× last year’s earnings'); assert.equal(answersFor({ ...past, forward_pe: 12 }, off())[2].text, '12× next year’s earnings')
 }
@@ -170,6 +176,10 @@ assert.deepEqual(all.map((s) => s.point), [null, 13, 1, 3, 4, 5, 6, 7, 8, 9, 10,
   assert.deepEqual([of('owners').one, of('owners').old], ['HELD', 'SOLD'], 'funds report every quarter')
   assert.equal(of('earnings').one, 'LOSS', 'a loss is an answer, not a gap')
   assert.ok(counted.every((r) => Object.values(r.of).flat().length === list.length))
+  // The Taiwan exchange gives a day's price and a quarter's accounts, and each is old after its own time.
+  const home = (at: string) => dataState(co('2317.TW', { market_cap_musd: 97_000, sources: { size: { from: 'twse', at } } }), CHECKS[0], now)
+  assert.deepEqual([home('2026-12-20'), home('2026-12-10')], ['one', 'old'])
+  assert.equal(dataState(co('2317.TW', { return_pct: 9, sources: { return: { from: 'twse', at: '2026-09-30' } } }), CHECKS.find((c) => c.key === 'return')!, now), 'one')
   assert.deepEqual(worst(counted), { key: 'return', state: 'differ' }); assert.equal(worst(countData([list[1]], now)).state, 'missing')
 }
 
@@ -251,8 +261,8 @@ assert.equal(levelWords(STEPS.find((s) => s.id === 'valuation')!, 22), 'Under 22
 }
 
 // The link to Google Finance, in the codes Google itself lists, and none on a guess.
-assert.deepEqual([['CAT', 'NYSE'], ['BRK-B', 'NYSE'], ['NVDA', 'NASD'], ['META', 'NASDAQ'], ['IMO', 'AMEX'], ['BAJAJ-AUTO', 'NSE'], ['6501', 'TSE']].map(([ticker, exchange]) => googleFinance({ ticker, exchange })!.split('/quote/')[1]),
-  ['CAT:NYSE', 'BRK.B:NYSE', 'NVDA:NASDAQ', 'META:NASDAQ', 'IMO:NYSEAMERICAN', 'BAJAJ-AUTO:NSE', '6501:TYO'])
+assert.deepEqual([['CAT', 'NYSE'], ['BRK-B', 'NYSE'], ['NVDA', 'NASD'], ['META', 'NASDAQ'], ['IMO', 'AMEX'], ['BAJAJ-AUTO', 'NSE'], ['6501', 'TSE'], ['2317.TW', 'TWSE']].map(([ticker, exchange]) => googleFinance({ ticker, exchange })!.split('/quote/')[1]),
+  ['CAT:NYSE', 'BRK.B:NYSE', 'NVDA:NASDAQ', 'META:NASDAQ', 'IMO:NYSEAMERICAN', 'BAJAJ-AUTO:NSE', '6501:TYO', '2317:TPE'])
 assert.deepEqual([['LFTO', 'US'], ['RY', 'TSE'], ['X', null]].map(([ticker, exchange]) => googleFinance({ ticker: ticker!, exchange })), [null, null, null])
 
 // The spreadsheet.

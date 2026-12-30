@@ -7,12 +7,13 @@ import { Readable } from 'node:stream'
 import { pipeline } from 'node:stream/promises'
 import { providerDeployPending } from './deploy-barrier'
 
-// One way to read the SEC's free files for the whole market (filing-facts.ts, sec-market.ts). One request at a time with
-// a pause between them, and each one asked a second time after a bad moment. What was read is one file on disk, and the
-// next read waits its turn. A read that fails, or that suddenly holds far less, never replaces the last good file. A
+// One way to read the free files an official source publishes for a whole market: the SEC's (filing-facts.ts,
+// sec-market.ts), and the Taiwan exchange's, which brings its own way to fetch (taiwan-facts.ts). One request at a time
+// with a pause between them, and each one asked a second time after a bad moment. What was read is one file on disk, and
+// the next read waits its turn. A read that fails, or that suddenly holds far less, never replaces the last good file. A
 // shutdown or a waiting deployment cuts a read off at once: the next start asks again.
 
-export interface SecDeps {
+export interface SourceDeps {
   /** null: the SEC has no such file, which is how it answers for a period nobody has filed yet. */
   fetchJson?: (url: string, closing: AbortSignal) => Promise<unknown>
   fetchText?: (url: string, closing: AbortSignal) => Promise<string>
@@ -21,7 +22,7 @@ export interface SecDeps {
   wait?: (ms: number) => Promise<void>
   now?: () => number
 }
-export interface Sec {
+export interface Source {
   json(url: string): Promise<unknown>
   text(url: string): Promise<string>
   /** A large file, kept only while `use` reads it. null: there is no such file. */
@@ -65,14 +66,14 @@ async function downloadSec(url: string, to: string, closing: AbortSignal): Promi
   return true
 }
 
-export function createSecStore<T extends { retrieved_at: string }>(file: string, spec: {
+export function createSourceStore<T extends { retrieved_at: string }>(file: string, spec: {
   every: number
   retry: number
   valid: (value: unknown) => value is T
   /** How much a read holds, to tell a full one from a thin one. */
   size: (value: T) => number
-  collect: (sec: Sec, now: number, last: T | null) => Promise<T>
-}, deps: SecDeps = {}) {
+  collect: (sec: Source, now: number, last: T | null) => Promise<T>
+}, deps: SourceDeps = {}) {
   const now = deps.now ?? Date.now
   const wait = deps.wait ?? ((ms) => new Promise<void>((resolve) => { setTimeout(resolve, ms).unref() }))
   let saved: T | null = null
@@ -97,7 +98,7 @@ export function createSecStore<T extends { retrieved_at: string }>(file: string,
     try { return await request() }
     catch (error) { await wait(10 * GAP_MS); if (stopped()) throw error; return request() }
   }
-  const sec: Sec = {
+  const sec: Source = {
     json: (url) => twice(() => (deps.fetchJson ?? fetchSecJson)(url, closing.signal)),
     text: (url) => twice(() => (deps.fetchText ?? fetchSecText)(url, closing.signal)),
     async file(url, use) {
@@ -112,13 +113,16 @@ export function createSecStore<T extends { retrieved_at: string }>(file: string,
   const refresh = async () => {
     try {
       const value = await spec.collect(sec, now(), saved)
-      if (saved && now() - Date.parse(saved.retrieved_at) < 7 * spec.every && spec.size(value) < spec.size(saved) * THIN) throw new Error('The SEC files hold far fewer companies than the last time.')
+      if (saved && now() - Date.parse(saved.retrieved_at) < 7 * spec.every && spec.size(value) < spec.size(saved) * THIN) throw new Error('far fewer companies than the last time.')
       const tmp = `${file}.${randomUUID()}.tmp`
       try { await fs.mkdir(path.dirname(file), { recursive: true }); await fs.writeFile(tmp, JSON.stringify(value)); await fs.rename(tmp, file) }
       finally { await fs.rm(tmp, { force: true }).catch(() => {}) }
       saved = value
       nextAt = now() + spec.every
-    } catch { nextAt = now() + spec.retry /* the last good file stays in use, with its own dates on every figure */ }
+    } catch (error) {
+      nextAt = now() + spec.retry // the last good file stays in use, with its own dates on every figure
+      if (!stopped()) console.warn(`[${path.basename(file, '.json')}] not read: ${error instanceof Error ? error.message : String(error)}`)
+    }
   }
   const read = async (): Promise<T | null> => {
     await load()

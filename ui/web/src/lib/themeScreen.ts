@@ -84,7 +84,7 @@ export const STEPS: Step[] = [
     level: { sign: '≤', unit: '%', words: (n) => (n < 0 ? `${-n}% cheaper` : n ? `Up to ${n}% dearer` : 'Cheaper'), axis: { from: -60, to: 100, bar: 10, by: 5, marks: [[-50, 'Half'], [0, 'Its industry'], [50, '+50%'], [100, 'Double']] }, at: (c) => c.pe_vs_peers_pct },
     on: false,
     test: (c, level) => (c.loss_making ? 'fail' : atMost(c.pe_vs_peers_pct, level)), show: (c) => (c.pe_vs_peers_pct === null ? null : signed(c.pe_vs_peers_pct)) },
-  { id: 'scale', point: 6, label: 'Scale', measure: 'Sales, latest quarter on a year ago', level: least((c) => c.sales_growth_pct, -20, 60, 5, [-20, 0, 20, 40, 60]), usual: 10, on: true, sourced: { key: 'growth', field: 'sales_growth_pct' },
+  { id: 'scale', point: 6, label: 'Scale', measure: 'Sales on a year ago', level: least((c) => c.sales_growth_pct, -20, 60, 5, [-20, 0, 20, 40, 60]), usual: 10, on: true, sourced: { key: 'growth', field: 'sales_growth_pct' },
     test: (c, level) => atLeast(c.sales_growth_pct, level), show: (c) => (c.sales_growth_pct === null ? null : signed(c.sales_growth_pct)) },
   { id: 'orders', point: 8, label: 'Order book', measure: 'Signed orders, past year', level: least((c) => growth(c.order_book), -20, 60, 5, [-20, 0, 20, 40, 60]), usual: 10, on: false,
     test: (c, level) => atLeast(growth(c.order_book), level), show: (c) => { const g = growth(c.order_book); return g === null ? null : signed(g) } },
@@ -292,8 +292,8 @@ export const money = (musd: number) => (musd >= 1_000_000 ? `$${(musd / 1_000_00
 const amount = (v: number, currency?: string) => { const text = v < 1_000_000_000 ? `$${Math.round(v / 1_000_000)}m` : money(v / 1_000_000); return currency ? `${currency} ${text.slice(1)}` : text }
 
 /** What each source is called: as the name under a number, and in front of a second one. */
-export const SOURCE_NAME: Record<SourceId, string> = { filing: 'Filing', funds: 'Fund reports', closes: 'SEC prices', finviz: 'Finviz' }
-const SOURCE_SAYS: Record<SourceId, string> = { filing: 'its filing says', funds: 'the funds’ own reports say', closes: 'the SEC’s prices say', finviz: 'Finviz says' }
+export const SOURCE_NAME: Record<SourceId, string> = { filing: 'Filing', funds: 'Fund reports', closes: 'SEC prices', finviz: 'Finviz', twse: 'Taiwan Stock Exchange' }
+const SOURCE_SAYS: Record<SourceId, string> = { filing: 'its filing says', funds: 'the funds’ own reports say', closes: 'the SEC’s prices say', finviz: 'Finviz says', twse: 'its exchange says' }
 
 /** "TSE" is Tokyo only with a Tokyo number: Toronto writes it too. */
 const isTokyo = ({ ticker, exchange }: Pick<ScreenCompany, 'ticker' | 'exchange'>) => (exchange ?? '').trim().toUpperCase() === 'TSE' && /^\d{4}$/.test(ticker)
@@ -301,9 +301,12 @@ const isTokyo = ({ ticker, exchange }: Pick<ScreenCompany, 'ticker' | 'exchange'
  *  known for certain. */
 export function googleFinance({ ticker, exchange }: Pick<ScreenCompany, 'ticker' | 'exchange'>): string | null {
   const on = (exchange ?? '').trim().toUpperCase()
-  const code = /^NAS/.test(on) ? 'NASDAQ' : /AMEX|AMERICAN/.test(on) ? 'NYSEAMERICAN' : on === 'NYSE' || on === 'NSE' ? on : isTokyo({ ticker, exchange }) ? 'TYO' : null
-  return code && `https://www.google.com/finance/quote/${encodeURIComponent(ticker.replace('-', code === 'NSE' ? '-' : '.'))}:${code}`
+  const code = on === 'TWSE' ? 'TPE' : /^NAS/.test(on) ? 'NASDAQ' : /AMEX|AMERICAN/.test(on) ? 'NYSEAMERICAN' : on === 'NYSE' || on === 'NSE' ? on : isTokyo({ ticker, exchange }) ? 'TYO' : null
+  return code && `https://www.google.com/finance/quote/${encodeURIComponent(ticker.replace(/\.TW$/, '').replace('-', code === 'NSE' ? '-' : '.'))}:${code}`
 }
+
+/** The Taiwan exchange counts sales from January on. */
+const monthsTo = (at: string) => `Sales January to ${new Date(`${at}T12:00:00Z`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' })}`
 
 /** One company in full: every point, what was measured, and where the number came from. `mixed`: what stands behind it
  *  disagrees (news with news, news with a filing, one source with another), so it is not shown as a clean pass. */
@@ -343,7 +346,7 @@ export function answersFor(c: ScreenCompany, settings: Settings, newsDays: numbe
       case 'monopoly': return c.sales_rank === null ? none : { ...base, ...from(`#${c.sales_rank} of ${c.industry_size} by sales`, 'sales', `, ${percent(c.sales_share_pct ?? 0)} of the group`, (v) => `${money(v)} a year, not ${money(c.sales_musd ?? 0)}`) }
       case 'valuation': return c.loss_making ? { ...base, text: 'Loses money' } : earnings(c) === null ? none : { ...base, ...from(`${step.show(c)} ${c.forward_pe === null ? 'last' : 'next'} year’s earnings`, 'earnings') }
       case 'peers': return c.pe_vs_peers_pct === null || c.peer_pe === null ? none : { ...base, ...from(`${c.pe_vs_peers_pct === 0 ? 'In line with' : `${percent(Math.abs(c.pe_vs_peers_pct))} ${c.pe_vs_peers_pct < 0 ? 'cheaper' : 'dearer'} than`} its industry’s ${c.peer_pe}×`, 'earnings') }
-      case 'scale': return c.sales_growth_pct === null ? none : { ...base, ...from(`Latest quarter’s sales ${signed(c.sales_growth_pct)} on a year ago`, 'growth', c.sales_growth_5y_pct === null ? '' : `, ${signed(c.sales_growth_5y_pct)} a year over five${c.sources.growth?.from === 'filing' ? ' (Finviz)' : ''}`, signed) }
+      case 'scale': return c.sales_growth_pct === null ? none : { ...base, ...from(`${c.sources.growth?.from === 'twse' ? monthsTo(c.sources.growth.at) : 'Latest quarter’s sales'} ${signed(c.sales_growth_pct)} on a year ago`, 'growth', c.sales_growth_5y_pct === null ? '' : `, ${signed(c.sales_growth_5y_pct)} a year over five${c.sources.growth?.from === 'filing' ? ' (Finviz)' : ''}`, signed) }
       case 'orders': return !c.order_book && !c.contracts?.length ? none : { ...base, news: c.contracts ?? [], ...(c.order_book ? filing('Signed orders', c.order_book, c.contracts) : { text: 'Contract news only' }) }
       case 'governance': { const own = c.insider_own_pct === null ? '' : `Insiders own ${percent(c.insider_own_pct)}`
         const read = own && c.sources.owners?.from === 'finviz' ? { source: named(c.sources.owners) } : {}
@@ -361,7 +364,7 @@ export function answersFor(c: ScreenCompany, settings: Settings, newsDays: numbe
 export function toCsv(list: ScreenCompany[], groups: ScreenGroup[], settings: Settings): string {
   const cell = (v: string | number | null) => { const s = v === null ? '' : String(v); const safe = typeof v === 'string' && /^[=+\-@\t\r]/.test(s) ? `'${s}` : s; return /[",\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe }
   const head = ['Company', 'Ticker', 'Industry', 'Country', 'Where in the theme', 'Points passed', 'Points known', 'Market cap (USD m)', 'Return %', 'Return on', 'Sales rank in industry', 'Forward P/E', 'P/E on last year', 'P/E vs industry %',
-    'Sales growth %, latest quarter on a year ago', 'Signed orders growth %', 'Red flags in recent news', 'Latest results or outlook news', 'Share price 1y %', 'Institutions own %', 'Plant and equipment growth %', ...SOURCED.map((key) => `Source: ${key}`)]
+    'Sales growth % on a year ago', 'Signed orders growth %', 'Red flags in recent news', 'Latest results or outlook news', 'Share price 1y %', 'Institutions own %', 'Plant and equipment growth %', ...SOURCED.map((key) => `Source: ${key}`)]
   const source = (s?: ScreenSource) => s ? `${SOURCE_NAME[s.from]} ${s.from === 'filing' || s.from === 'funds' ? 'to' : 'on'} ${s.at}${s.other === undefined ? '' : `, second source ${s.agrees ? 'agrees' : 'differs'}: ${s.other}`}` : null
   const rows = list.map((c) => { const s = scorecard(c, settings); const n = newsSays(c.guidance)
     return [c.name, c.ticker, c.industry, c.country, c.groups.map((i) => groups[i].label).join('; '), s.passed, s.known, c.market_cap_musd, c.return_pct, c.return_pct === null ? null : c.return_basis, c.sales_rank,

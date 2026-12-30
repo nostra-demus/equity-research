@@ -13,7 +13,7 @@ export const EXCHANGE_COUNTRY: [string, string][] = [
   ['tadawul', 'SA'], ['saudi', 'SA'], ['dubai financial', 'AE'], ['abu dhabi', 'AE'], ['dfm', 'AE'], ['adx', 'AE'],
   ['qatar', 'QA'], ['kuwait', 'KW'], ['muscat', 'OM'], ['bahrain', 'BH'], ['tel aviv', 'IL'],
   ['johannesburg', 'ZA'], ['jse', 'ZA'], ['nigeria', 'NG'], ['egypt', 'EG'],
-  ['korea', 'KR'], ['krx', 'KR'], ['kospi', 'KR'], ['taiwan', 'TW'], ['singapore', 'SG'], ['sgx', 'SG'],
+  ['korea', 'KR'], ['krx', 'KR'], ['kospi', 'KR'], ['taiwan', 'TW'], ['twse', 'TW'], ['tpex', 'TW'], ['singapore', 'SG'], ['sgx', 'SG'],
   ['shanghai', 'CN'], ['shenzhen', 'CN'], ['bursa malaysia', 'MY'], ['jakarta', 'ID'], ['idx', 'ID'],
   ['thailand', 'TH'], ['philippine', 'PH'], ['ho chi minh', 'VN'], ['hanoi', 'VN'],
   ['sao paulo', 'BR'], ['b3', 'BR'], ['bovespa', 'BR'], ['mexican', 'MX'], ['bmv', 'MX'],

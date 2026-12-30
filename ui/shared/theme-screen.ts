@@ -30,9 +30,10 @@ export interface ScreenNews { headline: string; url: string; source: string; rep
 /** The same line of the balance sheet or notes in two filings, a year apart. In dollars where no currency is named. */
 export interface ScreenFiling { now: number; prior: number; end: string; url: string; currency?: string }
 
-/** Who gives a number: the company's own filing, the reports of the funds that hold it, the SEC's list of closes, or
- *  Finviz. Every number has at most two: Finviz, and the official one for its kind (`officialFor`). */
-export const SOURCE_IDS = ['filing', 'funds', 'closes', 'finviz'] as const
+/** Who gives a number: the company's own filing, the reports of the funds that hold it, the SEC's list of closes,
+ *  Finviz, or the Taiwan Stock Exchange for a company listed only there. A US number has at most two: Finviz, and the
+ *  official one for its kind (`officialFor`). A Taiwanese one has the exchange alone. */
+export const SOURCE_IDS = ['filing', 'funds', 'closes', 'finviz', 'twse'] as const
 export type SourceId = typeof SOURCE_IDS[number]
 /** Where one number comes from. `at`: the end of the period it covers, or the day it was read at Finviz. `other` is what
  *  the second source says, where there is one, for `other_at`, and `agrees` whether that is close enough to be the same. */
@@ -81,7 +82,8 @@ export interface ScreenCompany {
   /** Forward P/E against the middle one of its industry, in percent. */
   pe_vs_peers_pct: number | null
   peer_pe: number | null
-  /** The latest quarter against the same quarter a year before. Not a full year's growth, and never called one. */
+  /** The latest quarter against the same quarter a year before; from the Taiwan exchange, the months of the year so far
+   *  against the same months. Not a full year's growth, and never called one. */
   sales_growth_pct: number | null
   sales_growth_5y_pct: number | null
   /** Contracted sales not yet delivered (remaining performance obligation). */
@@ -103,8 +105,8 @@ export interface ScreenCompany {
 
 export type ThemeScreenRead =
   | { state: 'ok'; theme_id: string; groups: ScreenGroup[]; companies: ScreenCompany[]
-      /** What the numbers cover, and how old they are. */
-      scope: { total: number; oldest: string | null; newest: string | null }
+      /** What the numbers cover, and how old they are. `home`: the markets whose own exchange is read too. */
+      scope: { total: number; home: string[]; oldest: string | null; newest: string | null }
       filings_end: string | null
       news_days: number | null }
   | { state: 'loading' }
@@ -145,7 +147,7 @@ export function isThemeScreenRead(value: unknown): value is ThemeScreenRead {
   if (r.state === 'unavailable') return textOrNull(r.retry_at)
   if (r.state === 'invalid') return Array.isArray(r.errors) && r.errors.every(text)
   if (r.state !== 'ok' || !text(r.theme_id) || !Array.isArray(r.groups) || !Array.isArray(r.companies)) return false
-  if (!r.scope || !Number.isInteger(r.scope.total) || !textOrNull(r.scope.oldest) || !textOrNull(r.scope.newest) || !textOrNull(r.filings_end) || !num(r.news_days)) return false
+  if (!r.scope || !Number.isInteger(r.scope.total) || !Array.isArray(r.scope.home) || !r.scope.home.every(text) || !textOrNull(r.scope.oldest) || !textOrNull(r.scope.newest) || !textOrNull(r.filings_end) || !num(r.news_days)) return false
   const groups = r.groups.every((g: any) => g && ['beneficiary', 'harmed', 'supplier'].includes(g.side) && textOrNull(g.sector) && text(g.label)
     && (g.feeds === undefined || text(g.feeds)) && (g.none_listed === undefined || text(g.none_listed)) && Array.isArray(g.industries) && g.industries.every(text))
   return groups && r.companies.every((c: any) => c && text(c.ticker) && text(c.name) && textOrNull(c.industry) && textOrNull(c.country) && textOrNull(c.exchange) && textOrNull(c.index)
