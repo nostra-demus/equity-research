@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T07:08:28Z",
+  "generated_at": "2026-12-30T07:25:00Z",
   "inbox": [
     {
       "inbox_id": "INB-20261230-048",
@@ -1955,44 +1955,50 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261230-343",
-      "headline": "Trump’s Cuba strike tests tariff-wary Southeast Asia after Venezuela and Iran",
+      "inbox_id": "INB-20261230-348",
+      "headline": "Waaree Energies shares drop 3% as firm cancels Rs 3,900 capex for Greenfield Project, but announces these new investments",
       "headline_en": null,
-      "url": "https://www.scmp.com/week-asia/politics/article/3379788/trumps-cuba-strike-tests-tariff-wary-southeast-asia-after-venezuela-and-iran",
-      "source_name": "South China Morning Post",
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/waaree-energies-shares-fall-as-firm-cancels-rs-3900-capex-plans-for-greenfield-project-but-announces-these-new-investments/articleshow/137159571.cms",
+      "source_name": "The Economic Times",
       "input_nature": "news_headline",
-      "found_at": "2026-12-30T06:51:39Z",
+      "found_at": "2026-12-30T05:34:02Z",
       "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "A US strike on Cuba, after earlier US actions in Venezuela and Iran, raises geopolitical risk and tests Southeast Asian tariff policy; the headline gives no scale or casualty figures.",
+      "prelim_note": "Waaree Energies cancelled a Rs 3,900 crore capex project while announcing new investments, causing a 3% share price drop.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "A US strike on Cuba, after earlier US actions in Venezuela and Iran, raises geopolitical risk and tests Southeast Asian tariff policy; the headline gives no scale or casualty figures.",
-      "region": "GLOBAL",
+      "triage_score": 93,
+      "triage_reason": "Waaree Energies cancelled a Rs 3,900 crore capex project while announcing new investments, causing a 3% share price drop.",
+      "region": "IN",
       "relevance": "material",
-      "materiality_pre_score": 66,
+      "materiality_pre_score": 70,
       "rank_factors": {
-        "materiality": 66,
+        "materiality": 70,
         "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 19,
-        "quantified": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 6,
         "boost_weight": 1,
-        "scope_id": "policy",
+        "scope_id": "single_name",
         "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
+        "event_id": "capex",
+        "size_bucket": "mid"
       },
       "event_types": [
-        "macro_sector"
+        "capex"
       ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Waaree Energies",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -373887,9 +373893,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 10772,
-    "news_picked_today": 482,
-    "news_dropped_today": 5881
+    "news_seen_today": 12411,
+    "news_picked_today": 487,
+    "news_dropped_today": 6596
   },
   "book_momentum": {
     "live_count": 8,
