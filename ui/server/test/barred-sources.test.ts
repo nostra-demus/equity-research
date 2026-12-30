@@ -11,7 +11,7 @@ import http from 'node:http'
 import os from 'node:os'
 import path from 'node:path'
 import { enrichEvent, isSafeFetchUrl, findAlternateSources } from '../src/news/enrich'
-import { INDIA_FEED, getCalendar } from '../src/news/events-calendar'
+import { INDIA_FEED, _resetCalendarCache, getCalendar } from '../src/news/events-calendar'
 import { safeConnectorSourceUrl } from '../src/connector-url-policy'
 import { fetchFilingDocText, isSafeDocUrl, resolveFilingDocUrl } from '../src/news/filing-doc'
 import { runIngestCycle } from '../src/news/runCycle'
@@ -83,20 +83,42 @@ await check('such a page is never taken as the other outlet for a blocked story'
   assert.deepEqual(findAlternateSources(items, 'self', 'g', 'bloomberg.com'), [])
 })
 
+const config: any = { groqApiKey: 'k', groqModel: 'm', groqBaseUrl: 'https://llm.test/v1', groqRpm: 0, groqTpm: 0, triageBatch: 12, groqDailyReqCap: 9999, groqDailyTokenCap: 9e9, pickThreshold: 70, watchThreshold: 40, rankBoostWeight: 1, inboxMaxRows: 40,
+  feedItemsDailyCap: 5000, triageMaxTokens: 900, rssEnabled: true, rssFeedsPath: 'frameworks/screener/rss_feeds.json', rssTimeoutMs: 1000, rssConcurrency: 4, rssPerHostGapMs: 0, govDataEnabled: false, redditEnabled: false,
+  gdeltLookbackMin: 40, gdeltBaseUrl: 'https://gdelt.test', gdeltChunkSize: 10, gdeltChunkGapMs: 0, gdeltBackoffCyclesOn429: 1, pollIntervalMin: 5, anthropicFallbackEnabled: false }
+
 await check('a whole news cycle and the calendar ask these exchanges only for the feeds they publish', async () => {
   const root = tmp(), asked: string[] = []
   fs.mkdirSync(path.join(root, 'screener/inbox'), { recursive: true }); fs.mkdirSync(path.join(root, 'screener/ledger'), { recursive: true })
   fs.mkdirSync(path.join(root, 'frameworks/screener'), { recursive: true })
   fs.writeFileSync(path.join(root, 'frameworks/screener/rss_feeds.json'), JSON.stringify({ feeds: feeds.filter((f) => exchange(f.url)) }))
   const fetchFn = (async (input: any) => { asked.push(String(input?.url || input)); return new Response('', { status: 404 }) }) as typeof fetch
-  const config: any = { groqApiKey: 'k', groqModel: 'm', groqBaseUrl: 'https://llm.test/v1', groqRpm: 0, groqTpm: 0, triageBatch: 12, groqDailyReqCap: 9999, groqDailyTokenCap: 9e9, pickThreshold: 70, watchThreshold: 40, rankBoostWeight: 1, inboxMaxRows: 40,
-    feedItemsDailyCap: 5000, triageMaxTokens: 900, rssEnabled: true, rssFeedsPath: 'frameworks/screener/rss_feeds.json', rssTimeoutMs: 1000, rssConcurrency: 4, rssPerHostGapMs: 0, govDataEnabled: false, redditEnabled: false,
-    gdeltLookbackMin: 40, gdeltBaseUrl: 'https://gdelt.test', gdeltChunkSize: 10, gdeltChunkGapMs: 0, gdeltBackoffCyclesOn429: 1, pollIntervalMin: 5, anthropicFallbackEnabled: false }
   await runIngestCycle({ repoRoot: root, stateDir: tmp(), config, fetchFn, sleep: async () => {} })
   assert.ok(asked.some((url) => published.has(url)), "India's own feeds are still read")
   const calendar = await getCalendar({ fetchFn, stateDir: tmp() })
   assert.deepEqual([...new Set(asked.filter(exchange))].filter((url) => !published.has(url)), [])
   assert.ok(published.has(INDIA_FEED)); assert.deepEqual(calendar!.health.filter((h) => h.source === 'nse').map((h) => [h.ok, h.note]), [[false, 'Not read yet']])
+})
+
+await check("India's dates survive a round that could not save them, though the feed does not send them twice", async () => {
+  const root = tmp(), state = tmp(), sent: number[] = []
+  for (const dir of ['screener/inbox', 'screener/ledger', 'frameworks/screener']) fs.mkdirSync(path.join(root, dir), { recursive: true })
+  fs.writeFileSync(path.join(root, 'frameworks/screener/rss_feeds.json'), JSON.stringify({ feeds: feeds.filter((f) => f.url === INDIA_FEED) }))
+  const day = new Date(Date.now() + 5 * 86_400_000), meets = `${String(day.getUTCDate()).padStart(2, '0')}-${day.toLocaleString('en', { month: 'short', timeZone: 'UTC' })}-${day.getUTCFullYear()}`
+  const feed = `<rss version="2.0"><channel><title>x</title><item><title>Acme Limited</title><link>https://nsearchives.nseindia.com/corporate/A.pdf</link><description>Financial Results |Meeting Date: ${meets}</description><pubDate>${new Date().toUTCString()}</pubDate></item></channel></rss>`
+  const fetchFn = (async (input: any, init: any) => {
+    if (String(input) !== INDIA_FEED) return new Response('', { status: 404 })
+    sent.push(init?.headers?.['if-none-match'] ? 304 : 200)
+    return sent.at(-1) === 304 ? new Response(null, { status: 304 }) : new Response(feed, { status: 200, headers: { etag: '"1"' } })
+  }) as typeof fetch
+  const round = () => runIngestCycle({ repoRoot: root, stateDir: state, config, fetchFn, sleep: async () => {} })
+  const dates = async () => { _resetCalendarCache(); return (await getCalendar({ fetchFn, stateDir: state }))!.events.map((e) => e.title) }
+  const inTheWay = path.join(state, 'india-results-dates.json.tmp')
+  fs.mkdirSync(inTheWay)
+  await round(); assert.deepEqual(await dates(), [])
+  fs.rmdirSync(inTheWay)
+  await round(); assert.deepEqual([sent, await dates()], [[200, 304], ['Acme Limited']])
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(state, 'rss-delivery-pending.json'), 'utf8')).rows, [], 'and then the delivery is done')
 })
 
 // Every name leads to a server on this machine, so real requests can be sent and counted.

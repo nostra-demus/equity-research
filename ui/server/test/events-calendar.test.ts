@@ -127,6 +127,11 @@ await check('India: only meetings on results, the newest notice of a company, an
   const first = fs.mkdtempSync(path.join(tmp, 'in1'))
   noteIndiaResults(first, [notice('Moved Limited', 'Board meeting Rescheduled |Meeting Date: 20-Jul-2026', '2026-07-12T06:00:00Z'), notice('Moved Limited', 'Financial Results |Meeting Date: 7-Jul-2026', '2026-07-01T06:00:00Z'), notice('Moved Limited', 'Financial Results |Meeting Date: 17-Jul-2026')], NOW())
   assert.deepEqual((await india(first)).dates, [['Moved Limited', '2026-07-20']])
+  // A meeting is moved after its day has come: the notice names no results, so the line it moves must still be there.
+  const late = fs.mkdtempSync(path.join(tmp, 'in2'))
+  noteIndiaResults(late, [notice('Late Limited', 'Financial Results |Meeting Date: 12-Jul-2026')], new Date('2026-07-11T12:00:00Z'))
+  noteIndiaResults(late, [notice('Late Limited', 'Board meeting Rescheduled |Meeting Date: 20-Jul-2026', '2026-07-13T06:00:00Z')], NOW())
+  assert.deepEqual((await india(late)).dates, [['Late Limited', '2026-07-20']])
   feedRead(dir, '2026-07-12T06:00:00Z')
   const { snap, dates, health } = await india(dir)
   assert.deepEqual([snap.stale, dates.length, health.ok, health.note], [true, 2, false, 'NSE’s feed of board meetings was not read for a day'], 'the dates stay, and the silence is said')

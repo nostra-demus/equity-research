@@ -249,36 +249,40 @@ export function meetingDay(text: string): string | null {
   return Number.isFinite(at) ? iso(new Date(at)) : null
 }
 
-/** Called with what a news cycle brought, so India's dates cost no request of their own. Never throws. */
-export function noteIndiaResults(stateDir: string, items: RawArticle[], now: Date): void {
+/** Called with what a news cycle brought, so India's dates cost no request of their own. Never throws. False: a
+ *  notice could not be saved, so the cycle must keep the delivery, because an unchanged feed is not sent again. */
+export function noteIndiaResults(stateDir: string, items: RawArticle[], now: Date): boolean {
   // Oldest first: a notice that moves a meeting only counts after the one that announced it, and the feed keeps no order.
   const notices = items.filter((it) => it.source_name === INDIA_FEED_NAME && it.snippet).sort((a, b) => a.seendate < b.seendate ? -1 : a.seendate > b.seendate ? 1 : 0)
-  if (!notices.length) return
+  if (!notices.length) return true
   try {
     const held = readIndia(stateDir)
-    const today = iso(now)
-    const companies = new Map(Object.entries(held?.companies ?? {}).filter(([, line]) => line.date >= today))
+    // A meeting can be moved after its day has come, so a line stays two days longer than it is shown. No longer: a later
+    // move is more likely about another meeting.
+    const oldest = iso(new Date(now.getTime() - 2 * DAY_MS))
+    const companies = new Map(Object.entries(held?.companies ?? {}).filter(([, line]) => line.date >= oldest))
     for (const it of notices) {
       const name = str(it.title.split(': ')[0], 120)
       const date = meetingDay(it.snippet!)
       const known = companies.get(name)
-      if (!name || !date || date < today || known && known.filed >= it.seendate) continue
+      if (!name || !date || date < oldest || known && known.filed >= it.seendate) continue
       // A moved meeting is announced without its purpose, so it counts for a company that is already here.
       if (/financial results?/i.test(it.snippet!) || known && /re-?scheduled|postponed/i.test(it.snippet!)) companies.set(name, { date, filed: it.seendate })
     }
     const next: IndiaResults = { since: held?.since ?? now.toISOString(), companies: Object.fromEntries(companies) }
-    if (held && JSON.stringify(held) === JSON.stringify(next)) return
+    if (held && JSON.stringify(held) === JSON.stringify(next)) return true
     fs.mkdirSync(stateDir, { recursive: true })
     fs.writeFileSync(`${indiaFile(stateDir)}.tmp`, JSON.stringify(next))
     fs.renameSync(`${indiaFile(stateDir)}.tmp`, indiaFile(stateDir))
-  } catch { /* the next cycle brings the feed again */ }
+    return true
+  } catch { return false }
 }
 
 function indiaResults(stateDir: string, now: Date, until: string): { events: CalendarEvent[]; health: CalendarSourceHealth } {
   const held = readIndia(stateDir)
   let at: string | null = null
   try { at = JSON.parse(fs.readFileSync(path.join(stateDir, 'news-source-health.json'), 'utf8'))?.[INDIA_FEED]?.lastOkAt ?? null } catch { /* no news cycle yet */ }
-  const events = Object.entries(held?.companies ?? {}).filter(([, line]) => line.date <= until).map(([title, line]): CalendarEvent => {
+  const events = Object.entries(held?.companies ?? {}).filter(([, line]) => line.date >= iso(now) && line.date <= until).map(([title, line]): CalendarEvent => {
     const base = { kind: 'earnings' as const, date: line.date, time: null, region: 'IN', title, ticker: null, detail: 'Board meets on results', importance: null, source: 'nse' as const }
     return { id: mkId(base), ...base }
   })

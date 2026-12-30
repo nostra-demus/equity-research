@@ -1147,7 +1147,7 @@ export async function runIngestCycle(deps: RunCycleDeps = {}): Promise<CycleSumm
       }
     }
   }
-  noteIndiaResults(stateDir, raws, now())
+  const datesSaved = noteIndiaResults(stateDir, raws, now())
   // A drain fetches nothing, so `sources` stays absent there rather than reporting a misleading all-zero row.
   const sources = phase === 'fetch' ? bySource : undefined
 
@@ -1241,7 +1241,7 @@ export async function runIngestCycle(deps: RunCycleDeps = {}): Promise<CycleSumm
     const queueAfterClear = inspectDeferredBacklog(stateDir)
     const queueCleared = queueAfterClear.available && queueAfterClear.items.length === 0
     const rssHandoffCleared = cleared && phase === 'fetch' && cfg.rssEnabled
-      ? acknowledgeRssDeliveries(stateDir)
+      ? datesSaved && acknowledgeRssDeliveries(stateDir)
       : true
     const summary: CycleSummary = {
       ...blank, completed_at: now().toISOString().replace(/\.\d{3}Z$/, 'Z'),
@@ -1321,7 +1321,7 @@ export async function runIngestCycle(deps: RunCycleDeps = {}): Promise<CycleSumm
     return summary
   }
   items = activeInput
-  if (phase === 'fetch' && cfg.rssEnabled && !acknowledgeRssDeliveries(stateDir)) {
+  if (phase === 'fetch' && cfg.rssEnabled && !(datesSaved && acknowledgeRssDeliveries(stateDir))) {
     log('rss: durable delivery acknowledgement refused — raw journal preserved for a later replay')
   }
 
