@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T14:58:17Z",
+  "generated_at": "2026-12-30T15:07:31Z",
   "inbox": [
     {
       "inbox_id": "INB-20261230-706",
@@ -833,6 +833,56 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-751",
+      "headline": "Snap to pay up to US$500-million, overhaul platform in teen safety settlement",
+      "headline_en": null,
+      "url": "https://www.theglobeandmail.com/business/article-snap-to-pay-up-to-us500-million-in-teen-safety-settlement/",
+      "source_name": "The Globe and Mail",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T14:51:07Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Snap agrees to pay up to US$500 million and overhaul its platform in a teen-safety settlement, a quantified legal cost.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Snap agrees to pay up to US$500 million and overhaul its platform in a teen-safety settlement, a quantified legal cost.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "litigation_enforcement",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Snap Inc.",
+          "ticker": "SNAP",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1954,60 +2004,6 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-518",
-      "headline": "Rs 69,928 crore deal: SMBC to take control of Yes Bank, proposes open offer at Rs 22.1/share",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/markets/stocks/news/rs-69928-crore-deal-smbc-to-take-control-of-yes-bank-proposes-open-offer-at-rs-22-1/share/articleshow/137166237.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T10:08:21Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "SMBC is acquiring control of Yes Bank in a deal valued at Rs 69,928 crore, with an open offer at Rs 22.1 per share.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "SMBC is acquiring control of Yes Bank in a deal valued at Rs 69,928 crore, with an open offer at Rs 22.1 per share.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Yes Bank",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "SMBC",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -332621,78 +332617,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-e2df8bb11a50",
-      "idea_version": "IDEAV-dce94f131c7558d4",
-      "idea_version_started_at": "2026-12-29T03:25:54Z",
-      "ticker": "STAN",
-      "company": "Standard Chartered",
-      "exchange": "LSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Repeated online banking outages in December suggest systemic IT infrastructure issues that threaten customer trust and invite regulatory penalties.",
-      "why_now": "The latest outage was reported on 2026-12-29, marking a recurring operational failure that increases reputational risk.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 14,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-faaee3354454"
-      ],
-      "primary_source_event_id": "EVT-faaee3354454",
-      "source_headlines": [
-        "Standard Chartered faces another online banking outage in December: What happened and which services were affected?"
-      ],
-      "source_headline": "Standard Chartered faces another online banking outage in December: What happened and which services were affected?",
-      "source_url": "https://www.livemint.com/companies/standard-chartered-faces-another-online-banking-outage-in-december-what-happened-and-which-services-were-affected-11798513321683.html",
-      "source_name": "Mint",
-      "materiality_max": 87,
-      "newest_source_at": "2026-12-29T03:07:25Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-29T03:25:54Z",
-      "updated_at": "2026-12-29T03:25:54Z",
-      "decay_at": "2026-12-30T15:07:25Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-e14bf167df36",
       "idea_version": "IDEAV-4d18144bc5c1b310",
       "idea_version_started_at": "2026-12-30T01:54:34Z",
@@ -335970,6 +335894,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-e2df8bb11a50",
+      "idea_version": "IDEAV-dce94f131c7558d4",
+      "idea_version_started_at": "2026-12-29T03:25:54Z",
+      "ticker": "STAN",
+      "company": "Standard Chartered",
+      "exchange": "LSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Repeated online banking outages in December suggest systemic IT infrastructure issues that threaten customer trust and invite regulatory penalties.",
+      "why_now": "The latest outage was reported on 2026-12-29, marking a recurring operational failure that increases reputational risk.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 14,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-faaee3354454"
+      ],
+      "primary_source_event_id": "EVT-faaee3354454",
+      "source_headlines": [
+        "Standard Chartered faces another online banking outage in December: What happened and which services were affected?"
+      ],
+      "source_headline": "Standard Chartered faces another online banking outage in December: What happened and which services were affected?",
+      "source_url": "https://www.livemint.com/companies/standard-chartered-faces-another-online-banking-outage-in-december-what-happened-and-which-services-were-affected-11798513321683.html",
+      "source_name": "Mint",
+      "materiality_max": 87,
+      "newest_source_at": "2026-12-29T03:07:25Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-29T03:25:54Z",
+      "updated_at": "2026-12-29T03:25:54Z",
+      "decay_at": "2026-12-30T15:07:25Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-154422e5621e",
       "idea_version": "IDEAV-a0486609986472c9",
       "idea_version_started_at": "2026-12-29T02:31:14Z",
@@ -336556,9 +336552,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 550,
+    "total_count": 551,
     "shown_count": 497,
-    "hidden_count": 53,
+    "hidden_count": 54,
     "side_counts": {
       "long": {
         "total_count": 272,
@@ -336566,9 +336562,9 @@
         "hidden_count": 22
       },
       "short": {
-        "total_count": 281,
+        "total_count": 282,
         "shown_count": 250,
-        "hidden_count": 31
+        "hidden_count": 32
       }
     },
     "retention": {
@@ -336587,6 +336583,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-e2df8bb11a50",
+        "idea_version": "IDEAV-dce94f131c7558d4",
+        "idea_version_started_at": "2026-12-29T03:25:54Z",
+        "ticker": "STAN",
+        "company": "Standard Chartered",
+        "exchange": "LSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "Repeated online banking outages in December suggest systemic IT infrastructure issues that threaten customer trust and invite regulatory penalties.",
+        "why_now": "The latest outage was reported on 2026-12-29, marking a recurring operational failure that increases reputational risk.",
+        "conviction": 55,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 14,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-faaee3354454"
+        ],
+        "primary_source_event_id": "EVT-faaee3354454",
+        "source_headlines": [
+          "Standard Chartered faces another online banking outage in December: What happened and which services were affected?"
+        ],
+        "source_headline": "Standard Chartered faces another online banking outage in December: What happened and which services were affected?",
+        "source_url": "https://www.livemint.com/companies/standard-chartered-faces-another-online-banking-outage-in-december-what-happened-and-which-services-were-affected-11798513321683.html",
+        "source_name": "Mint",
+        "materiality_max": 87,
+        "newest_source_at": "2026-12-29T03:07:25Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-29T03:25:54Z",
+        "updated_at": "2026-12-29T03:25:54Z",
+        "decay_at": "2026-12-30T15:07:25Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-30T15:07:25Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-60e8fc353a88",
         "idea_version": "IDEAV-5676d01cff726b8c",
@@ -373452,85 +373523,12 @@
         "archived_at": "2026-12-14T03:47:06Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-6f55bf31e25a",
-        "idea_version": "IDEAV-fc6ec1e2386fc81b",
-        "idea_version_started_at": "2026-12-11T02:38:26Z",
-        "ticker": "BA",
-        "company": "Boeing",
-        "exchange": "NYSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "Large-scale layoffs in Washington raise significant concerns about production stability and the ability to meet 737 MAX delivery targets, which are critical to the company's cash flow recovery.",
-        "why_now": "The news of layoffs broke on 2026-12-11, creating immediate concern over operational continuity.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 62,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 16,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-d402ced01af2"
-        ],
-        "primary_source_event_id": "EVT-d402ced01af2",
-        "source_headlines": [
-          "Boeing lays off hundreds of Washington workers: Will it impact 737 MAX production? What US planemaker said amid concerns"
-        ],
-        "source_headline": "Boeing lays off hundreds of Washington workers: Will it impact 737 MAX production? What US planemaker said amid concerns",
-        "source_url": "https://www.livemint.com/companies/news/boeing-lays-off-hundreds-of-washington-workers-will-it-impact-737-max-production-what-us-planemaker-said-amid-concerns-11796955905377.html",
-        "source_name": "Mint",
-        "materiality_max": 87,
-        "newest_source_at": "2026-12-11T02:30:41Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-11T02:38:26Z",
-        "updated_at": "2026-12-11T02:38:26Z",
-        "decay_at": "2026-12-12T14:30:41Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-14T02:38:55Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3793,
-    "live_count": 58,
+    "live_count": 57,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -373549,9 +373547,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 20051,
-    "news_picked_today": 1315,
-    "news_dropped_today": 11487
+    "news_seen_today": 20405,
+    "news_picked_today": 1367,
+    "news_dropped_today": 11765
   },
   "book_momentum": {
     "live_count": 8,
