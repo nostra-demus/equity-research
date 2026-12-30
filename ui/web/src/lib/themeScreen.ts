@@ -163,7 +163,7 @@ const ADDED: Step[] = [
   added('Owners', 'insiders', 'Insiders own', 'of the company', 5, level('≥', '%', (c) => c.insider_own_pct, axis('%', 0, 50, 2.5, [0, 10, 20, 30, 40, 50]), { min: 0 }), percent, { measure: 'The part of its shares that its own management holds' }),
   added('Owners', 'buying', 'Insiders who bought', 'in a year', 1, level('≥', '', (c) => c.insider_trades?.bought ?? null, axis('', 0, 10, 1, [0, 2, 4, 6, 8, 10]), { min: 0, either: undefined }), String,
     { measure: 'Officers and directors who bought its shares for $10,000 or more', source: 'Their own reports to the SEC, which puts them out once a quarter', how: 'Shares they were granted or got for an option do not count. Who sold is shown beside it, and tells less: many sales are planned long before',
-      gap: 'No insider reported anything, or a foreign company, whose insiders can report at home instead' },
+      gap: 'No report by an insider, a purchase without a price or taken back later, or a foreign company, whose insiders can report at home instead' },
     { from: 'trades', show: (c) => (c.insider_trades ? `${c.insider_trades.bought || 'None'} bought${c.insider_trades.sold ? `, ${c.insider_trades.sold} sold` : ''}` : null) }),
   added('Owners', 'funds', 'Funds own', 'of the company', 80, level('≤', '%', (c) => c.institutions_own_pct, axis('%', 0, 100, 5, [0, 25, 50, 75, 100]), { min: 0 }), percent,
     { measure: 'What the funds that report to the SEC hold, those with $100m or more', source: 'The funds’ quarterly reports to the SEC, on the shares in the company’s filing', gap: 'The two counts of its shares do not fit together' }, { sourced: { key: 'owners', field: 'institutions_own_pct' } }),

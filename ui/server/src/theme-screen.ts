@@ -265,7 +265,7 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
       return days.length || old.below_high ? { from: 'finviz', at: days[0] ?? old.below_high!, values, ...(days[0] === days[days.length - 1] ? {} : { read }), ...(old.below_high ? { old } : {}) } : null
     }
     // The insiders of a foreign company can report at home instead, so nobody can say from the SEC's files that none bought.
-    const trades = who.files_10k ? group.map((g) => insiders?.get(marketSymbol(g.ticker))).find(Boolean) : undefined
+    const trades = who.files_10k ? group.map((g) => insiders?.get(g.ticker)).find(Boolean) : undefined
     if (trades) sources.trades = { from: 'insiders', at: trades.end }
     const facts: Facts = {
       ticker: row.ticker, name: row.company, industry, country: who.country, ...(who.american ? { american: true as const } : {}),
