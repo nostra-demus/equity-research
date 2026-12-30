@@ -20,7 +20,7 @@ for (let back = 0; back < 12; back++) {
   const date = day(back)
   const rows = Array.from({ length: 2_500 }, (_, n) => row(date, n))
   if (back === 9) rows[1_200] = row(date, 1_200, { country: 'United Arab Emirates', note: 'names "EVT-elsewhere" in its text', related: [{ event_id: 'EVT-nested' }] })
-  rows.push(JSON.stringify({ kind: 'cycle_summary', ts: `${date}T01:00:00Z` }), '{ broken')
+  rows.push(JSON.stringify({ kind: 'cycle_summary', ts: `${date}T01:00:00Z` }), '{ broken', '{"kind":"item","event_id":"EVT-\\u12zz","headline":"a damaged id"}')
   fs.writeFileSync(path.join(inbox, `${date}_firehose.ndjson`), rows.join('\n') + '\n')
 }
 

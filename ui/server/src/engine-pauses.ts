@@ -38,18 +38,20 @@ setInterval(() => {
   asked = true
   const sample = { at: now, gap, frames: [['a call to the system that had not come back', '']] }
   samples.push(sample); write()
-  const session = new Session(), files = new Map()
-  session.connectToMainThread()
-  session.on('Debugger.scriptParsed', ({ params }) => { files.set(params.scriptId, params.url) })
-  session.once('Debugger.paused', ({ params }) => {
-    session.post('Debugger.resume', () => session.disconnect())
-    sample.frames = params.callFrames.map((f) => [f.functionName, files.get(f.location.scriptId) || ''])
-    parentPort.postMessage(sample)
-    write()
-    asked = false
-  })
-  session.post('Debugger.enable')
-  session.post('Debugger.pause')
+  try {
+    const session = new Session(), files = new Map()
+    session.connectToMainThread()
+    session.on('Debugger.scriptParsed', ({ params }) => { files.set(params.scriptId, params.url) })
+    session.once('Debugger.paused', ({ params }) => {
+      session.post('Debugger.resume', () => session.disconnect())
+      sample.frames = params.callFrames.map((f) => [f.functionName, files.get(f.location.scriptId) || ''])
+      parentPort.postMessage(sample)
+      write()
+      asked = false
+    })
+    session.post('Debugger.enable')
+    session.post('Debugger.pause')
+  } catch { asked = false } // this one goes without its place, the next is asked again
 }, 200)
 `
 type Sample = { at: number; gap: number; frames: [string, string][] }

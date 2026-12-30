@@ -199,7 +199,8 @@ function readResolvedShardText(row: { file: string; index: number }, archiveDir:
  *  rows, and parsing and hydrating every one of them held the thread that answers every page for seconds. */
 function namesEvent(line: string, ids: ReadonlySet<string>): boolean {
   for (const [, id] of line.matchAll(/"event_id"\s*:\s*("(?:[^"\\]|\\.)*")/g)) {
-    if (ids.has(id.includes('\\') ? JSON.parse(id) : id.slice(1, -1))) return true
+    try { if (ids.has(id.includes('\\') ? JSON.parse(id) : id.slice(1, -1))) return true }
+    catch { return true } // a damaged line: whoever parses it whole decides, as for any other
   }
   return false
 }
