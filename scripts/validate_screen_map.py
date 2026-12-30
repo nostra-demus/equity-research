@@ -14,7 +14,8 @@ Rules it enforces (frameworks/screener/THEME_BOARD.md section 11 states them for
   5. A narrowed row (`where`) names the industries it narrows.
   6. One ticker is one company: the same name everywhere in the file.
   7. Supplier groups of a theme have different names.
-  8. `covers` and `not` belong to whole industries. A company left out of a row is not picked by hand in it.
+  8. `covers` belongs to whole industries. A company in a row's `not` is not picked by hand in it: a pairing that was
+     looked at and taken out does not come back unnoticed.
   9. A `link` names a page somebody opened: https, no data provider's quote page, opened no later than today and not
      before it was published. It says what the page does not show, and no word that claims more than a page can.
  10. A company picked by hand on the gaining and on the losing side of one theme has a `link` in every one of those
@@ -127,7 +128,7 @@ def stats_lines(screen_map: dict) -> list[str]:
         f"rows: {n['rows']}, and {n['suppliers']} supplier groups",
         f"with whole industries: {n['whole']} (all of the industry fits {n['all']}, some of it {n['some']}, not decided {n['undecided']})",
         f"picked by hand: {n['picked']} entries, {n['companies']} companies (shown on a page {n['shown']}, partly {n['partly']}, not checked {n['unchecked']})",
-        f"left out of an industry: {n['left_out']}",
+        f"left out with a reason: {n['left_out']}",
         f"picked on both sides of a theme without a page in every row: {n['both_sides']}",
     ]
 
@@ -170,7 +171,8 @@ def validate_map(screen_map, board, schema=None, today: str | None = None) -> li
                 errors.append(f"{where} has companies and also says none are listed")
             if "where" in group and "industries" not in group:
                 errors.append(f"{where} narrows industries it does not name")
-            errors += [f"{where} has `{key}` and no industries" for key in ("covers", "not") if key in group and "industries" not in group]
+            if "covers" in group and "industries" not in group:
+                errors.append(f"{where} has `covers` and no industries")
             tickers = [company["ticker"] for company in group.get("companies", [])]
             left_out = [company["ticker"] for company in group.get("not", [])]
             errors += [f"{where} lists {ticker} twice" for ticker in repeated(tickers)]
@@ -250,7 +252,7 @@ def selftest() -> int:
 
     expect("covers nothing", lambda t: t[0]["suppliers"][0].update({"covers": "all"}), "has `covers` and no industries")
     expect("covers a word of its own", lambda t: t[0]["rows"][1].update({"covers": "most"}), "'most' not in enum")
-    expect("leaves out of nothing", lambda t: t[0]["suppliers"][0].update({"not": [{"ticker": "SCCO", "name": "Southern Copper", "why": "x"}]}), "has `not` and no industries")
+    expect("taken out and picked again", lambda t: t[0]["suppliers"][0].update({"not": [{"ticker": "FCX", "name": "Freeport", "why": "x"}]}), "lists FCX and leaves it out")
     left_out("left out and picked", lambda l: l.append({"ticker": "ETN", "name": "Eaton", "why": "x"}), "lists ETN and leaves it out")
     left_out("left out twice", lambda l: l.append(copy.deepcopy(l[0])), "leaves HUBB out twice")
     left_out("left out without a reason", lambda l: l[0].pop("why"), "missing required property 'why'")
@@ -287,6 +289,7 @@ def selftest() -> int:
 
     passes("both sides with a page each", audited, lambda t: both(t, link={**page, "verdict": "partly", "published": None}))
     passes("both sides in a map nobody checked yet", good, both)
+    passes("left out of a row with no industries", audited, lambda t: t[0]["suppliers"][0].update({"not": [{"ticker": "SCCO", "name": "Southern Copper", "why": "x"}]}))
     passes("a gap that says not proven", audited, lambda t: t[0]["rows"][0]["companies"][0]["link"].update({"gap": "Not proven: that the orders are profitable."}))
     counted = stats(audited)
     wanted = {"rows": 3, "suppliers": 1, "whole": 2, "all": 1, "some": 1, "undecided": 0, "picked": 3, "companies": 3, "shown": 1, "partly": 0, "unchecked": 2, "left_out": 1, "both_sides": 0}

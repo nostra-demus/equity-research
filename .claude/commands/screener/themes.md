@@ -105,7 +105,7 @@ Then bring the company map along (THEME_BOARD.md §11). Copy `screener/themes/sc
 python3 scripts/validate_screen_map.py "<SCRATCH>/screen_map.candidate.json" --board "<SCRATCH>/theme_board.candidate.json" --stats
 ```
 
-Every row you add or reword gets the checks of THEME_BOARD.md §11 in this same run: `covers` on whole industries, `not` with a reason for the companies that do not belong, and for each company picked by hand a `link` to a page that a second agent opened, with what the page does not show. A company without such a page has no `link`, and the screen calls it "Not checked". Never write a link from memory, and never open Finviz.
+Every row you add or reword gets the checks of THEME_BOARD.md §11 in this same run: `covers` on whole industries, `not` with a reason for the companies that do not belong, and for each company picked by hand a `link` to a page that a second agent opened, with what the page does not show. Keep the `not` lines that are there: each is a company that was looked at and taken out. A company without such a page has no `link`, and the screen calls it "Not checked". Never write a link from memory, and never open Finviz.
 
 Only when both validators print `OK`:
 

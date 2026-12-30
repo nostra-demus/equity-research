@@ -82,7 +82,7 @@
                 "not": {
                   "type": "array",
                   "minItems": 1,
-                  "description": "Companies the industries above would bring in that do not belong here, with the reason.",
+                  "description": "Companies that do not belong here, with the reason: the industries above would bring them in, or somebody looked and took them out.",
                   "items": {
                     "$ref": "#/$defs/left_out"
                   }
@@ -184,7 +184,7 @@
                 "not": {
                   "type": "array",
                   "minItems": 1,
-                  "description": "Companies the industries above would bring in that do not belong here, with the reason.",
+                  "description": "Companies that do not belong here, with the reason: the industries above would bring them in, or somebody looked and took them out.",
                   "items": {
                     "$ref": "#/$defs/left_out"
                   }
