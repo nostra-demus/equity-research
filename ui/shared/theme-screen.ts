@@ -60,9 +60,10 @@ export const officialFor = (key: Sourced): SourceId => (key === 'owners' ? 'fund
 /** Numbers for the filters a reader can add to the framework's own. */
 export const MORE_IDS = ['operating_margin', 'profit_forecast', 'debt', 'cash_yield', 'dividend', 'short', 'target', 'below_high'] as const
 export type MoreId = typeof MORE_IDS[number]
-/** They have one source: Finviz, the exchange of a home market, or a yearly report. `at`: the oldest read. `read`: the day of each number,
+/** They have one source: Finviz, a filing, the exchange of a home market, or a yearly report. `by`: another one for a number that has
+ *  its own. `at`: the oldest read. `read`: the day of each number,
  *  where they were not all read together. `old`: the day of a number that was read too long ago to be used, and is left out. */
-export interface ScreenMore { from: SourceId; at: string; values: Partial<Record<MoreId, number>>; read?: Partial<Record<MoreId, string>>; old?: Partial<Record<MoreId, string>> }
+export interface ScreenMore { from: SourceId; by?: Partial<Record<MoreId, SourceId>>; at: string; values: Partial<Record<MoreId, number>>; read?: Partial<Record<MoreId, string>>; old?: Partial<Record<MoreId, string>> }
 /** The source behind `other`. */
 export const otherSource = (key: Sourced, from: SourceId): SourceId => (from === 'finviz' ? officialFor(key) : 'finviz')
 
@@ -181,7 +182,7 @@ const isSource = (v: unknown): v is ScreenSource => {
 
 const isMore = (v: unknown): v is ScreenMore => {
   const m = v as ScreenMore | null
-  return !!m && SOURCE_IDS.includes(m.from) && text(m.at) && !!m.values && typeof m.values === 'object' && Object.entries(m.values).every(([k, n]) => (MORE_IDS as readonly string[]).includes(k) && typeof n === 'number' && Number.isFinite(n))
+  return !!m && SOURCE_IDS.includes(m.from) && Object.values(m.by ?? {}).every((from) => SOURCE_IDS.includes(from)) && text(m.at) && !!m.values && typeof m.values === 'object' && Object.entries(m.values).every(([k, n]) => (MORE_IDS as readonly string[]).includes(k) && typeof n === 'number' && Number.isFinite(n))
     && [m.read, m.old].every((days) => days === undefined || !!days && typeof days === 'object' && Object.values(days).every(text))
 }
 const isNewsRead = (v: unknown): v is ScreenNewsRead => {

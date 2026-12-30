@@ -245,8 +245,9 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
         if (book.debt !== undefined && book.equity && book.equity > 0) put('debt', book.debt / book.equity, book.end, 2)
         if (full) put('cash_yield', yielded(full.free_cash), full.end)
       }
+      if (line?.high && recentClose(line, now)) put('below_high', (1 - line.last[1] / line.high[1]) * 100, line.last[0])
       const days = Object.values(read).sort()
-      return days.length ? { from: 'filing', at: days[0], values, ...(days[0] === days[days.length - 1] ? {} : { read }) } : null
+      return days.length ? { from: 'filing', at: days[0], values, ...(days[0] === days[days.length - 1] ? {} : { read }), ...(values.below_high === undefined ? {} : { by: { below_high: 'closes' } }) } : null
     }
     // For the filters a reader can add. A bank's debt is its stock in trade and its cash flow is its customers' money,
     // so neither says anything there. Finviz leaves a price to cash flow empty where the company spends more than it earns.
@@ -455,7 +456,7 @@ const NEWS_ROW: Record<ScreenNewsRead['state'], Pick<SourceStatusRow, 'state' | 
 const newsRow = (news: ScreenNewsRead): SourceStatusRow => ({ id: 'news', name: 'Company news (our own news archive)', ...NEWS_ROW[news.state], ...(news.newest ? { data_as_of: news.newest } : {}) })
 /** What it alone had. Said in the list, so that nobody takes a filter without numbers for one that found nothing. */
 const FINVIZ_ROW: SourceStatusRow = { id: 'finviz', name: 'Finviz', url: barsPrograms('finviz.com')!, state: 'not_used',
-  reason: 'Its rules bar programs, so nothing is asked there. Forecasts for next year, price targets, short interest, insider holdings and the distance from the high have no other source here yet.' }
+  reason: 'Its rules bar programs, so nothing is asked there. Forecasts for next year, price targets, short interest and insider holdings have no other source here yet.' }
 
 export function registerThemeScreen(app: FastifyInstance, deps: {
   universe: () => Promise<ScreenUniverse>
