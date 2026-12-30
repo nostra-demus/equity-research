@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T07:33:16Z",
+  "generated_at": "2026-12-30T09:00:52Z",
   "inbox": [
     {
       "inbox_id": "INB-20261230-048",
@@ -95,6 +95,354 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-438",
+      "headline": "SK Hynix Plans to Spend $7 Billion on ASML Chipmaking Gear",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-30/sk-hynix-plans-to-spend-7-billion-on-asml-chipmaking-gear",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T08:21:41Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "SK Hynix plans to spend $7 billion on ASML chipmaking equipment, a large capacity commitment that is positive demand for ASML.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SK Hynix plans to spend $7 billion on ASML chipmaking equipment, a large capacity commitment that is positive demand for ASML.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SK hynix",
+          "ticker": "000660",
+          "listing_country": "KR"
+        },
+        {
+          "name": "ASML",
+          "ticker": "ASML",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-405",
+      "headline": "Reckitt Settles Most Baby Formula Claims for Up to $425 Million",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-30/reckitt-settles-most-baby-formula-claims-for-up-to-425-million",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T08:16:10Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Reckitt is settling baby formula claims for up to $425 million, a significant financial impact and legal liability resolution.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Reckitt is settling baby formula claims for up to $425 million, a significant financial impact and legal liability resolution.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Reckitt",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-398",
+      "headline": "Tanker at Aramco refinery struck by projectile, UKMTO says",
+      "headline_en": null,
+      "url": "https://www.thenationalnews.com/news/mena/2026/12/30/tanker-at-aramco-refinery-struck-by-projectile-ukmto-says/",
+      "source_name": "The National — All News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T08:09:45Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "A projectile strike on an Aramco refinery represents a major operational and security risk to critical energy infrastructure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "A projectile strike on an Aramco refinery represents a major operational and security risk to critical energy infrastructure.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Saudi Aramco",
+          "ticker": null,
+          "listing_country": "SA"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-394",
+      "headline": "Patanjali Foods share price tanks 23% in sharp, sudden fall - This is the next major trigger",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/patanjali-foods-share-price-sharp-fall-key-trigger-next-buyback-board-meeting-date-terms-2026-returns-20062689.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T08:02:07Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Patanjali Foods shares dropped 23% in a sudden move, indicating a significant market reaction to company-specific news or concerns.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Patanjali Foods shares dropped 23% in a sudden move, indicating a significant market reaction to company-specific news or concerns.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Patanjali Foods",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-399",
+      "headline": "Honasa Consumer To Acquire 26% Additional Stake In Fang Oral For ₹85 Crore, Expands Premium Personal Care Portfolio",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/honasa-consumer-to-acquire-26-additional-stake-in-fang-oral-for-85-crore-expands-premium-personal-care-portfolio",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T07:38:57Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Honasa Consumer is acquiring an additional 26% stake in Fang Oral for ₹85 crore to expand its portfolio.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Honasa Consumer is acquiring an additional 26% stake in Fang Oral for ₹85 crore to expand its portfolio.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Honasa Consumer",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-385",
+      "headline": "Reckitt: Mead Johnson To Pay Up To $425 Mln To Resolve More Than 15,000 Claims Under NEC Litigation",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/reckitt-mead-johnson-pay-425-mln-resolve-more-15000-claims-under-nec-litigation",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T07:37:22Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Mead Johnson (Reckitt) agrees to pay up to $425 million to resolve over 15,000 NEC litigation claims.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Mead Johnson (Reckitt) agrees to pay up to $425 million to resolve over 15,000 NEC litigation claims.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 82,
+      "rank_factors": {
+        "materiality": 82,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 3,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Reckitt Benckiser Group plc",
+          "ticker": "RKT",
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-379",
+      "headline": "Vedanta Sets Sights On $50 Billion Revenue & $20 Billion Profit, Unveils Mega Expansion Across 10 Businesses",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/vedanta-sets-sights-on-50-billion-revenue-20-billion-profit-unveils-mega-expansion-across-10-businesses",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T06:59:35Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Vedanta has announced ambitious revenue and profit targets ($50B revenue, $20B profit) and a mega expansion across 10 businesses, indicating significant future investment and growth.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Vedanta has announced ambitious revenue and profit targets ($50B revenue, $20B profit) and a mega expansion across 10 businesses, indicating significant future investment and growth.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Vedanta",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -808,6 +1156,99 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261230-420",
+      "headline": "VPOWER GROUP (01608): INSIDE INFORMATION - WITHDRAWAL OF WINDING-UP PETITIONS",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123000285.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-30T08:31:00Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Inside-information filing reports withdrawal of winding-up petitions against VPower, which lowers near-term risk of court-ordered liquidation; the headline gives no amounts or court dates.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Inside-information filing reports withdrawal of winding-up petitions against VPower, which lowers near-term risk of court-ordered liquidation; the headline gives no amounts or court dates.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress",
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "VPower Group",
+          "ticker": "01608",
+          "listing_country": "HK"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-363",
+      "headline": "Kuba: „Wir werden weitermachen“ – Trump begründet Militärschlag mit Kampf gegen den Kommunismus",
+      "headline_en": "Cuba: \"We will continue\" – Trump justifies military strike with fight against communism",
+      "url": "https://www.handelsblatt.com/politik/international/kuba-militaerschlag-diente-laut-trump-dem-kampf-gegen-den-kommunismus/100281032.html",
+      "source_name": "Handelsblatt",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T07:43:35Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "A US military strike on Cuba represents a major geopolitical escalation.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "A US military strike on Cuba represents a major geopolitical escalation.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261230-295",
       "headline": "Rs 11,740 cr F&O shocker! Cupid crashes 23% to record its worst day since listing. What lies ahead?",
       "headline_en": null,
@@ -901,6 +1342,56 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-421",
+      "headline": "CHINA CINDA (01359): PROPOSED ISSUANCE OF ONSHORE UNDATED CAPITAL BONDS AND NOTICE OF THE 2027 FIRST EXTRAORDINARY SHAREHOLDERS' MEETING",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123000356.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-30T08:30:00Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "China Cinda proposes to issue onshore undated capital bonds (a perpetual-style bond that counts toward capital), subject to a shareholder vote at the 2027 first EGM; the bond size is not given in the headline.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "China Cinda proposes to issue onshore undated capital bonds (a perpetual-style bond that counts toward capital), subject to a shareholder vote at the 2027 first EGM; the bond size is not given in the headline.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 7,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "debt_credit",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "capital_actions",
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "China Cinda Asset Management",
+          "ticker": "01359",
+          "listing_country": "HK"
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1000,6 +1491,60 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-409",
+      "headline": "삼성SDI, 스텔란티스 합작법인 지분 100% 확보",
+      "headline_en": "Samsung SDI secures 100% stake in joint venture with Stellantis",
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=285011",
+      "source_name": "Business Korea — All Articles (CDN)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T08:20:44Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Samsung SDI acquired 100% stake in its joint venture with Stellantis.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "Samsung SDI acquired 100% stake in its joint venture with Stellantis.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Samsung SDI",
+          "ticker": null,
+          "listing_country": "KR"
+        },
+        {
+          "name": "Stellantis",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1443,562 +1988,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-155",
-      "headline": "Oracle borrowing up to $16 billion to buy OpenAI's Jalapeño chips",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/info-tech/oracle-borrowing-up-to-16-billion-to-buy-openais-jalapeno-chips/article71871244.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T04:05:43Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Oracle is borrowing $16 billion to fund a significant commercial purchase of AI chips from OpenAI.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "Oracle is borrowing $16 billion to fund a significant commercial purchase of AI chips from OpenAI.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "debt_credit",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "debt_credit",
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Oracle",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "OpenAI",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-179",
-      "headline": "IRFC GST notice tax demand cut to ₹50,000 from ₹397 crore; stock rises 3%: Buy, sell or hold before Budget 2027?",
-      "headline_en": null,
-      "url": "https://www.livemint.com/market/stock-market-news/irfc-gst-notice-tax-demand-cut-to-rs-50-000-from-rs-397-crore-stock-rises-3-buy-sell-or-hold-before-budget-2027-11798604684174.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T04:32:43Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "IRFC received a significant reduction in a tax demand from 397 crore to 50,000 rupees.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "IRFC received a significant reduction in a tax demand from 397 crore to 50,000 rupees.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Indian Railway Finance Corporation",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-041",
-      "headline": "AdaniConneX bags $65 million more in record investment year from two owners",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/adaniconnex600croreccdfundingadanienterprisesedgeconnex8250crore-11798532483184.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T00:30:16Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "AdaniConneX secured $65 million in additional investment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "AdaniConneX secured $65 million in additional investment.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "AdaniConneX",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-337",
-      "headline": "[TSE]Designation of Securities Under Supervision (Examination): Sun* Inc. and 2 Other Issues",
-      "headline_en": null,
-      "url": "https://www.jpx.co.jp/english/news/1021/20261230-24.html",
-      "source_name": "Japan Exchange Group (JPX) — Market News",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-30T07:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "TSE places Sun* Inc. and 2 other issues under examination, a formal exchange step that can lead to delisting; the headline gives no reason or deadline.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "TSE places Sun* Inc. and 2 other issues under examination, a formal exchange step that can lead to delisting; the headline gives no reason or deadline.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 62,
-      "rank_factors": {
-        "materiality": 62,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 8,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Sun* Inc.",
-          "ticker": null,
-          "listing_country": "JP"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-338",
-      "headline": "[TSE]Designation of Securities Under Supervision (Confirmation):SEIWA CHUO HOLDINGS CORPORATION and 3 Other Issue(s)",
-      "headline_en": null,
-      "url": "https://www.jpx.co.jp/english/news/1021/20261230-23.html",
-      "source_name": "Japan Exchange Group (JPX) — Market News",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-30T07:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "TSE confirms its supervision designation for SEIWA CHUO HOLDINGS and 3 other issues, a step that signals delisting risk; the headline gives no reason or deadline.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "TSE confirms its supervision designation for SEIWA CHUO HOLDINGS and 3 other issues, a step that signals delisting risk; the headline gives no reason or deadline.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 68,
-      "rank_factors": {
-        "materiality": 68,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 2,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SEIWA CHUO HOLDINGS CORPORATION",
-          "ticker": null,
-          "listing_country": "JP"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-200",
-      "headline": "SKY BLUE 11 (01010): EXCHANGE NOTICE - TRADING HALT",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123000299.htm",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-30T05:24:00Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Sky Blue 11 has been placed under a trading halt, signaling a significant operational or regulatory event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "Sky Blue 11 has been placed under a trading halt, signaling a significant operational or regulatory event.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Sky Blue 11",
-          "ticker": "01010",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-152",
-      "headline": "CHINA HUAJUN GP (00377): PROPOSED RIGHTS ISSUE ON THE BASIS OF ONE (1) RIGHTS SHARE FOR EVERY TWO (2) EXISTING SHARES HELD ON THE RECORD DATE ON A NON-UNDERWRITTEN BASIS",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123000205.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-30T04:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "China Huajun Group announced a rights issue on a non-underwritten basis, which is dilutive to existing shareholders.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "China Huajun Group announced a rights issue on a non-underwritten basis, which is dilutive to existing shareholders.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "China Huajun Group",
-          "ticker": "00377",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-085",
-      "headline": "EOS: Change in substantial holding from SOL",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.EOS?key=2924-03179335-2A1719411",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-30T01:38:20Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "A change in substantial holding indicates a shift in ownership structure for Electro Optic Systems.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "A change in substantial holding indicates a shift in ownership structure for Electro Optic Systems.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 6,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Electro Optic Systems",
-          "ticker": null,
-          "listing_country": null
-        },
-        {
-          "name": "Washington H. Soul Pattinson",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-298",
-      "headline": "Naver-Dunamu merger blocked over stablecoin monopoly fears",
-      "headline_en": null,
-      "url": "https://www.koreaherald.com/article/10984366",
-      "source_name": "The Korea Herald — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T06:32:37Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Korean regulators have blocked the Naver–Dunamu merger over fears of a stablecoin monopoly; the headline gives no deal value, so the financial size is unknown.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "Korean regulators have blocked the Naver–Dunamu merger over fears of a stablecoin monopoly; the headline gives no deal value, so the financial size is unknown.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 72,
-      "rank_factors": {
-        "materiality": 72,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna",
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Naver",
-          "ticker": "035420",
-          "listing_country": "KR"
-        },
-        {
-          "name": "Dunamu",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-282",
-      "headline": "Tesla Bans Cybercab Resales Under Threat Of A $50,000 Fine",
-      "headline_en": null,
-      "url": "https://www.carscoops.com/2359696/tesla-cybercab-resale-ban/",
-      "source_name": "Carscoops",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T06:03:15Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Tesla is imposing a $50,000 fine on Cybercab resales, which may impact secondary market liquidity and brand perception.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "Tesla is imposing a $50,000 fine on Cybercab resales, which may impact secondary market liquidity and brand perception.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tesla",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-348",
-      "headline": "Waaree Energies shares drop 3% as firm cancels Rs 3,900 capex for Greenfield Project, but announces these new investments",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/markets/stocks/news/waaree-energies-shares-fall-as-firm-cancels-rs-3900-capex-plans-for-greenfield-project-but-announces-these-new-investments/articleshow/137159571.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T05:34:02Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Waaree Energies cancelled a Rs 3,900 crore capex project while announcing new investments, causing a 3% share price drop.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "Waaree Energies cancelled a Rs 3,900 crore capex project while announcing new investments, causing a 3% share price drop.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Waaree Energies",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -329729,6 +329718,151 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-0e86fc174ccf",
+      "idea_version": "IDEAV-88a99f79c7043be0",
+      "idea_version_started_at": "2026-12-30T08:19:33Z",
+      "ticker": "PATANJALI",
+      "company": "Patanjali Foods Limited",
+      "exchange": "NSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The stock experienced an immediate 23% sell-off following adverse operational triggers impacting revenue and margin expectations.",
+      "why_now": "Live price dislocation following the sharp drop on December 30, 2026, with technical and fundamental pressure extending into near-term sessions.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-fb646b7c32a1"
+      ],
+      "primary_source_event_id": "EVT-fb646b7c32a1",
+      "source_headlines": [
+        "Patanjali Foods share price tanks 23% in sharp, sudden fall - This is the next major trigger"
+      ],
+      "source_headline": "Patanjali Foods share price tanks 23% in sharp, sudden fall - This is the next major trigger",
+      "source_url": "https://www.cnbctv18.com/market/patanjali-foods-share-price-sharp-fall-key-trigger-next-buyback-board-meeting-date-terms-2026-returns-20062689.htm",
+      "source_name": "CNBC-TV18",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-30T08:02:07Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-30T08:19:33Z",
+      "updated_at": "2026-12-30T08:19:33Z",
+      "decay_at": "2026-12-31T20:02:07Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-b15ec693c9c0",
+      "idea_version": "IDEAV-2148e1490aa67860",
+      "idea_version_started_at": "2026-12-30T08:19:33Z",
+      "ticker": "RKT",
+      "company": "Reckitt Benckiser Group plc",
+      "exchange": "LSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Mead Johnson agreed to pay up to $425 million to resolve over 15,000 necrotizing enterocolitis (NEC) claims, removing major legal overhang and potential multi-billion dollar tail risk for parent company Reckitt.",
+      "why_now": "Settlement details were announced on December 30, 2026, creating an immediate catalyst for sentiment recovery and capping litigation liability.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-a2da32d21e7b"
+      ],
+      "primary_source_event_id": "EVT-a2da32d21e7b",
+      "source_headlines": [
+        "Reckitt: Mead Johnson To Pay Up To $425 Mln To Resolve More Than 15,000 Claims Under NEC Litigation"
+      ],
+      "source_headline": "Reckitt: Mead Johnson To Pay Up To $425 Mln To Resolve More Than 15,000 Claims Under NEC Litigation",
+      "source_url": "https://www.nasdaq.com/articles/reckitt-mead-johnson-pay-425-mln-resolve-more-15000-claims-under-nec-litigation",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-30T07:37:22Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-30T08:19:33Z",
+      "updated_at": "2026-12-30T08:19:33Z",
+      "decay_at": "2026-12-31T19:37:22Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-c706c3cfe335",
       "idea_version": "IDEAV-f0265dc8094d3373",
       "idea_version_started_at": "2026-12-30T03:29:28Z",
@@ -336387,79 +336521,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-c27c8a9e0b26",
-      "idea_version": "IDEAV-2787cf4c78a4f09d",
-      "idea_version_started_at": "2026-12-27T08:08:22Z",
-      "ticker": "ELUX-B",
-      "company": "Electrolux",
-      "exchange": null,
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A cyberattack exposing customer credit card details could lead to fines, reputational damage, and loss of customer trust.",
-      "why_now": "The cyberattack and potential exposure of customer data is a current event impacting the company.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 15,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 7,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-ab70a78767da",
-        "EVT-d2a13d1cd31f"
-      ],
-      "primary_source_event_id": "EVT-ab70a78767da",
-      "source_headlines": [
-        "Electrolux cyberattack may have exposed credit card details of 18,000 Australian customers",
-        "Electrolux says cyberattack on Australian online stores may impact 18,000 customers"
-      ],
-      "source_headline": "Electrolux cyberattack may have exposed credit card details of 18,000 Australian customers",
-      "source_url": "https://www.emirates247.com/technology/electrolux-cyberattack-may-have-exposed-credit-card-details-of-18000-australian-customers/9276",
-      "source_name": "Emirates 24|7 — Flash News (general)",
-      "materiality_max": 87,
-      "newest_source_at": "2026-12-27T07:57:18Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-27T08:08:22Z",
-      "updated_at": "2026-12-27T08:08:22Z",
-      "decay_at": "2026-12-28T19:57:18Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-b30b911c186b",
       "idea_version": "IDEAV-6562b618ffb77eb5",
       "idea_version_started_at": "2026-12-28T00:49:31Z",
@@ -336758,9 +336819,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 551,
+    "total_count": 550,
     "shown_count": 497,
-    "hidden_count": 54,
+    "hidden_count": 53,
     "side_counts": {
       "long": {
         "total_count": 277,
@@ -336768,23 +336829,23 @@
         "hidden_count": 27
       },
       "short": {
-        "total_count": 277,
+        "total_count": 276,
         "shown_count": 250,
-        "hidden_count": 27
+        "hidden_count": 26
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 3169,
-      "oldest_retained_at": "2026-12-10T06:18:26Z",
+      "evicted_count": 3170,
+      "oldest_retained_at": "2026-12-10T06:42:58Z",
       "side_counts": {
         "long": {
           "evicted_count": 1976,
           "oldest_retained_at": "2026-12-16T12:08:54Z"
         },
         "short": {
-          "evicted_count": 1197,
-          "oldest_retained_at": "2026-12-10T06:18:26Z"
+          "evicted_count": 1198,
+          "oldest_retained_at": "2026-12-10T06:42:58Z"
         }
       }
     },
@@ -340807,8 +340868,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-28T19:57:18Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-30T08:19:58Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -373725,8 +373786,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3781,
-    "live_count": 60,
+    "surfaced_total": 3783,
+    "live_count": 62,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -373745,9 +373806,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 12411,
-    "news_picked_today": 487,
-    "news_dropped_today": 6596
+    "news_seen_today": 16340,
+    "news_picked_today": 695,
+    "news_dropped_today": 8865
   },
   "book_momentum": {
     "live_count": 8,
