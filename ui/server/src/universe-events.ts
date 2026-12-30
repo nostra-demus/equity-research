@@ -8,8 +8,9 @@ import type { FeedItem } from './news/types'
 import { runDiscoveryInWorker } from './news/ideas/ideas-worker'
 
 /** Bad governance and legal reports of the whole window. `signals` keeps only the newest three of each kind, so an
- *  older bad report behind three newer ones is not in it, and its absence there proves nothing. */
-export type AdverseReports = { bad: ModelEvent[]; unread: boolean }
+ *  older bad report behind three newer ones is not in it, and its absence there proves nothing. `unclear`: a report
+ *  nobody read a direction from, or a mixed one, which has a loser and does not say which company that is. */
+export type AdverseReports = { bad: ModelEvent[]; unclear: boolean }
 const ADVERSE_SIGNALS: SignalId[] = ['governance', 'legal']
 const ADVERSE_KEPT = 3
 export type UniverseEventIndex = { coverage: EventCoverage; companies: Record<string, ModelSignals>; adverse?: Record<string, AdverseReports> }
@@ -111,8 +112,8 @@ export async function readUniverseEvents(root: string, archiveDir: string, nowIS
           if (!reports.some((r) => r.id === report.id || r.url === report.url)) reports.push(report)
           reports.sort((a, b) => b.reported_at.localeCompare(a.reported_at)); reports.splice(3)
           if (!ADVERSE_SIGNALS.includes(signal.id)) continue
-          const adverse = index.adverse![company] ??= { bad: [], unread: false }
-          if (report.direction === 'unknown') adverse.unread = true
+          const adverse = index.adverse![company] ??= { bad: [], unclear: false }
+          if (report.direction === 'unknown' || report.direction === 'mixed') adverse.unclear = true
           if (report.direction !== 'negative' || adverse.bad.some((r) => r.id === report.id || r.url === report.url)) continue
           adverse.bad.push(report)
           adverse.bad.sort((a, b) => b.reported_at.localeCompare(a.reported_at)); adverse.bad.splice(ADVERSE_KEPT)
@@ -153,7 +154,7 @@ export function createUniverseEventsReader(root: string, archiveDir: string,
     const available = !!index && !error && now - Date.parse(index.coverage.checked_at) < 5 * 60_000
       && !!index.coverage.latest_report_at && now - Date.parse(index.coverage.latest_report_at) < 48 * 60 * 60_000
     // For a row this call returned: null wherever its signals are, because the same archive answers both.
-    const adverse = (row: ModelRow) => (row.signals === null || !index?.adverse ? null : index.adverse[universeCompanyKey(row.ticker, row.company)] ?? { bad: [], unread: false })
+    const adverse = (row: ModelRow) => (row.signals === null || !index?.adverse ? null : index.adverse[universeCompanyKey(row.ticker, row.company)] ?? { bad: [], unclear: false })
     return { events: coverage, adverse, rows: rows.map((row) => ({ ...row,
       signals: available && !countryConflicts.has(normTicker(row.ticker)) ? index!.companies[universeCompanyKey(row.ticker, row.company)]
         || (taggedTickers.has(normTicker(row.ticker)) ? null : {}) : null })) }

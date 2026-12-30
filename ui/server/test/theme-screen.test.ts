@@ -26,7 +26,7 @@ const company = (ticker: string, name: string, industry: string, numbers: Number
   ticker, company: name, price: 10, currency: 'USD', retrieved_at: AT, signals: (more.signals === undefined ? {} : more.signals) as ModelRow['signals'],
   adverse: more.signals === null ? null : {
     bad: more.bad ?? filed(more.signals).filter((e) => e.direction === 'negative').sort((a, b) => b.reported_at.localeCompare(a.reported_at)),
-    unread: filed(more.signals).some((e) => e.direction === 'unknown') },
+    unclear: filed(more.signals).some((e) => e.direction === 'unknown' || e.direction === 'mixed') },
   finviz: { overview: { source_url: 'https://finviz.com/', retrieved_at: AT, text: { industry, sector: more.sector ?? 'Technology', country: more.country ?? 'USA' }, numbers: { averageVolume: 1, ...numbers } } },
 })
 /** What the archive reader files as bad governance and legal reports, when the window holds no more than the signals do. */

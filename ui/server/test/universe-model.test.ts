@@ -102,7 +102,11 @@ const legal = await readUniverseEvents('fixture-adverse', '', at, { ...io, scan:
   return { status: 'read' as const, lines: 4, complete: true, next: null }
 } })
 assert.deepEqual(legal.companies[key].legal?.map((r) => r.id), ['c', 'b', 'a'])
-assert.deepEqual([legal.adverse![key].bad.map((r) => r.id), legal.adverse![key].unread], [['fined'], false])
+assert.deepEqual([legal.adverse![key].bad.map((r) => r.id), legal.adverse![key].unclear], [['fined'], false])
+for (const [direction, unclear] of [['unknown', true], ['mixed', true], ['neutral', false], ['positive', false]] as const) {
+  const one = await readUniverseEvents(`fixture-${direction}`, '', at, { ...io, scan: (...args: Parameters<typeof scanDayItems>) => { args[4]?.(law('only', '10', direction)); return { status: 'read' as const, lines: 1, complete: true, next: null } } })
+  assert.deepEqual(one.adverse![key], { bad: [], unclear }, `a ${direction} report ${unclear ? 'never proves' : 'leaves'} a clean record`)
+}
 const adverseReader = createUniverseEventsReader('', '', async () => legal)
 assert.equal(adverseReader([subject], Date.parse(at)).adverse({ ...subject, signals: null }), null, 'an archive nobody read has no answer')
 await new Promise(setImmediate)

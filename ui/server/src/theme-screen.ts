@@ -109,11 +109,11 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null): Ma
       const found = newest(group.flatMap((r) => ids.flatMap((id) => r.signals?.[id] ?? [])))
       return found.length || group.every((r) => r.signals !== null) ? found : null
     }
-    // A report nobody could read a direction from is not a clean record: with no red flag beside it, the answer is
-    // "not known", never "no red flag".
+    // A report whose direction is not known or is mixed is not a clean record: with no red flag beside it, the
+    // answer is "not known", never "no red flag".
     const flags = () => {
       const bad = newest(group.flatMap((r) => r.adverse?.bad ?? []))
-      return bad.length || group.every((r) => r.adverse !== null && !r.adverse.unread) ? bad : null
+      return bad.length || group.every((r) => r.adverse !== null && !r.adverse.unclear) ? bad : null
     }
     const facts: Facts = {
       ticker: row.ticker, name: row.company, industry, country: t('country'), covered: true, market_cap_musd: cap,
