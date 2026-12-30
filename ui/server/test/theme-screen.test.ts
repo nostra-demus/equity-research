@@ -236,7 +236,7 @@ const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => b
       { ...market, version: 2, lines: { AAA: { ...market.lines.AAA, before: ['2025-12-11', 15], ...l } } }).get('AAA')! }
     const f = at(full)
     assert.deepEqual(f.more, { from: 'filing', at: '2025-12-31', values: { operating_margin: 20, debt: 0.75, cash_yield: 4, dividend: 2 }, read: { operating_margin: '2026-09-30', debt: '2026-09-30', cash_yield: '2025-12-31', dividend: '2025-12-31' } })
-    assert.deepEqual([f.debt_to_equity, f.sales_growth_5y_pct, f.price_change_1y_pct, f.sources.price], [0.75, 13.7, 30, { from: 'closes', at: '2026-12-10' }])
+    assert.deepEqual([f.debt_to_equity, f.sales_growth_5y_pct, f.sources.growth5, f.price_change_1y_pct, f.sources.price], [0.75, 13.7, { from: 'filing', at: '2025-12-31' }, 30, { from: 'closes', at: '2026-12-10' }])
     assert.deepEqual(at(full, {}, 'Financial').more?.values, { dividend: 2 }, 'a bank’s debt and cash say nothing')
     assert.deepEqual(at({ ...full, year: { ...full.year, free_cash: -39e6 } }).more?.values.cash_yield, -4, 'more cash out than in is a number too')
     assert.deepEqual(at(full, { last: ['2026-11-09', 19.5] }).sources.size, undefined, 'no close for 50 days is no price'); assert.equal(at(full, { last: ['2026-11-09', 19.5] }).price_change_1y_pct, null)

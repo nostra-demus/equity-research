@@ -3,7 +3,7 @@ import { splitIn } from './sec-market'
 import { createSourceStore, type Source, type SourceDeps } from './source-store'
 
 // What listed companies report about themselves, read from the SEC for the whole market at once. The SEC publishes one
-// free file per line of the accounts and per period ("frames"), so a day costs about 160 requests and never one
+// free file per line of the accounts and per period ("frames"), so a day costs about 165 requests and never one
 // per company. Every figure is the company's own filing, with the day its period ended and a link.
 //
 // Three rules hold for every figure here:
@@ -31,6 +31,8 @@ const DUE = ['DebtCurrent', 'LongTermDebtCurrent', 'ShortTermBorrowings', 'Comme
  *  for the last full year. */
 const CASH = 'NetCashProvidedByUsedInOperatingActivities'
 const CAPEX = ['PaymentsToAcquirePropertyPlantAndEquipment', 'PaymentsToAcquireProductiveAssets'] as const
+/** Software and rights that were built or bought, where the filing shows them apart from plant. */
+const CAPEX_MORE = ['PaymentsToDevelopSoftware', 'PaymentsToAcquireIntangibleAssets'] as const
 const DIVIDENDS = ['PaymentsOfDividendsCommonStock', 'PaymentsOfDividends'] as const
 const GROWTH_YEARS = 5
 
@@ -51,7 +53,7 @@ export interface FilingAccounts {
   shares?: number
   /** Many more or fewer than a quarter before, as after a split. */
   recount?: true
-  /** The last full year: cash from operations less what was paid for plant and equipment, the dividends paid, and its sales
+  /** The last full year: cash from operations less all that was paid for plant, equipment, software and rights, the dividends paid, and its sales
    *  with those of five years before. */
   year?: { end: string; free_cash?: number; dividends?: number; sales?: number; sales_before?: number }
 }
@@ -153,7 +155,7 @@ const newestFact = (flow: Flow) => [...flow.quarters, ...flow.years].reduce<Fact
 
 /** The accounts of one company, all at one period end. `sales` holds one flow for each name the line goes by. */
 export function accountsOf(cik: number, lines: { sales: Flow[]; gross_profit: Flow; net_income: Flow; shares: Flow; equity: Fact[]; debt: Fact[][]
-  operating_income?: Flow; due?: Fact[][]; cash?: Fact[]; capex?: Fact[][]; dividends?: Fact[][]; sales_before?: Fact[][]; cover?: Fact[]; others?: Fact[] }): FilingAccounts | null {
+  operating_income?: Flow; due?: Fact[][]; cash?: Fact[]; capex?: Fact[][]; capex_more?: Fact[][]; dividends?: Fact[][]; sales_before?: Fact[][]; cover?: Fact[]; others?: Fact[] }): FilingAccounts | null {
   const last = [...lines.sales, lines.net_income].flatMap((flow) => newestFact(flow) ?? []).reduce<Fact | null>((best, f) => (!best || f.end > best.end ? f : best), null)
   if (!last) return null
   const end = Date.parse(last.end)
@@ -194,10 +196,13 @@ export function accountsOf(cik: number, lines: { sales: Flow[]; gross_profit: Fl
   if (yearly) {
     const on = (facts: Fact[] | undefined, day = Date.parse(yearly)) => facts?.find((f) => near(f.end, day))?.val
     const first = (sets: Fact[][] | undefined) => sets?.map((s) => on(s)).find((v) => v !== undefined)
-    const cash = on(lines.cash); const paid = first(lines.capex); const dividends = first(lines.dividends)
+    const cash = on(lines.cash); const dividends = first(lines.dividends)
+    // The second name can hold the software already, so it is not added to: the larger of the two is all of it.
+    const [plant, wide] = (lines.capex ?? []).map((s) => on(s)); const apart = (lines.capex_more ?? []).reduce((sum, s) => sum + Math.abs(on(s) ?? 0), 0)
+    const paid = plant === undefined && wide === undefined ? undefined : Math.max(plant === undefined ? 0 : Math.abs(plant) + apart, Math.abs(wide ?? 0))
     // Both years under one name: a wider one can have come in since.
     const pairs = lines.sales.flatMap((f, i) => { const sales = on(f.years); const sales_before = on(lines.sales_before?.[i], Date.parse(yearly) - GROWTH_YEARS * 365.25 * DAY_MS); return sales && sales_before && sales > 0 && sales_before > 0 ? [{ sales, sales_before }] : [] })
-    const full = { ...(cash !== undefined && paid !== undefined ? { free_cash: cash - Math.abs(paid) } : {}), ...(dividends !== undefined ? { dividends: Math.abs(dividends) } : {}), ...pairs.sort((a, b) => b.sales - a.sales)[0] }
+    const full = { ...(cash !== undefined && paid !== undefined ? { free_cash: cash - paid } : {}), ...(dividends !== undefined ? { dividends: Math.abs(dividends) } : {}), ...pairs.sort((a, b) => b.sales - a.sales)[0] }
     if (Object.keys(full).length) accounts.year = { end: yearly, ...full }
   }
   return Object.keys(accounts).length > 2 ? accounts : null
@@ -288,12 +293,13 @@ async function collect(sec: Source, now: number): Promise<FilingFacts> {
   const years = async (tag: string, ago = 0): Promise<(cik: number) => Fact[]> => { const read = await flow(tag, 'USD', 0, FLOW_YEARS, ago); return (cik) => read(cik).years }
   const cash = await years(CASH)
   const capex = []; for (const tag of CAPEX) capex.push(await years(tag))
+  const software = []; for (const tag of CAPEX_MORE) software.push(await years(tag))
   const dividends = []; for (const tag of DIVIDENDS) dividends.push(await years(tag))
   const before5 = []; for (const tag of SALES) before5.push(await years(tag, GROWTH_YEARS))
   const each = <T,>(reads: ((cik: number) => T)[], cik: number) => reads.map((read) => read(cik))
   for (const cik of tickers.keys()) {
     const accounts = accountsOf(cik, { sales: each(sales, cik), gross_profit: gross(cik), net_income: income(cik), shares: shares(cik), equity: equity(cik), debt: each(debt, cik),
-      operating_income: operating(cik), due: each(due, cik), cash: cash(cik), capex: each(capex, cik), dividends: each(dividends, cik), sales_before: each(before5, cik), cover: cover(cik), others: others(cik) })
+      operating_income: operating(cik), due: each(due, cik), cash: cash(cik), capex: each(capex, cik), capex_more: each(software, cik), dividends: each(dividends, cik), sales_before: each(before5, cik), cover: cover(cik), others: others(cik) })
     if (accounts) put(cik, accounts.end, (company) => { company.accounts = accounts })
   }
   return { version: 3, retrieved_at: new Date(now).toISOString(), ...found }

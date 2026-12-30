@@ -223,6 +223,9 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
     // Nobody forecasts it: the year it has reported stands in, and says so.
     const trailing = forward || industry?.startsWith('REIT') ? null
       : (n('PE') ?? 0) > 0 ? { ...r('PE')!, from: 'finviz' as const } : book?.net_income && book.net_income > 0 && size !== null ? { value: round(size * 1e6 / book.net_income, 2), at: book.end, from: 'filing' as const } : null
+    const long = r('sales5Years'); const span = book?.year
+    const five = long ? { ...long, from: 'finviz' as const } : span?.sales && span.sales_before ? { value: ((span.sales / span.sales_before) ** (1 / 5) - 1) * 100, at: span.end, from: 'filing' as const } : null
+    if (five) sources.growth5 = { from: five.from, at: five.at.slice(0, 10) }
     if (forecast ?? trailing) sources.earnings = { from: trailing?.from ?? 'finviz', at: (forecast ?? trailing)!.at.slice(0, 10) }
     /** The same from its own filing. A year's cash and dividends stand against the size of today. More
      *  cash out than in is a number too, below zero. */
@@ -267,7 +270,7 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
       // the market value is not known either, nobody has a P/E, and a loss alone takes no company out.
       loss_making: !industry?.startsWith('REIT') && (forward ? forward < 0 : (n('eps') ?? (size === null ? null : book?.net_income) ?? 0) < 0),
       pe_vs_peers_pct: null, peer_pe: null,
-      sales_growth_pct: take('growth', own(book?.quarter_sales && (book.quarter_sales.now / book.quarter_sales.prior - 1) * 100), r('salesQoQ')), sales_growth_5y_pct: n('sales5Years') ?? (book?.year?.sales && book.year.sales_before ? round(((book.year.sales / book.year.sales_before) ** (1 / 5) - 1) * 100) : null),
+      sales_growth_pct: take('growth', own(book?.quarter_sales && (book.quarter_sales.now / book.quarter_sales.prior - 1) * 100), r('salesQoQ')), sales_growth_5y_pct: five === null ? null : round(five.value),
       order_book: filed?.order_book ?? null, plant: filed?.plant ?? null,
       insider_own_pct: n('insiderOwn'), insider_change_pct: n('insiderTrans'), institutions_own_pct: funds, price_change_1y_pct: change, more: more(),
       in_news: group.some((r) => Object.values(r.signals ?? {}).some((reports) => reports?.length)),

@@ -175,7 +175,7 @@ assert.ok(STEPS.every((s) => s.rule.measure && s.rule.source && s.rule.gap && (s
   assert.equal(margin('filing'), '30% return on capital (to 30 Sept 2026), 40% gross margin'); assert.equal(margin('finviz'), '30% return on capital (to 30 Sept 2026), 40% gross margin (Finviz, read 30 Dec)')
   assert.equal(margin('filing', { agrees: false, other: 52 }), '30% return on capital (to 30 Sept 2026), 40% gross margin (Finviz says 52%)')
   assert.equal(answersFor(two(30, 28, { gross_margin_pct: 40, filing: null, sources: { return: { from: 'finviz', at: '2026-12-30' }, margin: { from: 'filing', at: '2026-09-30' } } }), settings)[0].text, '30% return on capital, 40% gross margin (filing to 30 Sept 2026)')
-  assert.equal(answersFor(co('G', { sales_growth_pct: 14, sales_growth_5y_pct: 6, sources: { growth: { from: 'filing', at: '2026-09-30' } } }), settings)[4].text, 'Latest quarter’s sales +14% on a year ago (to 30 Sept 2026), +6% a year over five')
+  assert.equal(answersFor(co('G', { sales_growth_pct: 14, sales_growth_5y_pct: 6, sources: { growth: { from: 'filing', at: '2026-09-30' }, growth5: { from: 'filing', at: '2025-12-31' } } }), settings)[4].text, 'Latest quarter’s sales +14% on a year ago (to 30 Sept 2026), +6% a year over five to 31 Dec 2025')
   // Finviz in front: its day under the number, and what the filing says beside it.
   const sales = co('S', { sales_rank: 3, industry_size: 9, sales_share_pct: 12, sales_musd: 4000, sources: { sales: { from: 'finviz', at: '2026-12-30', agrees: false, other: 5200 } } })
   assert.deepEqual(answersFor(sales, off())[1], { id: 'monopoly', label: 'Sales rank in industry', verdict: 'pass', text: '#3 of 9 by sales (its filing says $5.2bn a year, not $4.0bn), 12% of the group', source: 'Finviz, read 30 Dec, period not given' })
@@ -292,12 +292,12 @@ assert.ok(STEPS.every((s) => s.rule.measure && s.rule.source && s.rule.gap && (s
   assert.deepEqual(answersFor(co('PAYS', more({ dividend: 3.1 })), paid).filter((a) => a.id === 'dividend').map((a) => [a.text, a.source]), [['3.1%', 'Finviz, read 30 Dec, period not given']])
   // From the SEC: each number with its own period and the day of the price. Only what the newest filing holds opens it.
   const filed = co('CAT', { trailing_pe: 31.4, market_cap_musd: 268_000, sales_growth_5y_pct: 10.1, filing: { end: '2026-09-30', url: 'https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/' },
-    sources: { size: { from: 'closes', at: '2026-12-10' }, earnings: { from: 'filing', at: '2026-09-30' } }, more: { from: 'filing', at: '2025-12-31', values: { operating_margin: 18, dividend: 1.03 }, read: { operating_margin: '2026-09-30', dividend: '2025-12-31' } } })
+    sources: { size: { from: 'closes', at: '2026-12-10' }, earnings: { from: 'filing', at: '2026-09-30' }, growth5: { from: 'filing', at: '2025-12-31' } }, more: { from: 'filing', at: '2025-12-31', values: { operating_margin: 18, dividend: 1.03 }, read: { operating_margin: '2026-09-30', dividend: '2025-12-31' } } })
   const reads = (['size', 'operating_margin', 'dividend', 'growth5'] as const).reduce((s, id) => addStep(s, stepOf(id)), off())
   const told = answersFor(filed, reads)
   assert.equal(told.find((a) => a.id === 'valuation')!.text, '31.4× last year’s earnings (to 30 Sept 2026), at the price of 10 Dec 2026')
   assert.deepEqual((['size', 'operating_margin', 'dividend', 'growth5'] as const).map((id) => { const a = told.find((x) => x.id === id)!; return [a.text, a.source ?? a.link!.label] }),
-    [['$268bn · at the newest price', 'SEC prices, 10 Dec'], ['18% · past 12 months', 'Filing'], ['1% · paid in the year to 31 Dec 2025, at the newest price', 'filing to 31 Dec 2025'], ['+10% · average a year', 'Filing']])
+    [['$268bn · at the newest price', 'SEC prices, 10 Dec'], ['18% · past 12 months', 'Filing'], ['1% · paid in the year to 31 Dec 2025, at the newest price', 'filing to 31 Dec 2025'], ['+10% · five years to 31 Dec 2025, average a year', 'filing to 31 Dec 2025']])
   // Settings of a page from before these filters: they are simply not there yet.
   const old = JSON.parse(JSON.stringify(start)); delete old.flipped; old.off = old.off.filter((id: string) => !STEPS.find((s) => s.id === id)?.group)
   for (const s of STEPS.filter((x) => x.group)) delete old.levels[s.id]

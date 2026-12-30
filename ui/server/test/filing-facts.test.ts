@@ -64,6 +64,8 @@ assert.equal(accountsOf(1, empty), null)
   const all = { ...empty, sales: [caterpillar], operating_income: part(caterpillar, 0.2), cash: day('2025-12-31', 11739), capex: [day('2024-12-31', 1), day('2025-12-31', 4285)], dividends: [[], day('2025-12-31', 2749)], sales_before: [day('2020-12-31', 41748)] }
   const full = accountsOf(18230, all)!
   assert.deepEqual(full.year, { end: '2025-12-31', free_cash: (11739 - 4285) * 1e6, dividends: 2749e6, sales: 67589e6, sales_before: 41748e6 }); assert.equal(Math.round(full.operating_income! / 1e6), Math.round(77773 * 0.2))
+  const paid = (plant: number | null, wide: number | null, ...more: number[]) => accountsOf(1, { ...all, capex: [plant, wide].map((v) => (v === null ? [] : day('2025-12-31', v))), capex_more: more.map((v) => day('2025-12-31', v)) })!.year!.free_cash! / 1e6
+  assert.deepEqual([paid(4000, null, 700, 39), paid(4000, 4800, 700), paid(null, 4800, 700)], [7000, 6939, 6939], 'software and rights are paid for too, and never counted twice')
   assert.equal(accountsOf(1, { ...all, capex: [[], []] })!.year!.free_cash, undefined, 'what was paid for plant is not filed, so it is not nought')
   assert.equal(accountsOf(1, { ...all, sales_before: [] })!.year!.sales, undefined)
   // Two names for the sales: both years come from one of them, also where the wider one is new.
@@ -134,7 +136,7 @@ try {
   assert.deepEqual(value.companies.AAA.accounts, { end: '2026-09-30', url: 'https://www.sec.gov/Archives/edgar/data/10/000000000126000001/0000000001-26-000001-index.htm', quarter_sales: { now: 30, prior: 20 }, equity: 40, shares: 5 }, 'no full year filed, so no yearly figure')
   assert.equal(value.companies.CCC, undefined, 'a quarter with nothing before it says nothing')
   const first = asked.length
-  assert.ok(first <= 160, `a whole market for ${first} requests`)
+  assert.ok(first <= 170, `a whole market for ${first} requests`)
 
   clock += DAY - 1000; await reader.read(); await reader.settled(); assert.equal(asked.length, first, 'not asked again within the day')
   broken = true; clock += 2000; await reader.read(); await reader.settled()
