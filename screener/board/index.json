@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T15:07:31Z",
+  "generated_at": "2026-12-30T15:09:17Z",
   "inbox": [
     {
       "inbox_id": "INB-20261230-706",
@@ -833,6 +833,66 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-753",
+      "headline": "MAS fines CIMB, CGSI, Raffles Family Office for regulatory breaches; penalties total S$5.5 million",
+      "headline_en": null,
+      "url": "https://www.businesstimes.com.sg/companies-markets/mas-fines-cimb-cgsi-raffles-family-office-regulatory-breaches-penalties-total-s5-5-million",
+      "source_name": "The Business Times (Singapore)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T15:01:45Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "The Monetary Authority of Singapore (MAS) fined CIMB, CGS-CIMB Securities and Raffles Family Office a total of S$5.5 million for regulatory breaches.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The Monetary Authority of Singapore (MAS) fined CIMB, CGS-CIMB Securities and Raffles Family Office a total of S$5.5 million for regulatory breaches.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 13,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "litigation_enforcement",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "CIMB Group Holdings",
+          "ticker": null,
+          "listing_country": "MY"
+        },
+        {
+          "name": "CGS-CIMB Securities",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "Raffles Family Office",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1961,49 +2021,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-524",
-      "headline": "Russia Launches Massive Air Strike on Ukraine Ahead of New Year Truce",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-30/russia-launches-massive-air-strike-on-ukraine-ahead-of-new-year-truce",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T10:19:58Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "A massive air strike on Ukraine ahead of a potential truce represents a significant escalation in the ongoing geopolitical conflict.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "A massive air strike on Ukraine ahead of a potential truce represents a significant escalation in the ongoing geopolitical conflict.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 90,
-      "rank_factors": {
-        "materiality": 90,
-        "source_tier": 0,
-        "scope": 9,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "geopolitical",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -373547,9 +373564,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 20405,
-    "news_picked_today": 1367,
-    "news_dropped_today": 11765
+    "news_seen_today": 20429,
+    "news_picked_today": 1371,
+    "news_dropped_today": 11785
   },
   "book_momentum": {
     "live_count": 8,
