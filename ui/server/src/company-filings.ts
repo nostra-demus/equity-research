@@ -47,6 +47,7 @@ async function read(url: string, fetchFn: typeof fetch, signal: AbortSignal): Pr
   // The reader says what it is and gives no contact: the owner's address is not to be sent (2026-12-30).
   const response = await fetchFn(url, { signal, headers: { 'User-Agent': 'Nostra-Research/1.0 (company filings reader)' } })
   if (!response.ok) { await response.body?.cancel(); throw new Error(`The SEC answered HTTP ${response.status}.`) }
+  if (Number(response.headers.get('content-length')) > MAX_BYTES) { await response.body?.cancel(); throw new Error('The SEC file is larger than expected.') }
   const body = Buffer.from(await response.arrayBuffer())
   if (body.length > MAX_BYTES) throw new Error('The SEC file is larger than expected.')
   return body
@@ -67,24 +68,26 @@ export function newestReports(cik: number, raw: unknown): Map<FileType, SecRepor
   return found
 }
 
-const hasBalanceSheet = (html: Buffer): boolean => /total(?:\s|&nbsp;|&#160;|&#xa0;)+assets/i.test(html.toString('utf8').replace(/<[^>]*>/g, ' '))
+const hasBalanceSheet = (html: Buffer): boolean => /total(?:\s|&nbsp;|&#160;|&#xa0;|<[a-z\/][^>]*>)+assets/i.test(html.toString('utf8'))
 
 /** Some annual reports keep their accounts in a separate exhibit 13. Its name, from the filing's own index page. */
 export function annualExhibit(index: string): string | null {
   for (const row of index.split(/<tr\b/i)) {
-    const page = />\s*EX-13(?:\.\d+)?\s*</i.test(row) && /href="[^"]*\/([\w.-]+\.html?)"/i.exec(row)
+    const page = />\s*EX-13(?:\.\d+)?\s*</i.test(row) && /href="(?:[^"]*\/)?([\w.-]+\.html?)"/i.exec(row)
     if (page) return page[1]
   }
   return null
 }
 
-let tickers: { at: number; ciks: Map<string, number> } | null = null
+let tickers: { at: number; ciks: Promise<Map<string, number>> } | null = null // one read, shared by everybody who asks meanwhile
 async function filerNumber(ticker: string, fetchFn: typeof fetch, signal: AbortSignal, now: number): Promise<number | null> {
   if (!tickers || now - tickers.at > TICKERS_KEPT_MS) {
-    const filers = parseTickers(JSON.parse((await read(SEC_TICKERS_URL, fetchFn, signal)).toString('utf8')))
-    tickers = { at: now, ciks: new Map([...filers].flatMap(([cik, rows]) => rows.map((r) => [normTicker(r.ticker), cik] as const))) }
+    const ciks = read(SEC_TICKERS_URL, fetchFn, signal).then((raw) =>
+      new Map([...parseTickers(JSON.parse(raw.toString('utf8')))].flatMap(([cik, rows]) => rows.map((r) => [normTicker(r.ticker), cik] as const))))
+    ciks.catch(() => { tickers = null })
+    tickers = { at: now, ciks }
   }
-  return tickers.ciks.get(normTicker(ticker)) ?? null
+  return (await tickers.ciks).get(normTicker(ticker)) ?? null
 }
 
 async function addReports(folder: string, deps: FilingDeps, now: number): Promise<string[]> {
@@ -127,8 +130,8 @@ async function addReports(folder: string, deps: FilingDeps, now: number): Promis
       const file = path.join(dir, name)
       if (fs.existsSync(file)) continue
       const unfinished = path.join(dir, `.${name}.part`) // whole or not at all: a cut-off report would read as a complete one
-      fs.writeFileSync(unfinished, html)
-      fs.renameSync(unfinished, file)
+      await fs.promises.writeFile(unfinished, html)
+      await fs.promises.rename(unfinished, file)
       added.push(name)
     }
   }

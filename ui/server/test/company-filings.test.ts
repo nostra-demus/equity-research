@@ -23,7 +23,7 @@ async function check(name: string, fn: () => Promise<void> | void) {
 // Month ends counted back from today, because a report's age is measured against today.
 const monthEnd = (back: number) => { const d = new Date(); return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - back + 1, 0)).toISOString().slice(0, 10) }
 const YEAR = monthEnd(11), QUARTER = monthEnd(2)
-const ACCOUNTS = '<html><body><p>Consolidated balance sheet</p><td>Total&#160;assets</td><td>1,234</td></body></html>'
+const ACCOUNTS = '<html><body><p>Consolidated balance sheet</p><td><b>Total</b>&#160;<b>assets</b></td><td>1,234</td></body></html>'
 const COVER = '<html><body><p>The accounts are in our annual report to shareholders, exhibit 13.</p></body></html>'
 const row = (form: string, period: string, n: number, page = `acme-${n}.htm`) => ({ form, period, filed: period, accession: `0000000007-26-${String(n).padStart(6, '0')}`, page })
 type Row = ReturnType<typeof row>
@@ -125,6 +125,7 @@ await check('a report whose accounts cannot be found is not passed off as one', 
   const only = filer([row('10-K', YEAR, 5), row('10-Q', QUARTER, 2)])
   assert.deepEqual(await c.run({ filer: only, pages: { 'acme-5.htm': COVER, 'acme-2.htm': COVER, '0000000007-26-000005-index.htm': '<tr><td>EX-21</td></tr>' } }), [])
   assert.equal(annualExhibit('<tr><td>EX-13</td><td>paper only</td></tr>'), null)
+  assert.equal(annualExhibit('<tr><td><a href="ex13.htm">ex13.htm</a></td><td>EX-13</td></tr>'), 'ex13.htm', 'a link with no folder in front is one too')
 })
 
 await check('the newest report counts, an amendment does not, and a strange file name is never asked for', () => {
