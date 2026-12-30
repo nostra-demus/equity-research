@@ -7,7 +7,7 @@ import type { FinvizData } from '../../shared/finviz-data'
 import type { ModelEvent, ModelRow, SignalId } from '../../shared/universe-model'
 import type { WindowNews } from './universe-events'
 import type { InvestorTheme } from '../../shared/theme-board'
-import type { ScreenCompany, ScreenGroup, ScreenNews, ScreenSide, ThemeScreenRead } from '../../shared/theme-screen'
+import type { ScreenCompany, ScreenGroup, ScreenNews, ScreenSide, ScreenSource, Sourced, ThemeScreenRead } from '../../shared/theme-screen'
 
 // The company screen of a theme. The board says which sectors gain and lose; the map (screen_map.json, checked
 // by scripts/validate_screen_map.py) says which listed companies sit in each of those rows and who supplies
@@ -65,13 +65,35 @@ export interface ScreenUniverse { rows: ScreenRow[]; news_days: number | null; f
 type Facts = Omit<ScreenCompany, 'groups' | 'named' | 'ai_undercut'> & { debt_to_equity: number | null; net_margin_pct: number | null; price_to_sales: number | null }
 
 /** One field of a company, from the newest table that carries it. */
-function field(finviz: FinvizData | undefined, kind: 'numbers' | 'text', key: string): number | string | null {
+function field(finviz: FinvizData | undefined, kind: 'numbers' | 'text', key: string): number | string | null { return found(finviz, kind, key)?.value ?? null }
+function found(finviz: FinvizData | undefined, kind: 'numbers' | 'text', key: string): { at: string; value: number | string | null } | null {
   let best: { at: string; value: number | string | null } | null = null
   for (const view of Object.values(finviz ?? {})) {
     if (!view || !Object.hasOwn(view[kind], key)) continue
     if (!best || view.retrieved_at > best.at) best = { at: view.retrieved_at, value: view[kind][key] }
   }
-  return best?.value ?? null
+  return best
+}
+
+/** Results are out about forty days after a quarter ends. From here on Finviz can hold a newer quarter than the last
+ *  filing, so the two say different things without either being wrong. */
+const FRESH_FILING_MS = 115 * 86_400_000
+/** How far two sources may be apart and still say the same: points for a percentage, a share of it for an amount. */
+const APART = { size: 0.15, return: 5, margin: 5, sales: 0.15, growth: 3 } as const
+type Read = { value: number; at: string }
+/** One number from two sources. The company's own filing goes first; `lead` names the other one where every company
+ *  of a list must be measured the same way. The other fills in when the first has nothing. */
+function settle(key: keyof typeof APART, filing: Read | null, finviz: Read | null, fresh: boolean, lead: ScreenSource['from'] = 'filing'): { value: number | null; source?: ScreenSource } {
+  const first = finviz && (!filing || !fresh || lead === 'finviz') ? 'finviz' : 'filing'
+  const [used, other] = first === 'finviz' ? [finviz, filing] : [filing, finviz]
+  if (!used) return { value: null }
+  const source: ScreenSource = { from: first, at: used.at.slice(0, 10) }
+  if (other && fresh) {
+    const gap = Math.abs(other.value - used.value)
+    source.agrees = (key === 'size' || key === 'sales' ? gap / Math.abs(used.value) : gap) <= APART[key]
+    source.other = round(other.value)
+  }
+  return { value: used.value, source }
 }
 const round = (v: number, places = 1) => { const f = 10 ** places; return Math.round(v * f) / f }
 function middle(values: number[]): number | null {
@@ -82,7 +104,7 @@ function middle(values: number[]): number | null {
 
 /** The measured facts for every covered company. Industry rank and the peers' middle P/E need the whole list,
  *  so they are worked out here once and not per theme. */
-export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null): Map<string, Facts> {
+export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now = Date.now()): Map<string, Facts> {
   // Two share classes of one company (GOOG and GOOGL) are one company. The more traded line stands for both,
   // and either ticker finds it.
   const issuers = new Map<string, ScreenRow[]>()
@@ -98,7 +120,27 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null): Ma
     const t = (key: string) => { const v = field(row.finviz, 'text', key); return typeof v === 'string' && v.trim() ? v.trim() : null }
     const industry = t('industry')
     const financial = t('sector') === 'Financial'
+    const r = (key: string): Read | null => { const v = found(row.finviz, 'numbers', key); return typeof v?.value === 'number' ? { value: v.value, at: v.at } : null }
     const cap = n('marketCap'); const ps = n('PS')
+    // The company's own accounts, filed under whichever of its tickers the SEC lists.
+    const filed = [row, ...group].map((x) => filings?.companies[x.ticker]).find((x) => x?.accounts || x?.order_book || x?.plant)
+    const book = filed?.accounts
+    const fresh = !!book && now - Date.parse(book.end) < FRESH_FILING_MS
+    const own = (value: number | null | undefined): Read | null => (book && value !== null && value !== undefined && Number.isFinite(value) ? { value, at: book.end } : null)
+    const of = (part: number | undefined, whole: number | undefined) => (part !== undefined && whole !== undefined && whole > 0 ? part / whole * 100 : null)
+    // The same two sums Finviz makes: a year's profit on equity, or on equity and long-term debt together.
+    const invested = financial ? book?.equity : book?.equity !== undefined && book.long_term_debt !== undefined ? book.equity + book.long_term_debt : undefined
+    const sources: Facts['sources'] = {}
+    const take = (key: Sourced & keyof typeof APART, filing: Read | null, finviz: Read | null, lead?: ScreenSource['from']) => {
+      const { value, source } = settle(key, filing, finviz, fresh, lead)
+      if (source) sources[key] = source
+      return value === null ? null : key === 'size' || key === 'sales' ? value : round(value)
+    }
+    const price = n('price')
+    // An average share count says little about a foreign company, whose US share can stand for several of its own.
+    const size = take('size', own(t('country') === 'USA' && price !== null && book?.shares ? price * book.shares / 1e6 : null), r('marketCap'), 'finviz')
+    // A rank needs one measure for the whole industry. Banks file their sales after interest, Finviz counts it all.
+    const sales = take('sales', own(book?.sales && book.sales / 1e6), cap !== null && ps !== null && ps > 0 ? { value: cap / ps, at: r('PS')!.at } : null, 'finviz')
     // A property trust writes down buildings that keep their value, so its P/E says little. No P/E is shown.
     const forward = industry?.startsWith('REIT') ? null : n('forwardPE')
     // News is filed under one ticker, so a report about the company can sit under any of its share classes. With
@@ -123,22 +165,30 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null): Ma
       const sides = newest(group.flatMap((r) => r.window?.outlook ?? [])).filter((n) => !shown.some((s) => s.direction === n.direction))
       return [...shown, ...sides].sort((a, b) => b.reported_at.localeCompare(a.reported_at))
     }
+    const forecast = forward !== null && forward > 0 ? r('forwardPE') : null
+    // Nobody forecasts it: the year it has reported stands in, and says so.
+    const trailing = forward || industry?.startsWith('REIT') ? null
+      : (n('PE') ?? 0) > 0 ? { ...r('PE')!, from: 'finviz' as const } : book?.net_income && book.net_income > 0 && cap ? { value: round(cap * 1e6 / book.net_income, 2), at: book.end, from: 'filing' as const } : null
+    if (forecast ?? trailing) sources.earnings = { from: trailing?.from ?? 'finviz', at: (forecast ?? trailing)!.at.slice(0, 10) }
+    for (const [key, field] of [['owners', 'instOwn'], ['price', 'perf52w']] as const) { const only = r(field); if (only) sources[key] = { from: 'finviz', at: only.at.slice(0, 10) } }
     const facts: Facts = {
-      ticker: row.ticker, name: row.company, industry, country: t('country'), exchange: t('exchange'), index: t('index'), covered: true, market_cap_musd: cap,
-      return_pct: financial ? n('roe') : n('roi'), return_basis: financial ? 'equity' as const : 'capital' as const, gross_margin_pct: n('grossMargin'),
+      ticker: row.ticker, name: row.company, industry, country: t('country'),
+      // The SEC writes plain "NYSE" for its smaller sister markets too, so it only stands in.
+      exchange: t('exchange') ?? filed?.exchange ?? null, index: t('index'), covered: true, sources, filing: book ? { end: book.end, url: book.url } : null, market_cap_musd: size, sales_musd: sales === null ? null : round(sales, 0),
+      return_pct: take('return', own(of(book?.net_income, invested)), r(financial ? 'roe' : 'roi')), return_basis: financial ? 'equity' as const : 'capital' as const, gross_margin_pct: take('margin', own(of(book?.gross_profit, book?.sales)), r('grossMargin')),
       sales_rank: null, sales_share_pct: null, industry_size: null,
-      forward_pe: forward !== null && forward > 0 ? forward : null,
+      forward_pe: forecast?.value ?? null, trailing_pe: trailing?.value ?? null,
       // A negative forward P/E is a forecast loss, whatever last year earned. Without one, last year's loss decides.
-      loss_making: !industry?.startsWith('REIT') && (forward ? forward < 0 : (n('eps') ?? 0) < 0),
+      loss_making: !industry?.startsWith('REIT') && (forward ? forward < 0 : (n('eps') ?? book?.net_income ?? 0) < 0),
       pe_vs_peers_pct: null, peer_pe: null,
-      sales_growth_pct: n('salesQoQ'), sales_growth_5y_pct: n('sales5Years'),
-      order_book: filings?.companies[row.ticker]?.order_book ?? null, plant: filings?.companies[row.ticker]?.plant ?? null,
+      sales_growth_pct: take('growth', own(book?.quarter_sales && (book.quarter_sales.now / book.quarter_sales.prior - 1) * 100), r('salesQoQ')), sales_growth_5y_pct: n('sales5Years'),
+      order_book: filed?.order_book ?? null, plant: filed?.plant ?? null,
       insider_own_pct: n('insiderOwn'), insider_change_pct: n('insiderTrans'), institutions_own_pct: n('instOwn'), price_change_1y_pct: n('perf52w'),
       contracts: news('contracts'), guidance: outlook(),
       red_flags: flags(), capacity: news('capacity'),
-      debt_to_equity: n('debtEq'), net_margin_pct: n('netMargin'), price_to_sales: ps,
+      debt_to_equity: n('debtEq') ?? (book?.equity && book.equity > 0 && book.long_term_debt !== undefined ? round(book.long_term_debt / book.equity, 2) : null), net_margin_pct: n('netMargin') ?? of(book?.net_income, book?.sales), price_to_sales: ps,
     }
-    return { tickers: group.map((r) => r.ticker), industry, sales: cap !== null && ps !== null && ps > 0 ? cap / ps : null, facts }
+    return { tickers: group.map((r) => r.ticker), industry, sales, facts }
   })
   const industries = new Map<string, typeof base>()
   for (const b of base) if (b.industry) industries.set(b.industry, [...(industries.get(b.industry) ?? []), b])
@@ -227,7 +277,7 @@ export function buildThemeScreen(theme: InvestorTheme, map: ScreenMap, facts: Ma
 }
 const firstWord = (name: string) => plain(name.split(/[\s(]/)[0])
 const isUsListing = (exchange: string | null | undefined) => /^(nasdaq|nyse|amex|cboe)/i.test(exchange ?? '')
-const NOTHING = { market_cap_musd: null, return_pct: null, return_basis: 'capital' as const, gross_margin_pct: null, sales_rank: null, sales_share_pct: null, industry_size: null, forward_pe: null,
+const NOTHING = { sources: {}, filing: null, market_cap_musd: null, sales_musd: null, return_pct: null, return_basis: 'capital' as const, gross_margin_pct: null, sales_rank: null, sales_share_pct: null, industry_size: null, forward_pe: null, trailing_pe: null,
   loss_making: false, pe_vs_peers_pct: null, peer_pe: null, sales_growth_pct: null, sales_growth_5y_pct: null, order_book: null, plant: null, insider_own_pct: null, insider_change_pct: null,
   institutions_own_pct: null, price_change_1y_pct: null, ai_undercut: false, contracts: null, guidance: null, red_flags: null, capacity: null }
 

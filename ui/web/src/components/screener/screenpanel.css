@@ -15,6 +15,9 @@
 .screen__tools { margin-left: auto; display: flex; align-items: center; gap: 2px; }
 .screen__icon { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--text-muted); cursor: pointer; transition: transform var(--dur-fast) var(--ease-out); }
 .screen__reset { padding: 4px 8px; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--accent-bright); font: 500 12px/1.4 var(--font-sans); cursor: pointer; }
+.screen__datebtn { min-height: 24px; padding: 0 9px; border: 1px solid var(--hairline-strong); border-radius: var(--r-pill); background: transparent; color: var(--text); font: 500 12px/1 var(--font-sans); white-space: nowrap; cursor: pointer; }
+.screen__datebtn span { color: var(--text-faint); }
+.screen__datebtn[aria-pressed='true'] { border-color: var(--accent); background: var(--accent-wash); }
 .screen__body { flex: 1; min-height: 0; overflow-y: auto; scrollbar-gutter: stable; }
 
 /* ---------- the funnel ---------- */
@@ -163,6 +166,31 @@ button.screen__tile { cursor: pointer; transition: transform var(--dur-fast) var
 .screen__wait { display: grid; gap: 8px; justify-items: center; padding: 14px 24px; }
 .screen__wait span { height: 26px; border-radius: 5px; background: var(--surface-2); }
 
+/* ---------- the Data view: two sources, one, or none behind each number ---------- */
+.screen__legend { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; padding: 4px 16px 10px; font-size: var(--type-sm); color: var(--text-muted); }
+.screen__legend li { display: flex; align-items: center; gap: 5px; }
+.screen__legend .screen__part, .screen__seg .screen__part { flex: none; width: 10px; height: 10px; }
+.screen__listhead--data .screen__seg button { display: inline-flex; align-items: center; gap: 5px; font-variant-numeric: tabular-nums; }
+.screen__checks { list-style: none; margin: 0; padding: 0 8px 12px; }
+.screen__check { display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: center; gap: 8px; width: 100%; min-height: 31px; padding: 0 8px; border: 0; border-radius: var(--r-md); background: transparent; color: var(--text); font: 550 12.5px/1.2 var(--font-sans); text-align: left; cursor: pointer; }
+.screen__check[aria-pressed='true'] { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--hairline-strong); }
+.screen__parts { display: flex; gap: 2px; height: 16px; }
+.screen__part { display: block; flex: 0 1 0; min-width: 3px; border-radius: 3px; }
+.screen__part--agree { background: var(--accent); }
+.screen__part--one { background: color-mix(in srgb, var(--accent) 36%, var(--surface-1)); }
+.screen__part--differ { background: var(--conv-warn); }
+.screen__part--old { background: color-mix(in srgb, var(--text-faint) 60%, var(--surface-1)); }
+/* the hatch means the same here as at the ends of a funnel bar: no number */
+.screen__part--missing { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--text-faint) 60%, var(--surface-1)) 0 1.5px, var(--surface-2) 1.5px 5px); }
+.screen__listhead--data { flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+.screen__sources li { display: grid; gap: 2px; padding: 8px; border-bottom: 1px solid var(--hairline); font-size: 12.5px; line-height: 1.45; color: var(--text-muted); }
+.screen__sources li:last-child { border-bottom: 0; }
+.screen__sources .screen__coname { color: var(--text); }
+.screen__sources small, .screen__from { font-size: var(--type-sm); font-weight: 400; color: var(--text-faint); }
+.screen__from { white-space: nowrap; }
+.screen__sources b { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text); }
+.screen__sources a { color: var(--accent-bright); text-decoration: none; }
+
 /* ---------- full screen: the funnel beside a table ---------- */
 .screen--full { position: absolute; inset: 0; z-index: 12; width: auto; border-left: 0; }
 .screen--full .screen__head { padding: 16px 18px 12px 20px; border-bottom: 1px solid var(--hairline); }
@@ -170,6 +198,8 @@ button.screen__tile { cursor: pointer; transition: transform var(--dur-fast) var
 .screen--full .screen__body { display: flex; overflow: hidden; }
 .screen--full .screen__left { width: 420px; flex-shrink: 0; overflow-y: auto; padding-top: 12px; border-right: 1px solid var(--hairline); scrollbar-gutter: stable; }
 .screen--full .screen__right { flex: 1; min-width: 0; display: flex; flex-direction: column; background: var(--bg); }
+.screen--full .screen__sources { flex: 1; min-height: 0; overflow-y: auto; padding: 4px 10px 20px; }
+.screen--full .screen__sources li { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 16px; }
 .screen--full .screen__listhead { position: static; flex-shrink: 0; min-height: 52px; padding: 0 18px; border-top: 0; background: transparent; }
 .screen__search { width: 200px; min-height: 30px; padding: 0 12px; border-radius: var(--r-pill); border: 1px solid var(--hairline-strong); background: var(--bg-2); color: var(--text); font: 13px/1 var(--font-sans); }
 .screen__tablewrap { flex: 1; min-height: 0; overflow: auto; container-type: inline-size; }
@@ -195,15 +225,15 @@ button.screen__tile { cursor: pointer; transition: transform var(--dur-fast) var
 .screen__trmore .screen__answers { grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 8px 28px; }
 
 .screen__icon:active, button.screen__tile:active { transform: scale(0.97); }
-.screentab:focus-visible, .screen__icon:focus-visible, .screen__reset:focus-visible, button.screen__name:focus-visible::after, .screen__switch:focus-visible, button.screen__tile:focus-visible, .screen__tickline:focus-visible, .screen__group:focus-visible,
+.screentab:focus-visible, .screen__icon:focus-visible, .screen__reset:focus-visible, .screen__datebtn:focus-visible, .screen__check:focus-visible, .screen__sources a:focus-visible, button.screen__name:focus-visible::after, .screen__switch:focus-visible, button.screen__tile:focus-visible, .screen__tickline:focus-visible, .screen__group:focus-visible,
 .screen__seg button:focus-visible, .screen__cobtn:focus-visible, .screen__search:focus-visible, .screen__table button:focus-visible, .screen__answers a:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: -1px; }
 @media (hover: hover) and (pointer: fine) {
-  .screen__step:not(.screen__step--open) .screen__row:hover, .screen__cobtn:hover, .screen__group:not(:disabled):hover, .screentab:hover { background: var(--surface-2); }
+  .screen__step:not(.screen__step--open) .screen__row:hover, .screen__cobtn:hover, .screen__check:hover, .screen__datebtn:not([aria-pressed='true']):hover, .screen__group:not(:disabled):hover, .screentab:hover { background: var(--surface-2); }
   .screen__level:hover, button.screen__tile:hover { border-color: var(--text-faint); }
   .screen__tickline:hover { background: var(--surface-3); }
   .screen__icon:hover, .screen__reset:hover { background: var(--btn-hover-bg); color: var(--text); }
   .screen__table tbody tr:not(.screen__trmore):hover > *, .screen__table thead button:hover { background: var(--surface-2); }
-  .screen__answers a:hover { text-decoration: underline; }
+  .screen__answers a:hover, .screen__sources a:hover { text-decoration: underline; }
 }
 
 /* A stage with no room for three columns: the panel lies over the theme, and the tab stays in the row. */
