@@ -5,6 +5,7 @@
 // quoted; one read in part, or only through somebody else's report, never wears the plain "Read".
 
 import { factIsDue, lookedAtRows, READING_LABEL, SOURCE_STATUS_LABEL, type BoardCounts, type SourceGroup, type SourceRow, type SourceRowStatus } from '../../lib/themeDesk'
+import { CompanySources } from './CompanySources'
 import { SourceStatusTable } from './SourceStatusTable'
 import { CONSENSUS_COUNTING_NOTE, countsTowardLabel, formatLooseDate, type ThemeBoard } from '../../../../shared/theme-board'
 
@@ -28,7 +29,8 @@ function datesOf(row: SourceRow): string[] {
   ]
 }
 
-export function ThemeSourcesView({ board, groups, counts, refreshCommand }: {
+export function ThemeSourcesView({ swarmId, board, groups, counts, refreshCommand }: {
+  swarmId: string
   board: ThemeBoard
   groups: SourceGroup[]
   counts: BoardCounts
@@ -62,6 +64,7 @@ export function ThemeSourcesView({ board, groups, counts, refreshCommand }: {
         {refreshCommand && <p className="hype__note">To rebuild it from the sources: <code>{refreshCommand}</code></p>}
       </details>
 
+      <CompanySources swarmId={swarmId} title="Company data" />
       {watch && watch.sources.length > 0 && (
         <details className="hype__fold">
           <summary>Looked at, not added ({watch.sources.length})</summary>

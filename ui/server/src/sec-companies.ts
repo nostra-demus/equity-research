@@ -150,6 +150,7 @@ function valid(value: unknown): value is SecCompanies {
 }
 export const createSecCompanies = (file: string, deps: SourceDeps = {}) => createSourceStore<SecCompanies>(file, {
   every: 7 * DAY_MS, retry: 6 * 60 * 60_000, valid, size: (v) => Object.keys(v.filers).length,
+  parts: { list: { name: 'US company list, countries and industries (SEC)', url: PAGE, days: (v) => v.tickers.map(([, cik]) => [String(cik), v.filers[cik]?.filed.replace(/^(\d{4})(\d\d)/, '$1-$2-')]) } },
   collect: async (sec, now, last, keep) => {
     const listed = [...parseTickers(await sec.json(SEC_TICKERS_URL))].flatMap(([cik, all]) => all.flatMap(({ ticker, exchange }) => (exchange && !/^OTC/i.test(exchange) ? [[ticker, cik, exchange] as [string, number, string]] : [])))
     const first = last?.first ?? listed.map(([ticker, cik]): [string, number] => [ticker, cik])

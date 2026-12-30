@@ -60,6 +60,7 @@ try {
   const sec = (await reader.read())!
   assert.deepEqual(asked, ['2025q3', '2025q4', '2026q1', '2026q2', '2026q3']); assert.deepEqual([reader.status().state, reader.status().whole], ['read', true])
   assert.deepEqual([sec.filers[1].name, sec.filers[3].domestic, sec.filers[2]], ['ALPHABET INC.', false, { name: 'EATON CORP PLC', sic: '3590', country: 'IE', domestic: true, filed: '20260505' }], 'what it said last stands')
+  const [told] = reader.rows(); assert.deepEqual([told.state, told.companies, told.data_as_of], ['current', new Set(sec.tickers.map(([, cik]) => cik).filter((cik) => sec.filers[cik])).size, '2026-08-10'], 'listed companies with a report, not share classes, and not every filer')
   assert.equal(sec.filers[9], undefined, 'no report for more than a year'); assert.ok(!sec.tickers.some(([t]) => t === 'TSMOF'), 'not on an exchange')
   { // A new quarter is one file, and one that is not there is told and asked again.
     sets['2026q4'] = [['14', 'NEWCO INC', '1311', 'US', '10-Q', '20261115']]; listed = Object.keys(sets); clock = NOW + 8 * DAY; asked.length = 0; missing = '2026q4'

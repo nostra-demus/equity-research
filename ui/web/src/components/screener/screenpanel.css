@@ -12,6 +12,8 @@
 .screen__head h2 { margin: 0; font-size: 15px; font-weight: var(--type-weight-metric); letter-spacing: -0.1px; white-space: nowrap; }
 .screen__head h2 span { margin-left: 8px; font-weight: 400; color: var(--text-muted); }
 .screen__stopped { margin: 0; padding: 8px 16px; border-bottom: 1px solid var(--hairline); font-size: var(--type-sm); color: var(--text-muted); }
+/* The table is wider than the panel and longer than its half, so it scrolls in its own box. */
+.screen > .hype__fold { flex-shrink: 0; max-height: 55%; margin: 8px 12px; overflow-y: auto; }
 .screen__scope { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--type-sm); color: var(--text-faint); }
 .screen__tools { margin-left: auto; display: flex; align-items: center; gap: 2px; }
 .screen__icon { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--text-muted); cursor: pointer; transition: transform var(--dur-fast) var(--ease-out); }

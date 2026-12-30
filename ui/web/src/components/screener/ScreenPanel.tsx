@@ -14,6 +14,7 @@ import {
   type Picks, type Settings, type SortKey, type Stage, type Step, type StepId, type Verdict,
 } from '../../lib/themeScreen'
 import type { MoreId, ScreenCompany, ScreenGroup, ScreenNews, ScreenNewsRead, ThemeScreenRead } from '../../../../shared/theme-screen'
+import { CompanySources } from './CompanySources'
 import { HYPE_PHASE_LABEL, type InvestorTheme } from '../../../../shared/theme-board'
 import { HypeMiniCurve } from './HypeReadings'
 import { ScreenData } from './ScreenData'
@@ -133,6 +134,7 @@ export function ScreenPanel({ swarmId, theme }: { swarmId: string; theme: Invest
       ) : (
         <div className="screen__wait" role="status" aria-label="Loading the companies">{[100, 82, 70, 58, 46, 38, 30].map((w) => <span key={w} style={{ width: `${w}%` }} />)}</div>
       )}
+      {value?.state !== 'unmapped' && <CompanySources swarmId={swarmId} open />}
     </aside>
   )
 }
@@ -315,6 +317,7 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
         </span>
       </header>
       {data.scope.stopped && (data.scope.listed || data.scope.newest) && <p className="screen__stopped">US share prices come from the SEC’s files and are two to six weeks old.{data.scope.listed ? !!data.scope.listed.carried && ` ${count(data.scope.listed.carried)} US companies are listed, or put in their industry, by Finviz’s last list, because the SEC’s files leave that open.` : ` The list of US companies and their industries is the last one read from Finviz, on ${dayMonth(data.scope.newest!)}.`}</p>}
+      {checking && <CompanySources swarmId={swarmId} />}
       {checking ? here.companies.length ? <ScreenData key={market ?? ''} companies={here.companies} /> : none : <div className="screen__body">
         <div className="screen__left">{funnel}</div>
         <div className="screen__right">

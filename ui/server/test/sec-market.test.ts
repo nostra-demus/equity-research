@@ -9,7 +9,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { CLOSES_PAGE, FUNDS_PAGE, closeFiles, createSecMarket, fundsFile, isSecMarket, secDate, splitIn } from '../src/sec-market'
+import { CLOSES_PAGE, FUNDS_PAGE, closeFiles, createSecMarket, fundsFile, isSecMarket, secDate, splitIn, recentClose } from '../src/sec-market'
 import { zipLines, zipTable } from '../src/zip-lines'
 import { zip } from './zip-file'
 
@@ -112,6 +112,9 @@ try {
   assert.deepEqual([(await reader.read())!.funds!.file, (await reader.read())!.lines.AAPL.last], [value.funds!.file, AAPL.last], 'a fund file that fails costs the prices nothing')
   // It is no full read either: which shares are certificates is in there, and without that there is no company list.
   const partly = reader.status(); assert.deepEqual([partly.state, partly.error], ['partly', 'Fund reports not read: HTTP 503.']); assert.ok(Date.parse(partly.retry_at!) - clock <= 6 * 3_600_000, 'not a week later')
+  const known = Object.fromEntries(Object.keys(value.lines).map((ticker) => [ticker, {}])); const listed = { of: 99, company: (ticker: string) => known[ticker] }
+  assert.deepEqual(reader.rows(listed).map((r) => [r.id, r.state, r.reason, r.companies, r.of]), [['sec-market:prices', 'current', undefined, Object.values(value.lines).filter((l) => recentClose(l, clock)).length, 99],
+    ['sec-market:funds', 'part', 'Fund reports not read: HTTP 503.', Object.values(value.lines).filter((l) => l.funds !== undefined).length, 99]], 'a close of months ago is no price')
   // Without the closes there is nothing to read, and the last good file stays.
   const kept = await reader.read(); broken = CLOSES_PAGE; clock += 7 * DAY; await reader.read(); await reader.settled(); assert.deepEqual(await reader.read(), kept)
   halves.splice(0, 6); broken = ''; clock += 6 * 3_600_000; await reader.read(); await reader.settled(); assert.deepEqual(await reader.read(), kept, 'nor when the page lists only part of the year')

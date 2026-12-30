@@ -216,13 +216,13 @@ async function collect(sec: Source, now: number, last: SecMarket | null): Promis
   let funds = last?.funds ?? null
   try {
     const url = fundsFile(await sec.text(FUNDS_PAGE))
-    if (!url) sec.missed('The SEC page lists no fund reports.')
+    if (!url) sec.missed('The SEC page lists no fund reports.', 'funds')
     else if (url !== funds?.file || !funds.ads) {
       const read = await sec.file(url, (file) => readFunds(file, (cusip, end) => closeOn(shares.get(cusip), dayOf(end)), sec.check))
       if (read && read.end >= (funds?.end ?? '') && Object.keys(read.shares).length >= 0.7 * Object.keys(funds?.shares ?? {}).length) funds = { file: url, ...read }
-      else sec.missed('The newest fund reports are not all there.')
+      else sec.missed('The newest fund reports are not all there.', 'funds')
     }
-  } catch (error) { sec.check(); sec.missed(`Fund reports not read: ${error instanceof Error ? error.message : String(error)}.`) }
+  } catch (error) { sec.check(); sec.missed(`Fund reports not read: ${error instanceof Error ? error.message : String(error)}.`, 'funds') }
   const lines = await marketLines(shares, funds, now)
   if (!Object.values(lines).some((l) => l.year_ago.length)) throw new Error('The SEC files hold no price of a year ago.')
   return { version: 3, retrieved_at: new Date(now).toISOString(), funds, lines }
@@ -240,4 +240,8 @@ export function isSecMarket(value: unknown): value is SecMarket {
 
 export const createSecMarket = (file: string, deps: SourceDeps = {}) => createSourceStore<SecMarket>(file, {
   every: EVERY, retry: RETRY, valid: isSecMarket, outdated: (m) => m.version < 3, size: (m) => Object.values(m.lines).filter((l) => l.year_ago.length).length, collect,
+  parts: {
+    prices: { name: 'US share prices (SEC)', url: CLOSES_PAGE, screened: 'all', days: (m, now) => Object.entries(m.lines).map(([ticker, l]) => [ticker, recentClose(l, now) ? l.last[0] : undefined]) },
+    funds: { name: 'US shares held by funds (SEC)', url: FUNDS_PAGE, screened: 'all', days: (m) => Object.entries(m.lines).map(([ticker, l]) => [ticker, l.funds === undefined ? undefined : m.funds?.end]) },
+  },
 }, deps)
