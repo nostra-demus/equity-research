@@ -291,7 +291,7 @@ export function missedRefresh(refresh: ThemeBoard['refresh'], now: number = Date
 /** A fact whose next event has passed may no longer be true. */
 export const factIsDue = (fact: Pick<BoardFact, 'next_event'>, now: number = Date.now()): boolean => today(now) > fact.next_event
 
-/** Views older than this are marked (THEME_BOARD.md §3: about six months). */
+/** Views older than this are marked (THEME_BOARD.md §2: about six months). */
 const FRESH_DAYS = 183
 
 /** What a reader has to know about one view before leaning on it, in a few words each. A board from before
@@ -311,7 +311,8 @@ export function viewTags(view: ThemeView, doc: ThemeDocument | null, board: Pick
   for (const fact of board.facts ?? []) {
     if (fact.change && fact.themes.includes(themeId) && doc.published < upTo(fact.as_of)) tags.push({ text: `Before the ${fact.change}`, title: `${fact.label}: ${fact.value}` })
   }
-  if (doc.published < upTo(daysAfter(board.as_of, -FRESH_DAYS))) tags.push({ text: 'Over six months old' })
+  // Its age is measured from the first day the date can mean, as the publish check does.
+  if (`${doc.published}-01-01`.slice(0, 10) < daysAfter(board.as_of, -FRESH_DAYS)) tags.push({ text: 'Over six months old' })
   return tags
 }
 

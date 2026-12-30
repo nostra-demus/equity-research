@@ -735,7 +735,7 @@ export const CONSENSUS_MEANING: Record<ConsensusLabel, string> = {
   consensus: 'At least 4 in 5 votes agree, and no more than 1 in 10 disagrees.',
   majority: 'At least 3 in 5 votes agree, and fewer than 1 in 4 disagrees.',
   contested: 'Fewer than 3 in 5 votes agree, or at least 1 in 4 disagrees.',
-  emerging: '3 or fewer sources that can lift a label describe it so far: too early to call agreement.',
+  emerging: '3 or fewer votes that can lift a label so far: too early to call agreement.',
 }
 
 /** What a kept-apart kind cannot do to a label: the tooltip of a theme's label and of that kind's group

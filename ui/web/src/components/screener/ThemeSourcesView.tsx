@@ -37,7 +37,7 @@ export function ThemeSourcesView({ board, groups, counts, refreshCommand }: {
   const { refresh, watch } = board
   const facts: [string, number][] = [
     ['On the trusted list', counts.listed],
-    [`Read for ${formatLooseDate(board.as_of)}`, counts.read - counts.readInPart - counts.pressOnly],
+    ['Read in full', counts.read - counts.readInPart - counts.pressOnly],
     ['Read in part', counts.readInPart],
     ['From a press report', counts.pressOnly],
     ['Asks for terms or who you are', counts.gated],
@@ -124,7 +124,7 @@ export function ThemeSourcesView({ board, groups, counts, refreshCommand }: {
                 {r.status_note && <p className="tsources__why tsources__why--note">{r.status_note}</p>}
                 {r.documents.length > 0 && (
                   <details className="tsources__docs">
-                    <summary>{r.documents.length} {r.documents.length === 1 ? 'document' : 'documents'}{r.status === 'read' ? ' read' : ''}</summary>
+                    <summary>{r.documents.length} {r.documents.length === 1 ? 'document' : 'documents'}{r.status === 'read' && r.documents.every((d) => !d.gate) ? ' read' : ''}</summary>
                     <ul>
                       {r.documents.map((d) => (
                         <li key={d.doc_id}>

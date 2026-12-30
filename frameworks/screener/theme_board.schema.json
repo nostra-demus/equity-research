@@ -82,6 +82,7 @@
         },
         "via": { "type": "string", "minLength": 2, "maxLength": 80, "description": "The outlet that reported it. Required for a secondary document." },
         "authors": { "type": "string", "maxLength": 200 },
+        "pages": { "type": "integer", "minimum": 1, "description": "How many pages a PDF has. A view cannot cite a page after the last one." },
         "coverage": { "type": "string", "enum": ["full", "part"], "description": "full = the whole text of this document was read. part = a summary, an extract, some pages, or the free opening." },
         "coverage_note": { "type": "string", "minLength": 8, "maxLength": 240, "description": "What was and was not read. Required when coverage is part." },
         "gate": { "type": "string", "enum": ["terms", "investor_type", "residency", "sign_in"], "description": "The page asks the visitor for this before reading. No view may rest on such a document." }

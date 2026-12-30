@@ -206,6 +206,7 @@ assert.equal(boardAgeDays('not a date'), null)
   assert.deepEqual(words({}, { published: '2026-12' }), [], 'a month alone is not known to be before the 9th')
   assert.deepEqual(words({}, { published: '2026-06-28' }), ['Before the Fed rate rise'], '183 days old is still fresh')
   assert.deepEqual(words({}, { published: '2026-06-27' }), ['Before the Fed rate rise', 'Over six months old'])
+  assert.deepEqual(words({}, { published: '2026-06' }), ['Before the Fed rate rise', 'Over six months old'], 'a month is as old as its first day, as in the publish check')
   assert.deepEqual(words({ said_as: 'risk', horizon: 'longer', speaks_for_source: false }, { published: '2026-12-10', coverage: 'part', coverage_note: 'p. 1' }), ['A risk, not a forecast', 'Beyond 12 months', 'Own view, not the firm’s', 'Read in part'])
 
   const clock = (day: string) => Date.parse(`${day}T09:00:00Z`)

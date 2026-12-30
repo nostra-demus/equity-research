@@ -69,19 +69,19 @@ The commodity board has no hype cycle. It uses steps 1 to 4, 7 and 8 for its vie
 ## 4b. The view checker's brief
 
 > You did not gather any of this. Open the pages and decide what may stay on the board, in its final form. Be strict: what cannot be found on the page is removed, never softened from memory.
-> 1. Open each document. Is it there, is the date right, does it open without accepting anything, and did you see all of it or a part? If the page asks for terms, an investor type or a place of residence, set `gate`, even when your tool shows you the text behind the question, and look for the same source's open copy. A page you could not open goes under `not_reached`; its old view is then shown as context with its old date, and does not vote.
+> 1. Open each document. Is it there, is the date right, does it open without accepting anything, and did you see all of it or a part? For a PDF, how many pages does it have, and is each cited page the right one? If the page asks for terms, an investor type or a place of residence, set `gate`, even when your tool shows you the text behind the question, and look for the same source's open copy. A page you could not open goes under `not_reached`, its link written exactly as on the board. Its old view then stays as it was for 14 days after it was last checked, and becomes context after that.
 > 2. Judge every view against the theme's **proposition** with the six tests of `THEME_BOARD.md` §2. Rewrite the claim so that it says what the page says and no more. Expect many votes to become `related`. Do not keep a vote to be kind to the count, and do not remove a fair one to look strict.
 > 3. Confirm a quote word for word with a second look. No clear yes, no quote.
 > 4. One view per theme per source, two only when they say really different things. At most three `related` views per source.
 > 5. Prefer the newest. If the source has published something newer that changes its answer, use that.
 
-A view checker's file: `{ "sources": [{ "source_id", "status", "status_note", "checked", "documents": [...], "views": [...], "removed": [{ "theme_id", "claim_starts", "reason" }], "not_reached": ["url"] }] }`, with the documents and views in the board's own shape. For a source that is not on the list yet it also carries `name`, `kind`, `why_trusted`, `free_access`, `where_to_look`, `search_hint` and `authoritative` (true or false, with the reason).
+A view checker's file: `{ "sources": [{ "source_id", "status", "status_note", "checked", "documents": [...], "views": [...], "removed": [{ "theme_id", "claim_starts", "reason" }], "not_reached": ["url"] }] }`, with the documents and views in the board's own shape; each view also carries its `theme_id`, and `"seen_by_checker": false` when you keep it without having found it again (it is then context). A source's entry is always complete: it replaces everything the board had from that source, so list the views that still hold beside the new ones. For a source that is not on the list yet it also carries `name`, `kind`, `why_trusted`, `free_access`, `where_to_look`, `search_hint`, `authoritative` (true or false, with the reason) and, when it belongs to a house on the list, `goes_under` with that row's `source_id`.
 
 ```
-python3 scripts/build_theme_views.py --board <SCRATCH>/previous.json --checked <SCRATCH> --as-of <DATE> --out <SCRATCH>/theme_board.views.json
+python3 scripts/build_theme_views.py --board <SCRATCH>/previous.json --checked <SCRATCH> --as-of <DATE> --next-run <DATE OF THE NEXT RUN> [--searched] --out <SCRATCH>/theme_board.views.json
 ```
 
-The builder replaces each checked source and its views as a whole, turns a view that no checker saw into `related`, works out every label, and prints which labels changed, which sources voted where and which sources nobody reached. It invents nothing.
+The builder replaces each checked source and its views as a whole and works out every label. A source nobody opened in this run keeps its views and its dates for 14 days, so a short run does not undo the full run before it; then its votes become context and the source is marked `unreachable`. It prints which labels changed, how the votes stand, which sources nobody opened, and every view it left out with the reason. `--searched` is for a run that did section 7. It invents nothing.
 
 ## 5. The files the agents write
 
@@ -153,5 +153,5 @@ The scout only proposes. A checker who did not see the scout's reasons opens eac
 - Both write `refresh` on the board: the day it ran, the day the next one is due, and the day of the last search for new sources. **A run that finds nothing new still publishes**, because the dates are the proof that it looked.
 - The screen compares `next_run` with the clock. A day after a missed run the left bar says which one did not happen, on every page and to everyone. No agent has to notice.
 - Each run first reads `refresh` on the board. If the run before it is missing, it does that work too and says so in its report.
-- A page that fails is tried once more later in the same run, then listed under `not_reached` and tried first by the next run. After three runs in a row without a reading the source is marked `unreachable`, with the day it was last read. Nobody retries in a loop, and nobody fills the gap from memory.
+- A page that fails is tried once more later in the same run, then listed under `not_reached` and tried first by the next run. When 14 days have passed without a reading, the source is marked `unreachable`, with the day it was last read. Nobody retries in a loop, and nobody fills the gap from memory.
 - When a check fails, the last good board stays up. Fix the data and run the checks again; never weaken a rule to publish. If it cannot be published that day, the report says why, and the screen will say the run is missing.
