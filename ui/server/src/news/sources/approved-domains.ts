@@ -362,7 +362,7 @@ export function normalizeDomain(raw: string): string {
       d = d.split('/')[0]
     }
   }
-  return d.replace(/^www\./, '')
+  return d.replace(/^www\./, '').replace(/\.$/, '') // a name can end in a dot and means the same
 }
 
 /**

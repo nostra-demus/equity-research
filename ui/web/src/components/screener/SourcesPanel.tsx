@@ -125,7 +125,7 @@ function SourceRowItem({ r }: { r: SourceRow }) {
         <div className="srcrow__meta">
           {r.region !== '—' ? `${r.region} · ` : ''}{r.feed_type}{r.health !== 'barred' && r.via !== 'rss' ? ` · ${r.via}` : ''}
           {r.health === 'barred' ? <span> · not read · {r.terms_url ? <a href={r.terms_url} target="_blank" rel="noreferrer">its terms</a> : 'not allowed'}</span> : null}
-          {r.health === 'barred' && r.requests_since ? <span className={r.requests ? 'srcrow__err' : undefined} title="Counted from what the app really sends. Its published feeds and Claude or Codex runs are not in it."> · {r.requests} requests in {ago(r.requests_since).replace('now', '1m')}</span> : null}
+          {r.health === 'barred' && (r.requests || r.requests_since) ? <span className={r.requests ? 'srcrow__err' : undefined} title="Counted from what the app really sends. Its published feeds and Claude or Codex runs are not in it."> · {r.requests} requests in {r.requests_since ? ago(r.requests_since).replace('now', '1m') : '1d'}</span> : null}
           {r.last_error ? <span className="srcrow__err"> · {r.last_error.slice(0, 48)}</span> : null}
           {r.repair?.state === 'fallback_active' ? <span className="srcrow__err"> · fallback active</span> : null}
           {r.repair?.state === 'covered_by_peer' ? <span> · covered by another feed</span> : null}

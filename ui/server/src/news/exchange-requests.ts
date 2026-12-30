@@ -12,7 +12,7 @@ const MAX_BYTES = 2_000_000 // about five days of the permitted feeds
 
 interface Line { at: string; host?: string; path?: string }
 export interface ExchangeRequests {
-  since: string | null // counting from here; null = not counting now, so no number means anything
+  since: string | null // counting from here; null = not counting now, so an empty list proves nothing
   requests: { host: string; path: string; published_feed: boolean; count: number; last_at: string }[]
 }
 

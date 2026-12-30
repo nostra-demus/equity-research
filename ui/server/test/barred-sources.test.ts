@@ -19,6 +19,7 @@ import { buildSourcesReport } from '../src/news/source-health'
 import { BARRED_DOMAINS, barsPrograms, lookupSource } from '../src/news/sources/approved-domains'
 import { logExchangeRequests, readExchangeRequests } from '../src/news/exchange-requests'
 import { exchangeHeadline, fetchRss } from '../src/news/sources/rss'
+import { runArgs } from '../src/feedback-dispatch'
 import { claudeSandboxSettings } from '../src/providers/claude'
 
 const REPO = path.resolve(import.meta.dirname, '../../..')
@@ -49,7 +50,7 @@ await check('no page or document address of these exchanges passes the gates', (
     assert.equal(resolveFilingDocUrl(url), null, url)
   }
   for (const host of ['nsearchives.nseindia.com', 'www.nseindia.in', 'api.bseindia.com', 'www1.hkexnews.hk', 'www.asx.com.au']) assert.ok(lookupSource(host), `${host} is still a known source`)
-  for (const host of ['nsearchives.nseindia.com', 'www.nseindia.in', 'api.bseindia.com', 'www1.hkexnews.hk', 'www.hkex.com.hk', 'www.asx.com.au', 'asx.api.markitdigital.com']) {
+  for (const host of ['nsearchives.nseindia.com', 'www.nseindia.in', 'api.bseindia.com', 'www1.hkexnews.hk', 'www.hkex.com.hk', 'www.asx.com.au', 'asx.api.markitdigital.com', 'www.nseindia.com.']) {
     assert.match(barsPrograms(host)!, /^https:\/\//, `${host} names its terms`)
   }
   assert.equal(barsPrograms('www.sebi.gov.in'), null)
@@ -106,7 +107,7 @@ await check('a feed that leads to a page is not followed there, and every real r
     hits.push(`${req.headers.host!.split(':')[0]}${req.url}`)
     const go = (to: string) => { res.writeHead(302, { location: `http://${to.replace('/', `:${port}/`)}` }); res.end() }
     if (req.url === '/content/RSS/Lost.xml') go('www.nseindia.in/companies-listing/filings?symbol=ACME')
-    else if (req.url === '/content/RSS/Moved.xml' && req.headers.host!.startsWith('nsearchives.nseindia.com')) go('nsearchives.nseindia.in/content/RSS/Moved.xml')
+    else if (req.url === '/content/RSS/Moved.xml' && req.headers.host === `nsearchives.nseindia.com:${port}`) go('nsearchives.nseindia.in/content/RSS/Moved.xml')
     else if (req.url === '/content/RSS/Other.xml') go('www.hkexnews.hk/content/RSS/Other.xml')
     else { res.writeHead(200, { 'content-type': 'text/xml' }); res.end(`<rss version="2.0"><channel><title>x</title>${item('KPI Green Energy Ltd (542323)', 'Intimation regarding Proposed Acquisition')}</channel></rss>`) }
   })
@@ -160,7 +161,10 @@ await check('a Claude run is refused these sites, and every agent is told the sa
     const rule = fs.readFileSync(path.join(REPO, doc), 'utf8').split('\n').find((l) => l.startsWith('**Some exchange sites are closed to programs'))!
     for (const domain of BARRED_DOMAINS) assert.ok(rule.includes(`\`${domain}\``), `${doc} names ${domain}`)
   }
-  for (const domain of BARRED_DOMAINS) for (const rule of [`WebFetch(domain:${domain})`, `WebFetch(domain:*.${domain})`]) assert.ok(settings.permissions.deny.includes(rule), rule)
+  for (const domain of BARRED_DOMAINS) for (const rule of [`WebFetch(domain:${domain})`, `WebFetch(domain:*.${domain})`]) {
+    assert.ok(settings.permissions.deny.includes(rule), rule)
+    assert.ok(runArgs('x').at(-1)!.split(' ').includes(rule), `the feedback run: ${rule}`)
+  }
 })
 
 await check('no connector can be built for these sites', () => {
