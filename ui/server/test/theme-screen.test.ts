@@ -182,7 +182,7 @@ const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => b
 
 { // 5. Two sources. The filing goes first, Finviz fills in, and a difference is told and never averaged.
   const NOW = Date.parse(AT); const READ = '2026-12-30'; const URL = 'https://www.sec.gov/Archives/edgar/data/1/2/'
-  const year = { end: '2026-09-30', url: URL, quarter_sales: { now: 112e6, prior: 100e6 }, sales: 400e6, gross_profit: 160e6, net_income: 60e6, equity: 200e6, long_term_debt: 100e6, shares: 50e6 }
+  const year = { end: '2026-09-30', url: URL, quarter_sales: { now: 112e6, prior: 100e6 }, sales: 400e6, gross_profit: 160e6, net_income: 60e6, equity: 200e6, long_term_debt: 100e6, shares: 50e6, average: 50e6 }
   const nv = { price: 20, marketCap: 1050, PS: 2.5, roi: 21, roe: 30, grossMargin: 40.4, salesQoQ: 12.4, forwardPE: 18, instOwn: 70, perf52w: 9 }
   const only = (numbers: Numbers, accounts: object | undefined, more: Parameters<typeof company>[4] = {}) =>
     companyFacts([company('AAA', 'Alpha Inc', 'Semiconductors', numbers, more)], accounts ? { version: 2, retrieved_at: AT, newest_end: '2026-09-30', companies: { AAA: { accounts: accounts as typeof year, exchange: 'NASDAQ' } } } : null, NOW).get('AAA')!
@@ -247,6 +247,7 @@ const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => b
       const g = at({ ...full, ...accounts }, l, 'Technology', country, index)
       assert.deepEqual([g.market_cap_musd, g.trailing_pe, g.price_to_sales, g.institutions_own_pct, g.more?.values.dividend, g.loss_making], [null, null, null, null, undefined, false], what)
     }
+    assert.deepEqual([{ ...full, shares: 70e6 }, { ...full, average: undefined }, { ...full, end: '2026-06-01' }].map((b) => at(b).institutions_own_pct), [70, null, null], 'against the shares of the funds’ own quarter')
     assert.equal(at(full, { jump: '2026-08-02' }).market_cap_musd, 975, 'the shares were counted after it'); assert.equal(at(full, {}, 'Technology', 'Ireland', 'S&P 500').market_cap_musd, 975)
   }
   { // P/E against the industry: on last year's earnings where nobody has a forecast.

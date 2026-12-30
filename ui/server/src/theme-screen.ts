@@ -177,8 +177,8 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
     const reports = market?.funds
     // The newest close in the SEC's files, on all shares of the company. The funds' own count of its shares says whether the
     // filing's count is in the same unit (Berkshire files in A shares, some in thousands). A jump in the price since then leaves
-    // no size, and so does one in the count that no price shows. The US share of a foreign company can stand for several of its own, so only one that is American or in the
-    // S&P 500, which takes no such shares, gets a size this way.
+    // no size, and so does one in the count that no price shows. The US share of a foreign company can stand for several of
+    // its own, so only one that is American or in the S&P 500, which takes no such shares, gets a size this way.
     const lots = group.map((g) => market?.lines[marketSymbol(g.ticker)]?.funds)
     const part = book?.shares && lots.every((x) => x !== undefined) ? lots.reduce((sum, x) => sum + x!, 0) / book.shares * 100 : null
     const recent = !!line && now - Date.parse(line.last[0]) <= CLOSE_OLD_MS
@@ -191,8 +191,10 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
     // The funds' shares at today's price, against the whole company's. That also holds where one US share stands for
     // several of the company's own. Two listed classes are two lines for the funds and one company here, so not then.
     const held = reports && line?.funds && group.length === 1 && price !== null && cap !== null && cap > 0 && splitIn(line.last[1], price) === 1 ? line.funds * price / (cap * 1e6) * 100 : null
+    // What they held on the quarter's last day, against the average of the filing's quarter, not of a later count.
+    const own_part = reports && whole && book!.average && Math.abs(Date.parse(book!.end) - Date.parse(reports.end)) <= 100 * 86_400_000 ? part! * book!.shares! / book!.average : null
     // Lent-out shares are reported twice, so a little over 100 is real. Far over it, the two do not belong together.
-    const funds = take('owners', reports && held && held <= 130 ? { value: held, at: reports.end } : reports && whole ? { value: part!, at: reports.end } : null, r('instOwn'), 'finviz', FUNDS)
+    const funds = take('owners', reports && held && held <= 130 ? { value: held, at: reports.end } : own_part !== null ? { value: own_part, at: reports!.end } : null, r('instOwn'), 'finviz', FUNDS)
     // A rank needs one measure for the whole industry. Banks file their sales after interest, Finviz counts it all.
     const sales = take('sales', own(book?.sales && book.sales / 1e6), cap !== null && ps !== null && ps > 0 ? { value: cap / ps, at: r('PS')!.at } : null, 'finviz')
     // A property trust writes down buildings that keep their value, so its P/E says little. No P/E is shown.

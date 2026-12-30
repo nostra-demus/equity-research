@@ -33,7 +33,10 @@ const CASH = 'NetCashProvidedByUsedInOperatingActivities'
 const CAPEX = ['PaymentsToAcquirePropertyPlantAndEquipment', 'PaymentsToAcquireProductiveAssets'] as const
 /** Software and rights that were built or bought, where the filing shows them apart from plant. */
 const CAPEX_MORE = ['PaymentsToDevelopSoftware', 'PaymentsToAcquireIntangibleAssets'] as const
-const DIVIDENDS = ['PaymentsOfDividendsCommonStock', 'PaymentsOfDividends'] as const
+/** What common shares were paid. The plain name for all dividends counts preferred shares and other owners too, so where the
+ *  first is not filed it is the dividend of one share times the shares. */
+const DIVIDENDS = 'PaymentsOfDividendsCommonStock'
+const PER_SHARE = 'CommonStockDividendsPerShareDeclared'
 const GROWTH_YEARS = 5
 
 /** One company's accounts at its newest reported quarter. Money in dollars; sales and profits are the year to `end`. */
@@ -51,6 +54,8 @@ export interface FilingAccounts {
   operating_income?: number
   /** Diluted, the average of the quarter, or the count on the report's first page where that is more. */
   shares?: number
+  /** The quarter's average alone, for what is counted on the quarter's last day. */
+  average?: number
   /** Many more or fewer than a quarter before, as after a split. */
   recount?: true
   /** The last full year: cash from operations less all that was paid for plant, equipment, software and rights, the dividends paid, and its sales
@@ -94,7 +99,7 @@ const isDay = (v: unknown): v is string => typeof v === 'string' && /^\d{4}-\d{2
 /** One frame, keyed by the filer's number. */
 export function parseFrame(raw: unknown, tag: string, period: string, unit = 'USD'): Map<number, Fact> {
   const f = raw as any
-  if (!f || f.tag !== tag || f.uom !== unit || f.ccp !== period || !Array.isArray(f.data)) throw new Error(`The SEC file for ${tag} ${period} has an unexpected form.`)
+  if (!f || f.tag !== tag || String(f.uom).replace('/', '-per-') !== unit || f.ccp !== period || !Array.isArray(f.data)) throw new Error(`The SEC file for ${tag} ${period} has an unexpected form.`)
   const facts = new Map<number, Fact>()
   for (const d of f.data) {
     if (!d || !Number.isInteger(d.cik) || typeof d.val !== 'number' || !Number.isFinite(d.val)) continue
@@ -155,7 +160,7 @@ const newestFact = (flow: Flow) => [...flow.quarters, ...flow.years].reduce<Fact
 
 /** The accounts of one company, all at one period end. `sales` holds one flow for each name the line goes by. */
 export function accountsOf(cik: number, lines: { sales: Flow[]; gross_profit: Flow; net_income: Flow; shares: Flow; equity: Fact[]; debt: Fact[][]
-  operating_income?: Flow; due?: Fact[][]; cash?: Fact[]; capex?: Fact[][]; capex_more?: Fact[][]; dividends?: Fact[][]; sales_before?: Fact[][]; cover?: Fact[]; others?: Fact[] }): FilingAccounts | null {
+  operating_income?: Flow; due?: Fact[][]; cash?: Fact[]; capex?: Fact[][]; capex_more?: Fact[][]; dividends?: Fact[]; per_share?: Fact[]; sales_before?: Fact[][]; cover?: Fact[]; others?: Fact[] }): FilingAccounts | null {
   const last = [...lines.sales, lines.net_income].flatMap((flow) => newestFact(flow) ?? []).reduce<Fact | null>((best, f) => (!best || f.end > best.end ? f : best), null)
   if (!last) return null
   const end = Date.parse(last.end)
@@ -181,6 +186,7 @@ export function accountsOf(cik: number, lines: { sales: Flow[]; gross_profit: Fl
   const most = Math.max(average ?? 0, cover ?? 0)
   if (most > 0 && most <= 1.5 * Math.min(average ?? most, cover ?? most) && !(others !== undefined && held !== undefined && others > OTHERS_MOST * (held + others))) {
     put('shares', most)
+    if (average) accounts.average = average
     const earlier = lines.shares.quarters.find((f) => near(f.end, end - 91 * DAY_MS))?.val
     if (earlier && earlier > 0 && splitIn(earlier, most) !== 1) accounts.recount = true
   }
@@ -195,8 +201,9 @@ export function accountsOf(cik: number, lines: { sales: Flow[]; gross_profit: Fl
   const yearly = [lines.cash ?? [], ...lines.sales.map((f) => f.years)].flat().map((f) => f.end).filter((d) => Date.parse(d) >= end - 366 * DAY_MS && Date.parse(d) <= end + SAME_END).sort().pop()
   if (yearly) {
     const on = (facts: Fact[] | undefined, day = Date.parse(yearly)) => facts?.find((f) => near(f.end, day))?.val
-    const first = (sets: Fact[][] | undefined) => sets?.map((s) => on(s)).find((v) => v !== undefined)
-    const cash = on(lines.cash); const dividends = first(lines.dividends)
+    const cash = on(lines.cash); 
+    const one = on(lines.per_share); const count = on(lines.shares.years)
+    const dividends = on(lines.dividends) ?? (one !== undefined && count !== undefined ? one * count : undefined)
     // The second name can hold the software already, so it is not added to: the larger of the two is all of it.
     const [plant, wide] = (lines.capex ?? []).map((s) => on(s)); const apart = (lines.capex_more ?? []).reduce((sum, s) => sum + Math.abs(on(s) ?? 0), 0)
     const paid = plant === undefined && wide === undefined ? undefined : Math.max(plant === undefined ? 0 : Math.abs(plant) + apart, Math.abs(wide ?? 0))
@@ -213,7 +220,7 @@ export function isFilingFacts(value: unknown): value is FilingFacts {
   const number = (v: unknown) => v === undefined || typeof v === 'number' && Number.isFinite(v)
   const link = (v: unknown) => typeof v === 'string' && v.startsWith('https://www.sec.gov/')
   const ok = (x: unknown) => { const v = x as ScreenFiling; return !!v && Number.isFinite(v.now) && Number.isFinite(v.prior) && v.prior > 0 && typeof v.end === 'string' && link(v.url) && (v.currency === undefined || typeof v.currency === 'string') }
-  const accounts = (x: unknown) => { const v = x as FilingAccounts; return !!v && isDay(v.end) && link(v.url) && [v.sales, v.gross_profit, v.net_income, v.equity, v.long_term_debt, v.debt, v.operating_income, v.shares].every(number)
+  const accounts = (x: unknown) => { const v = x as FilingAccounts; return !!v && isDay(v.end) && link(v.url) && [v.sales, v.gross_profit, v.net_income, v.equity, v.long_term_debt, v.debt, v.operating_income, v.shares, v.average].every(number)
     && (v.year === undefined || !!v.year && isDay(v.year.end) && [v.year.free_cash, v.year.dividends, v.year.sales, v.year.sales_before].every(number))
     && (v.quarter_sales === undefined || Number.isFinite(v.quarter_sales?.now) && v.quarter_sales.prior > 0) }
   return !!f && (f.version === 2 || f.version === 3) && typeof f.retrieved_at === 'string' && Number.isFinite(Date.parse(f.retrieved_at)) && (f.newest_end === null || typeof f.newest_end === 'string')
@@ -290,16 +297,16 @@ async function collect(sec: Source, now: number): Promise<FilingFacts> {
   const debt = []; for (const tag of DEBT) debt.push(await balances(tag))
   const due = []; for (const tag of DUE) due.push(await balances(tag))
   const operating = await flow('OperatingIncomeLoss')
-  const years = async (tag: string, ago = 0): Promise<(cik: number) => Fact[]> => { const read = await flow(tag, 'USD', 0, FLOW_YEARS, ago); return (cik) => read(cik).years }
+  const years = async (tag: string, ago = 0, unit = 'USD'): Promise<(cik: number) => Fact[]> => { const read = await flow(tag, unit, 0, FLOW_YEARS, ago); return (cik) => read(cik).years }
   const cash = await years(CASH)
   const capex = []; for (const tag of CAPEX) capex.push(await years(tag))
   const software = []; for (const tag of CAPEX_MORE) software.push(await years(tag))
-  const dividends = []; for (const tag of DIVIDENDS) dividends.push(await years(tag))
+  const dividends = await years(DIVIDENDS); const per_share = await years(PER_SHARE, 0, 'USD-per-shares')
   const before5 = []; for (const tag of SALES) before5.push(await years(tag, GROWTH_YEARS))
   const each = <T,>(reads: ((cik: number) => T)[], cik: number) => reads.map((read) => read(cik))
   for (const cik of tickers.keys()) {
     const accounts = accountsOf(cik, { sales: each(sales, cik), gross_profit: gross(cik), net_income: income(cik), shares: shares(cik), equity: equity(cik), debt: each(debt, cik),
-      operating_income: operating(cik), due: each(due, cik), cash: cash(cik), capex: each(capex, cik), capex_more: each(software, cik), dividends: each(dividends, cik), sales_before: each(before5, cik), cover: cover(cik), others: others(cik) })
+      operating_income: operating(cik), due: each(due, cik), cash: cash(cik), capex: each(capex, cik), capex_more: each(software, cik), dividends: dividends(cik), per_share: per_share(cik), sales_before: each(before5, cik), cover: cover(cik), others: others(cik) })
     if (accounts) put(cik, accounts.end, (company) => { company.accounts = accounts })
   }
   return { version: 3, retrieved_at: new Date(now).toISOString(), ...found }
