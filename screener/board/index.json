@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T00:24:57Z",
+  "generated_at": "2026-12-30T00:29:23Z",
   "inbox": [
     {
       "inbox_id": "INB-20261230-002",
@@ -983,6 +983,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261230-032",
+      "headline": "쿠팡로지스틱스서비스 · 쿠팡노조, 위기 극복 노사 공동선언문 서명",
+      "headline_en": "Coupang Logistics Service and Coupang Labor Union sign a joint declaration to overcome crisis",
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284921",
+      "source_name": "Business Korea — All Articles (CDN)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-29T23:56:02Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Coupang Logistics Service and its labor union signed a joint declaration to overcome crises, which is a positive development for operational stability.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 62,
+      "triage_reason": "Coupang Logistics Service and its labor union signed a joint declaration to overcome crises, which is a positive development for operational stability.",
+      "region": "KR",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Coupang",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261230-017",
       "headline": "TCA: TCAP - Estimated Distribution - December 2026 [price-sensitive]",
       "headline_en": null,
@@ -1027,6 +1076,98 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-033",
+      "headline": "UAE health insurance claims: Insurers paid Dh74.7 million a day in the first nine months of 2026, Central Bank data shows",
+      "headline_en": null,
+      "url": "https://www.emirates247.com/uae/uae-health-insurance-claims-insurers-paid-dh747-million-a-day-in-the-first-nine-months-of-2026-central-bank-data-shows/9370",
+      "source_name": "Emirates 24|7 — UAE",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T00:22:00Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "UAE health insurance claims reached Dh74.7 million per day in the first nine months of 2026, providing sector-level data on healthcare spending.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 57,
+      "triage_reason": "UAE health insurance claims reached Dh74.7 million per day in the first nine months of 2026, providing sector-level data on healthcare spending.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-030",
+      "headline": "Disney Just Crossed $6 Billion at the Global Box Office and Wall Street Has Another Reason to Pay Attention",
+      "headline_en": null,
+      "url": "https://247wallst.com/investing/2026/12/29/disney-just-crossed-6-billion-at-the-global-box-office-and-wall-street-has-another-reason-to-pay-attention/",
+      "source_name": "24/7 Wall St.",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T00:08:11Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Disney reached a $6 billion global box office milestone, which is a positive performance indicator but lacks specific financial guidance impact.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 53,
+      "triage_reason": "Disney reached a $6 billion global box office milestone, which is a positive performance indicator but lacks specific financial guidance impact.",
+      "region": "US",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Walt Disney",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1124,6 +1265,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261230-031",
+      "headline": "(LEAD) Seoul shares open lower on Cuba strikes, chip curbs",
+      "headline_en": null,
+      "url": "https://en.yna.co.kr/view/AEN20261230001551320",
+      "source_name": "Yonhap News Agency — All News (English)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T00:19:07Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Seoul shares opened lower due to geopolitical strikes and chip export restrictions, indicating a negative market impact.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 47,
+      "triage_reason": "Seoul shares opened lower due to geopolitical strikes and chip export restrictions, indicating a negative market impact.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "macro",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261230-014",
       "headline": "China’s military build-up raises crisis risk with US and allies, Pentagon warns",
       "headline_en": null,
@@ -1210,49 +1394,6 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261230-026",
-      "headline": "Seoul shares open lower on Cuba strikes, chip curbs",
-      "headline_en": null,
-      "url": "https://en.yna.co.kr/view/AEN20261230001500320",
-      "source_name": "Yonhap News Agency — All News (English)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T00:02:44Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Geopolitical escalation involving strikes in Cuba and new chip export restrictions are negatively impacting market sentiment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 47,
-      "triage_reason": "Geopolitical escalation involving strikes in Cuba and new chip export restrictions are negatively impacting market sentiment.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": -43,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "macro",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
       "inbox_id": "INB-20261230-020",
       "headline": "Iran war live: Trump says Tehran ‘desperate’ for deal; Yemen fighting rages",
       "headline_en": null,
@@ -1321,6 +1462,49 @@
         "size": 0,
         "recency": 5,
         "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "macro",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-026",
+      "headline": "Seoul shares open lower on Cuba strikes, chip curbs",
+      "headline_en": null,
+      "url": "https://en.yna.co.kr/view/AEN20261230001500320",
+      "source_name": "Yonhap News Agency — All News (English)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T00:02:44Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Geopolitical escalation involving strikes in Cuba and new chip export restrictions are negatively impacting market sentiment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 47,
+      "triage_reason": "Geopolitical escalation involving strikes in Cuba and new chip export restrictions are negatively impacting market sentiment.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "macro",
@@ -372474,7 +372658,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6676,
+    "inbox_unconsumed": 6680,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -372483,9 +372667,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 139,
-    "news_picked_today": 29,
-    "news_dropped_today": 110
+    "news_seen_today": 155,
+    "news_picked_today": 33,
+    "news_dropped_today": 122
   },
   "book_momentum": {
     "live_count": 8,
