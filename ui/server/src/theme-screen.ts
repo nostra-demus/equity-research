@@ -61,7 +61,7 @@ export function sameCompany(listed: string, provider: string): boolean {
 /** A covered company as the engine holds it. `window`: what the whole news window holds behind the newest reports. */
 export type ScreenRow = ModelRow & { window: WindowNews | null }
 /** `failed` is set only when nothing was collected yet and the collector is waiting to try again. */
-export interface ScreenUniverse { rows: ScreenRow[]; news: ScreenNewsRead; failed: { retry_at: string | null } | null }
+export interface ScreenUniverse { rows: ScreenRow[]; news: ScreenNewsRead; failed: { retry_at: string | null } | null; closed?: true }
 
 /** A company listed only outside the US, in the numbers that are free there: its home exchange's (taiwan-facts.ts), or its
  *  own yearly report's (europe-facts.ts). The rest of what the screen measures is shown as not known. */
@@ -85,26 +85,34 @@ function found(finviz: FinvizData | undefined, kind: 'numbers' | 'text', key: st
   return best
 }
 
-/** Results are out about forty days after a quarter ends. From here on Finviz can hold a newer quarter than the last
- *  filing, so the two say different things without either being wrong. */
-const FRESH_FILING_MS = 115 * 86_400_000
+/** The days after the end of a filing's quarter in which a reading of Finviz is about that same quarter. Results are out
+ *  about forty days after a quarter ends: read before that, Finviz still has the quarter before it, and from 115 days on it
+ *  can have the next one. The two then say different things without either being wrong. The day it was read counts, not
+ *  today: its numbers are no longer updated. */
+type Span = { from: number; until: number }
+const RESULTS: Span = { from: 40, until: 115 }
+/** The fund reports of a quarter are out 45 days after it, and stand until the next ones are. */
+const FUNDS: Span = { from: 45, until: 170 }
+const ANY_DAY: Span = { from: -Infinity, until: Infinity }
 /** How far a share stands below its high changes with every price. */
 const FRESH_PRICE_MS = 48 * 60 * 60_000
-/** The fund reports of a quarter are out two months after it, and stand until the next ones are. */
-const FRESH_FUNDS_MS = 170 * 86_400_000
 /** How far two sources may be apart and still say the same: points for a percentage, a share of it for an amount. A price
  *  change is held against the price it leads to, because +200% and +210% are nearly the same price. */
 const APART = { size: 0.15, sales: 0.15, price: 0.1, return: 5, margin: 5, growth: 3, owners: 10 } as const
 const apart = (key: keyof typeof APART, a: number, b: number) => Math.abs(a - b) / (key === 'size' || key === 'sales' ? Math.abs(a) : key === 'price' ? 100 + a : 1)
 type Read = { value: number; at: string }
 /** One number from two sources. The official one goes first; `lead` names the other one where every company of a list must
- *  be measured the same way. The other fills in when the first has nothing. */
-function settle(key: Sourced & keyof typeof APART, official: Read | null, finviz: Read | null, fresh: boolean, lead: 'official' | 'finviz' = 'official'): { value: number | null; source?: ScreenSource } {
-  const first = finviz && (!official || !fresh || lead === 'finviz') ? 'finviz' : officialFor(key)
+ *  be measured the same way. The other fills in when the first has nothing. Two readings of different quarters are never
+ *  held against each other: the newer one stands alone. Only an amount stays with its lead, because a rank needs one measure. */
+function settle(key: Sourced & keyof typeof APART, official: Read | null, finviz: Read | null, span: Span, lead: 'official' | 'finviz' = 'official'): { value: number | null; source?: ScreenSource } {
+  const days = official && finviz ? (Date.parse(finviz.at) - Date.parse(official.at)) / 86_400_000 : 0
+  const [older, newer] = [days < span.from, days >= span.until]
+  const leads = lead === 'finviz' && (!older || key === 'size' || key === 'sales')
+  const first = finviz && (!official || newer || leads) ? 'finviz' : officialFor(key)
   const [used, other] = first === 'finviz' ? [finviz, official] : [official, finviz]
   if (!used) return { value: null }
   const source: ScreenSource = { from: first, at: used.at.slice(0, 10) }
-  if (other && fresh) Object.assign(source, { agrees: apart(key, used.value, other.value) <= APART[key], other: round(other.value), other_at: other.at.slice(0, 10) })
+  if (other && !older && !newer) Object.assign(source, { agrees: apart(key, used.value, other.value) <= APART[key], other: round(other.value), other_at: other.at.slice(0, 10) })
   return { value: used.value, source }
 }
 /** The change over a year from the SEC's close of a year ago to a price of today. A split in between shows as a jump, and
@@ -149,15 +157,14 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
     // The company's own accounts, filed under whichever of its tickers the SEC lists.
     const filed = [row, ...group].map((x) => filings?.companies[x.ticker]).find((x) => x?.accounts || x?.order_book || x?.plant)
     const book = filed?.accounts
-    const fresh = !!book && now - Date.parse(book.end) < FRESH_FILING_MS
     const own = (value: number | null | undefined): Read | null => (book && value !== null && value !== undefined && Number.isFinite(value) ? { value, at: book.end } : null)
     const of = (part: number | undefined, whole: number | undefined) => (part !== undefined && whole !== undefined && whole > 0 ? part / whole * 100 : null)
     // A year's income on equity, or on equity and long-term debt together, both on the year's last day. Income and equity are
     // the shareholders' own: neither has the part of a subsidiary that belongs to others. Finviz makes the same two sums.
     const invested = financial ? book?.equity : book?.equity !== undefined && book.long_term_debt !== undefined ? book.equity + book.long_term_debt : undefined
     const sources: Facts['sources'] = {}
-    const take = (key: Sourced & keyof typeof APART, official: Read | null, finviz: Read | null, lead?: 'finviz', current = fresh) => {
-      const { value, source } = settle(key, official, finviz, current, lead)
+    const take = (key: Sourced & keyof typeof APART, official: Read | null, finviz: Read | null, lead?: 'finviz', span = RESULTS) => {
+      const { value, source } = settle(key, official, finviz, span, lead)
       if (source) sources[key] = source
       return value === null ? null : key === 'size' || key === 'sales' ? value : round(value)
     }
@@ -167,13 +174,13 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
     // Finviz leads on both: it has every company, measured the same way, and corrects a price for splits.
     const line = market?.lines[marketSymbol(row.ticker)]
     const back = take('return', own(of(book?.net_income, invested)), r(financial ? 'roe' : 'roi'))
-    const change = take('price', yearChange(line, r('price'), r('perf52w')), r('perf52w'), 'finviz', true)
+    const change = take('price', yearChange(line, r('price'), r('perf52w')), r('perf52w'), 'finviz', ANY_DAY)
     // The funds' shares at today's price, against the whole company's. That also holds where one US share stands for
     // several of the company's own. Two listed classes are two lines for the funds and one company here, so not then.
     const reports = market?.funds
     const held = reports && line?.funds && group.length === 1 && price !== null && cap !== null && cap > 0 && splitIn(line.last[1], price) === 1 ? line.funds * price / (cap * 1e6) * 100 : null
     // Lent-out shares are reported twice, so a little over 100 is real. Far over it, the two do not belong together.
-    const funds = take('owners', reports && held && held <= 130 ? { value: held, at: reports.end } : null, r('instOwn'), 'finviz', !!reports && now - Date.parse(reports.end) < FRESH_FUNDS_MS)
+    const funds = take('owners', reports && held && held <= 130 ? { value: held, at: reports.end } : null, r('instOwn'), 'finviz', FUNDS)
     // A rank needs one measure for the whole industry. Banks file their sales after interest, Finviz counts it all.
     const sales = take('sales', own(book?.sales && book.sales / 1e6), cap !== null && ps !== null && ps > 0 ? { value: cap / ps, at: r('PS')!.at } : null, 'finviz')
     // A property trust writes down buildings that keep their value, so its P/E says little. No P/E is shown.
@@ -388,7 +395,7 @@ export function registerThemeScreen(app: FastifyInstance, deps: {
       Promise.all(Object.entries(deps.home ?? {}).map(async ([name, read]) => ({ name, companies: (await read())?.companies ?? null })))])
     const times = universe.rows.flatMap((r) => Object.values(r.finviz ?? {}).flatMap((v) => (v ? [v.retrieved_at] : []))).sort()
     kept = { at: Date.now(), facts: companyFacts(universe.rows, filings, Date.now(), market, home.flatMap((m) => m.companies ?? [])),
-      scope: { total: universe.rows.length, home: home.map((m) => ({ market: m.name, companies: m.companies?.length ?? null })), oldest: times[0] ?? null, newest: times[times.length - 1] ?? null },
+      scope: { total: universe.rows.length, home: home.map((m) => ({ market: m.name, companies: m.companies?.length ?? null })), oldest: times[0] ?? null, newest: times[times.length - 1] ?? null, ...(universe.closed ? { stopped: true as const } : {}) },
       filings_end: filings?.newest_end ?? null, news: universe.news, failed: universe.failed }
     broken = false
     if (kept.at - began > SLOW_MS) console.warn(`[theme-screen] the companies took ${Math.round((kept.at - began) / 100) / 10} seconds to put together`)

@@ -123,6 +123,7 @@ import { selectCallMemories } from './call-learning'
 import { dataPoolPresent, deriveSignalState, readCandidates, readConviction, readConvictionCalibration, readHandoffs, readScreenerMarkdown, readThesis, screenerBoard, readScreenerBoardAsync, screenerRunManifest, screenerSubjectLabels } from './screener'
 import { listSwarms, RESEARCH_SWARM_ID, swarmById } from './swarms'
 import { readThemeBoard, themeBoardRefreshCommand } from './theme-board'
+import { logExchangeRequests } from './news/exchange-requests'
 import { getNewsDiagnostics, getNewsStatus, newsProviderSpendingAllowed, startNewsIngester } from './news/scheduler'
 import { parseTrendRange, readPipelineTrend, readPipelineTrendEvents } from './news/provider-routing'
 import { claimManualCheck, startConvictionLoop, type ManualCheckRefusal } from './conviction-dispatch'
@@ -8445,6 +8446,7 @@ async function start() {
     // Readiness means the first workspace request is warm. Graph discovery/parsing is synchronous, so if
     // it ran after listen() it could block the event loop while the browser waited on its startup graph.
     const graphs = warmSwarmGraphs()
+    logExchangeRequests(STATE_DIR) // before the readers start, which is part of listen()
     await app.listen({ host: HOST, port: PORT })
     return graphs
   })

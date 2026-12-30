@@ -347,14 +347,14 @@ test('a filter is added, turned round and removed again', async ({ page, context
   await open(page, context, () => ({ json: { ...screen, companies: screen.companies.map((c) => (c.ticker === 'BEST' ? { ...c, market_cap_musd: 60_000 } : c)) } }))
   await panel(page).getByRole('button', { name: 'Add a filter' }).click()
   await panel(page).getByRole('button', { name: 'Market value', exact: true }).click()
-  await expect(row(page, 'Market value')).toHaveAccessibleName('Market value, today, $10bn or more: 1 left, 2 removed')
+  await expect(row(page, 'Market value')).toHaveAccessibleName('Market value, when last read, $10bn or more: 1 left, 2 removed')
   await expect(listed(page)).toHaveText(['BEST Works'])
   // Its scale runs over several powers of ten, so the slider goes from stop to stop.
   const slider = step(page, 'Market value').getByRole('slider')
   await slider.focus(); await page.keyboard.press('ArrowRight')
   await expect(level(page, 'Market value')).toHaveValue('20')
   await step(page, 'Market value').getByRole('button', { name: 'Market value: at least' }).click()
-  await expect(row(page, 'Market value')).toHaveAccessibleName('Market value, today, $20bn or less: 2 left, 1 removed')
+  await expect(row(page, 'Market value')).toHaveAccessibleName('Market value, when last read, $20bn or less: 2 left, 1 removed')
   // Kept over a reload, and one more answer on the card.
   await page.reload()
   await expect(row(page, 'Market value')).toHaveAccessibleName(/\$20bn or less/)
@@ -457,6 +457,14 @@ test('a European company shows its yearly report and opens it', async ({ page, c
   await panel(page).getByRole('button', { name: /^Data/ }).click()
   await panel(page).getByRole('button', { name: /^Size:/ }).click()
   await expect(panel(page).locator('.screen__sources li')).toHaveText(['Schneider Electric SU.PA$151bn SEC prices, 14 Dec'])
+})
+
+test('a source that may not be read any more is said to be so, where its numbers are on screen', async ({ page, context }) => {
+  const body = { ...screen, scope: { ...screen.scope, stopped: true } }
+  await open(page, context, () => ({ json: body }))
+  await expect(panel(page)).toContainText('Finviz is no longer read. Its numbers stay as they were on 30 Dec or before.')
+  await open(page, context, () => ({ json: { ...body, companies: body.companies.map((c) => ({ ...c, sources: {} })) } }))
+  await expect(panel(page).locator('.screen__scope')).toBeVisible(); await expect(panel(page).locator('.screen__stopped')).toHaveCount(0)
 })
 
 test('two sources that disagree give no pass, and the Data view shows both numbers', async ({ page, context }) => {

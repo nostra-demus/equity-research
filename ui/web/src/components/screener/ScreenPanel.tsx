@@ -305,6 +305,7 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
           {!full && <Close onClose={() => setOpen(false)} />}
         </span>
       </header>
+      {data.scope.stopped && data.scope.newest && here.companies.some((c) => Object.values(c.sources).some((s) => s?.from === 'finviz')) && <p className="screen__stopped">Finviz is no longer read. Its numbers stay as they were on {dayMonth(data.scope.newest)} or before.</p>}
       {checking ? here.companies.length ? <ScreenData key={market ?? ''} companies={here.companies} /> : none : <div className="screen__body">
         <div className="screen__left">{funnel}</div>
         <div className="screen__right">

@@ -135,6 +135,9 @@ try {
   const cut = path.join(dir, 'cut', 'filing-facts.json')
   const slow = createFilingFacts(cut, { ...deps, fetchJson: (_url, closing) => new Promise((_resolve, reject) => { closing.addEventListener('abort', () => reject(closing.reason)) }) })
   await slow.read(); await new Promise(setImmediate); await slow.close(); assert.equal(fs.existsSync(cut), false)
+  // So does closing in the pause before a request. The process must not depend on something else to live that long.
+  const idle = createFilingFacts(cut, { fetchJson: deps.fetchJson, now: deps.now }); await idle.read(); const sentBefore = asked.length
+  const shut = Date.now(); await idle.close(); assert.ok(Date.now() - shut < 400, 'the pause is cut off'); assert.equal(asked.length, sentBefore, 'and no request follows it')
   assert.deepEqual(fs.readdirSync(path.dirname(file)), ['filing-facts.json'], 'no half-written file is left behind')
 
   // Foreign companies: once a year, in their own currency, under either set of rules.

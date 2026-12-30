@@ -206,6 +206,12 @@ const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => b
   const old = { ...year, end: '2026-06-30' }
   assert.deepEqual([only(nv, old).return_pct, only(nv, old).sources.return], [21, { from: 'finviz', at: '2026-12-30' }], 'a filing with a newer quarter due is not held against a newer number')
   assert.deepEqual([only({}, old).return_pct, only({}, old).sources.return], [20, { from: 'filing', at: '2026-06-30' }], 'an old filing still beats a gap, with its date')
+  // Finviz is not read any more, so its numbers stand still while companies go on filing.
+  const next = only({ ...nv, roi: 9, salesQoQ: 2 }, { ...year, end: '2026-12-31' })
+  assert.deepEqual([next.return_pct, next.sources.return, next.sales_growth_pct, next.sources.growth], [20, { from: 'filing', at: '2026-12-31' }, 12, { from: 'filing', at: '2026-12-31' }], 'a quarter filed after the last reading stands alone: another quarter is no disagreement')
+  assert.deepEqual(next.sources.sales, { from: 'finviz', at: READ }, 'a rank keeps its one measure, with its own day')
+  const later = companyFacts([company('AAA', 'Alpha Inc', 'Semiconductors', nv)], { version: 2, retrieved_at: AT, newest_end: '2026-09-30', companies: { AAA: { accounts: year, exchange: 'NASDAQ' } } }, NOW + 300 * 86_400_000).get('AAA')!
+  assert.deepEqual([later.return_pct, later.sources.return], [20, both.sources.return], 'an aging filing never gives way to a reading that cannot know a newer quarter')
 
   // The sum behind a filing's return goes with it, so that a reader can check it. Newmont, year to 30 Sep 2026.
   const newmont = only({ roi: 21 }, { ...year, net_income: 9240e6, equity: 35675e6, long_term_debt: 5087e6 })
@@ -234,6 +240,7 @@ const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => b
   assert.equal(seen({}, { ...nv, perf52w: 200, price: 56.4 }).sources.price!.agrees, true, '+200% and +210% are nearly the same price')
   assert.equal(seen({ funds: undefined }).sources.owners!.other, undefined); assert.equal(seen({ funds: 90e6 }).sources.owners!.other, undefined, 'more than the company has')
   assert.equal(seen({}, nv, undefined, '2026-06-30').sources.owners!.other, undefined, 'a newer quarter is out')
+  assert.deepEqual([seen({}, nv, undefined, '2026-12-31').institutions_own_pct, seen({}, nv, undefined, '2026-12-31').sources.owners], [66.7, { from: 'funds', at: '2026-12-31' }], 'fund reports from after the last reading stand alone')
   assert.equal(seen({ year_ago: [['2025-12-20', 17]] }).sources.price!.other, undefined, 'no close near enough to the day')
   const alone52 = seen({}, { price: 20, marketCap: 1050 }); assert.deepEqual([alone52.price_change_1y_pct, alone52.sources.price, alone52.institutions_own_pct, alone52.sources.owners], [9.9, { from: 'closes', at: READ }, 66.7, { from: 'funds', at: '2026-09-30' }], 'and the SEC fills in where Finviz has nothing')
   // A share split two for one in October: $36.40 a year ago is $18.20 now. A jump is read the way Finviz can confirm, or not at all.

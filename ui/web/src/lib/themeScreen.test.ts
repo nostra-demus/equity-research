@@ -286,7 +286,7 @@ assert.ok(STEPS.every((s) => s.rule.measure && s.rule.source && s.rule.gap && (s
   const paid = addStep(off(), stepOf('dividend')); assert.deepEqual(paid.knownOnly, ['dividend'])
   const pay = stage(runFunnel([co('PAYS', more({ dividend: 3.1 })), co('LESS', more({ dividend: 1 })), co('NONE')], groups, freshPicks(groups), paid), 'dividend')
   assert.deepEqual([names(pay.left), pay.dropped, pay.unknown, pay.unknownOut], ['PAYS', 2, 0, 1])
-  assert.deepEqual(answersFor(co('PAYS', more({ dividend: 3.1 })), paid).filter((a) => a.id === 'dividend').map((a) => [a.text, a.source]), [['3.1% · at today’s price', 'Finviz, read 30 Dec']])
+  assert.deepEqual(answersFor(co('PAYS', more({ dividend: 3.1 })), paid).filter((a) => a.id === 'dividend').map((a) => [a.text, a.source]), [['3.1% · at the price last read', 'Finviz, read 30 Dec']])
   // Settings of a page from before these filters: they are simply not there yet.
   const old = JSON.parse(JSON.stringify(start)); delete old.flipped; old.off = old.off.filter((id: string) => !STEPS.find((s) => s.id === id)?.group)
   for (const s of STEPS.filter((x) => x.group)) delete old.levels[s.id]
