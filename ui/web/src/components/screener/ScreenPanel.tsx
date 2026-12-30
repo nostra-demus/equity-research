@@ -253,7 +253,7 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
   const whom = (s: Stage) => s.id === 'market' || s.id === 'sector' || s.id === 'suppliers'
   const choices = toAdd(settings)
   /** Its only source is closed, and nobody here has a number for it: there is nothing to filter. */
-  const shut = (s: Step) => s.rule.source === NONE_NOW && !data.companies.some((c) => s.level!.at(c) !== null || c.more?.old?.[s.id as MoreId])
+  const shut = ({ id, rule, level }: Step) => rule.source === NONE_NOW && !!level && !data.companies.some((c) => level.at(c) !== null || c.more?.old?.[id as MoreId])
   const funnel = (
     <>
       {theme.hype_cycle && (

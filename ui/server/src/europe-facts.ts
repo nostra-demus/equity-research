@@ -264,11 +264,10 @@ export function europeCompanies({ held, certificates, accounts }: Parts, rates: 
     const earned = !trust && profit.now > 0 ? round(pe, 2) : null
     const filed: ScreenSource = { from: 'annual', at: book.end }
     const margin = of(book.gross)
-    // For the filters a reader can add, by the same rules as Finviz's: no yield where more cash goes out than comes in, and
-    // neither debt nor cash flow for a bank or an insurer.
+    // For the filters a reader can add, by the same rules as a US company's: neither debt nor cash flow for a bank or an insurer.
     const values: ScreenMore['values'] = {}
     const put = (id: MoreId, v: number | null, places = 1) => { if (v !== null && Number.isFinite(v)) values[id] = round(v, places) }
-    const yielded = (cash: number) => (cash > 0 ? cash * usd / (size * 1e6) * 100 : null)
+    const yielded = (cash: number) => cash * usd / (size * 1e6) * 100
     put('operating_margin', of(book.operating))
     if (book.dividends) put('dividend', yielded(Math.abs(book.dividends.now)))
     if (!financial && book.debt && equity && equity.now > 0) put('debt', book.debt.now / equity.now, 2)

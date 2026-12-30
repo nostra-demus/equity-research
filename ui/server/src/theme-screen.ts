@@ -98,6 +98,8 @@ const FUNDS: Span = { from: 45, until: 170 }
 const ANY_DAY: Span = { from: -Infinity, until: Infinity }
 /** How far a share stands below its high changes with every price. */
 const FRESH_PRICE_MS = 48 * 60 * 60_000
+/** The SEC's newest close is two to six weeks old. A share that has not been in its list for longer has no price. */
+const CLOSE_OLD_MS = 50 * 86_400_000
 /** How far two sources may be apart and still say the same: points for a percentage, a share of it for an amount. A price
  *  change is held against the price it leads to, because +200% and +210% are nearly the same price. */
 const APART = { size: 0.15, sales: 0.15, price: 0.1, return: 5, margin: 5, growth: 3, owners: 10 } as const
@@ -174,16 +176,17 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
     const line = market?.lines[marketSymbol(row.ticker)]
     const reports = market?.funds
     // The newest close in the SEC's files, on all shares of the company. The funds' own count of its shares says whether the
-    // filing's count is in the same unit (Berkshire files in A shares, some in thousands), and a jump since then leaves no
-    // size. The US share of a foreign company can stand for several of its own, so only one that is American or in the
+    // filing's count is in the same unit (Berkshire files in A shares, some in thousands). A jump in the price since then leaves
+    // no size, and so does one in the count that no price shows. The US share of a foreign company can stand for several of its own, so only one that is American or in the
     // S&P 500, which takes no such shares, gets a size this way.
     const lots = group.map((g) => market?.lines[marketSymbol(g.ticker)]?.funds)
     const part = book?.shares && lots.every((x) => x !== undefined) ? lots.reduce((sum, x) => sum + x!, 0) / book.shares * 100 : null
-    const whole = !!line && (t('country') === 'USA' || /S&(amp;)?P\s*500/i.test(t('index') ?? '')) && part !== null && part >= 1 && part <= 130 && !(line.jump && line.jump > book!.end)
+    const recent = !!line && now - Date.parse(line.last[0]) <= CLOSE_OLD_MS
+    const whole = recent && (t('country') === 'USA' || /S&(amp;)?P\s*500/i.test(t('index') ?? '')) && part !== null && part >= 1 && part <= 130 && (line!.jump ? line!.jump <= book!.end : !book!.recount)
     const size = take('size', whole ? { value: line!.last[1] * book!.shares! / 1e6, at: line!.last[0] } : null, r('marketCap'), 'finviz', ANY_DAY)
     // Finviz leads on both: it has every company, measured the same way, and corrects a price for splits.
     const back = take('return', own(of(book?.net_income, invested)), r(financial ? 'roe' : 'roi'))
-    const year = line?.before ? { value: (line.last[1] / line.before[1] - 1) * 100, at: line.last[0] } : null
+    const year = recent && line!.before ? { value: (line!.last[1] / line!.before[1] - 1) * 100, at: line!.last[0] } : null
     const change = take('price', yearChange(line, r('price'), r('perf52w')) ?? year, r('perf52w'), 'finviz', ANY_DAY)
     // The funds' shares at today's price, against the whole company's. That also holds where one US share stands for
     // several of the company's own. Two listed classes are two lines for the funds and one company here, so not then.
@@ -221,11 +224,12 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
     const trailing = forward || industry?.startsWith('REIT') ? null
       : (n('PE') ?? 0) > 0 ? { ...r('PE')!, from: 'finviz' as const } : book?.net_income && book.net_income > 0 && size !== null ? { value: round(size * 1e6 / book.net_income, 2), at: book.end, from: 'filing' as const } : null
     if (forecast ?? trailing) sources.earnings = { from: trailing?.from ?? 'finviz', at: (forecast ?? trailing)!.at.slice(0, 10) }
-    /** The same from its own filing. A year's cash and dividends stand against the size of today. */
+    /** The same from its own filing. A year's cash and dividends stand against the size of today. More
+     *  cash out than in is a number too, below zero. */
     const filedMore = (): ScreenMore | null => {
       const values: ScreenMore['values'] = {}; const read: ScreenMore['read'] = {}
       const put = (id: MoreId, v: number | null | undefined, at: string, places = 1) => { if (v !== null && v !== undefined && Number.isFinite(v)) { values[id] = round(v, places); read[id] = at } }
-      const full = book?.year; const yielded = (cash: number | undefined) => (cash !== undefined && cash > 0 && size ? cash / (size * 1e6) * 100 : null)
+      const full = book?.year; const yielded = (cash: number | undefined) => (cash !== undefined && size ? cash / (size * 1e6) * 100 : null)
       if (full) put('dividend', yielded(full.dividends), full.end)
       if (book && !financial) {
         put('operating_margin', of(book.operating_income, book.sales), book.end)
@@ -345,10 +349,10 @@ export function buildThemeScreen(theme: InvestorTheme, map: ScreenMap, facts: Ma
     const inside = [...new Set(facts.values())].filter((f) => f.industry && industries.has(f.industry))
     for (const f of inside) if (fits(f, g.members.where)) add(f.ticker, i)
     // A row about a number that no US-listed company has at the moment is not a row without companies.
-    const us = inside.filter((f) => !f.home)
+    const us = inside.filter((f) => !f.home); const level = g.members.where?.min_debt_to_equity
     for (const [key, of, word] of NEEDS) if (us.length && g.members.where?.[key] !== undefined) {
       if (us.every((f) => f[of] === null)) g.not_known = `US-listed companies not known: no ${word}`
-      else if (of === 'debt_to_equity' && us.some((f) => f.long_debt_only && f.debt_to_equity !== null && f.debt_to_equity < g.members!.where!.min_debt_to_equity!)) g.not_known = 'US-listed companies by long-term debt alone, so some can be missing'
+      else if (of === 'debt_to_equity' && us.some((f) => f.long_debt_only && f.debt_to_equity !== null && level !== undefined && f.debt_to_equity < level)) g.not_known = 'US-listed companies by long-term debt alone, so some can be missing'
     }
     for (const c of g.members.companies ?? []) { const f = facts.get(c.ticker); if (f && sameCompany(c.name, f.name)) add(f.ticker, i) }
   })

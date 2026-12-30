@@ -1,8 +1,9 @@
 import type { ScreenFiling } from '../../shared/theme-screen'
+import { splitIn } from './sec-market'
 import { createSourceStore, type Source, type SourceDeps } from './source-store'
 
 // What listed companies report about themselves, read from the SEC for the whole market at once. The SEC publishes one
-// free file per line of the accounts and per period ("frames"), so a day costs about 150 requests and never one
+// free file per line of the accounts and per period ("frames"), so a day costs about 160 requests and never one
 // per company. Every figure is the company's own filing, with the day its period ended and a link.
 //
 // Three rules hold for every figure here:
@@ -18,6 +19,12 @@ const SALES = ['Revenues', 'RevenueFromContractWithCustomerExcludingAssessedTax'
 const EQUITY = 'StockholdersEquity'
 const DEBT = ['LongTermDebtNoncurrent', 'LongTermDebt', 'LongTermDebtAndCapitalLeaseObligations'] as const
 const SHARES = 'WeightedAverageNumberOfDilutedSharesOutstanding'
+/** The count on the first page of a report, some weeks after its period ends. Only a company with one kind of share has it here. */
+const COVER = 'EntityCommonStockSharesOutstanding'
+/** What others than its shareholders own of the company's businesses. */
+const OTHERS = 'MinorityInterest'
+/** Where others own more than this of the whole, its own shares do not say what the business is worth. */
+const OTHERS_MOST = 1 / 3
 /** Debt due within a year: all of it, or the part of the long-term debt and the short-term loans apart. */
 const DUE = ['DebtCurrent', 'LongTermDebtCurrent', 'ShortTermBorrowings', 'CommercialPaper'] as const
 /** Cash lines. A company files them for the year so far, and the SEC's files hold only quarters and years, so they are read
@@ -40,8 +47,10 @@ export interface FilingAccounts {
   /** All of it, where the filing shows what is due within a year too. */
   debt?: number
   operating_income?: number
-  /** Diluted, the average of the quarter. */
+  /** Diluted, the average of the quarter, or the count on the report's first page where that is more. */
   shares?: number
+  /** Many more or fewer than a quarter before, as after a split. */
+  recount?: true
   /** The last full year: cash from operations less what was paid for plant and equipment, the dividends paid, and its sales
    *  with those of five years before. */
   year?: { end: string; free_cash?: number; dividends?: number; sales?: number; sales_before?: number }
@@ -73,7 +82,7 @@ export function latestFiledQuarter(now: number): Quarter {
 /** The SEC's names for a period: a balance on a day (I), a quarter, a year. */
 const onDay = (q: Quarter) => `CY${q.year}Q${q.quarter}I`
 const inQuarter = (q: Quarter) => `CY${q.year}Q${q.quarter}`
-type Taxonomy = 'us-gaap' | 'ifrs-full'
+type Taxonomy = 'us-gaap' | 'ifrs-full' | 'dei'
 export const frameUrl = (tag: string, period: string, unit = 'USD', taxonomy: Taxonomy = 'us-gaap') => `https://data.sec.gov/api/xbrl/frames/${taxonomy}/${tag}/${unit}/${period}.json`
 /** Which company files under which number, its tickers, and the exchange each one trades on. */
 export const SEC_TICKERS_URL = 'https://www.sec.gov/files/company_tickers_exchange.json'
@@ -144,7 +153,7 @@ const newestFact = (flow: Flow) => [...flow.quarters, ...flow.years].reduce<Fact
 
 /** The accounts of one company, all at one period end. `sales` holds one flow for each name the line goes by. */
 export function accountsOf(cik: number, lines: { sales: Flow[]; gross_profit: Flow; net_income: Flow; shares: Flow; equity: Fact[]; debt: Fact[][]
-  operating_income?: Flow; due?: Fact[][]; cash?: Fact[]; capex?: Fact[][]; dividends?: Fact[][]; sales_before?: Fact[][] }): FilingAccounts | null {
+  operating_income?: Flow; due?: Fact[][]; cash?: Fact[]; capex?: Fact[][]; dividends?: Fact[][]; sales_before?: Fact[][]; cover?: Fact[]; others?: Fact[] }): FilingAccounts | null {
   const last = [...lines.sales, lines.net_income].flatMap((flow) => newestFact(flow) ?? []).reduce<Fact | null>((best, f) => (!best || f.end > best.end ? f : best), null)
   if (!last) return null
   const end = Date.parse(last.end)
@@ -162,22 +171,33 @@ export function accountsOf(cik: number, lines: { sales: Flow[]; gross_profit: Fl
   put('net_income', yearTo(lines.net_income, end))
   put('equity', at(lines.equity))
   put('long_term_debt', lines.debt.map(at).find((v) => v !== undefined))
-  put('shares', at(lines.shares.quarters) ?? at(lines.shares.years))
+  // The average misses shares issued late in the quarter, and those a loss leaves out. Two counts far apart are not in the
+  // same unit, or a split lies between them, and then there is none.
+  const average = at(lines.shares.quarters) ?? at(lines.shares.years)
+  const cover = (lines.cover ?? []).filter((f) => f.val > 0 && Date.parse(f.end) >= end - SAME_END && Date.parse(f.end) <= end + 130 * DAY_MS).sort((a, b) => b.end.localeCompare(a.end))[0]?.val
+  const others = at(lines.others ?? []); const held = at(lines.equity)
+  const most = Math.max(average ?? 0, cover ?? 0)
+  if (most > 0 && most <= 1.5 * Math.min(average ?? most, cover ?? most) && !(others !== undefined && held !== undefined && others > OTHERS_MOST * (held + others))) {
+    put('shares', most)
+    const earlier = lines.shares.quarters.find((f) => near(f.end, end - 91 * DAY_MS))?.val
+    if (earlier && earlier > 0 && splitIn(earlier, most) !== 1) accounts.recount = true
+  }
   if (lines.operating_income) put('operating_income', yearTo(lines.operating_income, end))
-  // `LongTermDebt` has the part due within a year in it, `LongTermDebtNoncurrent` has not. What the filing does not show is
-  // never taken for nothing: without a line for the near debt, only the long-term part is known.
+  // `LongTermDebt` has the part due within a year in it, `LongTermDebtNoncurrent` has not. The third name counts leases too,
+  // so it is no part of a sum. What the filing does not show is never taken for nothing: without a line for the short-term
+  // loans, only the long-term part is known.
   const [far, whole] = lines.debt.map(at); const [due, part, loans, paper] = (lines.due ?? []).map(at)
-  const short = loans ?? paper
-  put('debt', far !== undefined && due !== undefined ? far + due : whole !== undefined && short !== undefined ? whole + short : far !== undefined && part !== undefined ? far + part + (short ?? 0) : undefined)
+  const long = whole ?? (far !== undefined && part !== undefined ? far + part : undefined); const short = loans ?? paper
+  put('debt', far !== undefined && due !== undefined ? far + due : long !== undefined && short !== undefined ? long + short : undefined)
   // The last full year, by whichever yearly line is newest, and not more than a year behind the rest.
   const yearly = [lines.cash ?? [], ...lines.sales.map((f) => f.years)].flat().map((f) => f.end).filter((d) => Date.parse(d) >= end - 366 * DAY_MS && Date.parse(d) <= end + SAME_END).sort().pop()
   if (yearly) {
     const on = (facts: Fact[] | undefined, day = Date.parse(yearly)) => facts?.find((f) => near(f.end, day))?.val
     const first = (sets: Fact[][] | undefined) => sets?.map((s) => on(s)).find((v) => v !== undefined)
-    const most = (sets: Fact[][] | undefined, day?: number) => { const all = (sets ?? []).flatMap((s) => on(s, day) ?? []).filter((v) => v > 0); return all.length ? Math.max(...all) : undefined }
     const cash = on(lines.cash); const paid = first(lines.capex); const dividends = first(lines.dividends)
-    const sales = most(lines.sales.map((f) => f.years)); const sales_before = most(lines.sales_before, Date.parse(yearly) - GROWTH_YEARS * 365.25 * DAY_MS)
-    const full = { ...(cash !== undefined && paid !== undefined ? { free_cash: cash - Math.abs(paid) } : {}), ...(dividends !== undefined ? { dividends: Math.abs(dividends) } : {}), ...(sales !== undefined && sales_before !== undefined ? { sales, sales_before } : {}) }
+    // Both years under one name: a wider one can have come in since.
+    const pairs = lines.sales.flatMap((f, i) => { const sales = on(f.years); const sales_before = on(lines.sales_before?.[i], Date.parse(yearly) - GROWTH_YEARS * 365.25 * DAY_MS); return sales && sales_before && sales > 0 && sales_before > 0 ? [{ sales, sales_before }] : [] })
+    const full = { ...(cash !== undefined && paid !== undefined ? { free_cash: cash - Math.abs(paid) } : {}), ...(dividends !== undefined ? { dividends: Math.abs(dividends) } : {}), ...pairs.sort((a, b) => b.sales - a.sales)[0] }
     if (Object.keys(full).length) accounts.year = { end: yearly, ...full }
   }
   return Object.keys(accounts).length > 2 ? accounts : null
@@ -253,13 +273,14 @@ async function collect(sec: Source, now: number): Promise<FilingFacts> {
     const of = (periods: Map<number, Fact>[], cik: number) => periods.flatMap((m) => m.get(cik) ?? [])
     return (cik) => ({ quarters: of(q, cik), years: of(y, cik) })
   }
-  const balances = async (tag: string): Promise<(cik: number) => Fact[]> => {
+  const balances = async (tag: string, named: Omit<Named, 'tag'> = {}): Promise<(cik: number) => Fact[]> => {
     const days: Map<number, Fact>[] = []
-    for (let back = 0; back < 3; back++) days.push(await readFrame(sec, { tag }, onDay(before(next, back))))
+    for (let back = 0; back < 3; back++) days.push(await readFrame(sec, { tag, ...named }, onDay(before(next, back))))
     return (cik) => days.flatMap((m) => m.get(cik) ?? [])
   }
   const sales = []; for (const tag of SALES) sales.push(await flow(tag))
   const gross = await flow('GrossProfit'); const income = await flow('NetIncomeLoss'); const shares = await flow(SHARES, 'shares', 3, 2)
+  const cover = await balances(COVER, { unit: 'shares', taxonomy: 'dei' }); const others = await balances(OTHERS)
   const equity = await balances(EQUITY)
   const debt = []; for (const tag of DEBT) debt.push(await balances(tag))
   const due = []; for (const tag of DUE) due.push(await balances(tag))
@@ -272,7 +293,7 @@ async function collect(sec: Source, now: number): Promise<FilingFacts> {
   const each = <T,>(reads: ((cik: number) => T)[], cik: number) => reads.map((read) => read(cik))
   for (const cik of tickers.keys()) {
     const accounts = accountsOf(cik, { sales: each(sales, cik), gross_profit: gross(cik), net_income: income(cik), shares: shares(cik), equity: equity(cik), debt: each(debt, cik),
-      operating_income: operating(cik), due: each(due, cik), cash: cash(cik), capex: each(capex, cik), dividends: each(dividends, cik), sales_before: each(before5, cik) })
+      operating_income: operating(cik), due: each(due, cik), cash: cash(cik), capex: each(capex, cik), dividends: each(dividends, cik), sales_before: each(before5, cik), cover: cover(cik), others: others(cik) })
     if (accounts) put(cik, accounts.end, (company) => { company.accounts = accounts })
   }
   return { version: 3, retrieved_at: new Date(now).toISOString(), ...found }

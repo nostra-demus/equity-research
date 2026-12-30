@@ -281,13 +281,12 @@ assert.ok(STEPS.every((s) => s.rule.measure && s.rule.source && s.rule.gap && (s
   const only = addStep(off(), size)
   assert.equal(at(only), 'BIG GAP | $10bn or more | 1'); assert.equal(at(flipStep(only, size)), 'SMALL GAP | $10bn or less | 1')
   assert.equal(scorecard(small, only).marks.length, 11); assert.equal(scorecard(small, off()).marks.length, 10)
-  // An empty dividend nearly always means that none is paid, so this one starts without them.
+  // An empty dividend can mean that none is paid, or that the filing uses another name for it, so it drops nobody by itself.
   const more = (values: NonNullable<ScreenCompany['more']>['values']) => ({ more: { from: 'finviz' as const, at: '2026-12-30', values } })
   const paid = addStep(off(), stepOf('dividend')); assert.deepEqual(keepUnknown({ ...paid, knownOnly: ['moat', 'dividend'] }).knownOnly, ['moat'])
-  // Without the number it is left out only where its source gives it for others. A company with no open source is not known.
   const list = [co('PAYS', more({ dividend: 3.1 })), co('LESS', more({ dividend: 1 })), co('NONE', more({ debt: 1 })), co('SHUT'), co('ELSE', { more: { from: 'twse', at: '2026-12-30', values: { debt: 1 } } })]
   const pay = stage(runFunnel(list, groups, freshPicks(groups), paid), 'dividend')
-  assert.deepEqual([names(pay.left), pay.dropped, pay.unknown, pay.unknownOut], ['PAYS SHUT ELSE', 2, 2, 1])
+  assert.deepEqual([names(pay.left), pay.dropped, pay.unknown, pay.unknownOut], ['PAYS NONE SHUT ELSE', 1, 3, 0])
   const strict = stage(runFunnel(list, groups, freshPicks(groups), { ...paid, knownOnly: ['dividend'] }), 'dividend')
   assert.deepEqual([names(strict.left), strict.unknown, strict.unknownOut], ['PAYS', 0, 3])
   assert.deepEqual(answersFor(co('PAYS', more({ dividend: 3.1 })), paid).filter((a) => a.id === 'dividend').map((a) => [a.text, a.source]), [['3.1%', 'Finviz, read 30 Dec, period not given']])

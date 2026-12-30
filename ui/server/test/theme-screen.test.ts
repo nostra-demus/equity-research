@@ -238,10 +238,12 @@ const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => b
     assert.deepEqual(f.more, { from: 'filing', at: '2025-12-31', values: { operating_margin: 20, debt: 0.75, cash_yield: 4, dividend: 2 }, read: { operating_margin: '2026-09-30', debt: '2026-09-30', cash_yield: '2025-12-31', dividend: '2025-12-31' } })
     assert.deepEqual([f.debt_to_equity, f.sales_growth_5y_pct, f.price_change_1y_pct, f.sources.price], [0.75, 13.7, 30, { from: 'closes', at: '2026-12-10' }])
     assert.deepEqual(at(full, {}, 'Financial').more?.values, { dividend: 2 }, 'a bank’s debt and cash say nothing')
-    assert.deepEqual(at({ ...full, year: { ...full.year, free_cash: -1 } }).more?.values.cash_yield, undefined)
+    assert.deepEqual(at({ ...full, year: { ...full.year, free_cash: -39e6 } }).more?.values.cash_yield, -4, 'more cash out than in is a number too')
+    assert.deepEqual(at(full, { last: ['2026-11-09', 19.5] }).sources.size, undefined, 'no close for 50 days is no price'); assert.equal(at(full, { last: ['2026-11-09', 19.5] }).price_change_1y_pct, null)
+    assert.equal(at({ ...full, recount: true }, { jump: '2026-08-02' }).market_cap_musd, 975, 'a split the prices show, before the count')
     assert.equal(at({ ...full, net_income: -5e6 }).loss_making, true, 'with a size a loss is an answer again')
     // No size where the two counts of the shares do not fit, where the shares changed since, and where one share stands for several.
-    for (const [what, l, accounts, country, index] of [['in thousands', {}, { shares: 50e3 }, 'USA'], ['in A shares', { funds: 900e6 }, {}, 'USA'], ['a thousand times too many', {}, { shares: 50e9 }, 'USA'], ['not counted by the funds', { funds: undefined }, {}, 'USA'], ['split since', { jump: '2026-11-02' }, {}, 'USA'], ['foreign', {}, {}, 'China']] as [string, object, object, string, string?][]) {
+    for (const [what, l, accounts, country, index] of [['in thousands', {}, { shares: 50e3 }, 'USA'], ['in A shares', { funds: 900e6 }, {}, 'USA'], ['a thousand times too many', {}, { shares: 50e9 }, 'USA'], ['not counted by the funds', { funds: undefined }, {}, 'USA'], ['split since', { jump: '2026-11-02' }, {}, 'USA'], ['many more shares, and no jump in the price yet', {}, { recount: true }, 'USA'], ['foreign', {}, {}, 'China']] as [string, object, object, string, string?][]) {
       const g = at({ ...full, ...accounts }, l, 'Technology', country, index)
       assert.deepEqual([g.market_cap_musd, g.trailing_pe, g.price_to_sales, g.institutions_own_pct, g.more?.values.dividend, g.loss_making], [null, null, null, null, undefined, false], what)
     }

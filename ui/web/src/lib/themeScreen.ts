@@ -58,9 +58,6 @@ export interface Step {
   kinds?: Record<Verdict, string> & { keeps: string }
   /** Where the filter stands in the list of filters to add. A step without it is one of the framework's. */
   group?: string
-  /** An empty number nearly always is an answer here, so a company without one is left out where its source gives the
-   *  number for others. Where no source is open for it, it is not known like any other. */
-  strict?: true
   /** The starting level. */
   usual: number
   on: boolean
@@ -158,11 +155,11 @@ const ADDED: Step[] = [
     { measure: 'What is left of sales after the cost of what was sold', source: FILED, home: AT_HOME, gap: APART }, { year: true, sourced: { key: 'margin', field: 'gross_margin_pct' } }),
   added('Profit', 'operating_margin', 'Operating margin', 'past 12 months', 15, level('≥', '%', more('operating_margin'), axis('%', -10, 50, 3, [-10, 5, 20, 35, 50])), percent, { measure: 'Operating profit ÷ sales', source: FILED, home: BY_REPORT, gap: 'Its filing gives no operating profit. Not used for banks and insurers' }, { year: true }),
   added('Profit', 'cash_yield', 'Free cash flow yield', 'last full year', 4, level('≥', '%', more('cash_yield'), axis('%', 0, 15, 1, [0, 5, 10, 15], 0.5), { min: 0 }), percent,
-    { measure: 'Cash from operations less what was paid for plant and equipment ÷ market value', source: PRICED, home: BY_REPORT, gap: 'More cash goes out than comes in, or no market value. Not worked out for banks and insurers' }, { year: true, strict: true }),
+    { measure: 'Cash from operations less what was paid for plant and equipment ÷ market value', source: PRICED, home: BY_REPORT, how: 'Below zero where more cash goes out than comes in', gap: 'Its filing does not show both, or no market value. Not worked out for banks and insurers' }, { year: true }),
   added('Growth', 'growth5', 'Sales growth, 5 years', 'average a year', 10, level('≥', '%', (c) => c.sales_growth_5y_pct, axis('%', -10, 40, 2.5, [-10, 0, 10, 20, 30, 40])), (v) => signed(v), { measure: 'Sales of the last full year against those of five years before, as an average a year', source: FILED, gap: 'Its filings do not give both years' }),
   added('Growth', 'profit_forecast', 'EPS growth forecast', 'earnings per share, next year', 15, level('≥', '%', more('profit_forecast'), axis('%', -20, 80, 5, [-20, 0, 20, 40, 60, 80])), (v) => signed(v), { measure: 'Forecast growth of earnings per share (EPS) in the next fiscal year', how: 'Not total profit, which grows at another pace when the number of shares changes' }),
-  added('Debt, payouts', 'debt', 'Debt to equity', 'newest balance sheet', 1, level('≤', '×', more('debt'), axis('×', 0, 4, 0.2, [0, 1, 2, 3, 4], 0.1), { min: 0 }), (v) => `${Math.round(v * 100) / 100}×`, { measure: 'All debt ÷ equity, without leases', source: FILED, home: BY_REPORT, gap: 'Its filing does not show the debt due within a year, or equity is below zero. Not used for banks and insurers' }),
-  added('Debt, payouts', 'dividend', 'Dividend yield', 'last full year, at the newest price', 2, level('≥', '%', more('dividend'), axis('%', 0, 10, 0.5, [0, 2, 4, 6, 8, 10], 0.5), { min: 0 }), percent, { measure: 'Dividends paid in the last full year ÷ market value', source: PRICED, home: BY_REPORT, gap: 'None is paid, or no market value' }, { year: true, strict: true }),
+  added('Debt, payouts', 'debt', 'Debt to equity', 'newest balance sheet', 1, level('≤', '×', more('debt'), axis('×', 0, 4, 0.2, [0, 1, 2, 3, 4], 0.1), { min: 0 }), (v) => `${Math.round(v * 100) / 100}×`, { measure: 'All debt ÷ equity, without leases', source: FILED, home: BY_REPORT, gap: 'Its filing does not show all the debt due within a year, or equity is below zero. Not used for banks and insurers' }),
+  added('Debt, payouts', 'dividend', 'Dividend yield', 'last full year, at the newest price', 2, level('≥', '%', more('dividend'), axis('%', 0, 10, 0.5, [0, 2, 4, 6, 8, 10], 0.5), { min: 0 }), percent, { measure: 'Dividends paid in the last full year ÷ market value', source: PRICED, home: BY_REPORT, gap: 'Its filing shows none, or no market value. Most of these pay none' }, { year: true }),
   added('Owners', 'insiders', 'Insiders own', 'of the company', 5, level('≥', '%', (c) => c.insider_own_pct, axis('%', 0, 50, 2.5, [0, 10, 20, 30, 40, 50]), { min: 0 }), percent, { measure: 'The part of its shares that its own management holds' }),
   added('Owners', 'trades', 'Change in insider holdings', 'period not given', 0, level('≥', '%', (c) => c.insider_change_pct, axis('%', -20, 20, 2, [-20, -10, 0, 10, 20])), (v) => signed(v), { measure: 'How much the shares its own management holds changed, in percent', how: 'Not proof of buying on the market, and 0% is no change' }),
   added('Owners', 'funds', 'Funds own', 'of the company', 80, level('≤', '%', (c) => c.institutions_own_pct, axis('%', 0, 100, 5, [0, 25, 50, 75, 100]), { min: 0 }), percent,
@@ -299,8 +296,8 @@ export const setStep = (settings: Settings, id: StepId, on: boolean, level = set
   ({ ...settings, levels: { ...settings.levels, [id]: level }, off: STEPS.map((s) => s.id).filter((x) => (x === id ? !on : settings.off.includes(x))) })
 /** A filter put into the funnel. */
 export const addStep = (settings: Settings, step: Step): Settings => setStep(settings, step.id, true)
-/** Settings kept from before a strict filter looked at each company's source: it had left out everyone without a number. */
-export const keepUnknown = (settings: Settings): Settings => ({ ...settings, knownOnly: settings.knownOnly.filter((id) => !STEPS.some((s) => s.id === id && s.strict)) })
+/** Settings kept from before 30 December 2026: these two then left out everyone without a number, unasked. */
+export const keepUnknown = (settings: Settings): Settings => ({ ...settings, knownOnly: settings.knownOnly.filter((id) => id !== 'cash_yield' && id !== 'dividend') })
 /** A filter taken out again: it leaves nothing behind. */
 export function removeStep(settings: Settings, step: Step): Settings {
   const rest = (list: string[]) => list.filter((x) => x !== step.id)
@@ -423,16 +420,14 @@ export function runFunnel(companies: ScreenCompany[], groups: ScreenGroup[], pic
     left.filter((c) => (chain === 'suppliers' ? supplier(c) : chain === 'direct' ? direct(c) : direct(c) || supplier(c))))
   for (const step of stepsOf(settings)) {
     const old = tooOld(step, left)
-    const note = noteOf(step, settings) + (step.year && !noteOf(step, settings).includes('last full year') && left.some((c) => sourceOf(step, c)?.from === 'annual') ? ' or last full year' : '') + (old ? ` · ${old.n === left.length ? 'all' : old.n} too old to use` : '')
+    const basis = noteOf(step, settings)
+    const note = basis + (step.year && !basis.includes('last full year') && left.some((c) => sourceOf(step, c)?.from === 'annual') ? ' or last full year' : '') + (old ? ` · ${old.n === left.length ? 'all' : old.n} too old to use` : '')
     if (settings.off.includes(step.id)) { push(step.id, step.label, note, null, left); continue }
     const only = settings.knownOnly.includes(step.id)
     const verdicts = left.map((c) => ({ c, v: verdictOf(step, c, settings) }))
-    const gives = new Set(step.strict ? companies.flatMap((c) => (c.more && step.level!.at(c) !== null ? [c.more.from] : [])) : [])
-    // Both are measured on the market value, so without one an empty number says nothing.
-    const out = (c: ScreenCompany) => only || !!c.more && c.market_cap_musd !== null && gives.has(c.more.from)
-    const kept = verdicts.filter(({ c, v }) => v === 'pass' || v === 'unknown' && !out(c))
-    const unknown = verdicts.filter(({ v }) => v === 'unknown'); const gone = unknown.filter(({ c }) => out(c)).length
-    push(step.id, step.label, note, levelWords(step, settings.levels[step.id], step.level && signOf(step, settings)) + (step.id === 'moat' && settings.aiProof ? ', after AI' : ''), kept.map(({ c }) => c), unknown.length - gone, gone)
+    const kept = verdicts.filter(({ v }) => v === 'pass' || v === 'unknown' && !only)
+    const unknown = verdicts.filter(({ v }) => v === 'unknown').length; const gone = only ? unknown : 0
+    push(step.id, step.label, note, levelWords(step, settings.levels[step.id], step.level && signOf(step, settings)) + (step.id === 'moat' && settings.aiProof ? ', after AI' : ''), kept.map(({ c }) => c), unknown - gone, gone)
   }
   return stages
 }
@@ -542,7 +537,8 @@ export function googleFinance({ ticker, exchange }: Pick<ScreenCompany, 'ticker'
  *  exchange prints of a margin is the newest report, not a year, and Finviz does not say which months it means. */
 function basisOf(step: Step, s: Pick<ScreenSource, 'from' | 'at'> | null): string {
   const year = s && `year to ${fullDay(s.at)}`
-  if (s?.from === 'annual' || s?.from === 'filing' && (step.id === 'debt' || step.id === 'dividend' || step.id === 'cash_yield')) return step.id === 'gross' ? '' : ` · ${step.id === 'debt' ? `balance sheet of ${fullDay(s.at)}` : step.id === 'dividend' ? `paid in the ${year}, at the newest price` : step.id === 'cash_yield' ? `${year}, at the newest price` : year}`
+  const itsOwn = step.id === 'debt' || step.id === 'dividend' || step.id === 'cash_yield'
+  if (s?.from === 'annual' || s?.from === 'filing' && itsOwn) return step.id === 'gross' ? '' : ` · ${step.id === 'debt' ? `balance sheet of ${fullDay(s.at)}` : step.id === 'dividend' ? `paid in the ${year}, at the newest price` : step.id === 'cash_yield' ? `${year}, at the newest price` : year}`
   if (s?.from === 'finviz' && step.year) return ''
   return ` · ${s?.from === 'twse' && step.id === 'gross' ? 'newest report' : step.id === 'size' && s && s.from !== 'finviz' && s.from !== 'filing' ? 'at the newest price' : step.basis}`
 }

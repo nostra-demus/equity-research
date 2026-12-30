@@ -61,17 +61,26 @@ assert.deepEqual([later.end, later.sales, later.quarter_sales], ['2026-09-30', u
 assert.equal(accountsOf(1, empty), null)
 { // The last full year for what is filed as a sum since January, and all of the debt only where the filing shows the near part.
   const day = (end: string, val: number) => facts([['2025-01-01', end, val]])
-  const all = { ...empty, sales: [caterpillar], operating_income: part(caterpillar, 0.2), cash: day('2025-12-31', 11739), capex: [day('2024-12-31', 1), day('2025-12-31', 4285)], dividends: [[], day('2025-12-31', 2749)], sales_before: [day('2020-12-31', 41748), day('2020-12-31', 39022)] }
+  const all = { ...empty, sales: [caterpillar], operating_income: part(caterpillar, 0.2), cash: day('2025-12-31', 11739), capex: [day('2024-12-31', 1), day('2025-12-31', 4285)], dividends: [[], day('2025-12-31', 2749)], sales_before: [day('2020-12-31', 41748)] }
   const full = accountsOf(18230, all)!
   assert.deepEqual(full.year, { end: '2025-12-31', free_cash: (11739 - 4285) * 1e6, dividends: 2749e6, sales: 67589e6, sales_before: 41748e6 }); assert.equal(Math.round(full.operating_income! / 1e6), Math.round(77773 * 0.2))
   assert.equal(accountsOf(1, { ...all, capex: [[], []] })!.year!.free_cash, undefined, 'what was paid for plant is not filed, so it is not nought')
   assert.equal(accountsOf(1, { ...all, sales_before: [] })!.year!.sales, undefined)
+  // Two names for the sales: both years come from one of them, also where the wider one is new.
+  const two = (before: Fact[][]) => { const { sales, sales_before } = accountsOf(1, { ...all, sales: [caterpillar, part(caterpillar, 0.7)], sales_before: before })!.year!; return [sales && Math.round(sales / 1e6), sales_before && sales_before / 1e6] }
+  assert.deepEqual([two([[], day('2020-12-31', 30000)]), two([day('2020-12-31', 41748), day('2020-12-31', 60000)]), two([[], []])], [[47312, 30000], [67589, 41748], [undefined, undefined]])
   assert.equal(accountsOf(1, { ...empty, net_income: part(caterpillar, 0.1), cash: day('2024-12-31', 5), dividends: [day('2024-12-31', 5)] })!.year, undefined, 'a year that is more than a year behind the rest')
   const on = (v: number) => facts([['', '2026-09-30', v]])
   // [long-term without the near part, long-term with it], [all due within a year, near part, loans, paper]
-  for (const [far, near, debt] of [[[on(30), []], [on(8), on(5), on(3), []], 38], [[on(30), []], [[], on(5), on(3), []], 38], [[on(30), []], [[], on(5), [], []], 35], [[[], on(35)], [[], [], [], on(4)], 39], [[on(30), on(35)], [[], [], [], []], undefined], [[[], on(35)], [[], on(5), [], []], undefined], [[[], []], [on(8), [], [], []], undefined]] as [Fact[][], Fact[][], number | undefined][]) {
+  for (const [far, near, debt] of [[[on(30), []], [on(8), on(5), on(3), []], 38], [[on(30), []], [[], on(5), on(3), []], 38], [[on(30), []], [[], on(5), [], []], undefined], [[on(30), []], [[], on(5), on(0), []], 35], [[[], on(35)], [[], [], [], on(4)], 39], [[on(30), on(35)], [[], [], [], []], undefined], [[[], on(35)], [[], on(5), [], []], undefined], [[[], []], [on(8), [], [], []], undefined]] as [Fact[][], Fact[][], number | undefined][]) {
     assert.equal(accountsOf(1, { ...empty, sales: [caterpillar], debt: far, due: near })!.debt, debt && debt * 1e6)
   }
+  // The shares: the quarter's average, or the count on the first page of the report where that is more.
+  const count = (quarters: [string, number][], cover: [string, number][] = [], equity = 90, others?: number) => { const a = accountsOf(1, { ...empty, sales: [caterpillar], equity: on(equity), shares: { quarters: facts(quarters.map(([end, v]) => [end, end, v])), years: [] }, cover: facts(cover.map(([end, v]) => ['', end, v])), ...(others === undefined ? {} : { others: on(others) }) })!; return [a.shares && a.shares / 1e6, a.recount] }
+  assert.deepEqual(count([['2026-09-30', 100]]), [100, undefined]); assert.deepEqual(count([['2026-09-30', 100]], [['2026-07-24', 500], ['2026-10-23', 120]]), [120, undefined], 'issued late in the quarter')
+  assert.deepEqual(count([['2026-09-30', 100]], [['2026-10-23', 98]]), [100, undefined]); assert.deepEqual(count([], [['2026-10-23', 98]]), [98, undefined])
+  assert.deepEqual(count([['2026-09-30', 100]], [['2026-10-23', 400]]), [undefined, undefined], 'two counts that do not fit'); assert.deepEqual(count([['2026-06-30', 25], ['2026-09-30', 100]]), [100, true], 'four for one since the quarter before')
+  assert.deepEqual([count([['2026-09-30', 100]], [], 90, 40), count([['2026-09-30', 100]], [], 90, 60)], [[100, undefined], [undefined, undefined]], 'others own more than a third of the business')
 }
 // A quarter without any sales, after one that had some, is a fall of all of it and not a missing number.
 const stopped = accountsOf(1, { ...empty, sales: [none, { ...caterpillar, quarters: caterpillar.quarters.map((q) => (q.end === '2026-09-30' ? { ...q, val: 0 } : q)) }] })!
@@ -106,7 +115,7 @@ try {
     asked.push(url)
     if (broken || stumble-- > 0) throw new Error('HTTP 503')
     if (url === SEC_TICKERS_URL) return { fields: ['cik', 'name', 'ticker', 'exchange'], data: [[10, 'A', 'AAA', 'NYSE'], [10, 'A', 'AAA-B', 'NYSE'], [20, 'B', 'BBB', 'Nasdaq'], [30, 'C', 'CCC', null], [40, 'D', 'DDD', 'NYSE'], [50, 'E', 'EEE', 'NYSE'], [60, 'F', 'FFF', 'NYSE'], [70, 'bad', null, 'OTC']] }
-    const [, tag, unit, ccp] = /us-gaap\/(\w+)\/([\w-]+)\/(CY\d{4}(?:Q\dI?)?)\.json$/.exec(url)!
+    const [, tag, unit, ccp] = /(?:us-gaap|dei)\/(\w+)\/([\w-]+)\/(CY\d{4}(?:Q\dI?)?)\.json$/.exec(url)!
     const rows = table[`${tag} ${ccp}`]
     return rows && !(thin && !ccp.endsWith('I')) ? frame(tag, ccp, rows, unit) : null // the SEC has no file for a period nobody filed
   } }
