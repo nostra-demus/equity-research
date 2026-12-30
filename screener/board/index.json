@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T06:20:22Z",
+  "generated_at": "2026-12-30T06:28:14Z",
   "inbox": [
     {
       "inbox_id": "INB-20261230-048",
@@ -100,6 +100,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261230-220",
+      "headline": "South Korea blocks Naver’s US$11 billion takeover of crypto exchange operator",
+      "headline_en": null,
+      "url": "https://www.straitstimes.com/business/south-korea-blocks-navers-us11-billion-takeover-of-crypto-exchange-operator",
+      "source_name": "The Straits Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T06:02:00Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "South Korea blocked Naver's US$11 billion acquisition of a crypto exchange, a major deal cancellation due to regulatory intervention.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "South Korea blocked Naver's US$11 billion acquisition of a crypto exchange, a major deal cancellation due to regulatory intervention.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Naver",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261230-119",
       "headline": "Hyundai Motor, Kia Agree to $80 Million U.S. Settlement Over Engine Defect Claims",
       "headline_en": null,
@@ -146,6 +196,55 @@
           "name": "Kia",
           "ticker": null,
           "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-280",
+      "headline": "Waaree Energies shares fall as firm cancels Rs 3,900 capex plans for Greenfield Project, but announces these new investments",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/waaree-energies-shares-fall-as-firm-cancels-rs-3900-capex-plans-for-greenfield-project-but-announces-these-new-investments/articleshow/137159571.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T05:34:02Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Cancels a Rs 3,900 crore greenfield capex plan (a capacity cut) while announcing new investments whose size the headline does not state.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Cancels a Rs 3,900 crore greenfield capex plan (a capacity cut) while announcing new investments whose size the headline does not state.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Waaree Energies",
+          "ticker": "WAAREEENER",
+          "listing_country": "IN"
         }
       ],
       "size_bucket": "large",
@@ -857,6 +956,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261230-218",
+      "headline": "PhysicsWallah shares jump 5% on SmartSchool acquisition. Why is the edtech firm expanding beyond its core business?",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/physicswallah-shares-jump-5-on-smartschool-acquisition-why-is-the-edtech-firm-expanding-beyond-its-core-business/articleshow/137159702.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T05:42:43Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "PhysicsWallah is expanding its business model through the acquisition of SmartSchool.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "PhysicsWallah is expanding its business model through the acquisition of SmartSchool.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "PhysicsWallah",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261230-215",
       "headline": "Dixon Tech Shares Take A 12% Hit, Abandoned HKC Deal Raises Growth Concerns",
       "headline_en": null,
@@ -1098,6 +1246,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261230-281",
+      "headline": "Johnson & Johnson moves ahead with $5.5 billion talc settlement",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/business/companies/johnson-johnson-moves-ahead-with-5-5-billion-talc-settlement-20062625.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-30T05:49:10Z",
+      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
+      "prelim_note": "Advancing a $5.5 billion talc settlement removes an open litigation overhang but is a large, quantified cash cost.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "Advancing a $5.5 billion talc settlement removes an open litigation overhang but is a large, quantified cash cost.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Johnson & Johnson",
+          "ticker": "JNJ",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1800,203 +1997,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-197",
-      "headline": "PACIFIC LEGEND (08547): EXCHANGE NOTICE - RESUMPTION OF TRADING",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/gem/2026/1230/2026123000293.htm",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-30T05:02:00Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Resumption of trading after a suspension is a material event for liquidity and price discovery.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "Resumption of trading after a suspension is a material event for liquidity and price discovery.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 2,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "operations",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Pacific Legend",
-          "ticker": "08547",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-126",
-      "headline": "ROG: Yarrow Stimulation Program Commences",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.ROG?key=2924-03179353-3A709941",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-30T02:38:00Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "ROG commenced a stimulation program at the Yarrow site, a key operational milestone.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "ROG commenced a stimulation program at the Yarrow site, a key operational milestone.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 2,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "operations",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "ROG",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-118",
-      "headline": "Wemade Passes to Chinese Consortium Control",
-      "headline_en": null,
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284960",
-      "source_name": "Business Korea — All English Articles",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T05:50:00Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Wemade is passing control to a Chinese consortium, representing a significant change in ownership and strategic direction.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "Wemade is passing control to a Chinese consortium, representing a significant change in ownership and strategic direction.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Wemade",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261230-214",
-      "headline": "Ashok Leyland completes merger of Hinduja Leyland Finance with NDL Ventures",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/companies/ashok-leyland-completes-merger-of-hinduja-leyland-finance-with-ndl-ventures/article71871406.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-30T05:48:22Z",
-      "sweep_file": "screener/inbox/2026-12-30_sweep.json",
-      "prelim_note": "Ashok Leyland completed a merger of Hinduja Leyland Finance with NDL Ventures; the headline gives no deal value or stake change, so the financial effect cannot be sized.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "Ashok Leyland completed a merger of Hinduja Leyland Finance with NDL Ventures; the headline gives no deal value or stake change, so the financial effect cannot be sized.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 52,
-      "rank_factors": {
-        "materiality": 52,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 18,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna",
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Ashok Leyland",
-          "ticker": "ASHOKLEY",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -331086,78 +331086,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-1d17bed4cb54",
-      "idea_version": "IDEAV-ec6e9b1ca49eb878",
-      "idea_version_started_at": "2026-12-28T19:28:38Z",
-      "ticker": "4012",
-      "company": "Al Hammadi Holding",
-      "exchange": "TADAWUL",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company issued a guidance update projecting an 8-10% revenue decline due to new healthcare pricing regulations.",
-      "why_now": "The guidance was released on 2026-12-28 and the market has not yet fully adjusted to the specific revenue impact.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-46e1ea0fa233"
-      ],
-      "primary_source_event_id": "EVT-46e1ea0fa233",
-      "source_headlines": [
-        "‎Al Hammadi sees 8-10% revenue drop on healthcare pricing update"
-      ],
-      "source_headline": "‎Al Hammadi sees 8-10% revenue drop on healthcare pricing update",
-      "source_url": "https://www.argaam.com/en/article/articledetail/id/1964127",
-      "source_name": "Argaam — Company Disclosures (English)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-28T18:21:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-28T19:28:38Z",
-      "updated_at": "2026-12-28T19:28:38Z",
-      "decay_at": "2026-12-30T06:21:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-d40739d42c90",
       "idea_version": "IDEAV-bbede852602fd8dd",
       "idea_version_started_at": "2026-12-29T08:40:03Z",
@@ -333720,6 +333648,78 @@
       "surfaced_at": "2026-12-28T01:32:22Z",
       "updated_at": "2026-12-28T01:32:22Z",
       "decay_at": "2026-12-29T11:37:14Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-1d17bed4cb54",
+      "idea_version": "IDEAV-ec6e9b1ca49eb878",
+      "idea_version_started_at": "2026-12-28T19:28:38Z",
+      "ticker": "4012",
+      "company": "Al Hammadi Holding",
+      "exchange": "TADAWUL",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company issued a guidance update projecting an 8-10% revenue decline due to new healthcare pricing regulations.",
+      "why_now": "The guidance was released on 2026-12-28 and the market has not yet fully adjusted to the specific revenue impact.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-46e1ea0fa233"
+      ],
+      "primary_source_event_id": "EVT-46e1ea0fa233",
+      "source_headlines": [
+        "‎Al Hammadi sees 8-10% revenue drop on healthcare pricing update"
+      ],
+      "source_headline": "‎Al Hammadi sees 8-10% revenue drop on healthcare pricing update",
+      "source_url": "https://www.argaam.com/en/article/articledetail/id/1964127",
+      "source_name": "Argaam — Company Disclosures (English)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-28T18:21:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-28T19:28:38Z",
+      "updated_at": "2026-12-28T19:28:38Z",
+      "decay_at": "2026-12-30T06:21:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -336904,9 +336904,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 553,
+    "total_count": 554,
     "shown_count": 497,
-    "hidden_count": 56,
+    "hidden_count": 57,
     "side_counts": {
       "long": {
         "total_count": 280,
@@ -336914,9 +336914,9 @@
         "hidden_count": 30
       },
       "short": {
-        "total_count": 276,
+        "total_count": 277,
         "shown_count": 250,
-        "hidden_count": 26
+        "hidden_count": 27
       }
     },
     "retention": {
@@ -336935,6 +336935,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-1d17bed4cb54",
+        "idea_version": "IDEAV-ec6e9b1ca49eb878",
+        "idea_version_started_at": "2026-12-28T19:28:38Z",
+        "ticker": "4012",
+        "company": "Al Hammadi Holding",
+        "exchange": "TADAWUL",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company issued a guidance update projecting an 8-10% revenue decline due to new healthcare pricing regulations.",
+        "why_now": "The guidance was released on 2026-12-28 and the market has not yet fully adjusted to the specific revenue impact.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-46e1ea0fa233"
+        ],
+        "primary_source_event_id": "EVT-46e1ea0fa233",
+        "source_headlines": [
+          "‎Al Hammadi sees 8-10% revenue drop on healthcare pricing update"
+        ],
+        "source_headline": "‎Al Hammadi sees 8-10% revenue drop on healthcare pricing update",
+        "source_url": "https://www.argaam.com/en/article/articledetail/id/1964127",
+        "source_name": "Argaam — Company Disclosures (English)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-28T18:21:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-28T19:28:38Z",
+        "updated_at": "2026-12-28T19:28:38Z",
+        "decay_at": "2026-12-30T06:21:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-30T06:21:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-720ec90d34ac",
         "idea_version": "IDEAV-a9cf3ec3ae6fe79d",
@@ -373793,85 +373868,12 @@
         "archived_at": "2026-12-13T06:51:35Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-c1a1a479f11f",
-        "idea_version": "IDEAV-c61fb98ae682f37a",
-        "idea_version_started_at": "2026-12-10T06:18:17Z",
-        "ticker": "HMC",
-        "company": "Honda Motor Co.",
-        "exchange": "NYSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The sudden CEO replacement following a $2.6 billion loss on electric vehicle operations signals deep-seated strategic misalignment and potential further write-downs in the EV segment.",
-        "why_now": "The leadership change was announced on 2026-12-10, creating immediate uncertainty regarding the company's near-term capital allocation and turnaround strategy.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 67,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-95ebb44e52de"
-        ],
-        "primary_source_event_id": "EVT-95ebb44e52de",
-        "source_headlines": [
-          "Honda replaces CEO following $2.6 billion loss on electric cars"
-        ],
-        "source_headline": "Honda replaces CEO following $2.6 billion loss on electric cars",
-        "source_url": "https://www.thehindubusinessline.com/companies/honda-replaces-ceo-following-26-billion-loss-on-electric-cars/article71798160.ece",
-        "source_name": "The Hindu BusinessLine",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-10T05:52:39Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-10T01:28:07Z",
-        "updated_at": "2026-12-10T06:18:17Z",
-        "decay_at": "2026-12-11T17:52:39Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-13T06:06:19Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3779,
-    "live_count": 60,
+    "live_count": 59,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -373890,9 +373892,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 5423,
-    "news_picked_today": 341,
-    "news_dropped_today": 3686
+    "news_seen_today": 5874,
+    "news_picked_today": 418,
+    "news_dropped_today": 4060
   },
   "book_momentum": {
     "live_count": 8,
