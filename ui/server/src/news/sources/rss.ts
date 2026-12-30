@@ -45,6 +45,9 @@ export interface RssDeps {
   sleep?: (ms: number) => Promise<void>
   now?: () => Date
   log?: (m: string) => void
+  /** Gets every item of a feed that has changed, also those too old for the news queue. False: they could not be kept, so
+   *  the feed's validators stay where they are and the publisher sends the same items again. */
+  keepWhole?: (feedUrl: string, items: RawArticle[]) => boolean
 }
 
 interface FeedEntry {
@@ -553,19 +556,17 @@ export async function fetchRss(opts: RssOptions, deps: RssDeps = {}): Promise<Ra
         // can mutate `cache`, the retry sends that new ETag, and a 304 erases the only chance to read the feed.
         const etag = res.headers.get('etag')
         const lastModified = res.headers.get('last-modified')
-        if (etag || lastModified) cache[endpoint] = { etag: etag || undefined, lastModified: lastModified || undefined }
+        const whole: RawArticle[] = []
         const arts: RawArticle[] = []
         for (const it of items) {
           const d = it.date ? new Date(it.date) : null
-          const fresh = !d || Number.isNaN(d.getTime()) || d.getTime() >= oldestMs
-          if (!fresh) continue
           let domain: string
           try {
             domain = new URL(it.link).hostname
           } catch {
             continue
           }
-          arts.push({
+          whole.push({
             title: barsPrograms(new URL(endpoint).hostname) ? exchangeHeadline(it.title, it.snippet) : it.title,
             url: it.link,
             domain,
@@ -574,7 +575,10 @@ export async function fetchRss(opts: RssOptions, deps: RssDeps = {}): Promise<Ra
             source_name: feed.source_name,
             snippet: it.snippet || undefined,
           })
+          const fresh = !d || Number.isNaN(d.getTime()) || d.getTime() >= oldestMs
+          if (fresh) arts.push(whole.at(-1)!)
         }
+        if ((deps.keepWhole?.(feed.url, whole) ?? true) && (etag || lastModified)) cache[endpoint] = { etag: etag || undefined, lastModified: lastModified || undefined }
         rec(feed, arts.length ? 'ok' : 'empty', arts.length, undefined, endpoint)
         return arts
       } catch (e: any) {

@@ -12,6 +12,7 @@ import { appendFeedItems, inspectFeedCapacity, inspectHistoricalFeedIdentities, 
 import { assignDedupGroups } from './dedup'
 import { fetchGdelt } from './sources/gdelt'
 import { acknowledgeRssDeliveries, fetchRss } from './sources/rss'
+import { INDIA_FEED, noteIndiaResults } from './events-calendar'
 import { fetchGovData } from './sources/gov-data'
 import { fetchReddit } from './sources/reddit'
 import { eventIdFor, loadLedgerEventIds, normalizeAndFilter } from './normalize'
@@ -1102,7 +1103,7 @@ export async function runIngestCycle(deps: RunCycleDeps = {}): Promise<CycleSumm
             concurrency: cfg.rssConcurrency,
             perHostGapMs: cfg.rssPerHostGapMs,
           },
-          { fetchFn, sleep, now, log },
+          { fetchFn, sleep, now, log, keepWhole: (feed, items) => feed !== INDIA_FEED || noteIndiaResults(stateDir, items, now()) },
         )
       : Promise.resolve([] as RawArticle[]),
     cfg.govDataEnabled

@@ -517,7 +517,7 @@ export interface CalendarEvent {
   importance: 'high' | 'medium' | 'low' | null // macro
   source: string // nasdaq | nse | bea
 }
-export interface CalendarHealth { source: string; ok: boolean; at: string | null; count: number; note?: string; not_read?: true }
+export interface CalendarHealth { source: string; ok: boolean; at: string | null; count: number; note?: string }
 export interface CalendarSnapshot {
   as_of: string
   stale: boolean

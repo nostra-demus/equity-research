@@ -1,7 +1,7 @@
 import { usePersonalScope } from '../../lib/personalScope'
 import { useWireConfig } from '../wire/WireContext'
-// The "Calendar" tab — the forward events calendar (server /api/calendar): upcoming earnings (Nasdaq US)
-// and macro releases (BEA US), date-sorted, "what's scheduled ahead". A sibling of Themes /
+// The "Calendar" tab — the forward events calendar (server /api/calendar): upcoming earnings (Nasdaq US,
+// board meetings from NSE's feed) and macro releases (BEA US), date-sorted, "what's scheduled ahead". A sibling of Themes /
 // Best-ideas in the wire's tab row. Read-only: it fetches the snapshot on mount and renders it grouped by
 // day. Every source's liveness is shown in a health strip (the "which scraper is down" signal the server
 // surfaces) so a degraded calendar reads as degraded, never as silently empty.
@@ -96,9 +96,9 @@ export function CalendarView() {
         {snap && (
           <div className={`calview__health${snap.stale ? ' calview__health--stale' : ''}`}>
             {snap.health.map((h) => (
-              <span key={h.source} className={`calhealth${h.ok ? ' calhealth--ok' : ' calhealth--down'}`} title={h.ok ? `${h.count} events` : (h.note || 'unavailable — showing last-good')}>
+              <span key={h.source} className={`calhealth${h.ok ? ' calhealth--ok' : ' calhealth--down'}`} title={h.note || (h.ok ? `${h.count} events` : 'unavailable — showing last-good')}>
                 <span className="calhealth__dot" aria-hidden />
-                {SOURCE_LABEL[h.source] || h.source} <span className="calhealth__n">{h.not_read ? 'not read' : h.count}</span>
+                {SOURCE_LABEL[h.source] || h.source} <span className="calhealth__n">{h.count}</span>
               </span>
             ))}
             {snap.stale && <span className="calview__stalenote">a source is down — showing what still works</span>}

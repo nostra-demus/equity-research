@@ -1018,7 +1018,7 @@ export const NEWS = {
   // carrying a price from years earlier. Nothing on the row admits it; only the timestamp does.
   quoteMaxAgeDays: capNum(process.env.NEWS_QUOTE_MAX_AGE_DAYS, 7),
   // EVENTS CALENDAR (news/events-calendar.ts) — the date-sorted forward calendar behind /api/calendar:
-  // earnings (Nasdaq US) + macro (BEA). Keyless, lazy on request, cached under STATE_DIR; each source fails independently (keeps last-good + flags
+  // earnings (Nasdaq US, NSE's feed of board meetings) + macro (BEA). Keyless, lazy on request, cached under STATE_DIR; each source fails independently (keeps last-good + flags
   // health) so one broken scraper never takes the calendar down. Off with NEWS_CALENDAR_ENABLED=0.
   calendarEnabled: process.env.NEWS_CALENDAR_ENABLED !== '0',
   calendarWindowDays: capNum(process.env.NEWS_CALENDAR_WINDOW_DAYS, 14),
