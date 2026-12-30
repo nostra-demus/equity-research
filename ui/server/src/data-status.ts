@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
-import { DATA_DIR, ANALYSES_DIR, REPO_ROOT, PRICE_NOTE, isPriceNote, isReservedDataFolder } from './config'
+import { DATA_DIR, ANALYSES_DIR, REPO_ROOT, PRICE_NOTE, fetchedFiling, isPriceNote, isReservedDataFolder } from './config'
 import { syncingState } from './data-activity'
 import { listModuleNames, moduleReadinessDecls } from './roster'
 import { isValidTicker, safeSubjectSegment, suggestTicker, tickerInvalidReason } from './sandbox'
@@ -165,7 +165,7 @@ function inferTypeFromSheets(sheets: WorkbookSheet[]): FileType {
 }
 
 // ---- period / age ----
-function monthsSince(year: number, month: number): number {
+export function monthsSince(year: number, month: number): number {
   const now = new Date()
   return (now.getFullYear() - year) * 12 + (now.getMonth() + 1 - month)
 }
@@ -460,7 +460,10 @@ async function classifyFile(dir: string, rel: string): Promise<ClassifiedFile> {
   }
   const sniff = await sniffText(full, st.size, st.mtimeMs)
   let { type, confidence, basis } = classify(base, sniff)
-  const { hint, ageMonths } = extractPeriod(base, sniff)
+  const filedFor = fetchedFiling(base) // the exact day, where a name otherwise only tells the year
+  const { hint, ageMonths } = filedFor
+    ? { hint: `to ${filedFor}`, ageMonths: Math.max(0, monthsSince(Number(filedFor.slice(0, 4)), Number(filedFor.slice(5, 7)))) }
+    : extractPeriod(base, sniff)
   // fall back to file mtime age when no period could be parsed
   const mtimeAge = Math.max(0, Math.round((Date.now() - st.mtimeMs) / (1000 * 60 * 60 * 24 * 30.4)))
   const ext = path.extname(base).toLowerCase()

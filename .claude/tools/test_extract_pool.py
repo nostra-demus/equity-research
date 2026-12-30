@@ -91,6 +91,16 @@ def test_sniff() -> None:
     check("sniff .rtf  -> rtf", ep.sniff_format(str(_FX / "transcript.rtf")) == "rtf")
     check("sniff HTML-as-.xls -> html (content beats extension)",
           ep.sniff_format(str(_FX / "mislabeled.xls")) == "html")
+    # a filing page can open with a long licence comment before its <html> tag
+    with tempfile.TemporaryDirectory() as td:
+        page = Path(td) / "filing.htm"
+        page.write_text("<?xml version='1.0'?><!--" + "x" * 2000 + "--><html><body><div style='display:none'><ix:header>"
+                        "<xbrli:startDate>2025-01-01</xbrli:startDate></ix:header></div><p>Item 7. Discussion</p>"
+                        "<table><tr><td>Total assets</td><td>$</td><td>1,234</td></tr></table></body></html>")
+        check("sniff filing page with a long opening comment -> html", ep.sniff_format(str(page)) == "html")
+        text, _ = ep._read_html(str(page))
+        check("filing page: words and figures kept, the hidden data block left out",
+              "Item 7. Discussion" in text and "1,234" in text and "2025-01-01" not in text, repr(text))
 
 
 def test_readers() -> None:
