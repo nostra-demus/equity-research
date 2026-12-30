@@ -310,22 +310,23 @@ export function answersFor(c: ScreenCompany, settings: Settings, newsDays: numbe
     return { text: `${what} ${dollars(f.now)}, ${signed(growth(f)!)} in a year (${day(f.end)})${doubt ? `. News since then is ${SAYS[since]}` : ''}`, mixed: doubt, link: { url: f.url, label: 'Filing' } }
   }
   /** What stands under a number: a filing to open, or Finviz and the day it was read, and the other source's number
-   *  where the two are apart. */
-  const from = (text: string, key: Sourced, say: (v: number) => string = String) => {
+   *  where the two are apart. `rest` is said of the company too, and is not that source's number. */
+  const from = (text: string, key: Sourced, rest = '', say: (v: number) => string = String) => {
     const s = c.sources[key]
-    if (!s) return { text }
+    if (!s) return { text: text + rest }
     const own = s.from === 'filing'
-    return { text: `${text}${own ? ` (to ${day(s.at)})` : ''}${s.other === undefined ? '' : `. ${own ? 'Finviz' : 'Its filing'} says ${say(s.other)}`}`, ...(own && c.filing ? { link: { url: c.filing.url, label: 'Filing' } } : { source: `Finviz, ${day(s.at).slice(0, -5)}` }) }
+    const note = [...(own ? [`to ${day(s.at)}`] : []), ...(s.other === undefined ? [] : [`${own ? 'Finviz' : 'its filing'} says ${say(s.other)}`])].join(', ')
+    return { text: `${text}${note && ` (${note})`}${rest}`, ...(own && c.filing ? { link: { url: c.filing.url, label: 'Filing' } } : { source: `Finviz, ${day(s.at).slice(0, -5)}` }) }
   }
   return STEPS.map((step): Answer => {
     const base = { point: step.point, label: step.label, verdict: verdictOf(step, c, settings), ...(disputed(step, c, settings) ? { mixed: true } : {}) }
     const none = { ...base, text: 'No number yet' }
     switch (step.id) {
-      case 'moat': return c.return_pct === null ? none : { ...base, ...from(`${percent(c.return_pct)} return on ${c.return_basis}${c.gross_margin_pct === null ? '' : `, ${percent(c.gross_margin_pct)} gross margin`}${c.ai_undercut ? '. Sources say AI undercuts this kind of business' : ''}`, 'return', percent) }
-      case 'monopoly': return c.sales_rank === null ? none : { ...base, ...from(`#${c.sales_rank} of ${c.industry_size} by sales, ${percent(c.sales_share_pct ?? 0)} of the group`, 'sales', (v) => `${money(v)} a year, not ${money(c.sales_musd ?? 0)}`) }
+      case 'moat': return c.return_pct === null ? none : { ...base, ...from(`${percent(c.return_pct)} return on ${c.return_basis}`, 'return', `${c.gross_margin_pct === null ? '' : `, ${percent(c.gross_margin_pct)} gross margin`}${c.ai_undercut ? '. Sources say AI undercuts this kind of business' : ''}`, percent) }
+      case 'monopoly': return c.sales_rank === null ? none : { ...base, ...from(`#${c.sales_rank} of ${c.industry_size} by sales`, 'sales', `, ${percent(c.sales_share_pct ?? 0)} of the group`, (v) => `${money(v)} a year, not ${money(c.sales_musd ?? 0)}`) }
       case 'valuation': return c.loss_making ? { ...base, text: 'Loses money' } : earnings(c) === null ? none : { ...base, ...from(`${step.show(c)} ${c.forward_pe === null ? 'last' : 'next'} year’s earnings`, 'earnings') }
       case 'peers': return c.pe_vs_peers_pct === null || c.peer_pe === null ? none : { ...base, text: `${c.pe_vs_peers_pct === 0 ? 'In line with' : `${percent(Math.abs(c.pe_vs_peers_pct))} ${c.pe_vs_peers_pct < 0 ? 'cheaper' : 'dearer'} than`} its industry’s ${c.peer_pe}×` }
-      case 'scale': return c.sales_growth_pct === null ? none : { ...base, ...from(`Latest quarter’s sales ${signed(c.sales_growth_pct)} on a year ago${c.sales_growth_5y_pct === null ? '' : `, ${signed(c.sales_growth_5y_pct)} a year over five`}`, 'growth', signed) }
+      case 'scale': return c.sales_growth_pct === null ? none : { ...base, ...from(`Latest quarter’s sales ${signed(c.sales_growth_pct)} on a year ago`, 'growth', c.sales_growth_5y_pct === null ? '' : `, ${signed(c.sales_growth_5y_pct)} a year over five`, signed) }
       case 'orders': return !c.order_book && !c.contracts?.length ? none : { ...base, news: c.contracts ?? [], ...(c.order_book ? filing('Signed orders', c.order_book, c.contracts) : { text: 'Contract news only' }) }
       case 'governance': { const own = c.insider_own_pct === null ? '' : `Insiders own ${percent(c.insider_own_pct)}`
         return c.red_flags === null ? { ...none, text: own || none.text } : { ...base, text: `${c.red_flags.length ? 'Red flag in the news' : `No red flag in ${newsDays ? `${newsDays} days of news` : 'the news'}`}${own ? `. ${own}` : ''}`, news: c.red_flags } }

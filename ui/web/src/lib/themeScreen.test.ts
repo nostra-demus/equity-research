@@ -123,11 +123,11 @@ assert.deepEqual(all.map((s) => s.point), [null, 13, 1, 3, 4, 5, 6, 7, 8, 9, 10,
   assert.deepEqual([moat.left.length, moat.dropped, moat.unknown], [2, 1, 1], 'kept, and counted as not known')
   assert.equal(spread(stepOf('moat'), [two(20, 9)], settings).unknown, 1); assert.equal(scorecard(two(20, 9), settings).known, 0)
   const answer = answersFor(two(20, 9), settings)[0]
-  assert.deepEqual([answer.text, answer.mixed, answer.link?.url], ['20% return on capital (to 30 Sept 2026). Finviz says 9%', true, 'https://www.sec.gov/a'])
+  assert.deepEqual([answer.text, answer.mixed, answer.link?.url], ['20% return on capital (to 30 Sept 2026, Finviz says 9%)', true, 'https://www.sec.gov/a'])
   assert.equal(answersFor(two(30, 20), settings)[0].mixed, undefined, 'apart, but the answer is the same')
   // Finviz in front: its day under the number, and what the filing says beside it.
   const sales = co('S', { sales_rank: 3, industry_size: 9, sales_share_pct: 12, sales_musd: 4000, sources: { sales: { from: 'finviz', at: '2026-12-30', agrees: false, other: 5200 } } })
-  assert.deepEqual(answersFor(sales, off())[1], { point: 3, label: 'Monopoly', verdict: 'pass', text: '#3 of 9 by sales, 12% of the group. Its filing says $5.2bn a year, not $4.0bn', source: 'Finviz, 30 Dec' })
+  assert.deepEqual(answersFor(sales, off())[1], { point: 3, label: 'Monopoly', verdict: 'pass', text: '#3 of 9 by sales (its filing says $5.2bn a year, not $4.0bn), 12% of the group', source: 'Finviz, 30 Dec' })
   // Last year's earnings stand in for a forecast nobody made, and are called that.
   const past = co('P', { trailing_pe: 14, sources: { earnings: { from: 'finviz', at: '2026-12-30' } } })
   assert.equal(verdictOf(stepOf('valuation'), past, setStep(off(), 'valuation', true, 30)), 'pass'); assert.equal(answersFor(past, off())[2].text, '14× last year’s earnings'); assert.equal(answersFor({ ...past, forward_pe: 12 }, off())[2].text, '12× next year’s earnings')

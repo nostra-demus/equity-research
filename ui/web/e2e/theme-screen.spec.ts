@@ -228,7 +228,7 @@ test('two sources that disagree give no pass, and the Data view shows both numbe
   await expect(row(page, 'Moat')).toHaveAccessibleName('Moat, 15%+: 6 left, 1 dropped, 2 without a number')
   await panel(page).getByRole('button', { name: /^SPLT Works/ }).click()
   const moat = panel(page).locator('.screen__answers > div').first()
-  await expect(moat).toContainText('22% return on capital, 40% gross margin (to 30 Sept 2026). Finviz says 8%')
+  await expect(moat).toContainText('22% return on capital (to 30 Sept 2026, Finviz says 8%), 40% gross margin')
   await expect(moat.getByLabel('mixed')).toBeVisible()
   await expect(panel(page).locator('.screen__answers > div').nth(2)).toContainText('18× next year’s earnings Finviz, 30 Dec')
 
