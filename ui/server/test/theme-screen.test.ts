@@ -294,6 +294,7 @@ const tickers = (built: ReturnType<typeof buildThemeScreen>, group: number) => b
   // The sum behind a filing's return goes with it, so that a reader can check it. Newmont, year to 30 Sep 2026.
   const newmont = only({ roi: 21 }, { ...year, net_income: 9240e6, equity: 35675e6, long_term_debt: 5087e6 })
   assert.deepEqual([newmont.return_pct, newmont.filing!.return_of], [22.7, { income: 9240e6, equity: 35675e6, debt: 5087e6 }])
+  const from = { end: '2025-12-31', url: URL }; assert.deepEqual(only({ roi: 21 }, { ...year, income_year: from }).filing!.return_of!.year, from)
   assert.equal(only(nv, old).filing!.return_of, undefined, 'the number shown is Finviz\u2019s, so the filing\u2019s sum is not behind it')
   // Banks are measured on equity, whoever says it.
   const bank = only({ ...nv, roe: 31 }, year, { sector: 'Financial' }); assert.deepEqual([bank.return_pct, bank.return_basis, bank.sources.return!.agrees], [30, 'equity', true]); assert.equal('debt' in bank.filing!.return_of!, false)

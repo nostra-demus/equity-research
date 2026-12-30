@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url'
 import Fastify from 'fastify'
 import { FINVIZ_VIEWS } from '../../shared/finviz-data'
 import { MODEL_CLIENT_VERSION, MODEL_SCHEMA, UNIVERSE_URL, isModelRead } from '../../shared/universe-model'
-import { FINVIZ_CLOSED, createUniverseModel, registerUniverseModel } from '../src/universe-model'
+import { FINVIZ_CLOSED, createLastList, registerUniverseModel } from '../src/universe-model'
 
 const sent: string[] = []
 diagnostics.subscribe('undici:request:create', (m: any) => { sent.push(`${m.request.origin}${m.request.path}`) })
@@ -25,14 +25,10 @@ fs.writeFileSync(file, JSON.stringify(list))
 const before = fs.readFileSync(file, 'utf8')
 
 try {
-  // Weeks overdue, asked again and again, and a year later still.
-  let time = Date.parse('2026-12-30T18:00:00Z')
-  const model = createUniverseModel(file, { now: () => time, wait: async () => {} })
-  await model.start()
-  for (let i = 0; i < 5; i++) { await model.read(); await model.settled(); time += 90 * 86_400_000 }
-  const read = await model.read()
+  // Weeks old, and nobody reads it again.
+  const read = await createLastList(file).read()
   assert.ok(isModelRead(read)); assert.deepEqual([read.closed, read.stale, read.refreshing, read.next_refresh_at, read.error, read.data!.error, read.data!.refreshing], [true, true, false, null, FINVIZ_CLOSED, FINVIZ_CLOSED, false])
-  assert.equal(read.rows[0].finviz!.technical!.retrieved_at, old, 'the day it was read stays'); assert.deepEqual([read.rows[0].price, read.rows[0].finviz!.overview!.text], [null, { ticker: 'CO', company: 'Company Inc', country: 'USA', industry: 'Software' }]); assert.doesNotMatch(JSON.stringify(read), /9876\d/, 'no number and no headline of it leaves'); await model.close()
+  assert.equal(read.rows[0].finviz!.technical!.retrieved_at, old, 'the day it was read stays'); assert.deepEqual([read.rows[0].price, read.rows[0].finviz!.overview!.text], [null, { ticker: 'CO', company: 'Company Inc', country: 'USA', industry: 'Software' }]); assert.doesNotMatch(JSON.stringify(read), /9876\d/, 'no number and no headline of it leaves')
 
   // The whole app around it: its start, its own timers, the grid, the popup, the Screening panel and the price check.
   const held: unknown[] = []
@@ -41,7 +37,7 @@ try {
     const grid = (await app.inject({ url: '/api/screener/universe-model', headers: { 'x-nostra-model': MODEL_CLIENT_VERSION } })).json()
     assert.equal(grid.error, FINVIZ_CLOSED); assert.doesNotMatch(JSON.stringify(grid), /9876\d/); assert.equal(grid.closed, true)
     const data = (await app.inject('/api/screener/universe-model/data?ticker=CO&company=Company%20Inc')).json(); assert.deepEqual([data.error, data.closed], [FINVIZ_CLOSED, true]); assert.doesNotMatch(JSON.stringify(data), /9876\d/)
-    const companies = await universe.companies(); assert.doesNotMatch(JSON.stringify(companies), /9876\d/); assert.equal(await universe.price('CO'), null, 'so Research has no second price')
+    const companies = await universe.companies(); assert.doesNotMatch(JSON.stringify(companies), /9876\d/)
     // A quote is still held against the saved price, so that one in cents is not shown as dollars. That price is not given out.
     if (root === dir) { const prices = (await app.inject('/api/screener/universe-model/quotes?tickers=CO')).json(); assert.deepEqual([held, prices.rows[0].quote], [[98768], null]); assert.doesNotMatch(JSON.stringify(prices), /9876\d/) }
     if (root === dir) assert.deepEqual([companies.closed, companies.rows.length], [true, 1])
@@ -54,6 +50,6 @@ try {
   // No other file of the engine may name the site as an address to read.
   const src = fileURLToPath(new URL('../src', import.meta.url))
   const named = (fs.readdirSync(src, { recursive: true }) as string[]).filter((f) => f.endsWith('.ts') && /https:\/\/finviz\.com/.test(fs.readFileSync(path.join(src, f), 'utf8'))).filter((f) => !f.endsWith('approved-domains.ts'))
-  assert.deepEqual(named, ['universe-model.ts']); assert.doesNotMatch(fs.readFileSync(path.join(src, 'universe-model.ts'), 'utf8'), /\bfetch\(/)
+  assert.deepEqual(named, [])
 } finally { fs.rmSync(dir, { recursive: true, force: true }) }
 console.log('finviz-stopped: no request, whatever is asked; the saved numbers stay on disk and leave by no address')

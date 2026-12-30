@@ -1,18 +1,15 @@
-// Ordinary anonymous screener views only. News includes Basic/Snapshot's structured fields;
-// TA includes Technical's fields. Their duplicate views need no additional requests.
+// The tables that were read while Finviz allowed it, as the saved file keeps them.
 export const FINVIZ_VIEWS = [
-  { id: 'overview', code: '111', label: 'Overview', size: 20 },
-  { id: 'tickers', code: '411', label: 'Universe / performance', size: 1000 },
-  { id: 'valuation', code: '121', label: 'Valuation & growth', size: 20 },
-  { id: 'financial', code: '161', label: 'Financial', size: 20 },
-  { id: 'ownership', code: '131', label: 'Ownership & short interest', size: 20 },
-  { id: 'performance', code: '141', label: 'Performance', size: 20 },
-  { id: 'technical', code: '351', label: 'Technical', size: 10 },
-  { id: 'news', code: '321', label: 'News & company data', size: 10 },
+  { id: 'overview', code: '111', label: 'Overview' },
+  { id: 'tickers', code: '411', label: 'Universe / performance' },
+  { id: 'valuation', code: '121', label: 'Valuation & growth' },
+  { id: 'financial', code: '161', label: 'Financial' },
+  { id: 'ownership', code: '131', label: 'Ownership & short interest' },
+  { id: 'performance', code: '141', label: 'Performance' },
+  { id: 'technical', code: '351', label: 'Technical' },
+  { id: 'news', code: '321', label: 'News & company data' },
 ] as const
 export type FinvizViewId = typeof FINVIZ_VIEWS[number]['id']
-export const FINVIZ_DETAIL_VIEWS = FINVIZ_VIEWS.slice(2)
-export const FINVIZ_PRICE_VIEWS = FINVIZ_VIEWS.filter((view) => view.size === 20)
 export const FINVIZ_DATA_REFRESH_MS = 60 * 60_000
 export interface FinvizSnapshot {
   source_url: string

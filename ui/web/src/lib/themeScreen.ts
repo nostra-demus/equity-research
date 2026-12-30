@@ -107,7 +107,7 @@ const APART = 'No number, or two sources that fall on different sides of the lev
  *  and drops nobody: the panel shows it apart from the filters. */
 const FRAMEWORK: Step[] = [
   { id: 'moat', idea: 'Moat', label: 'Return on capital', basis: 'past 12 months', year: true, usual: 15, on: true, sourced: { key: 'return', field: 'return_pct' },
-    rule: { measure: 'Net income ÷ (equity + long-term debt). Banks and insurers: net income ÷ equity', how: 'From SEC filings: income of 12 months, balances on the last day, not averaged. Other owners’ share of subsidiaries is in neither income nor equity. Debt due within a year is left out where the filing shows it apart', source: FILED, home: AT_HOME, gap: APART },
+    rule: { measure: 'Net income ÷ (equity + long-term debt). Banks and insurers: net income ÷ equity', how: 'From SEC filings: income of 12 months, balances on the last day, not averaged. Other owners’ share of subsidiaries is in neither income nor equity. The debt is the whole group’s, without what falls due within a year where the filing shows that apart. Others measure return on capital in other ways, often before interest', source: FILED, home: AT_HOME, gap: APART },
     level: level('≥', '%', (c) => c.return_pct, axis('%', 0, 50, 2.5, [0, 10, 20, 30, 40, 50])), show: shown((c) => c.return_pct, percent) },
   { id: 'monopoly', idea: 'Monopoly', label: 'Sales rank in industry', basis: 'past 12 months', year: true, from: 'sales', usual: 5, on: false,
     rule: { measure: 'Place by yearly sales. A rank, not a share of the market', against: 'Companies over $2bn in the same industry, in every market we read', source: FILED, home: AT_HOME, gap: 'No full year of sales for it, or for another US-listed company of its industry' },
@@ -561,11 +561,12 @@ export function reportLink(url: string): string {
 
 /** One company in full: every point, what was measured, and where the number came from. `mixed`: what stands behind it
  *  disagrees (news with news, one source with another), so it is not shown as a clean pass. `news` is what the answer
- *  rests on. `aside` is news on the same subject that the answer does not rest on, and its label says so. */
-export interface Answer { id: StepId; label: string; verdict: Verdict; text: string; mixed?: boolean; news?: ScreenNews[]; aside?: { label: string; news: ScreenNews[] }; link?: { url: string; label: string }; source?: string }
+ *  rests on. `aside` is news on the same subject that the answer does not rest on, and its label says so. `second` is another
+ *  number from another source: it stands on a line of its own, so that no source is read as covering both. */
+export interface Answer { id: StepId; label: string; verdict: Verdict; text: string; mixed?: boolean; news?: ScreenNews[]; aside?: { label: string; news: ScreenNews[] }; links?: { url: string; label: string }[]; source?: string; second?: { text: string; source: string } }
 export function answersFor(c: ScreenCompany, settings: Settings, read: ScreenNewsRead | null = null): Answer[] {
   const day = fullDay
-  const filing = (what: string, f: ScreenFiling) => ({ text: `${what} ${amount(f.now, f.currency)}, ${signed(growth(f)!)} in a year (${day(f.end)})`, link: { url: reportLink(f.url), label: 'Filing' } })
+  const filing = (what: string, f: ScreenFiling) => ({ text: `${what} ${amount(f.now, f.currency)}, ${signed(growth(f)!)} in a year (${day(f.end)})`, links: [{ url: reportLink(f.url), label: 'Filing' }] })
   /** The headline on a contract or a new plant says nothing about the line in the accounts, so it never counts for it. */
   const apart = (label: string, news: ScreenNews[] | null) => (news?.length ? { aside: { label, news } } : {})
   const badReports = (bad: ScreenNews[] | null, about: string) => ({ text: bad?.length ? `Bad report on ${about}` : newsGap(bad, c, read) ?? `No bad report on ${about} in ${read ? `${read.days} days of news` : 'the news'}`, ...(bad?.length ? { news: bad } : {}) })
@@ -574,10 +575,13 @@ export function answersFor(c: ScreenCompany, settings: Settings, read: ScreenNew
   /** The other source's number, where the two are apart. `told` asks for it anyway. */
   const versus = (key: Sourced, s: ScreenSource, say: (v: number) => string, told = false) => (s.other !== undefined && (told || s.agrees === false) ? [`${SOURCE_SAYS[otherSource(key, s.from)]} ${say(s.other)}`] : [])
   const noted = (text: string, notes: string[]) => (notes.length ? `${text} (${notes.join(', ')})` : text)
-  /** A second number in the same answer. It names its own source where that is not the first one's. */
-  const also = (text: string, key: Sourced, first: Sourced, say: (v: number) => string) => {
+  /** A second number in the same answer: behind the first one where one source gives both, else on its own line. */
+  const also = (text: string | false, key: Sourced, first: Sourced, say: (v: number) => string): { rest: string; second?: Answer['second'] } => {
     const s = c.sources[key]
-    return s ? noted(text, [...(s.from === c.sources[first]?.from ? [] : [named(s)]), ...versus(key, s, say)]) : text
+    if (!text) return { rest: '' }
+    const upper = (t: string) => t[0].toUpperCase() + t.slice(1)
+    if (!s || s.from === c.sources[first]?.from) return { rest: `, ${s ? noted(text, versus(key, s, say)) : text}` }
+    return { rest: '', second: { text: noted(upper(text), versus(key, s, say)), source: upper(named(s)) } }
   }
   return stepsOf(settings).map((step): Answer => {
     const doubt = disputed(step, c, settings)
@@ -585,11 +589,11 @@ export function answersFor(c: ScreenCompany, settings: Settings, read: ScreenNew
     const dated = (s: Pick<ScreenSource, 'from' | 'at'>) => named(s) + (s.from === 'finviz' && step.year ? ', period not given' : '')
     /** What stands under a number: a filing to open, or its source and the day it was read. `rest` follows the number and
      *  its note, and is not that source's own number. */
-    const from = (text: string, key: Sourced, rest = '', say: (v: number) => string = String) => {
+    const from = (text: string, key: Sourced, rest = '', say: (v: number) => string = String): Pick<Answer, 'text' | 'links' | 'source'> => {
       const s = c.sources[key]
       if (!s) return { text: text + rest }
       const own = s.from === 'filing' || s.from === 'annual'
-      return { text: noted(text, [...(own ? [`${s.from === 'annual' ? 'year ' : ''}to ${day(s.at)}`] : []), ...versus(key, s, say, doubt)]) + rest, ...(own && c.filing ? { link: { url: reportLink(c.filing.url), label: SOURCE_NAME[s.from] } } : { source: dated(s) }) }
+      return { text: noted(text, [...(own ? [`${s.from === 'annual' ? 'year ' : ''}to ${day(s.at)}`] : []), ...versus(key, s, say, doubt)]) + rest, ...(own && c.filing ? { links: [{ url: reportLink(c.filing.url), label: SOURCE_NAME[s.from] }] } : { source: dated(s) }) }
     }
     const none = { ...base, text: 'No number yet' }
     /** The filing's own sum, so that a reader can check it. */
@@ -597,11 +601,16 @@ export function answersFor(c: ScreenCompany, settings: Settings, read: ScreenNew
     const dollars = (v: number) => `${v < 0 ? '−' : ''}$${Math.abs(v) < 1e9 ? `${Math.round(Math.abs(v) / 1e6)}m` : `${(Math.abs(v) / 1e9).toFixed(1)}bn`}`
     const summed = sum ? `: net income ${dollars(sum.income)} ÷ ${sum.debt === undefined ? `equity ${dollars(sum.equity)}` : `(equity ${dollars(sum.equity)} + long-term debt ${dollars(sum.debt)})`}` : ''
     switch (step.id) {
-      case 'moat': return c.return_pct === null ? none : { ...base, ...from(`${percent(c.return_pct)} return on ${c.return_basis}`, 'return', `${summed}${c.gross_margin_pct === null ? '' : `, ${also(`${percent(c.gross_margin_pct)} gross margin`, 'margin', 'return', percent)}`}${c.ai_undercut ? '. Sources say AI undercuts this kind of business' : ''}`, percent) }
+      case 'moat': { if (c.return_pct === null) return none
+        const margin = also(c.gross_margin_pct !== null && `${percent(c.gross_margin_pct)} gross margin`, 'margin', 'return', percent)
+        const own = from(`${percent(c.return_pct)} return on ${c.return_basis}`, 'return', `${summed}${margin.rest}${c.ai_undercut ? '. Sources say AI undercuts this kind of business' : ''}`, percent)
+        return { ...base, ...own, ...(sum?.year && own.links ? { links: [...own.links, { url: reportLink(sum.year.url), label: `Year to ${day(sum.year.end)}` }] } : {}), ...(margin.second ? { second: margin.second } : {}) } }
       case 'monopoly': return c.sales_rank === null ? none : { ...base, ...from(`#${c.sales_rank} of ${c.industry_size} by sales`, 'sales', `, ${percent(c.sales_share_pct ?? 0)} of the group`, (v) => `${money(v)} a year, not ${money(c.sales_musd ?? 0)}`) }
       case 'valuation': return c.loss_making ? { ...base, text: 'Loses money' } : earnings(c) === null ? none : { ...base, ...from(`${step.show(c)} ${c.forward_pe === null ? 'last' : 'next'} year’s earnings`, 'earnings', c.sources.earnings?.from === 'filing' && c.sources.size?.from === 'closes' ? `, at the price of ${day(c.sources.size.at)}` : '') }
       case 'peers': return c.pe_vs_peers_pct === null || c.peer_pe === null ? none : { ...base, ...from(`${c.pe_vs_peers_pct === 0 ? 'In line with' : `${percent(Math.abs(c.pe_vs_peers_pct))} ${c.pe_vs_peers_pct < 0 ? 'cheaper' : 'dearer'} than`} its industry’s ${c.peer_pe}×`, 'earnings') }
-      case 'scale': return c.sales_growth_pct === null ? none : { ...base, ...from(`${salesOf(c.sources.growth)} ${signed(c.sales_growth_pct)} on a year ago`, 'growth', c.sales_growth_5y_pct === null ? '' : `, ${signed(c.sales_growth_5y_pct)} a year over five${c.sources.growth5?.from === 'filing' ? ` to ${day(c.sources.growth5.at)}` : ''}`, signed) }
+      case 'scale': { if (c.sales_growth_pct === null) return none
+        const five = also(c.sales_growth_5y_pct !== null && `${signed(c.sales_growth_5y_pct)} a year over five${c.sources.growth5?.from === 'filing' ? ` to ${day(c.sources.growth5.at)}` : ''}`, 'growth5', 'growth', signed)
+        return { ...base, ...from(`${salesOf(c.sources.growth)} ${signed(c.sales_growth_pct)} on a year ago`, 'growth', five.rest, signed), ...(five.second ? { second: five.second } : {}) } }
       case 'orders': return !c.order_book && !c.contracts?.length ? none : { ...base, ...(c.order_book ? filing('Contracted sales still to come, all years ahead:', c.order_book) : { text: 'No number yet' }), ...apart('Contract news, not part of the number', c.contracts) }
       case 'governance': { const own = c.insider_own_pct === null ? '' : `Insiders own ${percent(c.insider_own_pct)}`
         const says = badReports(c.red_flags, 'management or accounts')
@@ -609,13 +618,15 @@ export function answersFor(c: ScreenCompany, settings: Settings, read: ScreenNew
       case 'legal': return { ...base, ...badReports(c.legal, 'lawsuits or regulators') }
       case 'guidance': { const says = newsSays(c.guidance)
         return !c.guidance?.length ? none : { ...base, text: says ? `Latest news is ${SAYS[says]}` : 'News takes no side', news: c.guidance, mixed: says === 'mixed' } }
-      case 'discovered': return c.price_change_1y_pct === null ? none : { ...base, ...from(`Shares ${signed(c.price_change_1y_pct)} in a year`, 'price', `${c.institutions_own_pct === null ? '' : `, ${also(`institutions own ${percent(c.institutions_own_pct)}`, 'owners', 'price', percent)}`}${c.named ? '. Named by the sources' : ''}`, signed) }
+      case 'discovered': { if (c.price_change_1y_pct === null) return none
+        const owners = also(c.institutions_own_pct !== null && `institutions own ${percent(c.institutions_own_pct)}`, 'owners', 'price', percent)
+        return { ...base, ...from(`Shares ${signed(c.price_change_1y_pct)} in a year`, 'price', `${owners.rest}${c.named ? '. Named by the sources' : ''}`, signed), ...(owners.second ? { second: owners.second } : {}) } }
       case 'capacity': return !c.plant && !c.capacity?.length ? none : { ...base, ...(c.plant ? filing('Plant and equipment, net book value', c.plant) : { text: 'No number yet' }), ...apart('Expansion news, not part of the number', c.capacity) }
       default: { const value = step.show(c); const key = step.sourced?.key
         if (value === null) { const old = c.more?.old?.[step.id as MoreId]; return old ? { ...none, text: 'Too old to use', source: named({ from: c.more!.from, at: old }) } : none }
         const s = sourceOf(step, c)
         const text = `${value}${basisOf(step, s)}`
-        return { ...base, ...(key ? from(text, key, '', key === 'size' ? money : percent) : (s?.from === 'annual' || s?.from === 'filing') && c.filing?.end === s.at ? { text, link: { url: reportLink(c.filing.url), label: SOURCE_NAME[s.from] } } : { text, source: s ? dated(s) : SOURCE_NAME[step.rule.source === FILED ? 'filing' : 'finviz'] }) } }
+        return { ...base, ...(key ? from(text, key, '', key === 'size' ? money : percent) : (s?.from === 'annual' || s?.from === 'filing') && c.filing?.end === s.at ? { text, links: [{ url: reportLink(c.filing.url), label: SOURCE_NAME[s.from] }] } : { text, source: s ? dated(s) : SOURCE_NAME[step.rule.source === FILED ? 'filing' : 'finviz'] }) } }
     }
   })
 }
