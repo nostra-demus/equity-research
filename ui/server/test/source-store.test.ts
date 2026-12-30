@@ -70,6 +70,26 @@ assert.equal((await run()).state, 'read'); assert.deepEqual(asked, []); assert.e
 fs.rmSync(file); use = async () => { throw new Error('not a zip') }
 assert.match((await run()).error!, /not a zip/); assert.equal(parts(), 0)
 
+// A large file that a reader can do without stays half read for the next time, and one nobody asks for any more goes.
+fs.rmSync(file, { force: true }); use = whole; limit = 100_000; asked.length = 0
+fs.writeFileSync(`${file}.0123456789ab.part`, 'old'); fs.writeFileSync(`${file}.0123456789ab.part.mark`, 'old')
+const spare = async () => {
+  const s = createSourceStore<Facts>(file, { every: 0, retry: 3_600_000, valid: (v): v is Facts => !!(v as Facts)?.retrieved_at, size: () => 1,
+    collect: async (source, now) => ({ retrieved_at: new Date(now).toISOString(), bytes: await source.file(url, use).catch(() => null) ?? 1 }) }, { wait: async () => {} })
+  await s.read(); await s.settled(); const { state } = s.status(); await s.close(); return state
+}
+assert.equal(await spare(), 'read'); assert.deepEqual(fs.readdirSync(dir).filter((f) => /0123456789ab/.test(f)), []); assert.equal(parts(), 2)
+limit = Infinity; asked.length = 0; assert.equal(await spare(), 'read'); assert.deepEqual(asked.map((a) => a.sent), [200_000]); assert.equal(parts(), 0)
+
+// A refusal makes the store wait the full time, also when something else failed after it. One bad moment does not.
+for (const [faults, minutes] of [[['HTTP 429', 'HTTP 429', 'HTTP 503', 'HTTP 503'], 60], [['HTTP 429', null, 'HTTP 503', 'HTTP 503'], 10]] as const) {
+  fs.rmSync(file, { force: true }); const answers = [...faults]; const at = Date.now()
+  const s = createSourceStore<Facts>(file, { every: 86_400_000, retry: 3_600_000, valid: (v): v is Facts => !!(v as Facts)?.retrieved_at, size: () => 1,
+    collect: async (source) => { await source.text('a').catch(() => null); await source.text('b'); throw new Error('not reached') } },
+  { wait: async () => {}, now: () => at, fetchText: async () => { const fault = answers.shift(); if (fault) throw new Error(fault); return '' } })
+  await s.read(); await s.settled(); assert.deepEqual([s.status().error, s.status().retry_at], ['HTTP 503', new Date(at + minutes * 60_000).toISOString()]); await s.close()
+}
+
 // What is in use is whole or not by what was saved, whatever an earlier read brought: a read that fails after it kept a
 // part has replaced the full one, and the next try is no quiet re-read.
 fs.rmSync(file, { force: true })

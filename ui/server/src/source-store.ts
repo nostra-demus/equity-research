@@ -134,6 +134,10 @@ export function createSourceStore<T extends { retrieved_at: string; full_at?: st
   let asked = 0
   let error: string | null = null
   let missing: string[] = []
+  /** The source said no to a request of this read (HTTP 403 or 429), whatever the reader made of it. */
+  let refused = false
+  /** Large files this read asked for and has not finished. */
+  const open = new Set<string>()
   let failures = 0
   const closing = new AbortController()
   // Cut off by a shutdown like a request: close() waits for the read, and nothing else may be left to keep the process up.
@@ -155,16 +159,20 @@ export function createSourceStore<T extends { retrieved_at: string; full_at?: st
     check()
     asked++
     try { return await request() }
-    catch (error) { await wait(10 * GAP_MS); if (stopped()) throw error; return request() }
+    catch (first) {
+      await wait(10 * GAP_MS); if (stopped()) throw first
+      try { return await request() } catch (error) { if (/HTTP (403|429)/.test(`${first} ${error}`)) refused = true; throw error }
+    }
   }
-  const drop = async (part: string) => { for (const p of [part, `${part}.mark`]) await fs.rm(p, { force: true }).catch(() => {}) }
+  const drop = async (part: string) => { open.delete(path.basename(part)); for (const p of [part, `${part}.mark`]) await fs.rm(p, { force: true }).catch(() => {}) }
   const sec: Source = {
     json: (url) => twice(() => (deps.fetchJson ?? fetchSecJson)(url, closing.signal)),
     text: (url) => twice(() => (deps.fetchText ?? fetchSecText)(url, closing.signal)),
     async file(url, use) {
       await fs.mkdir(path.dirname(file), { recursive: true })
       const to = `${file}.${createHash('sha256').update(url).digest('hex').slice(0, 12)}.part`
-      if (!await twice(() => (deps.download ?? downloadSec)(url, to, closing.signal))) return null
+      open.add(path.basename(to))
+      if (!await twice(() => (deps.download ?? downloadSec)(url, to, closing.signal))) { await drop(to); return null }
       // Read to its end or not usable: either way it is not kept. A stop in the middle keeps it for the next start.
       try { const value = await use(to); await drop(to); return value }
       catch (error) { if (!stopped()) await drop(to); throw error }
@@ -181,9 +189,9 @@ export function createSourceStore<T extends { retrieved_at: string; full_at?: st
   }
   /** What was read so far, or without a part of it: in use, and due again at the next start. */
   const unfinished = (value: T) => save({ ...value, retrieved_at: UNFINISHED, ...(fullAt ? { full_at: fullAt } : {}) })
-  const again = (why: string) => { error = why; nextAt = now() + (/HTTP (403|429)/.test(why) ? spec.retry : Math.min(spec.retry, SOON_MS * 2 ** failures++)) }
+  const again = (why: string) => { error = why; nextAt = now() + (refused ? spec.retry : Math.min(spec.retry, SOON_MS * 2 ** failures++)) }
   const refresh = async () => {
-    since = time(now()); step = null; asked = 0; missing = []
+    since = time(now()); step = null; asked = 0; missing = []; refused = false; open.clear()
     // The most companies known, so that a read that breaks off early cannot pass for the whole market.
     const before = saved && fullAt && now() - Date.parse(fullAt) < 7 * spec.every ? { value: saved, size: spec.size(saved) } : null
     try {
@@ -193,7 +201,7 @@ export function createSourceStore<T extends { retrieved_at: string; full_at?: st
       await save(value)
       fullAt = value.retrieved_at; error = null; failures = 0
       nextAt = now() + spec.every
-      for (const left of await fs.readdir(path.dirname(file)).catch(() => [])) if (left.startsWith(`${path.basename(file)}.`) && left.endsWith('.part')) await drop(path.join(path.dirname(file), left))
+      for (const left of await fs.readdir(path.dirname(file)).catch(() => [])) if (left.startsWith(`${path.basename(file)}.`) && left.endsWith('.part') && !open.has(left)) await drop(path.join(path.dirname(file), left))
     } catch (e) {
       if (stopped()) return // a shutdown or a deployment, no fault of the source
       const why = [...missing, e instanceof Error ? e.message : String(e)].join(' '); missing = []; again(why) // the last good file stays in use, with its own dates on every figure
