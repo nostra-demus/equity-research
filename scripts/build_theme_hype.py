@@ -119,7 +119,7 @@ def join(board: dict, gathered: list[dict], verdicts: dict[str, dict], as_of: st
             left[reading_id] = "refused: " + check.get("reason", "no reason given")
             continue
         fix = check.get("fix", {}) if check["verdict"] == "corrected" else {}
-        unknown = set(fix) - set(FIXABLE) - {"report"} | set(fix.get("report", {})) - set(REPORT_FIXABLE)
+        unknown = (set(fix) - set(FIXABLE) - {"report"}) | (set(fix.get("report", {})) - set(REPORT_FIXABLE))
         if unknown:
             raise BuildError(f"the correction of {reading_id!r} changes {', '.join(sorted(unknown))}, which a checker may not")
         for key, value in fix.items():
@@ -204,9 +204,16 @@ def build(board: dict, previous: dict, gathered: list[dict], verdicts: dict[str,
     for report in reports.values():  # one name, one role, however each agent wrote it
         if report["publisher"] in roles:
             report["role"] = roles[report["publisher"]]
-    publisher = lambda rid: reports[rows[rid]["report_id"]]["publisher"]  # noqa: E731
-    person = lambda rid: reports[rows[rid]["report_id"]].get("kind") == rules.PERSON_KIND  # noqa: E731
-    on_theme = lambda theme_id: [rid for rid, row in rows.items() if row["technology_id"] in subjects[theme_id]]  # noqa: E731
+
+    def publisher(rid):
+        return reports[rows[rid]["report_id"]]["publisher"]
+
+    def person(rid):
+        return reports[rows[rid]["report_id"]].get("kind") == rules.PERSON_KIND
+
+    def on_theme(theme_id):
+        return [rid for rid, row in rows.items() if row["technology_id"] in subjects[theme_id]]
+
     for theme in board["themes"]:
         here = on_theme(theme["theme_id"])
         firms = {publisher(rid) for rid in here if not person(rid)}
