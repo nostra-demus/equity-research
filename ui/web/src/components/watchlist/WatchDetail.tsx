@@ -75,10 +75,6 @@ function ScenarioAdopt({ row, onUse }: { row: WatchRow; onUse: (s: Scen, currenc
           </div>
         ))}
       </div>
-      <p className="wdet__runnote">
-        Drafts a buy-at-or-below trigger you confirm before it arms — change the level or the direction there.
-        The engine's target answers what this is worth, which is not the same question as when you want to own it.
-      </p>
     </section>
   )
 }
@@ -112,7 +108,7 @@ export function WatchDetail({ row }: { row: WatchRow | null }) {
   if (!row) {
     return (
       <aside className="wdet wdet--empty">
-        <div className="wdet__hint">Pick a name to see what it is waiting for, where it stands, and what to do about it.</div>
+        <div className="wdet__hint">Pick a name.</div>
       </aside>
     )
   }
@@ -558,14 +554,11 @@ export function WatchDetail({ row }: { row: WatchRow | null }) {
                 >
                   Check for new data
                 </button>
-                <button className="btn btn--mini" onClick={() => void requestFullForSubject(row.ticker)}>Rerun everything</button>
+                <button className="btn btn--mini" title="A rerun over unchanged documents reads the same evidence and reaches the same thesis, so check for new data first" onClick={() => void requestFullForSubject(row.ticker)}>Rerun everything</button>
               </div>
-              <p className="wdet__runnote">
-                A rerun over unchanged documents reads the same evidence and reaches the same thesis — check first.
-              </p>
             </>
           ) : (
-            <p className="wdet__runnote">No documents for {row.ticker} yet — a run needs something to read.</p>
+            <p className="wdet__runnote">No documents for {row.ticker} yet.</p>
           )}
         </section>
       )}

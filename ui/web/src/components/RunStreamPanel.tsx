@@ -147,7 +147,7 @@ export function RunNowSection() {
   // Nothing running and nothing just-finished for this subject: the section says so in one quiet line
   // rather than vanishing, so the dock's shape doesn't jump as runs come and go.
   if (!runs.length && runStream.length === 0 && !pendingHere && queuedHere.length === 0) {
-    return <div className="adock__idle">Nothing running for this {activeSwarm === 'screener' ? 'signal' : 'company'} right now. Anything you launch appears here as it happens.</div>
+    return <div className="adock__idle">Nothing running for this {activeSwarm === 'screener' ? 'signal' : 'company'} right now.</div>
   }
 
   return (

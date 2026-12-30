@@ -157,7 +157,6 @@ export function IntakeDock() {
               <span className="intake__resolved-glyph" aria-hidden>↻</span>
               <div className="intake__resolved-copy">
                 <div className="intake__resolved-head">New documents have landed</div>
-                <div className="intake__resolved-sub">Something arrived after the last check. Re-analyze to read and consider it.</div>
                 <button className="intake__resolved-btn" onClick={() => void analyze()}>Re-analyze</button>
               </div>
             </div>

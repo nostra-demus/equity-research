@@ -230,6 +230,7 @@ function StopControl() {
           ))}
           <button
             className={`btn stopctl__all${armAll ? ' btn--armed' : ' btn--ghost'}`}
+            title="Also halts a full run’s later steps. Nothing new starts on its own."
             onClick={() => {
               if (!armAll) {
                 setArmAll(true)
@@ -242,7 +243,6 @@ function StopControl() {
           >
             {armAll ? `yes — stop all ${active.length} ▸` : 'Stop everything'}
           </button>
-          <div className="stopctl__note">Stopping also halts a full run's later steps — nothing new starts on its own.</div>
         </div>
       )}
     </div>
@@ -641,11 +641,10 @@ function ProviderSelector() {
       </button>
       {open && (
         <div className="tickerpick__menu providermenu">
-          <span className="runpop__k">New runs use</span>
+          <span className="runpop__k" title="Your choice is remembered. A run that is already going keeps the model it started with.">New runs use</span>
           <RunChoice provider={selected} profileKey={profileKey} onProvider={choose} onProfile={(key) => setProfile(selected, key)} />
           <PlanUsage provider={selected} profileKey={profileKey} />
           {providers[selected].usage?.isUsingOverage && <div className="planuse__warn">Runs are using paid extra usage right now.</div>}
-          <span className="planuse__none">Your choice is remembered. A run that is already going keeps the model it started with.</span>
         </div>
       )}
       {canaryOpen && canInspectCanary && typeof document !== 'undefined' && createPortal((

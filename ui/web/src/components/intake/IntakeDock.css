@@ -198,7 +198,6 @@
 @media (hover: hover) and (pointer: fine) { .iplan__run:hover { filter: brightness(1.06); } }
 .iplan__run:active { transform: scale(0.98); }
 .iplan__run:disabled { opacity: 0.6; cursor: default; }
-.iplan__foot { margin-top: 6px; font-size: 10.5px; color: var(--text-faint); text-align: center; }
 
 /* The "re-run anyway" escape hatch. Deliberately secondary — the engine's read is still "nothing here
    changes an orb's inputs", so this must not compete with the primary Re-run button on a plan that DOES

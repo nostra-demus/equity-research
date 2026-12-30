@@ -82,7 +82,7 @@ export function ThemesView() {
       <header className="themes-simple__head">
         <div>
           <h1>Themes</h1>
-          <p>{slice.active ? `Validated themes from ${slice.label}.` : 'Validated themes, the news behind them, and the companies affected.'}</p>
+          {slice.active && <p>Validated themes from {slice.label}.</p>}
         </div>
         {generatedAt && <span className={stale ? 'is-stale' : ''}>Evidence updated {freshnessStamp(generatedAt)}</span>}
       </header>
@@ -91,7 +91,7 @@ export function ThemesView() {
         <div className="themes-simple__warning" role="alert">
           <div>
             <b>Saved Themes snapshot — not current</b>
-            <span>{status === 'error' ? 'The latest refresh failed.' : 'The last successful validation is more than 10 minutes old.'} Read the saved evidence for audit, then refresh before acting.</span>
+            <span>{status === 'error' ? 'The latest refresh failed.' : 'The last successful validation is more than 10 minutes old.'}</span>
           </div>
           <button type="button" onClick={() => void retryThemes()} disabled={status === 'loading'}>{status === 'loading' ? 'Refreshing…' : 'Refresh Themes'}</button>
         </div>
@@ -101,7 +101,6 @@ export function ThemesView() {
         <div className="themes-simple__empty" role="status" aria-live="polite">
           <div className="themes__shimmer" />
           <b>Building the Themes list…</b>
-          <span>Only validated narratives will appear here.</span>
         </div>
       ) : status === 'error' && !hasSavedList ? (
         <div className="themes-simple__empty" role="alert" aria-live="assertive">
@@ -231,7 +230,7 @@ export function ThemeDetailContent({
           <span>{refreshFailed ? 'The latest Themes refresh failed.' : 'The last successful Themes validation is stale.'} This package is retained for audit from {freshnessStamp(generatedAt)}.</span>
         </div>
       )}
-      {sourceSlice.active && <div className="theme-detail__scope" role="note"><b>Evidence scoped to {sourceSlice.label}</b><span>The news and players below come from the same slice as the list you opened.</span></div>}
+      {sourceSlice.active && <div className="theme-detail__scope" role="note"><b>Evidence scoped to {sourceSlice.label}</b></div>}
 
       <section className="theme-section theme-section--hero" data-theme-section="1">
         <span className="theme-section__number">1</span>

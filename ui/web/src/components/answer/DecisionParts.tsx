@@ -252,16 +252,12 @@ export function NewerDataNotice({ verdict, decisionDate }: { verdict: string; de
         onClick: () => { void runScoped() },
       } : undefined}
     >
-      <b>Newer data isn’t in this call yet.</b> The <b style={{ color: decisionColor(verdict) }}>{verdict}</b> below is from your last complete analysis{decisionDate ? ` (${shortDay(decisionDate)})` : ''}. A re-run has looked at newer data since, but hasn’t produced an updated call.
-      {/* Close the loop with the new-data read (the scoped plan): say what it concluded, then hand
-          over the cheaper path as a BUTTON right here — the reader is at the decision, which is
-          exactly where the choice gets made. (It also stays in the left "New data" dock, with the
-          per-orb detail; this is the same one-pass run, one click closer.) */}
-      {intakeCmds > 0 && (
-        <> The new-data read scoped it: <b>{intakeCmds} check{intakeCmds === 1 ? '' : 's'} affected</b> — re-run just those instead.</>
-      )}
+      <b>Newer data isn’t in this call yet.</b> The <b style={{ color: decisionColor(verdict) }}>{verdict}</b> below is from {decisionDate ? shortDay(decisionDate) : 'your last complete analysis'}.
+      {/* The new-data read (the scoped plan) and the cheaper path as a BUTTON right here: the reader is at
+          the decision, which is where the choice gets made. The per-orb detail stays in the "New data" dock. */}
+      {intakeCmds > 0 && <> <b>{intakeCmds} check{intakeCmds === 1 ? '' : 's'} affected.</b></>}
       {intakeVerdict === 'note_only' && (
-        <> The new-data read filed the newer evidence as note-only — below the materiality/tier bar to scope a re-run, not proof the inputs are unchanged — so a full run is optional but may still be worth it.</>
+        <> The new documents were filed as notes: below the bar for a scoped re-run, which is not proof that nothing changed.</>
       )}
     </NewerRunStrip>
   )
@@ -280,7 +276,7 @@ export function PriceBandNotice({ call }: { call: CallVsLive | null }) {
         {money(call.currency, call.live_price)} is {band.outside_by_pct}%{' '}
         {band.state === 'above' ? 'above' : 'below'} the {band.state === 'above' ? 'highest' : 'lowest'} case
         it modelled ({money(call.currency, band.low)} – {money(call.currency, band.high)}). {band.note}{' '}
-        <span className="decision__band-soft">That dates the call — it is not proof the thesis is wrong.</span>
+        <span className="decision__band-soft">Not proof the thesis is wrong.</span>
       </span>
     </div>
   )

@@ -244,7 +244,6 @@ export function ThesisPlanPanel() {
                   <span className="tpp__intake-mark" aria-hidden />
                   <div className="tpp__intake-copy">
                     <div className="tpp__intake-head">Newer data landed — scope it before re-running everything</div>
-                    <div className="tpp__intake-note">Let intake read the new documents and re-run only the steps they actually change.</div>
                   </div>
                 </div>
                 <button className="tpp__intake-reset" title={providerProblem || undefined} onClick={async () => { await analyzeThenScope(); await reopen() }} disabled={analyzing || busyOnTicker}>
@@ -259,9 +258,6 @@ export function ThesisPlanPanel() {
                   <div className="tpp__intake-copy">
                     <div className="tpp__intake-head">
                       Intake read the {shortDate(intake.scanDate)} data — only <b>{intake.affected.map(humanMod).join(', ')}</b> {intake.affected.length === 1 ? 'is' : 'are'} affected
-                    </div>
-                    <div className="tpp__intake-note">
-                      Keeping the {intake.keep.length} finished module{intake.keep.length === 1 ? '' : 's'} the new evidence doesn’t touch; re-running only {intake.affected.map(humanMod).join(', ')} + what depends on {intake.affected.length === 1 ? 'it' : 'them'}.
                     </div>
                   </div>
                 </div>
@@ -284,29 +280,23 @@ export function ThesisPlanPanel() {
               </div>
             </div>
 
-            {/* Two distinct affordances, stated only when each actually exists on this plan. A reusable row's
-                whole surface toggles rebuild; a runnable Run row's PILL launches just that module. Naming both
-                unconditionally would be false for a plan that has only one (or neither). */}
-            {plan.reusable.some((m) => !plan.mustReuse.includes(m)) && (
-              <div className="tpp__hint">Click a module marked <b>Reuse</b> or <b>Keep</b> to rebuild it instead.</div>
-            )}
-            {plan.modules.some((m) => m.runnable) && (
-              <div className="tpp__hint">Click a <b>Run</b> pill to run just that module now, resuming any steps already done.</div>
-            )}
+            {/* Two distinct affordances, each said by its own tooltip and not by a line under the list
+                (DESIGN.md §12, "No paragraph explains the page"): a reusable row's whole surface toggles
+                rebuild; a runnable Run row's PILL launches just that module. */}
 
             {plan.carry.length > 0 && (
               <div className="tpp__carry">
-                Reused work is copied into this run and stamped with the run it came from
+                Reused work keeps the date of the run it came from
                 {plan.carry.length <= 3 && (
-                  <> — {plan.carry.map((c) => `${moduleLabel(c.module)} (${shortDate(c.date)})`).join(', ')}</>
+                  <>: {plan.carry.map((c) => `${moduleLabel(c.module)} (${shortDate(c.date)})`).join(', ')}</>
                 )}
-                . Its figures keep that date; nothing is aged forward.
+                .
               </div>
             )}
 
             {plan.dataPool.files === 0 && (
               <div className="tpp__carry tpp__carry--warn">
-                No files in this company’s data pool, so nothing can be checked for staleness. Reused modules are assumed current.
+                No files in this company’s data pool, so the age of reused modules cannot be checked.
               </div>
             )}
 
@@ -319,7 +309,7 @@ export function ThesisPlanPanel() {
                   {reuseCount > 0 ? (
                     <>{p!.agentCount} steps run. Keeping the finished work saves the other {full!.agentCount - p!.agentCount}{fullCost.known && provider === 'claude' ? <>; a full run is <b>{fullCost.value.replace(/^About/, 'about')}</b></> : null}.</>
                   ) : (
-                    <>Nothing is being kept, so this is a full run of {p!.agentCount} steps. The next step asks you to type <b>{ticker}</b> to confirm. Click a module above to keep its existing work instead.</>
+                    <>Nothing is being kept, so this is a full run of {p!.agentCount} steps.</>
                   )}
                 </div>
               </div>
@@ -333,7 +323,7 @@ export function ThesisPlanPanel() {
 
             {canRun && exactSourceRequired && (
               <div className="tpp__carry tpp__carry--warn">
-                Saved work belongs to an older run. Pick that exact run to continue, or start a new Full run. The system will not mix run folders.
+                Saved work belongs to an older run. Pick that exact run to continue, or start a new Full run.
               </div>
             )}
 

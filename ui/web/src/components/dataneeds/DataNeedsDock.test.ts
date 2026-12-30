@@ -139,7 +139,8 @@ check('filing-only needs do not offer connector discovery', () => {
   }))
   assert.match(html, /Statutory filing required/)
   assert.match(html, />Add filing</)
-  assert.match(html, /normal company-document lane/)
+  // The reason sits on the button as its tooltip, never as a paragraph (DESIGN.md §12).
+  assert.match(html, /title="[^"]*normal company-document lane[^"]*"[^>]*>Add filing</)
   assert.doesNotMatch(html, /Add the filing as a source|Find public source|Search again|Try again/)
   assert.doesNotMatch(html, />Upload data</)
 })
@@ -160,7 +161,7 @@ check('a provenance-verified route offers an explicit read and never an automati
   }))
   assert.match(html, /Uploaded ✓ · Routed with provenance ✓/)
   assert.match(html, />Read this data</)
-  assert.match(html, /Nothing reruns automatically/)
+  assert.match(html, /title="[^"]*Nothing reruns automatically[^"]*"[^>]*>Read this data</)
   assert.doesNotMatch(html, /Read ✓|considered|resolved/i)
 })
 
@@ -274,8 +275,9 @@ check('dock copy says evidence can move the selected call in either direction', 
     onToggle: () => {}, onSearch: () => {},
   }))
   assert.match(html, /What would improve this call/)
-  assert.match(html, /evidence can strengthen, weaken, or leave the call unchanged/)
-  assert.match(html, /never guarantees conviction/)
+  // A short tag on screen, with the whole sentence as its tooltip (DESIGN.md §12, "No paragraph explains the page").
+  assert.match(html, />\s*Can move the call either way\s*</)
+  assert.match(html, /title="[^"]*evidence can strengthen, weaken, or leave the call unchanged[^"]*never guarantees conviction[^"]*"/)
   assert.doesNotMatch(html, />Add a source</)
 })
 

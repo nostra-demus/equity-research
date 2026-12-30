@@ -90,7 +90,6 @@ export function SignalIntake() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="newscheck__title">Check a news event</div>
-            <div className="newscheck__sub">Paste one event. The system checks it step by step, then decides: drop it, watch it, or turn it into an investment idea. Most events get dropped — that is normal, and it is cheap.</div>
 
             <label className="newscheck__label">Run with</label>
             <RunChoice provider={provider} profileKey={profileKey} disabled={starting} onProvider={(choice) => { setProvider(choice); readyProvider(choice) }} onProfile={(key) => setProfile(provider, key)} />
@@ -111,7 +110,7 @@ export function SignalIntake() {
               <>
                 <label className="newscheck__label">Source URL</label>
                 <input className="newscheck__input" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://…" />
-                <label className="newscheck__label">Source name <span className="newscheck__hint">only trusted sources pass the first check — anything else goes to the Watching pile</span></label>
+                <label className="newscheck__label">Source name <span className="newscheck__hint">only trusted sources pass the first check</span></label>
                 <input className="newscheck__input" list="gate0-sources" value={source} onChange={(e) => setSource(e.target.value)} placeholder="Reuters, Bloomberg, Moneycontrol…" />
                 <datalist id="gate0-sources">
                   {SOURCES.map((s) => (
@@ -125,7 +124,7 @@ export function SignalIntake() {
             <textarea className="newscheck__input" rows={3} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Optional" />
 
             <div className="newscheck__actions">
-              <span className="newscheck__est">{price && `Past checks: ${price}. `}Stops early when a check says no.</span>
+              <span className="newscheck__est" title="A check stops early when a step says no, so it can cost less.">{price && `Past checks: ${price}`}</span>
               <button className="btn btn--ghost" onClick={close}>Cancel</button>
               <button className="btn btn--amber" disabled={!valid || starting || !!providerProblem} title={providerProblem || undefined} onClick={onSubmit}>{starting ? <><Spin /> Starting…</> : <>Start the checks ▸</>}</button>
             </div>

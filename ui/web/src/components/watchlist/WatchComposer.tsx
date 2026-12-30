@@ -261,7 +261,7 @@ export function WatchComposer() {
               )
             )}
             {!candidates && !poolMatches.length && query.trim() && (
-              <div className="wlc__hint">Press Look up to search every listing, including names the engine has never researched.</div>
+              <div className="wlc__hint">Press Look up to search every listing.</div>
             )}
           </div>
         )}
@@ -280,10 +280,7 @@ export function WatchComposer() {
           </div>
         )}
         {!currency && ticker && (
-          <div className="wlc__warn">
-            Without a currency this row cannot be priced, so its triggers will read “not evaluable” rather
-            than showing a number from a same-named listing somewhere else.
-          </div>
+          <div className="wlc__warn">No currency, so this row cannot be priced.</div>
         )}
 
         {/* 2 — your judgment */}
@@ -341,11 +338,11 @@ export function WatchComposer() {
             </div>
           )}
           {!triggers.length && (
-            <div className="wlc__hint">Without a trigger this is a reminder — it will not be checked against the price.</div>
+            <div className="wlc__hint">No trigger: a reminder only, not checked against the price.</div>
           )}
         </div>
         <div className="wlc__field">
-          <span className="wlc__label">Thesis <span className="wlc__labelnote">{files.length}/5</span></span>
+          <span className="wlc__label" title="Kept with this row. It is not added to the company’s research documents, so no run can cite it.">Thesis <span className="wlc__labelnote">{files.length}/5</span></span>
           {/* Attachments live in Drive. Offering a drop target on a machine with no Drive credential
               produces a file that silently never arrives — the row saves, the upload 503s, and the only
               trace is a toast. Say it up front instead. */}
@@ -364,10 +361,7 @@ export function WatchComposer() {
                 : 'Drop or click to attach your write-up — PDF or Markdown, up to 5'}
             </div>
           ) : (
-            <div className="wlc__drop wlc__drop--off">
-              Attaching needs the Drive folder to be mounted and writable, and it is not right now.
-              Everything else on this row saves normally.
-            </div>
+            <div className="wlc__drop wlc__drop--off">Attaching is off: the Drive folder is not writable right now.</div>
           )}
           {existing.map((a) => (
             <div key={a.attachment_id} className="wlc__file">
@@ -387,8 +381,6 @@ export function WatchComposer() {
               <button className="btn btn--mini" onClick={() => setFiles(files.filter((_, j) => j !== i))}>✕</button>
             </div>
           ))}
-          {/* The distinction that matters: this is a document you read, not a source a run may cite. */}
-          <div className="wlc__hint">Kept with this row, not added to the company's research documents — so no run can cite it as evidence.</div>
         </div>
       </div>
 

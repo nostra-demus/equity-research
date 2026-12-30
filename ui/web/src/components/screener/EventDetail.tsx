@@ -44,16 +44,15 @@ function StoryBlock({ enr }: { enr: EventEnrichment | 'loading' | undefined }) {
       {/* provenance — say plainly WHAT was actually read, whenever it wasn't the original page */}
       {!sec && enr.read_from?.kind === 'filing_doc' && (
         <div className="evdetail__corrob" title="The exchange page is only a document viewer behind a terms dialog — this brief is read from the filing document itself, the primary source.">
-          <span className="evdetail__corrob-tag">From the filing</span>
-          <span className="evdetail__corrob-text">Read from the filing document itself (PDF) — the disclosure&apos;s own words, not the page around it.</span>
+          <span className="evdetail__corrob-tag">From the filing itself (PDF)</span>
         </div>
       )}
       {!sec && enr.read_from?.kind === 'alternate' && (
         <div className="evdetail__corrob" title="The original publisher blocked our reader, so this brief is a full read of the same story as carried by another approved outlet — verify against the original before relying on it.">
           <span className="evdetail__corrob-tag">Alternate outlet</span>
           <span className="evdetail__corrob-text">
-            Original page blocked the read — read in full from {enr.read_from.source_name || enr.read_from.domain || 'another approved outlet'}
-            {enr.read_from.source_name && enr.read_from.domain ? ` (${enr.read_from.domain})` : ''}, which carries the same story.
+            The original page blocked the read. Read in full from {enr.read_from.source_name || enr.read_from.domain || 'another approved outlet'}
+            {enr.read_from.source_name && enr.read_from.domain ? ` (${enr.read_from.domain})` : ''}.
           </span>
         </div>
       )}
@@ -275,7 +274,7 @@ function ScoreWhy({ it, anchorRef, open, onToggle }: { it: FeedItem; anchorRef: 
         {open && (
           <div className="scorewhy__body">
             {it.triage_reason && <p className="scorewhy__reason">{it.triage_reason}</p>}
-            <div className="scorewhy__foot">A quick first read of the headline only — running the checks scores it properly with the full evidence.</div>
+            <div className="scorewhy__foot">Headline read only, until the checks run.</div>
           </div>
         )}
       </div>
@@ -380,13 +379,13 @@ function ScoreWhy({ it, anchorRef, open, onToggle }: { it: FeedItem; anchorRef: 
           <div className="scorewhy__ledger">
             <div className="scorewhy__row scorewhy__row--base">
               <span className="scorewhy__rk">Headline read</span>
-              <span className="scorewhy__rv">A quick AI scan of the title — how big a deal it looks</span>
+              <span className="scorewhy__rv">first read of the title</span>
               <span className="scorewhy__pts">{base}</span>
             </div>
             {rows.map((r) => (
-              <div className="scorewhy__row" key={r.k}>
+              <div className="scorewhy__row" key={r.k} title={r.why}>
                 <span className="scorewhy__rk">{r.k}</span>
-                <span className="scorewhy__rv">{r.v}{r.why && <span className="scorewhy__rwhy">{r.why}</span>}</span>
+                <span className="scorewhy__rv">{r.v}</span>
                 <span className={`scorewhy__pts ${ptsClass(r.pts)}`}>{signed(r.pts)}</span>
               </div>
             ))}
@@ -399,8 +398,8 @@ function ScoreWhy({ it, anchorRef, open, onToggle }: { it: FeedItem; anchorRef: 
 
           <div className="scorewhy__foot">
             {bodyLabel
-              ? `Scored on the full article, not just the headline — the body reads ${bodyLabel} impact.`
-              : 'A first read of the headline only — running the checks re-scores it with the full evidence.'}
+              ? `Scored on the full article: the body reads ${bodyLabel} impact.`
+              : 'Headline read only, until the checks run.'}
           </div>
         </div>
       )}
@@ -676,12 +675,12 @@ export function EventDetail({ it }: { it: FeedItem }) {
                 )
               })}
             </div>
-            {!enrichment?.companies?.length && <div className="evdetail__hint">Guessed from the headline — the checks verify this properly.</div>}
+            {!enrichment?.companies?.length && <div className="evdetail__hint">Guessed from the headline.</div>}
           </div>
         ) : didRead ? (
           <div className="evdetail__block">
             <div className="evdetail__label">Companies named</div>
-            <div className="evdetail__hint">No company is the subject — this is a {fam === 'broad' ? 'macro / sector / policy' : 'broad'} read, not a single name.</div>
+            <div className="evdetail__hint">No single company: a {fam === 'broad' ? 'macro / sector / policy' : 'broad'} read.</div>
           </div>
         ) : null}
 

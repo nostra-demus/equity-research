@@ -236,7 +236,7 @@ export function SendToResearchMenu({ it }: Props) {
                 })}
               </div>
             )}
-            <div className="reportpop__hint">Free — writes a dated note into the company’s data folder and asks research to check what it changes. One note per story; any re-run stays your click.</div>
+            <div className="reportpop__hint">Free. Files a dated note in the company’s data folder; any re-run stays your click.</div>
           </div>
         </>,
         document.body,
