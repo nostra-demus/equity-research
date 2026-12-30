@@ -1,49 +1,32 @@
-// The filing-document read — fetch the ACTUAL disclosure, not the page around it. Exchange filing
-// events link to viewer/interstitial pages (the ASX announcements page serves a terms-of-use dialog;
-// HKEX/NSE/BSE link straight to PDFs the HTML reader can't open), so the old reader either leaked the
-// interstitial text as "the story" or fell to the headline floor — while the primary source (§4 tier 1-2:
-// the filing itself) sat one fetch away. This module resolves the event URL to the real document, fetches
-// it with hard byte/time bounds, and extracts its text (news/pdf-text.ts) so the LLM read can lead with
-// the announcement's own words.
+// The filing-document read: fetch the ACTUAL disclosure when the event links to a PDF, not the page around it
+// (the primary source, §4 tier 1-2, sits one fetch away). It fetches with hard byte/time bounds and extracts the
+// text (news/pdf-text.ts) so the LLM read can lead with the announcement's own words.
 //
-// SSRF posture mirrors enrich.isSafeFetchUrl: https-only, no userinfo, default port, and the host must
-// be either an approved news-source domain (sources/approved-domains.ts) or the one document CDN the
-// resolution itself derives (the ASX/markitdigital research gateway — the exact host the asx.com.au
-// viewer loads its PDFs from). Redirects are re-validated per hop. Never throws.
+// Exchanges whose terms forbid programs (barsPrograms, sources/approved-domains.ts) are never fetched here. That
+// takes in the Australian exchange's document server, whose files its site only hands out behind a terms dialog.
+//
+// SSRF posture mirrors enrich.isSafeFetchUrl: http(s) only, no userinfo, default port, and the host must be an
+// approved news-source domain. Redirects are re-validated per hop. Never throws.
 
-import { lookupSource } from './sources/approved-domains'
+import { barsPrograms, lookupSource } from './sources/approved-domains'
 import { extractPdfText, looksLikePdf } from './pdf-text'
-
-// The ASX announcement viewer (www.asx.com.au/markets/trade-our-cash-market/announcements.<SYM>?key=<docKey>)
-// is an app shell behind a terms interstitial; the document itself is served by the ASX research gateway
-// keyed by the SAME documentKey the adapter put in the URL (sources/exchange-intl.ts).
-const ASX_DOC_HOST = 'cdn-api.markitdigital.com'
-const ASX_DOC_BASE = `https://${ASX_DOC_HOST}/apiman-gateway/ASX/asx-research/1.0/file/`
-// documentKey shape from the ASX announcements API, e.g. "2924-03106938-6A1332187" — validated strictly
-// so a crafted key can never smuggle a path or query into the doc URL.
-const ASX_DOC_KEY_RE = /^[0-9]{3,6}-[0-9]{6,12}-[0-9A-Z]{6,16}$/i
 
 export interface FilingDocRef {
   docUrl: string
-  kind: 'asx' | 'pdf'
+  kind: 'pdf'
 }
 
-/** Resolve an event's stored URL to the real disclosure document, when one is derivable. */
+/** The document an event links to, when it is one a program may read. */
 export function resolveFilingDocUrl(rawUrl: string): FilingDocRef | null {
   let u: URL
   try { u = new URL(String(rawUrl || '')) } catch { return null }
   if (u.protocol !== 'https:' && u.protocol !== 'http:') return null
   const host = u.hostname.toLowerCase()
-  if (/(^|\.)asx\.com\.au$/.test(host) && /\/announcements\.[A-Z0-9]{1,6}$/i.test(u.pathname)) {
-    const key = (u.searchParams.get('key') || '').trim()
-    if (ASX_DOC_KEY_RE.test(key)) return { docUrl: `${ASX_DOC_BASE}${encodeURIComponent(key)}`, kind: 'asx' }
-    return null // the adapter falls back to key=<headline> when the API omitted documentKey — not a doc
-  }
-  if (/\.pdf(?:[?#]|$)/i.test(u.pathname + u.search) && lookupSource(host)) return { docUrl: u.toString(), kind: 'pdf' }
+  if (/\.pdf(?:[?#]|$)/i.test(u.pathname + u.search) && lookupSource(host) && !barsPrograms(host)) return { docUrl: u.toString(), kind: 'pdf' }
   return null
 }
 
-/** SSRF gate for document fetches: approved-source domains plus the derived ASX doc CDN. Exported for tests. */
+/** SSRF gate for document fetches: approved-source domains that let programs read them. Exported for tests. */
 export function isSafeDocUrl(raw: string): boolean {
   let u: URL
   try { u = new URL(raw) } catch { return false }
@@ -53,7 +36,7 @@ export function isSafeDocUrl(raw: string): boolean {
   const host = u.hostname.toLowerCase()
   if (!host || host.includes(':') || /^\d{1,3}(\.\d{1,3}){3}$/.test(host)) return false
   if (host === 'localhost' || host.endsWith('.local') || host.endsWith('.internal')) return false
-  return host === ASX_DOC_HOST || !!lookupSource(host)
+  return !!lookupSource(host) && !barsPrograms(host)
 }
 
 export interface FilingDocText {
@@ -63,7 +46,7 @@ export interface FilingDocText {
 }
 
 const DOC_UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36'
-// PDF page furniture that isn't disclosure text — the ASX side-watermark and page numbers
+// PDF page furniture that isn't disclosure text: a side watermark and page numbers
 const DOC_FURNITURE_RE = /^(?:for personal use only|page(?:\s+\d+(?:\s+of\s+\d+)?)?|\d{1,3})$/i
 
 export interface FetchFilingDocDeps {

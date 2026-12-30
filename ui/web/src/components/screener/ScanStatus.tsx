@@ -16,9 +16,6 @@ const ktok = (n?: number) => (n && n >= 1000 ? `${(n / 1000).toFixed(n >= 10_000
 const SOURCE_LABEL: Record<string, string> = {
   gdelt: 'Global press',
   rss: 'RSS feeds',
-  nse: 'India · NSE',
-  hkex: 'Hong Kong · HKEX',
-  asx: 'Australia · ASX',
   gov: 'Government data',
   reddit: 'Reddit',
   other: 'Other',

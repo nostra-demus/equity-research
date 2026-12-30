@@ -1,5 +1,5 @@
-// Tests for the forward EVENTS CALENDAR (news/events-calendar.ts): the pure parsers (Nasdaq JSON, NSE
-// JSON, investing.com HTML-in-JSON), the date parsing, and — the point of the design — the RESILIENCE:
+// Tests for the forward EVENTS CALENDAR (news/events-calendar.ts): the pure parsers (Nasdaq JSON,
+// BEA iCalendar) and — the point of the design — the RESILIENCE:
 // a source that fails keeps last-good + is marked unhealthy + flags the snapshot stale, and the calendar
 // degrades to the sources that still work instead of crashing or faking.
 import assert from 'node:assert'
@@ -7,7 +7,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import {
-  parseNasdaqEarnings, parseNseEarnings, parseNseDate, parseBeaIcs,
+  parseNasdaqEarnings, parseBeaIcs,
   buildNasdaqEarningsUrl, getCalendar, _resetCalendarCache,
 } from '../src/news/events-calendar'
 
@@ -20,14 +20,6 @@ function check(name: string, fn: () => void | Promise<void>) {
 }
 
 // ---- pure parsers ----
-await check('parseNseDate: DD-Mon-YYYY → ISO, null on anything else', () => {
-  assert.equal(parseNseDate('14-Jul-2026'), '2026-07-14')
-  assert.equal(parseNseDate('01-Jan-2027'), '2027-01-01')
-  assert.equal(parseNseDate('2026-07-14'), null)
-  assert.equal(parseNseDate('14-Xyz-2026'), null)
-  assert.equal(parseNseDate(''), null)
-})
-
 await check('parseNasdaqEarnings: rows → US earnings events; empty/missing → []', () => {
   const json = { data: { asOf: '2026-07-13', rows: [
     { symbol: 'FBK', name: 'FB Financial Corp', time: 'time-after-hours', epsForecast: '$1.14', noOfEsts: '3' },
@@ -41,19 +33,6 @@ await check('parseNasdaqEarnings: rows → US earnings events; empty/missing →
   assert.deepEqual(parseNasdaqEarnings({ data: { rows: [] } }, '2026-07-13'), [])
   assert.deepEqual(parseNasdaqEarnings({}, '2026-07-13'), [])
   assert.deepEqual(parseNasdaqEarnings(null, '2026-07-13'), [])
-})
-
-await check('parseNseEarnings: forward-only, date-parsed, honest absence', () => {
-  const json = [
-    { symbol: 'A2ZINFRA', company: 'A2Z Infra Engineering', purpose: 'Financial Results', date: '14-Jul-2026' },
-    { symbol: 'OLD', company: 'Old Co', purpose: 'Financial Results', date: '01-Jan-2020' }, // past → dropped
-    { symbol: 'BAD', company: 'Bad Date', purpose: 'x', date: 'not-a-date' }, // unparseable → dropped
-  ]
-  const ev = parseNseEarnings(json, '2026-07-13')
-  assert.equal(ev.length, 1)
-  assert.equal(ev[0].region, 'IN'); assert.equal(ev[0].ticker, 'A2ZINFRA'); assert.equal(ev[0].date, '2026-07-14')
-  assert.equal(ev[0].detail, 'Financial Results')
-  assert.deepEqual(parseNseEarnings({}, '2026-07-13'), [], 'non-array → []')
 })
 
 await check('parseBeaIcs: VEVENT → US macro events; unfolds folded lines, unescapes, forward-only, importance', () => {
@@ -92,7 +71,7 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'cal-'))
 const NOW = () => new Date('2026-07-13T12:00:00Z')
 
 // a mock fetch that serves canned responses per URL, or FAILS on demand
-function mockFetch(opts: { failMacro?: boolean; failUs?: boolean; failIn?: boolean } = {}): typeof fetch {
+function mockFetch(opts: { failMacro?: boolean; failUs?: boolean } = {}): typeof fetch {
   return (async (url: string) => {
     // route on the parsed HOSTNAME, not a substring of the URL — a substring host check
     // (u.includes('api.nasdaq.com')) is exactly the incomplete-sanitization pattern CodeQL flags.
@@ -104,10 +83,6 @@ function mockFetch(opts: { failMacro?: boolean; failUs?: boolean; failIn?: boole
     if (host === 'api.nasdaq.com') {
       if (opts.failUs) return fail as any
       return ok({ data: { rows: [{ symbol: 'AAPL', name: 'Apple', time: 'time-after-hours', epsForecast: '1.5', noOfEsts: '20' }] } }) as any
-    }
-    if (host === 'www.nseindia.com') {
-      if (opts.failIn) return fail as any
-      return ok([{ symbol: 'RELIANCE', company: 'Reliance', purpose: 'Financial Results', date: '20-Jul-2026' }]) as any
     }
     if (host === 'www.bea.gov') {
       if (opts.failMacro) return fail as any
@@ -122,12 +97,13 @@ await check('getCalendar: all sources good → merged, forward, date-sorted, all
   const snap = (await getCalendar({ fetchFn: mockFetch(), now: NOW, stateDir: fs.mkdtempSync(path.join(tmp, 'a')) }))!
   assert.ok(snap, 'enabled by default')
   assert.equal(snap.stale, false, 'all fresh')
-  assert.ok(snap.events.length >= 3)
-  // sorted soonest-first; the 2026-07-13 macro comes before the 2026-07-20 earnings
+  assert.ok(snap.events.length >= 2)
+  // sorted soonest-first, and the macro release first within a day
   assert.ok(snap.events[0].date <= snap.events[snap.events.length - 1].date)
   assert.equal(snap.events[0].date, '2026-07-13'); assert.equal(snap.events[0].kind, 'macro')
-  assert.ok(snap.health.every((h) => h.ok), 'every source healthy')
-  assert.equal(snap.health.find((h) => h.source === 'nse')!.count, 1)
+  assert.ok(snap.health.filter((h) => !h.not_read).every((h) => h.ok), 'every source healthy')
+  const india = snap.health.find((h) => h.source === 'nse')!
+  assert.ok(india.not_read && !india.ok && india.at === null && /NSE does not let programs/.test(india.note!), 'India is named as not read, and does not make the rest look stale')
 })
 
 await check('getCalendar: a failing macro source keeps the others + marks itself unhealthy + stale', async () => {
@@ -139,14 +115,13 @@ await check('getCalendar: a failing macro source keeps the others + marks itself
   assert.equal(macro.ok, false); assert.ok(macro.note && macro.note.includes('BEA'))
   // earnings still present — degraded, not down
   assert.ok(snap.events.some((e) => e.source === 'nasdaq'))
-  assert.ok(snap.events.some((e) => e.source === 'nse'))
   assert.ok(!snap.events.some((e) => e.kind === 'macro'), 'no macro events (source down, no last-good yet)')
 })
 
 await check('getCalendar: total outage → empty, all-unhealthy, stale — never throws', async () => {
   _resetCalendarCache()
   const dir = fs.mkdtempSync(path.join(tmp, 'c'))
-  const snap = (await getCalendar({ fetchFn: mockFetch({ failMacro: true, failUs: true, failIn: true }), now: NOW, stateDir: dir }))!
+  const snap = (await getCalendar({ fetchFn: mockFetch({ failMacro: true, failUs: true }), now: NOW, stateDir: dir }))!
   assert.equal(snap.events.length, 0)
   assert.equal(snap.stale, true)
   assert.ok(snap.health.every((h) => !h.ok), 'all sources unhealthy')
