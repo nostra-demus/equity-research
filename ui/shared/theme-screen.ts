@@ -30,6 +30,12 @@ export interface ScreenNews { headline: string; url: string; source: string; rep
 /** The same line of the balance sheet or notes in two filings, a year apart. */
 export interface ScreenFiling { now: number; prior: number; end: string; url: string }
 
+/** Where one number comes from. `at`: the end of the period in a filing, or the day it was read at Finviz. `other`
+ *  is what a second source says, where there is one, and `agrees` whether that is close enough to be the same. */
+export interface ScreenSource { from: 'filing' | 'finviz'; at: string; agrees?: boolean; other?: number }
+export const SOURCED = ['size', 'sales', 'growth', 'return', 'margin', 'earnings', 'owners', 'price'] as const
+export type Sourced = typeof SOURCED[number]
+
 export interface ScreenCompany {
   ticker: string
   name: string
@@ -45,7 +51,13 @@ export interface ScreenCompany {
   named: boolean
   /** False: a source names it, but it is outside the list our numbers cover. Every number is then null. */
   covered: boolean
+  /** The source behind each number that has one. A number that is null has none. */
+  sources: Partial<Record<Sourced, ScreenSource>>
+  /** The company's newest accounts at the SEC. */
+  filing: { end: string; url: string } | null
   market_cap_musd: number | null
+  /** A year's sales, the measure the industry is ranked on. */
+  sales_musd: number | null
   /** Return on invested capital, or on equity for banks and insurers, where invested capital means little. */
   return_pct: number | null
   return_basis: 'capital' | 'equity'
@@ -55,6 +67,8 @@ export interface ScreenCompany {
   sales_share_pct: number | null
   industry_size: number | null
   forward_pe: number | null
+  /** On last year's earnings, and only where nobody forecasts the next. Never compared with a forward one. */
+  trailing_pe: number | null
   /** No forward P/E because the company loses money. That is an answer, not a missing number. */
   loss_making: boolean
   /** Forward P/E against the middle one of its industry, in percent. */
@@ -96,7 +110,7 @@ const num = (v: unknown) => v === null || typeof v === 'number' && Number.isFini
 const text = (v: unknown) => typeof v === 'string'
 const textOrNull = (v: unknown) => v === null || typeof v === 'string'
 const link = (v: unknown) => typeof v === 'string' && /^https?:\/\//i.test(v)
-const NUMBERS = ['market_cap_musd', 'return_pct', 'gross_margin_pct', 'sales_rank', 'sales_share_pct', 'industry_size', 'forward_pe', 'pe_vs_peers_pct', 'peer_pe',
+const NUMBERS = ['market_cap_musd', 'sales_musd', 'return_pct', 'gross_margin_pct', 'sales_rank', 'sales_share_pct', 'industry_size', 'forward_pe', 'trailing_pe', 'pe_vs_peers_pct', 'peer_pe',
   'sales_growth_pct', 'sales_growth_5y_pct', 'insider_own_pct', 'insider_change_pct', 'institutions_own_pct', 'price_change_1y_pct'] as const
 const NEWS = ['contracts', 'guidance', 'red_flags', 'capacity'] as const
 const FLAGS = ['named', 'covered', 'loss_making', 'ai_undercut'] as const
@@ -108,6 +122,11 @@ const isNews = (v: unknown): v is ScreenNews => {
 const isFiling = (v: unknown): v is ScreenFiling => {
   const f = v as ScreenFiling | null
   return !!f && typeof f.now === 'number' && Number.isFinite(f.now) && typeof f.prior === 'number' && f.prior > 0 && text(f.end) && link(f.url)
+}
+
+const isSource = (v: unknown): v is ScreenSource => {
+  const s = v as ScreenSource | null
+  return !!s && (s.from === 'filing' || s.from === 'finviz') && text(s.at) && (s.agrees === undefined || typeof s.agrees === 'boolean') && (s.other === undefined || typeof s.other === 'number' && Number.isFinite(s.other))
 }
 
 /** The browser checks what the server sent before it draws anything (DESIGN.md §5): a newer or older engine
@@ -125,6 +144,7 @@ export function isThemeScreenRead(value: unknown): value is ThemeScreenRead {
   return groups && r.companies.every((c: any) => c && text(c.ticker) && text(c.name) && textOrNull(c.industry) && textOrNull(c.country) && textOrNull(c.exchange) && textOrNull(c.index)
     && Array.isArray(c.groups) && c.groups.length > 0 && c.groups.every((i: unknown) => Number.isInteger(i) && (i as number) >= 0 && (i as number) < r.groups.length)
     && FLAGS.every((k) => typeof c[k] === 'boolean') && NUMBERS.every((k) => num(c[k])) && ['capital', 'equity'].includes(c.return_basis)
+    && !!c.sources && SOURCED.every((k) => c.sources[k] === undefined || isSource(c.sources[k])) && (c.filing === null || !!c.filing && text(c.filing.end) && link(c.filing.url))
     && (c.order_book === null || isFiling(c.order_book)) && (c.plant === null || isFiling(c.plant))
     && NEWS.every((k) => c[k] === null || Array.isArray(c[k]) && c[k].every(isNews)))
 }
