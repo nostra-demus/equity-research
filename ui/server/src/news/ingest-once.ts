@@ -12,6 +12,7 @@ import {
   runConfiguredRescueShadow,
 } from './scheduler'
 import { NEWS, STATE_DIR } from '../config'
+import { logExchangeRequests } from './exchange-requests'
 import { withProviderRunDeployLease } from '../deploy-barrier'
 import { pathToFileURL } from 'node:url'
 import { runNormalIdeasThenSecondLook } from './rescue/order'
@@ -54,6 +55,7 @@ export async function runStandalonePasses<TSummary, TIdea, TSecondLook, TOutcome
 }
 
 async function main(): Promise<void> {
+  logExchangeRequests(STATE_DIR)
   if (!NEWS.enabled) {
     // The Ideas pass can still spend provider capacity when title ingestion is explicitly disabled. Take
     // the same lease as a full pass so two cron invocations cannot run independent minute limiters against

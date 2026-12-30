@@ -622,7 +622,7 @@ function sourceCoverage(report: SourcesReport | undefined): { counts: SourcesRep
   }
   if (report.counts.idle) warnings.push(`${report.counts.idle} configured source(s) have not produced a verified fetch yet.`)
   const barred = report.sources.filter((s) => s.health === 'barred').map((s) => s.name)
-  if (barred.length) warnings.push(`Not read, because the site forbids programs: ${barred.join('; ')}.`)
+  if (barred.length) warnings.push(`Not read, because the site's terms do not allow it: ${barred.join('; ')}.`)
   if (report.coverage?.critical_gaps?.length) warnings.push(`No working peer covers: ${report.coverage.critical_gaps.slice(0, 5).join(', ')}.`)
   return { counts: report.counts, warnings }
 }

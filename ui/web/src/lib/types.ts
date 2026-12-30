@@ -145,6 +145,8 @@ export interface SourceRow {
   feed_type: string
   via: string
   terms_url?: string // barred only: the page with the terms that forbid programs
+  requests?: number // barred only: what the app sent to it in the last 24 hours, its published feeds left out
+  requests_since?: string | null // counted from here; null = not counting
   health: SourceHealth
   last_data_at: string | null
   items_24h: number

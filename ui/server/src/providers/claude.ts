@@ -10,6 +10,7 @@ import { CLAUDE_BIN, DATA_DIR, PUBLICATION_SOCKET_ROOT, REPO_ROOT, STATE_DIR } f
 import type { CreditPreflight } from '../types'
 import { claudePlanQuestionArgs, readClaudeSelfReport, type ClaudeOfferedModel, type ClaudeSelfReport } from './claude-control'
 import { moduleWorker } from '../module-worker'
+import { BARRED_WEBFETCH_RULES } from '../news/sources/approved-domains'
 import { askAgainIfInconclusive, checkInconclusive, isCheckInconclusive, wasCutOff } from './inconclusive'
 import { registerProviderAdapter } from './registry'
 import type {
@@ -247,7 +248,8 @@ export function claudeSandboxSettings(
         ]),
         'Bash', 'WebSearch', 'WebFetch', 'Task',
       ],
-      deny: [...denyWriteRules, ...denyReadRules],
+      // Sites whose terms forbid programs stay closed to WebFetch too. Bash has no network at all (sandbox below).
+      deny: [...denyWriteRules, ...denyReadRules, ...BARRED_WEBFETCH_RULES],
     },
     sandbox: {
       enabled: true,

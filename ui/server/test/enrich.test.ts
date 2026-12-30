@@ -680,6 +680,39 @@ const INTERSTITIAL_HTML =
   '<p>By clicking agree and proceed below, you acknowledge that you have read this notice and the Terms of Use and agree to be bound by them.</p>' +
   '</body></html>'
 
+// A filing that links straight to its PDF is read from that PDF, and says so.
+await check('a filing that links to its own PDF is read from the document, with one request for it', async () => {
+  const PDF_URL = 'https://www.sebi.gov.in/filings/2026/0708/acme-default.pdf'
+  const { repoRoot, stateDir } = tmpRepoItems([{ event_id: 'EVT-test-doc', headline: 'Acme Minerals: Issue of default notice', url: PDF_URL, source_name: 'Securities and Exchange Board of India (SEBI)', region: 'IN',
+    input_nature: 'exchange_announcement', companies: [{ name: 'Acme Minerals', ticker: 'ACME' }], event_types: ['forecast_changed'] }])
+  const brief: ArticleBrief = { gist: ['The buyer missed the 1 July 2026 closing date of the graphite sale, and Acme Minerals issued a default notice.'], companies: [{ name: 'Acme Minerals', ticker: 'ACME', role: 'subject', listing_status: 'public', listing_country: 'India', exchange: 'NSE' }], beneficiaries: [], exposed: [], theme: 'deals_takeovers' }
+  const asked: string[] = [], bodies: string[] = []
+  const fetchFn = (async (input: any, init?: any) => {
+    const url = String(input?.url || input)
+    if (url.includes('/chat/completions')) {
+      bodies.push(String(init?.body || ''))
+      return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(brief) }, finish_reason: 'stop' }], usage: { total_tokens: 200 } }), { status: 200, headers: { 'content-type': 'application/json' } })
+    }
+    asked.push(url)
+    return new Response(tinyPdf(['Acme Minerals said completion of the graphite sale did not occur on 1 July 2026 because the buyer failed to take the steps required of it', 'and Acme has issued a default notice requiring completion by Thursday 9 July 2026']), { status: 200, headers: { 'content-type': 'application/pdf' } })
+  }) as typeof fetch
+  const r = await enrichEvent({ event_id: 'EVT-test-doc' }, { repoRoot, stateDir, force: true, articleProviders: [PROVIDER], fetchFn })
+  assert.ok(r.gist?.length)
+  assert.deepEqual(r.read_from, { kind: 'filing_doc', url: PDF_URL })
+  assert.deepEqual(asked, [PDF_URL])
+  assert.ok(bodies.length === 1 && bodies[0].includes('graphite sale'), 'the model read the document')
+  assert.equal(r.complete, true)
+})
+
+// Such a read of a site that turned out to forbid programs can't be made again, so it is kept past its 12 hours.
+await check('a filing read before its site was closed to programs keeps that text, and nothing is asked again', async () => {
+  const { repoRoot, stateDir } = tmpRepoItems([{ event_id: 'EVT-test-kept', headline: 'Acme Limited: Outcome of Board Meeting', url: 'https://www1.hkexnews.hk/listedco/2026/acme.pdf', source_name: 'HKEXnews (HK Exchange Filing)', region: 'CN', input_nature: 'exchange_announcement', companies: [], event_types: [] }])
+  const saved = { event_id: 'EVT-test-kept', ok: true, fetched_at: '2026-01-01T00:00:00Z', gist: ['Acme will buy back 2% of its shares.'], read_from: { kind: 'filing_doc', url: 'https://www1.hkexnews.hk/listedco/2026/acme.pdf' } }
+  fs.writeFileSync(path.join(stateDir, 'news-enrich-cache.json'), JSON.stringify({ 'EVT-test-kept': saved }))
+  const r = await enrichEvent({ event_id: 'EVT-test-kept' }, { repoRoot, stateDir, force: true, articleProviders: [PROVIDER], fetchFn: (async () => { throw new Error('nothing may be asked') }) as typeof fetch })
+  assert.deepEqual(r.gist, saved.gist)
+})
+
 // The letterhead-suppression is scoped to the letterhead-prone BSE/NSE HOST, NOT to every direct PDF. A
 // DIRECT-PDF filing elsewhere opens with the REAL announcement, not a cover page (story-floor.ts / CLAUDE.md §27).
 // When its PDF READS (so it is not bodyless) but the LLM MISSES, the fallback must keep that real body: flooring

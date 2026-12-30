@@ -666,8 +666,8 @@ app.get('/api/swarm/pulse', { config: { rateLimit: { max: 600, timeWindow: '1 mi
   return snap
 })
 
-// The forward EVENTS CALENDAR (news/events-calendar.ts): date-sorted upcoming earnings (Nasdaq US + NSE
-// India) + macro releases (investing.com). Lazy + TTL-cached; 404 when disabled. Never throws — a total
+// The forward EVENTS CALENDAR (news/events-calendar.ts): date-sorted upcoming earnings (Nasdaq, US) +
+// macro releases (investing.com). Lazy + TTL-cached; 404 when disabled. Never throws — a total
 // source outage returns an empty, all-unhealthy, stale snapshot so the UI can say "the calendar is down".
 app.get('/api/calendar', { config: { rateLimit: { max: 300, timeWindow: '1 minute' } } }, async (_req, reply) => {
   if (!NEWS.calendarEnabled) return reply.code(404).send({ error: 'events calendar disabled' })

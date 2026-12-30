@@ -20,6 +20,7 @@ import { childEnv, detectFlags } from './launcher'
 import type { DataNeed } from './data-needs'
 import type { ScanVerdict } from './pipeline-store'
 import { sanitizeVerdict } from './pipeline-store'
+import { BARRED_WEBFETCH_RULES } from './news/sources/approved-domains'
 
 let activeScans = 0
 export function scansInFlight(): number {
@@ -223,6 +224,20 @@ export interface ReadOnlyAgentOutcome {
   error?: string // a friendly message when the run failed (absent on success); 'aborted' on client close
 }
 
+/** HARD read-only toolset: exactly WebFetch/WebSearch/Read (the proven `--tools <list>` lock chat uses to give NO
+ *  tools; here we hand it the three read-only ones). Fallbacks keep the lock on older CLIs. The sites whose terms
+ *  forbid programs are refused either way. */
+export function readOnlyToolArgs(flags: Set<string>): string[] {
+  const args: string[] = [], refused = [...BARRED_WEBFETCH_RULES]
+  if (flags.has('--tools')) args.push('--tools', 'WebFetch WebSearch Read')
+  else {
+    if (flags.has('--allowedTools')) args.push('--allowedTools', 'WebFetch WebSearch Read')
+    refused.push('Bash', 'Edit', 'Write', 'NotebookEdit', 'Task', 'MultiEdit')
+  }
+  if (flags.has('--disallowed-tools')) args.push('--disallowed-tools', refused.join(' '))
+  return args
+}
+
 /**
  * Run ONE read-only Claude with the hard-locked WebFetch/WebSearch/Read toolset, streaming live signals via
  * onSignal, and resolve with everything it said. This is the shared spawn behind BOTH paid read-only steps of
@@ -251,13 +266,7 @@ export async function runReadOnlyAgent(opts: {
     const args: string[] = ['--print', '--output-format', 'stream-json', '--verbose']
     if (flags.has('--no-session-persistence')) args.push('--no-session-persistence')
     if (flags.has('--include-partial-messages')) args.push('--include-partial-messages')
-    // HARD read-only toolset: exactly WebFetch/WebSearch/Read (the proven `--tools <list>` lock chat uses to
-    // give NO tools; here we hand it the three read-only ones). Fallbacks keep the lock on older CLIs.
-    if (flags.has('--tools')) args.push('--tools', 'WebFetch WebSearch Read')
-    else {
-      if (flags.has('--allowedTools')) args.push('--allowedTools', 'WebFetch WebSearch Read')
-      if (flags.has('--disallowed-tools')) args.push('--disallowed-tools', 'Bash Edit Write NotebookEdit Task MultiEdit')
-    }
+    args.push(...readOnlyToolArgs(flags))
     if (flags.has('--model')) args.push('--model', PIPELINE_SCAN.model)
     if (flags.has('--max-turns')) args.push('--max-turns', String(opts.maxTurns ?? PIPELINE_SCAN.maxTurns))
     if (flags.has('--max-budget-usd')) args.push('--max-budget-usd', String(opts.budgetUsd ?? PIPELINE_SCAN.budgetUsd))
