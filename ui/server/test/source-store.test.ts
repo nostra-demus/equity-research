@@ -74,14 +74,16 @@ assert.match((await run()).error!, /not a zip/); assert.equal(parts(), 0)
 // part has replaced the full one, and the next try is no quiet re-read.
 fs.rmSync(file, { force: true })
 let clock = Date.now(); let fails = false
-const long = createSourceStore<Facts>(file, {
+const slow = () => createSourceStore<Facts>(file, {
   every: 86_400_000, retry: 3_600_000, valid: (v): v is Facts => !!(v as Facts)?.retrieved_at, size: (f) => f.bytes,
   collect: async (_source, now, _last, keep) => { await keep({ retrieved_at: '', bytes: 80 }); if (fails) throw new Error('HTTP 503'); return { retrieved_at: new Date(now).toISOString(), bytes: 100 } },
 }, { wait: async () => {}, now: () => clock })
-await long.read(); await long.settled(); assert.deepEqual([long.status().state, long.status().whole], ['read', true])
+const long = slow(); await long.read(); await long.settled(); assert.deepEqual([long.status().state, long.status().whole], ['read', true])
 fails = true; clock += 25 * 3_600_000; await long.read(); assert.deepEqual([long.status().state, long.status().whole], ['reading', true], 'a day later, with all there')
 await long.settled(); assert.deepEqual([long.status().state, long.status().holds?.companies, long.status().whole], ['failed', 80, false])
 clock += 11 * 60_000; await long.read(); assert.deepEqual([long.status().state, long.status().whole], ['reading', false]); await long.close()
+const held = slow(); await held.close(); await held.read() // a start that may not read yet, as while an update waits
+assert.deepEqual([held.status().state, held.status().whole, !!held.status().read_at], ['waiting', false, true])
 console.warn = warn
 server.close(); fs.rmSync(dir, { recursive: true, force: true })
 console.log('source-store.test.ts: all checks passed')

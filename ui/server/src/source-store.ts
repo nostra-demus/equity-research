@@ -40,7 +40,7 @@ export interface Source {
  *  and newest day of each kind of number. */
 export interface SourceHolds { companies: number; of: number | null; left_out: Record<string, number>; days: Record<string, [oldest: string, newest: string]> }
 export interface SourceStatus {
-  /** waiting: never read. partly: in use, but a part is missing. failed: the last read brought nothing, and an earlier
+  /** waiting: not read yet, or cut off before the end. partly: in use, but a part is missing. failed: the last read brought nothing, and an earlier
    *  one stays in use where there is one. read: all there. */
   state: 'waiting' | 'reading' | 'partly' | 'failed' | 'read'
   step: string | null
@@ -209,8 +209,9 @@ export function createSourceStore<T extends { retrieved_at: string; full_at?: st
     read,
     /** Where the reading stands, for a screen that says so. */
     status(): SourceStatus {
-      return { state: pending ? 'reading' : error ? (missing.length ? 'partly' : 'failed') : fullAt ? 'read' : 'waiting',
-        step: pending ? step ?? (asked ? `file ${asked}` : null) : null, since, read_at: fullAt, whole: !!saved && saved.retrieved_at !== UNFINISHED, error, retry_at: pending || !nextAt ? null : time(Math.max(nextAt, now())), every_hours: spec.every / 3_600_000,
+      const whole = !!saved && saved.retrieved_at !== UNFINISHED
+      return { state: pending ? 'reading' : error ? (missing.length ? 'partly' : 'failed') : whole ? 'read' : 'waiting',
+        step: pending ? step ?? (asked ? `file ${asked}` : null) : null, since, read_at: fullAt, whole, error, retry_at: pending || !nextAt ? null : time(Math.max(nextAt, now())), every_hours: spec.every / 3_600_000,
         holds: saved && (spec.holds?.(saved) ?? { companies: spec.size(saved), of: null, left_out: {}, days: {} }) }
     },
     /** Look once a minute whether the next read is due, so the first person to open the screen has numbers. */
