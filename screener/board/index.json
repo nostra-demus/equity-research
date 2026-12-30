@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T17:33:22Z",
+  "generated_at": "2026-12-30T17:41:46Z",
   "inbox": [
     {
       "inbox_id": "INB-20261230-706",
@@ -328959,6 +328959,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-5dc59772f97e",
+      "idea_version": "IDEAV-df259dc0869eb835",
+      "idea_version_started_at": "2026-12-30T17:39:24Z",
+      "ticker": "COIN",
+      "company": "Coinbase Global, Inc.",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company confirmed an $87.5 million loss from a Christmas Day hack, which directly impacts quarterly earnings and raises concerns regarding security protocols.",
+      "why_now": "The confirmation of the specific loss amount and the attribution to a Solana bug occurred on December 30, 2026.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 67,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-a3e800874b95"
+      ],
+      "primary_source_event_id": "EVT-a3e800874b95",
+      "source_headlines": [
+        "Coinbase Confirms Christmas Day Hack Cost It $87.5 Million, Blames It on Solana Bug"
+      ],
+      "source_headline": "Coinbase Confirms Christmas Day Hack Cost It $87.5 Million, Blames It on Solana Bug",
+      "source_url": "https://decrypt.co/385809/coinbase-hack-cost-87-5-million-solana-bug",
+      "source_name": "Decrypt — Crypto News",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-30T16:36:58Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-30T04:26:17Z",
+      "updated_at": "2026-12-30T17:39:24Z",
+      "decay_at": "2027-01-01T04:36:58Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-52cfc7fb7402",
       "idea_version": "IDEAV-6ce235e3ce17df65",
       "idea_version_started_at": "2026-12-30T15:56:53Z",
@@ -329380,76 +329450,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-5dc59772f97e",
-      "idea_version": "IDEAV-e70ce3d58e6aecfd",
-      "idea_version_started_at": "2026-12-30T04:26:17Z",
-      "ticker": "COIN",
-      "company": "Coinbase Global",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "An explicit 87.5 million dollar loss from a cyber exploit directly hits net income and erodes customer trust in platform security.",
-      "why_now": "Confirmed on December 30, 2026, following the Christmas Day exploit.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-6455a53a1769"
-      ],
-      "primary_source_event_id": "EVT-6455a53a1769",
-      "source_headlines": [
-        "Coinbase confirms $87.5M loss from Christmas Day exploit"
-      ],
-      "source_headline": "Coinbase confirms $87.5M loss from Christmas Day exploit",
-      "source_url": "https://cointelegraph.com/news/coinbase-confirms-875m-loss-from-christmas-day-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source_name": "Cointelegraph",
-      "materiality_max": 92,
-      "newest_source_at": "2026-12-30T03:58:16Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-30T04:26:17Z",
-      "updated_at": "2026-12-30T04:26:17Z",
-      "decay_at": "2026-12-31T15:58:16Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-b2e158570d6f",
       "idea_version": "IDEAV-d46baf5dd9afcf0e",
       "idea_version_started_at": "2026-12-29T21:53:43Z",
@@ -329804,26 +329804,26 @@
     },
     {
       "idea_id": "IDEA-87cbb3009f6f",
-      "idea_version": "IDEAV-c3435d9d898a9f87",
-      "idea_version_started_at": "2026-12-30T12:03:48Z",
+      "idea_version": "IDEAV-e69c3336cdda2bd4",
+      "idea_version_started_at": "2026-12-30T17:39:24Z",
       "ticker": "YESBANK",
-      "company": "YES Bank",
+      "company": "Yes Bank",
       "exchange": "NSE",
       "direction": "long",
       "pair_with": null,
-      "reason": "Sumitomo Mitsui Banking Corporation is acquiring a majority 62% stake in the bank, providing significant capital infusion and institutional stability to the lender.",
-      "why_now": "The deal was officially reported on 2026-12-30 as a $5.7 billion transaction, representing the largest FDI in Indian banking history.",
+      "reason": "Sumitomo Mitsui Financial Group is taking control of the bank in a $5.7 billion deal, providing a massive capital infusion and a valuation floor for the Indian lender.",
+      "why_now": "The deal was reported as active on December 30, 2026, serving as a major M&A catalyst for the stock.",
       "conviction": 85,
       "conviction_basis": "pre_edge_proxy",
       "trade_score": 45,
       "trade_score_basis": "event_driven_v3",
       "trade_score_breakdown": {
         "evidence": 14,
-        "impact": 21,
+        "impact": 22,
         "specificity": 7,
         "timing": 10,
         "expression": 0,
-        "corroboration": 10,
+        "corroboration": 0,
         "learning_adjustment": 0
       },
       "trade_readiness": "watch_only",
@@ -329832,6 +329832,7 @@
         "verified listing",
         "live liquidity",
         "dated catalyst",
+        "independent confirmation",
         "live price, liquidity, and consensus"
       ],
       "learning": {
@@ -329848,21 +329849,17 @@
       "origin_type": "wire",
       "source_themes": [],
       "source_event_ids": [
-        "EVT-695c0460c13f",
-        "EVT-ca34fa1bc1e9",
-        "EVT-270a94a2f188"
+        "EVT-d4554b421f1f"
       ],
-      "primary_source_event_id": "EVT-695c0460c13f",
+      "primary_source_event_id": "EVT-d4554b421f1f",
       "source_headlines": [
-        "Japan’s SMBC to up stake in YES BANK from 24.90% to 62%",
-        "Sumitomo Mitsui to take control of Yes Bank in $5.7 billion deal",
-        "YES Bank–SMBC deal: The key numbers behind the largest FDI in Indian banking"
+        "Japan's Sumitomo Mitsui to take control of India's Yes Bank in $5.7bn deal"
       ],
-      "source_headline": "Japan’s SMBC to up stake in YES BANK from 24.90% to 62%",
-      "source_url": "https://www.thehindubusinessline.com/money-and-banking/japans-smbcto-up-stake-in-yes-bank-from-2490-to-62/article71872487.ece",
-      "source_name": "The Hindu BusinessLine",
+      "source_headline": "Japan's Sumitomo Mitsui to take control of India's Yes Bank in $5.7bn deal",
+      "source_url": "https://www.gulf-times.com/article/741182/business/japans-sumitomo-mitsui-to-take-control-of-indias-yes-bank-in-57bn-deal",
+      "source_name": "Gulf Times — Business",
       "materiality_max": 100,
-      "newest_source_at": "2026-12-30T11:52:07Z",
+      "newest_source_at": "2026-12-30T15:03:00Z",
       "prior_coverage": {
         "has_run": false,
         "latest_run": null,
@@ -329870,8 +329867,8 @@
         "data_pool_present": false
       },
       "surfaced_at": "2026-12-27T13:26:33Z",
-      "updated_at": "2026-12-30T12:03:48Z",
-      "decay_at": "2026-12-31T23:52:07Z",
+      "updated_at": "2026-12-30T17:39:24Z",
+      "decay_at": "2027-01-01T03:03:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -333098,76 +333095,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-b473b18558a9",
-      "idea_version": "IDEAV-4e855e70cd5f8ed9",
-      "idea_version_started_at": "2026-12-27T17:53:04Z",
-      "ticker": "HYLN",
-      "company": "Hyliion",
-      "exchange": "NYSE MKT",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company increased its 2026 revenue guidance to $18 million, signaling improved commercial traction for its powertrain technology.",
-      "why_now": "The guidance update was released on 2026-12-27, providing an immediate catalyst for valuation reassessment.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-7e4fbaddb09d"
-      ],
-      "primary_source_event_id": "EVT-7e4fbaddb09d",
-      "source_headlines": [
-        "Hyliion Lifts 2026 Revenue Outlook to $18 Million"
-      ],
-      "source_headline": "Hyliion Lifts 2026 Revenue Outlook to $18 Million",
-      "source_url": "https://www.nasdaq.com/articles/hyliion-lifts-2026-revenue-outlook-18-million",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-27T17:19:06Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-27T17:08:29Z",
-      "updated_at": "2026-12-27T17:53:04Z",
-      "decay_at": "2026-12-29T05:19:06Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-996ced4a593f",
       "idea_version": "IDEAV-bf2b09d72793288d",
       "idea_version_started_at": "2026-12-27T23:09:16Z",
@@ -333302,76 +333229,6 @@
       "surfaced_at": "2026-12-27T23:33:55Z",
       "updated_at": "2026-12-27T23:33:55Z",
       "decay_at": "2026-12-29T11:17:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-eb3a7fca0a16",
-      "idea_version": "IDEAV-4cdf40424e8cb76e",
-      "idea_version_started_at": "2026-12-27T16:28:56Z",
-      "ticker": "VOD",
-      "company": "Vodafone Group",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A confirmed customer data breach exposes the telecom operator to regulatory fines under GDPR, direct remediation costs, and elevated customer churn.",
-      "why_now": "The cyber attack was disclosed on December 27, 2026, posing immediate operational and reputational fallout.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-4f816cc2f543"
-      ],
-      "primary_source_event_id": "EVT-4f816cc2f543",
-      "source_headlines": [
-        "Vodafone data breach: Mobile phone giant says some customer information accessed in cyber attack"
-      ],
-      "source_headline": "Vodafone data breach: Mobile phone giant says some customer information accessed in cyber attack",
-      "source_url": "https://www.standard.co.uk/news/uk/vodafone-data-breach-cyber-attack-hack-b1310335.html",
-      "source_name": "The Standard (Evening Standard) — Business",
-      "materiality_max": 92,
-      "newest_source_at": "2026-12-27T16:06:14Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-27T16:28:56Z",
-      "updated_at": "2026-12-27T16:28:56Z",
-      "decay_at": "2026-12-29T04:06:14Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -336544,33 +336401,33 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 552,
+    "total_count": 550,
     "shown_count": 497,
-    "hidden_count": 55,
+    "hidden_count": 53,
     "side_counts": {
       "long": {
-        "total_count": 272,
+        "total_count": 271,
         "shown_count": 250,
-        "hidden_count": 22
+        "hidden_count": 21
       },
       "short": {
-        "total_count": 283,
+        "total_count": 282,
         "shown_count": 250,
-        "hidden_count": 33
+        "hidden_count": 32
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 3186,
-      "oldest_retained_at": "2026-12-10T12:03:00Z",
+      "evicted_count": 3188,
+      "oldest_retained_at": "2026-12-10T12:48:57Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1988,
-          "oldest_retained_at": "2026-12-16T15:58:14Z"
+          "evicted_count": 1989,
+          "oldest_retained_at": "2026-12-16T15:59:52Z"
         },
         "short": {
-          "evicted_count": 1202,
-          "oldest_retained_at": "2026-12-10T12:03:00Z"
+          "evicted_count": 1203,
+          "oldest_retained_at": "2026-12-10T12:48:57Z"
         }
       }
     },
@@ -340589,8 +340446,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-29T05:19:06Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-30T17:39:45Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -340662,8 +340519,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-29T04:06:14Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-30T17:39:45Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -373541,9 +373398,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 22144,
-    "news_picked_today": 1567,
-    "news_dropped_today": 13215
+    "news_seen_today": 22184,
+    "news_picked_today": 1570,
+    "news_dropped_today": 13252
   },
   "book_momentum": {
     "live_count": 8,

@@ -1,29 +1,29 @@
 {
   "schema_version": "idea-archive/v1",
-  "archived_at": "2026-12-12T00:19:08Z",
+  "archived_at": "2026-12-30T17:39:45Z",
   "archive_reason": "expired_pruned",
   "snapshot": {
-    "idea_id": "IDEA-40819af81f1f",
-    "idea_version": "IDEAV-d63547cdf8d945ae",
-    "idea_version_started_at": "2026-12-09T00:46:59Z",
-    "ticker": "F",
-    "company": "Ford Motor Company",
-    "exchange": "NYSE",
+    "idea_id": "IDEA-b473b18558a9",
+    "idea_version": "IDEAV-4e855e70cd5f8ed9",
+    "idea_version_started_at": "2026-12-27T17:53:04Z",
+    "ticker": "HYLN",
+    "company": "Hyliion",
+    "exchange": "NYSE MKT",
     "ticker_verified": true,
     "listing_verified": true,
     "liquidity_verified": false,
     "listing_verification_source": "yahoo_symbol_directory",
-    "direction": "short",
+    "direction": "long",
     "pair_with": null,
-    "reason": "Persistent quality control issues and rising recall counts directly inflate warranty costs and erode operating margins.",
-    "why_now": "The CEO's public admission on 2026-12-09 confirms that operational fixes are not yet yielding the expected results.",
-    "conviction": 60,
+    "reason": "The company increased its 2026 revenue guidance to $18 million, signaling improved commercial traction for its powertrain technology.",
+    "why_now": "The guidance update was released on 2026-12-27, providing an immediate catalyst for valuation reassessment.",
+    "conviction": 65,
     "conviction_basis": "pre_edge_proxy",
-    "trade_score": 60,
+    "trade_score": 65,
     "trade_score_basis": "event_driven_v3",
     "trade_score_breakdown": {
       "evidence": 14,
-      "impact": 14,
+      "impact": 19,
       "specificity": 15,
       "timing": 10,
       "expression": 7,
@@ -34,7 +34,6 @@
     "missing_checks": [
       "live liquidity",
       "dated catalyst",
-      "priced-in risk",
       "independent confirmation",
       "live price, liquidity, and consensus"
     ],
@@ -47,31 +46,31 @@
       "basis": "not_enough_outcomes",
       "evidenceIds": []
     },
-    "priced_in": "priced",
+    "priced_in": "room",
     "thesis_type": "company_specific",
     "origin_type": "wire",
     "source_themes": [],
     "source_event_ids": [
-      "EVT-cabb4c34a032"
+      "EVT-7e4fbaddb09d"
     ],
-    "primary_source_event_id": "EVT-cabb4c34a032",
+    "primary_source_event_id": "EVT-7e4fbaddb09d",
     "source_headlines": [
-      "Ford CEO admitted quality isn't fixed, and recall count agrees"
+      "Hyliion Lifts 2026 Revenue Outlook to $18 Million"
     ],
-    "source_headline": "Ford CEO admitted quality isn't fixed, and recall count agrees",
-    "source_url": "https://www.thestreet.com/automotive/ford-ceo-admitted-quality-isnt-fixed-and-recall-count-agrees",
-    "source_name": "TheStreet",
-    "materiality_max": 85,
-    "newest_source_at": "2026-12-09T00:03:00Z",
+    "source_headline": "Hyliion Lifts 2026 Revenue Outlook to $18 Million",
+    "source_url": "https://www.nasdaq.com/articles/hyliion-lifts-2026-revenue-outlook-18-million",
+    "source_name": "Nasdaq",
+    "materiality_max": 100,
+    "newest_source_at": "2026-12-27T17:19:06Z",
     "prior_coverage": {
       "has_run": false,
       "latest_run": null,
       "latest_decision": null,
       "data_pool_present": false
     },
-    "surfaced_at": "2026-12-09T00:46:59Z",
-    "updated_at": "2026-12-09T00:46:59Z",
-    "decay_at": "2026-12-10T12:03:00Z",
+    "surfaced_at": "2026-12-27T17:08:29Z",
+    "updated_at": "2026-12-27T17:53:04Z",
+    "decay_at": "2026-12-29T05:19:06Z",
     "status": "live",
     "promoted_signal_id": null
   }
