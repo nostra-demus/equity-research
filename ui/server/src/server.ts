@@ -6937,7 +6937,7 @@ const taiwanFacts = createTaiwanFacts(path.join(STATE_DIR, 'taiwan-facts.json'))
 const europeFacts = createEuropeFacts(path.join(STATE_DIR, 'europe-facts.json'))
 const dailyReaders = [filingFacts, foreignFilings, secMarket, taiwanFacts, europeFacts]
 registerFilingLinks(app)
-registerThemeScreen(app, { universe: universeModel.companies, filings: async () => withForeign(await filingFacts.read(), await foreignFilings.read()), market: secMarket.read, home: { Taiwan: taiwanFacts.read, Europe: async () => { const read = await europeFacts.read(); return read?.companies.length ? read : null } } })
+registerThemeScreen(app, { universe: universeModel.companies, filings: async () => withForeign(await filingFacts.read(), await foreignFilings.read()), market: secMarket.read, home: { Taiwan: taiwanFacts, Europe: europeFacts } })
 app.addHook('onReady', async () => { for (const reader of dailyReaders) reader.start() })
 app.addHook('onClose', async () => { await Promise.all(dailyReaders.map((reader) => reader.close())) })
 

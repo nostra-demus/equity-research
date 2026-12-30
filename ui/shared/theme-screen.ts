@@ -138,9 +138,10 @@ export interface ScreenCompany {
 export type ThemeScreenRead =
   | { state: 'ok'; theme_id: string; groups: ScreenGroup[]; companies: ScreenCompany[]
       /** What the numbers cover, and how old they are. `total`: the US-listed companies. `home`: the other markets that are
-       *  read, with how many companies each gave. null: not read yet, so nobody from there is here. */
+       *  read, with how many companies each gave. null: not read yet, so nobody from there is here. `reading`: only while
+       *  a market was never read in full or its last read fell short, with what is being read now or when the next try is. */
       /** `stopped`: Finviz bars programs, so its numbers are the last ones read and stay as they are. */
-      scope: { total: number; home: { market: string; companies: number | null }[]; oldest: string | null; newest: string | null; stopped?: true }
+      scope: { total: number; home: { market: string; companies: number | null; reading?: { step: string | null; failed: boolean; retry_at: string | null } }[]; oldest: string | null; newest: string | null; stopped?: true }
       filings_end: string | null
       news: ScreenNewsRead
       /** The themes that say AI undercuts a kind of business, with the rows that say it. Behind every `ai_undercut`. */
@@ -193,7 +194,7 @@ export function isThemeScreenRead(value: unknown): value is ThemeScreenRead {
   if (r.state === 'unavailable') return textOrNull(r.retry_at)
   if (r.state === 'invalid') return Array.isArray(r.errors) && r.errors.every(text)
   if (r.state !== 'ok' || !text(r.theme_id) || !Array.isArray(r.groups) || !Array.isArray(r.companies)) return false
-  if (!r.scope || !Number.isInteger(r.scope.total) || !Array.isArray(r.scope.home) || !r.scope.home.every((h: any) => h && text(h.market) && (h.companies === null || Number.isInteger(h.companies))) || r.scope.stopped !== undefined && r.scope.stopped !== true || !textOrNull(r.scope.oldest) || !textOrNull(r.scope.newest) || !textOrNull(r.filings_end) || !isNewsRead(r.news)
+  if (!r.scope || !Number.isInteger(r.scope.total) || !Array.isArray(r.scope.home) || !r.scope.home.every((h: any) => h && text(h.market) && (h.companies === null || Number.isInteger(h.companies)) && (h.reading === undefined || h.reading && textOrNull(h.reading.step) && typeof h.reading.failed === 'boolean' && textOrNull(h.reading.retry_at))) || r.scope.stopped !== undefined && r.scope.stopped !== true || !textOrNull(r.scope.oldest) || !textOrNull(r.scope.newest) || !textOrNull(r.filings_end) || !isNewsRead(r.news)
     || !Array.isArray(r.undercut_by) || !r.undercut_by.every((u: any) => u && text(u.theme) && Array.isArray(u.rows) && u.rows.every(text))) return false
   const groups = r.groups.every((g: any) => g && ['beneficiary', 'harmed', 'supplier'].includes(g.side) && textOrNull(g.sector) && text(g.label)
     && (g.feeds === undefined || text(g.feeds)) && (g.none_listed === undefined || text(g.none_listed)) && (g.not_known === undefined || text(g.not_known)) && Array.isArray(g.industries) && g.industries.every(text))

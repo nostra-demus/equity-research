@@ -9,7 +9,7 @@
 // A step is named after the number it tests. The framework's own word for it ("Moat") stands beside that, never instead.
 
 import { countryFromExchange } from '../../../shared/listing-market'
-import { MORE_IDS, SOURCED, newsSays, otherSource, type MoreId, type ScreenCompany, type ScreenSource, type ScreenFiling, type ScreenGroup, type ScreenNews, type ScreenNewsRead, type SourceId, type Sourced } from '../../../shared/theme-screen'
+import { MORE_IDS, SOURCED, newsSays, otherSource, type MoreId, type ScreenCompany, type ScreenSource, type ScreenFiling, type ScreenGroup, type ScreenNews, type ScreenNewsRead, type SourceId, type Sourced, type ThemeScreenRead } from '../../../shared/theme-screen'
 
 export type Verdict = 'pass' | 'fail' | 'unknown'
 export type FrameworkId = 'moat' | 'monopoly' | 'valuation' | 'peers' | 'scale' | 'orders' | 'governance' | 'guidance' | 'discovered' | 'capacity'
@@ -216,6 +216,14 @@ export function tradesIn(companies: ScreenCompany[]): { home: string | null; n: 
     n.set(at, (n.get(at) ?? 0) + 1)
   }
   return [...n].map(([home, n]) => ({ home, n })).sort((a, b) => Number(!!a.home) - Number(!!b.home) || b.n - a.n)
+}
+export const clock = (at: string) => new Date(at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+/** What is not there of a market, and why: it is being read, it could not be, or it was never tried. null: it was read in full. */
+export function missingMarket({ market, companies, reading }: Extract<ThemeScreenRead, { state: 'ok' }>['scope']['home'][number]): string | null {
+  if (companies !== null && !reading?.step && !reading?.failed) return null
+  const why = reading?.step ? `${market} is being read now: ${reading.step}`
+    : reading?.failed ? `${market} could not be read${companies === null ? '' : ' in full'}${reading.retry_at ? `, next try at ${clock(reading.retry_at)}` : ''}` : `${market}, not read yet`
+  return companies === null ? `${why}. Nobody listed only there is in the funnel` : why
 }
 export const inMarket = (market: string) => `in ${market === 'US' ? 'the US' : market === 'Other' ? 'other markets' : market}`
 

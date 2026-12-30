@@ -3,6 +3,7 @@ import { REPO_ROOT } from './config'
 import { swarmById } from './swarms'
 import { readRepoJson, readThemeBoard } from './theme-board'
 import type { FilingFacts } from './filing-facts'
+import type { SourceStatus } from './source-store'
 import type { FinvizData } from '../../shared/finviz-data'
 import type { ModelEvent, ModelRow, SignalId } from '../../shared/universe-model'
 import type { WindowNews } from './universe-events'
@@ -406,8 +407,8 @@ export function registerThemeScreen(app: FastifyInstance, deps: {
   universe: () => Promise<ScreenUniverse>
   filings: () => Promise<FilingFacts | null>
   market?: () => Promise<SecMarket | null>
-  /** The markets read at home, by name, each with its companies. null: not read yet. */
-  home?: Record<string, () => Promise<{ companies: HomeCompany[] } | null>>
+  /** The markets read at home, by name: the companies of each (none: not read yet) and how its reading goes. */
+  home?: Record<string, { read: () => Promise<{ companies: HomeCompany[] } | null>; status?: () => SourceStatus }>
   repoRoot?: string
   /** How long a reader waits for a new list while there is an older one, in milliseconds. */
   patience?: number
@@ -421,10 +422,10 @@ export function registerThemeScreen(app: FastifyInstance, deps: {
   const refresh = async () => {
     const began = Date.now()
     const [universe, filings, market, home] = await Promise.all([deps.universe(), deps.filings(), deps.market?.() ?? null,
-      Promise.all(Object.entries(deps.home ?? {}).map(async ([name, read]) => ({ name, companies: (await read())?.companies ?? null })))])
+      Promise.all(Object.entries(deps.home ?? {}).map(async ([name, source]) => { const companies = (await source.read())?.companies; return { name, companies: companies?.length ? companies : null, status: source.status?.() } }))])
     const times = universe.rows.flatMap((r) => Object.values(r.finviz ?? {}).flatMap((v) => (v ? [v.retrieved_at] : []))).sort()
     kept = { at: Date.now(), facts: companyFacts(universe.rows, filings, Date.now(), market, home.flatMap((m) => m.companies ?? [])),
-      scope: { total: universe.rows.length, home: home.map((m) => ({ market: m.name, companies: m.companies?.length ?? null })), oldest: times[0] ?? null, newest: times[times.length - 1] ?? null, ...(universe.closed ? { stopped: true as const } : {}) },
+      scope: { total: universe.rows.length, home: home.map((m) => ({ market: m.name, companies: m.companies?.length ?? null, ...(m.status && m.status.state !== 'read' && !(m.status.state === 'reading' && m.status.whole) ? { reading: { step: m.status.step, failed: !!m.status.error && m.status.state !== 'reading', retry_at: m.status.retry_at } } : {}) })), oldest: times[0] ?? null, newest: times[times.length - 1] ?? null, ...(universe.closed ? { stopped: true as const } : {}) },
       filings_end: filings?.newest_end ?? null, news: universe.news, failed: universe.failed }
     broken = false
     if (kept.at - began > SLOW_MS) console.warn(`[theme-screen] the companies took ${Math.round((kept.at - began) / 100) / 10} seconds to put together`)
