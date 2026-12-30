@@ -330,6 +330,25 @@ test('a company listed only in Taiwan shows what its exchange publishes, and lea
   await expect(panel(page).locator('.screen__sources li')).toHaveText(['Hon Hai (Foxconn) 2317.TW$98bn Taiwan Stock Exchange, 29 Dec'])
 })
 
+test('a European company shows its yearly report and opens it', async ({ page, context }) => {
+  await page.clock.setFixedTime('2026-12-30T12:00:00Z')
+  const annual = { from: 'annual' as const, at: '2025-12-31' }; const url = 'https://filings.xbrl.org/969500A1YF1XUYYXS284/2025-12-31/ESEF/FR/0/viewer.html'
+  const su = co('SU.PA', { name: 'Schneider Electric', country: 'France', exchange: 'Euronext Paris', industry: 'Specialty Industrial Machinery', filing: { end: '2025-12-31', url }, market_cap_musd: 151_250, sales_musd: 44_000, return_pct: 10, gross_margin_pct: 42.5, forward_pe: null, trailing_pe: 28.65,
+    pe_vs_peers_pct: null, peer_pe: null, sales_growth_pct: 5.3, sales_growth_5y_pct: null, insider_own_pct: null, insider_change_pct: null, institutions_own_pct: null, price_change_1y_pct: null, contracts: null, guidance: null, red_flags: null, capacity: null,
+    sources: { size: { from: 'closes' as const, at: '2026-12-14' }, sales: annual, return: annual, margin: annual, earnings: annual, growth: annual } })
+  await open(page, context, () => ({ json: { ...screen, scope: { ...screen.scope, home: ['Taiwan', 'Europe'] }, companies: [...screen.companies, su] } }))
+  await row(page, 'Market').click()
+  await step(page, 'Market').getByRole('button', { name: /^Europe/ }).click()
+  await panel(page).getByRole('button', { name: /^Schneider/ }).click()
+  const answers = panel(page).locator('.screen__answers > div')
+  await expect(answers.nth(4)).toContainText('Yearly sales +5.3% on a year ago')
+  await expect(answers.nth(4).getByRole('link', { name: /Yearly report/ })).toHaveAttribute('href', url)
+  await expect(panel(page).getByRole('link', { name: /Google Finance/ })).toHaveAttribute('href', 'https://www.google.com/finance/quote/SU:EPA')
+  await panel(page).getByRole('button', { name: /^Data/ }).click()
+  await panel(page).getByRole('button', { name: /^Size:/ }).click()
+  await expect(panel(page).locator('.screen__sources li')).toHaveText(['Schneider Electric SU.PA$151bn SEC prices, 14 Dec'])
+})
+
 test('two sources that disagree give no pass, and the Data view shows both numbers', async ({ page, context }) => {
   await page.clock.setFixedTime('2026-12-30T12:00:00Z') // how old a number is depends on the day
   const apart = co('SPLT', { return_pct: 22, sources: { ...BOTH, return: { from: 'filing', at: '2026-09-30', agrees: false, other: 8, other_at: '2026-12-30' } } })

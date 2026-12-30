@@ -24,9 +24,10 @@ export const CHECKS: Check[] = [
 
 const DAY = 86_400_000
 /** Prices are read every day. Companies and funds report every three months, and have about forty days to do it. The
- *  Taiwan exchange gives prices and reports both, and closes for up to ten days at Lunar New Year. */
-const OLD_AFTER = { finviz: 7 * DAY, closes: 7 * DAY, filing: 200 * DAY, funds: 200 * DAY, twse: 200 * DAY }
-const oldAfter = (from: SourceId, key: Sourced) => (from === 'twse' && (key === 'size' || key === 'earnings') ? 14 * DAY : OLD_AFTER[from])
+ *  Taiwan exchange gives prices and reports both, and closes for up to ten days at Lunar New Year. A European company
+ *  reports once a year, up to four months after it, and its size goes by a close that the SEC prints weeks later. */
+const OLD_AFTER = { finviz: 7 * DAY, closes: 7 * DAY, filing: 200 * DAY, funds: 200 * DAY, twse: 200 * DAY, annual: 490 * DAY }
+const oldAfter = (from: SourceId, key: Sourced) => (from === 'twse' && (key === 'size' || key === 'earnings') ? 14 * DAY : from === 'closes' && key === 'size' ? 50 * DAY : OLD_AFTER[from])
 export function dataState(c: ScreenCompany, check: Check, now = Date.now()): DataState {
   // A company that loses money has no price to earnings, and that is an answer.
   if (check.key === 'earnings' && c.loss_making) return 'one'

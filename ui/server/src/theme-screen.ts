@@ -63,10 +63,10 @@ export type ScreenRow = ModelRow & { window: WindowNews | null }
 /** `failed` is set only when nothing was collected yet and the collector is waiting to try again. */
 export interface ScreenUniverse { rows: ScreenRow[]; news_days: number | null; failed: { retry_at: string | null } | null }
 
-/** A company listed only outside the US, in the numbers its home exchange publishes (taiwan-facts.ts). The rest of what
- *  the screen measures has no free source there, and is shown as not known. */
+/** A company listed only outside the US, in the numbers that are free there: its home exchange's (taiwan-facts.ts), or its
+ *  own yearly report's (europe-facts.ts). The rest of what the screen measures is shown as not known. */
 export type HomeCompany = Pick<ScreenCompany, 'ticker' | 'name' | 'industry' | 'country' | 'exchange' | 'sources' | 'sales_musd' | 'sales_growth_pct' | 'return_pct' | 'return_basis' | 'gross_margin_pct' | 'trailing_pe' | 'loss_making'>
-  & { market_cap_musd: number; net_margin_pct: number | null; price_to_sales: number | null
+  & { market_cap_musd: number; net_margin_pct: number | null; price_to_sales: number | null; filing?: ScreenCompany['filing']
     /** Its ticker in the US, where it trades there too. That line is the company then, with more numbers behind it. */
     us_ticker?: string
     /** What it has for the filters a reader can add. */
@@ -236,7 +236,7 @@ export function companyFacts(rows: ScreenRow[], filings: FilingFacts | null, now
   const inUs = new Map(listed.flatMap((b) => b.tickers.map((ticker) => [ticker, b] as const)))
   for (const c of home) if (c.us_ticker) inUs.get(c.us_ticker)?.tickers.push(c.ticker)
   const base = [...listed, ...home.filter((c) => !c.us_ticker || !inUs.has(c.us_ticker)).map(({ us_ticker: _us, ...c }) =>
-    ({ tickers: [c.ticker], industry: c.industry, sales: c.sales_musd, facts: { ...NOTHING, ...c, index: null, covered: true, debt_to_equity: null } satisfies Facts as Facts }))]
+    ({ tickers: [c.ticker], industry: c.industry, sales: c.sales_musd, facts: { ...NOTHING, ...c, index: null, covered: true, debt_to_equity: c.more?.values.debt ?? null } satisfies Facts as Facts }))]
   const industries = new Map<string, typeof base>()
   for (const b of base) if (b.industry) industries.set(b.industry, [...(industries.get(b.industry) ?? []), b])
   for (const members of industries.values()) {
