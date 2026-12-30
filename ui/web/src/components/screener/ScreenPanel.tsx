@@ -9,13 +9,14 @@ import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type CSSPr
 import { api } from '../../lib/api'
 import { useOpenResearch } from '../../lib/useOpenResearch'
 import {
-  NEWS_STATE, NONE_NOW, SOURCE_NAME, STEPS, addStep, answersFor, barWords, barsOf, clean, clock, flipStep, freshPicks, freshSettings, googleFinance, inMarket, keepUnknown, levelWords, marketsIn, missingMarket, money, newsGap, noteOf, pickGroups, pickOnly, pickSubsector, placeOn, readLevel, readSettings, removeStep, runFunnel, scorecard, setStep, signOf,
+  LINK_LABEL, NEWS_STATE, NONE_NOW, SOURCE_NAME, STEPS, addStep, answersFor, barWords, barsOf, clean, clock, flipStep, freshPicks, freshSettings, googleFinance, hasLinks, inMarket, keepUnknown, levelWords, linkIn, linkNow, marketsIn, missingMarket, money, newsGap, noteOf, pickGroups, pickOnly, pickSubsector, placeOn, readLevel, readSettings, reasonFor, removeStep, runFunnel, scorecard, setStep, signOf,
   sortCompanies, sourcesOf, spanWords, spread, stepsOf, subsectorName, subsectorsIn, toAdd, toCsv, tooOld, tradesIn, undercutHere, verdictOf, wordsFor,
-  type Picks, type Settings, type SortKey, type Stage, type Step, type StepId, type Verdict,
+  type Picks, type Reason, type Settings, type SortKey, type Stage, type Step, type StepId, type Verdict,
 } from '../../lib/themeScreen'
-import type { MoreId, ScreenCompany, ScreenGroup, ScreenNews, ScreenNewsRead, ThemeScreenRead } from '../../../../shared/theme-screen'
+import { sourceNames } from '../../lib/themeDesk'
 import { CompanySources } from './CompanySources'
-import { HYPE_PHASE_LABEL, type InvestorTheme } from '../../../../shared/theme-board'
+import { LINK_KINDS, type LinkKind, type MoreId, type ScreenCompany, type ScreenGroup, type ScreenLink, type ScreenNews, type ScreenNewsRead, type ThemeScreenRead } from '../../../../shared/theme-screen'
+import { HYPE_PHASE_LABEL, type InvestorTheme, type ThemeSource } from '../../../../shared/theme-board'
 import { HypeMiniCurve } from './HypeReadings'
 import { ScreenData } from './ScreenData'
 import './screenpanel.css'
@@ -65,8 +66,9 @@ const dayMonth = (iso: string) => new Date(`${iso.slice(0, 10)}T12:00:00Z`).toLo
 /** Two exchanges can use one ticker for two companies (RIL in Mumbai and in New York), so a row is both. */
 const rowOf = (c: ScreenCompany) => `${c.ticker} ${c.name}`
 const count = (n: number) => n.toLocaleString('en-US')
+type Sources = readonly Pick<ThemeSource, 'source_id' | 'name'>[]
 
-export function ScreenPanel({ swarmId, theme }: { swarmId: string; theme: InvestorTheme }) {
+export function ScreenPanel({ swarmId, theme, sources }: { swarmId: string; theme: InvestorTheme; sources: Sources }) {
   const [open, setOpenState] = useState(() => { const v = store.read('screening.open'); return typeof v === 'boolean' ? v && matchMedia(ROOMY).matches : matchMedia(ROOMY).matches })
   const [full, setFull] = useState(false)
   const [read, setRead] = useState<{ theme: string; value: ThemeScreenRead } | null>(null)
@@ -114,7 +116,7 @@ export function ScreenPanel({ swarmId, theme }: { swarmId: string; theme: Invest
   if (absent) return null
   const value = read?.theme === theme.theme_id ? read.value : null
   // The choices hold places in the sector list, so a refreshed board with other sectors starts from the kept ones.
-  if (value?.state === 'ok') return <Screen key={`${theme.theme_id} ${value.groups.map((g) => `${g.side}:${g.label}`).join('|')}`} swarmId={swarmId} theme={theme} data={value} open={open} full={full} setOpen={setOpen} setFull={setFull} />
+  if (value?.state === 'ok') return <Screen key={`${theme.theme_id} ${value.groups.map((g) => `${g.side}:${g.label}`).join('|')}`} swarmId={swarmId} theme={theme} sources={sources} data={value} open={open} full={full} setOpen={setOpen} setFull={setFull} />
   if (!open) return <Tab label="Screening" onOpen={() => setOpen(true)} />
   const broken = failed ?? (value?.state === 'invalid' ? 'The list of companies has a mistake in it' : null)
   return (
@@ -152,8 +154,8 @@ const Close = ({ onClose }: { onClose: () => void }) => (
   </button>
 )
 
-function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
-  swarmId: string; theme: InvestorTheme; data: Loaded; open: boolean; full: boolean; setOpen: (v: boolean) => void; setFull: (v: boolean) => void
+function Screen({ swarmId, theme, sources, data, open, full, setOpen, setFull }: {
+  swarmId: string; theme: InvestorTheme; sources: Sources; data: Loaded; open: boolean; full: boolean; setOpen: (v: boolean) => void; setFull: (v: boolean) => void
 }) {
   const settingsKey = `screening.framework.${swarmId}`; const strictKey = `${settingsKey}.strict`
   const picksKey = `screening.sectors.${swarmId}.${theme.theme_id}`
@@ -227,7 +229,7 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
   const step = (id: StepId) => { setAt((now) => (now === id ? null : id)); setSide('left'); setOpenRow(null) }
   const touched = JSON.stringify(settings) !== JSON.stringify(freshSettings()) || JSON.stringify(picks) !== JSON.stringify(freshPicks(data.groups))
   const save = () => {
-    const url = URL.createObjectURL(new Blob(['\ufeff', toCsv(rows, data.groups, settings)], { type: 'text/csv;charset=utf-8' }))
+    const url = URL.createObjectURL(new Blob(['\ufeff', toCsv(rows, data.groups, settings, picks)], { type: 'text/csv;charset=utf-8' }))
     const a = document.createElement('a')
     a.href = url; a.download = `${theme.theme_id}-screen.csv`; a.click()
     setTimeout(() => URL.revokeObjectURL(url), 1000)
@@ -235,7 +237,8 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
 
   /** Without the news its filters say nothing, and a row of "not known" would read as a result. */
   const quiet = data.news.state === 'read' ? '' : NEWS_STATE[data.news.state]
-  const kept = (s: Stage) => (quiet && s.setting !== null && NEWS_STEPS.has(s.id) ? quiet : s.id === 'sector' ? s.unknown && `incl. ${count(s.unknown)} supplier${s.unknown === 1 ? '' : 's'}` : [s.unknown && `incl. ${count(s.unknown)} not known`, s.unknownOut && `${count(s.unknownOut)} not known left out`].filter(Boolean).join(', ')) || ''
+  const gapWord = (s: Stage) => (s.id === 'link' ? 'not checked' : 'not known')
+  const kept = (s: Stage) => (quiet && s.setting !== null && NEWS_STEPS.has(s.id) ? quiet : s.id === 'sector' ? s.unknown && `incl. ${count(s.unknown)} supplier${s.unknown === 1 ? '' : 's'}` : [s.unknown && `incl. ${count(s.unknown)} ${gapWord(s)}`, s.unknownOut && `${count(s.unknownOut)} ${gapWord(s)} left out`].filter(Boolean).join(', ')) || ''
   const rowsOf = (picked: (s: Stage) => boolean) => stages.map((s, i) => {
     if (!picked(s)) return null
     const tested = STEPS.find((x) => x.id === s.id)
@@ -249,11 +252,12 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
             ...missing.map((text): [string, string] => ['Missing', text])]} /></>
           : s.id === 'sector' ? <><Groups side="beneficiary" {...choose} /><Groups side="harmed" {...choose} /><Facts rows={[['Counts', `Every company of the row${market === null ? '' : ` ${inMarket(market)}`}, before the filters below. One company can be in two rows`]]} /></>
           : s.id === 'suppliers' ? (s.setting === null ? <p className="screen__measure">No supplier group for this theme</p> : <><Chain {...choose} /><Facts rows={[['Counts', 'Companies of the chosen sectors, before the filters below. One company can be on both sides']]} /></>)
+          : s.id === 'link' ? <><Links reached={reached} groups={data.groups} picks={picks} settings={settings} setSettings={setSettings} /><Facts rows={[['Counts', 'Every company once, by its strongest link in the rows that are ticked'], ['A page', 'What one page says. It does not prove that the company gains or loses'], ['Gap', '“Not checked” means that nobody has looked yet. It says nothing about the company']]} /></>
           : tested && <StepPicture step={tested} reached={reached} settings={settings} setSettings={setSettings} data={data} />}
       </FunnelStep>
     )
   })
-  const whom = (s: Stage) => s.id === 'market' || s.id === 'sector' || s.id === 'suppliers'
+  const whom = (s: Stage) => s.id === 'market' || s.id === 'sector' || s.id === 'suppliers' || s.id === 'link'
   const choices = toAdd(settings)
   /** Its only source is closed, and nobody here has a number for it: there is nothing to filter. */
   const shut = ({ id, rule, level }: Step) => rule.source === NONE_NOW && !!level && !data.companies.some((c) => level.at(c) !== null || c.more?.old?.[id as MoreId])
@@ -299,6 +303,9 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
   const visible = rows.slice(0, shown)
   const none = <p className="screen__none">{needle ? 'No company matches the search.' : market !== null && !stages[0].left.length ? `No company ${inMarket(market)} for this theme.` : 'No company passes. Loosen a step.'}</p>
   const more = rows.length > shown && <button type="button" className="treader__more screen__more" onClick={() => setShown((n) => n + PAGE)}>Show {Math.min(PAGE, rows.length - shown)} more of {count(rows.length)}</button>
+  /** Its link to the theme in what is ticked now. None from an older engine, and then the page has no such tag. */
+  const linked = hasLinks(data.companies)
+  const tie = (c: ScreenCompany) => (linked ? linkNow(c, data.groups, picks) : null)
   const toggle = (row: string) => setOpenRow((now) => (now === row ? null : row))
 
   return (
@@ -323,8 +330,8 @@ function Screen({ swarmId, theme, data, open, full, setOpen, setFull }: {
         <div className="screen__right">
           {listHead}
           {!rows.length ? none : full
-            ? <Table rows={visible} data={data} settings={settings} sort={sort} setSort={setSort} openRow={openRow} toggle={toggle} />
-            : <ul className="screen__list">{visible.map((c) => <Row key={rowOf(c)} c={c} data={data} settings={settings} open={openRow === rowOf(c)} toggle={toggle} />)}</ul>}
+            ? <Table rows={visible} data={data} sources={sources} tie={linked ? tie : undefined} settings={settings} sort={sort} setSort={setSort} openRow={openRow} toggle={toggle} />
+            : <ul className="screen__list">{visible.map((c) => <Row key={rowOf(c)} c={c} data={data} sources={sources} link={tie(c)} settings={settings} open={openRow === rowOf(c)} toggle={toggle} />)}</ul>}
           {more}
         </div>
       </div>}
@@ -350,7 +357,7 @@ function FunnelStep({ stage, kept, total, open, onOpen, step, settings, setSetti
         {off ? <span className="screen__value">Off</span> : step?.level ? <LevelBox step={step} settings={settings} setSettings={setSettings} onOpen={open ? undefined : onOpen} /> : <span className="screen__value">{stage.setting}</span>}
         {!off && <>
           <span className="screen__track">
-            <span className="screen__bar" style={{ '--share': total ? n / total : 0, '--gap': step && n ? stage.unknown / n : 0 } as CSSProperties} />
+            <span className="screen__bar" style={{ '--share': total ? n / total : 0, '--gap': (step || stage.id === 'link') && n ? stage.unknown / n : 0 } as CSSProperties} />
             <b>{count(n)}</b>
           </span>
           <span className="screen__drop">{stage.dropped ? `−${count(stage.dropped)}` : ''}</span>
@@ -535,6 +542,28 @@ function Markets({ reached, market, pick }: { reached: ScreenCompany[]; market: 
   )
 }
 
+/** The kinds of link the companies here have, each a bar as long as it has companies, ticked in or out one by one. */
+function Links({ reached, groups, picks, settings, setSettings }: { reached: ScreenCompany[]; groups: ScreenGroup[]; picks: Picks; settings: Settings; setSettings: (s: Settings) => void }) {
+  const n = new Map<LinkKind, number>()
+  for (const c of reached) { const { kind } = linkNow(c, groups, picks); n.set(kind, (n.get(kind) ?? 0) + 1) }
+  return (
+    <ul className="screen__groups">
+      {LINK_KINDS.map((kind) => {
+        const on = !settings.linksOut.includes(kind)
+        return (
+          <li key={kind}>
+            <button type="button" className="screen__group" aria-pressed={on} onClick={() => setSettings({ ...settings, linksOut: LINK_KINDS.filter((k) => (k === kind ? on : settings.linksOut.includes(k))) })}>
+              <i className="screen__tick" aria-hidden>{on ? '✓' : ''}</i><span>{LINK_LABEL[kind]}</span>
+              <span className="screen__size" aria-hidden><i style={{ width: `${(n.get(kind) ?? 0) / Math.max(1, reached.length) * 100}%` }} /></span>
+              <b>{count(n.get(kind) ?? 0)}</b>
+            </button>
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
+
 /** `data`: the companies of the chosen market. `all`: of every market, which is what a choice is kept for. */
 type PickProps = { data: Loaded; all: Loaded; market: string | null; picks: Picks; setPicks: (p: Picks) => void }
 const SIDE_WORDS = { beneficiary: 'Likely to gain', harmed: 'Likely to lose', supplier: 'Supplier groups' } as const
@@ -638,22 +667,50 @@ const Score = ({ c, settings }: { c: ScreenCompany; settings: Settings }) => {
   return <span className="screen__score" title={scoreWords(card)}><b>{card.passed}</b>/{card.of}{card.unknown > 0 && <small>{card.unknown} not known</small>}</span>
 }
 
-function Row({ c, data, settings, open, toggle }: { c: ScreenCompany; data: Loaded; settings: Settings; open: boolean; toggle: (row: string) => void }) {
+const LinkTag = ({ kind }: { kind: LinkKind }) => <span className={`screen__link screen__link--${kind}`}>{LINK_LABEL[kind]}</span>
+
+function Row({ c, data, sources, link, settings, open, toggle }: { c: ScreenCompany; data: Loaded; sources: Sources; link: ScreenLink | null; settings: Settings; open: boolean; toggle: (row: string) => void }) {
   return (
     <li className={`screen__co${open ? ' screen__co--open' : ''}`}>
       <button type="button" className="screen__cobtn" aria-expanded={open} onClick={() => toggle(rowOf(c))}>
-        <span className="screen__coname">{c.name}</span>
+        <span className="screen__cotop"><span className="screen__coname">{c.name}</span>{link && <LinkTag kind={link.kind} />}</span>
         <Score c={c} settings={settings} />
         <span className="screen__cometa">{c.ticker}{c.market_cap_musd !== null && ` · ${money(c.market_cap_musd)}`}{c.industry && ` · ${c.industry}`}{!c.covered && ' · outside our numbers'}</span>
         <Marks c={c} settings={settings} />
       </button>
-      {open && <Detail c={c} data={data} settings={settings} />}
+      {open && <Detail c={c} data={data} sources={sources} settings={settings} />}
     </li>
   )
 }
 
 const Headlines = ({ news }: { news: ScreenNews[] }) => news.map((n) => <a key={n.url} className="screen__news" href={n.url} target="_blank" rel="noreferrer">{NEWS_SIGN[n.direction] && <i className={`screen__dir screen__dir--${n.direction}`} aria-label={NEWS_SIGN[n.direction]![1]}>{NEWS_SIGN[n.direction]![0]}</i>}{n.headline} <span>{n.source}, {dayMonth(n.reported_at)}</span></a>)
-function Detail({ c, data, settings }: { c: ScreenCompany; data: Loaded; settings: Settings }) {
+/** What ties the company to a row: the evidence, whose claim it is and how old, and what it does not show. */
+const Why = ({ reason: { text, claim, url, gap, also } }: { reason: Reason }) => (
+  <>
+    <p>{text}</p>
+    {(claim || url) && <p className="screen__claim">{claim}{url && <> <a className="screen__source" href={url} target="_blank" rel="noreferrer">Open the page ↗</a></>}</p>}
+    {gap && <p className="screen__claim">Does not show: {gap}</p>}
+    {also && <Why reason={also} />}
+  </>
+)
+/** Every row of the theme the company is in. Rows with the same reason share it, so it is said once. */
+function Places({ c, data, sources }: { c: ScreenCompany; data: Loaded; sources: Sources }) {
+  const tag = (i: number) => <><span aria-hidden>{SIDE_GLYPH[data.groups[i].side]}</span> {data.groups[i].label}</>
+  if (!hasLinks(data.companies)) return <ul className="screen__where">{c.groups.map((i) => <li key={i} className={`screen__tag screen__tag--${data.groups[i].side}`}>{tag(i)}</li>)}</ul>
+  const reasons = new Map<string, { link: ScreenLink; places: number[] }>()
+  for (const i of c.groups) { const link = linkIn(c, i); const key = JSON.stringify(link); reasons.set(key, { link, places: [...reasons.get(key)?.places ?? [], i] }) }
+  return (
+    <ul className="screen__why" aria-label="Link to the theme">
+      {[...reasons].map(([key, { link, places }]) => (
+        <li key={key}>
+          <div className="screen__where">{places.map((i) => <span key={i} className={`screen__tag screen__tag--${data.groups[i].side}`}>{tag(i)}</span>)}<LinkTag kind={link.kind} /></div>
+          <Why reason={reasonFor(link, sourceNames(link.source_refs ?? [], sources))} />
+        </li>
+      ))}
+    </ul>
+  )
+}
+function Detail({ c, data, sources, settings }: { c: ScreenCompany; data: Loaded; sources: Sources; settings: Settings }) {
   const research = useOpenResearch()(c.ticker)
   const google = googleFinance(c)
   return (
@@ -662,7 +719,7 @@ function Detail({ c, data, settings }: { c: ScreenCompany; data: Loaded; setting
         {google && <a className="btn" href={google} target="_blank" rel="noreferrer">Google Finance ↗</a>}
         {research && <button type="button" className="btn" onClick={research}>Open research ▸</button>}
       </div>
-      <ul className="screen__where">{c.groups.map((i) => <li key={i} className={`screen__tag screen__tag--${data.groups[i].side}`}><span aria-hidden>{SIDE_GLYPH[data.groups[i].side]}</span> {data.groups[i].label}</li>)}</ul>
+      <Places c={c} data={data} sources={sources} />
       <dl className="screen__answers">
         {answersFor(c, settings, data.news).map((a) => ({ ...a, sign: a.mixed && a.verdict !== 'fail' ? 'mixed' as const : a.verdict })).map((a) => (
           <div key={a.id}>
@@ -683,8 +740,8 @@ function Detail({ c, data, settings }: { c: ScreenCompany; data: Loaded; setting
 /** The way a column is usually read: best first. */
 const LOW_FIRST = new Set<SortKey>(['monopoly', 'valuation', 'peers', 'governance', 'legal', 'discovered', 'debt', 'short', 'funds'])
 
-function Table({ rows, data, settings, sort, setSort, openRow, toggle }: {
-  rows: ScreenCompany[]; data: Loaded; settings: Settings; sort: { key: SortKey; down: boolean }; setSort: (s: { key: SortKey; down: boolean }) => void; openRow: string | null; toggle: (row: string) => void
+function Table({ rows, data, sources, tie, settings, sort, setSort, openRow, toggle }: {
+  rows: ScreenCompany[]; data: Loaded; sources: Sources; tie?: (c: ScreenCompany) => ScreenLink | null; settings: Settings; sort: { key: SortKey; down: boolean }; setSort: (s: { key: SortKey; down: boolean }) => void; openRow: string | null; toggle: (row: string) => void
 }) {
   // The market value has a column of its own, also where it is a filter.
   const shown = stepsOf(settings).filter((s) => s.id !== 'size')
@@ -697,7 +754,7 @@ function Table({ rows, data, settings, sort, setSort, openRow, toggle }: {
     <div className="screen__tablewrap">
       <table className="screen__table">
         <thead><tr>
-          <th scope="col">Company</th>{head('fits', 'Fits')}{head('size', 'Market value')}
+          <th scope="col">Company</th>{tie && <th scope="col" className="screen__linkhead">Link to the theme</th>}{head('fits', 'Fits')}{head('size', 'Market value')}
           {shown.map((s) => head(s.id, s.label, `${noteOf(s, settings)}: ${levelWords(s, settings.levels[s.id], s.level && signOf(s, settings))}`))}
         </tr></thead>
         <tbody>
@@ -706,11 +763,12 @@ function Table({ rows, data, settings, sort, setSort, openRow, toggle }: {
             return [
               <tr key={rowOf(c)} className={open ? 'screen__tr--open' : undefined} onClick={() => toggle(rowOf(c))}>
                 <th scope="row"><button type="button" aria-expanded={open} onClick={(e) => { e.stopPropagation(); toggle(rowOf(c)) }}>{c.name}</button><small>{c.ticker}{c.industry && ` · ${c.industry}`}</small></th>
+                {tie && <td className="screen__linkcell"><LinkTag kind={tie(c)!.kind} /></td>}
                 <td><Score c={c} settings={settings} /></td>
                 <td>{c.market_cap_musd === null ? '–' : money(c.market_cap_musd)}</td>
                 {scorecard(c, settings).marks.filter(({ step }) => step.id !== 'size').map(({ step, verdict }) => <td key={step.id}><span className={`screen__cell screen__cell--${verdict}`}>{step.show(c) ?? '–'}<span className="smap__sr"> {MARK[verdict].word}</span></span></td>)}
               </tr>,
-              open && <tr key={`${rowOf(c)} more`} className="screen__trmore"><td colSpan={shown.length + 3}><Detail c={c} data={data} settings={settings} /></td></tr>,
+              open && <tr key={`${rowOf(c)} more`} className="screen__trmore"><td colSpan={shown.length + (tie ? 4 : 3)}><Detail c={c} data={data} sources={sources} settings={settings} /></td></tr>,
             ]
           })}
         </tbody>

@@ -102,8 +102,10 @@ Before publishing, one agent that did none of the work reads the finished board 
 Then bring the company map along (THEME_BOARD.md §11). Copy `screener/themes/screen_map.json` to `<SCRATCH>/screen_map.candidate.json`, map every sector row that is new or reworded, drop the ones that are gone, set `as_of`, and check it against the candidate board:
 
 ```
-python3 scripts/validate_screen_map.py "<SCRATCH>/screen_map.candidate.json" --board "<SCRATCH>/theme_board.candidate.json"
+python3 scripts/validate_screen_map.py "<SCRATCH>/screen_map.candidate.json" --board "<SCRATCH>/theme_board.candidate.json" --stats
 ```
+
+Every row you add or reword gets the checks of THEME_BOARD.md §11 in this same run: `covers` on whole industries, `not` with a reason for the companies that do not belong, and for each company picked by hand a `link` to a page that a second agent opened, with what the page does not show. Keep the `not` lines that are there: each is a company that was looked at and taken out. A company without such a page has no `link`, and the screen calls it "Not checked". Never write a link from memory, and never open Finviz.
 
 Only when both validators print `OK`:
 
@@ -129,7 +131,7 @@ If the helper prints `PUBLICATION_QUEUED=<intent-id>`, treat that line as succes
 
 ## 8. Report
 
-Print: how many sources were read in full, in part and only through a press report, out of how many tried, and the status of each one that was not read; sources added to the list and sources looked at and not added, with the reason; claims being watched; facts looked up again; the themes with their consensus label and their votes, related views and venture firms counted apart; every label that changed and whose vote changed it; themes added or dropped since the previous board; where the board is thin; whether the run before this one happened; for each theme how many organisations and people it rests on, **which themes fall short of 10 and 5**, and which moved on the hype cycle and by whose vote; good names that are not in `hype_voices.json` yet; the validator's final line; the commit SHA (or the queued intent id).
+Print: how many sources were read in full, in part and only through a press report, out of how many tried, and the status of each one that was not read; sources added to the list and sources looked at and not added, with the reason; claims being watched; facts looked up again; the themes with their consensus label and their votes, related views and venture firms counted apart; every label that changed and whose vote changed it; themes added or dropped since the previous board; where the board is thin; whether the run before this one happened; for each theme how many organisations and people it rests on, **which themes fall short of 10 and 5**, and which moved on the hype cycle and by whose vote; good names that are not in `hype_voices.json` yet; how many companies of the map are shown on a page, partly shown and not checked, and how many rows take a whole industry, from `validate_screen_map.py --stats`; the validator's final line; the commit SHA (or the queued intent id).
 
 ---
 

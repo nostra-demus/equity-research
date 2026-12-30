@@ -9,11 +9,11 @@
 // A step is named after the number it tests. The framework's own word for it ("Moat") stands beside that, never instead.
 
 import { countryFromExchange } from '../../../shared/listing-market'
-import { MORE_IDS, SOURCED, newsSays, otherSource, type MoreId, type ScreenCompany, type ScreenSource, type ScreenFiling, type ScreenGroup, type ScreenNews, type ScreenNewsRead, type SourceId, type Sourced, type ThemeScreenRead } from '../../../shared/theme-screen'
+import { LINK_KINDS, MORE_IDS, SOURCED, newsSays, otherSource, readLink, type LinkKind, type MoreId, type ScreenCompany, type ScreenSource, type ScreenFiling, type ScreenGroup, type ScreenLink, type ScreenNews, type ScreenNewsRead, type SourceId, type Sourced, type ThemeScreenRead } from '../../../shared/theme-screen'
 
 export type Verdict = 'pass' | 'fail' | 'unknown'
 export type FrameworkId = 'moat' | 'monopoly' | 'valuation' | 'peers' | 'scale' | 'orders' | 'governance' | 'guidance' | 'discovered' | 'capacity'
-export type StepId = 'market' | 'sector' | 'suppliers' | FrameworkId | 'legal' | 'size' | 'gross' | 'growth5' | 'insiders' | 'buying' | 'funds' | MoreId
+export type StepId = 'market' | 'sector' | 'suppliers' | 'link' | FrameworkId | 'legal' | 'size' | 'gross' | 'growth5' | 'insiders' | 'buying' | 'funds' | MoreId
 
 export type Sign = '≥' | '≤'
 /** A step on a number: how its level reads, and the axis it is set on. The sign and `unit` stand around the number
@@ -240,6 +240,8 @@ export interface Settings {
   aiProof: boolean
   /** The one market the reader looks at, in every theme. null = all of them. */
   market: string | null
+  /** The kinds of link to the theme that the reader leaves out, in every theme. */
+  linksOut: LinkKind[]
 }
 export interface Picks {
   /** Places in `groups` that are switched on. */
@@ -279,6 +281,32 @@ export function pickOnly(groups: ScreenGroup[], group: number, industry: string 
   return rest.length ? { ...picks, out: { [group]: rest } } : picks
 }
 
+/** The kinds of link, named for what stands behind them and never for how good the company is. */
+export const LINK_LABEL: Record<LinkKind, string> = { named: 'Named by a source', page: 'Shown on a page', part: 'Partly shown', industry: 'Whole industry', unchecked: 'Not checked' }
+const CLAIM_LABEL: Record<NonNullable<ScreenLink['by']>, string> = { company: 'Company’s own claim', filing: 'Company filing', official: 'Official', press: 'Press' }
+/** False for the companies of an older engine, which says nothing about links. */
+export const hasLinks = (companies: ScreenCompany[]) => companies.some((c) => Object.values(c.links ?? {}).some(readLink))
+/** What ties a company to one group. Where the engine gives none that this page knows, nobody has checked it. */
+export const linkIn = (c: ScreenCompany, group: number): ScreenLink => readLink(c.links?.[group]) ?? { kind: 'unchecked' }
+/** Its strongest link in the groups that are ticked now, or in all of its groups where none of them is. */
+export function linkNow(c: ScreenCompany, groups: ScreenGroup[], picks: Picks): ScreenLink {
+  const chain = groups.some((g) => g.side === 'supplier') ? picks.chain : 'all'
+  const on = c.groups.filter((i) => chosenIn(c, i, picks) && chain !== (groups[i].side === 'supplier' ? 'direct' : 'suppliers'))
+  return (on.length ? on : c.groups).map((i) => linkIn(c, i)).reduce((a, b) => (LINK_KINDS.indexOf(b.kind) < LINK_KINDS.indexOf(a.kind) ? b : a))
+}
+/** Why a company is in a group, in the words of its card. `sources`: the names of the sources behind `named`. */
+export interface Reason { text: string; claim?: string; url?: string; gap?: string; also?: Reason }
+export function reasonFor(link: ScreenLink, sources: string[] = []): Reason {
+  const members = `${link.industry}${link.condition ? `, for companies with ${link.condition}` : ''}`
+  switch (link.kind) {
+    case 'named': return { text: `Named by ${sources.join(', ') || 'a source of this theme'}${link.says ? `: ${link.says}` : '.'}`, ...(link.also ? { also: reasonFor(link.also) } : {}) }
+    case 'page': case 'part': return { text: link.says ?? '', ...(link.url ? { url: link.url } : {}), ...(link.gap ? { gap: link.gap } : {}),
+      claim: [link.by && CLAIM_LABEL[link.by], link.publisher, /^\d{4}-\d{2}-\d{2}/.test(link.published ?? '') ? fullDay(link.published!) : 'no date on the page'].filter(Boolean).join(', ') }
+    case 'industry': return { text: `In this theme because its whole industry is: ${link.industry ? members : 'not named'}. Not checked one by one.` }
+    case 'unchecked': return { text: `Nobody has checked this one yet.${link.industry ? ` It is here through its industry: ${members}.` : ''}` }
+  }
+}
+
 export const signOf = (step: Step, settings: Settings): Sign => { const { sign } = step.level!; return settings.flipped.includes(step.id) ? (sign === '≥' ? '≤' : '≥') : sign }
 /** What a company's own number says at the reader's level. */
 function judge(step: Step, c: ScreenCompany, settings: Settings): Verdict {
@@ -300,7 +328,7 @@ export function disputed(step: Step, c: ScreenCompany, settings: Settings): bool
   return step.show(c) !== step.show(second) && judge(step, c, settings) !== judge(step, second, settings)
 }
 
-export const freshSettings = (): Settings => ({ levels: Object.fromEntries(STEPS.map((s) => [s.id, s.usual])), off: STEPS.filter((s) => !s.on).map((s) => s.id), knownOnly: [], flipped: [], aiProof: false, market: null })
+export const freshSettings = (): Settings => ({ levels: Object.fromEntries(STEPS.map((s) => [s.id, s.usual])), off: STEPS.filter((s) => !s.on).map((s) => s.id), knownOnly: [], flipped: [], aiProof: false, market: null, linksOut: [] })
 /** One step switched on or off, and its level with it where one is given. */
 export const setStep = (settings: Settings, id: StepId, on: boolean, level = settings.levels[id]): Settings =>
   ({ ...settings, levels: { ...settings.levels, [id]: level }, off: STEPS.map((s) => s.id).filter((x) => (x === id ? !on : settings.off.includes(x))) })
@@ -336,7 +364,8 @@ export function readSettings(value: unknown): Settings {
   for (const s of STEPS) { const level = kept[s.id]; if (typeof level === 'number' && Number.isFinite(level)) levels[s.id] = level }
   const off = STEPS.map((s) => s.id).filter((id) => (id in kept ? kept[id] === null || Array.isArray(v.off) && v.off.includes(id) : fresh.off.includes(id)))
   const steps = (list: unknown, may: (s: Step) => boolean) => (Array.isArray(list) ? list.filter((id) => STEPS.some((s) => s.id === id && may(s))) : [])
-  return { levels, off, knownOnly: steps(v.knownOnly, () => true), flipped: steps(v.flipped, (s) => !!s.level?.either), aiProof: v.aiProof === true, market: typeof v.market === 'string' && (v.market === 'Other' || MARKETS.some(([m]) => m === v.market)) ? v.market : null }
+  return { levels, off, knownOnly: steps(v.knownOnly, () => true), flipped: steps(v.flipped, (s) => !!s.level?.either), aiProof: v.aiProof === true, market: typeof v.market === 'string' && (v.market === 'Other' || MARKETS.some(([m]) => m === v.market)) ? v.market : null,
+    linksOut: LINK_KINDS.filter((kind) => Array.isArray(v.linksOut) && v.linksOut.includes(kind)) }
 }
 
 export interface Stage {
@@ -349,7 +378,7 @@ export interface Stage {
   left: ScreenCompany[]
   dropped: number
   /** Of the companies left, how many are here only because there is no clear number for them. At the sector: because
-   *  they supply the theme, which the next step decides. */
+   *  they supply the theme, which the next step decides. At the link: because nobody has checked them. */
   unknown: number
   /** Of the companies dropped, how many went because the reader asks for known numbers only. */
   unknownOut: number
@@ -399,7 +428,7 @@ export function spread(step: Step, reached: ScreenCompany[], settings: Settings)
   return out
 }
 
-/** The market, the sectors and the suppliers say which companies are looked at. Every step after them tests one number.
+/** The market, the sectors, the suppliers and the link to the theme say which companies are looked at. Every step after them tests one number.
  *  `scope` says whom the numbers cover. */
 export function runFunnel(companies: ScreenCompany[], groups: ScreenGroup[], picks: Picks, settings: Settings, scope = ''): Stage[] {
   const stages: Stage[] = []
@@ -430,6 +459,14 @@ export function runFunnel(companies: ScreenCompany[], groups: ScreenGroup[], pic
   const chain = supplies.length ? picks.chain : null
   push('suppliers', 'Suppliers', chain ? 'sell to the likely winners' : 'none for this theme', chain && { all: some ? 'Included' : 'Left out', direct: 'Left out', suppliers: 'Only these' }[chain],
     left.filter((c) => (chain === 'suppliers' ? supplier(c) : chain === 'direct' ? direct(c) : direct(c) || supplier(c))))
+  // An older engine says nothing about links, and then there is no such step.
+  if (hasLinks(companies)) {
+    const out = settings.linksOut
+    const kinds = left.map((c) => ({ c, kind: linkNow(c, groups, picks).kind }))
+    const kept = kinds.filter(({ kind }) => !out.includes(kind))
+    const open = kinds.filter(({ kind }) => kind === 'unchecked').length; const gone = out.includes('unchecked') ? open : 0
+    push('link', 'Link to the theme', 'why each company is here', out.length ? `${LINK_KINDS.length - out.length} of ${LINK_KINDS.length}` : 'All', kept.map(({ c }) => c), open - gone, gone)
+  }
   for (const step of stepsOf(settings)) {
     const old = tooOld(step, left)
     const basis = noteOf(step, settings)
@@ -639,14 +676,16 @@ export function answersFor(c: ScreenCompany, settings: Settings, read: ScreenNew
 /** Every number of the filters a reader can add. The file holds them all, whichever are in the funnel. */
 const EXTRA = ADDED.filter((s) => s.id !== 'size' && s.level)
 /** The list on screen as a spreadsheet file. A name is text whatever it starts with, so a cell is never a formula. */
-export function toCsv(list: ScreenCompany[], groups: ScreenGroup[], settings: Settings): string {
+export function toCsv(list: ScreenCompany[], groups: ScreenGroup[], settings: Settings, picks: Picks = { groups: groups.map((_, i) => i), out: {}, chain: 'all' }): string {
   const cell = (v: string | number | null) => { const s = v === null ? '' : String(v); const safe = typeof v === 'string' && /^[=+\-@\t\r]/.test(s) ? `'${s}` : s; return /[",\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe }
-  const head = ['Company', 'Ticker', 'Subsector', 'Country', 'Where in the theme', 'Filters passed', 'Filters not known', 'Filters in the list', 'Market value (USD m)', 'Return on capital %', 'Return on', 'Sales rank in industry', 'P/E on next year', 'P/E on last year', 'P/E against industry %',
+  const linked = hasLinks(list)
+  const ties = (c: ScreenCompany) => { const link = linkNow(c, groups, picks); return [LINK_LABEL[link.kind], link.url ?? link.also?.url ?? null] }
+  const head = ['Company', 'Ticker', 'Subsector', 'Country', 'Where in the theme', ...(linked ? ['Link to the theme', 'Evidence link'] : []), 'Filters passed', 'Filters not known', 'Filters in the list', 'Market value (USD m)', 'Return on capital %', 'Return on', 'Sales rank in industry', 'P/E on next year', 'P/E on last year', 'P/E against industry %',
     'Sales growth % on a year ago', 'Order book growth %', 'Bad governance reports, 90 days', 'Bad reports on lawsuits and regulators, 90 days', 'Latest results or outlook news', 'Share price change 1 year %', 'Plant and equipment growth %', ...EXTRA.map((s) => `${s.label}${s.level!.unit === '%' ? ' %' : ''}`), ...SOURCED.map((key) => `Source: ${key}`)]
   const source = (s?: ScreenSource) => s ? `${SOURCE_NAME[s.from]} ${reported(s.from) ? 'to' : 'on'} ${s.at}${s.other === undefined ? '' : `, second source ${s.agrees ? 'agrees' : 'differs'}: ${s.other}`}` : null
   const reports = (bad: ScreenNews[] | null, c: ScreenCompany) => (c.in_news || bad?.length ? bad?.length ?? null : null)
   const rows = list.map((c) => { const s = scorecard(c, settings); const n = newsSays(c.guidance)
-    return [c.name, c.ticker, c.industry, c.country, c.groups.map((i) => groups[i].label).join('; '), s.passed, s.unknown, s.of, c.market_cap_musd, c.return_pct, c.return_pct === null ? null : c.return_basis, c.sales_rank,
+    return [c.name, c.ticker, c.industry, c.country, c.groups.map((i) => groups[i].label).join('; '), ...(linked ? ties(c) : []), s.passed, s.unknown, s.of, c.market_cap_musd, c.return_pct, c.return_pct === null ? null : c.return_basis, c.sales_rank,
       c.loss_making ? 'Loss' : c.forward_pe, c.trailing_pe, c.pe_vs_peers_pct, c.sales_growth_pct, growth(c.order_book), reports(c.red_flags, c), reports(c.legal, c), n, c.price_change_1y_pct, growth(c.plant), ...EXTRA.map((s) => s.level!.at(c)), ...SOURCED.map((key) => source(c.sources[key]))] })
   return [head, ...rows].map((r) => r.map(cell).join(',')).join('\r\n')
 }
