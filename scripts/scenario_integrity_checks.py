@@ -1259,6 +1259,11 @@ def eval_bw_forecast_window_outlasts_release(judged_date, forecast_ledger):
         rel = so.get("expected_release")
         rel = rel.strip() if isinstance(rel, str) else ""
         doc = str(so.get("document") or "")
+        # Every judged row needs a readable close; "unscheduled" waives only the release date and the 14 days.
+        closes = [c for c in (_as_due_date(e), due_date_from_text(e.get("time_window"))) if c]
+        if not closes:
+            issues.append(f"{tag} the window has no readable closing date (time_window {str(e.get('time_window'))[:60]!r}) "
+                          f"— write it as 'YYYY-MM-DD to YYYY-MM-DD', or the forecast is never counted as due (§19)")
         if rel == BW_UNSCHEDULED:
             if _BW_PERIODIC.search(doc):
                 issues.append(f"{tag} settles_on.expected_release is '{BW_UNSCHEDULED}' but settles_on.document is a "
@@ -1274,11 +1279,8 @@ def eval_bw_forecast_window_outlasts_release(judged_date, forecast_ledger):
                           f"check whether the document is already out; a published figure is not a forecast, and an "
                           f"overdue one needs a new expected date (§19)")
             continue
-        closes = [c for c in (_as_due_date(e), due_date_from_text(e.get("time_window"))) if c]
         if not closes:
-            issues.append(f"{tag} the window has no readable closing date (time_window {str(e.get('time_window'))[:60]!r}) "
-                          f"— write it as 'YYYY-MM-DD to YYYY-MM-DD', or the forecast is never counted as due (§19)")
-            continue
+            continue  # already reported above
         room = (datetime.date.fromisoformat(min(closes)) - datetime.date.fromisoformat(rel)).days
         if room < BW_SLIP_DAYS:
             issues.append(f"{tag} the window closes {min(closes)}, {room} day(s) after the expected release {rel} — "

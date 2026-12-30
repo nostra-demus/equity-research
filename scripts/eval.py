@@ -4127,6 +4127,7 @@ if scope=="selftest":
         ("2027-02-04",[_bw()],["before the publication date"]),                  # may already be out
         ("2027-02-03",[_bw()],[]),                                               # due today is still a forecast
         (BW_DATE,[_bw(rel="unscheduled",doc="NYSE official close",tw="By 2027-02-03")],[]),
+        (BW_DATE,[_bw(rel="unscheduled",doc="NYSE official close",tw="at the end of Q1 FY27")],["no readable closing date"]),  # waives the 14 days, not the close
         (BW_DATE,[_bw(rel="unscheduled")],["is a periodic report"]),
         (BW_DATE,[_bw(rel="unscheduled",doc="Q2 FY27 results (SEBI LODR), NSE filing")],["is a periodic report"]),
         (BW_DATE,[_bw(rel=None,basis="vendor",doc="Capital IQ estimates export")],None),                      # BQ's snapshot-date rule
